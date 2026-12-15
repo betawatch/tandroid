@@ -15,9 +15,9 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.a;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xn1 implements jmc {
+public final /* synthetic */ class xn1 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -38,7 +38,7 @@ public final /* synthetic */ class xn1 implements jmc {
     /* JADX WARN: Removed duplicated region for block: B:100:0x027a  */
     /* JADX WARN: Removed duplicated region for block: B:107:0x028e  */
     /* JADX WARN: Removed duplicated region for block: B:98:0x026e  */
-    @Override // jmc
+    @Override // qmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -75,14 +75,14 @@ public final /* synthetic */ class xn1 implements jmc {
                 boolean[] zArr = (boolean[]) this.d;
                 kr1 kr1Var = (kr1) this.c;
                 TLRPC.User[] userArr = (TLRPC.User[]) this.e;
-                ufa ufaVar = (ufa) this.f;
+                xfa xfaVar = (xfa) this.f;
                 TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
                 if (!zArr[0]) {
                     if (kr1Var != null) {
                         kr1Var.c(false);
                     }
                     userArr[0] = (walletuseraddress == null || walletuseraddress.user_id == 0) ? null : gw1Var.getMessagesController().X1(Long.valueOf(walletuseraddress.user_id));
-                    ufaVar.run();
+                    xfaVar.run();
                     break;
                 }
                 break;
@@ -109,9 +109,9 @@ public final /* synthetic */ class xn1 implements jmc {
                     objArr = false;
                     j = 0;
                 }
-                q06 L = q06.L(gw1Var2, yd2Var);
-                g3a g3aVar = new g3a(gw1Var2.getParentActivity(), gw1Var2.Ga);
-                L.p = new ln1(g3aVar, r10 ? (byte) 1 : (byte) 0);
+                s06 L = s06.L(gw1Var2, yd2Var);
+                j3a j3aVar = new j3a(gw1Var2.getParentActivity(), gw1Var2.Ga);
+                L.p = new ln1(j3aVar, r10 ? (byte) 1 : (byte) 0);
                 boolean z7 = z;
                 if (j != 0) {
                     if (z) {
@@ -122,34 +122,34 @@ public final /* synthetic */ class xn1 implements jmc {
                         i2 = R.drawable.msg_discussion;
                     }
                     objArr2 = objArr;
-                    L.b(i2, fi6.M0(i, null), new gp0(gw1Var2, j, (byte) 4), false);
+                    L.b(i2, hi6.M0(i, null), new gp0(gw1Var2, j, (byte) 4), false);
                     str = null;
                 } else {
                     objArr2 = objArr;
                     str = null;
                 }
-                L.b(R.drawable.msg_copy, fi6.M0(2131746320, str), new un1(gw1Var2, g3aVar, str6, (byte) 2), false);
+                L.b(R.drawable.msg_copy, hi6.M0(2131746320, str), new un1(gw1Var2, j3aVar, str6, (byte) 2), false);
                 if (bool.booleanValue()) {
-                    L.b(R.drawable.outline_gram_24, fi6.M0(2131752628, str), new qm1(gw1Var2, str6, (byte) 11), false);
+                    L.b(R.drawable.outline_gram_24, hi6.M0(2131752628, str), new qm1(gw1Var2, str6, (byte) 11), false);
                 }
                 L.k();
                 if (j != 0) {
                     spannableString = null;
-                    L.n(tLObject, fi6.M0(objArr2 != false ? 2131743101 : z7 ? 2131743115 : 2131743108, null), new gp0(gw1Var2, j, (byte) 5));
+                    L.n(tLObject, hi6.M0(objArr2 != false ? 2131743101 : z7 ? 2131743115 : 2131743108, null), new gp0(gw1Var2, j, (byte) 5));
                 } else {
                     spannableString = null;
-                    L.p(13, bm.M(200.0f), fi6.M0(2131747779, null));
+                    L.p(13, bm.M(200.0f), hi6.M0(2131747779, null));
                 }
-                g3aVar.e(L);
-                g3aVar.f(yd2Var, characterStyle, spannableString, false);
-                gw1Var2.showDialog(g3aVar);
+                j3aVar.e(L);
+                j3aVar.f(yd2Var, characterStyle, spannableString, false);
+                gw1Var2.showDialog(j3aVar);
                 break;
             case 2:
                 gw1 gw1Var3 = (gw1) this.b;
                 lr1 lr1Var = (lr1) this.d;
                 int[] iArr = (int[]) this.c;
                 yd2 yd2Var2 = (yd2) this.e;
-                xa7 xa7Var = (xa7) this.f;
+                ab7 ab7Var = (ab7) this.f;
                 TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
                 if (gw1Var3.Bc == lr1Var) {
                     iArr[0] = 0;
@@ -168,9 +168,9 @@ public final /* synthetic */ class xn1 implements jmc {
                                 richMessage = null;
                             }
                         }
-                        if (richMessage != null && (message = xa7Var.k) != null) {
+                        if (richMessage != null && (message = ab7Var.k) != null) {
                             message.rich_message = richMessage;
-                            xa7Var.n0(null);
+                            ab7Var.n0(null);
                             qv1 qv1Var = gw1Var3.wd;
                             if (qv1Var != null && yd2Var2 != null) {
                                 qv1Var.e(yd2Var2, true, false, true);
@@ -183,14 +183,14 @@ public final /* synthetic */ class xn1 implements jmc {
             case 3:
                 c cVar = (c) this.b;
                 kp1 kp1Var = (kp1) this.d;
-                t85 t85Var = (t85) this.c;
-                w85 w85Var = (w85) this.e;
+                v85 v85Var = (v85) this.c;
+                y85 y85Var = (y85) this.e;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.f;
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TL_update.TL_updateSentWalletTransaction G = c.G(updates);
                 if (updates != null) {
-                    Utilities.d.b(new pi4(cVar, updates, b));
+                    Utilities.d.b(new ri4(cVar, updates, b));
                 }
                 if (G != null) {
                     String str7 = G.msg_hash;
@@ -198,8 +198,8 @@ public final /* synthetic */ class xn1 implements jmc {
                         c.S("disable backup: transfer is sent, msg_hash=" + G.msg_hash + ", gasless=" + G.gasless);
                         a aVar = new a(cVar);
                         aVar.a = G.msg_hash;
-                        aVar.c = t85Var.c;
-                        aVar.b = w85Var;
+                        aVar.c = v85Var.c;
+                        aVar.b = y85Var;
                         if (G.transaction != null) {
                             aVar.a();
                         } else {
@@ -218,8 +218,8 @@ public final /* synthetic */ class xn1 implements jmc {
             case 4:
                 c cVar2 = (c) this.b;
                 TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) this.d;
-                nga ngaVar = (nga) this.c;
-                xa7 xa7Var2 = (xa7) this.e;
+                qga qgaVar = (qga) this.c;
+                ab7 ab7Var2 = (ab7) this.e;
                 kp1 kp1Var2 = (kp1) this.f;
                 TLRPC.Updates updates2 = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
@@ -228,9 +228,9 @@ public final /* synthetic */ class xn1 implements jmc {
                     String str8 = G2.msg_hash;
                     if (!TextUtils.isEmpty(str8) && c.y0(str8) != null) {
                         z2 = true;
-                        ngaVar.k(xa7Var2, updates2, !z2 || (wallettransaction2.pending && !wallettransaction2.failed && !TextUtils.isEmpty(wallettransaction2.id)));
+                        qgaVar.k(ab7Var2, updates2, !z2 || (wallettransaction2.pending && !wallettransaction2.failed && !TextUtils.isEmpty(wallettransaction2.id)));
                         if (updates2 != null) {
-                            Utilities.d.b(new pi4(cVar2, updates2, b));
+                            Utilities.d.b(new ri4(cVar2, updates2, b));
                         }
                         if (!z2) {
                             c.S("transfer is sent, msg_hash=" + G2.msg_hash + ", gasless=" + G2.gasless);
@@ -251,28 +251,28 @@ public final /* synthetic */ class xn1 implements jmc {
                     }
                 }
                 z2 = false;
-                ngaVar.k(xa7Var2, updates2, !z2 || (wallettransaction2.pending && !wallettransaction2.failed && !TextUtils.isEmpty(wallettransaction2.id)));
+                qgaVar.k(ab7Var2, updates2, !z2 || (wallettransaction2.pending && !wallettransaction2.failed && !TextUtils.isEmpty(wallettransaction2.id)));
                 if (updates2 != null) {
                 }
                 if (!z2) {
                 }
                 break;
             case 5:
-                cb5 cb5Var = (cb5) this.b;
+                eb5 eb5Var = (eb5) this.b;
                 rd rdVar = (rd) this.d;
                 TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.c;
                 String str9 = (String) this.e;
                 byte[] bArr = (byte[]) this.f;
-                w85 w85Var2 = (w85) obj;
+                y85 y85Var2 = (y85) obj;
                 String str10 = (String) obj2;
-                cb5Var.getClass();
+                eb5Var.getClass();
                 if (str10 == null) {
-                    if (w85Var2 != null) {
-                        w85 b3 = w85Var2.b();
-                        j85 j85Var = new j85(b3, rdVar, b2);
+                    if (y85Var2 != null) {
+                        y85 b3 = y85Var2.b();
+                        l85 l85Var = new l85(b3, rdVar, b2);
                         TL_wallet.tonConnectGetNextEventId tonconnectgetnexteventid = new TL_wallet.tonConnectGetNextEventId();
                         tonconnectgetnexteventid.session_id = tonconnectsession.id;
-                        cb5Var.f.sendRequestTyped(tonconnectgetnexteventid, new tc(r10 ? (byte) 1 : (byte) 0), new ca5(cb5Var, j85Var, b3, tonconnectsession, str9, bArr));
+                        eb5Var.f.sendRequestTyped(tonconnectgetnexteventid, new tc(r10 ? (byte) 1 : (byte) 0), new ea5(eb5Var, l85Var, b3, tonconnectsession, str9, bArr));
                         break;
                     } else {
                         str10 = "Recovery phrase is unavailable";
@@ -281,10 +281,10 @@ public final /* synthetic */ class xn1 implements jmc {
                 rdVar.a(str10);
                 break;
             case 6:
-                cb5 cb5Var2 = (cb5) this.b;
-                qmc qmcVar = (qmc) this.d;
-                ya5 ya5Var = (ya5) this.c;
-                w85 w85Var3 = (w85) this.e;
+                eb5 eb5Var2 = (eb5) this.b;
+                xmc xmcVar = (xmc) this.d;
+                ab5 ab5Var = (ab5) this.c;
+                y85 y85Var3 = (y85) this.e;
                 TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) this.f;
                 TLRPC.Updates updates3 = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
@@ -298,45 +298,45 @@ public final /* synthetic */ class xn1 implements jmc {
                         i7++;
                         z3 |= update instanceof TL_update.TL_updateSentWalletTransaction;
                     }
-                    Utilities.d.b(new pi4(cb5Var2, updates3, (byte) 22));
+                    Utilities.d.b(new ri4(eb5Var2, updates3, (byte) 22));
                 } else {
                     z3 = false;
                 }
                 if (tL_error3 != null && "WALLET_KEY_MISMATCH".equals(tL_error3.text)) {
-                    cb5Var2.b.M();
+                    eb5Var2.b.M();
                 }
                 if (tL_error3 == null) {
                     if (z3) {
                         i5 = -1;
                         str4 = Base64.encodeToString(sendtransfer.data_normal, 2);
                         z4 = null;
-                        cb5Var2.y(ya5Var, w85Var3, str4, i5, z4, qmcVar);
+                        eb5Var2.y(ab5Var, y85Var3, str4, i5, z4, xmcVar);
                         break;
                     }
-                    qmcVar.a(cb5.z(tL_error3, "sendTransfer"));
+                    xmcVar.a(eb5.z(tL_error3, "sendTransfer"));
                     break;
                 } else {
                     int i8 = tL_error3.code;
                     if (i8 >= 0 && i8 < 500) {
-                        z4 = cb5.z(tL_error3, "sendTransfer");
+                        z4 = eb5.z(tL_error3, "sendTransfer");
                         str4 = null;
-                        cb5Var2.y(ya5Var, w85Var3, str4, i5, z4, qmcVar);
+                        eb5Var2.y(ab5Var, y85Var3, str4, i5, z4, xmcVar);
                     }
-                    qmcVar.a(cb5.z(tL_error3, "sendTransfer"));
+                    xmcVar.a(eb5.z(tL_error3, "sendTransfer"));
                 }
                 break;
             case 7:
-                yt7 yt7Var = (yt7) this.b;
+                bu7 bu7Var = (bu7) this.b;
                 hu1 hu1Var = (hu1) this.d;
-                dd6 dd6Var = (dd6) this.c;
+                fd6 fd6Var = (fd6) this.c;
                 String str11 = (String) this.e;
                 CharacterStyle characterStyle2 = (CharacterStyle) this.f;
                 TLObject tLObject2 = (TLObject) obj;
                 Boolean bool2 = (Boolean) obj2;
-                yt7Var.getClass();
+                bu7Var.getClass();
                 hu1Var.c(false);
-                jt7 jt7Var = yt7Var.a;
-                if (jt7Var.getParentActivity() != null) {
+                mt7 mt7Var = bu7Var.a;
+                if (mt7Var.getParentActivity() != null) {
                     if (tLObject2 instanceof TLRPC.User) {
                         j2 = ((TLRPC.User) tLObject2).id;
                         z5 = false;
@@ -351,8 +351,8 @@ public final /* synthetic */ class xn1 implements jmc {
                         z6 = false;
                         j2 = 0;
                     }
-                    q06 L2 = q06.L(jt7Var, dd6Var);
-                    g3a e = yt7Var.e(L2);
+                    s06 L2 = s06.L(mt7Var, fd6Var);
+                    j3a e = bu7Var.e(L2);
                     if (j2 != 0) {
                         if (z5) {
                             i3 = 2131743116;
@@ -361,38 +361,38 @@ public final /* synthetic */ class xn1 implements jmc {
                             i3 = 2131745235;
                             i4 = R.drawable.msg_discussion;
                         }
-                        L2.b(i4, fi6.M0(i3, null), new wt7(yt7Var, j2, r10 ? (byte) 1 : (byte) 0), false);
+                        L2.b(i4, hi6.M0(i3, null), new zt7(bu7Var, j2, r10 ? (byte) 1 : (byte) 0), false);
                     }
-                    L2.b(R.drawable.msg_copy, fi6.M0(2131746320, null), new vt7(yt7Var, e, str11, (byte) 1), false);
+                    L2.b(R.drawable.msg_copy, hi6.M0(2131746320, null), new yt7(bu7Var, e, str11, (byte) 1), false);
                     if (bool2.booleanValue()) {
-                        L2.b(R.drawable.outline_gram_24, fi6.M0(2131752628, null), new tt7(yt7Var, str11, (byte) 6), false);
+                        L2.b(R.drawable.outline_gram_24, hi6.M0(2131752628, null), new wt7(bu7Var, str11, (byte) 6), false);
                     }
                     L2.k();
                     if (j2 != 0) {
-                        L2.n(tLObject2, fi6.M0(z6 ? 2131743101 : z5 ? 2131743115 : 2131743108, null), new wt7(yt7Var, j2, (byte) 1));
+                        L2.n(tLObject2, hi6.M0(z6 ? 2131743101 : z5 ? 2131743115 : 2131743108, null), new zt7(bu7Var, j2, (byte) 1));
                     } else {
-                        L2.p(13, bm.M(200.0f), fi6.M0(2131747779, null));
+                        L2.p(13, bm.M(200.0f), hi6.M0(2131747779, null));
                     }
-                    yt7Var.h(e, L2, dd6Var, characterStyle2, null);
+                    bu7Var.h(e, L2, fd6Var, characterStyle2, null);
                     break;
                 }
                 break;
             default:
-                yt7 yt7Var2 = (yt7) this.b;
+                bu7 bu7Var2 = (bu7) this.b;
                 boolean[] zArr2 = (boolean[]) this.d;
                 hu1 hu1Var2 = (hu1) this.c;
                 TLRPC.User[] userArr2 = (TLRPC.User[]) this.e;
-                ufa ufaVar2 = (ufa) this.f;
+                xfa xfaVar2 = (xfa) this.f;
                 TL_wallet.walletUserAddress walletuseraddress2 = (TL_wallet.walletUserAddress) obj;
                 if (!zArr2[0]) {
                     if (hu1Var2 != null) {
                         hu1Var2.c(false);
                     }
                     if (walletuseraddress2 != null && walletuseraddress2.user_id != 0) {
-                        user = yt7Var2.a().X1(Long.valueOf(walletuseraddress2.user_id));
+                        user = bu7Var2.a().X1(Long.valueOf(walletuseraddress2.user_id));
                     }
                     userArr2[0] = user;
-                    ufaVar2.run();
+                    xfaVar2.run();
                     break;
                 }
                 break;

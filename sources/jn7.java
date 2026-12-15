@@ -1,27 +1,43 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jn7 extends c4 {
-    public static final Parcelable.Creator<jn7> CREATOR = new igd((byte) 5);
-    public final int a;
-    public final boolean b;
+public final class jn7 extends FutureTask {
+    public final /* synthetic */ ly a;
 
-    public jn7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jn7(ly lyVar, in7 in7Var) {
+        super(in7Var);
+        this.a = lyVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        c9f.s(parcel, r);
+    @Override // java.util.concurrent.FutureTask
+    public final void done() {
+        ly lyVar = this.a;
+        AtomicBoolean atomicBoolean = lyVar.d;
+        try {
+            Object obj = get();
+            if (atomicBoolean.get()) {
+                return;
+            }
+            lyVar.b(obj);
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (atomicBoolean.get()) {
+                return;
+            }
+            lyVar.b(null);
+        } catch (ExecutionException e2) {
+            nfc.h("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            nfc.h("An error occurred while executing doInBackground()", th);
+        }
     }
 }

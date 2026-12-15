@@ -9,7 +9,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class d {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -42,8 +42,8 @@ public final class d {
             by1Var.invalidate();
         }
         chatActivityEnterView.x2(chatActivityEnterView.i7);
-        xp3 xp3Var = chatActivityEnterView.j1;
-        boolean z = xp3Var != null && xp3Var.q();
+        zp3 zp3Var = chatActivityEnterView.j1;
+        boolean z = zp3Var != null && zp3Var.q();
         az1 az1Var = chatActivityEnterView.F0;
         Editable text = az1Var == null ? null : az1Var.getText();
         az1 az1Var2 = chatActivityEnterView.F0;
@@ -52,9 +52,9 @@ public final class d {
         gw1 gw1Var = chatActivityEnterView.E3;
         if (gw1Var != null) {
             gw1Var.ed();
-            uob uobVar = gw1Var.s1;
-            if (uobVar != null) {
-                uobVar.e();
+            bpb bpbVar = gw1Var.s1;
+            if (bpbVar != null) {
+                bpbVar.e();
             }
         }
     }
@@ -63,7 +63,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         by1 by1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = vxb.Fl;
+        int i2 = cyb.Fl;
         int i3 = ChatActivityEnterView.U7;
         int I0 = chatActivityEnterView.I0(i2);
         if (f <= 0.004f) {
@@ -115,9 +115,9 @@ public final class d {
             chatActivityEnterView.c2((chatActivityEnterView.F0.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         }
         chatActivityEnterView.v2();
-        jyb jybVar = chatActivityEnterView.e2;
-        if (jybVar != null) {
-            jybVar.invalidate();
+        qyb qybVar = chatActivityEnterView.e2;
+        if (qybVar != null) {
+            qybVar.invalidate();
         }
         dy1 dy1Var = chatActivityEnterView.g2;
         if (dy1Var != null) {

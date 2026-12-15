@@ -6,7 +6,7 @@ import android.view.View;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class bs implements View.OnClickListener {
     public final View a;
@@ -36,7 +36,7 @@ public final class bs implements View.OnClickListener {
                     } else {
                         str = " with id '" + view2.getContext().getResources().getResourceEntryName(id) + "'";
                     }
-                    StringBuilder p = zs8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
+                    StringBuilder p = ct8.p("Could not find method ", str2, "(View) in a parent or ancestor Context for android:onClick attribute defined on view ");
                     p.append(view2.getClass());
                     p.append(str);
                     throw new IllegalStateException(p.toString());
@@ -56,9 +56,9 @@ public final class bs implements View.OnClickListener {
         try {
             method2.invoke(this.d, view);
         } catch (IllegalAccessException e) {
-            tu3.f("Could not execute non-public method for android:onClick", e);
+            vu3.f("Could not execute non-public method for android:onClick", e);
         } catch (InvocationTargetException e2) {
-            tu3.f("Could not execute method for android:onClick", e2);
+            vu3.f("Could not execute method for android:onClick", e2);
         }
     }
 }

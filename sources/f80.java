@@ -14,9 +14,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class f80 extends e implements kv7 {
+public final class f80 extends e implements nv7 {
     public e80 a;
     public e80 b;
     public e80 c;
@@ -25,7 +25,7 @@ public final class f80 extends e implements kv7 {
     public LinearLayout f;
     public final ArrayList h;
     public int n;
-    public g7a r;
+    public j7a r;
 
     public f80() {
         super(null);
@@ -85,7 +85,7 @@ public final class f80 extends e implements kv7 {
                 e80 e80Var = new e80(getParentActivity(), null);
                 e80Var.d = true;
                 e80Var.e = i;
-                e80Var.c(fi6.a0("AutoDeleteAfterShort", null, 2131753858, fi6.c0(i * 60)), false, true);
+                e80Var.c(hi6.a0("AutoDeleteAfterShort", null, 2131753858, hi6.c0(i * 60)), false, true);
                 arrayList.add(size, e80Var);
                 this.f.addView(e80Var, size);
                 d0();
@@ -118,66 +118,66 @@ public final class f80 extends e implements kv7 {
         if (!z || (i = ((e80) view).e) <= 0) {
             return;
         }
-        o40.w(fi6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753843, fi6.c0(i * 60)), m41.b0(this), R.raw.fire_on, 36);
+        o40.w(hi6.a0("AutoDeleteGlobalTimerEnabled", null, 2131753843, hi6.c0(i * 60)), m41.b0(this), R.raw.fire_on, 36);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(fi6.M0(2131753836, null));
+        this.simpleActionBar.setTitle(hi6.M0(2131753836, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 5));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
         u1 u1Var = new u1(getParentActivity(), (byte) 9);
-        g7a g7aVar = new g7a(getParentActivity(), u1Var, this.resourceProvider, true);
-        this.r = g7aVar;
-        g7aVar.setDrawBackground(true);
+        j7a j7aVar = new j7a(getParentActivity(), u1Var, this.resourceProvider, true);
+        this.r = j7aVar;
+        j7aVar.setDrawBackground(true);
         this.r.setOverScrollMode(0);
         u1Var.setOrientation(1);
         this.r.addView(u1Var);
         frameLayout.addView(this.r);
         FrameLayout frameLayout2 = new FrameLayout(context);
-        ucb ucbVar = new ucb(context, this.currentAccount);
-        ucbVar.setStickerNum(10);
-        frameLayout2.addView(ucbVar, x2f.e(ov7.N1, ov7.N1, 17));
+        xcb xcbVar = new xcb(context, this.currentAccount);
+        xcbVar.setStickerNum(10);
+        frameLayout2.addView(xcbVar, h3f.e(rv7.N1, rv7.N1, 17));
         frameLayout2.setTag(-33024);
-        u1Var.addView(frameLayout2, x2f.o(-1, ov7.z2));
+        u1Var.addView(frameLayout2, h3f.o(-1, rv7.z2));
         LinearLayout linearLayout = new LinearLayout(getParentActivity());
         this.f = linearLayout;
         linearLayout.setOrientation(1);
-        xyb.h(vxb.X5, null, this.f);
-        u1Var.addView(this.f, x2f.o(-1, -2));
-        tl5 tl5Var = new tl5(getParentActivity());
-        tl5Var.setText(fi6.M0(2131748305, null));
-        this.f.addView(tl5Var);
+        ezb.h(cyb.X5, null, this.f);
+        u1Var.addView(this.f, h3f.o(-1, -2));
+        vl5 vl5Var = new vl5(getParentActivity());
+        vl5Var.setText(hi6.M0(2131748305, null));
+        this.f.addView(vl5Var);
         e80 e80Var = new e80(getParentActivity(), null);
         this.a = e80Var;
-        e80Var.c(fi6.M0(2131744995, null), false, true);
+        e80Var.c(hi6.M0(2131744995, null), false, true);
         e80 e80Var2 = this.a;
         e80Var2.e = 0;
         this.f.addView(e80Var2);
         e80 e80Var3 = new e80(getParentActivity(), null);
         this.b = e80Var3;
-        e80Var3.c(fi6.M0(2131753861, null), false, true);
+        e80Var3.c(hi6.M0(2131753861, null), false, true);
         e80 e80Var4 = this.b;
         e80Var4.e = 1440;
         this.f.addView(e80Var4);
         e80 e80Var5 = new e80(getParentActivity(), null);
         this.c = e80Var5;
-        e80Var5.c(fi6.M0(2131753859, null), false, true);
+        e80Var5.c(hi6.M0(2131753859, null), false, true);
         e80 e80Var6 = this.c;
         e80Var6.e = 10080;
         this.f.addView(e80Var6);
         e80 e80Var7 = new e80(getParentActivity(), null);
         this.d = e80Var7;
-        e80Var7.c(fi6.M0(2131753860, null), false, true);
+        e80Var7.c(hi6.M0(2131753860, null), false, true);
         e80 e80Var8 = this.d;
         e80Var8.e = 44640;
         this.f.addView(e80Var8);
         e80 e80Var9 = new e80(getParentActivity(), null);
         this.e = e80Var9;
-        e80Var9.c(fi6.M0(2131745168, null), false, false);
+        e80Var9.c(hi6.M0(2131745168, null), false, false);
         this.e.b.setVisibility(8);
         this.f.addView(this.e);
         e80 e80Var10 = this.a;
@@ -188,9 +188,9 @@ public final class f80 extends e implements kv7 {
         arrayList.add(this.d);
         arrayList.add(this.e);
         d0();
-        fvb fvbVar = new fvb(12, this.resourceProvider, context);
-        fvbVar.setText(bm.Q2(fi6.M0(2131749274, null), -1, 0, new p1(this, (byte) 6), null));
-        u1Var.addView(fvbVar, x2f.o(-1, -2));
+        mvb mvbVar = new mvb(12, this.resourceProvider, context);
+        mvbVar.setText(bm.Q2(hi6.M0(2131749274, null), -1, 0, new p1(this, (byte) 6), null));
+        u1Var.addView(mvbVar, h3f.o(-1, -2));
         b0(this.n, false);
         return this.fragmentView;
     }
@@ -203,17 +203,17 @@ public final class f80 extends e implements kv7 {
                 return;
             }
             View view = (View) arrayList.get(i);
-            int i2 = vxb.X5;
-            int v0 = vxb.v0(null, i2, false);
-            int i3 = vxb.c6;
-            xyb.R(view, vxb.d0(v0, vxb.v0(null, i3, false)), xyb.M(i2), xyb.M(i3), null);
+            int i2 = cyb.X5;
+            int v0 = cyb.v0(null, i2, false);
+            int i3 = cyb.c6;
+            ezb.R(view, cyb.d0(v0, cyb.v0(null, i3, false)), ezb.M(i2), ezb.M(i3), null);
             ((e80) arrayList.get(i)).setOnClickListener(new k1(this, (byte) 14));
             i++;
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final g7a getScrollViewForSimpleGlass() {
+    public final j7a getScrollViewForSimpleGlass() {
         return this.r;
     }
 
@@ -230,14 +230,14 @@ public final class f80 extends e implements kv7 {
             this.n = 0;
         }
         getUserConfig().s();
-        getNotificationCenter().b(this, ov7.x5);
+        getNotificationCenter().b(this, rv7.x5);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        getNotificationCenter().n(this, ov7.x5);
+        getNotificationCenter().n(this, rv7.x5);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -256,7 +256,7 @@ public final class f80 extends e implements kv7 {
                     tL_messages_setDefaultHistoryTTL.period = ((e80) arrayList.get(i)).e * 60;
                     getConnectionsManager().sendRequest(tL_messages_setDefaultHistoryTTL, new d80());
                     getUserConfig().q0 = this.n;
-                    ov7.f(this.currentAccount).k(ov7.x5, new Object[0]);
+                    rv7.f(this.currentAccount).k(rv7.x5, new Object[0]);
                     return;
                 }
                 return;
@@ -270,7 +270,7 @@ public final class f80 extends e implements kv7 {
         return true;
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 }

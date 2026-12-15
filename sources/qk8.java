@@ -1,24 +1,33 @@
 // default package
 
-import android.media.MediaFormat;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qk8 implements uoc {
-    public final /* synthetic */ PhotoViewer a;
+public final class qk8 extends mqc {
+    public final /* synthetic */ PhotoViewer i0;
 
-    public qk8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qk8(PhotoViewer photoViewer, Context context, vi8 vi8Var) {
+        super(context, vi8Var);
+        this.i0 = photoViewer;
     }
 
-    @Override // uoc
-    public final void b(long j, long j2, fs4 fs4Var, MediaFormat mediaFormat) {
-        mpc mpcVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.I4 || (mpcVar = photoViewer.G2) == null) {
-            return;
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.f9;
+        this.i0.R2();
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.f9;
+            this.i0.R2();
         }
-        bm.f3(new p48(this, mpcVar, (byte) 27));
     }
 }

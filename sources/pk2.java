@@ -4,9 +4,9 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pk2 implements dsc {
+public final class pk2 implements lsc {
     public final /* synthetic */ byte a;
     public int b;
     public final /* synthetic */ View c;
@@ -16,23 +16,23 @@ public final class pk2 implements dsc {
         this.c = view;
     }
 
-    @Override // dsc
+    @Override // lsc
     public final void a(int i) {
         switch (this.a) {
             case 0:
                 break;
             default:
-                y09 y09Var = (y09) this.c;
-                ProfileActivity profileActivity = y09Var.n;
+                b19 b19Var = (b19) this.c;
+                ProfileActivity profileActivity = b19Var.n;
                 int k = profileActivity.o0.E0.k(i);
-                y09Var.a(this.b != k);
+                b19Var.a(this.b != k);
                 this.b = k;
                 if (profileActivity.r0 != null) {
                     if (!profileActivity.T0.y()) {
-                        y09Var.c();
+                        b19Var.c();
                         break;
                     } else {
-                        bm.g3(new dl8(y09Var, (byte) 24), 500L);
+                        bm.g3(new gl8(b19Var, (byte) 24), 500L);
                         break;
                     }
                 }
@@ -40,26 +40,26 @@ public final class pk2 implements dsc {
         }
     }
 
-    @Override // dsc
+    @Override // lsc
     public final void b(float f, int i, int i2) {
-        j45 j45Var;
+        l45 l45Var;
         byte b = this.a;
         View view = this.c;
         switch (b) {
             case 0:
-                if (i == ((h29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
+                if (i == ((k29) view).getCurrentItem() && f == 0.0f && this.b == 1) {
                     d();
                     break;
                 }
                 break;
             default:
-                j45Var = ((e) ((y09) view).n).glassEngine;
-                j45Var.g();
+                l45Var = ((e) ((b19) view).n).glassEngine;
+                l45Var.g();
                 break;
         }
     }
 
-    @Override // dsc
+    @Override // lsc
     public final void c(int i) {
         switch (this.a) {
             case 0:
@@ -72,12 +72,12 @@ public final class pk2 implements dsc {
     }
 
     public final void d() {
-        h29 h29Var = (h29) this.c;
-        if (h29Var.x0 != null) {
-            int currentItem = h29Var.getCurrentItem();
-            int k = h29Var.x0.k(currentItem) + h29Var.x0.j();
+        k29 k29Var = (k29) this.c;
+        if (k29Var.x0 != null) {
+            int currentItem = k29Var.getCurrentItem();
+            int k = k29Var.x0.k(currentItem) + k29Var.x0.j();
             if (currentItem != k) {
-                h29Var.x(k, false);
+                k29Var.x(k, false);
             }
         }
     }

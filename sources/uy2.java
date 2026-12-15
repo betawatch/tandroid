@@ -5,31 +5,31 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uy2 implements sz7, fd9 {
+public final /* synthetic */ class uy2 implements vz7, id9 {
     public final /* synthetic */ iz2 a;
 
     public /* synthetic */ uy2(iz2 iz2Var) {
         this.a = iz2Var;
     }
 
-    @Override // fd9
-    public final void m(View view, ud9 ud9Var, boolean z, boolean z2) {
-        if (ud9Var != null) {
+    @Override // id9
+    public final void m(View view, xd9 xd9Var, boolean z, boolean z2) {
+        if (xd9Var != null) {
             iz2 iz2Var = this.a;
             z73 reactionsWindow = iz2Var.P.getReactionsWindow();
-            boolean contains = iz2Var.o.contains(ud9Var.f);
+            boolean contains = iz2Var.o.contains(xd9Var.f);
             ArrayList arrayList = iz2Var.o;
             if (!contains) {
-                arrayList.add(ud9Var.f);
+                arrayList.add(xd9Var.f);
                 if (iz2Var.o.size() > 7) {
                     iz2Var.o.remove(0);
                 }
             } else if (arrayList.size() <= 1) {
                 return;
             } else {
-                iz2Var.o.remove(ud9Var.f);
+                iz2Var.o.remove(xd9Var.f);
             }
             iz2Var.P.setSelectedEmojis(iz2Var.o);
             if (reactionsWindow != null) {
@@ -44,32 +44,32 @@ public final /* synthetic */ class uy2 implements sz7, fd9 {
         }
     }
 
-    @Override // fd9
+    @Override // id9
     public final boolean n() {
         return true;
     }
 
-    @Override // fd9
+    @Override // id9
     public final boolean o() {
         return false;
     }
 
-    @Override // sz7
-    public final edd r1(View view, edd eddVar) {
-        this.a.q = bm.I0(eddVar, false);
-        return eddVar;
+    @Override // vz7
+    public final ndd r1(View view, ndd nddVar) {
+        this.a.q = bm.I0(nddVar, false);
+        return nddVar;
     }
 
-    @Override // fd9
-    public final boolean x() {
+    @Override // id9
+    public final boolean y() {
         return false;
     }
 
-    @Override // fd9
-    public final void v() {
+    @Override // id9
+    public final void u() {
     }
 
-    @Override // fd9
+    @Override // id9
     public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

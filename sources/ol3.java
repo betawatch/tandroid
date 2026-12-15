@@ -1,78 +1,81 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ol3 extends AnimatorListenerAdapter {
+public final class ol3 extends ScrollView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ nm3 c;
 
-    public /* synthetic */ ol3(nm3 nm3Var, float f, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ol3(Context context, byte b) {
+        super(context);
         this.a = b;
-        this.c = nm3Var;
-        this.b = f;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = 0;
-        nm3 nm3Var = this.c;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                nm3Var.x3 = null;
-                nm3Var.P = false;
-                nm3Var.R = true;
-                nm3Var.S = true;
-                nm3Var.fragmentView.invalidate();
-                nm3Var.A3 = -(bm.M((nm3Var.L ? 81 : 0) + 48) - f);
-                nm3Var.f0[0].setTranslationY(0.0f);
-                while (true) {
-                    mm3[] mm3VarArr = nm3Var.f0;
-                    if (i >= mm3VarArr.length) {
-                        nm3Var.fragmentView.requestLayout();
-                        am3 am3Var = nm3Var.Y;
-                        if (am3Var != null && nm3Var.b.f) {
-                            am3Var.r.requestFocus();
-                            bm.H3(nm3Var.Y.r);
-                            break;
-                        }
-                    } else {
-                        mm3 mm3Var = mm3VarArr[i];
-                        if (mm3Var != null) {
-                            mm3Var.a.requestLayout();
-                        }
-                        i++;
-                    }
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 4:
+                if (motionEvent.getActionMasked() == 0 && getParent() != null && (canScrollVertically(1) || canScrollVertically(-1))) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                break;
+                return super.dispatchTouchEvent(motionEvent);
             default:
-                super.onAnimationEnd(animator);
-                nm3Var.x3 = null;
-                nm3Var.Q = 0;
-                nm3Var.P = true;
-                nm3Var.A3 = bm.M((nm3Var.L ? 81 : 0) + 48) - f;
-                nm3Var.f0[0].setTranslationY(0.0f);
-                int i2 = 0;
-                while (true) {
-                    mm3[] mm3VarArr2 = nm3Var.f0;
-                    if (i2 >= mm3VarArr2.length) {
-                        nm3Var.F0.l(false, 1.0f);
-                        nm3Var.fragmentView.requestLayout();
-                        break;
-                    } else {
-                        mm3 mm3Var2 = mm3VarArr2[i2];
-                        if (mm3Var2 != null) {
-                            mm3Var2.a.requestLayout();
-                        }
-                        i2++;
-                    }
-                }
+                return super.dispatchTouchEvent(motionEvent);
         }
+    }
+
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) Math.min(View.MeasureSpec.getSize(i2), Math.min(bm.q.y * 0.35f, bm.M(400.0f))), View.MeasureSpec.getMode(i2)));
+                break;
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(320.0f)), TLObject.FLAG_31));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), bm.M(360.0f)), TLObject.FLAG_31));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 4:
+            case 5:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 6:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(260.0f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup
+    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
+        switch (this.a) {
+            case 5:
+                return false;
+            default:
+                return super.onRequestFocusInDescendants(i, rect);
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.a) {
+            case 5:
+                rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
+                rect.top = bm.M(20.0f) + rect.top;
+                rect.bottom = bm.M(50.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
     }
 }

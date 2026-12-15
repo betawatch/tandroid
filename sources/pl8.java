@@ -1,76 +1,85 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.widget.ImageView;
-import org.telegram.ui.PhotoViewer;
+import android.widget.FrameLayout;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pl8 extends ImageView {
-    public static final /* synthetic */ int r = 0;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public mpc e;
-    public final f73 f;
-    public ValueAnimator h;
-    public final /* synthetic */ PhotoViewer n;
+public final class pl8 extends axb {
+    public boolean a;
+    public float b;
+    public NestedScrollView c;
+    public FrameLayout d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pl8(Context context, PhotoViewer photoViewer) {
+    public pl8(Context context) {
         super(context);
-        this.n = photoViewer;
-        this.a = 0;
-        this.b = false;
-        this.c = false;
-        this.d = false;
-        this.f = f73.i;
-        setAlpha(0.0f);
+        this.a = false;
+        this.b = 1.0f;
     }
 
-    public final void a() {
-        PhotoViewer photoViewer = this.n;
-        mpc mpcVar = photoViewer.G2;
-        if (mpcVar == null || mpcVar.U() == -9223372036854775807L) {
-            ValueAnimator valueAnimator = this.h;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
+    public final void b(int i, boolean z) {
+        super.setVisibility(i);
+        if (this.a && z) {
+            this.c.setVisibility(i);
+        }
+    }
+
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.a ? this.b : super.getAlpha();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.d == null || getParent() != this.d) {
             return;
         }
-        long max = Math.max(0L, photoViewer.G2.U() - photoViewer.G2.S());
-        float max2 = 1.0f - Math.max(Math.min(max / 250.0f, 1.0f), 0.0f);
-        if (max2 <= 0.0f) {
-            ValueAnimator valueAnimator2 = this.h;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.h = null;
-            }
-            setAlpha(0.0f);
-            return;
+        this.a = true;
+        this.c.setVisibility(getVisibility());
+        this.c.setAlpha(this.b);
+        super.setAlpha(1.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.a) {
+            this.a = false;
+            this.c.setVisibility(8);
+            super.setAlpha(this.b);
         }
-        boolean c0 = photoViewer.G2.c0();
-        ValueAnimator valueAnimator3 = this.h;
-        if (!c0) {
-            if (valueAnimator3 != null) {
-                valueAnimator3.cancel();
-                this.h = null;
-            }
-            setAlpha(max2);
-            return;
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.b = f;
+        if (this.a) {
+            this.c.setAlpha(f);
+        } else {
+            super.setAlpha(f);
         }
-        if (valueAnimator3 == null) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(max2, 1.0f);
-            this.h = ofFloat;
-            ofFloat.addUpdateListener(new qf6(this, (byte) 18));
-            this.h.setDuration(max);
-            this.h.setInterpolator(this.f);
-            this.h.start();
-            setAlpha(max2);
+    }
+
+    public void setContainer(FrameLayout frameLayout) {
+        this.d = frameLayout;
+    }
+
+    public void setScrollView(NestedScrollView nestedScrollView) {
+        this.c = nestedScrollView;
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        if (this.a) {
+            this.c.invalidate();
         }
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        b(i, true);
     }
 }

@@ -1,45 +1,50 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h89 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ qmc c;
-    public final /* synthetic */ e d;
+public final class h89 implements nv7 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final int c;
+    public final l85 d;
+    public boolean e;
+    public boolean f;
+    public boolean h;
 
-    public /* synthetic */ h89(String str, qmc qmcVar, e eVar) {
-        this.b = str;
-        this.c = qmcVar;
-        this.d = eVar;
+    public h89(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, l85 l85Var) {
+        this.a = i;
+        this.b = document;
+        this.c = i2;
+        this.d = l85Var;
+        rv7.f(i).a(this, rv7.a2);
+        wf4.H(i);
+        if (!wf4.L(document, null, true, true).exists()) {
+            wf4.H(i).Z(document, tL_starGiftUnique, 3, 1);
+        }
+        a();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.d;
-        qmc qmcVar = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                j89.p(eVar, 0, new h89(str, qmcVar, eVar));
-                break;
-            default:
-                if (str == null) {
-                    m41.b0(eVar).N(fi6.M0(2131745501, null), fi6.M0(2131751064, null)).j();
-                    break;
-                } else {
-                    qmcVar.a(str);
-                    break;
-                }
+    public final void a() {
+        if (this.e || this.f) {
+            return;
+        }
+        wf4.H(this.a);
+        if (wf4.L(this.b, null, true, true).exists()) {
+            this.f = true;
+            rv7.f(this.a).n(this, rv7.a2);
+            wf4.H(this.a);
+            Utilities.e.b(new wz8((Object) this, (Object) wf4.L(this.b, null, true, true), (byte) 11));
         }
     }
 
-    public /* synthetic */ h89(e eVar, String str, qmc qmcVar) {
-        this.d = eVar;
-        this.b = str;
-        this.c = qmcVar;
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == rv7.a2) {
+            a();
+        }
     }
 }

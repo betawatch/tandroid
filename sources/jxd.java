@@ -1,23 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jxd extends c4 {
-    public static final Parcelable.Creator<jxd> CREATOR = new pvd((byte) 10);
-    public final int a;
+public final class jxd implements fz7 {
+    public static final jxd a = new jxd();
 
-    public jxd(int i) {
-        this.a = i;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.s(parcel, r);
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

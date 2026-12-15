@@ -1,48 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hs7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jt7 b;
-    public final /* synthetic */ int c;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public /* synthetic */ hs7(jt7 jt7Var, int i, byte b) {
-        this.a = b;
-        this.b = jt7Var;
-        this.c = i;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class hs7 extends fw5 {
+    public static final Pattern e = Pattern.compile(" *$");
+
+    @Override // fw5
+    public final rp6 b() {
+        this.d++;
+        rp6 rp6Var = (rp6) this.b.d;
+        if (rp6Var instanceof uub) {
+            uub uubVar = (uub) rp6Var;
+            if (uubVar.g.endsWith(" ")) {
+                String str = uubVar.g;
+                Matcher matcher = e.matcher(str);
+                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
+                if (end > 0) {
+                    uubVar.g = zu2.l(end, 0, str);
+                }
+                return end >= 2 ? new p54((byte) 1) : new p54((byte) 2);
+            }
+        }
+        return new p54((byte) 2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        et7 et7Var;
-        byte b = this.a;
-        int i = this.c;
-        jt7 jt7Var = this.b;
-        switch (b) {
-            case 0:
-                jt7Var.X1(i);
-                break;
-            case 1:
-                if (!jt7Var.h && (et7Var = jt7Var.b[i].g) != null) {
-                    et7Var.post(new hs7(jt7Var, i, (byte) 2));
-                    break;
-                }
-                break;
-            case 2:
-                jt7Var.C1(i);
-                break;
-            case 3:
-                jt7Var.E1(i);
-                jt7Var.C1(i);
-                jt7Var.X1(i);
-                break;
-            default:
-                jt7Var.E1(i);
-                jt7Var.C1(i);
-                jt7Var.f2();
-                jt7Var.c2(i, false);
-                break;
-        }
+    @Override // fw5
+    public final char c() {
+        return '\n';
     }
 }

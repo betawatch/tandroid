@@ -1,19 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class fxd implements cz7 {
-    public static final fxd a = new fxd();
+import android.os.Bundle;
+import android.os.Parcelable;
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class fxd {
+    public static final int[] a = new int[0];
+    public static final byte[] b = new byte[0];
+
+    public static Parcelable a(String str, Bundle bundle) {
+        ClassLoader classLoader = fxd.class.getClassLoader();
+        j7f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            return null;
+        }
+        bundle2.setClassLoader(classLoader);
+        return bundle2.getParcelable(str);
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(Bundle bundle, Bundle bundle2) {
+        if (bundle == null || bundle2 == null) {
+            return;
         }
-        throw null;
+        Parcelable a2 = a("MapOptions", bundle);
+        if (a2 != null) {
+            c(bundle2, "MapOptions", a2);
+        }
+        Parcelable a3 = a("StreetViewPanoramaOptions", bundle);
+        if (a3 != null) {
+            c(bundle2, "StreetViewPanoramaOptions", a3);
+        }
+        Parcelable a4 = a("camera", bundle);
+        if (a4 != null) {
+            c(bundle2, "camera", a4);
+        }
+        if (bundle.containsKey("position")) {
+            bundle2.putString("position", bundle.getString("position"));
+        }
+        if (bundle.containsKey("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT")) {
+            bundle2.putBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", bundle.getBoolean("com.google.android.wearable.compat.extra.LOWBIT_AMBIENT", false));
+        }
+    }
+
+    public static void c(Bundle bundle, String str, Parcelable parcelable) {
+        ClassLoader classLoader = fxd.class.getClassLoader();
+        j7f.h(classLoader);
+        bundle.setClassLoader(classLoader);
+        Bundle bundle2 = bundle.getBundle("map_state");
+        if (bundle2 == null) {
+            bundle2 = new Bundle();
+        }
+        bundle2.setClassLoader(classLoader);
+        bundle2.putParcelable(str, parcelable);
+        bundle.putBundle("map_state", bundle2);
     }
 }

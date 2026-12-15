@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class hx0 implements qmc {
+public final /* synthetic */ class hx0 implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ fy0 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class hx0 implements qmc {
         this.b = fy0Var;
     }
 
-    @Override // qmc
+    @Override // xmc
     public final void a(Object obj) {
         byte b = this.a;
         fy0 fy0Var = this.b;

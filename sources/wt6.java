@@ -1,93 +1,73 @@
 // default package
 
 import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wt6 implements Runnable {
-    public final /* synthetic */ MediaController a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ vu6 d;
-    public final /* synthetic */ File e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ long r;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ de c;
 
-    public /* synthetic */ wt6(MediaController mediaController, boolean z, boolean z2, vu6 vu6Var, File file, float f, long j, boolean z3, long j2) {
-        this.a = mediaController;
-        this.b = z;
-        this.c = z2;
-        this.d = vu6Var;
-        this.e = file;
-        this.f = f;
-        this.h = j;
-        this.n = z3;
-        this.r = j2;
+    public /* synthetic */ wt6(de deVar, boolean[] zArr, byte b) {
+        this.a = b;
+        this.c = deVar;
+        this.b = zArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        VideoEncodingService videoEncodingService;
-        char c;
-        MediaController mediaController = this.a;
-        boolean z = this.b;
-        boolean z2 = this.c;
-        vu6 vu6Var = this.d;
-        File file = this.e;
-        float f = this.f;
-        long j = this.h;
-        boolean z3 = this.n;
-        long j2 = this.r;
-        ConcurrentHashMap concurrentHashMap = MediaController.J1;
-        if (z || z2) {
-            boolean z4 = vu6Var.b.V;
-            synchronized (mediaController.b) {
-                vu6Var.b.V = false;
-            }
-            mediaController.c0.remove(vu6Var);
-            mediaController.a0.remove(vu6Var);
-            mediaController.e(z4 || z);
-            if (vu6Var.d && (videoEncodingService = VideoEncodingService.e) != null && videoEncodingService.b == vu6Var) {
-                vu6 vu6Var2 = MediaController.y().b0;
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                if (vu6Var2 != null) {
-                    videoEncodingService2.a(vu6Var2);
-                } else {
-                    videoEncodingService2.stopSelf();
+        byte b = this.a;
+        boolean[] zArr = this.b;
+        de deVar = this.c;
+        switch (b) {
+            case 0:
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                if (!zArr[0]) {
+                    deVar.show();
+                    break;
                 }
-            }
-            mediaController.x0();
+                break;
+            case 1:
+                ConcurrentHashMap concurrentHashMap2 = MediaController.K1;
+                if (!zArr[0]) {
+                    deVar.show();
+                    break;
+                }
+                break;
+            case 2:
+                ConcurrentHashMap concurrentHashMap3 = MediaController.K1;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return;
+                }
+            default:
+                ConcurrentHashMap concurrentHashMap4 = MediaController.K1;
+                try {
+                    if (deVar.isShowing()) {
+                        deVar.dismiss();
+                    } else {
+                        zArr[0] = true;
+                    }
+                    break;
+                } catch (Exception e2) {
+                    bg4.g(e2, true);
+                    return;
+                }
         }
-        if (z) {
-            ov7.f(vu6Var.c).k(ov7.e2, vu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
-            return;
-        }
-        if (z3) {
-            c = 1;
-            ov7.f(vu6Var.c).k(ov7.c2, vu6Var.a, file.toString(), Float.valueOf(f), Long.valueOf(j));
-        } else {
-            c = 1;
-        }
-        ov7 f2 = ov7.f(vu6Var.c);
-        int i = ov7.d2;
-        xa7 xa7Var = vu6Var.a;
-        String file2 = file.toString();
-        Long valueOf = Long.valueOf(j2);
-        Long valueOf2 = Long.valueOf(z2 ? file.length() : 0L);
-        Float valueOf3 = Float.valueOf(f);
-        Long valueOf4 = Long.valueOf(j);
-        Object[] objArr = new Object[6];
-        objArr[0] = xa7Var;
-        objArr[c] = file2;
-        objArr[2] = valueOf;
-        objArr[3] = valueOf2;
-        objArr[4] = valueOf3;
-        objArr[5] = valueOf4;
-        f2.k(i, objArr);
+    }
+
+    public /* synthetic */ wt6(boolean[] zArr, de deVar, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = deVar;
     }
 }

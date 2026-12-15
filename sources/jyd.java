@@ -1,19 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class jyd implements cz7 {
-    public static final jyd a = new jyd();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class jyd extends c4 {
+    public static final Parcelable.Creator<jyd> CREATOR = new zvd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public jyd(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

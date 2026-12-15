@@ -1,23 +1,30 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class yg6 {
-    public long a;
-    public ia3 b;
-    public long c;
-    public Uri d;
-    public Map e = ki9.h;
-    public long f;
-    public long g;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public yg6(long j, ia3 ia3Var, long j2) {
-        this.a = j;
-        this.b = ia3Var;
-        this.d = ia3Var.a;
-        this.c = j2;
+    public yg6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
+    }
+
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
+        }
+        return true;
     }
 }

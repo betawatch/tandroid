@@ -1,19 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class xyd implements cz7 {
-    public static final xyd a = new xyd();
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class xyd extends eyd {
+    public final /* synthetic */ fzd s;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xyd(fzd fzdVar) {
+        super((byte) 4);
+        this.s = fzdVar;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // eyd
+    public final oxd B() {
+        return new ryd(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Map.Entry)) {
+            return false;
         }
-        throw null;
+        Map.Entry entry = (Map.Entry) obj;
+        Object obj2 = this.s.get(entry.getKey());
+        return obj2 != null && obj2.equals(entry.getValue());
+    }
+
+    @Override // eyd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return chf.a(this.s.entrySet());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override // afd
+    public final bkc u() {
+        return A().listIterator(0);
     }
 }

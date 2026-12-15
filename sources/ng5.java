@@ -1,48 +1,6 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ng5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tg5 b;
-
-    public /* synthetic */ ng5(tg5 tg5Var, byte b) {
-        this.a = b;
-        this.b = tg5Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        boolean z;
-        byte b = this.a;
-        tg5 tg5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tg5Var.a0 = floatValue;
-                tg5Var.b0.setAlpha(floatValue);
-                tg5Var.a.invalidate();
-                break;
-            default:
-                pg5 pg5Var = tg5Var.a;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (floatValue2 < 0.5f) {
-                    z = false;
-                } else {
-                    floatValue2 -= 1.0f;
-                    z = true;
-                }
-                if (z && !tg5Var.I0) {
-                    tg5Var.x0.setAlpha(1.0f);
-                    tg5Var.I0 = true;
-                    pg5Var.d.a();
-                }
-                float f = floatValue2 * 180.0f;
-                tg5Var.x0.setRotationY(f);
-                pg5Var.d.setRotationY(f);
-                break;
-        }
-    }
+public interface ng5 {
 }

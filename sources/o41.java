@@ -7,21 +7,21 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class o41 extends Binder {
-    public final wu5 a;
+    public final yu5 a;
 
     public o41(List list) {
-        this.a = wu5.q(list);
+        this.a = yu5.q(list);
     }
 
-    public static wu5 a(IBinder iBinder) {
+    public static yu5 a(IBinder iBinder) {
         int readInt;
         if (iBinder instanceof o41) {
             return ((o41) iBinder).a;
         }
-        tu5 p = wu5.p();
+        vu5 p = yu5.p();
         int i = 0;
         int i2 = 1;
         while (i2 != 0) {
@@ -64,8 +64,8 @@ public final class o41 extends Binder {
         if (parcel2 == null) {
             return false;
         }
-        wu5 wu5Var = this.a;
-        int size = wu5Var.size();
+        yu5 yu5Var = this.a;
+        int size = yu5Var.size();
         int readInt = parcel.readInt();
         while (true) {
             if (readInt < size) {
@@ -74,7 +74,7 @@ public final class o41 extends Binder {
                     break;
                 }
                 parcel2.writeInt(1);
-                parcel2.writeBundle((Bundle) wu5Var.get(readInt));
+                parcel2.writeBundle((Bundle) yu5Var.get(readInt));
                 readInt++;
             } else {
                 break;

@@ -2,28 +2,28 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class co0 implements vd, sz7, g45 {
+public final /* synthetic */ class co0 implements vd, vz7, i45 {
     public final /* synthetic */ vy0 a;
 
     public /* synthetic */ co0(vy0 vy0Var) {
         this.a = vy0Var;
     }
 
-    @Override // g45
+    @Override // i45
     public final int h() {
-        return vxb.u0(vxb.b5, this.a.H0);
+        return cyb.u0(cyb.b5, this.a.H0);
     }
 
     @Override // vd
     public final void o(de deVar, int i) {
         this.a.dismiss();
-        r25.a1(false, null);
+        t25.a1(false, null);
     }
 
-    @Override // sz7
-    public final edd r1(View view, edd eddVar) {
-        return this.a.V(eddVar);
+    @Override // vz7
+    public final ndd r1(View view, ndd nddVar) {
+        return this.a.V(nddVar);
     }
 }

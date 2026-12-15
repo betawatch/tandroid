@@ -2,91 +2,74 @@
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dy3 extends WebView {
+public final class dy3 extends OrientationEventListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ KeyEvent.Callback c;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dy3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+    public /* synthetic */ dy3(byte b, Context context, Object obj) {
         super(context);
         this.a = b;
-        this.c = callback;
-        this.b = context2;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                cl8 cl8Var = (cl8) this.c;
-                if (parent != cl8Var && cl8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    cl8Var.j(canvas, getWidth(), getHeight());
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
+    @Override // android.view.OrientationEventListener
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        uk8 uk8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
             case 0:
-                bm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                bm.u(this.b, true);
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                bm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                bm.u(this.b, false);
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    hy3 hy3Var = (hy3) this.c;
-                    if (action == 1) {
-                        hy3Var.C0 = false;
-                    } else {
-                        hy3Var.C0 = true;
+                jy3 jy3Var = (jy3) obj;
+                k9d k9dVar = jy3Var.i1;
+                if (jy3Var.v1 != null && k9dVar.getVisibility() == 0 && (activity = jy3Var.o1) != null && k9dVar.U && jy3Var.C1) {
+                    if (i >= 240 && i <= 300) {
+                        jy3Var.D1 = true;
+                        break;
+                    } else if (jy3Var.D1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(jy3Var.B1);
+                            jy3Var.C1 = false;
+                            jy3Var.D1 = false;
+                            break;
+                        }
                     }
                 }
-                return onTouchEvent;
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.W3 != null && (uk8Var = photoViewer.z2) != null && uk8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                    if (b != 1) {
+                        if (i > 0 && (i >= 330 || i <= 30)) {
+                            photoViewer.Z3 = true;
+                            break;
+                        } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    } else if (i >= 240 && i <= 300) {
+                        photoViewer.Z3 = true;
+                        break;
+                    } else if (photoViewer.Z3 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 }

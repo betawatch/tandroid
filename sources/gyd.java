@@ -1,83 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class gyd {
-    public static final /* synthetic */ int a = 0;
+public final class gyd implements fz7 {
+    public static final gyd a = new gyd();
 
     static {
-        int i = lyd.D;
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
     }
 
-    public static String a(Exception exc) {
-        if (exc == null) {
-            return null;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            String simpleName = exc.getClass().getSimpleName();
-            String message = exc.getMessage();
-            if (message == null) {
-                message = "";
-            }
-            String str = simpleName + ":" + message;
-            int i = ewd.a;
-            return str.length() > 40 ? str.substring(0, 40) : str;
-        } catch (Throwable th) {
-            ewd.i("BillingLogger", "Unable to get truncated exception info", th);
-            return null;
-        }
-    }
-
-    public static lwe b(int i, int i2, qj0 qj0Var, String str, jze jzeVar) {
-        try {
-            sxe s = lye.s();
-            int i3 = qj0Var.a;
-            s.b();
-            lye.r((lye) s.b, i3);
-            String str2 = qj0Var.c;
-            s.b();
-            lye.o((lye) s.b, str2);
-            int i4 = qj0Var.b;
-            if (i4 != 0) {
-                s.b();
-                lye.p((lye) s.b, i4);
-            }
-            if (i != 0) {
-                s.b();
-                lye.q((lye) s.b, i);
-            }
-            if (str != null) {
-                s.b();
-                lye.n((lye) s.b, str);
-            }
-            zve u = lwe.u();
-            u.c(s);
-            u.b();
-            lwe.t((lwe) u.b, i2);
-            if (!jzeVar.equals(jze.b)) {
-                u.b();
-                lwe.p((lwe) u.b, jzeVar);
-            }
-            return (lwe) u.a();
-        } catch (Throwable th) {
-            ewd.i("BillingLogger", "Unable to create logging payload", th);
-            return null;
-        }
-    }
-
-    public static lxe c(int i, jze jzeVar) {
-        try {
-            twe s = lxe.s();
-            s.b();
-            lxe.r((lxe) s.b, i);
-            if (!jzeVar.equals(jze.b)) {
-                s.b();
-                lxe.o((lxe) s.b, jzeVar);
-            }
-            return (lxe) s.a();
-        } catch (Exception e) {
-            ewd.i("BillingLogger", "Unable to create logging payload", e);
-            return null;
-        }
+        throw null;
     }
 }

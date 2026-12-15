@@ -1,31 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class if9 extends zf9 {
-    public boolean E(ag9 ag9Var) {
-        return true;
+public final class if9 extends Drawable {
+    public int a = rv7.d4;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ vmc c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ float f;
+
+    public if9(View view, vmc vmcVar, RectF rectF, float f, float f2) {
+        this.b = view;
+        this.c = vmcVar;
+        this.d = rectF;
+        this.e = f;
+        this.f = f2;
     }
 
-    public String F(int i) {
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        this.c.j(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
+        canvas.restore();
     }
 
-    public void G(ag9 ag9Var, float f, int[] iArr) {
-        iArr[0] = 0;
-        iArr[1] = 0;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public float H(ag9 ag9Var) {
-        return ag9Var.computeVerticalScrollOffset() / ((e() * ag9Var.getChildAt(0).getMeasuredHeight()) - ag9Var.getMeasuredHeight());
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
     }
 
-    public void I() {
-    }
-
-    public void J(ag9 ag9Var) {
-    }
-
-    public void K() {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

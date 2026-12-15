@@ -1,27 +1,17 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.SharedPreferences;
+import java.util.LinkedHashSet;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class cta {
-    public static final cta a;
-    public static final cta b;
-    public static final /* synthetic */ cta[] c;
+    public final SharedPreferences a;
+    public final LinkedHashSet b;
 
-    static {
-        cta ctaVar = new cta("GENERAL", 0);
-        a = ctaVar;
-        cta ctaVar2 = new cta("FALLBACK", 1);
-        b = ctaVar2;
-        c = new cta[]{ctaVar, ctaVar2};
-    }
-
-    public static cta valueOf(String str) {
-        return (cta) Enum.valueOf(cta.class, str);
-    }
-
-    public static cta[] values() {
-        return (cta[]) c.clone();
+    public cta(SharedPreferences sharedPreferences, LinkedHashSet linkedHashSet) {
+        sharedPreferences.getClass();
+        this.a = sharedPreferences;
+        this.b = linkedHashSet;
     }
 }

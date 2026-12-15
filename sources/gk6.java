@@ -2,30 +2,31 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class gk6 extends c4 implements an9 {
-    public static final Parcelable.Creator<gk6> CREATOR = new dkd((byte) 3);
-    public final Status a;
-    public final hk6 b;
+public final class gk6 extends c4 {
+    public static final Parcelable.Creator<gk6> CREATOR = new nvf((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
 
-    public gk6(Status status, hk6 hk6Var) {
-        this.a = status;
-        this.b = hk6Var;
-    }
-
-    @Override // an9
-    public final Status a() {
-        return this.a;
+    public gk6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.k(parcel, 1, this.a, i);
-        c9f.k(parcel, 2, this.b, i);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

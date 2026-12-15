@@ -4,7 +4,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class mk2 {
     public final RectF a = new RectF();
@@ -41,7 +41,7 @@ public final class mk2 {
         this.g = 0.0f;
         this.h = 5.0f;
         this.p = 1.0f;
-        this.t = ov7.d4;
+        this.t = rv7.d4;
         paint.setStrokeCap(Paint.Cap.SQUARE);
         paint.setAntiAlias(true);
         paint.setStyle(Paint.Style.STROKE);

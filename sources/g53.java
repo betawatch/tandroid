@@ -9,9 +9,9 @@ import androidx.credentials.playservices.controllers.identityauth.HiddenActivity
 import androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g53 implements qv4 {
+public final /* synthetic */ class g53 implements sv4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -22,10 +22,10 @@ public final /* synthetic */ class g53 implements qv4 {
         this.c = obj2;
     }
 
-    @Override // qv4
+    @Override // sv4
     public final Object invoke(Object obj) {
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         Object obj2 = this.c;
         Object obj3 = this.b;
         switch (b) {
@@ -48,7 +48,7 @@ public final /* synthetic */ class g53 implements qv4 {
                         }
                     }
                 }
-                return fjcVar;
+                return mjcVar;
             case 1:
                 CancellationSignal cancellationSignal2 = (CancellationSignal) obj3;
                 p53 p53Var = (p53) obj2;
@@ -67,31 +67,31 @@ public final /* synthetic */ class g53 implements qv4 {
                         if (!y53.a(cancellationSignal2)) {
                             Executor executor = p53Var.g;
                             if (executor == null) {
-                                by5.e("executor");
+                                dy5.e("executor");
                                 throw null;
                             }
                             executor.execute(new n53(p53Var, (byte) 0));
                         }
                     }
                 }
-                return fjcVar;
+                return mjcVar;
             case 2:
                 v53 v53Var = (v53) obj2;
                 Context context3 = v53Var.e;
-                cf8 cf8Var = (cf8) obj;
+                ff8 ff8Var = (ff8) obj;
                 CredentialProviderPlayServicesImpl.Companion.getClass();
                 if (!y53.a((CancellationSignal) obj3)) {
                     Intent intent3 = new Intent(context3, (Class<?>) IdentityCredentialApiHiddenActivity.class);
                     intent3.setFlags(65536);
                     intent3.putExtra("RESULT_RECEIVER", k53.c(v53Var.i));
-                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", cf8Var.a);
+                    intent3.putExtra("EXTRA_FLOW_PENDING_INTENT", ff8Var.a);
                     intent3.putExtra("EXTRA_ERROR_NAME", "GET_UNKNOWN");
                     context3.startActivity(intent3);
                 }
-                return fjcVar;
+                return mjcVar;
             default:
-                ((sk5) obj3).c.removeCallbacks((b1e) obj2);
-                return fjcVar;
+                ((uk5) obj3).c.removeCallbacks((l1e) obj2);
+                return mjcVar;
         }
     }
 }

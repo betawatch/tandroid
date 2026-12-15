@@ -1,59 +1,40 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.util.LongSparseArray;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class e2a extends d2a {
-    public byte d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class e2a extends jo {
+    public boolean s;
+    public final gn w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public static e2a d(String str, SharedPreferences sharedPreferences) {
-        e2a e2aVar = new e2a();
-        e2aVar.a = sharedPreferences.getBoolean(str.concat("_save_gallery_photo"), false);
-        e2aVar.b = sharedPreferences.getBoolean(str.concat("_save_gallery_video"), false);
-        e2aVar.c = sharedPreferences.getLong(str.concat("_save_gallery_limitVideo"), 104857600L);
-        return e2aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e2a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new gn(this);
+        getDrawable().K = true;
     }
 
-    @Override // d2a
-    public final void b() {
-        super.b();
-        f9f.f(this.d);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        gn gnVar = this.w;
+        gnVar.e(false, f);
+        int i = cyb.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(hp2.f(gnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(cyb.h6)));
+        super.dispatchDraw(canvas);
     }
 
-    public final CharSequence c(int i) {
-        StringBuilder sb = new StringBuilder();
-        if (a()) {
-            if (this.a) {
-                sb.append(fi6.M0(2131745560, null));
-            }
-            if (this.b) {
-                if (sb.length() != 0) {
-                    sb.append(", ");
-                }
-                sb.append(fi6.M0(2131745553, null));
-                long j = this.c;
-                if (j > 0 && j < 4194304000L) {
-                    sb.append(" (");
-                    sb.append(bm.j0(this.c, true, false));
-                    sb.append(")");
-                }
-            }
-        } else {
-            sb.append(fi6.M0(2131745561, null));
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
         }
-        LongSparseArray l = wkc.h(i).l(this.d);
-        if (l.size() != 0) {
-            if (sb.length() != 0) {
-                sb.append(", ");
-            }
-            sb.append(fi6.G(l.size(), "Exception", Integer.valueOf(l.size())));
-        }
-        return sb;
-    }
-
-    public final void e(String str, SharedPreferences sharedPreferences) {
-        sharedPreferences.edit().putBoolean(str.concat("_save_gallery_photo"), this.a).putBoolean(str.concat("_save_gallery_video"), this.b).putLong(str.concat("_save_gallery_limitVideo"), this.c).apply();
     }
 }

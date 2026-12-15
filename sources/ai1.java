@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public interface ai1 {
-    void a(wtd wtdVar);
+    void a(gud gudVar);
 
-    void b(wtd wtdVar);
+    void b(gud gudVar);
 
-    void c(wtd wtdVar);
+    void c(gud gudVar);
 
-    void d(wtd wtdVar);
+    void d(gud gudVar);
 }

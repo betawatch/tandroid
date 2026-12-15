@@ -1,54 +1,22 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public abstract class tcf {
-    public static kq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        kq kqVar;
-        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        byte b = 3;
-        Object obj = null;
-        int i2 = 0;
-        if (attributeValue != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i3 = typedValue.type;
-            if (i3 >= 28 && i3 <= 31) {
-                return new kq(obj, obj, typedValue.data, b);
-            }
-            try {
-                kqVar = kq.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                kqVar = null;
-            }
-            if (kqVar != null) {
-                return kqVar;
-            }
-        }
-        return new kq(obj, obj, i2, b);
+    public static int a(suf sufVar) {
+        sufVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * bm.p)) + (((int) Math.ceil(1.9f * bm.p)) << 1);
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
-        }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

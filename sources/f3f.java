@@ -1,23 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class f3f {
-    public static qs2 a(String str, String str2) {
-        jb0 jb0Var = new jb0(str, str2);
-        ps2 b = qs2.b(jb0.class);
-        b.e = true;
-        b.f = new os2(jb0Var, (byte) 1);
-        return b.b();
+public final class f3f implements fz7 {
+    public static final f3f a = new f3f();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
     }
 
-    public static qs2 b(String str, tu3 tu3Var) {
-        ps2 b = qs2.b(jb0.class);
-        b.e = true;
-        b.a(lh3.b(Context.class));
-        b.f = new s64(str, tu3Var, (byte) 17);
-        return b.b();
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,45 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public enum hv4 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(0, "unknown delay"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(1, "input"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF27(2, "animation"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF37(3, "layout"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(4, "draw"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF57(5, "sync"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF67(6, "cmd issue"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF81(7, "swap buffers"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF96(31, "GPU_DURATION", "gpu"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF115(8, "total");
+import android.os.SystemClock;
+import android.view.Choreographer;
+import org.telegram.utils.twidget.z;
+import org.webrtc.RenderSynchronizer;
 
-    public final byte a;
-    public final String b;
-    public final byte c;
-    public long d;
-    public double e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hv4 implements Choreographer.FrameCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    hv4(int i, String str, String str2) {
-        this.d = Long.MIN_VALUE;
-        this.e = 0.0d;
-        this.a = r4;
-        this.b = str2;
-        this.c = i;
+    public /* synthetic */ hv4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    hv4(int i, String str) {
-        this(24, r7, str);
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                kv4 kv4Var = (kv4) obj;
+                if (kv4Var.G.get()) {
+                    long j2 = kv4Var.b;
+                    if (j2 == 0) {
+                        kv4Var.b = j;
+                    } else {
+                        long j3 = j - j2;
+                        int i = kv4Var.a;
+                        if (j3 >= 1000000000) {
+                            kv4Var.c = i;
+                            kv4Var.f = kv4Var.e.getAndSet(0);
+                            kv4Var.a = 0;
+                            kv4Var.b = j;
+                        } else {
+                            kv4Var.a = i + 1;
+                        }
+                    }
+                    Choreographer.getInstance().postFrameCallback(kv4Var.d);
+                    break;
+                }
+                break;
+            case 1:
+                cr6 cr6Var = (cr6) obj;
+                cr6Var.j = false;
+                cr6Var.e();
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            case 3:
+                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
+                break;
+            default:
+                z zVar = (z) obj;
+                zVar.J = false;
+                long j4 = zVar.v;
+                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
+                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
+                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
+                    if (z2) {
+                        zVar.c0 = j;
+                    }
+                    zVar.Z = SystemClock.uptimeMillis();
+                    if (!zVar.a0) {
+                        zVar.a0 = true;
+                        zVar.a.postDelayed(zVar.b0, 5000L);
+                    }
+                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
+                    break;
+                }
+                break;
+        }
     }
 }

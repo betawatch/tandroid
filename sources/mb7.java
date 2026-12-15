@@ -1,81 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class mb7 extends zvb {
-    public final /* synthetic */ sb7 w0;
+public final /* synthetic */ class mb7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wb7 b;
+    public final /* synthetic */ Context c;
 
-    public mb7(sb7 sb7Var) {
-        this.w0 = sb7Var;
-        this.g0 = sb7Var.d0.G;
+    public /* synthetic */ mb7(wb7 wb7Var, Context context, byte b) {
+        this.a = b;
+        this.b = wb7Var;
+        this.c = context;
     }
 
-    @Override // kwb
-    public final void H(int i, int i2, xa7 xa7Var) {
-        vv1 vv1Var;
-        xa7 xa7Var2;
-        sb7 sb7Var = this.w0;
-        mb7 mb7Var = sb7Var.e;
-        int i3 = mb7Var.v - mb7Var.u;
-        yb7 yb7Var = sb7Var.d0;
-        if (i3 > ij7.s1(yb7Var.x).n4.W1.f()) {
-            sb7Var.f();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Context context = this.c;
+        wb7 wb7Var = this.b;
+        switch (b) {
+            case 0:
+                wb7Var.d0.a(false);
+                bm.f3(new mb7(wb7Var, context, (byte) 1));
+                break;
+            default:
+                if (bm.F1(context)) {
+                    new rt8(43, wb7Var.d0.G, context).show();
+                    break;
+                }
+                break;
         }
-        bb7 bb7Var = yb7Var.d;
-        bb7Var.e = mb7Var.u;
-        bb7Var.f = mb7Var.v;
-        xa7 a = sb7Var.a(xa7Var);
-        if (a != null && ((vv1Var = yb7Var.d.d) == null || vv1Var.m || (xa7Var2 = vv1Var.a) == null || xa7Var2.f1() != a.f1())) {
-            yb7Var.d.d = vv1.b(i, i2, a);
-        }
-        yb7Var.b();
-        yb7Var.a(true);
-    }
-
-    @Override // kwb
-    public final boolean a() {
-        xa7 a;
-        TLRPC.Message message;
-        sb7 sb7Var = this.w0;
-        if (sb7Var.a == 0 && (a = sb7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
-        }
-        bb7 bb7Var = sb7Var.d0.d;
-        return bb7Var == null || !bb7Var.s;
-    }
-
-    @Override // kwb
-    public final boolean d() {
-        xa7 a;
-        TLRPC.Message message;
-        sb7 sb7Var = this.w0;
-        int i = sb7Var.a;
-        if (i != 0 || sb7Var.d0.d.i) {
-            return false;
-        }
-        return i != 0 || (a = sb7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || du9.c(sb7Var.a(null));
-    }
-
-    @Override // kwb
-    public final rxb p() {
-        return this.g0;
-    }
-
-    @Override // zvb, kwb
-    public final void v() {
-        super.v();
-        cv cvVar = this.w0.f;
-        if (cvVar != null) {
-            cvVar.invalidate();
-        }
-    }
-
-    @Override // kwb
-    public final boolean y(xa7 xa7Var) {
-        sb7 sb7Var = this.w0;
-        return sb7Var.a == 0 && !sb7Var.d0.d.i && w();
     }
 }

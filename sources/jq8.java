@@ -1,38 +1,34 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class jq8 extends qq8 {
-    public final /* synthetic */ lq8 G;
+public final class jq8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qq8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jq8(lq8 lq8Var, Context context, int i) {
-        super(context, i, null, null);
-        this.G = lq8Var;
+    public /* synthetic */ jq8(qq8 qq8Var, byte b) {
+        this.a = b;
+        this.b = qq8Var;
     }
 
-    @Override // qq8
-    public final void h(a00 a00Var, ActionMode actionMode) {
-        if (a00Var.isFocused() && a00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                gw1.D6(menu, this.G.d.f.h, false, true, true, true);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        qq8 qq8Var = this.b;
+        switch (b) {
+            case 0:
+                qq8Var.S.setTranslationY(0.0f);
+                break;
+            case 1:
+                qq8Var.S.setTranslationY(0.0f);
+                break;
+            default:
+                qq8Var.S.setTranslationY(0.0f);
+                qq8Var.o0();
+                break;
         }
-    }
-
-    @Override // qq8
-    public final void j(boolean z) {
-        this.G.d.p0(this, z);
-    }
-
-    @Override // qq8
-    public final void k(qq8 qq8Var) {
-        this.G.d.q0(qq8Var);
     }
 }

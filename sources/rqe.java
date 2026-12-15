@@ -1,9 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class rqe {
-    public static String a(int i) {
-        return go4.n(i, "activity with result code: ", " indicating not RESULT_OK");
-    }
+public interface rqe {
+    void a(Object obj, byte[] bArr, int i, int i2, hs6 hs6Var);
+
+    boolean b(the theVar, the theVar2);
+
+    int c(the theVar);
+
+    boolean d(Object obj);
+
+    int e(the theVar);
+
+    void f(Object obj, r89 r89Var);
+
+    the zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

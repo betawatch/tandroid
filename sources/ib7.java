@@ -1,36 +1,103 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ib7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sb7 b;
-    public final /* synthetic */ Context c;
+public final class ib7 extends FrameLayout implements vxb {
+    public final yxb a;
+    public final io b;
+    public final io c;
 
-    public /* synthetic */ ib7(sb7 sb7Var, Context context, byte b) {
-        this.a = b;
-        this.b = sb7Var;
-        this.c = context;
+    public ib7(Context context, yxb yxbVar) {
+        super(context);
+        this.a = yxbVar;
+        io ioVar = new io(true, true, true);
+        this.b = ioVar;
+        f73 f73Var = f73.h;
+        ioVar.n(0.3f, 430L, f73Var);
+        ioVar.x(bm.o());
+        ioVar.u(cyb.u0(cyb.u8, yxbVar));
+        ioVar.w(bm.M(18.0f));
+        ioVar.q(!hi6.a0);
+        ioVar.setCallback(this);
+        Point point = bm.q;
+        ioVar.N = point.x;
+        io ioVar2 = new io(true, true, true);
+        this.c = ioVar2;
+        ioVar2.n(0.3f, 430L, f73Var);
+        ioVar2.u(cyb.u0(cyb.v8, yxbVar));
+        ioVar2.w(bm.M(14.0f));
+        ioVar2.q(!hi6.a0);
+        ioVar2.setCallback(this);
+        ioVar2.N = point.x;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Context context = this.c;
-        sb7 sb7Var = this.b;
-        switch (b) {
-            case 0:
-                sb7Var.d0.a(false);
-                bm.f3(new ib7(sb7Var, context, (byte) 1));
-                break;
-            default:
-                if (bm.F1(context)) {
-                    new ot8(43, sb7Var.d0.G, context).show();
-                    break;
-                }
-                break;
+    public final void a(CharSequence charSequence, boolean z) {
+        this.c.t(charSequence, z && !hi6.a0, true);
+    }
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.u8));
+        hashSet.add(Integer.valueOf(cyb.v8));
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.b.t(charSequence, z && !hi6.a0, true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = bm.M(29.0f);
+        int M2 = bm.M(18.83f);
+        io ioVar = this.c;
+        float X1 = bm.X1(ioVar.i(), M, M2);
+        int paddingLeft = getPaddingLeft();
+        int i = (int) X1;
+        int M3 = i - bm.M(32.0f);
+        int measuredWidth = getMeasuredWidth() - getPaddingRight();
+        int M4 = bm.M(32.0f) + i;
+        io ioVar2 = this.b;
+        ioVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
+        ioVar2.draw(canvas);
+        ioVar.setBounds(getPaddingLeft(), r0 - bm.M(32.0f), getMeasuredWidth() - getPaddingRight(), bm.M(32.0f) + r0);
+        ioVar.draw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
+        setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+    }
+
+    @Override // vxb
+    public final void updateColors() {
+        try {
+            io ioVar = this.b;
+            yxb yxbVar = this.a;
+            if (ioVar != null) {
+                ioVar.u(cyb.u0(cyb.u8, yxbVar));
+            }
+            io ioVar2 = this.c;
+            if (ioVar2 != null) {
+                ioVar2.u(cyb.u0(cyb.v8, yxbVar));
+            }
+            invalidate();
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
     }
 }

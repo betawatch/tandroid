@@ -1,77 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mv7 extends ArrayList {
-    public HashSet a;
+public final class mv7 {
+    public final int a;
+    public final Object[] b;
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            if (add(it.next())) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        this.a.clear();
-        super.clear();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
-        }
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
-        }
-        return remove;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public mv7(int i, Object[] objArr) {
+        this.a = i;
+        this.b = objArr;
     }
 }

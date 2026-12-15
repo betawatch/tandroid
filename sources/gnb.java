@@ -1,39 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class gnb extends fnb {
-    public static String c(String str, String str2, String str3) {
-        str.getClass();
-        str3.getClass();
-        int e = ymb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
+public abstract class gnb {
+    public static void a(StringBuilder sb, Object obj, sv4 sv4Var) {
+        if (sv4Var != null) {
+            sb.append((CharSequence) sv4Var.invoke(obj));
+            return;
         }
-        int length = str2.length();
-        int i = length >= 1 ? length : 1;
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 < 0) {
-            throw new OutOfMemoryError();
+        if (obj == null ? true : obj instanceof CharSequence) {
+            sb.append((CharSequence) obj);
+        } else if (obj instanceof Character) {
+            sb.append(((Character) obj).charValue());
+        } else {
+            sb.append((CharSequence) obj.toString());
         }
-        StringBuilder sb = new StringBuilder(length2);
-        int i2 = 0;
-        do {
-            sb.append((CharSequence) str, i2, e);
-            sb.append(str3);
-            i2 = e + length;
-            if (e >= str.length()) {
-                break;
-            }
-            e = ymb.e(e + i, str, str2, false);
-        } while (e > 0);
-        sb.append((CharSequence) str, i2, str.length());
-        return sb.toString();
-    }
-
-    public static boolean d(String str, String str2) {
-        str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
     }
 }

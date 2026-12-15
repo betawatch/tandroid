@@ -8,9 +8,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v02, i61, j61, ti5, sw2, ResultCallback, qf9, mw1, eo4 {
+public final /* synthetic */ class om1 implements vd, ql7, gx5, kx5, nc9, h45, v02, i61, j61, vi5, sw2, ResultCallback, tf9, mw1, go4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -29,7 +29,7 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
         gw1Var.N3.m(gw1Var.l6, gw1Var.f, 8);
     }
 
-    @Override // kc9
+    @Override // nc9
     public final void b(ArrayList arrayList) {
         switch (this.a) {
             case 9:
@@ -61,24 +61,24 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
         }
     }
 
-    @Override // qf9
+    @Override // tf9
     public final boolean c(int i, View view) {
         gw1 gw1Var = this.b;
         boolean z = false;
         if (gw1Var.getParentActivity() != null) {
-            t77 adapter = gw1Var.X1.getAdapter();
+            w77 adapter = gw1Var.X1.getAdapter();
             if ((adapter.J != null || adapter.K != null) && i != 0) {
-                t77 adapter2 = gw1Var.X1.getAdapter();
+                w77 adapter2 = gw1Var.X1.getAdapter();
                 if (adapter2.x0 != null && !adapter2.i0) {
                     return false;
                 }
                 Object J = gw1Var.X1.getAdapter().J(i - 1);
-                if (J instanceof q77) {
-                    q77 q77Var = (q77) J;
-                    if (gw1Var.X1.getAdapter().K != null && aic.h) {
+                if (J instanceof t77) {
+                    t77 t77Var = (t77) J;
+                    if (gw1Var.X1.getAdapter().K != null && hic.h) {
                         gw1Var.a0.setFieldText("");
                         ws1 ws1Var = gw1Var.a0;
-                        String str = q77Var.a;
+                        String str = t77Var.a;
                         TLRPC.Chat chat = gw1Var.e;
                         if (chat != null && chat.megagroup) {
                             z = true;
@@ -89,16 +89,16 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
                 } else if (J instanceof String) {
                     if (gw1Var.X1.getAdapter().K == null) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
-                        String M0 = fi6.M0(R.string.AppName, null);
+                        String M0 = hi6.M0(R.string.AppName, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.S = M0;
-                        deVar.U = fi6.M0(2131752021, null);
-                        alertDialog$Builder.j(fi6.M0(2131752058, null), new om1(gw1Var, (byte) 24));
-                        alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                        deVar.U = hi6.M0(2131752021, null);
+                        alertDialog$Builder.j(hi6.M0(2131752058, null), new om1(gw1Var, (byte) 24));
+                        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
                         gw1Var.showDialog(deVar);
                         return true;
                     }
-                    if (aic.h) {
+                    if (hic.h) {
                         gw1Var.a0.setFieldText("");
                         ws1 ws1Var2 = gw1Var.a0;
                         String str2 = (String) J;
@@ -121,7 +121,7 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
         gw1Var.b1.j(gw1Var.Ha.b(), z, z2);
     }
 
-    @Override // ti5
+    @Override // vi5
     public final void f(int i, ArrayList arrayList) {
         gw1 gw1Var = this.b;
         gw1Var.getMessagesController().l(gw1Var.e, gw1Var, arrayList, i, null, null, null);
@@ -168,15 +168,15 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
         }
     }
 
-    @Override // nl7
+    @Override // ql7
     public final void n(boolean z) {
         gw1 gw1Var = this.b;
-        ov7 notificationCenter = gw1Var.getNotificationCenter();
-        int i = ov7.s;
+        rv7 notificationCenter = gw1Var.getNotificationCenter();
+        int i = rv7.s;
         notificationCenter.n(gw1Var, i);
         gw1Var.getNotificationCenter().k(i, new Object[0]);
         gw1Var.finishFragment();
-        gw1Var.getNotificationCenter().k(ov7.L2, Long.valueOf(gw1Var.l6), gw1Var.f, gw1Var.e, Boolean.valueOf(z));
+        gw1Var.getNotificationCenter().k(rv7.L2, Long.valueOf(gw1Var.l6), gw1Var.f, gw1Var.e, Boolean.valueOf(z));
     }
 
     @Override // vd
@@ -185,9 +185,9 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
         gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                bb7 bb7Var = gw1Var.x5;
-                if (bb7Var != null) {
-                    bb7Var.d(null, gw1Var.l6);
+                eb7 eb7Var = gw1Var.x5;
+                if (eb7Var != null) {
+                    eb7Var.d(null, gw1Var.l6);
                 }
                 gw1Var.C6();
                 break;
@@ -226,8 +226,8 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
                 }
                 break;
             case 14:
-                bb7 bb7Var2 = gw1Var.x5;
-                if (bb7Var2 != null && bb7Var2.d != null) {
+                eb7 eb7Var2 = gw1Var.x5;
+                if (eb7Var2 != null && eb7Var2.d != null) {
                     gw1Var.oa(0);
                     break;
                 }
@@ -236,20 +236,20 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
                 gw1Var.A7(true);
                 break;
             case 23:
-                xa7 xa7Var = (xa7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4));
-                if (xa7Var == null) {
-                    xa7Var = (xa7) gw1Var.G6[0].get(gw1Var.Z4);
+                ab7 ab7Var = (ab7) gw1Var.X4.get(Integer.valueOf(gw1Var.Z4));
+                if (ab7Var == null) {
+                    ab7Var = (ab7) gw1Var.G6[0].get(gw1Var.Z4);
                 }
-                gw1Var.Ic(xa7Var);
+                gw1Var.Ic(ab7Var);
                 break;
             default:
-                t77 adapter = gw1Var.X1.getAdapter();
+                w77 adapter = gw1Var.X1.getAdapter();
                 adapter.x.c();
                 adapter.J.clear();
                 adapter.f();
-                y77 y77Var = adapter.W;
-                if (y77Var != null) {
-                    y77Var.a(false);
+                b87 b87Var = adapter.W;
+                if (b87Var != null) {
+                    b87Var.a(false);
                     break;
                 }
                 break;
@@ -258,18 +258,18 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
-        c24 c24Var = (c24) obj;
+        e24 e24Var = (e24) obj;
         gw1 gw1Var = this.b;
         ew1 ew1Var = gw1Var.Ga;
-        ew1Var.r(c24Var, ew1Var.g, gw1Var.h6 != 0, null, false);
+        ew1Var.r(e24Var, ew1Var.g, gw1Var.h6 != 0, null, false);
     }
 
-    @Override // f45
+    @Override // h45
     public final void q(int i) {
         this.b.J7(i);
     }
 
-    @Override // eo4
+    @Override // go4
     public final boolean run() {
         gw1 gw1Var = this.b;
         if (gw1Var.h != null || gw1Var.W7()) {
@@ -283,7 +283,7 @@ public final /* synthetic */ class om1 implements vd, nl7, ex5, ix5, kc9, f45, v
     public final void onError(TLRPC.TL_error tL_error) {
     }
 
-    @Override // ti5
+    @Override // vi5
     public final void e(TLRPC.User user) {
     }
 

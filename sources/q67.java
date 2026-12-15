@@ -1,255 +1,35 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.webrtc.MediaStreamTrack;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class q67 {
-    public static final xu5 f;
-    public static final kl1 g;
-    public static final HashMap h;
-    public static final q67 i;
-    public static final t64 j;
-    public final String a;
-    public final String b;
-    public final xu5 c;
-    public String d;
-    public int e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class q67 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStream b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ VideoTrack d;
 
-    static {
-        xu5 xu5Var;
-        String c = f2e.c(StandardCharsets.UTF_8.name());
-        i7e.a("charset", c);
-        wr2 b = wr2.b();
-        pu5 pu5Var = (pu5) b.get("charset");
-        if (pu5Var == null) {
-            uu5 uu5Var = wu5.b;
-            i7e.b(4, "expectedSize");
-            pu5Var = new tu5(4);
-            b.put("charset", pu5Var);
-        }
-        pu5Var.a(c);
-        Collection entrySet = b.entrySet();
-        if (((AbstractCollection) entrySet).isEmpty()) {
-            xu5Var = t54.h;
-        } else {
-            tr2 tr2Var = (tr2) entrySet;
-            kq kqVar = new kq(tr2Var.b.size());
-            Iterator it = tr2Var.iterator();
-            int i2 = 0;
-            while (it.hasNext()) {
-                Map.Entry entry = (Map.Entry) it.next();
-                Object key = entry.getKey();
-                fi9 f2 = ((tu5) entry.getValue()).f();
-                kqVar.w(key, f2);
-                i2 += f2.d;
-            }
-            xu5Var = new xu5(kqVar.e(true), i2);
-        }
-        f = xu5Var;
-        ll1 ll1Var = ll1.d;
-        ll1 ll1Var2 = ll1.e;
-        ll1Var2.getClass();
-        ql1 ql1Var = new ql1(ll1Var2);
-        ll1Var.getClass();
-        g = new kl1(new kl1(new kl1(ll1Var, ql1Var), new ol1(' ', (byte) 1)), rl1.a("()<>@,;:\\\"/[]?=").c());
-        rl1.a("\"\\\r").c().getClass();
-        rl1.a(" \t\r\n");
-        h = new HashMap();
-        a("*", "*");
-        a("text", "*");
-        a("image", "*");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "*");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "*");
-        a("application", "*");
-        a("font", "*");
-        b("text", "cache-manifest");
-        b("text", "css");
-        b("text", "csv");
-        b("text", "html");
-        b("text", "calendar");
-        b("text", "markdown");
-        b("text", "plain");
-        b("text", "javascript");
-        b("text", "tab-separated-values");
-        b("text", "vcard");
-        b("text", "vnd.wap.wml");
-        b("text", "xml");
-        b("text", "vtt");
-        a("image", "bmp");
-        a("image", "x-canon-crw");
-        a("image", "gif");
-        a("image", "vnd.microsoft.icon");
-        a("image", "jpeg");
-        a("image", "png");
-        a("image", "vnd.adobe.photoshop");
-        b("image", "svg+xml");
-        a("image", "tiff");
-        a("image", "webp");
-        a("image", "heif");
-        a("image", "jp2");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "mp4");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "mpeg");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "ogg");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "webm");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "l16");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "l24");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "basic");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "aac");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vorbis");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "x-ms-wma");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "x-ms-wax");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vnd.rn-realaudio");
-        a(MediaStreamTrack.AUDIO_TRACK_KIND, "vnd.wave");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "mp4");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "mpeg");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "ogg");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "quicktime");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "webm");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "x-ms-wmv");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "x-flv");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "3gpp");
-        a(MediaStreamTrack.VIDEO_TRACK_KIND, "3gpp2");
-        b("application", "xml");
-        b("application", "atom+xml");
-        a("application", "x-bzip2");
-        b("application", "dart");
-        a("application", "vnd.apple.pkpass");
-        a("application", "vnd.ms-fontobject");
-        a("application", "epub+zip");
-        a("application", "x-www-form-urlencoded");
-        a("application", "pkcs12");
-        a("application", "binary");
-        a("application", "geo+json");
-        a("application", "x-gzip");
-        a("application", "hal+json");
-        b("application", "javascript");
-        a("application", "jose");
-        a("application", "jose+json");
-        i = b("application", "json");
-        a("application", "jwt");
-        b("application", "manifest+json");
-        a("application", "vnd.google-earth.kml+xml");
-        a("application", "vnd.google-earth.kmz");
-        a("application", "mbox");
-        a("application", "x-apple-aspen-config");
-        a("application", "vnd.ms-excel");
-        a("application", "vnd.ms-outlook");
-        a("application", "vnd.ms-powerpoint");
-        a("application", "msword");
-        a("application", "dash+xml");
-        a("application", "wasm");
-        a("application", "x-nacl");
-        a("application", "x-pnacl");
-        a("application", "octet-stream");
-        a("application", "ogg");
-        a("application", "vnd.openxmlformats-officedocument.wordprocessingml.document");
-        a("application", "vnd.openxmlformats-officedocument.presentationml.presentation");
-        a("application", "vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-        a("application", "vnd.oasis.opendocument.graphics");
-        a("application", "vnd.oasis.opendocument.presentation");
-        a("application", "vnd.oasis.opendocument.spreadsheet");
-        a("application", "vnd.oasis.opendocument.text");
-        b("application", "opensearchdescription+xml");
-        a("application", "pdf");
-        a("application", "postscript");
-        a("application", "protobuf");
-        b("application", "rdf+xml");
-        b("application", "rtf");
-        a("application", "font-sfnt");
-        a("application", "x-shockwave-flash");
-        a("application", "vnd.sketchup.skp");
-        b("application", "soap+xml");
-        a("application", "x-tar");
-        a("application", "font-woff");
-        a("application", "font-woff2");
-        b("application", "xhtml+xml");
-        b("application", "xrd+xml");
-        a("application", "zip");
-        a("font", "collection");
-        a("font", "otf");
-        a("font", "sfnt");
-        a("font", "ttf");
-        a("font", "woff");
-        a("font", "woff2");
-        j = new t64(new y26("; "));
+    public /* synthetic */ q67(MediaStream mediaStream, long j, VideoTrack videoTrack, byte b) {
+        this.a = b;
+        this.b = mediaStream;
+        this.c = j;
+        this.d = videoTrack;
     }
 
-    public q67(String str, String str2, xu5 xu5Var) {
-        this.a = str;
-        this.b = str2;
-        this.c = xu5Var;
-    }
-
-    public static void a(String str, String str2) {
-        q67 q67Var = new q67(str, str2, t54.h);
-        h.put(q67Var, q67Var);
-    }
-
-    public static q67 b(String str, String str2) {
-        q67 q67Var = new q67(str, str2, f);
-        h.put(q67Var, q67Var);
-        StandardCharsets.UTF_8.getClass();
-        return q67Var;
-    }
-
-    public final jr6 c() {
-        return new jr6(this.c.a(), new ul4((Object) new y41((byte) 13), (byte) 16));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addTrack$2;
+        Boolean lambda$addPreservedTrack$4;
+        switch (this.a) {
+            case 0:
+                lambda$addTrack$2 = this.b.lambda$addTrack$2(this.c, this.d, j);
+                return lambda$addTrack$2;
+            default:
+                lambda$addPreservedTrack$4 = this.b.lambda$addPreservedTrack$4(this.c, this.d, j);
+                return lambda$addPreservedTrack$4;
         }
-        if (!(obj instanceof q67)) {
-            return false;
-        }
-        q67 q67Var = (q67) obj;
-        return this.a.equals(q67Var.a) && this.b.equals(q67Var.b) && c().equals(q67Var.c());
-    }
-
-    public final int hashCode() {
-        int i2 = this.e;
-        if (i2 != 0) {
-            return i2;
-        }
-        int hashCode = Arrays.hashCode(new Object[]{this.a, this.b, c()});
-        this.e = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        String str = this.d;
-        if (str != null) {
-            return str;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a);
-        sb.append('/');
-        sb.append(this.b);
-        xu5 xu5Var = this.c;
-        if (xu5Var.f != 0) {
-            sb.append("; ");
-            Collection g2 = new pp7(xu5Var, new ul4((Object) new y41((byte) 12), (byte) 16)).g();
-            t64 t64Var = j;
-            t64Var.getClass();
-            try {
-                t64Var.i0(sb, g2.iterator());
-            } catch (IOException e) {
-                f57.a(e);
-                return null;
-            }
-        }
-        String sb2 = sb.toString();
-        this.d = sb2;
-        return sb2;
     }
 }

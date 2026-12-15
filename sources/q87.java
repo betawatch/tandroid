@@ -1,60 +1,28 @@
 // default package
 
-import android.graphics.RectF;
+import android.view.CollapsibleActionView;
 import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public interface q87 {
-    boolean a();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class q87 extends FrameLayout implements yn2 {
+    public final CollapsibleActionView a;
 
-    void b(hva hvaVar, t7 t7Var);
+    /* JADX WARN: Multi-variable type inference failed */
+    public q87(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
+    }
 
-    boolean c(t7 t7Var, RectF rectF);
+    @Override // yn2
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
 
-    boolean e();
-
-    boolean f(t7 t7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    jm0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    jm0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    rxb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    int getMenuShiftX();
-
-    int getMenuShiftY();
-
-    View getMenuView();
-
-    hva getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(t7 t7Var);
-
-    rm0 k(hva hvaVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    @Override // yn2
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
+    }
 }

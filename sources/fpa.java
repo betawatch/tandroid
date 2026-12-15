@@ -1,72 +1,34 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fpa implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ de[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+public final /* synthetic */ class fpa implements vd, xl7 {
+    public final /* synthetic */ qsa a;
+    public final /* synthetic */ TL_stories.StoryItem b;
 
-    public /* synthetic */ fpa(de[] deVarArr, int i, int i2, byte b) {
-        this.a = b;
-        this.b = deVarArr;
-        this.c = i;
-        this.d = i2;
+    public /* synthetic */ fpa(qsa qsaVar, TL_stories.StoryItem storyItem) {
+        this.a = qsaVar;
+        this.b = storyItem;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final int i = this.d;
-        final int i2 = this.c;
-        de[] deVarArr = this.b;
-        final byte b2 = 0;
-        switch (b) {
-            case 0:
-                de deVar = deVarArr[0];
-                if (deVar != null) {
-                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: koa
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b2) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    break;
-                }
-                break;
-            default:
-                de deVar2 = deVarArr[0];
-                if (deVar2 != null) {
-                    final byte b3 = 1;
-                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: koa
-                        @Override // android.content.DialogInterface.OnCancelListener
-                        public final void onCancel(DialogInterface dialogInterface) {
-                            switch (b3) {
-                                case 0:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                                default:
-                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
-                                    break;
-                            }
-                        }
-                    });
-                    deVarArr[0].show();
-                    break;
-                }
-                break;
-        }
+    @Override // xl7
+    public final void a(String str) {
+        this.a.C0(this.b, str);
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(this.b);
+        qsa qsaVar = this.a;
+        e eVar = qsaVar.y1;
+        eVar.getMessagesController().O1().r(arrayList, qsaVar.m1);
+        m41.b0(eVar).Q(R.raw.ic_delete, 36, hi6.G(1, "StoriesDeleted", new Object[0])).j();
+        qsaVar.F(false);
     }
 }

@@ -1,86 +1,67 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ox6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Serializable h;
+public final /* synthetic */ class ox6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ py6 b;
+    public final /* synthetic */ byte c;
 
-    public /* synthetic */ ox6(my6 my6Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, String str, boolean z2) {
-        this.e = my6Var;
-        this.c = z;
-        this.f = tL_messages_stickerSet;
-        this.b = i;
-        this.h = str;
-        this.d = z2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ ox6(py6 py6Var, int i, byte b) {
+        this.a = b;
+        this.b = py6Var;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.f;
-        Serializable serializable = this.h;
-        Object obj2 = this.e;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 2;
+        byte b2 = 7;
+        switch (this.a) {
             case 0:
-                my6 my6Var = (my6) obj2;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                String str = (String) serializable;
-                boolean z = this.c;
-                int i = this.b;
-                if (z) {
-                    if (tL_messages_stickerSet == null || Math.abs((System.currentTimeMillis() / 1000) - i) >= 86400) {
-                        bm.g3(new uv6(my6Var, str, this.d, (byte) 0), (tL_messages_stickerSet != null || z) ? 0L : 1000L);
-                        if (tL_messages_stickerSet == null) {
-                        }
-                    }
-                }
-                if (tL_messages_stickerSet == null) {
-                    if (!z) {
-                        my6Var.J1(str, null, i);
+                py6 py6Var = this.b;
+                Long[] lArr = py6Var.G0;
+                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
+                byte b3 = this.c;
+                lArr[b3] = valueOf;
+                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
+                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
+                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
+                        py6Var.E0[b3] = tL_emojiStatuses.hash;
+                        py6Var.F0[b3] = tL_emojiStatuses.statuses;
+                        py6Var.getMessagesStorage().a.b(new rf4(py6Var, b3, tL_emojiStatuses, b2));
+                        bm.f3(new ov6(py6Var, b));
                         break;
                     }
                 } else {
-                    if (!z) {
-                        my6Var.J1(str, tL_messages_stickerSet, i);
-                    }
-                    bm.f3(new rn6((Object) my6Var, (Object) str, (Object) tL_messages_stickerSet, (byte) 4));
+                    py6Var.I0[b3] = false;
                     break;
                 }
                 break;
             case 1:
-                ((t77) obj2).U((CharSequence) obj, this.b, (ArrayList) serializable, this.c, this.d);
+                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
                 break;
             default:
-                bm.f3(new vtb(vxb.n1((qxb) obj2, (String) serializable, this.b, this.c, (TLRPC.Document) obj, this.d), (byte) 8));
+                byte b4 = this.c;
+                if (b4 == 3 || b4 == 7) {
+                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
+                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
+                    }
+                } else if (b4 == 2) {
+                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
+                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
+                    }
+                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
+                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
+                }
+                this.b.A1(b4, r2, false, 0, true);
                 break;
         }
-    }
-
-    public /* synthetic */ ox6(t77 t77Var, CharSequence charSequence, int i, ArrayList arrayList, boolean z, boolean z2) {
-        this.e = t77Var;
-        this.f = charSequence;
-        this.b = i;
-        this.h = arrayList;
-        this.c = z;
-        this.d = z2;
-    }
-
-    public /* synthetic */ ox6(qxb qxbVar, String str, int i, boolean z, TLRPC.Document document, boolean z2) {
-        this.e = qxbVar;
-        this.h = str;
-        this.b = i;
-        this.c = z;
-        this.f = document;
-        this.d = z2;
     }
 }

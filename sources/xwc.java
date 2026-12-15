@@ -1,29 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class xwc extends Drawable {
-    public final int a = -15130842;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public abstract /* synthetic */ class xwc {
+    public static final /* synthetic */ int[] a;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.drawColor(this.a);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    static {
+        int[] iArr = new int[RendererCommon.ScalingType.values().length];
+        a = iArr;
+        try {
+            iArr[RendererCommon.ScalingType.SCALE_ASPECT_FIT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_FILL.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RendererCommon.ScalingType.SCALE_ASPECT_BALANCED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
     }
 }

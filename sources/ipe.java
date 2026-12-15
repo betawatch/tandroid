@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ipe implements cz7 {
-    public static final ipe a = new ipe();
-
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ipe {
+    public static final void a(d03 d03Var, Throwable th) {
+        Throwable runtimeException;
+        Iterator it = h03.a.iterator();
+        while (it.hasNext()) {
+            try {
+                ((yk) it.next()).c(th);
+            } catch (Throwable th2) {
+                if (th == th2) {
+                    runtimeException = th;
+                } else {
+                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                    uve.a(runtimeException, th);
+                }
+                Thread currentThread = Thread.currentThread();
+                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
+            }
         }
-        throw null;
+        try {
+            uve.a(th, new uh3(d03Var));
+        } catch (Throwable unused) {
+        }
+        Thread currentThread2 = Thread.currentThread();
+        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
     }
 }

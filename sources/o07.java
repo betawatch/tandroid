@@ -1,108 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$TransferCallback;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class o07 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class o07 extends MediaRouter2$TransferCallback {
+    public final /* synthetic */ p07 a;
 
-    public o07(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = u1e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = u1e.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = u1e.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = u1e.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public o07(p07 p07Var) {
+        this.a = p07Var;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
+    public final void onStop(MediaRouter2.RoutingController routingController) {
+        p07 p07Var = this.a;
+        e27 e27Var = (e27) p07Var.w.remove(routingController);
+        if (e27Var == null) {
+            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        v55 v55Var = (v55) p07Var.s.b;
+        if (e27Var != v55Var.e) {
+            int i = v55.F;
+            return;
+        }
+        m27 c = v55Var.c();
+        if (v55Var.e() != c) {
+            v55Var.j(c, 2);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
-    
-        if (r0 != null) goto L31;
-     */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
-        }
-        j27 j27Var = (j27) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(j27Var.d);
-        String str = j27Var.e;
-        int i2 = j27Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
-        } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
-        }
-        view.setEnabled(j27Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = j27Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
-                }
+    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
+        m27 m27Var;
+        p07 p07Var = this.a;
+        p07Var.w.remove(routingController);
+        if (routingController2 == p07Var.r.getSystemController()) {
+            v55 v55Var = (v55) p07Var.s.b;
+            m27 c = v55Var.c();
+            if (v55Var.e() != c) {
+                v55Var.j(c, 3);
+                return;
             }
-            int i3 = j27Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? j27Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
+            return;
         }
-        return view;
+        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
+            return;
+        }
+        int i = 0;
+        String id = gi6.g(selectedRoutes.get(0)).getId();
+        p07Var.w.put(routingController2, new l07(p07Var, routingController2, id));
+        v55 v55Var2 = (v55) p07Var.s.b;
+        ArrayList arrayList = v55Var2.j;
+        int size = arrayList.size();
+        while (true) {
+            if (i >= size) {
+                m27Var = null;
+                break;
+            }
+            Object obj = arrayList.get(i);
+            i++;
+            m27Var = (m27) obj;
+            if (m27Var.c() == v55Var2.r && TextUtils.equals(id, m27Var.b)) {
+                break;
+            }
+        }
+        if (m27Var == null) {
+            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        } else {
+            v55Var2.j(m27Var, 3);
+        }
+        p07Var.r(routingController2);
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((j27) getItem(i)).g;
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        j27 j27Var = (j27) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
-        }
-        j27Var.l();
+    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
+        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
     }
 }

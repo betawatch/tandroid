@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cr extends ge6 implements er {
+public final class cr extends ie6 implements er {
     public CharSequence T;
     public zq U;
     public final Rect V;
@@ -51,20 +51,20 @@ public final class cr extends ge6 implements er {
         r();
         nqVar.setInputMethodMode(2);
         f();
-        su3 su3Var = this.c;
+        uu3 uu3Var = this.c;
         byte b = 1;
-        su3Var.setChoiceMode(1);
-        wq.d(su3Var, i);
-        wq.c(su3Var, i2);
+        uu3Var.setChoiceMode(1);
+        wq.d(uu3Var, i);
+        wq.c(uu3Var, i2);
         fr frVar = this.X;
         int selectedItemPosition = frVar.getSelectedItemPosition();
-        su3 su3Var2 = this.c;
+        uu3 uu3Var2 = this.c;
         byte b2 = 0;
-        if (nqVar.isShowing() && su3Var2 != null) {
-            su3Var2.setListSelectionHidden(false);
-            su3Var2.setSelection(selectedItemPosition);
-            if (su3Var2.getChoiceMode() != 0) {
-                su3Var2.setItemChecked(selectedItemPosition, true);
+        if (nqVar.isShowing() && uu3Var2 != null) {
+            uu3Var2.setListSelectionHidden(false);
+            uu3Var2.setSelection(selectedItemPosition);
+            if (uu3Var2.getChoiceMode() != 0) {
+                uu3Var2.setItemChecked(selectedItemPosition, true);
             }
         }
         if (isShowing || (viewTreeObserver = frVar.getViewTreeObserver()) == null) {
@@ -75,7 +75,7 @@ public final class cr extends ge6 implements er {
         nqVar.setOnDismissListener(new br(this, uqVar, b2));
     }
 
-    @Override // ge6, er
+    @Override // ie6, er
     public final void o(ListAdapter listAdapter) {
         super.o(listAdapter);
         this.U = (zq) listAdapter;
@@ -89,7 +89,7 @@ public final class cr extends ge6 implements er {
         Rect rect = frVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = ftc.a(frVar) ? rect.right : -rect.left;
+            i = ntc.a(frVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class cr extends ge6 implements er {
         } else {
             q(i2);
         }
-        this.f = ftc.a(frVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = ntc.a(frVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

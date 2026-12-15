@@ -1,19 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class kcf implements cz7 {
-    public static final kcf a = new kcf();
+public final class kcf extends eue implements RandomAccess {
+    public static final kcf d;
+    public Object[] b;
+    public int c;
 
     static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
+        kcf kcfVar = new kcf(0, new Object[0]);
+        d = kcfVar;
+        kcfVar.a = false;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public kcf(int i, Object[] objArr) {
+        this.b = objArr;
+        this.c = i;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        int i2;
+        h();
+        if (i < 0 || i > (i2 = this.c)) {
+            vu3.g(j(i));
+            return;
         }
-        throw null;
+        Object[] objArr = this.b;
+        if (i2 < objArr.length) {
+            System.arraycopy(objArr, i, objArr, i + 1, i2 - i);
+        } else {
+            Object[] objArr2 = new Object[d37.y(i2, 3, 2, 1)];
+            System.arraycopy(objArr, 0, objArr2, 0, i);
+            System.arraycopy(this.b, i, objArr2, i + 1, this.c - i);
+            this.b = objArr2;
+        }
+        this.b[i] = obj;
+        this.c++;
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        i(i);
+        return this.b[i];
+    }
+
+    public final void i(int i) {
+        if (i < 0 || i >= this.c) {
+            vu3.g(j(i));
+        }
+    }
+
+    public final String j(int i) {
+        int i2 = this.c;
+        StringBuilder sb = new StringBuilder(35);
+        sb.append("Index:");
+        sb.append(i);
+        sb.append(", Size:");
+        sb.append(i2);
+        return sb.toString();
+    }
+
+    @Override // eue, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj = objArr[i];
+        if (i < this.c - 1) {
+            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+        }
+        this.c--;
+        ((AbstractList) this).modCount++;
+        return obj;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        i(i);
+        Object[] objArr = this.b;
+        Object obj2 = objArr[i];
+        objArr[i] = obj;
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c;
+    }
+
+    @Override // a5f
+    public final /* synthetic */ a5f zza(int i) {
+        if (i >= this.c) {
+            return new kcf(this.c, Arrays.copyOf(this.b, i));
+        }
+        id8.h();
+        return null;
+    }
+
+    @Override // eue, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        h();
+        int i = this.c;
+        Object[] objArr = this.b;
+        if (i == objArr.length) {
+            objArr = Arrays.copyOf(objArr, ((i * 3) / 2) + 1);
+            this.b = objArr;
+        }
+        int i2 = this.c;
+        this.c = i2 + 1;
+        objArr[i2] = obj;
+        ((AbstractList) this).modCount++;
+        return true;
     }
 }

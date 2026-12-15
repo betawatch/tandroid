@@ -1,35 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ps8 extends l56 implements ov4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ Object d;
+public abstract class ps8 implements js8 {
+    public static final ls8 a;
+    public static final /* synthetic */ ps8[] b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ps8(byte b, Context context, Object obj) {
-        super(0);
-        this.b = b;
-        this.c = context;
-        this.d = obj;
+    static {
+        ls8 ls8Var = new ls8();
+        a = ls8Var;
+        b = new ps8[]{ls8Var, new ps8() { // from class: ms8
+            @Override // js8
+            public final boolean apply(Object obj) {
+                return false;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.alwaysFalse()";
+            }
+        }, new ps8() { // from class: ns8
+            @Override // js8
+            public final boolean apply(Object obj) {
+                return obj == null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.isNull()";
+            }
+        }, new ps8() { // from class: os8
+            @Override // js8
+            public final boolean apply(Object obj) {
+                return obj != null;
+            }
+
+            @Override // java.lang.Enum
+            public final String toString() {
+                return "Predicates.notNull()";
+            }
+        }};
     }
 
-    @Override // ov4
-    public final Object invoke() {
-        byte b = this.b;
-        Object obj = this.d;
-        Context context = this.c;
-        switch (b) {
-            case 0:
-                return ose.a(context, ((String) ((w86) obj).a).concat(".preferences_pb"));
-            default:
-                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
-                sharedPreferences.getClass();
-                return sharedPreferences;
-        }
+    public static ps8 valueOf(String str) {
+        return (ps8) Enum.valueOf(ps8.class, str);
+    }
+
+    public static ps8[] values() {
+        return (ps8[]) b.clone();
     }
 }

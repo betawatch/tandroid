@@ -1,45 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.text.InputFilter;
+import android.text.Spanned;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class cj6 extends View {
-    public final Drawable a;
-    public final ImageReceiver b;
+public final class cj6 implements InputFilter {
+    public final /* synthetic */ byte a;
 
-    public cj6(kj6 kj6Var, Context context) {
-        super(context);
-        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
-        ad0 ad0Var = new ad0((rxb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.b = imageReceiver;
-        ad0Var.q(kj6Var.getUserConfig().f());
-        imageReceiver.U(kj6Var.getUserConfig().f(), ad0Var, null);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = bm.M(62.0f);
-        int M2 = bm.M(85.0f);
-        Drawable drawable = this.a;
-        drawable.setBounds(0, 0, M, M2);
-        drawable.draw(canvas);
-        int M3 = bm.M(62.0f);
-        ImageReceiver imageReceiver = this.b;
-        imageReceiver.q0(M3);
-        imageReceiver.i0(bm.M(6.0f), bm.M(6.0f), bm.M(50.0f), bm.M(50.0f));
-        imageReceiver.h(canvas, null);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(85.0f), TLObject.FLAG_30));
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                if (charSequence != null) {
+                    String charSequence2 = charSequence.toString();
+                    if (charSequence2.contains("\n")) {
+                        return charSequence2.replaceAll("\n", "");
+                    }
+                }
+                return null;
+            default:
+                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+        }
     }
 }

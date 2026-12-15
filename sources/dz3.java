@@ -1,205 +1,220 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.util.SparseArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dz3 extends ag9 {
-    public static final /* synthetic */ int r3 = 0;
-    public h27 g3;
-    public boolean h3;
-    public float i3;
-    public float j3;
-    public boolean k3;
-    public final SparseArray l3;
-    public final ArrayList m3;
-    public final ArrayList n3;
-    public final ArrayList o3;
-    public final ArrayList p3;
-    public final PorterDuffColorFilter q3;
+public final class dz3 extends eu3 {
+    public int N;
+    public int O;
+    public ArrayList P;
+    public final ArrayList Q = new ArrayList();
+    public final boolean R = ye6.e(8200);
+    public final /* synthetic */ fz3 S;
 
-    public dz3(Context context) {
-        super(context, null);
-        this.k3 = false;
-        this.l3 = new SparseArray();
-        this.m3 = new ArrayList();
-        this.n3 = new ArrayList();
-        this.o3 = new ArrayList();
-        this.p3 = new ArrayList();
-        this.q3 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+    public dz3(fz3 fz3Var) {
+        this.S = fz3Var;
     }
 
-    public final void G1(int i, int i2) {
-        if (this.g3 == null || !(getLayoutManager() instanceof yb5)) {
-            return;
-        }
-        yb5 yb5Var = (yb5) getLayoutManager();
-        View m = yb5Var.m(i);
-        int K0 = yb5Var.K0();
-        if ((m == null && Math.abs(i - K0) > yb5Var.J * 9.0f) || !doa.c()) {
-            this.g3.b = yb5Var.K0() < i ? 0 : 1;
-            this.g3.d(i, i2, false, false);
-        } else {
-            az3 az3Var = new az3((byte) 0, getContext(), this);
-            az3Var.a = i;
-            az3Var.p = i2;
-            yb5Var.v0(az3Var);
-        }
-    }
-
-    @Override // ag9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        SparseArray sparseArray;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        bz3 bz3Var;
-        if (getVisibility() != 0) {
-            return;
-        }
-        int saveCount = canvas.getSaveCount();
-        canvas.save();
-        canvas.clipRect(0.0f, this.i3, getWidth(), this.j3);
-        if (!this.h3) {
-            super.dispatchDraw(canvas);
-            canvas.restore();
-            return;
-        }
-        Rect rect = this.F1;
-        if (!rect.isEmpty()) {
-            this.C1.setBounds(rect);
+    public static void m(Canvas canvas, qm qmVar, ez3 ez3Var, float f) {
+        if (qmVar != null) {
+            qmVar.setAlpha((int) (f * 255.0f));
+            qmVar.draw(canvas);
+        } else if (ez3Var.f != null) {
             canvas.save();
-            fw2 fw2Var = this.n2;
-            if (fw2Var != null) {
-                fw2Var.accept(canvas);
-            }
-            this.C1.draw(canvas);
+            ImageReceiver imageReceiver = ez3Var.f;
+            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), ez3Var.f.x());
+            ez3Var.f.setAlpha(f);
+            ez3Var.f.h(canvas, null);
             canvas.restore();
         }
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            sparseArray = this.l3;
-            int size = sparseArray.size();
-            arrayList = this.m3;
-            if (i2 >= size) {
-                break;
-            }
-            ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i2);
-            arrayList3.clear();
-            arrayList.add(arrayList3);
-            i2++;
+    }
+
+    @Override // eu3
+    public final void a(Canvas canvas, long j, int i, int i2, float f) {
+        if (this.P == null) {
+            return;
         }
-        sparseArray.clear();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt instanceof cz3) {
-                cz3 cz3Var = (cz3) childAt;
-                if (cz3Var.getY() < this.j3 && cz3Var.getY() + cz3Var.getHeight() > this.i3) {
-                    int y = this.k3 ? (int) cz3Var.getY() : cz3Var.getTop();
-                    ArrayList arrayList4 = (ArrayList) sparseArray.get(y);
-                    if (arrayList4 == null) {
-                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) go4.l(1, arrayList) : new ArrayList();
-                        sparseArray.put(y, arrayList4);
-                    }
-                    arrayList4.add(cz3Var);
-                }
-            }
-        }
-        ArrayList arrayList5 = this.p3;
-        arrayList5.clear();
-        ArrayList arrayList6 = this.o3;
-        arrayList5.addAll(arrayList6);
-        arrayList6.clear();
-        canvas.save();
-        canvas.clipRect(0, getPaddingTop(), getWidth(), getHeight() - getPaddingBottom());
-        long currentTimeMillis = System.currentTimeMillis();
-        int i4 = 0;
-        while (true) {
-            int size2 = sparseArray.size();
-            arrayList2 = this.n3;
-            if (i4 >= size2) {
-                break;
-            }
-            ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i4);
-            cz3 cz3Var2 = (cz3) arrayList7.get(i);
-            int T = RecyclerView.T(cz3Var2);
-            while (true) {
-                if (i >= arrayList5.size()) {
-                    bz3Var = null;
+        boolean z = true;
+        boolean z2 = this.S.e0() || this.P.size() <= 4 || !this.R;
+        if (!z2) {
+            for (int i3 = 0; i3 < this.P.size(); i3++) {
+                if (((ez3) this.P.get(i3)).getScale() != 1.0f) {
                     break;
-                } else {
-                    if (((bz3) arrayList5.get(i)).N == T) {
-                        bz3Var = (bz3) arrayList5.get(i);
-                        arrayList5.remove(i);
-                        break;
-                    }
-                    i++;
                 }
             }
-            if (bz3Var == null) {
-                if (arrayList2.isEmpty()) {
-                    bz3Var = new bz3(this);
-                    bz3Var.l(7);
-                } else {
-                    bz3Var = (bz3) go4.l(1, arrayList2);
-                }
-                bz3Var.N = T;
-                bz3Var.e();
-            }
-            arrayList6.add(bz3Var);
-            bz3Var.P = arrayList7;
-            canvas.save();
-            canvas.translate(cz3Var2.getLeft(), cz3Var2.getY());
-            bz3Var.O = cz3Var2.getLeft();
-            int measuredWidth = getMeasuredWidth() - (cz3Var2.getLeft() << 1);
-            int measuredHeight = cz3Var2.getMeasuredHeight();
-            if (measuredWidth > 0 && measuredHeight > 0) {
-                bz3Var.a(canvas, currentTimeMillis, measuredWidth, measuredHeight, getAlpha());
-            }
-            canvas.restore();
-            i4++;
-            i = 0;
         }
-        for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-            if (arrayList2.size() < 3) {
-                arrayList2.add((bz3) arrayList5.get(i5));
-                ((bz3) arrayList5.get(i5)).P = null;
-                ((bz3) arrayList5.get(i5)).k();
-            } else {
-                ((bz3) arrayList5.get(i5)).f();
-            }
+        z = z2;
+        if (!z) {
+            super.a(canvas, j, i, i2, f);
+            return;
         }
-        arrayList5.clear();
-        for (int i6 = 0; i6 < getChildCount(); i6++) {
-            View childAt2 = getChildAt(i6);
-            if (childAt2 != null && !(childAt2 instanceof cz3) && childAt2.getY() <= getHeight() - getPaddingBottom() && childAt2.getY() + childAt2.getHeight() >= getPaddingTop()) {
-                canvas.save();
-                canvas.translate((int) childAt2.getX(), (int) childAt2.getY());
-                childAt2.draw(canvas);
-                canvas.restore();
-            }
-        }
-        canvas.restore();
-        canvas.restoreToCount(saveCount);
+        i(System.currentTimeMillis());
+        d(canvas, f);
+        k();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void setLayoutManager(mg9 mg9Var) {
-        super.setLayoutManager(mg9Var);
-        this.g3 = null;
-        if (mg9Var instanceof lb6) {
-            h27 h27Var = new h27(this, (lb6) mg9Var);
-            this.g3 = h27Var;
-            h27Var.i = new zy3(this, (byte) 0);
-            h27Var.h = new ex3(this, (byte) 2);
+    @Override // eu3
+    public final void c(Canvas canvas) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            ez3 ez3Var = (ez3) arrayList.get(i);
+            ez3Var.getClass();
+            qm qmVar = ez3Var.d;
+            if (qmVar != null) {
+                qmVar.setColorFilter(this.S.q3);
+            }
+            ez3Var.r.h(canvas, ez3Var.n[this.L]);
+            i++;
+        }
+    }
+
+    @Override // eu3
+    public final void d(Canvas canvas, float f) {
+        qm qmVar;
+        if (this.P != null) {
+            canvas.save();
+            canvas.translate(-this.O, 0.0f);
+            for (int i = 0; i < this.P.size(); i++) {
+                ez3 ez3Var = (ez3) this.P.get(i);
+                ez3Var.getClass();
+                float scale = ez3Var.getScale();
+                float alpha = ez3Var.getAlpha() * f;
+                Rect rect = bm.Q;
+                rect.set(ez3Var.getPaddingLeft() + ((int) ez3Var.getX()), ez3Var.getPaddingTop(), (ez3Var.getWidth() + ((int) ez3Var.getX())) - ez3Var.getPaddingRight(), ez3Var.getHeight() - ez3Var.getPaddingBottom());
+                qm qmVar2 = ez3Var.d;
+                if (qmVar2 != null) {
+                    qmVar2.setBounds(rect);
+                }
+                ImageReceiver imageReceiver = ez3Var.f;
+                if (imageReceiver != null) {
+                    imageReceiver.j0(rect);
+                }
+                PorterDuffColorFilter porterDuffColorFilter = this.S.q3;
+                if (porterDuffColorFilter != null && (qmVar = ez3Var.d) != null) {
+                    qmVar.setColorFilter(porterDuffColorFilter);
+                }
+                if (scale != 1.0f) {
+                    canvas.save();
+                    canvas.scale(scale, scale, rect.centerX(), rect.centerY());
+                    m(canvas, qmVar2, ez3Var, alpha);
+                    canvas.restore();
+                } else {
+                    m(canvas, qmVar2, ez3Var, alpha);
+                }
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // eu3
+    public final void g() {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.Q;
+            if (i >= arrayList.size()) {
+                this.S.invalidate();
+                return;
+            }
+            ut5 ut5Var = ((ez3) arrayList.get(i)).n[this.L];
+            if (ut5Var != null) {
+                ut5Var.c();
+            }
+            i++;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x00f7  */
+    @Override // eu3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void i(long j) {
+        float intrinsicWidth;
+        float width;
+        int height;
+        float f;
+        int i;
+        ArrayList arrayList = this.Q;
+        arrayList.clear();
+        for (int i2 = 0; i2 < this.P.size(); i2++) {
+            ez3 ez3Var = (ez3) this.P.get(i2);
+            ez3Var.getClass();
+            ut5[] ut5VarArr = ez3Var.n;
+            qm qmVar = ez3Var.d;
+            ImageReceiver imageReceiver = qmVar != null ? qmVar.k : ez3Var.f;
+            if (imageReceiver != null) {
+                imageReceiver.setAlpha(ez3Var.getAlpha());
+                qm qmVar2 = ez3Var.d;
+                if (qmVar2 != null) {
+                    qmVar2.setColorFilter(this.S.q3);
+                }
+                int i3 = this.L;
+                ut5 Q = imageReceiver.Q(ut5VarArr[i3], i3);
+                ut5VarArr[i3] = Q;
+                Q.c = j;
+                ez3Var.r = imageReceiver;
+                if (imageReceiver.y() != null) {
+                    ez3Var.r.y().R(j);
+                }
+                if (ez3Var.r.m() != null) {
+                    ez3Var.r.m().D(j);
+                }
+                Rect rect = bm.Q;
+                rect.set(ez3Var.getPaddingLeft(), ez3Var.getPaddingTop(), ez3Var.getWidth() - ez3Var.getPaddingRight(), ez3Var.getHeight() - ez3Var.getPaddingBottom());
+                db9 y = imageReceiver.y();
+                if (y == null || (i = y.c) == 0) {
+                    fn m = imageReceiver.m();
+                    if (m == null || m.getIntrinsicHeight() == 0) {
+                        Bitmap n = imageReceiver.n();
+                        if (n != null) {
+                            width = n.getWidth();
+                            height = n.getHeight();
+                        } else {
+                            Drawable drawable = imageReceiver.n0;
+                            intrinsicWidth = (drawable == null || drawable.getIntrinsicHeight() == 0) ? 1.0f : drawable.getIntrinsicWidth() / drawable.getIntrinsicHeight();
+                            if (intrinsicWidth >= 1.0f) {
+                                float height2 = (rect.height() * intrinsicWidth) / 2.0f;
+                                int centerX = (int) (rect.centerX() - height2);
+                                rect.left = centerX;
+                                rect.right = (int) (rect.centerX() + height2);
+                            } else if (intrinsicWidth > 1.0f) {
+                                float width2 = (rect.width() / intrinsicWidth) / 2.0f;
+                                int centerY = (int) (rect.centerY() - width2);
+                                rect.top = centerY;
+                                rect.bottom = (int) (rect.centerY() + width2);
+                            }
+                            rect.offset((ez3Var.getLeft() + ((int) ez3Var.getTranslationX())) - this.O, 0);
+                            ut5VarArr[i3].d(rect);
+                            arrayList.add(ez3Var);
+                        }
+                    } else {
+                        width = m.getIntrinsicWidth();
+                        height = m.getIntrinsicHeight();
+                    }
+                    f = height;
+                } else {
+                    width = y.b;
+                    f = i;
+                }
+                intrinsicWidth = width / f;
+                if (intrinsicWidth >= 1.0f) {
+                }
+                rect.offset((ez3Var.getLeft() + ((int) ez3Var.getTranslationX())) - this.O, 0);
+                ut5VarArr[i3].d(rect);
+                arrayList.add(ez3Var);
+            }
         }
     }
 }

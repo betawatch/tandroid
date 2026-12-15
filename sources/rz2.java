@@ -2,7 +2,7 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class rz2 extends yg0 {
     private final d03 _context;
@@ -25,9 +25,9 @@ public abstract class rz2 extends yg0 {
             return qz2Var;
         }
         g03 g03Var = (g03) getContext().get(bm2.b);
-        qz2 vr3Var = g03Var != null ? new vr3(g03Var, this) : this;
-        this.intercepted = vr3Var;
-        return vr3Var;
+        qz2 xr3Var = g03Var != null ? new xr3(g03Var, this) : this;
+        this.intercepted = xr3Var;
+        return xr3Var;
     }
 
     @Override // yg0
@@ -38,12 +38,12 @@ public abstract class rz2 extends yg0 {
         if (qz2Var != null && qz2Var != this) {
             b03 b03Var = getContext().get(bm2.b);
             b03Var.getClass();
-            vr3 vr3Var = (vr3) qz2Var;
+            xr3 xr3Var = (xr3) qz2Var;
             do {
                 unsafe = cy.a;
-                j = vr3.n;
-            } while (unsafe.getObjectVolatile(vr3Var, j) == ohc.b);
-            Object objectVolatile = unsafe.getObjectVolatile(vr3Var, j);
+                j = xr3.n;
+            } while (unsafe.getObjectVolatile(xr3Var, j) == vhc.b);
+            Object objectVolatile = unsafe.getObjectVolatile(xr3Var, j);
             jc1 jc1Var = objectVolatile instanceof jc1 ? (jc1) objectVolatile : null;
             if (jc1Var != null) {
                 jc1Var.n();

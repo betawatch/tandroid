@@ -1,117 +1,80 @@
 // default package
 
-import android.os.Looper;
-import java.util.Locale;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class epd {
-    public static final Object i = new Object();
-    public final zk6 a;
+public final class epd extends bkc implements ListIterator {
     public final int b;
-    public final String c;
-    public pod g;
-    public xta h;
-    public long e = -1;
-    public long f = 0;
-    public final xh9 d = new xh9(Looper.getMainLooper(), (byte) 3);
+    public int c;
+    public final upd d;
 
-    public epd(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new zk6("RequestTracker", str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public epd(upd updVar, int i) {
+        super((byte) 7);
+        int size = updVar.size();
+        if (i < 0 || i > size) {
+            vu3.g(vif.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = updVar;
     }
 
-    public final void a(long j, pod podVar) {
-        pod podVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            podVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = podVar;
-            this.f = currentTimeMillis;
-        }
-        if (podVar2 != null) {
-            podVar2.h(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            xta xtaVar = this.h;
-            if (xtaVar != null) {
-                this.d.removeCallbacks(xtaVar);
-            }
-            xta xtaVar2 = new xta((Object) this, (byte) 27);
-            this.h = xtaVar2;
-            this.d.postDelayed(xtaVar2, this.b);
-        }
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
-    public final void b(long j, int i2, bod bodVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, bodVar, "request " + j + " completed");
-            }
-        }
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
     }
 
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            z = this.e != -1;
-        }
-        return z;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
     }
 
-    public final void e(int i2, bod bodVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                pod podVar = this.g;
-                z6f.h(podVar);
-                podVar.g(this.c, this.e, i2, bodVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                try {
-                    xta xtaVar = this.h;
-                    if (xtaVar != null) {
-                        this.d.removeCallbacks(xtaVar);
-                        this.h = null;
-                    }
-                } finally {
-                }
-            }
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            g95.p();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (!d()) {
-                return false;
-            }
-            Locale locale = Locale.ROOT;
-            e(i2, null, "clearing request " + this.e);
-            return true;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            g95.p();
+            return null;
         }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

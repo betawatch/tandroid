@@ -1,23 +1,18 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import java.lang.ref.Reference;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public abstract class t8f {
-    public static StaticLayout a;
-
-    public static sn9 a(int i, int i2, int i3, int i4) {
-        Rect rect = new Rect(i, i2, i3, i4);
-        StaticLayout staticLayout = a;
-        if (staticLayout == null) {
-            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            a = staticLayout2;
-            staticLayout = staticLayout2;
+    public static void a(ArrayList arrayList, Object obj) {
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            Object obj2 = ((Reference) arrayList.get(size)).get();
+            if (obj2 == null || obj2 == obj) {
+                arrayList.remove(size);
+                return;
+            }
         }
-        return new sn9(staticLayout, rect);
     }
 }

@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class yc0 implements Runnable {
     public final /* synthetic */ m72 a;
@@ -38,9 +38,9 @@ public final class yc0 implements Runnable {
             int i3 = iArr[1];
             int i4 = iArr[2];
             int i5 = iArr[3];
-            h75 h75Var = new h75();
-            m72Var.f = h75Var;
-            h75Var.d(i2, i3, i4, i5);
+            j75 j75Var = new j75();
+            m72Var.f = j75Var;
+            j75Var.d(i2, i3, i4, i5);
             m72Var.x = 0.0f;
             m72Var.b();
             m72Var.invalidate();

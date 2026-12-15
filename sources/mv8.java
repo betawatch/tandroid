@@ -1,21 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public final class mv8 {
-    public final vt4 a;
-    public final long b;
+    public static final mv8 a;
+    public static final mv8 b;
+    public static final mv8 c;
+    public static final /* synthetic */ mv8[] d;
 
-    public mv8(ov8 ov8Var, vt4 vt4Var) {
-        long length;
-        this.a = vt4Var;
-        long length2 = ((ov8Var.b.length() + ov8Var.a.length()) << 1) + 128;
-        w86 w86Var = (w86) vt4Var.b;
-        if (w86Var == null) {
-            length = 1024;
-        } else {
-            length = (((int[]) w86Var.c) == null ? 0L : ((int[]) w86Var.c).length << 2) + (((int[]) w86Var.b).length << 2) + 64;
-        }
-        this.b = length2 + length;
+    static {
+        mv8 mv8Var = new mv8("DEFAULT", 0);
+        a = mv8Var;
+        mv8 mv8Var2 = new mv8("VERY_LOW", 1);
+        b = mv8Var2;
+        mv8 mv8Var3 = new mv8("HIGHEST", 2);
+        c = mv8Var3;
+        d = new mv8[]{mv8Var, mv8Var2, mv8Var3};
+    }
+
+    public static mv8 valueOf(String str) {
+        return (mv8) Enum.valueOf(mv8.class, str);
+    }
+
+    public static mv8[] values() {
+        return (mv8[]) d.clone();
     }
 }

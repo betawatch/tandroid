@@ -9,9 +9,9 @@ import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.webrtc.DtmfSender;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class yc3 implements re6, et2, vd, bzb, czb, nu3, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
 
     public static /* synthetic */ void b(String str, String str2, String str3, String str4) {
@@ -21,28 +21,28 @@ public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, N
     @Override // et2
     public final Object H(mo2 mo2Var) {
         Set H = mo2Var.H(jb0.class);
-        p55 p55Var = p55.b;
-        if (p55Var == null) {
-            synchronized (p55.class) {
-                p55Var = p55.b;
-                if (p55Var == null) {
-                    p55Var = new p55((byte) 0);
-                    p55.b = p55Var;
+        r55 r55Var = r55.b;
+        if (r55Var == null) {
+            synchronized (r55.class) {
+                r55Var = r55.b;
+                if (r55Var == null) {
+                    r55Var = new r55((byte) 0);
+                    r55.b = r55Var;
                 }
             }
         }
-        return new ig3(H, p55Var);
+        return new ig3(H, r55Var);
     }
 
     public final Constructor a() {
         switch (this.a) {
             case 12:
                 if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
-                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(za4.class).getConstructor(Integer.TYPE);
+                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(bb4.class).getConstructor(Integer.TYPE);
                 }
                 return null;
             default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(za4.class).getConstructor(null);
+                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(bb4.class).getConstructor(null);
         }
     }
 
@@ -64,7 +64,7 @@ public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, N
         }
     }
 
-    @Override // vyb
+    @Override // czb
     public final void e(int i, View view) {
         Drawable background = view.getBackground();
         if (background instanceof lp2) {
@@ -76,7 +76,7 @@ public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, N
         }
     }
 
-    @Override // uyb
+    @Override // bzb
     public final int g(View view) {
         Drawable background = view.getBackground();
         if (!(background instanceof lp2)) {
@@ -89,7 +89,7 @@ public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, N
         return 0;
     }
 
-    @Override // pe6
+    @Override // re6
     public final void invoke(Object obj) {
         pk pkVar = (pk) obj;
         switch (this.a) {
@@ -136,10 +136,10 @@ public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, N
     public final void o(de deVar, int i) {
         switch (this.a) {
             case 17:
-                ij7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                lj7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
                 break;
             default:
-                ij7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                lj7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
                 break;
         }
     }
@@ -148,7 +148,7 @@ public final /* synthetic */ class yc3 implements pe6, et2, vd, uyb, vyb, lu3, N
         this.a = b;
     }
 
-    @Override // lu3
+    @Override // nu3
     public final void release() {
     }
 }

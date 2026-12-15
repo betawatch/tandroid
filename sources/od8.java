@@ -1,48 +1,40 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class od8 implements qmc {
+public final /* synthetic */ class od8 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bf8 b;
+    public final /* synthetic */ ef8 b;
 
-    public /* synthetic */ od8(bf8 bf8Var, byte b) {
+    public /* synthetic */ od8(ef8 ef8Var, byte b) {
         this.a = b;
-        this.b = bf8Var;
+        this.b = ef8Var;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
-        bf8 bf8Var = this.b;
+        ef8 ef8Var = this.b;
         switch (b) {
             case 0:
-                bf8Var.getClass();
-                bf8Var.l3 = ((Long) obj).longValue();
-                ud8 ud8Var = bf8Var.C1;
-                if (ud8Var != null) {
-                    ud8Var.Q(true);
-                    bf8Var.C1.H2();
-                }
-                bf8Var.b0(true);
-                break;
-            default:
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null) {
-                    bf8Var.j3 = tL_premium_boostsStatus;
-                    ij7.s1(bf8Var.d2).G0().b(bf8Var.c1, tL_premium_boostsStatus, new j85(bf8Var, tL_premium_boostsStatus, (byte) 21));
+                if (!ef8Var.p0(true)) {
+                    s06 I = s06.I(ef8Var.k0.w, ef8Var.c0, view);
+                    I.b(R.drawable.msg_edit, hi6.M0(2131748528, null), new ld8(ef8Var, (byte) 6), false);
+                    I.l(R.drawable.menu_delete_paid, hi6.M0(2131748527, null), new ld8(ef8Var, (byte) 7), ef8Var.l3 > 0);
+                    I.Y(5);
+                    I.l0 = true;
+                    I.c0();
                     break;
                 } else {
-                    gmb gmbVar = bf8Var.k0;
-                    if (gmbVar != null) {
-                        gmbVar.k1 = false;
-                        gmbVar.U();
-                        break;
-                    }
+                    break;
                 }
+            default:
+                ef8Var.m0.j(ef8Var.p0(false));
                 break;
         }
+        return true;
     }
 }

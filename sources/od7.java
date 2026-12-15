@@ -1,177 +1,325 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class od7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ij7 b;
-    public final /* synthetic */ TLObject c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class od7 extends vy0 {
+    public final rf0 h1;
+    public final boolean i1;
+    public final boolean j1;
+    public final x28 k1;
+    public final EditTextBoldCursor l1;
+    public final gu0 m1;
+    public final o61 n1;
+    public final jo o1;
+    public final ik p1;
+    public final ik q1;
+    public ik r1;
+    public long s1;
+    public int t1;
+    public boolean u1;
+    public final ip2[] v1;
+    public boolean w1;
 
-    public /* synthetic */ od7(ij7 ij7Var, TLObject tLObject, byte b) {
-        this.a = b;
-        this.b = ij7Var;
-        this.c = tLObject;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x040e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public od7(Context context, int i, long j, pd7 pd7Var, gw1 gw1Var, yxb yxbVar, int i2, xmc xmcVar) {
+        super(1, yxbVar, context, true);
+        jk jkVar;
+        long j2;
+        this.s1 = -1L;
+        this.v1 = new ip2[1];
+        this.j1 = i2;
+        this.y = true;
+        this.O0 = true;
+        boolean z = bf2.z(i, 24, j);
+        this.i1 = z;
+        long f = lj7.s1(i).n4.e.f();
+        jk jkVar2 = jk.a;
+        this.p1 = ik.h(f, jkVar2);
+        ik h = ik.h(r8.f.f(), jkVar2);
+        this.q1 = h;
+        if (z) {
+            this.h1 = null;
+        } else {
+            rf0 rf0Var = new rf0(i, yxbVar, context);
+            this.h1 = rf0Var;
+            rf0Var.setScaleX(0.6f);
+            rf0Var.setScaleY(0.6f);
+            rf0Var.setAlpha(0.0f);
+            rf0Var.setEnabled(false);
+            rf0Var.setClickable(false);
+            this.c.addView(rf0Var, h3f.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
+            r9f.a(rf0Var);
+            rf0Var.setOnClickListener(new vz(context, yxbVar, (byte) 1));
+        }
+        I(cyb.b5);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        LinearLayout i3 = ps9.i(context, 0);
+        linearLayout.addView(i3, h3f.t(-1, 56, 55, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        int i4 = cyb.A6;
+        ezb.X(textView, i4, null);
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(8388627);
+        textView.setText(hi6.M0(i2 == 0 ? 2131746720 : 2131746726, null));
+        textView.setTypeface(bm.o());
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        i3.addView(textView, h3f.q(-1, -1, 1.0f, rv7.D1, 22, 0, 22, 0));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_close_white);
+        int i5 = cyb.Q5;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        ezb.s(imageView, i5, yxbVar, mode);
+        r9f.a(imageView);
+        imageView.setOnClickListener(new dc7(this, (byte) 2));
+        i3.addView(imageView, h3f.q(48, 48, 0.0f, 21, 0, 0, 6, 0));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.l1 = editTextBoldCursor;
+        LinearLayout i6 = ps9.i(context, 1);
+        linearLayout.addView(i6, h3f.l(1.0f, -1, -2));
+        x28 x28Var = new x28(context, null);
+        this.k1 = x28Var;
+        editTextBoldCursor.setCursorSize(bm.M(20.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setImeOptions(268435462);
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(bm.M(42.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
+        ezb.X(editTextBoldCursor, i4, null);
+        editTextBoldCursor.requestFocus();
+        x28Var.setLeftPadding(bm.M(28.0f));
+        x28Var.e(editTextBoldCursor);
+        ik ikVar = pd7Var.a;
+        x28Var.b(1.0f, ikVar != null && !ikVar.l() ? 1.0f : 0.0f, false);
+        x28Var.setForceUseCenter2(true);
+        editTextBoldCursor.setOnFocusChangeListener(new cu0(this, (byte) 14));
+        x28Var.addView(editTextBoldCursor, h3f.e(-1, -2, 48));
+        i6.addView(x28Var, h3f.k(18.0f, 0.0f, 18.0f, 0.0f, -1, 58));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setImageResource(R.drawable.star_small_inner);
+        x28Var.addView(imageView2, h3f.d(22, 22.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.o1 = joVar;
+        int i7 = cyb.s6;
+        ezb.U(joVar, i7, null);
+        joVar.setTextSize(bm.M(13.0f));
+        joVar.setGravity(5);
+        x28Var.addView(joVar, h3f.d(-2, -1.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        ezb.X(textView2, i7, null);
+        textView2.setTextSize(1, 13.0f);
+        i6.addView(textView2, h3f.t(-1, -2, 55, 33, 4, 33, 0));
+        gu0 gu0Var = new gu0(context, (byte) 4);
+        this.m1 = gu0Var;
+        gu0Var.setCursorSize(bm.M(20.0f));
+        gu0Var.setCursorWidth(1.5f);
+        gu0Var.setTextSize(1, 17.0f);
+        gu0Var.setMaxLines(1);
+        gu0Var.setBackground(null);
+        gu0Var.setPadding(bm.M(16.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
+        ezb.X(gu0Var, i4, null);
+        gu0Var.setFocusable(false);
+        gu0Var.setClickable(false);
+        gu0Var.setEnabled(false);
+        x28 x28Var2 = new x28(context, null);
+        x28Var2.setText(hi6.M0(2131746718, null));
+        x28Var2.e(gu0Var);
+        x28Var2.addView(gu0Var, h3f.d(-1, -2.0f, 48, 0.0f, 0.0f, 48.0f, 0.0f));
+        r9f.b(x28Var2, 0.02f, 1.2f);
+        x28Var2.setOnClickListener(new tx4(this, context, yxbVar, (byte) 10));
+        i6.addView(x28Var2, h3f.k(18.0f, 24.0f, 18.0f, 0.0f, -1, 58));
+        ImageView imageView3 = new ImageView(context);
+        imageView3.setImageResource(R.drawable.arrow_more);
+        ezb.s(imageView3, i5, yxbVar, mode);
+        x28Var2.addView(imageView3, h3f.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        ezb.X(textView3, i7, null);
+        textView3.setTextSize(1, 13.0f);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) bm.V2(hi6.M0(2131746736, null)));
+        spannableStringBuilder.append(' ');
+        d37.s(null, null, 2131746735, new Object[]{Long.valueOf(lj7.s1(i).n4.h.g(TimeUnit.HOURS))}, spannableStringBuilder);
+        textView3.setText(spannableStringBuilder);
+        i6.addView(textView3, h3f.t(-1, -2, 55, 33, 4, 33, 24));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout.addView(linearLayout2, h3f.r(-1, -2, 80));
+        o61 i8 = j4c.i(24, yxbVar, context, true);
+        this.n1 = i8;
+        i8.setOnClickListener(new rh1(this, gw1Var, i, context, yxbVar, j, xmcVar));
+        if (i2 == 1) {
+            i8.i(hi6.M0(2131746725, null), false, true);
+        }
+        linearLayout2.addView(i8, h3f.k(18.0f, 0.0f, 18.0f, 8.0f, -1, 48));
+        textView2.setText(hi6.M0(2131746722, null));
+        editTextBoldCursor.setInputType(2);
+        editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(h.a()).length())});
+        if (ikVar != null) {
+            jkVar = jkVar2;
+            if (ikVar.a == jkVar) {
+                B0(ik.j(ikVar.b, jkVar), !ikVar.l(), true, false);
+                j2 = pd7Var.b;
+                if (this.s1 != j2) {
+                    this.s1 = j2;
+                    gu0Var.setText(A0(j2));
+                }
+                z0(false);
+                this.N = linearLayout;
+                editTextBoldCursor.addTextChangedListener(new pm6(this, (byte) 3));
+            }
+        } else {
+            jkVar = jkVar2;
+        }
+        B0(ik.j(0L, jkVar), false, true, false);
+        j2 = pd7Var.b;
+        if (this.s1 != j2) {
+        }
+        z0(false);
+        this.N = linearLayout;
+        editTextBoldCursor.addTextChangedListener(new pm6(this, (byte) 3));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Set set;
-        byte b = this.a;
-        ij7 ij7Var = this.b;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                ij7Var.n2 = false;
-                SharedPreferences.Editor edit = ij7Var.Z3.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                ij7Var.getUserConfig().U = true;
-                ij7Var.getUserConfig().u(false);
-                break;
-            case 1:
-                ij7Var.M0 = false;
-                ArrayList arrayList = ij7Var.O0;
-                arrayList.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList.addAll(((Vector) tLObject).objects);
-                }
-                ij7Var.getNotificationCenter().k(ov7.T2, new Object[0]);
-                break;
-            case 2:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = ij7Var.Z3.edit();
-                    edit2.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    ij7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                    ij7Var.getNotificationCenter().k(45, new Object[0]);
-                    break;
-                }
-                break;
-            case 3:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    ij7Var.g5 = (TL_account.contentSettings) tLObject;
-                    ij7Var.f5 = System.currentTimeMillis();
-                }
-                ij7Var.d5 = false;
-                TL_account.contentSettings contentsettings = ij7Var.g5;
-                if (contentsettings != null && (set = ij7Var.N3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = ij7Var.a4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", ij7Var.N3).apply();
-                    }
-                }
-                ArrayList arrayList2 = ij7Var.e5;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        ((qmc) obj).a(ij7Var.g5);
-                    }
-                    ij7Var.e5.clear();
-                    ij7Var.e5 = null;
-                }
-                ij7Var.getNotificationCenter().k(ov7.W3, new Object[0]);
-                break;
-            case 4:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                ij7Var.k4(tL_help_recentMeUrls.users, false);
-                ij7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList3 = ij7Var.s;
-                arrayList3.clear();
-                arrayList3.addAll(tL_help_recentMeUrls.urls);
-                ij7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
-            case 5:
-                ij7Var.m2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = ij7Var.Z3.edit();
-                    edit3.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings2.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings2.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    ij7Var.getNotificationsController().h0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                }
-                if (ij7Var.m2 == 0) {
-                    ij7Var.getUserConfig().T = true;
-                    ij7Var.getUserConfig().u(false);
-                    break;
-                }
-                break;
-            case 6:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        ij7 ij7Var2 = this.b;
-                        if (i2 >= size2) {
-                            ij7Var2.getUserConfig().x = true;
-                            ij7Var2.getUserConfig().u(false);
-                            ij7Var2.getNotificationCenter().k(2, 256);
-                            ij7Var2.Y1 = false;
-                            break;
-                        } else {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    j = j2 != 0 ? -j2 : -peer.channel_id;
-                                }
-                                long j3 = j;
-                                ij7Var2.getMessagesStorage().J1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) ij7Var2.T.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        ij7Var2.p2(j3, 0L, null);
-                                    }
-                                }
-                            }
-                            i2++;
-                        }
-                    }
-                }
-                break;
-            default:
-                ij7Var.Z3((TLRPC.Updates) tLObject, false);
-                break;
+    public static String A0(long j) {
+        if (j <= 0) {
+            return hi6.M0(2131746734, null);
+        }
+        String x = hi6.x(j, true);
+        if (x.isEmpty()) {
+            return x;
+        }
+        return Character.toUpperCase(x.charAt(0)) + x.substring(1);
+    }
+
+    public final void B0(ik ikVar, boolean z, boolean z2, boolean z3) {
+        int i;
+        ik ikVar2 = this.r1;
+        int i2 = this.t1;
+        this.t1 = 0;
+        if (ikVar != null) {
+            this.r1 = ikVar;
+            i = 0;
+        } else {
+            ikVar = ik.j(0L, jk.a);
+            this.r1 = ikVar;
+            i = this.t1 | 1;
+            this.t1 = i;
+        }
+        if (this.q1.b < ikVar.b) {
+            this.t1 = i | 4;
+        }
+        if (!ikVar.l() && this.p1.b > this.r1.b) {
+            this.t1 |= 2;
+        }
+        boolean z4 = z2 || ikVar2.b != this.r1.b;
+        boolean z5 = z2 || i2 != this.t1;
+        if (z5) {
+            this.k1.a(this.t1 == 0 ? 0.0f : 1.0f);
+            x28 x28Var = this.k1;
+            int i3 = this.t1;
+            if ((i3 & 4) != 0) {
+                x28Var.setText(hi6.a0(null, null, 2131743974, this.q1.g()));
+            } else if ((i3 & 2) != 0) {
+                x28Var.setText(hi6.a0(null, null, 2131743973, this.p1.g()));
+            } else {
+                x28Var.setText(hi6.M0(2131746719, null));
+            }
+        }
+        if (z4 || z5) {
+            o61 o61Var = this.n1;
+            if (this.j1) {
+                o61Var.i(hi6.M0(2131746725, null), z3, true);
+            } else if (this.r1.l()) {
+                o61Var.i(hi6.M0(2131746724, null), z3, true);
+            } else {
+                o61Var.i(j9b.a1(false, hi6.a0(null, null, 2131746723, hi6.E(this.r1.a(), ',')), this.v1), z3, true);
+            }
+            z0(z3);
+        }
+        if (z4) {
+            double d = lj7.s1(this.a).n4.B3.i * 1.0E-5d;
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            mj0.h();
+            sb.append(mj0.f("USD", 2, (long) (this.r1.c() * d * 100.0d), false));
+            this.o1.c(sb, z3, true);
+        }
+        if (z && z4) {
+            String b = this.r1.b();
+            this.l1.setText(b);
+            this.l1.setSelection(b.length());
+        }
+    }
+
+    @Override // vy0
+    public final boolean R(float f, float f2) {
+        rf0 rf0Var;
+        if (!this.u1 || (rf0Var = this.h1) == null || f < rf0Var.getX() || f > rf0Var.getX() + rf0Var.getWidth() || f2 < rf0Var.getY() || f2 > rf0Var.getY() + rf0Var.getHeight()) {
+            return super.R(f, f2);
+        }
+        return false;
+    }
+
+    @Override // vy0
+    public final void a0(float f) {
+        super.a0(f);
+        y0();
+    }
+
+    @Override // vy0
+    public final void i0() {
+        this.w1 = true;
+        y0();
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        bm.g3(new ca7(this, (byte) 3), 50L);
+    }
+
+    public final void y0() {
+        boolean z = this.w1;
+        rf0 rf0Var = this.h1;
+        boolean z2 = z && !this.I && rf0Var != null && this.b.getY() > ((float) bm.M(32.0f));
+        if (this.u1 != z2) {
+            this.u1 = z2;
+            if (rf0Var != null) {
+                rf0Var.setEnabled(z2);
+                rf0Var.setClickable(z2);
+                ct8.t(rf0Var.animate().scaleX(z2 ? 1.0f : 0.6f).scaleY(z2 ? 1.0f : 0.6f), z2 ? 1.0f : 0.0f, 180L);
+            }
+        }
+    }
+
+    public final void z0(boolean z) {
+        boolean z2 = this.t1 == 0 && (this.r1.b >= 0 || this.s1 > 0);
+        o61 o61Var = this.n1;
+        if (o61Var.e0 != z2) {
+            o61Var.setEnabled(z2);
+            o61Var.setClickable(z2);
+            if (z) {
+                ct8.t(o61Var.animate(), z2 ? 1.0f : 0.6f, 180L);
+            } else {
+                o61Var.setAlpha(z2 ? 1.0f : 0.6f);
+            }
         }
     }
 }

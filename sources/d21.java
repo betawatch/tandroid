@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class d21 extends e21 {
     public static final List c = Arrays.asList(new d21(2), new d21(3), new d21(4), new d21(1), new d21(0));
@@ -19,7 +19,7 @@ public final class d21 extends e21 {
         if (i >= 0 && i <= list.size()) {
             return (d21) list.get(i);
         }
-        e95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        g95.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
         return null;
     }
 
@@ -73,15 +73,15 @@ public final class d21 extends e21 {
     public final String m() {
         switch (this.b) {
             case 0:
-                return fi6.M0(2131747318, null);
+                return hi6.M0(2131747318, null);
             case 1:
-                return fi6.M0(2131747316, null);
+                return hi6.M0(2131747316, null);
             case 2:
-                return fi6.M0(2131747315, null);
+                return hi6.M0(2131747315, null);
             case 3:
-                return fi6.M0(2131747304, null);
+                return hi6.M0(2131747304, null);
             default:
-                return fi6.M0(2131747303, null);
+                return hi6.M0(2131747303, null);
         }
     }
 

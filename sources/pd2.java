@@ -5,7 +5,7 @@ import android.view.MotionEvent;
 import org.telegram.messenger.video.OldVideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class pd2 extends OldVideoPlayerRewinder {
     public final /* synthetic */ byte a;
@@ -18,7 +18,7 @@ public final class pd2 extends OldVideoPlayerRewinder {
 
     @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
     public final void onRewindCanceled() {
-        rp4 rp4Var;
+        tp4 tp4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -33,9 +33,9 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 Drawable[] drawableArr = PhotoViewer.f9;
                 photoViewer.h1(obtain);
                 photoViewer.A1.d(false);
-                dn8 dn8Var = photoViewer.W8;
-                if (dn8Var != null && (rp4Var = dn8Var.e) != null) {
-                    rp4Var.I.d(false);
+                gn8 gn8Var = photoViewer.W8;
+                if (gn8Var != null && (tp4Var = gn8Var.e) != null) {
+                    tp4Var.I.d(false);
                     break;
                 }
                 break;
@@ -44,15 +44,15 @@ public final class pd2 extends OldVideoPlayerRewinder {
 
     @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
     public final void onRewindStart(boolean z) {
-        rp4 rp4Var;
+        tp4 tp4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 yd2 yd2Var = (yd2) obj;
-                toc tocVar = yd2Var.gc;
-                tocVar.n = new vv9(this, (byte) 23);
-                tocVar.c(false);
+                apc apcVar = yd2Var.gc;
+                apcVar.n = new yv9(this, (byte) 23);
+                apcVar.c(false);
                 yd2Var.gc.b(!z);
                 yd2Var.gc.d(true);
                 yd2Var.invalidate();
@@ -64,19 +64,19 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 photoViewer.A1.b(z2);
                 photoViewer.A1.d(true);
                 photoViewer.f0.invalidate();
-                dn8 dn8Var = photoViewer.W8;
-                if (dn8Var != null && (rp4Var = dn8Var.e) != null) {
-                    toc tocVar2 = rp4Var.I;
-                    tocVar2.c(false);
-                    tocVar2.b(z2);
-                    tocVar2.d(true);
-                    ls1 ls1Var = rp4Var.q;
+                gn8 gn8Var = photoViewer.W8;
+                if (gn8Var != null && (tp4Var = gn8Var.e) != null) {
+                    apc apcVar2 = tp4Var.I;
+                    apcVar2.c(false);
+                    apcVar2.b(z2);
+                    apcVar2.d(true);
+                    ls1 ls1Var = tp4Var.q;
                     if (ls1Var != null) {
                         ls1Var.invalidate();
                     }
-                    kp4 kp4Var = rp4Var.o;
-                    if (kp4Var != null) {
-                        kp4Var.invalidate();
+                    mp4 mp4Var = tp4Var.o;
+                    if (mp4Var != null) {
+                        mp4Var.invalidate();
                         break;
                     }
                 }
@@ -86,7 +86,7 @@ public final class pd2 extends OldVideoPlayerRewinder {
 
     @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
     public final void updateRewindProgressUi(long j, float f, boolean z) {
-        rp4 rp4Var;
+        tp4 tp4Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -95,7 +95,7 @@ public final class pd2 extends OldVideoPlayerRewinder {
                 yd2Var.gc.e(Math.abs(j));
                 if (z) {
                     yd2Var.T5.b0 = f;
-                    yd2Var.a4();
+                    yd2Var.b4();
                     break;
                 }
                 break;
@@ -106,18 +106,18 @@ public final class pd2 extends OldVideoPlayerRewinder {
                     photoViewer.q3.h(false, f);
                     photoViewer.r3.invalidate();
                 }
-                dn8 dn8Var = photoViewer.W8;
-                if (dn8Var != null && (rp4Var = dn8Var.e) != null) {
-                    rp4Var.I.e(0L);
+                gn8 gn8Var = photoViewer.W8;
+                if (gn8Var != null && (tp4Var = gn8Var.e) != null) {
+                    tp4Var.I.e(0L);
                     if (z) {
-                        rp4Var.L = f;
-                        ls1 ls1Var = rp4Var.q;
+                        tp4Var.L = f;
+                        ls1 ls1Var = tp4Var.q;
                         if (ls1Var != null) {
                             ls1Var.invalidate();
                         }
-                        kp4 kp4Var = rp4Var.o;
-                        if (kp4Var != null) {
-                            kp4Var.invalidate();
+                        mp4 mp4Var = tp4Var.o;
+                        if (mp4Var != null) {
+                            mp4Var.invalidate();
                             break;
                         }
                     }

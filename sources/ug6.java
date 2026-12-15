@@ -1,154 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.SurfaceTexture;
-import android.os.SystemClock;
 import android.view.Surface;
-import android.view.TextureView;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class ug6 extends TextureView implements k0a, TextureView.SurfaceTextureListener {
-    public final ul4 a;
-    public volatile Surface b;
-    public volatile boolean c;
-    public int d;
-    public int e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ug6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Surface b;
+    public final /* synthetic */ SurfaceTexture c;
 
-    public ug6(Context context, ul4 ul4Var) {
-        super(context);
-        this.a = ul4Var;
-        setOpaque(false);
-        setSurfaceTextureListener(this);
+    public /* synthetic */ ug6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
+        this.a = b;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    @Override // k0a
-    public final void a(int i, int i2) {
-        bm.f3(new au((Object) this, i, i2, (byte) 9));
-    }
-
-    @Override // k0a
-    public final boolean b() {
-        return this.c;
-    }
-
-    public final void c() {
-        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
-    }
-
-    @Override // k0a
-    public Surface getSurface() {
-        return this.b;
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        int i4 = this.d;
-        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
-            setMeasuredDimension(defaultSize, defaultSize2);
-        } else {
-            float f = i4 / i3;
-            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.b = new Surface(surfaceTexture);
-        fz9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTexture surfaceTexture = this.c;
         Surface surface = this.b;
-        this.b = null;
-        fz9.I(this, new sg6(surface, surfaceTexture, (byte) 2));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int i;
-        og6 og6Var = (og6) this.a.b;
-        if (!og6Var.y) {
-            og6Var.onFirstFrameRendered();
-        }
-        ug6 ug6Var = og6Var.e;
-        if (ug6Var != null && ug6Var.isAvailable() && we6.e(512)) {
-            int videoWidth = og6Var.e.getVideoWidth();
-            int videoHeight = og6Var.e.getVideoHeight();
-            if (videoWidth <= 0 || videoHeight <= 0) {
-                return;
-            }
-            if (og6Var.e.getMeasuredWidth() < og6Var.getMeasuredWidth() || og6Var.e.getMeasuredHeight() < og6Var.getMeasuredHeight()) {
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (elapsedRealtime - og6Var.n >= 100) {
-                    og6Var.n = elapsedRealtime;
-                    int i2 = 48;
-                    if (videoWidth >= videoHeight) {
-                        i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
-                    } else {
-                        i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
-                        i = 48;
-                    }
-                    Bitmap bitmap = og6Var.h;
-                    if (bitmap == null || bitmap.getWidth() != i2 || og6Var.h.getHeight() != i) {
-                        og6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
-                    }
-                    try {
-                        og6Var.e.getBitmap(og6Var.h);
-                        Utilities.stackBlurBitmap(og6Var.h, 3);
-                        n91 n91Var = og6Var.f;
-                        n91Var.c = og6Var.h;
-                        n91Var.invalidate();
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                    }
+        switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
                 }
-            }
+                surfaceTexture.release();
+                break;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
+            case 2:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 3:
+                bm.f3(new ug6(surface, surfaceTexture, (byte) 4));
+                break;
+            default:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
         }
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
-        c();
-    }
-
-    @Override // android.view.View
-    public final void onWindowVisibilityChanged(int i) {
-        super.onWindowVisibilityChanged(i);
-        this.c = isAttachedToWindow() && i == 0 && isShown();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

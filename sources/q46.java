@@ -1,45 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q46 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ kwa c;
-    public final /* synthetic */ Object d;
+public final /* synthetic */ class q46 implements m8, tmc {
+    public final /* synthetic */ j56 a;
 
-    public /* synthetic */ q46(kwa kwaVar, Object obj, int i, byte b) {
-        this.a = b;
-        this.c = kwaVar;
-        this.d = obj;
-        this.b = i;
+    public /* synthetic */ q46(j56 j56Var) {
+        this.a = j56Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int i = this.b;
-        Object obj = this.d;
-        kwa kwaVar = this.c;
-        switch (b) {
-            case 0:
-                h56 h56Var = (h56) kwaVar;
-                if (h56Var.B1 == ((v46) obj)) {
-                    h56Var.B1 = null;
-                }
-                h56Var.k0(false);
-                h56Var.y0(i);
-                break;
-            default:
-                o58 o58Var = (o58) kwaVar;
-                o58Var.P1 = null;
-                if (((boolean[]) obj)[0]) {
-                    o58Var.s0(false);
-                }
-                o58Var.L0(i);
-                break;
+    @Override // tmc
+    public final void h(Object obj, TLRPC.Document document, Boolean bool) {
+        z46 Y = this.a.Y(obj, document, true);
+        if (bool.booleanValue()) {
+            Y.setScale(1.5f);
+        }
+    }
+
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        j56 j56Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (j56Var = this.a).s1) != null && o8Var.isShowing()) {
+            j56Var.s1.d(true);
         }
     }
 }

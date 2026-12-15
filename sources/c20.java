@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c20 implements o7, qf9 {
+public final /* synthetic */ class c20 implements o7, tf9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p30 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class c20 implements o7, qf9 {
         this.b = p30Var;
     }
 
-    @Override // qf9
+    @Override // tf9
     public final boolean c(int i, View view) {
         if (!(view instanceof q30)) {
             return false;
@@ -45,27 +45,27 @@ public final /* synthetic */ class c20 implements o7, qf9 {
                 break;
             case 1:
                 if (i == 1 || i == 2) {
-                    boolean z = doa.K0;
-                    if ((z && i == 1) || (doa.J0 && i == 2)) {
+                    boolean z = goa.K0;
+                    if ((z && i == 1) || (goa.J0 && i == 2)) {
                         MediaController.y().j0(0);
                     } else {
                         MediaController.y().j0(i);
                     }
                     p30Var.p1.f();
-                    if (z != doa.K0) {
+                    if (z != goa.K0) {
                         p30Var.n1.H0();
                         p30Var.H0(false);
                     }
                 } else if (i == 4) {
-                    if (doa.O0 == 1) {
-                        doa.D(0);
+                    if (goa.O0 == 1) {
+                        goa.D(0);
                     } else {
-                        doa.D(1);
+                        goa.D(1);
                     }
-                } else if (doa.O0 == 2) {
-                    doa.D(0);
+                } else if (goa.O0 == 2) {
+                    goa.D(0);
                 } else {
-                    doa.D(2);
+                    goa.D(2);
                 }
                 p30Var.S0();
                 break;

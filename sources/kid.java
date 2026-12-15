@@ -1,63 +1,32 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class kid implements Handler.Callback {
-    public final hx8 a;
-    public final xh9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+public final class kid extends c4 implements dn9 {
+    public static final Parcelable.Creator<kid> CREATOR = new rgd((byte) 10);
+    public final ArrayList a;
+    public final String b;
 
-    public kid(Looper looper, hx8 hx8Var) {
-        this.a = hx8Var;
-        this.n = new xh9(looper, this);
+    public kid(String str, ArrayList arrayList) {
+        this.a = arrayList;
+        this.b = str;
     }
 
-    public final void a(e65 e65Var) {
-        z6f.h(e65Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(e65Var)) {
-                String valueOf = String.valueOf(e65Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(e65Var);
-            }
-        }
+    @Override // dn9
+    public final Status a() {
+        return this.b != null ? Status.e : Status.r;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
-        }
-        d65 d65Var = (d65) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.P() && this.b.contains(d65Var)) {
-                d65Var.onConnected(null);
-            }
-        }
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.n(parcel, 1, this.a);
+        m9f.l(parcel, 2, this.b);
+        m9f.s(parcel, r);
     }
 }

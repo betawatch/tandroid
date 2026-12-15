@@ -2,23 +2,23 @@
 
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ih2 extends fa2 {
-    public r4b E0;
+    public u4b E0;
 
     @Override // fa2, lm1
     public ImageReceiver getAvatarImage() {
         return null;
     }
 
-    @Override // fa2, lm1, wq5
+    @Override // fa2, lm1, yq5
     public float getCheckBoxTranslation() {
         return 0.0f;
     }
 
     @Override // fa2, lm1
-    public pa7 getCurrentPosition() {
+    public sa7 getCurrentPosition() {
         return null;
     }
 
@@ -32,28 +32,28 @@ public final class ih2 extends fa2 {
         return getMeasuredHeight();
     }
 
-    @Override // fa2, lm1, wq5
+    @Override // fa2, lm1, yq5
     public float getSlidingOffsetX() {
         return 0.0f;
     }
 
     @Override // fa2
-    public final q8 j0(xa7 xa7Var, boolean z) {
-        r4b r4bVar = this.E0;
-        if (r4bVar == null) {
-            r4bVar = new r4b(getCurrentAccount(), getResourcesProvider(), this);
-            this.E0 = r4bVar;
+    public final q8 j0(ab7 ab7Var, boolean z) {
+        u4b u4bVar = this.E0;
+        if (u4bVar == null) {
+            u4bVar = new u4b(getCurrentAccount(), getResourcesProvider(), this);
+            this.E0 = u4bVar;
         }
-        r4bVar.a(xa7Var, !z);
+        u4bVar.a(ab7Var, !z);
         return this.E0;
     }
 
     @Override // fa2, lm1
-    public final void v(xa7 xa7Var, boolean z, boolean z2) {
-        r4b r4bVar;
-        if (!z && (r4bVar = this.E0) != null) {
-            r4bVar.a(null, false);
+    public final void w(ab7 ab7Var, boolean z, boolean z2) {
+        u4b u4bVar;
+        if (!z && (u4bVar = this.E0) != null) {
+            u4bVar.a(null, false);
         }
-        super.v(xa7Var, z, z2);
+        super.w(ab7Var, z, z2);
     }
 }

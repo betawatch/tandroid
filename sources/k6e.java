@@ -1,22 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.List;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class k6e {
-    public static final Object a(d03 d03Var, Object obj, Object obj2, ew4 ew4Var, qz2 qz2Var) {
-        Object c = usd.c(d03Var, obj2);
-        try {
-            vza vzaVar = new vza(qz2Var, d03Var);
-            ohc.a(2, ew4Var);
-            Object invoke = ew4Var.invoke(obj, vzaVar);
-            usd.a(d03Var, c);
-            if (invoke == m03.a) {
-                qz2Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            usd.a(d03Var, c);
-            throw th;
+    public static String a(String str) {
+        List list = null;
+        if (str != null) {
+            return eza.j(new eza(str, list));
         }
+        gi6.j("applicationId cannot be null");
+        return null;
     }
 }

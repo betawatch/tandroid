@@ -1,72 +1,143 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.text.Layout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class sad {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+    public CharSequence c;
+    public long a = 0;
+    public long b = 0;
+    public byte d = 2;
+    public float e = -3.4028235E38f;
+    public boolean f = true;
+    public int g = 0;
+    public float h = -3.4028235E38f;
+    public int i = TLObject.FLAG_31;
+    public float j = 1.0f;
+    public int k = TLObject.FLAG_31;
 
-    public sad(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
-    }
-
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
-    }
-
-    public static sad b(byte[] bArr) {
-        if (bArr.length < 24 || (bArr.length & 3) != 0) {
-            throw a();
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x006e, code lost:
+    
+        if (r7 == false) goto L40;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x00a9  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x006c  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x006e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final g73 a() {
+        Layout.Alignment alignment;
+        float f;
+        CharSequence charSequence;
+        float f2 = this.h;
+        float f3 = -3.4028235E38f;
+        if (f2 == -3.4028235E38f) {
+            byte b = this.d;
+            f2 = b != 4 ? b != 5 ? 0.5f : 1.0f : 0.0f;
         }
-        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
-            throw a();
-        }
-        int i = order.getInt(8);
-        int i2 = order.getInt(12);
-        long j = order.getInt(16) << 2;
-        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
-            throw a();
-        }
-        int i3 = (int) j;
-        int i4 = order.getInt(i3);
-        int i5 = i3 + 4;
-        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
-            throw a();
-        }
-        int[] iArr = new int[i4];
-        int i6 = i5;
-        int[] iArr2 = new int[i4];
-        for (int i7 = 0; i7 < i4; i7++) {
-            int i8 = i6 + 4;
-            if (i8 > bArr.length) {
-                throw a();
+        int i = this.i;
+        if (i == Integer.MIN_VALUE) {
+            byte b2 = this.d;
+            if (b2 != 1) {
+                if (b2 != 3) {
+                    if (b2 != 4) {
+                        if (b2 != 5) {
+                            i = 1;
+                        }
+                    }
+                }
+                i = 2;
             }
-            int i9 = order.getInt(i6);
-            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
-                throw a();
+            i = 0;
+        }
+        g73 g73Var = new g73();
+        byte b3 = this.d;
+        if (b3 != 1) {
+            if (b3 != 2) {
+                if (b3 != 3) {
+                    if (b3 != 4) {
+                        if (b3 != 5) {
+                            ct8.q(b3, "Unknown textAlignment: ", "WebvttCueParser");
+                            alignment = null;
+                        }
+                    }
+                }
+                alignment = Layout.Alignment.ALIGN_OPPOSITE;
+            } else {
+                alignment = Layout.Alignment.ALIGN_CENTER;
             }
-            iArr[i7] = i8;
-            iArr2[i7] = i9;
-            i6 += ((i9 + 3) & (-4)) + 4;
+            g73Var.c = alignment;
+            f = this.e;
+            boolean z = this.f;
+            if (f != -3.4028235E38f || z || (f >= 0.0f && f <= 1.0f)) {
+                if (f == -3.4028235E38f) {
+                    f3 = f;
+                }
+                g73Var.e = f3;
+                g73Var.f = z ? 1 : 0;
+                g73Var.g = this.g;
+                g73Var.h = f2;
+                g73Var.i = i;
+                float f4 = this.j;
+                if (i == 0) {
+                    f2 = 1.0f - f2;
+                } else if (i == 1) {
+                    f2 = f2 <= 0.5f ? f2 * 2.0f : (1.0f - f2) * 2.0f;
+                } else if (i != 2) {
+                    prb.b(String.valueOf(i));
+                    return null;
+                }
+                g73Var.l = Math.min(f4, f2);
+                g73Var.p = this.k;
+                charSequence = this.c;
+                if (charSequence != null) {
+                    g73Var.a = charSequence;
+                    g73Var.b = null;
+                }
+                return g73Var;
+            }
+            f3 = 1.0f;
+            g73Var.e = f3;
+            g73Var.f = z ? 1 : 0;
+            g73Var.g = this.g;
+            g73Var.h = f2;
+            g73Var.i = i;
+            float f42 = this.j;
+            if (i == 0) {
+            }
+            g73Var.l = Math.min(f42, f2);
+            g73Var.p = this.k;
+            charSequence = this.c;
+            if (charSequence != null) {
+            }
+            return g73Var;
         }
-        if (i6 <= bArr.length) {
-            return new sad(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
+        alignment = Layout.Alignment.ALIGN_NORMAL;
+        g73Var.c = alignment;
+        f = this.e;
+        boolean z2 = this.f;
+        if (f != -3.4028235E38f) {
         }
-        throw a();
+        if (f == -3.4028235E38f) {
+        }
+        g73Var.e = f3;
+        g73Var.f = z2 ? 1 : 0;
+        g73Var.g = this.g;
+        g73Var.h = f2;
+        g73Var.i = i;
+        float f422 = this.j;
+        if (i == 0) {
+        }
+        g73Var.l = Math.min(f422, f2);
+        g73Var.p = this.k;
+        charSequence = this.c;
+        if (charSequence != null) {
+        }
+        return g73Var;
     }
 }

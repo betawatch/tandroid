@@ -1,36 +1,45 @@
 // default package
 
 import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class fk9 implements hk9 {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ m41 b;
+public final /* synthetic */ class fk9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
     public final /* synthetic */ Context c;
-    public final /* synthetic */ rxb d;
-    public final /* synthetic */ Runnable e;
+    public final /* synthetic */ yxb d;
+    public final /* synthetic */ ty9 e;
 
-    public fk9(Runnable runnable, m41 m41Var, Context context, rxb rxbVar, Runnable runnable2) {
-        this.a = runnable;
-        this.b = m41Var;
+    public /* synthetic */ fk9(e eVar, Context context, yxb yxbVar, ty9 ty9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
         this.c = context;
-        this.d = rxbVar;
-        this.e = runnable2;
+        this.d = yxbVar;
+        this.e = ty9Var;
     }
 
-    @Override // hk9
-    public final void d() {
-        bm.g3(new dk9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
-    }
-
-    @Override // hk9
-    public final void g() {
-        bm.g3(new ak9(this.a, this.b, (byte) 1), 200L);
-    }
-
-    @Override // hk9
-    public final void j() {
-        this.e.run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ty9 ty9Var = this.e;
+        yxb yxbVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                m41.b0(eVar).c(bm.Q2(hi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 11), yxbVar)).j();
+                bm.f3(ty9Var);
+                break;
+            case 1:
+                m41.b0(eVar).c(bm.Q2(hi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 9), yxbVar)).j();
+                bm.f3(ty9Var);
+                break;
+            default:
+                m41.b0(eVar).c(bm.Q2(hi6.M0(2131754480, null), -1, 2, new jh1(context, (byte) 14), yxbVar)).j();
+                bm.f3(ty9Var);
+                break;
+        }
     }
 }

@@ -2,7 +2,7 @@ package com.google.android.play.core.integrity;
 
 import com.google.android.play.core.integrity.IntegrityTokenRequest;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 final class am extends IntegrityTokenRequest.Builder {
     private String a;
@@ -15,7 +15,7 @@ final class am extends IntegrityTokenRequest.Builder {
         if (str != null) {
             return new ao(str, this.b, anVar, anVar);
         }
-        irb.b("Missing required properties: nonce");
+        prb.b("Missing required properties: nonce");
         return null;
     }
 
@@ -31,7 +31,7 @@ final class am extends IntegrityTokenRequest.Builder {
             this.a = str;
             return this;
         }
-        oad.f("Null nonce");
+        xad.f("Null nonce");
         return null;
     }
 }

@@ -1,30 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class id3 {
     public final x41 a;
-    public final sk9 b;
+    public final vk9 b;
     public final gi0 c;
     public final e93 d;
     public final long e;
     public final long f;
 
-    public id3(long j, sk9 sk9Var, gi0 gi0Var, x41 x41Var, long j2, e93 e93Var) {
+    public id3(long j, vk9 vk9Var, gi0 gi0Var, x41 x41Var, long j2, e93 e93Var) {
         this.e = j;
-        this.b = sk9Var;
+        this.b = vk9Var;
         this.c = gi0Var;
         this.f = j2;
         this.a = x41Var;
         this.d = e93Var;
     }
 
-    public final id3 a(long j, sk9 sk9Var) {
+    public final id3 a(long j, vk9 vk9Var) {
         long A0;
         e93 b = this.b.b();
-        e93 b2 = sk9Var.b();
+        e93 b2 = vk9Var.b();
         if (b == null || b2 == null || !b.i1() || b.Z1(j) == 0 || b2.Z1(j) == 0) {
-            return new id3(j, sk9Var, this.c, this.a, this.f, b2);
+            return new id3(j, vk9Var, this.c, this.a, this.f, b2);
         }
         long Z1 = b.Z1(j);
         long P1 = b.P1();
@@ -43,7 +43,7 @@ public final class id3 {
             }
             A0 = c2 < c ? j4 - (b2.A0(c, j) - P1) : (b.A0(c2, j) - P12) + j4;
         }
-        return new id3(j, sk9Var, this.c, this.a, A0, b2);
+        return new id3(j, vk9Var, this.c, this.a, A0, b2);
     }
 
     public final long b(long j) {

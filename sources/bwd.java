@@ -1,6 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
 /* loaded from: classes.dex */
-public final class bwd extends pxd {
+public abstract class bwd {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        bwd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
 }

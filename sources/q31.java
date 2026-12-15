@@ -4,25 +4,25 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class q31 extends z21 {
     public final mf0 a;
     public final TextView b;
 
-    public q31(Context context, rxb rxbVar) {
-        super(context, rxbVar);
+    public q31(Context context, yxb yxbVar) {
+        super(context, yxbVar);
         mf0 mf0Var = new mf0(getContext());
         this.a = mf0Var;
         TextView textView = new TextView(getContext());
         this.b = textView;
-        addView(mf0Var, x2f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        addView(mf0Var, h3f.i(30.0f, 30.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
         textView.setGravity(8388611);
         textView.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        xyb.X(textView, vxb.qj, rxbVar);
+        ezb.X(textView, cyb.qj, yxbVar);
         textView.setTextSize(1, 15.0f);
         textView.setTypeface(Typeface.SANS_SERIF);
-        addView(textView, x2f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView, h3f.i(-1.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
     }
 
     @Override // i31

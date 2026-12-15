@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class i1f {
-    public static final void a(d03 d03Var) {
-        p16 p16Var = (p16) d03Var.get(xl5.c);
-        if (p16Var != null && !p16Var.isActive()) {
-            throw p16Var.getCancellationException();
-        }
+public final class i1f implements fz7 {
+    public static final i1f a = new i1f();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
     }
 
-    public static final p16 b(d03 d03Var) {
-        p16 p16Var = (p16) d03Var.get(xl5.c);
-        if (p16Var != null) {
-            return p16Var;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        e95.j(d03Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final bs3 c(p16 p16Var, boolean z, t16 t16Var) {
-        return p16Var instanceof d26 ? ((d26) p16Var).z(z, t16Var) : p16Var.invokeOnCompletion(t16Var.k(), z, new s16(1, t16Var, t16.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
+        throw null;
     }
 }

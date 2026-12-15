@@ -1,45 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.messenger.ImageReceiver;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ne8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ we8 b;
+    public final /* synthetic */ nmb b;
 
-    public /* synthetic */ ne8(we8 we8Var, byte b) {
+    public /* synthetic */ ne8(nmb nmbVar, byte b) {
         this.a = b;
-        this.b = we8Var;
+        this.b = nmbVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        we8 we8Var = this.b;
+        byte b2 = 0;
+        nmb nmbVar = this.b;
         switch (b) {
             case 0:
-                bf8 bf8Var = we8Var.x;
-                xe8 xe8Var = bf8Var.r1;
-                if (xe8Var != null) {
-                    gmb gmbVar = ((xlb) xe8Var).d;
-                    gmbVar.Z0 = false;
-                    gmbVar.U();
-                }
-                bf8Var.W0(false);
-                bf8Var.I2 = true;
-                bf8Var.l0.E(true);
+                nmbVar.U();
                 break;
             case 1:
-                bf8 bf8Var2 = we8Var.x;
-                bf8Var2.u3 = true;
-                bf8Var2.setActive(false);
+                nmbVar.d0 = true;
+                nmbVar.k(true);
                 break;
             case 2:
-                bf8 bf8Var3 = we8Var.x;
-                bf8Var3.u3 = true;
-                bf8Var3.setActive(false);
+                if (nmbVar.G != null) {
+                    cmb cmbVar = nmbVar.w;
+                    if (cmbVar != null) {
+                        bp5.c = true;
+                        cmbVar.setLayerType(2, null);
+                    }
+                    nmbVar.G.addListener(new wlb(nmbVar, b2));
+                    nmbVar.G.setDuration(320L);
+                    nmbVar.G.setInterpolator(f73.h);
+                    nmbVar.G.start();
+                    break;
+                }
+                break;
+            case 3:
+                nmbVar.w0 = null;
+                nmbVar.U();
+                break;
+            case 4:
+                nmbVar.P(true);
+                break;
+            case 5:
+                nmbVar.W();
+                kmb kmbVar = nmbVar.t0;
+                ImageReceiver imageReceiver = kmbVar.b;
+                if (imageReceiver != null) {
+                    imageReceiver.v0(false, true);
+                }
+                ImageReceiver imageReceiver2 = kmbVar.c;
+                if (imageReceiver2 != null) {
+                    imageReceiver2.v0(false, true);
+                    break;
+                }
                 break;
             default:
-                ((xlb) we8Var.x.r1).g(false);
+                nmbVar.i();
                 break;
         }
     }

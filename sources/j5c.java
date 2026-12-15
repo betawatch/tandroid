@@ -1,48 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum j5c extends t6c {
+public enum j5c extends a7c {
     public j5c() {
-        super("AttributeValue_singleQuoted", 38);
+        super("ScriptDataDoubleEscapedLessthanSign", 31);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        String g = ul1Var.g(t6c.F0);
-        int length = g.length();
-        x3c x3cVar = d4cVar.i;
-        if (length > 0) {
-            x3cVar.w(g);
-        } else {
-            x3cVar.j = true;
-        }
-        char d = ul1Var.d();
-        if (d == 0) {
-            d4cVar.m(this);
-            d4cVar.i.v((char) 65533);
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        if (!ul1Var.m('/')) {
+            k4cVar.c = a7c.S;
             return;
         }
-        if (d == 65535) {
-            d4cVar.l(this);
-            d4cVar.c = t6c.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                d4cVar.i.v(d);
-                return;
-            } else {
-                d4cVar.c = t6c.e0;
-                return;
-            }
-        }
-        int[] c = d4cVar.c('\'', true);
-        x3c x3cVar2 = d4cVar.i;
-        if (c != null) {
-            x3cVar2.x(c);
-        } else {
-            x3cVar2.v('&');
-        }
+        k4cVar.f('/');
+        k4cVar.e();
+        k4cVar.a(a7c.W);
     }
 }

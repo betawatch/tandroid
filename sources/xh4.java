@@ -1,46 +1,20 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
-import android.widget.PopupWindow;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class xh4 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewTreeObserver.OnPreDrawListener d;
-    public final /* synthetic */ ViewGroup e;
+public final class xh4 extends FrameLayout {
+    public kza a;
 
-    public /* synthetic */ xh4(ViewGroup viewGroup, View view, FrameLayout frameLayout, ViewTreeObserver.OnPreDrawListener onPreDrawListener, byte b) {
-        this.a = b;
-        this.e = viewGroup;
-        this.c = view;
-        this.b = frameLayout;
-        this.d = onPreDrawListener;
+    public kza getSubtitleTextView() {
+        return this.a;
     }
 
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        byte b = this.a;
-        View view = this.c;
-        ViewGroup viewGroup = this.e;
-        switch (b) {
-            case 0:
-                ((fi4) viewGroup).y = null;
-                n91 n91Var = (n91) view;
-                n91Var.animate().cancel();
-                n91Var.animate().alpha(0.0f).setDuration(150L).setListener(new zi2(this, (byte) 26));
-                break;
-            default:
-                ((xb6) viewGroup).s = null;
-                n91 n91Var2 = (n91) view;
-                n91Var2.animate().cancel();
-                n91Var2.animate().alpha(0.0f).setDuration(150L).setListener(new nx4(this, (byte) 19));
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

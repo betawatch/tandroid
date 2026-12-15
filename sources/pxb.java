@@ -1,27 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public enum pxb {
-    h(vxb.jg, vxb.kg, vxb.lg, vxb.yg, vxb.zg, vxb.Ag),
-    n(vxb.mg, vxb.ng, vxb.og, vxb.Bg, vxb.Cg, vxb.Dg),
-    r(vxb.pg, vxb.qg, vxb.rg, vxb.Eg, vxb.Fg, vxb.Gg),
-    s(vxb.sg, vxb.tg, vxb.ug, vxb.Hg, vxb.Ig, vxb.Jg),
-    w(vxb.vg, vxb.wg, vxb.xg, vxb.Kg, vxb.Lg, vxb.Mg);
+public final class pxb implements SensorEventListener {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
+        }
+        if (a.x || !a.w) {
+            return;
+        }
+        if (f > 500.0f) {
+            ceil = 1.0f;
+            cyb.h = 1.0f;
+        } else {
+            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+            cyb.h = ceil;
+        }
+        if (ceil > cyb.q) {
+            if (cyb.k) {
+                cyb.k = false;
+                bm.r(cyb.m);
+            }
+            if (cyb.j) {
+                return;
+            }
+            cyb.j = true;
+            bm.g3(cyb.l, Math.abs(cyb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+            return;
+        }
+        MediaController y = MediaController.y();
+        if (y.J) {
+            if (y.I()) {
+                return;
+            }
+            ab7 ab7Var = y.v0;
+            if (ab7Var != null && (ab7.T4(ab7Var.k) || y.v0.i4())) {
+                return;
+            }
+        }
+        if (cyb.j) {
+            cyb.j = false;
+            bm.r(cyb.l);
+        }
+        if (cyb.k) {
+            return;
+        }
+        cyb.k = true;
+        bm.g3(cyb.m, Math.abs(cyb.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+    }
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-
-    pxb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

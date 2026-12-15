@@ -1,17 +1,9 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class l55 implements b55 {
-    public b55 a;
-
-    @Override // b55
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        b55 b55Var = this.a;
-        if (b55Var != null) {
-            b55Var.J(f, f2, f3, f4, canvas);
-        }
-    }
+public interface l55 extends d55 {
+    void t(Paint paint, float f, float f2, float f3, float f4, float f5);
 }

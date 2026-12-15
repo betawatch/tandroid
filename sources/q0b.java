@@ -1,17 +1,12 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class q0b {
-    public final TL_stars.starGiftAttributeBackdrop a;
-    public final TL_stars.starGiftAttributePattern b;
-    public final TL_stars.starGiftAttributeModel c;
-
-    public q0b(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
-        this.a = stargiftattributebackdrop;
-        this.b = stargiftattributepattern;
-        this.c = stargiftattributemodel;
+public final class q0b extends ve3 {
+    @Override // ve3
+    public final float A(View view) {
+        return 0.3f;
     }
 }

@@ -1,36 +1,38 @@
 // default package
 
 import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ji9 extends wu5 {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+public final class ji9 extends yu5 {
+    public final /* synthetic */ ki9 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ji9(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    public ji9(ki9 ki9Var) {
+        this.c = ki9Var;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        a7f.j(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        ki9 ki9Var = this.c;
+        k7f.j(i, ki9Var.h);
+        Object[] objArr = ki9Var.e;
+        int i2 = i << 1;
+        boolean z = ki9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
         Objects.requireNonNull(obj);
-        return obj;
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // qu5
+    @Override // su5
     public final boolean m() {
         return true;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.e;
+        return this.c.h;
     }
 }

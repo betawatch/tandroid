@@ -1,42 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class wj4 extends mb6 {
-    public final /* synthetic */ wh2 r;
+public final /* synthetic */ class wj4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wj4(wh2 wh2Var, Context context) {
-        super(context);
-        this.r = wh2Var;
+    public /* synthetic */ wj4(dk4 dk4Var, byte b) {
+        this.a = b;
+        this.b = dk4Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((bm.M(21.0f) + r6.getRight()) > ((dk4) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // mb6, xg9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, wg9 wg9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
-            j += bm.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
-                }
-            }
-            j -= bm.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(ov7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            wg9Var.b(-j, -k, max, this.j);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        dk4 dk4Var = this.b;
+        switch (b) {
+            case 0:
+                dk4Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dk4Var.invalidate();
+                break;
+            default:
+                dk4Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dk4Var.invalidate();
+                break;
         }
     }
 }

@@ -1,43 +1,31 @@
 // default package
 
-import java.io.Serializable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class nqb implements u86, Serializable {
-    public ov4 a;
-    public volatile Object b;
-    public final Object c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class nqb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Switch b;
 
-    public nqb(ov4 ov4Var) {
-        ov4Var.getClass();
-        this.a = ov4Var;
-        this.b = xl5.d;
-        this.c = this;
+    public /* synthetic */ nqb(Switch r1, byte b) {
+        this.a = b;
+        this.b = r1;
     }
 
-    @Override // u86
-    public final Object getValue() {
-        Object obj;
-        Object obj2 = this.b;
-        xl5 xl5Var = xl5.d;
-        if (obj2 != xl5Var) {
-            return obj2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Switch r1 = this.b;
+        switch (b) {
+            case 0:
+                r1.d = null;
+                break;
+            default:
+                r1.e = null;
+                break;
         }
-        synchronized (this.c) {
-            obj = this.b;
-            if (obj == xl5Var) {
-                ov4 ov4Var = this.a;
-                ov4Var.getClass();
-                obj = ov4Var.invoke();
-                this.b = obj;
-                this.a = null;
-            }
-        }
-        return obj;
-    }
-
-    public final String toString() {
-        return this.b != xl5.d ? String.valueOf(getValue()) : "Lazy value not initialized yet.";
     }
 }

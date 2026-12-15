@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class xg6 {
-    public final byte a;
-    public final int b;
+    public final cp8 a;
+    public final h2c b;
+    public final z57 c;
+    public final long d;
+    public final float e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xg6(int i, long j) {
-        a7f.f(j >= 0);
-        this.a = i;
-        this.b = (int) j;
+    public xg6(cp8 cp8Var, h2c h2cVar, z57 z57Var, long j, float f, boolean z, long j2) {
+        this.a = cp8Var;
+        this.b = h2cVar;
+        this.c = z57Var;
+        this.d = j;
+        this.e = f;
     }
 }

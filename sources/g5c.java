@@ -1,59 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum g5c extends t6c {
+public enum g5c extends a7c {
     public g5c() {
-        super("AfterAttributeName", 35);
+        super("CharacterReferenceInData", 1);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        char d = ul1Var.d();
-        f5c f5cVar = t6c.Y;
-        if (d == 0) {
-            d4cVar.m(this);
-            d4cVar.i.u((char) 65533);
-            d4cVar.c = f5cVar;
-            return;
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        int[] c = k4cVar.c(null, false);
+        if (c == null) {
+            k4cVar.f('&');
+        } else {
+            k4cVar.h(new String(c, 0, c.length));
         }
-        if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    d4cVar.c = t6c.f0;
-                    return;
-                }
-                o4c o4cVar = t6c.a;
-                if (d == 65535) {
-                    d4cVar.l(this);
-                    d4cVar.c = o4cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                switch (d) {
-                    case ov7.w0 /* 60 */:
-                        break;
-                    case ov7.x0 /* 61 */:
-                        d4cVar.c = t6c.a0;
-                        break;
-                    case ov7.y0 /* 62 */:
-                        d4cVar.k();
-                        d4cVar.c = o4cVar;
-                        break;
-                    default:
-                        d4cVar.i.A();
-                        ul1Var.q();
-                        d4cVar.c = f5cVar;
-                        break;
-                }
-                return;
-            }
-            d4cVar.m(this);
-            d4cVar.i.A();
-            d4cVar.i.u(d);
-            d4cVar.c = f5cVar;
-        }
+        k4cVar.c = a7c.a;
     }
 }

@@ -1,136 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class nfb {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final /* synthetic */ yfb j;
+public final class nfb extends TL_stories.StoryItem {
+    public final ofb a;
 
-    public nfb(int i, long j, yfb yfbVar) {
-        this.j = yfbVar;
-        this.a = i;
-        this.b = j;
-        this.c = j == wkc.h(i).e();
-        d();
-    }
-
-    public final boolean a() {
-        return (this.c || this.j.h(this.b)) && this.f && this.h.size() < ij7.s1(this.a).n4.C.f();
-    }
-
-    public final sfb b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                return null;
-            }
-            sfb sfbVar = (sfb) arrayList.get(i2);
-            if (i == sfbVar.a) {
-                return sfbVar;
-            }
-            i2++;
-        }
-    }
-
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                return -1;
-            }
-            if (i == ((sfb) arrayList.get(i2)).a) {
-                return i2;
-            }
-            i2++;
-        }
-    }
-
-    public final void d() {
-        if (this.e || this.f) {
+    public nfb(ofb ofbVar, long j, TL_bots.botPreviewMedia botpreviewmedia) {
+        this.a = ofbVar;
+        this.dialogId = j;
+        TLRPC.MessageMedia messageMedia = botpreviewmedia.media;
+        this.media = messageMedia;
+        TLRPC.Document document = messageMedia.document;
+        if (document != null) {
+            document.date = botpreviewmedia.date;
             return;
         }
-        byte b = 1;
-        this.e = true;
-        boolean z = this.d;
-        long j = this.b;
-        int i = this.a;
-        if (z) {
-            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
-            tL_getAlbums.peer = ij7.s1(i).j1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new rv9(this, (byte) 12));
-        } else {
-            wl7 a0 = wl7.a0(i);
-            a0.a.b(new ew6((Object) a0, j, (Object) new ly8(this, b), (byte) 14));
-        }
-    }
-
-    public final void e(ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            sfb sfbVar = (sfb) obj;
-            hashMap.put(Integer.valueOf(sfbVar.a), sfbVar);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj2;
-            num.intValue();
-            sfb sfbVar2 = (sfb) hashMap.get(num);
-            if (sfbVar2 != null) {
-                arrayList3.add(sfbVar2);
-            }
-        }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList3);
-    }
-
-    public final void f() {
-        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
-        int i = this.a;
-        tL_reorderAlbums.peer = ij7.s1(i).j1(this.b);
-        tL_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tL_reorderAlbums.order.add(Integer.valueOf(((sfb) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
-    }
-
-    public final void g(boolean z) {
-        int i = this.a;
-        wl7 a0 = wl7.a0(i);
-        qr3 qr3Var = a0.a;
-        long j = this.b;
-        qr3Var.b(new el7(a0, j, this.h, (byte) 3));
-        if (z) {
-            ov7.f(i).k(ov7.m3, Long.valueOf(j), this);
+        TLRPC.Photo photo = messageMedia.photo;
+        if (photo != null) {
+            photo.date = botpreviewmedia.date;
         }
     }
 }

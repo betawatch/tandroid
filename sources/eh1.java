@@ -6,7 +6,7 @@ import android.view.ViewTreeObserver;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                 if (measuredHeight2 > measuredHeight) {
                     measuredHeight2 = i + measuredHeight;
                 }
-                View view2 = ((bh9) obj).a;
+                View view2 = ((eh9) obj).a;
                 if (!(view2 instanceof yd2)) {
                     if (view2 instanceof lm1) {
                         aVar = ((e) ih1Var).actionBar;
@@ -60,7 +60,7 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                     int heightWithKeyboard = (ih1Var.Y.getHeightWithKeyboard() - bm.M(48.0f)) - ih1Var.w.getTop();
                     float y2 = view.getY();
                     aVar3 = ((e) ih1Var).actionBar;
-                    ((yd2) view).H3(i, i2, heightWithKeyboard, 0.0f, (y2 + aVar3.getMeasuredHeight()) - ih1Var.Y.getBackgroundTranslationY(), ih1Var.Y.getMeasuredWidth(), ih1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                    ((yd2) view).I3(i, i2, heightWithKeyboard, 0.0f, (y2 + aVar3.getMeasuredHeight()) - ih1Var.Y.getBackgroundTranslationY(), ih1Var.Y.getMeasuredWidth(), ih1Var.Y.getBackgroundSizeY(), 0, 0, 0);
                     break;
                 }
                 break;
@@ -79,15 +79,15 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                     int currentItemTop = p22Var.getCurrentItemTop();
                     if (currentItemTop == Integer.MAX_VALUE) {
                         z = v52Var.f;
-                    } else if (ms9.f(13.0f, b32Var.q0(), currentItemTop) <= p22Var.getButtonsHideOffset()) {
+                    } else if (ps9.f(13.0f, b32Var.q0(), currentItemTop) <= p22Var.getButtonsHideOffset()) {
                         z = true;
                     }
                     final float f = v52Var.d;
                     final float f2 = z ? 1.0f : 0.0f;
-                    jza jzaVar = new jza(new so4(0.0f));
-                    jzaVar.b(new ov3() { // from class: n12
-                        @Override // ov3
-                        public final void a(jza jzaVar2, float f3, float f4) {
+                    mza mzaVar = new mza(new uo4(0.0f));
+                    mzaVar.b(new qv3() { // from class: n12
+                        @Override // qv3
+                        public final void a(mza mzaVar2, float f3, float f4) {
                             float f5 = f3 / 500.0f;
                             b32 b32Var2 = b32.this;
                             h22 h22Var = b32Var2.j1;
@@ -100,13 +100,13 @@ public final class eh1 implements ViewTreeObserver.OnPreDrawListener {
                             b32Var2.q1(b32Var2.I1, 0);
                         }
                     });
-                    jzaVar.a(new g31(b32Var, es0Var, b2));
-                    kza kzaVar = new kza(500.0f);
-                    jzaVar.m = kzaVar;
-                    kzaVar.a(1.0f);
-                    jzaVar.m.b(1000.0f);
-                    jzaVar.h();
-                    b32Var.z2 = jzaVar;
+                    mzaVar.a(new g31(b32Var, es0Var, b2));
+                    nza nzaVar = new nza(500.0f);
+                    mzaVar.m = nzaVar;
+                    nzaVar.a(1.0f);
+                    mzaVar.m.b(1000.0f);
+                    mzaVar.h();
+                    b32Var.z2 = mzaVar;
                     break;
                 }
                 break;

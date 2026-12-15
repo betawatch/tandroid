@@ -1,52 +1,44 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.view.MenuItem;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface opb extends MenuItem {
-    opb a(m87 m87Var);
+public final class opb implements npb, Serializable {
+    public final transient Object a = new Object();
+    public final npb b;
+    public volatile transient boolean c;
+    public transient Object d;
 
-    m87 b();
+    public opb(npb npbVar) {
+        this.b = npbVar;
+    }
 
-    @Override // android.view.MenuItem
-    int getAlphabeticModifiers();
+    @Override // npb
+    public final Object get() {
+        if (!this.c) {
+            synchronized (this.a) {
+                if (!this.c) {
+                    Object obj = this.b.get();
+                    this.d = obj;
+                    this.c = true;
+                    return obj;
+                }
+            }
+        }
+        return this.d;
+    }
 
-    @Override // android.view.MenuItem
-    CharSequence getContentDescription();
-
-    @Override // android.view.MenuItem
-    ColorStateList getIconTintList();
-
-    @Override // android.view.MenuItem
-    PorterDuff.Mode getIconTintMode();
-
-    @Override // android.view.MenuItem
-    int getNumericModifiers();
-
-    @Override // android.view.MenuItem
-    CharSequence getTooltipText();
-
-    @Override // android.view.MenuItem
-    MenuItem setAlphabeticShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    opb setContentDescription(CharSequence charSequence);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintList(ColorStateList colorStateList);
-
-    @Override // android.view.MenuItem
-    MenuItem setIconTintMode(PorterDuff.Mode mode);
-
-    @Override // android.view.MenuItem
-    MenuItem setNumericShortcut(char c, int i);
-
-    @Override // android.view.MenuItem
-    MenuItem setShortcut(char c, char c2, int i, int i2);
-
-    @Override // android.view.MenuItem
-    opb setTooltipText(CharSequence charSequence);
+    public final String toString() {
+        Object obj;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (this.c) {
+            obj = "<supplier that returned " + this.d + ">";
+        } else {
+            obj = this.b;
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
+    }
 }

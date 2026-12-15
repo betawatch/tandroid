@@ -3,27 +3,27 @@
 import android.graphics.Canvas;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class g13 extends lg9 {
-    public final g75 a = new g75(2);
-    public final /* synthetic */ rxb b;
+public final class g13 extends og9 {
+    public final i75 a = new i75(2);
+    public final /* synthetic */ yxb b;
     public final /* synthetic */ i13 c;
 
-    public g13(i13 i13Var, rxb rxbVar) {
+    public g13(i13 i13Var, yxb yxbVar) {
         this.c = i13Var;
-        this.b = rxbVar;
+        this.b = yxbVar;
     }
 
-    @Override // lg9
+    @Override // og9
     public final void g(Canvas canvas, RecyclerView recyclerView) {
         i13 i13Var = this.c;
         int max = Math.max(0, bm.M(80.0f) + ((int) i13Var.X1.getTranslationY()) + ((int) i13Var.O1.f));
-        int u0 = vxb.u0(vxb.b5, this.b);
-        g75 g75Var = this.a;
-        g75Var.b(u0);
-        g75Var.setBounds(0, max, recyclerView.getWidth(), bm.M(8.0f) + max);
-        g75Var.draw(canvas);
+        int u0 = cyb.u0(cyb.b5, this.b);
+        i75 i75Var = this.a;
+        i75Var.b(u0);
+        i75Var.setBounds(0, max, recyclerView.getWidth(), bm.M(8.0f) + max);
+        i75Var.draw(canvas);
         i13Var.T0();
         i13Var.U0();
     }

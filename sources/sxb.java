@@ -2,59 +2,123 @@
 
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class sxb extends Drawable {
-    public final float[] b;
-    private Path a = new Path();
-    public boolean c = true;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public Object d;
 
-    public sxb(float f, float f2, float f3, float f4) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
-        float M3 = bm.M(f3);
-        float M4 = bm.M(f4);
+    public sxb(int i, int i2, int i3) {
+        this.b = i;
+        this.c = i3;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(i);
+        paint.setColor(i2);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        if (this.c) {
-            this.c = false;
-            this.a.reset();
-            RectF rectF = bm.P;
-            rectF.set(getBounds());
-            this.a.addRoundRect(rectF, this.b, Path.Direction.CW);
+        int i;
+        byte b = this.a;
+        int i2 = this.c;
+        switch (b) {
+            case 0:
+                Rect bounds = getBounds();
+                canvas.drawCircle(bounds.centerX(), bounds.centerY(), i2 / 2.0f, (Paint) this.d);
+                break;
+            default:
+                Rect bounds2 = getBounds();
+                int i3 = this.b;
+                if (i3 != 7) {
+                    if (i3 == 1 || i3 == 6) {
+                        if (i2 <= 0) {
+                            i2 = bm.M(20.0f);
+                        }
+                        i = i2;
+                    } else {
+                        i = i3 == 3 ? Math.max(bounds2.width(), bounds2.height()) / 2 : (int) Math.ceil(Math.sqrt(((bounds2.top - bounds2.centerY()) * (bounds2.top - bounds2.centerY())) + ((bounds2.left - bounds2.centerX()) * (bounds2.left - bounds2.centerX()))));
+                    }
+                    canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), i, cyb.z);
+                    break;
+                } else {
+                    RectF rectF = (RectF) this.d;
+                    if (rectF == null) {
+                        rectF = new RectF();
+                        this.d = rectF;
+                    }
+                    rectF.set(bounds2);
+                    float M = i2 <= 0 ? bm.M(6.0f) : i2;
+                    canvas.drawRoundRect((RectF) this.d, M, M, cyb.z);
+                    break;
+                }
         }
-        canvas.drawPath(this.a, vxb.z);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicHeight();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        switch (this.a) {
+            case 0:
+                return this.c + this.b;
+            default:
+                return super.getIntrinsicWidth();
+        }
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.c = true;
+        switch (this.a) {
+            case 0:
+                return -2;
+            default:
+                return 0;
+        }
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setAlpha(i);
+                break;
+        }
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+                ((Paint) this.d).setColorFilter(colorFilter);
+                break;
+        }
     }
 
-    public sxb(float f, float f2) {
-        this.b = new float[]{r2, r2, r2, r2, r2, r2, r2, r2};
-        float M = bm.M(f);
-        float M2 = bm.M(f2);
+    private final void a(int i) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public sxb(int i, int i2) {
+        this.b = i;
+        this.c = i2;
     }
 }

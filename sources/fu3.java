@@ -1,14 +1,80 @@
 // default package
 
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fu3 extends IOException {
-    public final int a;
+public final class fu3 implements Parcelable {
+    public static final Parcelable.Creator<fu3> CREATOR = new p41((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    public fu3(int i, Throwable th) {
-        super(th);
-        this.a = i;
+    public fu3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = nmc.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
+    }
+
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = a71.b;
+        UUID uuid3 = this.b;
+        return uuid2.equals(uuid3) || uuid.equals(uuid3);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fu3)) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        fu3 fu3Var = (fu3) obj;
+        return Objects.equals(this.c, fu3Var.c) && Objects.equals(this.d, fu3Var.d) && Objects.equals(this.b, fu3Var.b) && Arrays.equals(this.e, fu3Var.e);
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.c;
+        int hashCode2 = Arrays.hashCode(this.e) + zu2.h((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
+        this.a = hashCode2;
+        return hashCode2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
+    }
+
+    public fu3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = tm7.n(str2);
+        this.e = bArr;
     }
 }

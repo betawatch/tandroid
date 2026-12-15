@@ -1,99 +1,45 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RectShape;
-import android.graphics.drawable.shapes.RoundRectShape;
-import android.util.StateSet;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class nxb {
-    public static final int a = vxb.X5;
-    public static float[] b;
+public final /* synthetic */ class nxb implements xmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ String c;
 
-    public static float[] a(float... fArr) {
-        return fArr.length == 0 ? new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f} : fArr.length == 1 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0])} : fArr.length == 2 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[1])} : fArr.length == 3 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[2])} : fArr.length < 8 ? new float[]{bm.M(fArr[0]), bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[2]), bm.M(fArr[3]), bm.M(fArr[3])} : new float[]{bm.M(fArr[0]), bm.M(fArr[1]), bm.M(fArr[2]), bm.M(fArr[3]), bm.M(fArr[4]), bm.M(fArr[5]), bm.M(fArr[6]), bm.M(fArr[7])};
+    public /* synthetic */ nxb(boolean z, String str, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = str;
     }
 
-    public static int b(int i) {
-        float[] fArr = b;
-        if (fArr == null) {
-            fArr = new float[3];
-            b = fArr;
-        }
-        Color.colorToHSV(i, fArr);
-        float[] fArr2 = b;
-        float f = fArr2[1];
-        if (f > 0.01f) {
-            fArr2[1] = Math.min(1.0f, Math.max(0.0f, f + (vxb.I.o() ? 0.25f : -0.25f)));
-            float[] fArr3 = b;
-            fArr3[2] = Math.min(1.0f, Math.max(0.0f, fArr3[2] + (vxb.I.o() ? 0.05f : -0.05f)));
-        } else {
-            fArr2[2] = Math.min(1.0f, Math.max(0.0f, fArr2[2] + (vxb.I.o() ? 0.1f : -0.1f)));
-        }
-        return Color.HSVToColor(ov7.K1, b);
-    }
-
-    public static tv9 c(gy9 gy9Var, int i) {
-        ColorStateList colorStateList = new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i});
-        gy9 gy9Var2 = new gy9((byte) 1);
-        if (gy9.c == null) {
-            Paint paint = new Paint(1);
-            gy9.c = paint;
-            paint.setColor(-1);
-        }
-        gy9Var2.b = gy9.c;
-        return new tv9(colorStateList, gy9Var, gy9Var2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static tv9 d(int i, int i2, float... fArr) {
-        ColorDrawable colorDrawable;
-        ShapeDrawable shapeDrawable;
-        if (i != 0) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= Math.min(8, fArr.length)) {
-                    colorDrawable = new ColorDrawable(i);
-                    break;
+    @Override // xmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        boolean z = this.b;
+        x5d x5dVar = (x5d) obj;
+        switch (b) {
+            case 0:
+                if (x5dVar != null && z && cyb.vm.add(str)) {
+                    byb bybVar = cyb.I;
+                    ayb i = bybVar != null ? bybVar.i(false) : null;
+                    if (i != null && str.equals(i.o)) {
+                        cyb.s1(true);
+                        break;
+                    }
                 }
-                if (fArr[i3] > 0.0f) {
-                    ShapeDrawable shapeDrawable2 = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                    shapeDrawable2.getPaint().setColor(i);
-                    colorDrawable = shapeDrawable2;
-                    break;
+                break;
+            default:
+                if (x5dVar != null && z && cyb.vm.add(str)) {
+                    byb bybVar2 = cyb.I;
+                    xxb xxbVar = bybVar2 != null ? bybVar2.j0 : null;
+                    if (xxbVar != null && str.equals(xxbVar.c)) {
+                        cyb.s1(true);
+                        break;
+                    }
                 }
-                i3++;
-            }
-        } else {
-            colorDrawable = null;
-        }
-        int i4 = 0;
-        while (true) {
-            if (i4 >= Math.min(8, fArr.length)) {
-                shapeDrawable = new ShapeDrawable(new RectShape());
-                shapeDrawable.getPaint().setColor(-1);
                 break;
-            }
-            if (fArr[i4] > 0.0f) {
-                shapeDrawable = new ShapeDrawable(new RoundRectShape(a(fArr), null, null));
-                shapeDrawable.getPaint().setColor(-1);
-                break;
-            }
-            i4++;
         }
-        return new tv9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{i2}), colorDrawable, shapeDrawable);
-    }
-
-    public static tv9 e(int i, float... fArr) {
-        return d(i, b(i), fArr);
-    }
-
-    public static tv9 f(int i, float... fArr) {
-        return e(vxb.v0(null, i, false), fArr);
     }
 }

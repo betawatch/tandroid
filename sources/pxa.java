@@ -1,209 +1,66 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
-import java.util.Arrays;
+import java.net.Inet4Address;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.ArrayList;
+import java.util.concurrent.CountDownLatch;
+import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pxa implements qxa {
-    public final float[] a;
-    public float[] b;
-    public float[] c;
-    public float[] d;
-    public double e;
-    public double f;
-    public double g;
-    public final /* synthetic */ sxa h;
+public final class pxa {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public final int d;
+    public final short e;
 
-    public pxa(sxa sxaVar) {
-        this.h = sxaVar;
-        int i = sxaVar.h;
-        this.a = new float[i];
-        int i2 = i * sxaVar.b;
-        this.b = new float[i2];
-        this.c = new float[i2];
-        this.d = new float[i2];
+    /* JADX WARN: Multi-variable type inference failed */
+    public pxa(SocketFactory socketFactory, ua uaVar, int i, int i2, int i3) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override // qxa
-    public final void a(int i, ByteBuffer byteBuffer) {
-        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
-        float[] fArr = this.b;
-        sxa sxaVar = this.h;
-        asFloatBuffer.get(fArr, sxaVar.j * sxaVar.b, i / 4);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override // qxa
-    public final void b(int i, ByteBuffer byteBuffer) {
-        FloatBuffer asFloatBuffer = byteBuffer.asFloatBuffer();
-        float[] fArr = this.c;
-        int i2 = this.h.b;
-        asFloatBuffer.put(fArr, 0, i * i2);
-        byteBuffer.position(((i << 2) * i2) + byteBuffer.position());
-    }
-
-    @Override // qxa
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < this.h.b * i2; i3++) {
-            this.b[i + i3] = 0.0f;
-        }
-    }
-
-    @Override // qxa
-    public final void d(int i, int i2) {
-        sxa sxaVar = this.h;
-        int i3 = sxaVar.h / i2;
-        int i4 = sxaVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            double d = 0.0d;
-            for (int i8 = 0; i8 < i5; i8++) {
-                d += this.b[(i7 * i5) + i6 + i8];
-            }
-            this.a[i7] = (float) (d / i5);
-        }
-    }
-
-    @Override // qxa
-    public final int e(int i, int i2, int i3) {
-        return s(i, i2, i3, this.b);
-    }
-
-    @Override // qxa
-    public final void f() {
-        this.g = this.e;
-    }
-
-    @Override // qxa
-    public final void flush() {
-        this.g = 0.0d;
-        this.e = 0.0d;
-        this.f = 0.0d;
-    }
-
-    @Override // qxa
-    public final Object g() {
-        return this.b;
-    }
-
-    @Override // qxa
-    public final Object h() {
-        return this.c;
-    }
-
-    @Override // qxa
-    public final void i(int i) {
-        this.c = r(this.h.k, i, this.c);
-    }
-
-    @Override // qxa
-    public final boolean j() {
-        double d = this.e;
-        return d != 0.0d && this.h.p != 0 && this.f <= d * 3.0d && d * 2.0d > this.g * 3.0d;
-    }
-
-    @Override // qxa
-    public final void k(long j, int i, long j2) {
+    public final Socket a(InetAddress[] inetAddressArr) {
+        o9d o9dVar = new o9d();
+        ArrayList arrayList = new ArrayList(inetAddressArr.length);
+        int i = 0;
+        qd qdVar = null;
         int i2 = 0;
-        while (true) {
-            sxa sxaVar = this.h;
-            int i3 = sxaVar.b;
-            if (i2 >= i3) {
-                return;
-            }
-            float[] fArr = this.c;
-            int i4 = (sxaVar.k * i3) + i2;
-            float[] fArr2 = this.d;
-            int i5 = (i * i3) + i2;
-            float f = fArr2[i5];
-            float f2 = fArr2[i5 + i3];
-            long j3 = sxaVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            fArr[i4] = (((r10 - j5) * f2) + (j5 * f)) / (j4 - (sxaVar.m * j2));
-            i2++;
-        }
-    }
-
-    @Override // qxa
-    public final Object l() {
-        return this.d;
-    }
-
-    @Override // qxa
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        float[] fArr = this.c;
-        float[] fArr2 = this.b;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                fArr[i7] = ((fArr2[i8] * i10) + (fArr2[i9] * (i - i10))) / i;
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
+        for (InetAddress inetAddress : inetAddressArr) {
+            int i3 = this.d;
+            if ((i3 != 2 || (inetAddress instanceof Inet4Address)) && (i3 != 3 || (inetAddress instanceof Inet6Address))) {
+                int i4 = i2 + this.e;
+                qd qdVar2 = new qd(i4, (byte) 16);
+                arrayList.add(new oxa(o9dVar, this.a, new InetSocketAddress(inetAddress, this.b.b), this.c, qdVar, qdVar2));
+                qdVar = qdVar2;
+                i2 = i4;
             }
         }
-    }
-
-    @Override // qxa
-    public final void n(int i) {
-        this.d = r(this.h.l, i, this.d);
-    }
-
-    @Override // qxa
-    public final int o() {
-        return 4;
-    }
-
-    @Override // qxa
-    public final void p(int i) {
-        this.b = r(this.h.j, i, this.b);
-    }
-
-    @Override // qxa
-    public final int q(int i, int i2) {
-        return s(0, i, i2, this.a);
-    }
-
-    public final float[] r(int i, int i2, float[] fArr) {
-        int length = fArr.length;
-        int i3 = this.h.b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? fArr : Arrays.copyOf(fArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(int i, int i2, int i3, float[] fArr) {
-        int i4 = this.h.b * i;
-        double d = 1.0d;
-        int i5 = 0;
-        double d2 = 0.0d;
-        int i6 = 255;
-        int i7 = i2;
-        while (i7 <= i3) {
-            double d3 = 0.0d;
-            for (int i8 = 0; i8 < i7; i8++) {
-                d3 += Math.abs(fArr[i4 + i8] - fArr[(i4 + i7) + i8]);
-            }
-            int i9 = i4;
-            double d4 = i7;
-            if (i5 * d3 < d * d4) {
-                i5 = i7;
-                d = d3;
-            }
-            if (i6 * d3 > d4 * d2) {
-                i6 = i7;
-                d2 = d3;
-            }
-            i7++;
-            i4 = i9;
+        o9dVar.b = arrayList;
+        o9dVar.a = new CountDownLatch(((ArrayList) o9dVar.b).size());
+        ArrayList arrayList2 = (ArrayList) o9dVar.b;
+        int size = arrayList2.size();
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            ((oxa) obj).start();
         }
-        this.e = d / i5;
-        this.f = d2 / i6;
-        return i5;
+        ((CountDownLatch) o9dVar.a).await();
+        Socket socket = (Socket) o9dVar.c;
+        if (socket != null) {
+            return socket;
+        }
+        Exception exc = (Exception) o9dVar.d;
+        if (exc != null) {
+            throw exc;
+        }
+        throw new u9d(44, "No viable interface to connect");
     }
 }

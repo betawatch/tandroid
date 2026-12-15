@@ -1,125 +1,42 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class o05 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    private final Path e;
-    private final Path f;
-    public final PathMeasure h;
-    public float n;
-    public boolean r;
-    public float s;
-    public ValueAnimator w;
+public final /* synthetic */ class o05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y05 b;
 
-    public o05(Context context, rxb rxbVar) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        this.e = new Path();
-        this.f = new Path();
-        this.h = new PathMeasure();
-        this.n = -1.0f;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(1.4f));
-        paint.setColor(hp2.f(0.15f, vxb.u0(vxb.u6, rxbVar), vxb.u0(vxb.X5, rxbVar)));
-        paint2.setColor(vxb.u0(vxb.xi, rxbVar));
-        paint3.setStyle(style);
-        paint3.setStrokeWidth(bm.M(1.6f));
-        paint3.setStrokeCap(Paint.Cap.ROUND);
-        paint3.setStrokeJoin(Paint.Join.ROUND);
-        paint3.setColor(vxb.u0(vxb.Bi, rxbVar));
+    public /* synthetic */ o05(y05 y05Var, byte b) {
+        this.a = b;
+        this.b = y05Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.r == z && (z2 || this.w == null)) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y05 y05Var = this.b;
+        switch (b) {
+            case 0:
+                y05Var.m1 = false;
+                break;
+            default:
+                Object obj = y05.N1;
+                if (!y05Var.I && y05Var.I1 > 0) {
+                    ValueAnimator valueAnimator = y05Var.M1;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    y05Var.M1 = ofFloat;
+                    ofFloat.addUpdateListener(new e64((Object) y05Var, y05Var.I1, (Object) new int[1], (byte) 1));
+                    y05Var.M1.setDuration(250L);
+                    y05Var.M1.setInterpolator(kb.w);
+                    y05Var.M1.start();
+                    break;
+                }
+                break;
         }
-        this.r = z;
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.w = null;
-        }
-        if (!z2 || !isAttachedToWindow()) {
-            this.s = z ? 1.0f : 0.0f;
-            invalidate();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new kd4(this, (byte) 11));
-        this.w.addListener(new nx4(this, (byte) 1));
-        this.w.setDuration(200L);
-        this.w.setInterpolator(f73.g);
-        this.w.start();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        float width = getWidth();
-        float height = getHeight();
-        float min = Math.min(1.0f, this.s / 0.6f);
-        float g = zu2.g(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
-        RectF rectF = this.d;
-        if (min < 1.0f) {
-            Paint paint = this.a;
-            float strokeWidth = paint.getStrokeWidth() / 2.0f;
-            f = 0.6f;
-            rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
-            paint.setAlpha((int) ((1.0f - min) * 255.0f));
-            canvas.drawRoundRect(rectF, bm.M(5.0f) - strokeWidth, bm.M(5.0f) - strokeWidth, paint);
-        } else {
-            f = 0.6f;
-        }
-        if (min > 0.0f) {
-            float interpolation = (f73.k.getInterpolation(min) * 0.4f) + f;
-            canvas.save();
-            canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
-            Paint paint2 = this.b;
-            paint2.setAlpha((int) (min * 255.0f));
-            rectF.set(0.0f, 0.0f, width, height);
-            canvas.drawRoundRect(rectF, bm.M(5.0f), bm.M(5.0f), paint2);
-            canvas.restore();
-        }
-        if (g > 0.0f) {
-            float f2 = this.n;
-            PathMeasure pathMeasure = this.h;
-            if (f2 != width) {
-                this.n = width;
-                float f3 = width / 18.0f;
-                this.e.rewind();
-                this.e.moveTo(4.5f * f3, 9.3f * f3);
-                this.e.lineTo(7.6f * f3, 12.3f * f3);
-                this.e.lineTo(13.6f * f3, f3 * 6.2f);
-                pathMeasure.setPath(this.e, false);
-            }
-            this.f.rewind();
-            pathMeasure.getSegment(0.0f, pathMeasure.getLength() * g, this.f, true);
-            canvas.drawPath(this.f, this.c);
-        }
-    }
-
-    public void setChecked(boolean z) {
-        a(z, false);
     }
 }

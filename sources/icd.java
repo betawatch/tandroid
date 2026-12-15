@@ -1,322 +1,184 @@
 // default package
 
-import android.R;
-import android.app.Activity;
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.animation.AccelerateInterpolator;
-import android.view.animation.DecelerateInterpolator;
-import androidx.appcompat.widget.ActionBarContainer;
-import androidx.appcompat.widget.ActionBarContextView;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class icd implements e8 {
-    public static final AccelerateInterpolator x = new AccelerateInterpolator();
-    public static final DecelerateInterpolator y = new DecelerateInterpolator();
-    public Context a;
-    public Context b;
-    public ActionBarOverlayLayout c;
-    public ActionBarContainer d;
-    public uc3 e;
-    public ActionBarContextView f;
-    public final View g;
-    public boolean h;
-    public hcd i;
-    public hcd j;
-    public vj2 k;
-    public boolean l;
-    public boolean p;
-    public boolean q;
-    public btc s;
-    public boolean t;
-    public final ArrayList m = new ArrayList();
-    public int n = 0;
-    public boolean o = true;
-    public boolean r = true;
-    public final gcd u = new gcd(this, 0);
-    public final gcd v = new gcd(this, 1);
-    public final hx8 w = new hx8((Object) this, (byte) 28);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class icd extends Layout {
+    public final hcd a;
 
-    public icd(Activity activity, boolean z) {
-        View decorView = activity.getWindow().getDecorView();
-        b(decorView);
-        if (z) {
-            return;
-        }
-        this.g = decorView.findViewById(R.id.content);
+    public icd(hcd hcdVar) {
+        super(hcdVar.a, jcd.b, Math.max(1, hcdVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
+        this.a = hcdVar;
     }
 
-    public final void a(boolean z) {
-        zsc i;
-        zsc zscVar;
-        boolean z2 = this.q;
-        if (z) {
-            if (!z2) {
-                this.q = true;
-                ActionBarOverlayLayout actionBarOverlayLayout = this.c;
-                if (actionBarOverlayLayout != null) {
-                    actionBarOverlayLayout.setShowingForActionMode(true);
-                }
-                d(false);
-            }
-        } else if (z2) {
-            this.q = false;
-            ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
-            if (actionBarOverlayLayout2 != null) {
-                actionBarOverlayLayout2.setShowingForActionMode(false);
-            }
-            d(false);
-        }
-        ActionBarContainer actionBarContainer = this.d;
-        WeakHashMap weakHashMap = jrc.a;
-        boolean isLaidOut = actionBarContainer.isLaidOut();
-        uc3 uc3Var = this.e;
-        if (!isLaidOut) {
-            if (z) {
-                ((l7c) uc3Var).a.setVisibility(4);
-                this.f.setVisibility(0);
-                return;
-            } else {
-                ((l7c) uc3Var).a.setVisibility(0);
-                this.f.setVisibility(8);
-                return;
-            }
-        }
-        if (z) {
-            l7c l7cVar = (l7c) uc3Var;
-            i = jrc.a(l7cVar.a);
-            i.a(0.0f);
-            i.c(100L);
-            i.d(new k7c(l7cVar, 4));
-            zscVar = this.f.i(0, 200L);
-        } else {
-            l7c l7cVar2 = (l7c) uc3Var;
-            zsc a = jrc.a(l7cVar2.a);
-            a.a(1.0f);
-            a.c(200L);
-            a.d(new k7c(l7cVar2, 0));
-            i = this.f.i(8, 100L);
-            zscVar = a;
-        }
-        btc btcVar = new btc();
-        ArrayList arrayList = (ArrayList) btcVar.c;
-        arrayList.add(i);
-        View view = (View) i.a.get();
-        long duration = view != null ? view.animate().getDuration() : 0L;
-        View view2 = (View) zscVar.a.get();
-        if (view2 != null) {
-            view2.animate().setStartDelay(duration);
-        }
-        arrayList.add(zscVar);
-        btcVar.b();
+    @Override // android.text.Layout
+    public final int getBottomPadding() {
+        return 0;
     }
 
-    public final void b(View view) {
-        uc3 wrapper;
-        ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(org.telegram.messenger.beta.R.id.decor_content_parent);
-        this.c = actionBarOverlayLayout;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.setActionBarVisibilityCallback(this);
-        }
-        KeyEvent.Callback findViewById = view.findViewById(org.telegram.messenger.beta.R.id.action_bar);
-        if (findViewById instanceof uc3) {
-            wrapper = (uc3) findViewById;
-        } else {
-            if (!(findViewById instanceof Toolbar)) {
-                throw new IllegalStateException("Can't make a decor toolbar out of ".concat(findViewById != null ? findViewById.getClass().getSimpleName() : "null"));
-            }
-            wrapper = ((Toolbar) findViewById).getWrapper();
-        }
-        this.e = wrapper;
-        this.f = (ActionBarContextView) view.findViewById(org.telegram.messenger.beta.R.id.action_context_bar);
-        ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(org.telegram.messenger.beta.R.id.action_bar_container);
-        this.d = actionBarContainer;
-        uc3 uc3Var = this.e;
-        if (uc3Var == null || this.f == null || actionBarContainer == null) {
-            irb.b(icd.class.getSimpleName().concat(" can only be used with a compatible window decor layout"));
-            return;
-        }
-        Context context = ((l7c) uc3Var).a.getContext();
-        this.a = context;
-        if ((((l7c) this.e).b & 4) != 0) {
-            this.h = true;
-        }
-        int i = context.getApplicationInfo().targetSdkVersion;
-        this.e.getClass();
-        if (context.getResources().getBoolean(org.telegram.messenger.beta.R.bool.abc_action_bar_embed_tabs)) {
-            this.d.setTabContainer(null);
-            ((l7c) this.e).getClass();
-        } else {
-            ((l7c) this.e).getClass();
-            this.d.setTabContainer(null);
-        }
-        this.e.getClass();
-        ((l7c) this.e).a.setCollapsible(false);
-        this.c.setHasNonEmbeddedTabs(false);
-        TypedArray obtainStyledAttributes = this.a.obtainStyledAttributes(null, va9.a, org.telegram.messenger.beta.R.attr.actionBarStyle, 0);
-        if (obtainStyledAttributes.getBoolean(14, false)) {
-            ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
-            if (!actionBarOverlayLayout2.n) {
-                irb.b("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
-                return;
-            } else {
-                this.t = true;
-                actionBarOverlayLayout2.setHideOnContentScrollEnabled(true);
-            }
-        }
-        int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(12, 0);
-        if (dimensionPixelSize != 0) {
-            ActionBarContainer actionBarContainer2 = this.d;
-            WeakHashMap weakHashMap = jrc.a;
-            brc.h(actionBarContainer2, dimensionPixelSize);
-        }
-        obtainStyledAttributes.recycle();
+    @Override // android.text.Layout
+    public final int getEllipsisCount(int i) {
+        return 0;
     }
 
-    public final void c(boolean z) {
-        if (this.h) {
-            return;
-        }
-        int i = z ? 4 : 0;
-        l7c l7cVar = (l7c) this.e;
-        int i2 = l7cVar.b;
-        this.h = true;
-        l7cVar.a((i & 4) | (i2 & (-5)));
+    @Override // android.text.Layout
+    public final int getEllipsisStart(int i) {
+        return 0;
     }
 
-    public final void d(boolean z) {
-        boolean z2 = this.q || !this.p;
-        boolean z3 = this.r;
-        byte b = 2;
-        hx8 hx8Var = this.w;
-        View view = this.g;
-        if (!z2) {
-            if (z3) {
-                this.r = false;
-                btc btcVar = this.s;
-                if (btcVar != null) {
-                    btcVar.a();
-                }
-                int i = this.n;
-                gcd gcdVar = this.u;
-                if (i != 0 || !z) {
-                    gcdVar.c();
-                    return;
-                }
-                this.d.setAlpha(1.0f);
-                this.d.setTransitioning(true);
-                btc btcVar2 = new btc();
-                ArrayList arrayList = (ArrayList) btcVar2.c;
-                float f = -this.d.getHeight();
-                if (z) {
-                    this.d.getLocationInWindow(new int[]{0, 0});
-                    f -= r13[1];
-                }
-                zsc a = jrc.a(this.d);
-                a.e(f);
-                View view2 = (View) a.a.get();
-                if (view2 != null) {
-                    view2.animate().setUpdateListener(hx8Var != null ? new veb(hx8Var, view2, b) : null);
-                }
-                if (!btcVar2.b) {
-                    arrayList.add(a);
-                }
-                if (this.o && view != null) {
-                    zsc a2 = jrc.a(view);
-                    a2.e(f);
-                    if (!btcVar2.b) {
-                        arrayList.add(a2);
-                    }
-                }
-                boolean z4 = btcVar2.b;
-                if (!z4) {
-                    btcVar2.d = x;
-                }
-                if (!z4) {
-                    btcVar2.a = 250L;
-                }
-                if (!z4) {
-                    btcVar2.e = gcdVar;
-                }
-                this.s = btcVar2;
-                btcVar2.b();
-                return;
+    @Override // android.text.Layout
+    public final boolean getLineContainsTab(int i) {
+        return false;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineCount() {
+        return this.a.g.length;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineDescent(int i) {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final Layout.Directions getLineDirections(int i) {
+        return null;
+    }
+
+    @Override // android.text.Layout
+    public final int getLineForOffset(int i) {
+        int i2 = 0;
+        while (true) {
+            hcd hcdVar = this.a;
+            if (i2 >= hcdVar.g.length) {
+                return r2.length - 1;
             }
-            return;
-        }
-        if (z3) {
-            return;
-        }
-        this.r = true;
-        btc btcVar3 = this.s;
-        if (btcVar3 != null) {
-            btcVar3.a();
-        }
-        this.d.setVisibility(0);
-        int i2 = this.n;
-        gcd gcdVar2 = this.v;
-        if (i2 == 0 && z) {
-            this.d.setTranslationY(0.0f);
-            float f2 = -this.d.getHeight();
-            if (z) {
-                this.d.getLocationInWindow(new int[]{0, 0});
-                f2 -= r13[1];
+            int i3 = i2 + 1;
+            if (i < hcdVar.e[i3]) {
+                return i2;
             }
-            this.d.setTranslationY(f2);
-            btc btcVar4 = new btc();
-            ArrayList arrayList2 = (ArrayList) btcVar4.c;
-            zsc a3 = jrc.a(this.d);
-            a3.e(0.0f);
-            View view3 = (View) a3.a.get();
-            if (view3 != null) {
-                view3.animate().setUpdateListener(hx8Var != null ? new veb(hx8Var, view3, b) : null);
-            }
-            if (!btcVar4.b) {
-                arrayList2.add(a3);
-            }
-            if (this.o && view != null) {
-                view.setTranslationY(f2);
-                zsc a4 = jrc.a(view);
-                a4.e(0.0f);
-                if (!btcVar4.b) {
-                    arrayList2.add(a4);
-                }
-            }
-            boolean z5 = btcVar4.b;
-            if (!z5) {
-                btcVar4.d = y;
-            }
-            if (!z5) {
-                btcVar4.a = 250L;
-            }
-            if (!z5) {
-                btcVar4.e = gcdVar2;
-            }
-            this.s = btcVar4;
-            btcVar4.b();
-        } else {
-            this.d.setAlpha(1.0f);
-            this.d.setTranslationY(0.0f);
-            if (this.o && view != null) {
-                view.setTranslationY(0.0f);
-            }
-            gcdVar2.c();
-        }
-        ActionBarOverlayLayout actionBarOverlayLayout = this.c;
-        if (actionBarOverlayLayout != null) {
-            WeakHashMap weakHashMap = jrc.a;
-            zqc.c(actionBarOverlayLayout);
+            i2 = i3;
         }
     }
 
-    public icd(dq dqVar) {
-        b(dqVar.getWindow().getDecorView());
+    @Override // android.text.Layout
+    public final float getLineLeft(int i) {
+        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
+    }
+
+    @Override // android.text.Layout
+    public final float getLineMax(int i) {
+        return getLineRight(i);
+    }
+
+    @Override // android.text.Layout
+    public final float getLineRight(int i) {
+        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
+    }
+
+    @Override // android.text.Layout
+    public final int getLineStart(int i) {
+        hcd hcdVar = this.a;
+        return hcdVar.e[Math.max(0, Math.min(i, hcdVar.g.length))];
+    }
+
+    @Override // android.text.Layout
+    public final int getLineTop(int i) {
+        hcd hcdVar = this.a;
+        return hcdVar.f[Math.max(0, Math.min(i, hcdVar.g.length))];
+    }
+
+    @Override // android.text.Layout
+    public final float getLineWidth(int i) {
+        return getLineRight(i) - getLineLeft(i);
+    }
+
+    @Override // android.text.Layout
+    public final int getOffsetForHorizontal(int i, float f) {
+        hcd hcdVar = this.a;
+        int max = Math.max(0, Math.min(i, hcdVar.g.length - 1));
+        float[] fArr = hcdVar.g[max];
+        int[] iArr = hcdVar.e;
+        int i2 = iArr[max + 1] - iArr[max];
+        int i3 = 0;
+        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
+            if (i4 < i2) {
+                int i5 = i4 + 1;
+                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
+                    i3 = i5;
+                }
+            }
+        }
+        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(hcdVar.a.charAt((iArr[max] + i2) - 1))) {
+            i3--;
+        }
+        return iArr[max] + i3;
+    }
+
+    @Override // android.text.Layout
+    public final int getParagraphDirection(int i) {
+        return 1;
+    }
+
+    @Override // android.text.Layout
+    public final float getPrimaryHorizontal(int i) {
+        int lineForOffset = getLineForOffset(i);
+        hcd hcdVar = this.a;
+        return hcdVar.g[lineForOffset][Math.max(0, Math.min(i - hcdVar.e[lineForOffset], r1.length - 1))];
+    }
+
+    @Override // android.text.Layout
+    public final float getSecondaryHorizontal(int i) {
+        return getPrimaryHorizontal(i);
+    }
+
+    @Override // android.text.Layout
+    public final void getSelectionPath(int i, int i2, Path path) {
+        Path path2;
+        path.reset();
+        if (i != i2) {
+            if (i2 < i) {
+                i2 = i;
+                i = i2;
+            }
+            int lineForOffset = getLineForOffset(i);
+            int lineForOffset2 = getLineForOffset(i2);
+            int i3 = lineForOffset;
+            while (i3 <= lineForOffset2) {
+                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
+                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
+                if (primaryHorizontal2 > primaryHorizontal) {
+                    path2 = path;
+                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
+                } else {
+                    path2 = path;
+                }
+                i3++;
+                path = path2;
+            }
+        }
+    }
+
+    @Override // android.text.Layout
+    public final int getTopPadding() {
+        return 0;
+    }
+
+    @Override // android.text.Layout
+    public final boolean isRtlCharAt(int i) {
+        return false;
+    }
+
+    @Override // android.text.Layout
+    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
+    }
+
+    @Override // android.text.Layout
+    public final void draw(Canvas canvas) {
     }
 }

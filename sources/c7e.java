@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class c7e implements cz7 {
-    public static final c7e a = new c7e();
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class c7e extends c4 {
+    public static final Parcelable.Creator<c7e> CREATOR = new i5e((byte) 5);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public c7e(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.k(parcel, 3, this.b, i);
+        m9f.s(parcel, r);
     }
 }

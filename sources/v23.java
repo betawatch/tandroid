@@ -10,7 +10,7 @@ import java.util.Map;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class v23 implements Comparator {
     public final /* synthetic */ byte a;
@@ -19,8 +19,8 @@ public final /* synthetic */ class v23 implements Comparator {
     public final int compare(Object obj, Object obj2) {
         long[] jArr;
         long[] jArr2;
-        n28 n28Var;
-        n28 a;
+        r28 r28Var;
+        r28 a;
         int i;
         int i2;
         switch (this.a) {
@@ -31,15 +31,15 @@ public final /* synthetic */ class v23 implements Comparator {
                 byte b = w23.f;
                 return name.substring(0, b).compareTo(((File) obj2).getName().substring(0, b));
             case 2:
-                ht3 ht3Var = (ht3) obj;
-                ht3 ht3Var2 = (ht3) obj2;
-                int x = it3.x(8);
+                jt3 jt3Var = (jt3) obj;
+                jt3 jt3Var2 = (jt3) obj2;
+                int x = kt3.x(8);
                 int i3 = 0;
                 boolean z = false;
                 boolean z2 = false;
                 while (true) {
-                    int[] iArr = ht3Var.a;
-                    jArr = ht3Var.b;
+                    int[] iArr = jt3Var.a;
+                    jArr = jt3Var.b;
                     if (i3 < iArr.length) {
                         int i4 = iArr[i3];
                         z = z;
@@ -61,8 +61,8 @@ public final /* synthetic */ class v23 implements Comparator {
                 boolean z3 = false;
                 boolean z4 = false;
                 while (true) {
-                    int[] iArr2 = ht3Var2.a;
-                    jArr2 = ht3Var2.b;
+                    int[] iArr2 = jt3Var2.a;
+                    jArr2 = jt3Var2.b;
                     if (i5 < iArr2.length) {
                         int i6 = iArr2[i5];
                         z3 = z3;
@@ -80,8 +80,8 @@ public final /* synthetic */ class v23 implements Comparator {
                         }
                     }
                 }
-                long j = (z ? jArr[1] : 0L) + (z2 ? jArr[x] : 0L) + (ht3Var.e ? 1L : 0L);
-                long j2 = (z3 ? jArr2[1] : 0L) + (z4 ? jArr2[x] : 0L) + (ht3Var2.e ? 1L : 0L);
+                long j = (z ? jArr[1] : 0L) + (z2 ? jArr[x] : 0L) + (jt3Var.e ? 1L : 0L);
+                long j2 = (z3 ? jArr2[1] : 0L) + (z4 ? jArr2[x] : 0L) + (jt3Var2.e ? 1L : 0L);
                 if (j > j2) {
                     return 1;
                 }
@@ -119,16 +119,16 @@ public final /* synthetic */ class v23 implements Comparator {
                 int i7 = gg3Var.s;
                 if (z5 && gg3Var.n) {
                     a = hg3.l;
-                    n28Var = a;
+                    r28Var = a;
                 } else {
-                    n28 n28Var2 = hg3.l;
-                    n28Var = n28Var2;
-                    a = n28Var2.a();
+                    r28 r28Var2 = hg3.l;
+                    r28Var = r28Var2;
+                    a = r28Var2.a();
                 }
                 boolean z6 = gg3Var.f.F;
                 as2 as2Var = as2.a;
                 if (z6) {
-                    as2Var = as2Var.b(Integer.valueOf(i7), Integer.valueOf(gg3Var2.s), n28Var.a());
+                    as2Var = as2Var.b(Integer.valueOf(i7), Integer.valueOf(gg3Var2.s), r28Var.a());
                 }
                 as2 b4 = as2Var.c(gg3Var.P, gg3Var2.P).b(Integer.valueOf(gg3Var.w), Integer.valueOf(gg3Var2.w), a);
                 if (gg3Var.L && gg3Var.N) {
@@ -136,12 +136,12 @@ public final /* synthetic */ class v23 implements Comparator {
                 }
                 return b4.c(gg3Var.M, gg3Var2.M).b(Integer.valueOf(i7), Integer.valueOf(gg3Var2.s), a).e();
             case 11:
-                i = ((jj3) obj2).b;
-                i2 = ((jj3) obj).b;
+                i = ((kj3) obj2).b;
+                i2 = ((kj3) obj).b;
                 break;
             case 12:
-                long j3 = wkc.h(((Integer) obj).intValue()).Z;
-                long j4 = wkc.h(((Integer) obj2).intValue()).Z;
+                long j3 = dlc.h(((Integer) obj).intValue()).Z;
+                long j4 = dlc.h(((Integer) obj2).intValue()).Z;
                 if (j3 <= j4) {
                     return j3 < j4 ? -1 : 0;
                 }
@@ -154,7 +154,7 @@ public final /* synthetic */ class v23 implements Comparator {
                 }
                 return 1;
             case 14:
-                HashMap hashMap = oy3.h;
+                HashMap hashMap = qy3.h;
                 Integer num3 = (Integer) hashMap.get((String) obj);
                 Integer num4 = (Integer) hashMap.get((String) obj2);
                 if (num3 == null) {
@@ -166,16 +166,16 @@ public final /* synthetic */ class v23 implements Comparator {
                 }
                 return num3.intValue() >= r5.intValue() ? 0 : 1;
             case 15:
-                ud9 ud9Var = (ud9) obj2;
-                String str = ((ud9) obj).f;
+                xd9 xd9Var = (xd9) obj2;
+                String str = ((xd9) obj).f;
                 int i10 = (str == null || !str.equals("❤")) ? 0 : -1;
-                String str2 = ud9Var.f;
+                String str2 = xd9Var.f;
                 return i10 - ((str2 == null || !str2.equals("❤")) ? 0 : -1);
             case 16:
                 return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
             case 17:
-                long j5 = ((cf4) obj).a;
-                long j6 = ((cf4) obj2).a;
+                long j5 = ((ef4) obj).a;
+                long j6 = ((ef4) obj2).a;
                 if (j5 <= j6) {
                     return j5 < j6 ? -1 : 0;
                 }
@@ -183,7 +183,7 @@ public final /* synthetic */ class v23 implements Comparator {
             case 18:
                 return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
             case 19:
-                List list3 = gq4.r;
+                List list3 = iq4.r;
                 return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
             case 20:
                 byte[] bArr = (byte[]) obj;
@@ -200,20 +200,20 @@ public final /* synthetic */ class v23 implements Comparator {
                 }
                 return 0;
             case 21:
-                return ix4.a((ix4) obj, (ix4) obj2);
+                return kx4.a((kx4) obj, (kx4) obj2);
             case 22:
-                return Long.compare(((ix4) obj).b(), ((ix4) obj2).b());
+                return Long.compare(((kx4) obj).b(), ((kx4) obj2).b());
             case 23:
                 Map.Entry entry = (Map.Entry) obj;
                 Map.Entry entry2 = (Map.Entry) obj2;
                 int compare = Integer.compare(((Integer) entry2.getValue()).intValue(), ((Integer) entry.getValue()).intValue());
                 return compare == 0 ? Long.compare(((Long) entry2.getKey()).longValue(), ((Long) entry.getKey()).longValue()) : compare;
             case 24:
-                return Integer.compare(((v85) obj2).b, ((v85) obj).b);
+                return Integer.compare(((x85) obj2).b, ((x85) obj).b);
             case 25:
                 return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
             case 26:
-                return ((en5) obj).a.compareTo(((en5) obj2).a);
+                return ((gn5) obj).a.compareTo(((gn5) obj2).a);
             case 27:
                 int i12 = ((yx2) obj).l;
                 int i13 = ((yx2) obj2).l;
@@ -222,8 +222,8 @@ public final /* synthetic */ class v23 implements Comparator {
                 }
                 return i12 >= i13 ? 0 : 1;
             case 28:
-                i = ((eg6) obj2).c;
-                i2 = ((eg6) obj).c;
+                i = ((gg6) obj2).c;
+                i2 = ((gg6) obj).c;
                 break;
             default:
                 return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);

@@ -1,46 +1,83 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class f59 implements v57 {
-    public final aa3 a;
-    public final u78 b;
-    public final s37 c;
-    public final ohf d;
-    public final int e;
+public final class f59 implements x1a {
+    public final int a;
+    public final boolean b;
+    public final /* synthetic */ h59 c;
 
-    public f59(aa3 aa3Var, zd3 zd3Var) {
-        u78 u78Var = new u78(zd3Var, (byte) 21);
-        s37 s37Var = new s37();
-        ohf ohfVar = new ohf((byte) 17);
-        this.a = aa3Var;
-        this.b = u78Var;
-        this.c = s37Var;
-        this.d = ohfVar;
-        this.e = TLObject.FLAG_20;
+    public f59(h59 h59Var, int i, boolean z) {
+        this.c = h59Var;
+        this.a = i;
+        this.b = z;
     }
 
-    @Override // v57
-    /* renamed from: e, reason: merged with bridge method [inline-methods] */
-    public final g59 d(hz6 hz6Var) {
-        hz6Var.b.getClass();
-        return new g59(hz6Var, this.a, this.b, this.c.G(hz6Var), this.d, this.e, null);
+    @Override // x1a
+    public final int a() {
+        return this.b ? 4 : 0;
     }
 
-    @Override // v57
-    public final v57 a() {
-        return this;
+    @Override // x1a
+    public final void b() {
+        int i = this.a;
+        h59 h59Var = this.c;
+        h59Var.M[i].C();
+        v37 v37Var = h59Var.y;
+        int v3 = h59Var.d.v3(h59Var.W);
+        IOException iOException = (IOException) v37Var.d;
+        if (iOException != null) {
+            throw iOException;
+        }
+        fh6 fh6Var = (fh6) v37Var.c;
+        if (fh6Var != null) {
+            if (v3 == Integer.MIN_VALUE) {
+                v3 = fh6Var.a;
+            }
+            IOException iOException2 = fh6Var.e;
+            if (iOException2 != null && fh6Var.f > v3) {
+                throw iOException2;
+            }
+        }
     }
 
-    @Override // v57
-    public final v57 b() {
-        return this;
+    @Override // x1a
+    public final boolean j() {
+        h59 h59Var = this.c;
+        return !h59Var.F() && h59Var.M[this.a].A(h59Var.j0);
     }
 
-    @Override // v57
-    public final v57 c(ktf ktfVar) {
-        return this;
+    @Override // x1a
+    public final int o(long j) {
+        h59 h59Var = this.c;
+        if (h59Var.F()) {
+            return 0;
+        }
+        int i = this.a;
+        h59Var.y(i);
+        v1a v1aVar = h59Var.M[i];
+        int x = v1aVar.x(j, h59Var.j0);
+        v1aVar.L(x);
+        if (x == 0) {
+            h59Var.A(i);
+        }
+        return x;
+    }
+
+    @Override // x1a
+    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
+        h59 h59Var = this.c;
+        if (h59Var.F()) {
+            return -3;
+        }
+        int i2 = this.a;
+        h59Var.y(i2);
+        int F = h59Var.M[i2].F(qq4Var, nc3Var, i, h59Var.j0);
+        if (F == -3) {
+            h59Var.A(i2);
+        }
+        return F;
     }
 }

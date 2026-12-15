@@ -1,51 +1,53 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class uwf implements psd {
-    public transient dff a;
-    public transient e3 b;
+public final class uwf extends AbstractList implements RandomAccess, ivf {
+    public final gvf a;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        bxf bxfVar = (bxf) this;
-        e3 e3Var2 = new e3(bxfVar, bxfVar.c, (byte) 1);
-        this.b = e3Var2;
-        return e3Var2;
+    public uwf(gvf gvfVar) {
+        this.a = gvfVar;
     }
 
-    public final Set b() {
-        dff dffVar = this.a;
-        if (dffVar != null) {
-            return dffVar;
-        }
-        bxf bxfVar = (bxf) this;
-        dff dffVar2 = new dff(bxfVar, bxfVar.c);
-        this.a = dffVar2;
-        return dffVar2;
+    @Override // ivf
+    public final Object b(int i) {
+        return this.a.b.get(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof psd) {
-            return a().equals(((uwf) ((psd) obj)).a());
-        }
-        return false;
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        return this.a.get(i);
     }
 
-    public final int hashCode() {
-        return ((wr2) ((e3) a()).d).hashCode();
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return new xrd(this);
     }
 
-    public final String toString() {
-        return ((wr2) ((e3) a()).d).toString();
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new wee(this, i);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override // ivf
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // ivf
+    public final ivf zzd() {
+        return this;
     }
 }

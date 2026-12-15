@@ -1,25 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum p5c extends t6c {
+public enum p5c extends a7c {
     public p5c() {
-        super("MarkupDeclarationOpen", 43);
+        super("AttributeValue_doubleQuoted", 37);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        if (ul1Var.k("--")) {
-            d4cVar.n.s();
-            d4cVar.c = t6c.i0;
-        } else if (ul1Var.l("DOCTYPE")) {
-            d4cVar.c = t6c.o0;
-        } else if (ul1Var.k("[CDATA[")) {
-            d4cVar.e();
-            d4cVar.c = t6c.E0;
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        String g = ul1Var.g(a7c.G0);
+        int length = g.length();
+        e4c e4cVar = k4cVar.i;
+        if (length > 0) {
+            e4cVar.w(g);
         } else {
-            d4cVar.m(this);
-            d4cVar.a(t6c.g0);
+            e4cVar.j = true;
+        }
+        char d = ul1Var.d();
+        if (d == 0) {
+            k4cVar.m(this);
+            k4cVar.i.v((char) 65533);
+            return;
+        }
+        if (d == '\"') {
+            k4cVar.c = a7c.e0;
+            return;
+        }
+        if (d != '&') {
+            if (d != 65535) {
+                k4cVar.i.v(d);
+                return;
+            } else {
+                k4cVar.l(this);
+                k4cVar.c = a7c.a;
+                return;
+            }
+        }
+        int[] c = k4cVar.c('\"', true);
+        e4c e4cVar2 = k4cVar.i;
+        if (c != null) {
+            e4cVar2.x(c);
+        } else {
+            e4cVar2.v('&');
         }
     }
 }

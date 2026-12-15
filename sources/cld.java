@@ -1,30 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cld extends puf {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class cld {
+    public final /* synthetic */ af1 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cld(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public cld(af1 af1Var) {
+        this.a = af1Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        zif.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void a() {
+        af1 af1Var = this.a;
+        ynd yndVar = af1Var.e;
+        if (yndVar != null) {
+            try {
+                ui9 ui9Var = af1Var.j;
+                if (ui9Var != null) {
+                    ui9Var.u();
+                }
+                nnd nndVar = (nnd) yndVar;
+                Parcel R = nndVar.R();
+                int i = awd.a;
+                R.writeInt(0);
+                nndVar.V(R, 1);
+            } catch (RemoteException e) {
+                af1.m.a(e, "Unable to call %s on %s.", "onConnected", ynd.class.getSimpleName());
+            }
+            ajd ajdVar = af1Var.l;
+            if (ajdVar != null) {
+                mo2.L((mo2) ajdVar.b, new nxf(new jn8(3)));
+            }
+        }
     }
 }

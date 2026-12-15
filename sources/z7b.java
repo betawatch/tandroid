@@ -1,40 +1,32 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z7b implements View.OnClickListener {
+public final /* synthetic */ class z7b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t8b b;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ z7b(t8b t8bVar, byte b) {
+    public /* synthetic */ z7b(Runnable runnable, Runnable runnable2, byte b) {
         this.a = b;
-        this.b = t8bVar;
+        this.b = runnable;
+        this.c = runnable2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        t8b t8bVar = this.b;
+        Runnable runnable = this.c;
+        Runnable runnable2 = this.b;
         switch (b) {
             case 0:
-                if (t8bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    kh0 kh0Var = new kh0();
-                    kh0Var.a = true;
-                    Q.showAsSheet(new g9b(), kh0Var);
-                    break;
-                }
+                runnable2.run();
+                runnable.run();
                 break;
             default:
-                if (t8bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    kh0 kh0Var2 = new kh0();
-                    kh0Var2.a = true;
-                    Q2.showAsSheet(new g9b(), kh0Var2);
+                lxb.b(runnable2);
+                if (runnable != null) {
+                    bm.f3(runnable);
                     break;
                 }
                 break;

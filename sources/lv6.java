@@ -1,424 +1,548 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lv6 implements Runnable {
+public final /* synthetic */ class lv6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ my6 b;
+    public final /* synthetic */ py6 b;
 
-    public /* synthetic */ lv6(my6 my6Var, byte b) {
+    public /* synthetic */ lv6(py6 py6Var, byte b) {
         this.a = b;
-        this.b = my6Var;
+        this.b = py6Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x010a  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0180  */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1 */
-    /* JADX WARN: Type inference failed for: r5v2, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r5v4 */
-    /* JADX WARN: Type inference failed for: r5v5, types: [org.telegram.tgnet.TLRPC$TL_help_premiumPromo] */
-    /* JADX WARN: Type inference failed for: r5v57 */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r9v0, types: [my6, zg0] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo;
-        SQLiteCursor queryFinalized;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i;
-        int i2;
-        ArrayList arrayList3;
-        int i3;
-        SQLiteCursor queryFinalized2;
-        int i4;
-        TLRPC.TL_attachMenuBots tL_attachMenuBots;
-        int i5;
-        long j;
-        int i6;
-        SQLiteCursor queryFinalized3;
-        int i7;
-        long j2;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ?? r5 = 0;
-        r5 = null;
-        TLRPC.TL_attachMenuBots tL_attachMenuBots2 = null;
-        r5 = null;
-        SQLiteCursor sQLiteCursor = null;
-        r5 = null;
-        r5 = null;
-        ArrayList arrayList4 = null;
-        r5 = null;
-        SQLiteCursor sQLiteCursor2 = null;
-        r5 = null;
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo2 = null;
-        TLRPC.TL_help_premiumPromo tL_help_premiumPromo3 = null;
-        SQLiteCursor sQLiteCursor3 = null;
-        int i8 = 0;
-        ?? r9 = this.b;
-        try {
-            switch (b) {
-                case 0:
-                    ov7.f(r9.currentAccount).k(ov7.b5, new Object[0]);
-                    return;
-                case 1:
-                    r9.getNotificationCenter().k(ov7.E1, new Object[0]);
-                    return;
-                case 2:
-                    r9.getNotificationCenter().k(ov7.E1, new Object[0]);
-                    return;
-                case 3:
-                    r9.getNotificationCenter().k(ov7.l5, new Object[0]);
-                    return;
-                case 4:
-                    try {
-                        long currentTimeMillis = System.currentTimeMillis() - 604800000;
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM stickersets2 WHERE date < " + currentTimeMillis).stepThis().dispose();
-                        return;
-                    } catch (Exception e) {
-                        zf4.g(e, true);
-                        return;
-                    }
-                case 5:
-                    r9.getNotificationCenter().k(84, new Object[0]);
-                    r9.getNotificationCenter().k(85, new Object[0]);
-                    r9.getNotificationCenter().k(86, new Object[0]);
-                    r9.getNotificationCenter().k(87, new Object[0]);
-                    return;
-                case 6:
-                    r9.getUserConfig().W = true;
-                    r9.getUserConfig().s = (int) (System.currentTimeMillis() / 1000);
-                    r9.getUserConfig().u(false);
-                    return;
-                case 7:
-                    r9.getMediaDataController().Y0(false, false, true, 2);
-                    return;
-                case 8:
-                    r9.m1();
-                    ov7.e().k(ov7.a5, new Object[0]);
-                    return;
-                case 9:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = 0").stepThis().dispose();
-                        return;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                case 10:
-                    r9.getNotificationCenter().k(ov7.o3, new Object[0]);
-                    return;
-                case 11:
-                    r9.x1 = false;
-                    return;
-                case 12:
-                    r9.x1 = false;
-                    wkc userConfig = r9.getUserConfig();
-                    userConfig.w = true;
-                    userConfig.u(false);
-                    return;
-                case 13:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE type = 3").stepThis().dispose();
-                        return;
-                    } catch (Exception e2) {
-                        zf4.g(e2, true);
-                        return;
-                    }
-                case 14:
-                    ArrayList arrayList5 = new ArrayList();
-                    ArrayList arrayList6 = new ArrayList();
-                    ArrayList arrayList7 = new ArrayList();
-                    ArrayList arrayList8 = new ArrayList();
-                    ArrayList arrayList9 = new ArrayList();
-                    ArrayList arrayList10 = new ArrayList();
-                    my6 my6Var = this.b;
-                    long e3 = my6Var.getUserConfig().e();
-                    try {
-                        ArrayList arrayList11 = new ArrayList();
-                        ArrayList arrayList12 = new ArrayList();
-                        SQLiteCursor queryFinalized4 = my6Var.getMessagesStorage().b.queryFinalized("SELECT did, type, rating FROM chat_hints WHERE 1 ORDER BY rating DESC", new Object[0]);
-                        while (queryFinalized4.next()) {
-                            long j3 = e3;
-                            long longValue = queryFinalized4.longValue(i8);
-                            if (longValue == j3) {
-                                e3 = j3;
-                            } else {
-                                int intValue = queryFinalized4.intValue(1);
-                                TLRPC.TL_topPeer tL_topPeer = new TLRPC.TL_topPeer();
-                                my6 my6Var2 = my6Var;
-                                ArrayList arrayList13 = arrayList9;
-                                tL_topPeer.rating = queryFinalized4.doubleValue(2);
-                                if (longValue > 0) {
-                                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                    tL_topPeer.peer = tL_peerUser;
-                                    tL_peerUser.user_id = longValue;
-                                    arrayList11.add(Long.valueOf(longValue));
-                                } else {
-                                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                                    tL_topPeer.peer = tL_peerChat;
-                                    long j4 = -longValue;
-                                    tL_peerChat.chat_id = j4;
-                                    arrayList12.add(Long.valueOf(j4));
-                                }
-                                if (intValue == 0) {
-                                    arrayList5.add(tL_topPeer);
-                                } else if (intValue == 1) {
-                                    arrayList6.add(tL_topPeer);
-                                } else if (intValue == 2) {
-                                    arrayList8.add(tL_topPeer);
-                                } else if (intValue == 3) {
-                                    arrayList7.add(tL_topPeer);
-                                }
-                                i8 = 0;
-                                my6Var = my6Var2;
-                                e3 = j3;
-                                arrayList9 = arrayList13;
-                            }
-                        }
-                        my6 my6Var3 = my6Var;
-                        ArrayList arrayList14 = arrayList9;
-                        queryFinalized4.dispose();
-                        if (arrayList11.isEmpty()) {
-                            arrayList = arrayList14;
-                        } else {
-                            arrayList = arrayList14;
-                            my6Var3.getMessagesStorage().m0(arrayList11, arrayList, false);
-                        }
-                        if (!arrayList12.isEmpty()) {
-                            my6Var3.getMessagesStorage().R(TextUtils.join(",", arrayList12), arrayList10);
-                        }
-                        bm.f3(new bh7((Object) my6Var3, (Object) arrayList, (Object) arrayList10, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (Object) arrayList8, (byte) 15));
-                        return;
-                    } catch (Exception e4) {
-                        zf4.g(e4, true);
-                        return;
-                    }
-                case 15:
-                    my6 my6Var4 = this.b;
-                    try {
-                        try {
-                            queryFinalized2 = my6Var4.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM reactions", new Object[0]);
-                        } catch (Exception e5) {
-                            e = e5;
-                            arrayList2 = null;
-                        }
-                        try {
-                            try {
-                                if (queryFinalized2.next()) {
-                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
-                                    if (byteBufferValue != null) {
-                                        int readInt32 = byteBufferValue.readInt32(false);
-                                        arrayList2 = new ArrayList(readInt32);
-                                        for (int i9 = 0; i9 < readInt32; i9++) {
-                                            try {
-                                                arrayList2.add(TLRPC.TL_availableReaction.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true));
-                                            } catch (Exception e6) {
-                                                e = e6;
-                                                sQLiteCursor2 = queryFinalized2;
-                                                i3 = 0;
-                                                zf4.g(e, false);
-                                                if (sQLiteCursor2 != null) {
-                                                    sQLiteCursor2.dispose();
-                                                }
-                                                i2 = i3;
-                                                i = 0;
-                                                arrayList3 = arrayList2;
-                                                bm.f3(new wv6(my6Var4, arrayList3, i2, i, (byte) 0));
-                                                return;
-                                            }
+        final byte b2 = 4;
+        final byte b3 = 0;
+        final py6 py6Var = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new Runnable() { // from class: vw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        py6 py6Var2 = py6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b4) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var3 = py6Var;
+                                    py6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    py6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    py6Var3.getUserConfig().u(false);
+                                    py6Var3.u1(py6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (py6Var3.currentAccount == dlc.t0) {
+                                            py6Var3.n1(st5.b(tL_messages_stickerSet.documents.get(i)), 0);
                                         }
-                                        byteBufferValue.reuse();
-                                        arrayList4 = arrayList2;
                                     }
-                                    i3 = queryFinalized2.intValue(1);
-                                    try {
-                                        i4 = queryFinalized2.intValue(2);
-                                        i8 = i3;
-                                    } catch (Exception e7) {
-                                        e = e7;
-                                        arrayList2 = arrayList4;
-                                        sQLiteCursor2 = queryFinalized2;
-                                        zf4.g(e, false);
-                                        if (sQLiteCursor2 != null) {
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    py6Var2.getMessagesStorage().a.b(new ov6(py6Var2, (byte) 13));
+                                    py6Var2.g0[0].clear();
+                                    rv7.f(py6Var2.currentAccount).k(89, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var4 = py6Var;
+                                    py6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    py6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    py6Var4.getUserConfig().u(false);
+                                    py6Var4.u1(py6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var4.getNotificationCenter().k(rv7.Z2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    py6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    py6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var5 = py6Var;
+                                    py6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    py6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    py6Var5.getUserConfig().u(false);
+                                    py6Var5.u1(py6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var5.getNotificationCenter().k(rv7.a3, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var6 = py6Var;
+                                    py6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    py6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    py6Var6.getUserConfig().u(false);
+                                    py6Var6.u1(py6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                if (tL_error == null) {
+                    py6Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new ov6(py6Var, (byte) 12));
+                    break;
+                } else {
+                    bm.f3(new ov6(py6Var, (byte) 11));
+                    break;
+                }
+            case 2:
+                final byte b4 = 1;
+                bm.f3(new Runnable() { // from class: vw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b4;
+                        py6 py6Var2 = py6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var3 = py6Var;
+                                    py6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    py6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    py6Var3.getUserConfig().u(false);
+                                    py6Var3.u1(py6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (py6Var3.currentAccount == dlc.t0) {
+                                            py6Var3.n1(st5.b(tL_messages_stickerSet.documents.get(i)), 0);
                                         }
-                                        i2 = i3;
-                                        i = 0;
-                                        arrayList3 = arrayList2;
-                                        bm.f3(new wv6(my6Var4, arrayList3, i2, i, (byte) 0));
-                                        return;
                                     }
-                                } else {
-                                    i4 = 0;
+                                    break;
                                 }
-                                queryFinalized2.dispose();
-                                i = i4;
-                                i2 = i8;
-                                arrayList3 = arrayList4;
-                            } catch (Exception e8) {
-                                e = e8;
-                                arrayList2 = arrayList4;
-                                i3 = 0;
-                            }
-                            bm.f3(new wv6(my6Var4, arrayList3, i2, i, (byte) 0));
-                            return;
-                        } catch (Throwable th) {
-                            th = th;
-                            sQLiteCursor2 = queryFinalized2;
-                            if (sQLiteCursor2 != null) {
-                                sQLiteCursor2.dispose();
-                            }
-                            throw th;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                case 16:
-                    my6 my6Var5 = this.b;
-                    try {
-                        try {
-                            queryFinalized3 = my6Var5.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM attach_menu_bots", new Object[0]);
-                        } catch (Exception e9) {
-                            e = e9;
-                            tL_attachMenuBots = null;
-                            i5 = 0;
-                            j = 0;
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                    }
-                    try {
-                        try {
-                            if (queryFinalized3.next()) {
-                                NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.AttachMenuBots TLdeserialize = TLRPC.AttachMenuBots.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
-                                    tL_attachMenuBots2 = TLdeserialize instanceof TLRPC.TL_attachMenuBots ? (TLRPC.TL_attachMenuBots) TLdeserialize : null;
-                                    byteBufferValue2.reuse();
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    py6Var2.getMessagesStorage().a.b(new ov6(py6Var2, (byte) 13));
+                                    py6Var2.g0[0].clear();
+                                    rv7.f(py6Var2.currentAccount).k(89, Boolean.FALSE, 0);
+                                    break;
                                 }
-                                j = queryFinalized3.longValue(1);
-                                try {
-                                    tL_attachMenuBots = tL_attachMenuBots2;
-                                    j2 = j;
-                                    i7 = queryFinalized3.intValue(2);
-                                } catch (Exception e10) {
-                                    e = e10;
-                                    tL_attachMenuBots = tL_attachMenuBots2;
-                                    sQLiteCursor = queryFinalized3;
-                                    i5 = 0;
-                                    zf4.g(e, false);
-                                    if (sQLiteCursor != null) {
-                                        sQLiteCursor.dispose();
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var4 = py6Var;
+                                    py6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    py6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    py6Var4.getUserConfig().u(false);
+                                    py6Var4.u1(py6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var4.getNotificationCenter().k(rv7.Z2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    py6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    py6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var5 = py6Var;
+                                    py6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    py6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    py6Var5.getUserConfig().u(false);
+                                    py6Var5.u1(py6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var5.getNotificationCenter().k(rv7.a3, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var6 = py6Var;
+                                    py6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    py6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    py6Var6.getUserConfig().u(false);
+                                    py6Var6.u1(py6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 3:
+                bm.f3(new iy6(py6Var, tL_error, tLObject, b3));
+                break;
+            case 4:
+                final byte b5 = 3;
+                bm.f3(new Runnable() { // from class: vw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b5;
+                        py6 py6Var2 = py6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var3 = py6Var;
+                                    py6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    py6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    py6Var3.getUserConfig().u(false);
+                                    py6Var3.u1(py6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (py6Var3.currentAccount == dlc.t0) {
+                                            py6Var3.n1(st5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
                                     }
-                                    i6 = i5;
-                                    my6Var5.x1(tL_attachMenuBots, j, i6, true);
-                                    return;
+                                    break;
                                 }
-                            } else {
-                                tL_attachMenuBots = null;
-                                i7 = 0;
-                                j2 = 0;
-                            }
-                            if (tL_attachMenuBots != null) {
-                                try {
-                                    ArrayList arrayList15 = new ArrayList();
-                                    for (int i10 = 0; i10 < tL_attachMenuBots.bots.size(); i10++) {
-                                        arrayList15.add(Long.valueOf(tL_attachMenuBots.bots.get(i10).bot_id));
-                                    }
-                                    tL_attachMenuBots.users.addAll(my6Var5.getMessagesStorage().k0(arrayList15));
-                                } catch (Exception e11) {
-                                    e = e11;
-                                    sQLiteCursor = queryFinalized3;
-                                    i5 = i7;
-                                    j = j2;
-                                    zf4.g(e, false);
-                                    if (sQLiteCursor != null) {
-                                    }
-                                    i6 = i5;
-                                    my6Var5.x1(tL_attachMenuBots, j, i6, true);
-                                    return;
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    py6Var2.getMessagesStorage().a.b(new ov6(py6Var2, (byte) 13));
+                                    py6Var2.g0[0].clear();
+                                    rv7.f(py6Var2.currentAccount).k(89, Boolean.FALSE, 0);
+                                    break;
                                 }
-                            }
-                            queryFinalized3.dispose();
-                            i6 = i7;
-                            j = j2;
-                        } catch (Exception e12) {
-                            e = e12;
-                            tL_attachMenuBots = tL_attachMenuBots2;
-                            j = 0;
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var4 = py6Var;
+                                    py6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    py6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    py6Var4.getUserConfig().u(false);
+                                    py6Var4.u1(py6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var4.getNotificationCenter().k(rv7.Z2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    py6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    py6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var5 = py6Var;
+                                    py6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    py6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    py6Var5.getUserConfig().u(false);
+                                    py6Var5.u1(py6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var5.getNotificationCenter().k(rv7.a3, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var6 = py6Var;
+                                    py6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    py6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    py6Var6.getUserConfig().u(false);
+                                    py6Var6.u1(py6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
                         }
-                        my6Var5.x1(tL_attachMenuBots, j, i6, true);
-                        return;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        sQLiteCursor = queryFinalized3;
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
                     }
-                case 17:
-                    try {
-                        r9.getMessagesStorage().b.executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
-                        return;
-                    } catch (Exception unused2) {
-                        return;
-                    }
-                default:
-                    try {
-                        queryFinalized = r9.getMessagesStorage().b.queryFinalized("SELECT data, date FROM premium_promo", new Object[0]);
-                    } catch (Exception e13) {
-                        e = e13;
-                        tL_help_premiumPromo = null;
-                    }
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue3 = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue3 != null) {
-                                TLRPC.TL_help_premiumPromo TLdeserialize2 = TLRPC.TL_help_premiumPromo.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), true);
-                                byteBufferValue3.reuse();
-                                tL_help_premiumPromo3 = TLdeserialize2;
-                            }
-                            i8 = queryFinalized.intValue(1);
-                            tL_help_premiumPromo2 = tL_help_premiumPromo3;
+                });
+                break;
+            case 5:
+                final byte b6 = 2;
+                bm.f3(new Runnable() { // from class: vw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b6;
+                        py6 py6Var2 = py6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var3 = py6Var;
+                                    py6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    py6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    py6Var3.getUserConfig().u(false);
+                                    py6Var3.u1(py6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (py6Var3.currentAccount == dlc.t0) {
+                                            py6Var3.n1(st5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    py6Var2.getMessagesStorage().a.b(new ov6(py6Var2, (byte) 13));
+                                    py6Var2.g0[0].clear();
+                                    rv7.f(py6Var2.currentAccount).k(89, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var4 = py6Var;
+                                    py6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    py6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    py6Var4.getUserConfig().u(false);
+                                    py6Var4.u1(py6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var4.getNotificationCenter().k(rv7.Z2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    py6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    py6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var5 = py6Var;
+                                    py6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    py6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    py6Var5.getUserConfig().u(false);
+                                    py6Var5.u1(py6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var5.getNotificationCenter().k(rv7.a3, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var6 = py6Var;
+                                    py6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    py6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    py6Var6.getUserConfig().u(false);
+                                    py6Var6.u1(py6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
                         }
-                        queryFinalized.dispose();
-                        r5 = tL_help_premiumPromo2;
-                    } catch (Exception e14) {
-                        e = e14;
-                        TLRPC.TL_help_premiumPromo tL_help_premiumPromo4 = tL_help_premiumPromo3;
-                        sQLiteCursor3 = queryFinalized;
-                        tL_help_premiumPromo = tL_help_premiumPromo4;
-                        zf4.g(e, false);
-                        if (sQLiteCursor3 != null) {
-                            sQLiteCursor3.dispose();
-                        }
-                        r5 = tL_help_premiumPromo;
-                        r9.y1(r5, i8, true);
-                        return;
-                    } catch (Throwable th5) {
-                        th = th5;
-                        r5 = queryFinalized;
-                        if (r5 != 0) {
-                            r5.dispose();
-                        }
-                        throw th;
                     }
-                    r9.y1(r5, i8, true);
-                    return;
-            }
-        } catch (Throwable th6) {
-            th = th6;
+                });
+                break;
+            case 6:
+                final byte b7 = 5;
+                bm.f3(new Runnable() { // from class: vw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b7;
+                        py6 py6Var2 = py6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var3 = py6Var;
+                                    py6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    py6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    py6Var3.getUserConfig().u(false);
+                                    py6Var3.u1(py6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (py6Var3.currentAccount == dlc.t0) {
+                                            py6Var3.n1(st5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    py6Var2.getMessagesStorage().a.b(new ov6(py6Var2, (byte) 13));
+                                    py6Var2.g0[0].clear();
+                                    rv7.f(py6Var2.currentAccount).k(89, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var4 = py6Var;
+                                    py6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    py6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    py6Var4.getUserConfig().u(false);
+                                    py6Var4.u1(py6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var4.getNotificationCenter().k(rv7.Z2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    py6Var2.z1(0, currentTimeMillis, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    py6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var5 = py6Var;
+                                    py6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    py6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    py6Var5.getUserConfig().u(false);
+                                    py6Var5.u1(py6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var5.getNotificationCenter().k(rv7.a3, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var6 = py6Var;
+                                    py6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    py6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    py6Var6.getUserConfig().u(false);
+                                    py6Var6.u1(py6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 7:
+                if (tLObject != null) {
+                    bm.f3(new sv6(py6Var, (TLRPC.TL_messages_stickerSet) tLObject, b2));
+                    break;
+                }
+                break;
+            case 8:
+                int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+                if (tLObject instanceof TLRPC.TL_help_premiumPromo) {
+                    py6Var.y1((TLRPC.TL_help_premiumPromo) tLObject, currentTimeMillis, false);
+                    break;
+                }
+                break;
+            default:
+                bm.f3(new Runnable() { // from class: vw6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b42 = b2;
+                        py6 py6Var2 = py6Var;
+                        TLObject tLObject2 = tLObject;
+                        switch (b42) {
+                            case 0:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var3 = py6Var;
+                                    py6Var3.getUserConfig().e0 = tL_messages_stickerSet.set.short_name;
+                                    py6Var3.getUserConfig().i0 = System.currentTimeMillis();
+                                    py6Var3.getUserConfig().u(false);
+                                    py6Var3.u1(py6Var3.getUserConfig().e0, false, tL_messages_stickerSet, false, (int) (System.currentTimeMillis() / 1000));
+                                    for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                                        if (py6Var3.currentAccount == dlc.t0) {
+                                            py6Var3.n1(st5.b(tL_messages_stickerSet.documents.get(i)), 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (tLObject2 instanceof TLRPC.TL_boolTrue) {
+                                    py6Var2.getMessagesStorage().a.b(new ov6(py6Var2, (byte) 13));
+                                    py6Var2.g0[0].clear();
+                                    rv7.f(py6Var2.currentAccount).k(89, Boolean.FALSE, 0);
+                                    break;
+                                }
+                                break;
+                            case 2:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var4 = py6Var;
+                                    py6Var4.getUserConfig().c0 = tL_messages_stickerSet2.set.short_name;
+                                    py6Var4.getUserConfig().g0 = System.currentTimeMillis();
+                                    py6Var4.getUserConfig().u(false);
+                                    py6Var4.u1(py6Var4.getUserConfig().c0, false, tL_messages_stickerSet2, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var4.getNotificationCenter().k(rv7.Z2, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            case 3:
+                                int currentTimeMillis2 = (int) (System.currentTimeMillis() / 1000);
+                                if (tLObject2 instanceof TLRPC.TL_messages_availableReactionsNotModified) {
+                                    py6Var2.z1(0, currentTimeMillis2, null, false);
+                                    break;
+                                } else if (tLObject2 instanceof TLRPC.TL_messages_availableReactions) {
+                                    TLRPC.TL_messages_availableReactions tL_messages_availableReactions = (TLRPC.TL_messages_availableReactions) tLObject2;
+                                    py6Var2.z1(tL_messages_availableReactions.hash, currentTimeMillis2, tL_messages_availableReactions.reactions, false);
+                                    break;
+                                }
+                                break;
+                            case 4:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var5 = py6Var;
+                                    py6Var5.getUserConfig().d0 = tL_messages_stickerSet3.set.short_name;
+                                    py6Var5.getUserConfig().h0 = System.currentTimeMillis();
+                                    py6Var5.getUserConfig().u(false);
+                                    py6Var5.u1(py6Var5.getUserConfig().d0, false, tL_messages_stickerSet3, false, (int) (System.currentTimeMillis() / 1000));
+                                    py6Var5.getNotificationCenter().k(rv7.a3, new Object[0]);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (tLObject2 instanceof TLRPC.TL_messages_stickerSet) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet4 = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    py6 py6Var6 = py6Var;
+                                    py6Var6.getUserConfig().f0 = tL_messages_stickerSet4.set.short_name;
+                                    py6Var6.getUserConfig().j0 = System.currentTimeMillis();
+                                    py6Var6.getUserConfig().u(false);
+                                    py6Var6.u1(py6Var6.getUserConfig().f0, false, tL_messages_stickerSet4, false, (int) (System.currentTimeMillis() / 1000));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
     }
 }

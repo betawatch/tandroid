@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class az2 implements View.OnClickListener {
     public final /* synthetic */ ArrayList a;
@@ -33,7 +33,7 @@ public final class az2 implements View.OnClickListener {
                     if (((Integer) arrayList.get(intValue)).intValue() != 0) {
                         z = false;
                     }
-                    gz2Var.k(document, str, obj, z, 0, 0);
+                    gz2Var.l(document, str, obj, z, 0, 0);
                 }
             } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
                 gz2 gz2Var2 = iz2Var.l;
@@ -41,7 +41,7 @@ public final class az2 implements View.OnClickListener {
                     gz2Var2.P(iz2Var.a0, iz2Var.i);
                 }
             } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                my6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                py6.d0(iz2Var.r).d(2, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
                 TLRPC.Document document2 = iz2Var.W;
                 Object obj2 = iz2Var.b0;
@@ -53,11 +53,11 @@ public final class az2 implements View.OnClickListener {
                     dk.J(iz2Var.w, gz2Var3.a(), new mu((Object) gz2Var3, (Object) document2, obj2, str2, (byte) 8));
                 }
             } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                my6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
+                py6.d0(iz2Var.r).d(0, iz2Var.b0, iz2Var.W, (int) (System.currentTimeMillis() / 1000), true);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
                 iz2Var.l.J(iz2Var.X);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                iz2Var.l.m(iz2Var.W);
+                iz2Var.l.n(iz2Var.W);
             } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
                 iz2Var.l.C(iz2Var.W);
             }

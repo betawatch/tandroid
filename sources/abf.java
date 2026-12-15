@@ -1,30 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class abf implements fz7 {
+    public static final abf a = new abf();
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class abf {
-    public static dd6 a(Context context, float f, int i, boolean z, rxb rxbVar) {
-        int i2 = vxb.Rc;
-        dd6 dd6Var = new dd6(context, null);
-        dd6Var.setTextSize(1, f);
-        xyb.X(dd6Var, i, rxbVar);
-        xyb.G(dd6Var, i2, rxbVar);
-        if (z) {
-            dd6Var.setTypeface(bm.o());
-        }
-        return dd6Var;
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
     }
 
-    public static TextView b(Context context, float f, int i, boolean z, rxb rxbVar) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, f);
-        xyb.X(textView, i, rxbVar);
-        if (z) {
-            textView.setTypeface(bm.o());
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return textView;
+        throw null;
     }
 }

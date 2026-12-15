@@ -2,17 +2,17 @@
 
 import com.google.android.gms.cast.MediaError;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cf1 extends qi9 {
-    @Override // qi9
+public final class cf1 extends ti9 {
+    @Override // ti9
     public final void b(MediaError mediaError) {
-        zf4.d("Chromecast Media Error: " + mediaError);
+        bg4.d("Chromecast Media Error: " + mediaError);
     }
 
-    @Override // qi9
+    @Override // ti9
     public final void g() {
-        zf4.b("onStatusUpdated");
+        bg4.b("onStatusUpdated");
         gp.E();
     }
 }

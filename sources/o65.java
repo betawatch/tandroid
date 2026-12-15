@@ -1,25 +1,30 @@
 // default package
 
-import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.gms.location.LocationRequest;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class o65 implements bq5 {
-    public LatLngBounds a;
+public final class o65 implements zp5 {
+    public LocationRequest a;
 
-    public final hq5 a() {
-        LatLngBounds latLngBounds = this.a;
-        LatLng latLng = latLngBounds.a;
-        double d = latLng.a;
-        LatLng latLng2 = latLngBounds.b;
-        double d2 = (d + latLng2.a) / 2.0d;
-        double d3 = latLng2.b;
-        double d4 = latLng.b;
-        if (d4 > d3) {
-            d3 += 360.0d;
+    public final void a() {
+        this.a.c = 1000L;
+    }
+
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
-        LatLng latLng3 = new LatLng(d2, (d3 + d4) / 2.0d);
-        return new hq5(latLng3.a, latLng3.b);
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

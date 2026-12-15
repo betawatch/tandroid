@@ -1,36 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class lk4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ e52 b;
+public final class lk4 extends qo4 {
+    public final /* synthetic */ byte V;
+    public final /* synthetic */ Object W;
 
-    public lk4(e52 e52Var) {
-        this.b = e52Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lk4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.V = b;
+        this.W = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        e52 e52Var = this.b;
+    @Override // qo4
+    public final int getColumnsCount() {
+        byte b = this.V;
+        Object obj = this.W;
         switch (b) {
             case 0:
-                ((wk4) e52Var.d).m0.e();
-                break;
+                return ((yk4) obj).s;
             default:
-                oo4 oo4Var = e52Var.b;
-                oo4Var.setAlpha(1.0f);
-                mg9.w0(oo4Var);
-                ((wk4) e52Var.d).b.removeView(oo4Var);
-                break;
+                return ((wk4) obj).d.s;
         }
-    }
-
-    public lk4(e52 e52Var, mg9 mg9Var) {
-        this.b = e52Var;
     }
 }

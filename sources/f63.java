@@ -9,7 +9,7 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class f63 extends View {
     public final Paint a;
@@ -60,7 +60,7 @@ public final class f63 extends View {
     public final void a(Matrix matrix, boolean z) {
         int currentWidth;
         int currentHeight;
-        iu6 iu6Var;
+        ku6 ku6Var;
         g63 g63Var = this.s;
         currentWidth = g63Var.getCurrentWidth();
         currentHeight = g63Var.getCurrentHeight();
@@ -82,10 +82,10 @@ public final class f63 extends View {
         boolean z2 = (g63Var.y.Q / 90) % 2 == 1;
         matrix.preTranslate(p63Var.d, p63Var.e);
         float f6 = (p63Var.f / f3) * containerWidth;
-        whb whbVar = g63Var.y;
-        if (whbVar != null && (iu6Var = whbVar.m0) != null) {
+        dib dibVar = g63Var.y;
+        if (dibVar != null && (ku6Var = dibVar.m0) != null) {
             if (z) {
-                f = iu6Var.c;
+                f = ku6Var.c;
             }
             f = f6;
         }
@@ -93,18 +93,18 @@ public final class f63 extends View {
         float f7 = p63Var.b;
         float f8 = p63Var.c;
         if (g63Var.E && z) {
-            iu6 iu6Var2 = g63Var.y.m0;
-            float f9 = iu6Var2 == null ? 0.0f : !z2 ? iu6Var2.a : iu6Var2.b;
-            f8 = iu6Var2 == null ? 0.0f : !z2 ? iu6Var2.b : iu6Var2.a;
+            ku6 ku6Var2 = g63Var.y.m0;
+            float f9 = ku6Var2 == null ? 0.0f : !z2 ? ku6Var2.a : ku6Var2.b;
+            f8 = ku6Var2 == null ? 0.0f : !z2 ? ku6Var2.b : ku6Var2.a;
             f7 = f9;
         }
         matrix.preTranslate(f7 * f4, f8 * f5);
-        whb whbVar2 = g63Var.y;
-        float f10 = whbVar2.Q + p63Var.g + i;
-        iu6 iu6Var3 = whbVar2.m0;
-        if (iu6Var3 != null) {
+        dib dibVar2 = g63Var.y;
+        float f10 = dibVar2.Q + p63Var.g + i;
+        ku6 ku6Var3 = dibVar2.m0;
+        if (ku6Var3 != null) {
             if (z) {
-                f2 = iu6Var3.d + iu6Var3.k;
+                f2 = ku6Var3.d + ku6Var3.k;
             }
             f2 = f10;
         }
@@ -136,7 +136,7 @@ public final class f63 extends View {
         g63 g63Var = this.s;
         int[] iArr = g63Var.s;
         int[] iArr2 = g63Var.w;
-        clb clbVar = g63Var.a;
+        jlb jlbVar = g63Var.a;
         if (!z) {
             f = 255.0f;
             f2 = 2.0f;
@@ -148,7 +148,7 @@ public final class f63 extends View {
             f = 255.0f;
             f2 = 2.0f;
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, clbVar.getWidth(), clbVar.getHeight(), (int) (Math.min(1.0f, (1.0f - g63Var.r) * 2.0f) * 255.0f), 31);
+            canvas2.saveLayerAlpha(0.0f, 0.0f, jlbVar.getWidth(), jlbVar.getHeight(), (int) (Math.min(1.0f, (1.0f - g63Var.r) * 2.0f) * 255.0f), 31);
             canvas2.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
         }
         canvas2.save();
@@ -158,8 +158,8 @@ public final class f63 extends View {
         canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
         if (g63Var.r < 1.0f && !z) {
             this.b.rewind();
-            float width = clbVar.getWidth();
-            float height = clbVar.getHeight();
+            float width = jlbVar.getWidth();
+            float height = jlbVar.getHeight();
             RectF rectF = this.c;
             rectF.set(0.0f, 0.0f, width, height);
             rectF.offset(iArr2[0], iArr2[1]);
@@ -177,10 +177,10 @@ public final class f63 extends View {
         matrix2.reset();
         matrix.preTranslate(-iArr[0], -iArr[1]);
         matrix.preTranslate(iArr2[0], iArr2[1]);
-        matrix.preScale(clbVar.getWidth() / g63Var.y.i0, clbVar.getHeight() / g63Var.y.j0);
+        matrix.preScale(jlbVar.getWidth() / g63Var.y.i0, jlbVar.getHeight() / g63Var.y.j0);
         matrix.preConcat(g63Var.y.n0);
-        matrix.preTranslate(clbVar.getContentWidth() / f2, clbVar.getContentHeight() / f2);
-        matrix2.preTranslate((getContainerWidth() / f2) + bm.M(16.0f), go4.f(getContainerHeight(), bm.M(32.0f), f2, !(getContext() instanceof BubbleActivity) ? bm.m : 0.0f));
+        matrix.preTranslate(jlbVar.getContentWidth() / f2, jlbVar.getContentHeight() / f2);
+        matrix2.preTranslate((getContainerWidth() / f2) + bm.M(16.0f), io4.f(getContainerHeight(), bm.M(32.0f), f2, !(getContext() instanceof BubbleActivity) ? bm.m : 0.0f));
         if (z) {
             float f7 = g63Var.r;
             Matrix matrix3 = this.n;
@@ -197,16 +197,16 @@ public final class f63 extends View {
             matrix3.preRotate(-g63Var.y.Q);
             Matrix matrix5 = this.r;
             if (matrix3.invert(matrix5)) {
-                whb whbVar = g63Var.y;
-                int i = whbVar.Q;
-                iu6 iu6Var = whbVar.m0;
-                boolean z4 = ((i + (iu6Var != null ? iu6Var.k : 0)) / 90) % 2 == 1;
-                float contentWidth = clbVar.getContentWidth();
-                float contentHeight = clbVar.getContentHeight();
-                iu6 iu6Var2 = g63Var.y.m0;
-                if (iu6Var2 != null) {
-                    f4 = iu6Var2.e;
-                    f5 = iu6Var2.f;
+                dib dibVar = g63Var.y;
+                int i = dibVar.Q;
+                ku6 ku6Var = dibVar.m0;
+                boolean z4 = ((i + (ku6Var != null ? ku6Var.k : 0)) / 90) % 2 == 1;
+                float contentWidth = jlbVar.getContentWidth();
+                float contentHeight = jlbVar.getContentHeight();
+                ku6 ku6Var2 = g63Var.y.m0;
+                if (ku6Var2 != null) {
+                    f4 = ku6Var2.e;
+                    f5 = ku6Var2.f;
                 } else {
                     f4 = 1.0f;
                     f5 = 1.0f;
@@ -232,8 +232,8 @@ public final class f63 extends View {
                     }
                     z3 = false;
                 } else {
-                    iu6 iu6Var3 = g63Var.y.m0;
-                    if (iu6Var3 != null) {
+                    ku6 ku6Var3 = g63Var.y.m0;
+                    if (ku6Var3 != null) {
                     }
                     z3 = false;
                 }
@@ -241,11 +241,11 @@ public final class f63 extends View {
                 float f10 = 1.0f - (d * f3);
                 matrix2.preScale(f10, 1.0f);
                 matrix.preScale(f10, 1.0f);
-                float y = go4.y(1.0f, d, 4.0f * d, 0.25f);
+                float y = io4.y(1.0f, d, 4.0f * d, 0.25f);
                 matrix2.preSkew(0.0f, y);
                 matrix.preSkew(0.0f, y);
-                matrix2.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
-                matrix.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
+                matrix2.preTranslate((-jlbVar.getContentWidth()) / f3, (-jlbVar.getContentHeight()) / f3);
+                matrix.preTranslate((-jlbVar.getContentWidth()) / f3, (-jlbVar.getContentHeight()) / f3);
                 float f11 = g63Var.r;
                 float[] fArr3 = bm.i0;
                 matrix.getValues(fArr3);
@@ -255,19 +255,19 @@ public final class f63 extends View {
                 Matrix matrix6 = this.e;
                 matrix6.setValues(fArr4);
                 canvas2.concat(matrix6);
-                Paint paint2 = clbVar.R;
-                Matrix matrix7 = clbVar.a0;
-                if (clbVar.n == null) {
+                Paint paint2 = jlbVar.R;
+                Matrix matrix7 = jlbVar.a0;
+                if (jlbVar.n == null) {
                     canvas2.save();
-                    canvas2.scale(clbVar.getContentWidth() / clbVar.getWidth(), clbVar.getContentHeight() / clbVar.getHeight());
-                    canvas2.concat(clbVar.k0);
-                    clbVar.n.draw(canvas2);
+                    canvas2.scale(jlbVar.getContentWidth() / jlbVar.getWidth(), jlbVar.getContentHeight() / jlbVar.getHeight());
+                    canvas2.concat(jlbVar.k0);
+                    jlbVar.n.draw(canvas2);
                     canvas2.restore();
-                } else if (clbVar.a != null && clbVar.d != null) {
+                } else if (jlbVar.a != null && jlbVar.d != null) {
                     matrix7.reset();
-                    matrix7.preScale(clbVar.d.k0 / clbVar.a.getWidth(), clbVar.d.l0 / clbVar.a.getHeight());
-                    paint2.setAlpha(ov7.d4);
-                    canvas2.drawBitmap(clbVar.a, matrix7, paint2);
+                    matrix7.preScale(jlbVar.d.k0 / jlbVar.a.getWidth(), jlbVar.d.l0 / jlbVar.a.getHeight());
+                    paint2.setAlpha(rv7.d4);
+                    canvas2.drawBitmap(jlbVar.a, matrix7, paint2);
                 }
                 canvas2.restore();
                 if (z) {
@@ -289,11 +289,11 @@ public final class f63 extends View {
         float f102 = 1.0f - (d2 * f3);
         matrix2.preScale(f102, 1.0f);
         matrix.preScale(f102, 1.0f);
-        float y2 = go4.y(1.0f, d2, 4.0f * d2, 0.25f);
+        float y2 = io4.y(1.0f, d2, 4.0f * d2, 0.25f);
         matrix2.preSkew(0.0f, y2);
         matrix.preSkew(0.0f, y2);
-        matrix2.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
-        matrix.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
+        matrix2.preTranslate((-jlbVar.getContentWidth()) / f3, (-jlbVar.getContentHeight()) / f3);
+        matrix.preTranslate((-jlbVar.getContentWidth()) / f3, (-jlbVar.getContentHeight()) / f3);
         float f112 = g63Var.r;
         float[] fArr32 = bm.i0;
         matrix.getValues(fArr32);
@@ -303,9 +303,9 @@ public final class f63 extends View {
         Matrix matrix62 = this.e;
         matrix62.setValues(fArr42);
         canvas2.concat(matrix62);
-        Paint paint22 = clbVar.R;
-        Matrix matrix72 = clbVar.a0;
-        if (clbVar.n == null) {
+        Paint paint22 = jlbVar.R;
+        Matrix matrix72 = jlbVar.a0;
+        if (jlbVar.n == null) {
         }
         canvas2.restore();
         if (z) {

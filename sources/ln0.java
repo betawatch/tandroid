@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ln0 extends p7 {
     public final /* synthetic */ byte a;
@@ -31,7 +31,7 @@ public final class ln0 extends p7 {
         }
         String lowerCase = str.toLowerCase();
         String lowerCase2 = str2.toLowerCase();
-        if (lowerCase.startsWith(lowerCase2) || ms9.s(" ", lowerCase2, lowerCase) || ms9.s(".", lowerCase2, lowerCase)) {
+        if (lowerCase.startsWith(lowerCase2) || ps9.s(" ", lowerCase2, lowerCase) || ps9.s(".", lowerCase2, lowerCase)) {
             return true;
         }
         String L3 = bm.L3(lowerCase);
@@ -43,7 +43,7 @@ public final class ln0 extends p7 {
     public final boolean b() {
         switch (this.a) {
             case 3:
-                ((wh8) this.c).finishFragment();
+                ((zh8) this.c).finishFragment();
                 return false;
             default:
                 return super.b();
@@ -73,9 +73,9 @@ public final class ln0 extends p7 {
                 }
                 break;
             case 1:
-                yx4 yx4Var = (yx4) obj;
-                cv cvVar = yx4Var.d;
-                c72 c72Var = yx4Var.G;
+                ay4 ay4Var = (ay4) obj;
+                cv cvVar = ay4Var.d;
+                c72 c72Var = ay4Var.G;
                 AnimatorSet animatorSet = (AnimatorSet) this.b;
                 if (animatorSet != null) {
                     animatorSet.cancel();
@@ -88,7 +88,7 @@ public final class ln0 extends p7 {
                 arrayList.add(ObjectAnimator.ofFloat(c72Var, (Property<c72, Float>) property2, 1.0f));
                 Property property3 = View.ALPHA;
                 arrayList.add(ObjectAnimator.ofFloat(c72Var, (Property<c72, Float>) property3, 1.0f));
-                EditTextBoldCursor searchField = yx4Var.H.getSearchField();
+                EditTextBoldCursor searchField = ay4Var.H.getSearchField();
                 if (searchField != null) {
                     arrayList.add(ObjectAnimator.ofFloat(searchField, (Property<EditTextBoldCursor, Float>) property, 0.8f));
                     arrayList.add(ObjectAnimator.ofFloat(searchField, (Property<EditTextBoldCursor, Float>) property2, 0.8f));
@@ -97,9 +97,9 @@ public final class ln0 extends p7 {
                 cvVar.setVisibility(0);
                 arrayList.add(ObjectAnimator.ofFloat(cvVar, (Property<cv, Float>) property3, 1.0f));
                 cvVar.setFastScrollVisible(true);
-                arrayList.add(ObjectAnimator.ofFloat(yx4Var.h, (Property<FrameLayout, Float>) property3, 0.0f));
+                arrayList.add(ObjectAnimator.ofFloat(ay4Var.h, (Property<FrameLayout, Float>) property3, 0.0f));
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new mx4(this, b2));
+                ofFloat.addUpdateListener(new ox4(this, b2));
                 arrayList.add(ofFloat);
                 AnimatorSet animatorSet2 = new AnimatorSet();
                 this.b = animatorSet2;
@@ -110,16 +110,16 @@ public final class ln0 extends p7 {
                 ((AnimatorSet) this.b).start();
                 break;
             case 2:
-                vm5 vm5Var = (vm5) obj;
-                vm5Var.r = null;
-                vm5Var.n = false;
-                bm.r((ub5) this.b);
-                za zaVar2 = vm5Var.a;
+                xm5 xm5Var = (xm5) obj;
+                xm5Var.r = null;
+                xm5Var.n = false;
+                bm.r((wb5) this.b);
+                za zaVar2 = xm5Var.a;
                 if (zaVar2 != null) {
                     zaVar2.h3.O(true);
-                    vm5Var.a.g3.g1(0, 0);
+                    xm5Var.a.g3.g1(0, 0);
                 }
-                vm5Var.w.d.setText(fi6.M0(TextUtils.isEmpty(vm5Var.r) ? 2131742375 : 2131742374, null));
+                xm5Var.w.d.setText(hi6.M0(TextUtils.isEmpty(xm5Var.r) ? 2131742375 : 2131742374, null));
                 break;
         }
     }
@@ -128,10 +128,10 @@ public final class ln0 extends p7 {
     public final void i() {
         switch (this.a) {
             case 1:
-                yx4 yx4Var = (yx4) this.c;
-                cv cvVar = yx4Var.d;
-                FrameLayout frameLayout = yx4Var.h;
-                c72 c72Var = yx4Var.G;
+                ay4 ay4Var = (ay4) this.c;
+                cv cvVar = ay4Var.d;
+                FrameLayout frameLayout = ay4Var.h;
+                c72 c72Var = ay4Var.G;
                 AnimatorSet animatorSet = (AnimatorSet) this.b;
                 if (animatorSet != null) {
                     animatorSet.cancel();
@@ -144,7 +144,7 @@ public final class ln0 extends p7 {
                 arrayList.add(ObjectAnimator.ofFloat(c72Var, (Property<c72, Float>) property2, 0.8f));
                 Property property3 = View.ALPHA;
                 arrayList.add(ObjectAnimator.ofFloat(c72Var, (Property<c72, Float>) property3, 0.0f));
-                EditTextBoldCursor searchField = yx4Var.H.getSearchField();
+                EditTextBoldCursor searchField = ay4Var.H.getSearchField();
                 if (searchField != null) {
                     searchField.setVisibility(0);
                     searchField.setHandlesColor(-1);
@@ -156,16 +156,16 @@ public final class ln0 extends p7 {
                 arrayList.add(ObjectAnimator.ofFloat(cvVar, (Property<cv, Float>) property3, 0.0f));
                 cvVar.setFastScrollVisible(false);
                 arrayList.add(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) property3, 1.0f));
-                yx4Var.s.setVisibility(0);
+                ay4Var.s.setVisibility(0);
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new mx4(this, b));
+                ofFloat.addUpdateListener(new ox4(this, b));
                 arrayList.add(ofFloat);
                 AnimatorSet animatorSet2 = new AnimatorSet();
                 this.b = animatorSet2;
                 animatorSet2.setDuration(320L);
                 ((AnimatorSet) this.b).setInterpolator(f73.h);
                 ((AnimatorSet) this.b).playTogether(arrayList);
-                ((AnimatorSet) this.b).addListener(new nx4(this, b));
+                ((AnimatorSet) this.b).addListener(new px4(this, b));
                 ((AnimatorSet) this.b).start();
                 break;
         }
@@ -175,7 +175,7 @@ public final class ln0 extends p7 {
     public final void k(EditTextBoldCursor editTextBoldCursor) {
         switch (this.a) {
             case 3:
-                ((wh8) this.c).h0(editTextBoldCursor);
+                ((zh8) this.c).h0(editTextBoldCursor);
                 break;
         }
     }
@@ -216,90 +216,90 @@ public final class ln0 extends p7 {
                 break;
             case 1:
                 String obj3 = editTextBoldCursor.getText().toString();
-                px4 px4Var = ((yx4) obj).r;
-                il4 il4Var = px4Var.w;
-                if (!TextUtils.equals(px4Var.f, obj3)) {
-                    if (px4Var.e != -1) {
-                        ConnectionsManager.getInstance(px4Var.x.a).cancelRequest(px4Var.e, true);
-                        px4Var.e = -1;
+                rx4 rx4Var = ((ay4) obj).r;
+                kl4 kl4Var = rx4Var.w;
+                if (!TextUtils.equals(rx4Var.f, obj3)) {
+                    if (rx4Var.e != -1) {
+                        ConnectionsManager.getInstance(rx4Var.x.a).cancelRequest(rx4Var.e, true);
+                        rx4Var.e = -1;
                     }
-                    px4Var.d = false;
-                    px4Var.h = null;
+                    rx4Var.d = false;
+                    rx4Var.h = null;
                 }
-                px4Var.f = obj3;
-                bm.r(il4Var);
+                rx4Var.f = obj3;
+                bm.r(kl4Var);
                 if (!TextUtils.isEmpty(obj3)) {
-                    px4Var.F(true);
-                    bm.g3(il4Var, 1500L);
+                    rx4Var.F(true);
+                    bm.g3(kl4Var, 1500L);
                     break;
                 } else {
-                    px4Var.c.clear();
-                    px4Var.F(false);
-                    px4Var.f();
+                    rx4Var.c.clear();
+                    rx4Var.F(false);
+                    rx4Var.f();
                     break;
                 }
             case 2:
-                vm5 vm5Var = (vm5) obj;
-                boolean z2 = !TextUtils.isEmpty(vm5Var.r);
+                xm5 xm5Var = (xm5) obj;
+                boolean z2 = !TextUtils.isEmpty(xm5Var.r);
                 String obj4 = editTextBoldCursor.getText().toString();
-                if (!TextUtils.equals(vm5Var.r, obj4)) {
-                    vm5Var.r = obj4;
-                    vm5Var.n = true;
-                    ub5 ub5Var = (ub5) this.b;
-                    bm.r(ub5Var);
-                    bm.g3(ub5Var, 500L);
-                    vm5Var.w.d.setText(fi6.M0(TextUtils.isEmpty(obj4) ? 2131742375 : 2131742374, null));
+                if (!TextUtils.equals(xm5Var.r, obj4)) {
+                    xm5Var.r = obj4;
+                    xm5Var.n = true;
+                    wb5 wb5Var = (wb5) this.b;
+                    bm.r(wb5Var);
+                    bm.g3(wb5Var, 500L);
+                    xm5Var.w.d.setText(hi6.M0(TextUtils.isEmpty(obj4) ? 2131742375 : 2131742374, null));
                 }
-                za zaVar2 = vm5Var.a;
+                za zaVar2 = xm5Var.a;
                 if (zaVar2 != null) {
                     zaVar2.h3.O(true);
                     if (z2 != (!TextUtils.isEmpty(obj4))) {
-                        vm5Var.a.g3.g1(0, 0);
+                        xm5Var.a.g3.g1(0, 0);
                         break;
                     }
                 }
                 break;
             default:
-                e38 e38Var = (e38) this.b;
-                wh8 wh8Var = (wh8) obj;
+                i38 i38Var = (i38) this.b;
+                zh8 zh8Var = (zh8) obj;
                 if (editTextBoldCursor.getText().length() != 0) {
-                    bm.r(e38Var);
-                    bm.g3(e38Var, 1200L);
+                    bm.r(i38Var);
+                    bm.g3(i38Var, 1200L);
                     break;
                 } else {
-                    wh8Var.f.clear();
-                    wh8Var.h.clear();
-                    wh8Var.w = null;
-                    wh8Var.s = true;
-                    wh8Var.r = false;
-                    if (wh8Var.y != 0) {
-                        i2 = ((e) wh8Var).currentAccount;
-                        ConnectionsManager.getInstance(i2).cancelRequest(wh8Var.y, true);
-                        wh8Var.y = 0;
+                    zh8Var.f.clear();
+                    zh8Var.h.clear();
+                    zh8Var.w = null;
+                    zh8Var.s = true;
+                    zh8Var.r = false;
+                    if (zh8Var.y != 0) {
+                        i2 = ((e) zh8Var).currentAccount;
+                        ConnectionsManager.getInstance(i2).cancelRequest(zh8Var.y, true);
+                        zh8Var.y = 0;
                     }
-                    wh8Var.O.d.setText(fi6.M0(2131747815, null));
-                    wh8Var.O.e(false, true);
-                    wh8Var.p0();
+                    zh8Var.O.d.setText(hi6.M0(2131747815, null));
+                    zh8Var.O.e(false, true);
+                    zh8Var.p0();
                     break;
                 }
         }
     }
 
-    public ln0(yx4 yx4Var) {
+    public ln0(ay4 ay4Var) {
         this.a = (byte) 1;
-        this.c = yx4Var;
+        this.c = ay4Var;
     }
 
-    public ln0(vm5 vm5Var) {
+    public ln0(xm5 xm5Var) {
         this.a = (byte) 2;
-        this.c = vm5Var;
-        this.b = new ub5(this, (byte) 14);
+        this.c = xm5Var;
+        this.b = new wb5(this, (byte) 14);
     }
 
-    public ln0(wh8 wh8Var) {
+    public ln0(zh8 zh8Var) {
         this.a = (byte) 3;
-        this.c = wh8Var;
-        this.b = new e38(this, (byte) 21);
+        this.c = zh8Var;
+        this.b = new i38(this, (byte) 21);
     }
 
     private final void o() {

@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ma extends rte {
+public final class ma extends bue {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends rte {
         this.c = arrayList2;
     }
 
-    @Override // rte
+    @Override // bue
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends rte {
         }
     }
 
-    @Override // rte
+    @Override // bue
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends rte {
                 }
                 return false;
             default:
-                iac iacVar = (iac) this.b.get(i);
-                iac iacVar2 = (iac) this.c.get(i2);
-                return iacVar.a == iacVar2.a && Objects.equals(iacVar.b, iacVar2.b);
+                pac pacVar = (pac) this.b.get(i);
+                pac pacVar2 = (pac) this.c.get(i2);
+                return pacVar.a == pacVar2.a && Objects.equals(pacVar.b, pacVar2.b);
         }
     }
 
-    @Override // rte
+    @Override // bue
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // rte
+    @Override // bue
     public final int d() {
         switch (this.a) {
         }

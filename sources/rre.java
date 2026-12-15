@@ -1,70 +1,44 @@
 // default package
 
 import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class rre extends c4 {
-    public static final Parcelable.Creator<rre> CREATOR = new xwe((byte) 4);
-    public final boolean a;
-    public final wpe b;
+public final class rre extends th0 {
+    public final d9e q;
 
-    public rre(boolean z, wpe wpeVar) {
-        this.a = z;
-        this.b = wpeVar;
+    public rre(d9e d9eVar, nhd nhdVar) {
+        super(ll2.j, nhdVar);
+        this.q = d9eVar;
     }
 
-    public final JSONObject b() {
+    @Override // th0
+    public final void n(y55 y55Var) {
+        d9e d9eVar = this.q;
+        p2f p2fVar = (p2f) y55Var;
+        kxe kxeVar = new kxe(this);
         try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
+            jse jseVar = d9eVar.r;
+            int c = jseVar.c();
+            byte[] bArr = new byte[c];
+            cke.b(jseVar, bArr, c);
+            d9eVar.b = bArr;
+            zkf zkfVar = (zkf) p2fVar.k();
+            Parcel obtain = Parcel.obtain();
+            obtain.writeInterfaceToken("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+            int i = bwd.a;
+            obtain.writeStrongBinder(kxeVar);
+            obtain.writeInt(1);
+            d9eVar.writeToParcel(obtain, 0);
+            try {
+                zkfVar.a.transact(1, obtain, null, 1);
+            } finally {
+                obtain.recycle();
             }
-            wpe wpeVar = this.b;
-            byte[] p = wpeVar == null ? null : wpeVar.p();
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            gfc.h("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
+        } catch (RuntimeException e) {
+            Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
+            o(new Status(10, "MessageProducer", null, null));
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof rre)) {
-            return false;
-        }
-        rre rreVar = (rre) obj;
-        return this.a == rreVar.a && x5f.a(this.b, rreVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return go4.x("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        wpe wpeVar = this.b;
-        c9f.c(parcel, 2, wpeVar == null ? null : wpeVar.p());
-        c9f.s(parcel, r);
     }
 }

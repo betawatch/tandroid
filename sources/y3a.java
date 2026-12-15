@@ -1,9 +1,15 @@
 // default package
 
-import android.widget.AdapterView;
-import android.widget.HorizontalScrollView;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class y3a extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public interface y3a {
+    void a(float f);
+
+    void c(int i, boolean z);
+
+    void d();
+
+    boolean o2(int i, View view);
 }

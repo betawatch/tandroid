@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class z2 implements List, Collection {
     @Override // java.util.List
@@ -30,7 +30,7 @@ public abstract class z2 implements List, Collection {
         }
         Iterator<E> it = iterator();
         while (it.hasNext()) {
-            if (by5.a(it.next(), obj)) {
+            if (dy5.a(it.next(), obj)) {
                 return true;
             }
         }
@@ -66,7 +66,7 @@ public abstract class z2 implements List, Collection {
             Iterator it = collection.iterator();
             Iterator<E> it2 = iterator();
             while (it2.hasNext()) {
-                if (!by5.a(it2.next(), it.next())) {
+                if (!dy5.a(it2.next(), it.next())) {
                 }
             }
             return true;
@@ -92,7 +92,7 @@ public abstract class z2 implements List, Collection {
         Iterator it = iterator();
         int i = 0;
         while (it.hasNext()) {
-            if (by5.a(it.next(), obj)) {
+            if (dy5.a(it.next(), obj)) {
                 return i;
             }
             i++;
@@ -114,7 +114,7 @@ public abstract class z2 implements List, Collection {
     public int lastIndexOf(Object obj) {
         ListIterator listIterator = listIterator(size());
         while (listIterator.hasPrevious()) {
-            if (by5.a(listIterator.previous(), obj)) {
+            if (dy5.a(listIterator.previous(), obj)) {
                 return listIterator.nextIndex();
             }
         }

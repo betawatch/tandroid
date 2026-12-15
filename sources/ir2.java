@@ -13,11 +13,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ir2 extends vy0 implements kv7, nb4, fi3 {
+public final class ir2 extends vy0 implements nv7, pb4, gi3 {
     public static final /* synthetic */ int L1 = 0;
-    public final g75 A1;
+    public final i75 A1;
     public final View B1;
     public final qr2 C1;
     public final boolean D1;
@@ -26,8 +26,8 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
     public ArrayList G1;
     public String H1;
     public String I1;
-    public sw5 J1;
-    public sw5 K1;
+    public uw5 J1;
+    public uw5 K1;
     public final on0 h1;
     public final on0 i1;
     public final rs1 j1;
@@ -40,13 +40,13 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
     public final dr2 q1;
     public final cr2 r1;
     public final cr2 s1;
-    public final mu4 t1;
-    public final mu4 u1;
-    public final wk4 v1;
-    public final pjc w1;
+    public final ou4 t1;
+    public final ou4 u1;
+    public final yk4 v1;
+    public final wjc w1;
     public final wb x1;
     public final wb y1;
-    public final g75 z1;
+    public final i75 z1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
@@ -56,13 +56,13 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
         f73 f73Var = f73.h;
         this.h1 = new on0(1, this, f73Var, 350L, false);
         this.i1 = new on0(2, this, f73Var, 350L, false);
-        this.z1 = new g75(2);
-        this.A1 = new g75(8);
+        this.z1 = new i75(2);
+        this.A1 = new i75(8);
         Paint paint = new Paint(1);
         this.F1 = paint;
-        sw5 sw5Var = sw5.e;
-        this.J1 = sw5Var;
-        this.K1 = sw5Var;
+        uw5 uw5Var = uw5.e;
+        this.J1 = uw5Var;
+        this.K1 = uw5Var;
         bm.T(getWindow());
         this.p1 = eVar;
         byte b2 = 0;
@@ -75,87 +75,87 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
         this.G1 = arrayList;
         this.E1 = u71Var;
         Context context = eVar.getContext();
-        ov7.f(this.a).b(this, ov7.V);
-        ov7.f(this.a).b(this, 2);
-        int i = vxb.U6;
-        paint.setColor(vxb.u0(i, this.H0));
+        rv7.f(this.a).b(this, rv7.V);
+        rv7.f(this.a).b(this, 2);
+        int i = cyb.U6;
+        paint.setColor(cyb.u0(i, this.H0));
         I(i);
         this.b = new er2(this, context);
         rs1 rs1Var = new rs1(b, context, this);
         this.j1 = rs1Var;
         int i2 = this.s0;
         rs1Var.setPadding(i2, 0, i2, 0);
-        this.b.addView(this.j1, x2f.e(-1, -1, ov7.D1));
+        this.b.addView(this.j1, h3f.e(-1, -1, rv7.D1));
         byte b3 = 9;
         this.x1 = new wb(b3, context, this);
         this.y1 = new wb(b3, context, this);
-        mu4 mu4Var = new mu4(context, this.H0);
-        this.t1 = mu4Var;
-        mu4Var.setCloseButtonVisible(true);
-        mu4Var.y = true;
-        mu4Var.updateColors();
-        String M0 = fi6.M0(2131745476, null);
-        n7 n7Var = mu4Var.r;
+        ou4 ou4Var = new ou4(context, this.H0);
+        this.t1 = ou4Var;
+        ou4Var.setCloseButtonVisible(true);
+        ou4Var.y = true;
+        ou4Var.updateColors();
+        String M0 = hi6.M0(2131745476, null);
+        n7 n7Var = ou4Var.r;
         n7Var.setHint(M0);
         n7Var.addTextChangedListener(new ar2(this, b2));
-        mu4Var.setVisibility(8);
-        mu4 mu4Var2 = new mu4(context, this.H0);
-        this.u1 = mu4Var2;
-        mu4Var2.setCloseButtonVisible(true);
-        mu4Var2.y = true;
-        mu4Var2.updateColors();
-        String M02 = fi6.M0(2131745476, null);
-        n7 n7Var2 = mu4Var2.r;
+        ou4Var.setVisibility(8);
+        ou4 ou4Var2 = new ou4(context, this.H0);
+        this.u1 = ou4Var2;
+        ou4Var2.setCloseButtonVisible(true);
+        ou4Var2.y = true;
+        ou4Var2.updateColors();
+        String M02 = hi6.M0(2131745476, null);
+        n7 n7Var2 = ou4Var2.r;
         n7Var2.setHint(M02);
         n7Var2.addTextChangedListener(new ar2(this, b));
-        mu4Var2.setVisibility(8);
-        pjc pjcVar = new pjc(context, this.a, 0, false, new wq2(this, objArr5 == true ? 1 : 0), new xq2(this, objArr4 == true ? 1 : 0), null, this.H0);
-        this.w1 = pjcVar;
-        pjcVar.k(new br2(this, objArr3 == true ? 1 : 0));
-        pjcVar.setClipToPadding(false);
-        pjcVar.setVisibility(8);
-        pjcVar.y1();
-        pjcVar.h3.r = false;
-        pjcVar.setPadding(0, bm.M(52.0f) + bm.m, 0, bm.n);
-        wk4 wk4Var = new wk4(eVar);
-        this.v1 = wk4Var;
-        wk4Var.setVisibility(8);
-        wk4Var.setBackground(null);
-        wk4Var.setChatPreviewDelegate(new ohf((byte) 15));
-        wk4Var.setUiCallback(new vv9((Object) this, (byte) 25));
-        wk4Var.b.setClipToPadding(false);
+        ou4Var2.setVisibility(8);
+        wjc wjcVar = new wjc(context, this.a, 0, false, new wq2(this, objArr5 == true ? 1 : 0), new xq2(this, objArr4 == true ? 1 : 0), null, this.H0);
+        this.w1 = wjcVar;
+        wjcVar.k(new br2(this, objArr3 == true ? 1 : 0));
+        wjcVar.setClipToPadding(false);
+        wjcVar.setVisibility(8);
+        wjcVar.y1();
+        wjcVar.h3.r = false;
+        wjcVar.setPadding(0, bm.M(52.0f) + bm.m, 0, bm.n);
+        yk4 yk4Var = new yk4(eVar);
+        this.v1 = yk4Var;
+        yk4Var.setVisibility(8);
+        yk4Var.setBackground(null);
+        yk4Var.setChatPreviewDelegate(new yhf((byte) 15));
+        yk4Var.setUiCallback(new yv9((Object) this, (byte) 25));
+        yk4Var.b.setClipToPadding(false);
         this.B1 = new View(getContext());
         Context context2 = getContext();
-        rxb rxbVar = this.H0;
-        qr2 qr2Var = new qr2(context2, rxbVar, new m41((FrameLayout) this.b, rxbVar), this.a, j);
+        yxb yxbVar = this.H0;
+        qr2 qr2Var = new qr2(context2, yxbVar, new m41((FrameLayout) this.b, yxbVar), this.a, j);
         this.C1 = qr2Var;
         qr2Var.h = new vj2(this, eVar, objArr2 == true ? 1 : 0, (byte) 16);
         this.k1 = j;
-        this.l1 = ij7.s1(this.a).M0(Long.valueOf(j));
-        ij7.s1(this.a).N0(j);
+        this.l1 = lj7.s1(this.a).M0(Long.valueOf(j));
+        lj7.s1(this.a).N0(j);
         TLRPC.Chat chat = this.l1;
         this.m1 = chat != null && chat.collapsed_in_dialogs;
-        nl4 nl4Var = new nl4(R.drawable.search_users_filled, 4, ri3.t(chat));
-        nl4Var.f = this.l1;
-        nl4Var.h = false;
-        ArrayList arrayList2 = mu4Var.H;
-        arrayList2.add(nl4Var);
-        mu4Var.K = arrayList2.size() - 1;
-        mu4Var.f();
-        o0(vxb.u0(i, this.H0));
+        pl4 pl4Var = new pl4(R.drawable.search_users_filled, 4, si3.t(chat));
+        pl4Var.f = this.l1;
+        pl4Var.h = false;
+        ArrayList arrayList2 = ou4Var.H;
+        arrayList2.add(pl4Var);
+        ou4Var.K = arrayList2.size() - 1;
+        ou4Var.f();
+        o0(cyb.u0(i, this.H0));
         this.r1 = new cr2(this, context, (byte) 1);
         this.q1 = new dr2(this, context);
         this.s1 = new cr2(this, context, (byte) 0);
         this.j1.setAdapter(new yo2(this, b));
-        mu4Var.setCloseButtonOnClickListener(new yq2(this, objArr == true ? 1 : 0));
-        mu4Var2.setCloseButtonOnClickListener(new yq2(this, b));
+        ou4Var.setCloseButtonOnClickListener(new yq2(this, objArr == true ? 1 : 0));
+        ou4Var2.setCloseButtonOnClickListener(new yq2(this, b));
         qr2Var.d();
-        ij7.s1(this.a).e3(0, j, true);
+        lj7.s1(this.a).e3(0, j, true);
         e41.a((FrameLayout) this.b, new zz((byte) 7));
         ViewGroup viewGroup = this.b;
         xq2 xq2Var = new xq2(this, b);
-        WeakHashMap weakHashMap = jrc.a;
-        brc.i(viewGroup, xq2Var);
+        WeakHashMap weakHashMap = rrc.a;
+        jrc.i(viewGroup, xq2Var);
     }
 
     @Override // vy0
@@ -174,20 +174,20 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
         long j2 = -chat.id;
         boolean V = bf2.V(chat);
         if (bf2.T(chat)) {
-            ij7.s1(this.a).Z2(j2, j, false, z, new zq2(this, V, (byte) 0));
+            lj7.s1(this.a).Z2(j2, j, false, z, new zq2(this, V, (byte) 0));
             return;
         }
         de deVar = new de(3, null, getContext());
         deVar.r(250L);
-        ij7.s1(this.a).R(getContext(), -j2, null, new zp2(this, deVar, j, z, (byte) 1), null);
+        lj7.s1(this.a).R(getContext(), -j2, null, new zp2(this, deVar, j, z, (byte) 1), null);
     }
 
-    public final void B0(zhc zhcVar) {
-        Object obj = zhcVar.H;
+    public final void B0(gic gicVar) {
+        Object obj = gicVar.H;
         if (obj instanceof TLRPC.Chat) {
             TLRPC.Chat chat = (TLRPC.Chat) obj;
             if (!this.D1) {
-                new vp2(getContext(), this.l1, -chat.id, new tx1((Object) this, (Object) chat, (byte) 11)).show();
+                new vp2(getContext(), this.l1, -chat.id, new ux1((Object) this, (Object) chat, (byte) 11)).show();
             } else {
                 this.E1.a(chat);
                 dismiss();
@@ -196,15 +196,15 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
     }
 
     @Override // vy0
-    public final void E() {
-        ov7.f(this.a).n(this, ov7.V);
-        ov7.f(this.a).n(this, 2);
-        super.E();
+    public final void F() {
+        rv7.f(this.a).n(this, rv7.V);
+        rv7.f(this.a).n(this, 2);
+        super.F();
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ov7.V;
+        int i3 = rv7.V;
         long j = this.k1;
         dr2 dr2Var = this.q1;
         if (i == i3) {
@@ -214,27 +214,27 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
         } else if (i == 2) {
             Integer num = (Integer) objArr[0];
             int intValue = num.intValue();
-            int i4 = ij7.w5;
+            int i4 = lj7.w5;
             if ((intValue & TLObject.FLAG_13) == 0 && (num.intValue() & 2) == 0 && (num.intValue() & 8) == 0 && (num.intValue() & 16) == 0) {
                 return;
             }
-            TLRPC.Chat M0 = ij7.s1(this.a).M0(Long.valueOf(j));
+            TLRPC.Chat M0 = lj7.s1(this.a).M0(Long.valueOf(j));
             this.l1 = M0;
-            dr2Var.a.setTitle(ri3.l(M0));
+            dr2Var.a.setTitle(si3.l(M0));
             dr2Var.h.g(this.l1, dr2Var.n);
         }
     }
 
-    @Override // fi3
-    public final void k(ji3 ji3Var) {
-        if (ij7.s1(this.a).O1().J(ji3Var.getDialogId())) {
+    @Override // gi3
+    public final void k(ki3 ki3Var) {
+        if (lj7.s1(this.a).O1().J(ki3Var.getDialogId())) {
             e eVar = this.p1;
             eVar.getOrCreateStoryViewer().getClass();
-            eVar.getOrCreateStoryViewer().H(eVar.getContext(), ji3Var.getDialogId(), ggb.a((ag9) ji3Var.getParent()));
+            eVar.getOrCreateStoryViewer().H(eVar.getContext(), ki3Var.getDialogId(), jgb.a((dg9) ki3Var.getParent()));
         }
     }
 
-    @Override // fi3
+    @Override // gi3
     public final boolean l() {
         return true;
     }
@@ -244,7 +244,7 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
         Paint paint = this.F1;
         try {
             super.l0();
-            int u0 = vxb.u0(vxb.U6, this.H0);
+            int u0 = cyb.u0(cyb.U6, this.H0);
             if (paint.getColor() != u0) {
                 o0(u0);
                 paint.setColor(u0);
@@ -254,17 +254,17 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
                 }
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
-    @Override // fi3
-    public final void o(ji3 ji3Var) {
+    @Override // gi3
+    public final void o(ki3 ki3Var) {
         TLRPC.TL_forumTopic f;
-        if (ji3Var.getMessage() == null || (f = ij7.s1(this.a).j4.f(-ji3Var.getDialogId(), xa7.c2(this.a, ji3Var.getMessage().k, true, false))) == null) {
+        if (ki3Var.getMessage() == null || (f = lj7.s1(this.a).j4.f(-ki3Var.getDialogId(), ab7.c2(this.a, ki3Var.getMessage().k, true, false))) == null) {
             return;
         }
-        ms4.m(this.p1, -ji3Var.getDialogId(), f, 0);
+        os4.m(this.p1, -ki3Var.getDialogId(), f, 0);
     }
 
     @Override // vy0, android.app.Dialog
@@ -280,19 +280,19 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
                 this.s1.d.g3.g1(1, this.K1.b);
                 on0Var.a(false, true);
                 this.p0 = true;
-                mu4 mu4Var = this.u1;
-                bm.w1(mu4Var.r);
-                mu4Var.r.clearFocus();
+                ou4 ou4Var = this.u1;
+                bm.w1(ou4Var.r);
+                ou4Var.r.clearFocus();
                 return;
             }
         }
         rs1Var.E(0);
     }
 
-    @Override // nb4
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
+    @Override // pb4
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
         if (i == 1) {
-            float a = wve.a(f);
+            float a = gwe.a(f);
             float U1 = bm.U1(0.9f, 1.0f, a);
             dr2 dr2Var = this.q1;
             dr2Var.a.setAlpha(a);
@@ -300,25 +300,25 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
             dr2Var.a.setScaleY(U1);
             dr2Var.a.setVisibility(a > 0.0f ? 0 : 8);
             float U12 = bm.U1(0.9f, 1.0f, f);
-            mu4 mu4Var = this.t1;
-            mu4Var.setAlpha(f);
-            mu4Var.setScaleX(U12);
-            mu4Var.setScaleY(U12);
-            mu4Var.setVisibility(f > 0.0f ? 0 : 8);
+            ou4 ou4Var = this.t1;
+            ou4Var.setAlpha(f);
+            ou4Var.setScaleX(U12);
+            ou4Var.setScaleY(U12);
+            ou4Var.setVisibility(f > 0.0f ? 0 : 8);
             dr2Var.d.setAlpha(a);
             dr2Var.d.setVisibility(a > 0.0f ? 0 : 8);
             this.n1.setAlpha(a);
             this.n1.setScaleX(bm.U1(0.95f, 1.0f, a));
             this.n1.setScaleY(bm.U1(0.95f, 1.0f, a));
             this.n1.setVisibility(a > 0.0f ? 0 : 8);
-            wk4 wk4Var = this.v1;
-            wk4Var.setAlpha(f);
-            wk4Var.setVisibility(f > 0.0f ? 0 : 8);
+            yk4 yk4Var = this.v1;
+            yk4Var.setAlpha(f);
+            yk4Var.setVisibility(f > 0.0f ? 0 : 8);
             this.b.invalidate();
             this.x1.invalidate();
         }
         if (i == 2) {
-            float a2 = wve.a(f);
+            float a2 = gwe.a(f);
             float U13 = bm.U1(0.9f, 1.0f, a2);
             cr2 cr2Var = this.s1;
             cr2Var.a.setAlpha(a2);
@@ -326,11 +326,11 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
             cr2Var.a.setScaleY(U13);
             cr2Var.a.setVisibility(a2 > 0.0f ? 0 : 8);
             float U14 = bm.U1(0.9f, 1.0f, f);
-            mu4 mu4Var2 = this.u1;
-            mu4Var2.setAlpha(f);
-            mu4Var2.setScaleX(U14);
-            mu4Var2.setScaleY(U14);
-            mu4Var2.setVisibility(f > 0.0f ? 0 : 8);
+            ou4 ou4Var2 = this.u1;
+            ou4Var2.setAlpha(f);
+            ou4Var2.setScaleX(U14);
+            ou4Var2.setScaleY(U14);
+            ou4Var2.setVisibility(f > 0.0f ? 0 : 8);
             cr2Var.d.setAlpha(a2);
             cr2Var.d.setVisibility(a2 > 0.0f ? 0 : 8);
             if (!this.D1) {
@@ -339,23 +339,23 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
                 this.o1.setScaleY(bm.U1(0.95f, 1.0f, a2));
                 this.o1.setVisibility(a2 > 0.0f ? 0 : 8);
             }
-            pjc pjcVar = this.w1;
-            pjcVar.setAlpha(f);
-            pjcVar.setVisibility(f > 0.0f ? 0 : 8);
+            wjc wjcVar = this.w1;
+            wjcVar.setAlpha(f);
+            wjcVar.setVisibility(f > 0.0f ? 0 : 8);
             this.b.invalidate();
             this.y1.invalidate();
         }
     }
 
-    public final boolean y0(zhc zhcVar) {
-        Object obj = zhcVar.H;
+    public final boolean y0(gic gicVar) {
+        Object obj = gicVar.H;
         if (!(obj instanceof oq2)) {
             return false;
         }
         oq2 oq2Var = (oq2) obj;
         long j = oq2Var.a;
-        TLRPC.Chat M0 = ij7.s1(this.a).M0(Long.valueOf(-j));
-        TLRPC.User X1 = ij7.s1(this.a).X1(Long.valueOf(j));
+        TLRPC.Chat M0 = lj7.s1(this.a).M0(Long.valueOf(-j));
+        TLRPC.User X1 = lj7.s1(this.a).X1(Long.valueOf(j));
         e eVar = this.p1;
         if (X1 != null) {
             eVar.presentFragment(gw1.da(X1.id));
@@ -373,8 +373,8 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
         String str;
         int i = 0;
         if (!z) {
-            arrayList.add(zhc.G(99, (int) (bm.q.y * 0.35f)));
-            arrayList.add(zhc.G(0, bm.M(56.0f)));
+            arrayList.add(gic.G(99, (int) (bm.q.y * 0.35f)));
+            arrayList.add(gic.G(0, bm.M(56.0f)));
         }
         if (this.G1 != null) {
             String lowerCase = (!z || (str = this.I1) == null) ? null : str.toLowerCase();
@@ -385,31 +385,31 @@ public final class ir2 extends vy0 implements kv7, nb4, fi3 {
                 i++;
                 TLRPC.Chat chat = (TLRPC.Chat) obj;
                 if (!z || TextUtils.isEmpty(lowerCase)) {
-                    arrayList.add(zhc.x(chat));
+                    arrayList.add(gic.x(chat));
                 } else {
                     String str2 = chat.title;
                     if (str2 != null && str2.toLowerCase().contains(lowerCase)) {
-                        arrayList.add(zhc.x(chat));
+                        arrayList.add(gic.x(chat));
                     }
                 }
             }
         }
     }
 
-    @Override // fi3
+    @Override // gi3
     public final void r() {
     }
 
-    @Override // fi3
-    public final void u(ji3 ji3Var) {
+    @Override // gi3
+    public final void v(ki3 ki3Var) {
     }
 
-    @Override // fi3
-    public final void v(ji3 ji3Var) {
+    @Override // gi3
+    public final void w(ki3 ki3Var) {
     }
 
-    @Override // nb4
-    public final void F(float f, int i) {
+    @Override // pb4
+    public final void E(float f, int i) {
     }
 
     public ir2(e eVar, long j) {

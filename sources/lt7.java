@@ -1,22 +1,17 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class lt7 {
-    public final int a;
-    public final boolean b;
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public int e = 1;
-    public int f = 10;
-    public boolean g;
-    public boolean h;
-    public boolean i;
+    public final ab7 a;
+    public final TLRPC.PhotoSize b;
+    public final int c;
 
-    public lt7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public lt7(ab7 ab7Var, TLRPC.PhotoSize photoSize, int i) {
+        this.a = ab7Var;
+        this.b = photoSize;
+        this.c = i;
     }
 }

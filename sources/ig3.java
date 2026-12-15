@@ -4,15 +4,15 @@ import j$.util.DesugarCollections;
 import java.util.Iterator;
 import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ig3 {
     public final String a;
-    public final p55 b;
+    public final r55 b;
 
-    public ig3(Set set, p55 p55Var) {
+    public ig3(Set set, r55 r55Var) {
         this.a = b(set);
-        this.b = p55Var;
+        this.b = r55Var;
     }
 
     public static String b(Set set) {
@@ -32,15 +32,15 @@ public final class ig3 {
 
     public final String a() {
         Set unmodifiableSet;
-        p55 p55Var = this.b;
-        synchronized (p55Var.a) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet(p55Var.a);
+        r55 r55Var = this.b;
+        synchronized (r55Var.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(r55Var.a);
         }
         boolean isEmpty = unmodifiableSet.isEmpty();
         String str = this.a;
         if (isEmpty) {
             return str;
         }
-        return str + ' ' + b(p55Var.b());
+        return str + ' ' + b(r55Var.b());
     }
 }

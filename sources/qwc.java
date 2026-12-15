@@ -1,55 +1,530 @@
 // default package
 
-import android.graphics.Point;
+import android.animation.Animator;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.TextureView;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class qwc {
-    public float a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public class qwc extends FrameLayout {
+    public float E;
+    public boolean F;
+    public long G;
+    public final ArrayList H;
+    public int I;
+    public int J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public float R;
+    public float S;
+    public float T;
+    public float U;
+    public float V;
+    public float W;
+    public final boolean a;
+    public float a0;
     public float b;
+    public byte b0;
+    public boolean c;
+    public ValueAnimator c0;
+    public final pwc d;
+    public boolean d0;
+    public final TextureView e;
+    public float e0;
+    public final ImageView f;
+    public boolean f0;
+    public boolean g0;
+    public final View h;
+    public View n;
+    public final FrameLayout r;
+    public final ImageView s;
+    public final TextView w;
+    public Bitmap x;
+    public final Bitmap y;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = pwc.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
+    public qwc(Context context, boolean z, boolean z2, boolean z3, boolean z4) {
+        super(context);
+        this.E = 1.0f;
+        this.H = new ArrayList();
+        this.Q = 1.0f;
+        this.R = 1.0f;
+        this.S = 1.0f;
+        this.a = z2;
+        ImageView imageView = new ImageView(context);
+        this.f = imageView;
+        pwc pwcVar = new pwc(this, context);
+        this.d = pwcVar;
+        pwcVar.setFpsReduction(30.0f);
+        pwcVar.setOpaque(false);
+        pwcVar.setEnableHardwareScaler(true);
+        pwcVar.setIsCamera(!z2);
+        if (z) {
+            if (z4) {
+                TextureView textureView = new TextureView(context);
+                this.e = textureView;
+                addView(textureView, h3f.e(-1, -2, 17));
+            }
+            addView(pwcVar);
+        } else if (z2) {
+            View view = new View(context);
+            this.h = view;
+            view.setBackgroundColor(-14999773);
+            addView(view, h3f.c(-1.0f, -1));
+            if (z4) {
+                TextureView textureView2 = new TextureView(context);
+                this.e = textureView2;
+                addView(textureView2, h3f.e(-1, -2, 17));
+            }
+            pwcVar.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FIT);
+            addView(pwcVar, h3f.e(-1, -2, 17));
+        } else {
+            if (z4) {
+                TextureView textureView3 = new TextureView(context);
+                this.e = textureView3;
+                addView(textureView3, h3f.e(-1, -2, 17));
+            }
+            addView(pwcVar, h3f.e(-1, -2, 17));
         }
-        if (i == 2) {
-            return 0.0f;
+        addView(imageView);
+        TextureView textureView4 = this.e;
+        if (textureView4 != null) {
+            textureView4.setOpaque(false);
         }
-        if (i == 3) {
-            return 0.5625f;
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.r = frameLayout;
+        frameLayout.setBackground(new xn7(false, -14602694, -13935795, -14395293, -14203560));
+        addView(frameLayout, h3f.c(-1.0f, -1));
+        frameLayout.setVisibility(8);
+        ImageView imageView2 = new ImageView(getContext());
+        this.s = imageView2;
+        imageView2.setScaleType(ImageView.ScaleType.CENTER);
+        imageView2.setImageResource(R.drawable.screencast_big);
+        frameLayout.addView(imageView2, h3f.d(82, 82.0f, 17, 0.0f, 0.0f, 0.0f, 60.0f));
+        TextView textView = new TextView(getContext());
+        this.w = textView;
+        textView.setText(hi6.M0(2131742776, null));
+        textView.setGravity(17);
+        textView.setLineSpacing(bm.M(2.0f), 1.0f);
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(bm.o());
+        frameLayout.addView(textView, h3f.d(-1, -2.0f, 17, 21.0f, 28.0f, 21.0f, 0.0f));
+        if (z3) {
+            setOutlineProvider(new lm0(this, (byte) 9));
+            setClipToOutline(true);
         }
-        fd8.h();
-        return 0.0f;
+        if (z && this.y == null) {
+            try {
+                Bitmap decodeFile = BitmapFactory.decodeFile(new File(a.h(), "voip_icthumb.jpg").getAbsolutePath());
+                this.y = decodeFile;
+                if (decodeFile == null) {
+                    decodeFile = BitmapFactory.decodeFile(new File(a.h(), "icthumb.jpg").getAbsolutePath());
+                    this.y = decodeFile;
+                }
+                imageView.setImageBitmap(decodeFile);
+                imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+            } catch (Throwable unused) {
+            }
+        }
+        if (z2) {
+            return;
+        }
+        this.d.setScreenRotation(((WindowManager) getContext().getSystemService("window")).getDefaultDisplay().getRotation());
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    public void a() {
+        if (this.F || getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
+            return;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
+        this.I = getMeasuredHeight();
+        this.J = getMeasuredWidth();
+        if (!this.g0 || getParent() == null) {
+            this.K = getY();
+            this.L = getX();
+        } else {
+            View view = (View) getParent();
+            this.K = view.getY();
+            this.L = view.getX();
+        }
+        this.Q = this.U;
+        this.R = this.V;
+        this.S = this.W;
+        pwc pwcVar = this.d;
+        this.T = pwcVar.getMeasuredWidth();
+        pwcVar.getMeasuredHeight();
+        this.F = true;
+        requestLayout();
+    }
+
+    public void b() {
+        invalidate();
+        pwc pwcVar = this.d;
+        if (pwcVar.getAlpha() != 1.0f) {
+            pwcVar.animate().setDuration(300L).alpha(1.0f);
+        }
+        TextureView textureView = this.e;
+        if (textureView == null || textureView.getAlpha() == 1.0f) {
+            return;
+        }
+        textureView.animate().setDuration(300L).alpha(1.0f);
+    }
+
+    public final void c() {
+        Bitmap bitmap = this.d.getBitmap(rv7.f2, rv7.f2);
+        if (bitmap == null || bitmap.getPixel(0, 0) == 0) {
+            return;
+        }
+        Utilities.blurBitmap(bitmap, 3);
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(new File(a.h(), "voip_icthumb.jpg"));
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
+            fileOutputStream.close();
+        } catch (Throwable unused) {
+        }
+    }
+
+    public final void d(boolean z, float f) {
+        if (this.c) {
+            float scaleX = ((View) getParent()).getScaleX();
+            this.w.setAlpha(1.0f - f);
+            float w = !z ? ps9.w(0.4f, scaleX, f, 1.0f / scaleX) : 1.0f - (0.4f * f);
+            ImageView imageView = this.s;
+            imageView.setScaleX(w);
+            imageView.setScaleY(w);
+            imageView.setTranslationY(bm.M(60.0f) * f);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        boolean z = bm.n0;
+        pwc pwcVar = this.d;
+        if (z) {
+            TextureView textureView = this.e;
+            if (textureView != null) {
+                canvas.save();
+                canvas.translate(textureView.getX(), textureView.getY());
+                Bitmap bitmap = textureView.getBitmap();
+                if (bitmap != null) {
+                    canvas.scale(textureView.getWidth() / bitmap.getWidth(), textureView.getHeight() / bitmap.getHeight());
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                }
+                canvas.restore();
+            }
+            if (pwcVar != null) {
+                canvas.save();
+                canvas.translate(pwcVar.getX(), pwcVar.getY());
+                Bitmap bitmap2 = pwcVar.getBitmap();
+                if (bitmap2 != null) {
+                    canvas.scale(pwcVar.getWidth() / bitmap2.getWidth(), pwcVar.getHeight() / bitmap2.getHeight());
+                    canvas.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
+                }
+                canvas.restore();
+            }
+        }
+        ImageView imageView = this.f;
+        if (imageView.getVisibility() == 0 && pwcVar.c.P) {
+            float f = this.E - 0.10666667f;
+            this.E = f;
+            if (f <= 0.0f) {
+                this.E = 0.0f;
+                imageView.setVisibility(8);
+            } else {
+                invalidate();
+                imageView.setAlpha(this.E);
+            }
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public boolean drawChild(Canvas canvas, View view, long j) {
+        if (bm.n0 && (view == this.d || view == this.e)) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void e() {
+        TextureView textureView = this.e;
+        if (textureView != null) {
+            ViewGroup.LayoutParams layoutParams = textureView.getLayoutParams();
+            pwc pwcVar = this.d;
+            layoutParams.width = pwcVar.getMeasuredWidth();
+            textureView.getLayoutParams().height = pwcVar.getMeasuredHeight();
+        }
+    }
+
+    public View getPlaceholderView() {
+        if (this.n == null) {
+            View view = new View(getContext());
+            this.n = view;
+            addView(view, h3f.g());
+        }
+        return this.n;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        float top;
+        float left;
+        super.onLayout(z, i, i2, i3, i4);
+        TextureView textureView = this.e;
+        if (textureView != null) {
+            this.V = Math.max(getMeasuredHeight() / textureView.getMeasuredHeight(), getMeasuredWidth() / textureView.getMeasuredWidth());
+        }
+        boolean z2 = this.a;
+        pwc pwcVar = this.d;
+        if (!z2) {
+            pwcVar.f();
+        }
+        if (this.b0 == 3) {
+            if (textureView != null) {
+                textureView.setScaleX(this.V);
+                textureView.setScaleY(this.V);
+                return;
+            }
+            return;
+        }
+        if (pwcVar.getMeasuredHeight() == 0 || pwcVar.getMeasuredWidth() == 0 || getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
+            this.U = 1.0f;
+            if (this.c0 == null && !this.F) {
+                this.P = 0.0f;
+                this.O = 0.0f;
+            }
+        } else {
+            byte b = this.b0;
+            if (b == 0) {
+                this.U = Math.max(getMeasuredHeight() / pwcVar.getMeasuredHeight(), getMeasuredWidth() / pwcVar.getMeasuredWidth());
+            } else if (b == 2) {
+                if (Math.abs((getMeasuredHeight() / getMeasuredWidth()) - 1.0f) < 0.02f) {
+                    this.U = Math.max(getMeasuredHeight() / pwcVar.getMeasuredHeight(), getMeasuredWidth() / pwcVar.getMeasuredWidth());
+                } else if (getMeasuredWidth() <= getMeasuredHeight() || pwcVar.getMeasuredHeight() <= pwcVar.getMeasuredWidth()) {
+                    this.U = Math.min(getMeasuredHeight() / pwcVar.getMeasuredHeight(), getMeasuredWidth() / pwcVar.getMeasuredWidth());
+                } else {
+                    this.U = Math.max(getMeasuredHeight() / pwcVar.getMeasuredHeight(), (getMeasuredWidth() / 2.0f) / pwcVar.getMeasuredWidth());
+                }
+            } else if (b == 1) {
+                this.U = Math.min(getMeasuredHeight() / pwcVar.getMeasuredHeight(), getMeasuredWidth() / pwcVar.getMeasuredWidth());
+                if (this.d0 && !this.g0 && this.c0 == null && !this.F) {
+                    this.P = (getMeasuredWidth() - pwcVar.getMeasuredWidth()) / 2.0f;
+                    this.O = (getMeasuredHeight() - pwcVar.getMeasuredHeight()) / 2.0f;
+                    invalidateOutline();
+                }
+            }
+        }
+        if (this.x != null) {
+            this.W = Math.max(getMeasuredWidth() / this.x.getWidth(), getMeasuredHeight() / this.x.getHeight());
+        }
+        if (!this.F) {
+            if (this.c0 == null) {
+                pwcVar.setScaleX(this.U);
+                pwcVar.setScaleY(this.U);
+                if (textureView != null) {
+                    textureView.setScaleX(this.V);
+                    textureView.setScaleY(this.V);
+                }
+                this.a0 = this.W;
+                return;
+            }
+            return;
+        }
+        this.Q /= pwcVar.getMeasuredWidth() / this.T;
+        this.R /= pwcVar.getMeasuredWidth() / this.T;
+        this.F = false;
+        if (!this.g0 || getParent() == null) {
+            top = this.K - getTop();
+            left = this.L - getLeft();
+        } else {
+            View view = (View) getParent();
+            top = this.K - view.getTop();
+            left = this.L - view.getLeft();
+        }
+        this.M = 0.0f;
+        this.N = 0.0f;
+        if (this.I != getMeasuredHeight()) {
+            float measuredHeight = (getMeasuredHeight() - this.I) / 2.0f;
+            this.M = measuredHeight;
+            top -= measuredHeight;
+        }
+        final float f = top;
+        if (this.J != getMeasuredWidth()) {
+            float measuredWidth = (getMeasuredWidth() - this.J) / 2.0f;
+            this.N = measuredWidth;
+            left -= measuredWidth;
+        }
+        final float f2 = left;
+        setTranslationY(f);
+        setTranslationX(f2);
+        ValueAnimator valueAnimator = this.c0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.c0.cancel();
+        }
+        pwcVar.setScaleX(this.Q);
+        pwcVar.setScaleY(this.Q);
+        if (textureView != null) {
+            textureView.setScaleX(this.R);
+            textureView.setScaleY(this.R);
+        }
+        this.O = this.M;
+        this.P = this.N;
+        invalidateOutline();
+        invalidate();
+        final float f3 = this.Q;
+        final float f4 = this.R;
+        final float f5 = this.S;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
+        this.c0 = ofFloat;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: owc
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                float f6 = 1.0f - floatValue;
+                qwc qwcVar = qwc.this;
+                qwcVar.e0 = f6;
+                qwcVar.O = qwcVar.M * floatValue;
+                qwcVar.P = qwcVar.N * floatValue;
+                qwcVar.invalidateOutline();
+                qwcVar.invalidate();
+                float f7 = (qwcVar.U * f6) + (f3 * floatValue);
+                pwc pwcVar2 = qwcVar.d;
+                pwcVar2.setScaleX(f7);
+                pwcVar2.setScaleY(f7);
+                float f8 = (qwcVar.V * f6) + (f4 * floatValue);
+                TextureView textureView2 = qwcVar.e;
+                if (textureView2 != null) {
+                    textureView2.setScaleX(f8);
+                    textureView2.setScaleY(f8);
+                }
+                qwcVar.setTranslationX(f2 * floatValue);
+                qwcVar.setTranslationY(f * floatValue);
+                qwcVar.a0 = (qwcVar.W * f6) + (f5 * floatValue);
+            }
+        });
+        long j = this.G;
+        ValueAnimator valueAnimator2 = this.c0;
+        if (j != 0) {
+            valueAnimator2.setDuration(j);
+        } else {
+            valueAnimator2.setDuration(350L);
+        }
+        this.c0.setInterpolator(f73.f);
+        this.c0.addListener(new hcb(this, (byte) 28));
+        this.c0.start();
+        ArrayList arrayList = this.H;
+        if (!arrayList.isEmpty()) {
+            for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                ((Animator) arrayList.get(i5)).start();
+            }
+        }
+        arrayList.clear();
+        this.G = 0L;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        boolean z = this.a;
+        pwc pwcVar = this.d;
         if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
-            }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
+            this.f0 = true;
+            pwcVar.setScreenRotation(((WindowManager) getContext().getSystemService("window")).getDefaultDisplay().getRotation());
+            this.f0 = false;
         }
-        return displaySize;
+        super.onMeasure(i, i2);
+        e();
+        super.onMeasure(i, i2);
+        pwcVar.f();
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public void requestLayout() {
+        if (this.f0) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    public void setAnimateNextDuration(long j) {
+        this.G = j;
+    }
+
+    public void setAnimateWithParent(boolean z) {
+        this.g0 = z;
+    }
+
+    public void setIsScreencast(boolean z) {
+        this.c = z;
+        this.r.setVisibility(z ? 0 : 8);
+        boolean z2 = this.c;
+        TextureView textureView = this.e;
+        pwc pwcVar = this.d;
+        if (z2) {
+            pwcVar.setVisibility(8);
+            if (textureView != null) {
+                textureView.setVisibility(8);
+            }
+            this.f.setVisibility(8);
+            return;
+        }
+        pwcVar.setVisibility(0);
+        if (textureView != null) {
+            textureView.setVisibility(0);
+        }
+    }
+
+    public void setRoundCorners(float f) {
+        if (this.b != f) {
+            this.b = f;
+            invalidateOutline();
+        }
+    }
+
+    public void setStub(qwc qwcVar) {
+        if (this.c) {
+            return;
+        }
+        Bitmap bitmap = qwcVar.d.getBitmap();
+        ImageView imageView = this.f;
+        if (bitmap == null || bitmap.getPixel(0, 0) == 0) {
+            imageView.setImageDrawable(qwcVar.f.getDrawable());
+        } else {
+            imageView.setImageBitmap(bitmap);
+            imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        }
+        this.E = 1.0f;
+        imageView.setVisibility(0);
+        imageView.setAlpha(1.0f);
+    }
+
+    public void setThumb(Bitmap bitmap) {
+        this.x = bitmap;
+    }
+
+    public qwc(Context context, boolean z, boolean z2) {
+        this(context, z, z2, true, false);
     }
 }

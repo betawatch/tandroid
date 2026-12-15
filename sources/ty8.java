@@ -1,52 +1,41 @@
 // default package
 
 import android.graphics.RectF;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ty8 implements q7, i80 {
+public final /* synthetic */ class ty8 implements ql7, sw2 {
     public final /* synthetic */ ProfileActivity a;
+    public final /* synthetic */ TLRPC.User b;
 
-    public /* synthetic */ ty8(ProfileActivity profileActivity) {
+    public /* synthetic */ ty8(ProfileActivity profileActivity, TLRPC.User user) {
         this.a = profileActivity;
+        this.b = user;
     }
 
-    @Override // q7
-    public final void B() {
+    @Override // sw2
+    public final void a() {
         RectF rectF = ProfileActivity.s7;
-        g3a.d(new cr8(this.a, (byte) 5));
+        this.a.S2(this.b);
     }
 
-    @Override // i80
-    public final void dismiss() {
-        this.a.T0.U(null, null);
-    }
-
-    @Override // i80
-    public final void u(int i, int i2) {
+    @Override // ql7
+    public final void n(boolean z) {
         RectF rectF = ProfileActivity.s7;
         ProfileActivity profileActivity = this.a;
-        long a = profileActivity.a();
-        profileActivity.getMessagesController().W4(i, a);
-        if (profileActivity.w2 == null && profileActivity.v2 == null) {
-            return;
+        if (profileActivity.getParentLayout() != null) {
+            List fragmentStack = profileActivity.getParentLayout().getFragmentStack();
+            if (((fragmentStack == null || fragmentStack.size() < 2) ? null : (e) ds1.p(2, fragmentStack)) instanceof gw1) {
+                ((ActionBarLayout) profileActivity.getParentLayout()).Z(fragmentStack.size() - 2);
+            }
         }
-        UndoView undoView = profileActivity.M;
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
-        TLRPC.UserFull userFull = profileActivity.w2;
-        undoView.k(a, i2, X1, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.v2.ttl_period), null, null);
-    }
-
-    @Override // i80
-    public final void v() {
-        this.a.presentFragment(new f80());
-        dismiss();
-    }
-
-    @Override // q7
-    public final void m() {
+        profileActivity.N1 = true;
+        profileActivity.finishFragment();
+        profileActivity.getNotificationCenter().k(rv7.L2, Long.valueOf(profileActivity.i1), this.b, profileActivity.F2, Boolean.valueOf(z));
     }
 }

@@ -1,21 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class ddc extends ve3 {
-    public final /* synthetic */ qdc F;
+import java.util.Iterator;
+import java.util.Map;
 
-    public ddc(qdc qdcVar) {
-        this.F = qdcVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class ddc implements Iterator {
+    public final Iterator a;
+
+    public ddc(Iterator it) {
+        it.getClass();
+        this.a = it;
     }
 
-    @Override // ve3
-    public final void O() {
-        this.F.b.invalidate();
+    public Object a(Object obj) {
+        return ((Map.Entry) obj).getValue();
     }
 
-    @Override // ve3
-    public final void P(bh9 bh9Var) {
-        this.F.b.invalidate();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.a.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        return a(this.a.next());
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        this.a.remove();
     }
 }

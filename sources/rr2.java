@@ -10,30 +10,30 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class rr2 {
-    public static SpannableStringBuilder a(xa7 xa7Var, String str, String str2, boolean z, boolean z2) {
-        TLRPC.Message message = xa7Var.k;
+    public static SpannableStringBuilder a(ab7 ab7Var, String str, String str2, boolean z, boolean z2) {
+        TLRPC.Message message = ab7Var.k;
         TLRPC.TL_messageActionChangeCommunity tL_messageActionChangeCommunity = (TLRPC.TL_messageActionChangeCommunity) message.action;
-        boolean z3 = ri3.n(message.peer_id) == ri3.n(message.from_id);
+        boolean z3 = si3.n(message.peer_id) == si3.n(message.from_id);
         boolean z4 = tL_messageActionChangeCommunity.community_id == 0;
         if (z3) {
             if (z4) {
-                return bm.V2(fi6.M0(z2 ? 2131751827 : z ? 2131751821 : 2131751815, null));
+                return bm.V2(hi6.M0(z2 ? 2131751827 : z ? 2131751821 : 2131751815, null));
             }
-            return bm.V2(fi6.a0(null, null, z2 ? 2131751829 : z ? 2131751823 : 2131751817, str));
+            return bm.V2(hi6.a0(null, null, z2 ? 2131751829 : z ? 2131751823 : 2131751817, str));
         }
-        if (xa7Var.P3()) {
+        if (ab7Var.P3()) {
             if (z4) {
-                return bm.V2(fi6.M0(z2 ? 2131751825 : z ? 2131751819 : 2131751813, null));
+                return bm.V2(hi6.M0(z2 ? 2131751825 : z ? 2131751819 : 2131751813, null));
             }
-            return bm.V2(fi6.a0(null, null, z2 ? 2131751826 : z ? 2131751820 : 2131751814, str));
+            return bm.V2(hi6.a0(null, null, z2 ? 2131751826 : z ? 2131751820 : 2131751814, str));
         }
         if (z4) {
-            return bm.V2(fi6.a0(null, null, z2 ? 2131751828 : z ? 2131751822 : 2131751816, str2));
+            return bm.V2(hi6.a0(null, null, z2 ? 2131751828 : z ? 2131751822 : 2131751816, str2));
         }
-        return bm.V2(fi6.a0(null, null, z2 ? 2131751830 : z ? 2131751824 : 2131751818, str2, str));
+        return bm.V2(hi6.a0(null, null, z2 ? 2131751830 : z ? 2131751824 : 2131751818, str2, str));
     }
 
     public static int b(int i, long j) {
@@ -43,7 +43,7 @@ public abstract class rr2 {
         TLRPC.ChatFull N0;
         ArrayList<TL_communities.CommunityPeer> arrayList;
         if (j > 0) {
-            TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(j));
+            TLRPC.User X1 = lj7.s1(i).X1(Long.valueOf(j));
             if (X1 == null) {
                 return 0;
             }
@@ -51,22 +51,22 @@ public abstract class rr2 {
             user = X1;
             M0 = null;
         } else {
-            M0 = ij7.s1(i).M0(Long.valueOf(-j));
+            M0 = lj7.s1(i).M0(Long.valueOf(-j));
             if (M0 == null) {
                 return 0;
             }
             j2 = M0.linked_community_id;
             user = null;
         }
-        if (j2 != 0 && (N0 = ij7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
+        if (j2 != 0 && (N0 = lj7.s1(i).N0(j2)) != null && (arrayList = N0.linked_peers) != null) {
             int size = arrayList.size();
             int i2 = 0;
             while (i2 < size) {
                 TL_communities.CommunityPeer communityPeer = arrayList.get(i2);
                 i2++;
                 TL_communities.CommunityPeer communityPeer2 = communityPeer;
-                if (ri3.n(communityPeer2.peer) == j) {
-                    return c(M0, user != null ? ij7.s1(i).S0(user.id) : null, user, communityPeer2);
+                if (si3.n(communityPeer2.peer) == j) {
+                    return c(M0, user != null ? lj7.s1(i).S0(user.id) : null, user, communityPeer2);
                 }
             }
         }
@@ -86,7 +86,7 @@ public abstract class rr2 {
                 if (bf2.t0(chat) || communityPeer.can_view_history) {
                     return 2;
                 }
-                return (!z3e.a(communityPeer.flags, 1) || communityPeer.visible) ? 3 : 4;
+                return (!j4e.a(communityPeer.flags, 1) || communityPeer.visible) ? 3 : 4;
             }
         }
         return 1;
@@ -98,17 +98,17 @@ public abstract class rr2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void d(int i, long j, e eVar) {
-        dr5 dr5Var;
+        fr5 fr5Var;
         gw1 gw1Var;
         int i2;
         List list = null;
         if (bm.R1()) {
-            dr5Var = null;
+            fr5Var = null;
             gw1Var = null;
         } else {
-            dr5Var = eVar.getParentLayout();
-            if (dr5Var != null) {
-                List fragmentStack = dr5Var.getFragmentStack();
+            fr5Var = eVar.getParentLayout();
+            if (fr5Var != null) {
+                List fragmentStack = fr5Var.getFragmentStack();
                 i2 = fragmentStack.size() - 2;
                 while (true) {
                     if (i2 < 0) {
@@ -128,14 +128,14 @@ public abstract class rr2 {
                 list = fragmentStack;
                 boolean U = bf2.U(eVar.getCurrentAccount(), j);
                 if (i2 != -1) {
-                    if (!(eVar instanceof nm3)) {
+                    if (!(eVar instanceof om3)) {
                         eVar.finishFragment();
                     }
                     f(m41.Y(), i, U);
                     return;
                 }
                 for (int size = list.size() - 2; size > i2; size--) {
-                    ((ActionBarLayout) dr5Var).b0((e) list.get(size), false);
+                    ((ActionBarLayout) fr5Var).b0((e) list.get(size), false);
                 }
                 eVar.finishFragment();
                 bm.g3(new gq1(i, gw1Var, U), 250L);
@@ -154,7 +154,7 @@ public abstract class rr2 {
         if (deVarArr[0] != null) {
             return;
         }
-        ij7 s1 = ij7.s1(i);
+        lj7 s1 = lj7.s1(i);
         f fVar = new f((Object) deVarArr, (Object) eVar, i, (Object) chat, (byte) 5);
         TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
         tL_channels_getAdminedPublicChannels.for_community_peer = true;
@@ -178,11 +178,11 @@ public abstract class rr2 {
             i3 = 36;
         }
         if (i == 0) {
-            M0 = fi6.M0(2131751902, null);
+            M0 = hi6.M0(2131751902, null);
         } else if (i == 1) {
-            M0 = fi6.M0(z ? 2131751901 : 2131751900, null);
+            M0 = hi6.M0(z ? 2131751901 : 2131751900, null);
         } else {
-            M0 = fi6.M0(2131751899, null);
+            M0 = hi6.M0(2131751899, null);
         }
         m41Var.G(i2, i3, M0).j();
     }

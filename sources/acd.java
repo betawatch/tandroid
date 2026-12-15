@@ -1,273 +1,271 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.TextPaint;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.json.JSONArray;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import java.util.HashMap;
+import java.util.Map;
+import org.json.JSONObject;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class acd {
-    public static final TextPaint b = new TextPaint();
-    public final ArrayList a;
+public final /* synthetic */ class acd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z b;
 
-    public acd(ArrayList arrayList) {
-        this.a = arrayList;
+    public /* synthetic */ acd(z zVar, byte b) {
+        this.a = b;
+        this.b = zVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0219  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0221  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x022e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static acd a(String str, v2c v2cVar, float f) {
+    private final void a() {
+        ccd ccdVar;
+        JSONObject jSONObject;
+        tbd tbdVar;
+        tbd tbdVar2;
         ybd ybdVar;
-        xbd xbdVar;
+        z zVar;
+        boolean z;
+        String str;
+        kbd g;
         int i;
-        ArrayList arrayList;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        float f8;
-        Paint paint;
+        double d;
         int i2;
-        float f9;
-        JSONArray jSONArray = new JSONArray(str);
-        if (jSONArray.length() == 0) {
-            return null;
+        int i3;
+        z zVar2 = this.b;
+        synchronized (zVar2.s) {
+            ccdVar = zVar2.O;
+            zVar2.O = null;
+            jSONObject = zVar2.P;
+            zVar2.P = null;
+            zVar2.Q = false;
         }
-        ArrayList arrayList2 = new ArrayList();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < jSONArray.length()) {
-            int optInt = jSONArray.getJSONArray(i4).optInt(i3);
-            int i5 = i4;
-            while (i5 < jSONArray.length() && jSONArray.getJSONArray(i5).optInt(i3) == optInt) {
-                i5++;
+        if (zVar2.A) {
+            if (ccdVar != null) {
+                ccdVar.a.b();
+                return;
             }
-            ArrayList arrayList3 = new ArrayList();
-            float[] fArr = new float[64];
-            float f10 = Float.MAX_VALUE;
-            float f11 = -3.4028235E38f;
-            float f12 = -3.4028235E38f;
-            xbd xbdVar2 = null;
-            float f13 = Float.MAX_VALUE;
-            while (i4 < i5) {
-                JSONArray jSONArray2 = jSONArray.getJSONArray(i4);
-                float optDouble = ((float) jSONArray2.optDouble(1)) * f;
-                JSONArray jSONArray3 = jSONArray;
-                ArrayList arrayList4 = arrayList2;
-                float optDouble2 = ((float) jSONArray2.optDouble(2)) * f;
-                int i6 = i4;
-                float optDouble3 = ((float) jSONArray2.optDouble(3)) * f;
-                float optDouble4 = ((float) jSONArray2.optDouble(4)) * f;
-                ArrayList arrayList5 = arrayList3;
-                float optDouble5 = ((float) jSONArray2.optDouble(7)) * f;
-                float optDouble6 = ((float) jSONArray2.optDouble(8)) * f;
-                String optString = jSONArray2.optString(9);
-                if (!optString.isEmpty()) {
-                    JSONArray optJSONArray = jSONArray2.optJSONArray(10);
-                    if (optJSONArray == null || optJSONArray.length() != 6 || Math.abs(optJSONArray.optDouble(1)) >= 1.0E-4d || Math.abs(optJSONArray.optDouble(2)) >= 1.0E-4d || optJSONArray.optDouble(0) <= 0.0d || optJSONArray.optDouble(3) <= 0.0d) {
-                        f2 = optDouble;
-                        f3 = optDouble4;
-                        f4 = optDouble3;
-                        f5 = optDouble5;
-                        f6 = 1.0f;
-                        f7 = optDouble2;
-                    } else {
-                        f6 = (float) optJSONArray.optDouble(0);
-                        float optDouble7 = (float) optJSONArray.optDouble(3);
-                        f2 = (((float) optJSONArray.optDouble(4)) * f) + (f6 * optDouble);
-                        f7 = (((float) optJSONArray.optDouble(5)) * f) + (optDouble7 * optDouble2);
-                        f4 = optDouble3 * f6;
-                        f3 = optDouble4 * optDouble7;
-                        f5 = optDouble5 * f6;
-                        optDouble6 *= f6;
-                    }
-                    if (f4 > 0.0f || f3 > 0.0f) {
-                        float f14 = (f3 / 2.0f) + f7;
-                        if (xbdVar2 != null) {
-                            StringBuilder sb = xbdVar2.d;
-                            f8 = f3;
-                            if (f14 >= xbdVar2.a && f14 <= xbdVar2.b) {
-                                if (f2 - xbdVar2.c > 1.0f && ((sb.length() <= 0 || !Character.isWhitespace(sb.charAt(sb.length() - 1))) && !Character.isWhitespace(optString.charAt(0)))) {
-                                    sb.append(' ');
-                                    xbdVar2.e.add(Float.valueOf(xbdVar2.c));
-                                }
-                                xbdVar = xbdVar2;
-                                arrayList = arrayList5;
-                                xbdVar.a = Math.min(xbdVar.a, f7);
-                                float f15 = f4;
-                                float f16 = f7 + f8;
-                                xbdVar.b = Math.max(xbdVar.b, f16);
-                                float f17 = optDouble6;
-                                paint = (Paint) ((ConcurrentHashMap) v2cVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
-                                i = i5;
-                                if (fArr.length < optString.length()) {
-                                    fArr = new float[optString.length()];
-                                }
-                                if (paint != null) {
-                                    paint.getTextWidths(optString, fArr);
-                                }
-                                float f18 = f2;
-                                i2 = 0;
-                                while (i2 < optString.length()) {
-                                    float[] fArr2 = fArr;
-                                    xbdVar.d.append(optString.charAt(i2));
-                                    xbdVar.e.add(Float.valueOf(f18));
-                                    if (paint == null) {
-                                        f9 = (((i2 + 1) * f15) / optString.length()) + f2;
-                                    } else {
-                                        f9 = (fArr2[i2] * f6) + (Character.isLowSurrogate(optString.charAt(i2)) ? 0.0f : f5) + f18;
-                                        if (optString.charAt(i2) == ' ' || optString.charAt(i2) == 160) {
-                                            f9 += f17;
-                                        }
-                                    }
-                                    f18 = f9;
-                                    i2++;
-                                    fArr = fArr2;
-                                }
-                                xbdVar.c = Math.max(f18, f2 + f15);
-                                float min = Math.min(f10, f2);
-                                float min2 = Math.min(f13, f7);
-                                float max = Math.max(f11, xbdVar.c);
-                                f13 = min2;
-                                f10 = min;
-                                f12 = Math.max(f12, f16);
-                                f11 = max;
-                                i4 = i6 + 1;
-                                arrayList3 = arrayList;
-                                jSONArray = jSONArray3;
-                                i5 = i;
-                                xbdVar2 = xbdVar;
-                                arrayList2 = arrayList4;
-                            }
-                        } else {
-                            f8 = f3;
-                        }
-                        if (xbdVar2 != null) {
-                            StringBuilder sb2 = xbdVar2.d;
-                            if (sb2.length() > 0 && (sb2.length() <= 0 || !Character.isWhitespace(sb2.charAt(sb2.length() - 1)))) {
-                                sb2.append(' ');
-                                xbdVar2.e.add(Float.valueOf(xbdVar2.c));
-                            }
-                        }
-                        xbdVar = new xbd();
-                        arrayList = arrayList5;
-                        arrayList.add(xbdVar);
-                        xbdVar.a = Math.min(xbdVar.a, f7);
-                        float f152 = f4;
-                        float f162 = f7 + f8;
-                        xbdVar.b = Math.max(xbdVar.b, f162);
-                        float f172 = optDouble6;
-                        paint = (Paint) ((ConcurrentHashMap) v2cVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
-                        i = i5;
-                        if (fArr.length < optString.length()) {
-                        }
-                        if (paint != null) {
-                        }
-                        float f182 = f2;
-                        i2 = 0;
-                        while (i2 < optString.length()) {
-                        }
-                        xbdVar.c = Math.max(f182, f2 + f152);
-                        float min3 = Math.min(f10, f2);
-                        float min22 = Math.min(f13, f7);
-                        float max2 = Math.max(f11, xbdVar.c);
-                        f13 = min22;
-                        f10 = min3;
-                        f12 = Math.max(f12, f162);
-                        f11 = max2;
-                        i4 = i6 + 1;
-                        arrayList3 = arrayList;
-                        jSONArray = jSONArray3;
-                        i5 = i;
-                        xbdVar2 = xbdVar;
-                        arrayList2 = arrayList4;
-                    } else if (xbdVar2 != null) {
-                        xbdVar2.d.append('\n');
-                        xbdVar2.e.add(Float.valueOf(xbdVar2.c));
-                        xbdVar = null;
-                        arrayList = arrayList5;
-                        i = i5;
-                        i4 = i6 + 1;
-                        arrayList3 = arrayList;
-                        jSONArray = jSONArray3;
-                        i5 = i;
-                        xbdVar2 = xbdVar;
-                        arrayList2 = arrayList4;
-                    }
-                }
-                xbdVar = xbdVar2;
-                arrayList = arrayList5;
-                i = i5;
-                i4 = i6 + 1;
-                arrayList3 = arrayList;
-                jSONArray = jSONArray3;
-                i5 = i;
-                xbdVar2 = xbdVar;
-                arrayList2 = arrayList4;
+            return;
+        }
+        if (ccdVar != null && (i3 = zVar2.M) != 0 && Math.abs(ccdVar.d - i3) > 1) {
+            ccdVar.a.b();
+            zVar2.K = false;
+            ccdVar = null;
+        }
+        if (ccdVar != null) {
+            zVar2.N = ccdVar;
+            zVar2.K = false;
+            tbd tbdVar3 = zVar2.R;
+            if (tbdVar3 != null) {
+                tbdVar3.h(zVar2);
             }
-            JSONArray jSONArray4 = jSONArray;
-            ArrayList arrayList6 = arrayList2;
-            ArrayList arrayList7 = arrayList3;
-            int i7 = i5;
-            if (arrayList7.isEmpty()) {
-                ybdVar = null;
+        }
+        if (jSONObject == null || (tbdVar = zVar2.R) == null) {
+            return;
+        }
+        String str2 = tbdVar.a;
+        if (tbdVar.d != null) {
+            kbd g2 = nbd.g(tbdVar);
+            if (!o21.a || g2 == null) {
+                tbdVar2 = tbdVar;
+                z = true;
+                str = str2;
             } else {
-                StringBuilder sb3 = new StringBuilder();
-                int[] iArr = new int[arrayList7.size() + 1];
-                int[] iArr2 = new int[arrayList7.size() + 1];
-                float[][] fArr3 = new float[arrayList7.size()][];
-                int floor = (int) Math.floor(f10);
-                int floor2 = (int) Math.floor(f13);
-                int i8 = 0;
-                while (i8 < arrayList7.size()) {
-                    xbd xbdVar3 = (xbd) arrayList7.get(i8);
-                    iArr[i8] = sb3.length();
-                    StringBuilder sb4 = xbdVar3.d;
-                    ArrayList arrayList8 = xbdVar3.e;
-                    sb3.append((CharSequence) sb4);
-                    iArr2[i8] = Math.round(xbdVar3.a) - floor2;
-                    float[] fArr4 = new float[arrayList8.size() + 1];
-                    int i9 = 0;
-                    while (i9 < arrayList8.size()) {
-                        fArr4[i9] = ((Float) arrayList8.get(i9)).floatValue() - floor;
-                        i9++;
-                        sb3 = sb3;
+                int optInt = jSONObject.optInt("throttled");
+                double optDouble = jSONObject.optDouble("jsMs", 0.0d);
+                double optDouble2 = jSONObject.optDouble("validatorMs", 0.0d);
+                z = true;
+                str = str2;
+                double optDouble3 = jSONObject.optDouble("queryMs", 0.0d);
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                int i4 = g2.F;
+                int i5 = tbdVar.p;
+                if (i4 != i5 || optInt < (i2 = g2.G)) {
+                    g2.F = i5;
+                    i = 0;
+                    g2.G = 0;
+                    tbdVar2 = tbdVar;
+                    d = optDouble3;
+                    g2.J = 0.0d;
+                    g2.I = 0.0d;
+                    g2.H = 0.0d;
+                    g2.K = elapsedRealtime;
+                } else {
+                    d = optDouble3;
+                    i = i2;
+                    tbdVar2 = tbdVar;
+                }
+                if (optInt > i) {
+                    if (elapsedRealtime - g2.K >= 5000) {
+                        StringBuilder p = ct8.p("widget ", str, " held by the CPU quota: ");
+                        p.append(optInt - g2.G);
+                        p.append(" tasks deferred in ");
+                        p.append(elapsedRealtime - g2.K);
+                        p.append(" ms (JavaScript ");
+                        p.append(Math.round(optDouble - g2.H));
+                        p.append(" ms, validator ");
+                        p.append(Math.round(optDouble2 - g2.I));
+                        p.append(" ms, layout queries ");
+                        p.append(Math.round(d - g2.J));
+                        p.append(" ms; ");
+                        p.append(optInt);
+                        p.append(" deferred in all); last: ");
+                        p.append(jSONObject.optString("throttle"));
+                        bg4.b(p.toString());
+                        g2.G = optInt;
                     }
-                    fArr4[arrayList8.size()] = xbdVar3.c - floor;
-                    fArr3[i8] = fArr4;
-                    i8++;
-                    sb3 = sb3;
                 }
-                StringBuilder sb5 = sb3;
-                iArr[arrayList7.size()] = sb5.length();
-                iArr2[arrayList7.size()] = Math.round(f12) - floor2;
-                for (int i10 = 1; i10 < arrayList7.size(); i10++) {
-                    iArr2[i10] = Math.max(iArr2[i10 - 1], iArr2[i10]);
+                g2.H = optDouble;
+                g2.I = optDouble2;
+                g2.J = d;
+                g2.K = elapsedRealtime;
+            }
+            String optString = jSONObject.optString("dead");
+            if (!TextUtils.isEmpty(optString) && (g = nbd.g(tbdVar2)) != null) {
+                int i6 = g.E;
+                int i7 = tbdVar2.p;
+                if (i6 != i7) {
+                    g.E = i7;
+                    g.D++;
+                    g.L = z;
+                    StringBuilder p2 = ct8.p("widget ", str, " stopped (");
+                    p2.append(g.D);
+                    p2.append("): ");
+                    p2.append(optString);
+                    bg4.b(p2.toString());
+                    nbd.s(g);
+                    nbd.b();
                 }
-                String sb6 = sb5.toString();
-                int ceil = ((int) Math.ceil(f11)) - floor;
-                int i11 = iArr2[arrayList7.size()];
-                ybdVar = new ybd(sb6, floor, floor2, ceil, iArr, iArr2, fArr3);
             }
-            arrayList2 = arrayList6;
-            if (ybdVar != null) {
-                arrayList2.add(ybdVar);
+        } else {
+            tbdVar2 = tbdVar;
+        }
+        if (jSONObject.optBoolean("loaded") && tbdVar2.f != null && (zVar = tbdVar2.e) != null) {
+            tbdVar2.h(zVar);
+        } else {
+            if (!tbdVar2.f() || (ybdVar = tbdVar2.g) == null) {
+                return;
             }
-            jSONArray = jSONArray4;
-            i4 = i7;
-            i3 = 0;
+            xbd xbdVar = ybdVar.a;
+            xbdVar.j();
+            xbdVar.h();
         }
-        if (arrayList2.isEmpty()) {
-            return null;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        HashMap hashMap;
+        kbd g;
+        String str;
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                this.b.e();
+                return;
+            case 2:
+                z zVar = this.b;
+                zVar.r.set(true);
+                zVar.e();
+                return;
+            case 3:
+                z zVar2 = this.b;
+                zVar2.a0 = false;
+                long j = zVar2.v;
+                if (zVar2.A || j == 0 || !zVar2.o.get()) {
+                    return;
+                }
+                if (zVar2.L && SystemClock.uptimeMillis() - zVar2.Z > 15000) {
+                    zVar2.c.f(j);
+                    return;
+                } else {
+                    zVar2.a0 = true;
+                    zVar2.a.postDelayed(zVar2.b0, 5000L);
+                    return;
+                }
+            case 4:
+                z zVar3 = this.b;
+                long j2 = zVar3.v;
+                long nanoTime = System.nanoTime();
+                long max = (long) (1.0E9d / Math.max(30.0f, bm.r));
+                if (zVar3.A || j2 == 0 || !zVar3.L || !zVar3.p.get() || nanoTime - zVar3.c0 < (max * 9) / 10 || !zVar3.o.compareAndSet(false, true)) {
+                    zVar3.e();
+                    return;
+                }
+                zVar3.p.set(false);
+                zVar3.c0 = nanoTime;
+                zVar3.Z = SystemClock.uptimeMillis();
+                if (!zVar3.a0) {
+                    zVar3.a0 = true;
+                    zVar3.a.postDelayed(zVar3.b0, 5000L);
+                }
+                zVar3.c.j(j2, (nanoTime - zVar3.m) / 1000000.0f, true, false, false);
+                return;
+            case 5:
+                z zVar4 = this.b;
+                zVar4.y.set(false);
+                float f = zVar4.x;
+                if (zVar4.A) {
+                    return;
+                }
+                zVar4.a.removeCallbacks(zVar4.X);
+                if (f > 0.0f) {
+                    zVar4.a.postDelayed(zVar4.X, (long) Math.ceil(Math.min(f, 3600000.0f)));
+                    return;
+                } else {
+                    if (f == 0.0f) {
+                        zVar4.e();
+                        return;
+                    }
+                    return;
+                }
+            default:
+                z zVar5 = this.b;
+                synchronized (zVar5.w) {
+                    hashMap = new HashMap(zVar5.w);
+                    zVar5.w.clear();
+                }
+                if (zVar5.T != null) {
+                    for (Map.Entry entry : hashMap.entrySet()) {
+                        tbd tbdVar = zVar5.T;
+                        String str2 = (String) entry.getKey();
+                        JSONObject jSONObject = (JSONObject) entry.getValue();
+                        if (tbdVar.d != null && (g = nbd.g(tbdVar)) != null) {
+                            String a = g.a();
+                            JSONObject jSONObject2 = (JSONObject) nbd.c.get(a);
+                            if (jSONObject2 == null) {
+                                jSONObject2 = new JSONObject();
+                            }
+                            try {
+                                jSONObject2.put(str2, jSONObject);
+                            } catch (Exception unused) {
+                            }
+                            nbd.c.put(a, jSONObject2);
+                            for (kbd kbdVar : nbd.a.values()) {
+                                if (kbdVar.v != null && a.equals(kbdVar.a())) {
+                                    tbd tbdVar2 = kbdVar.v;
+                                    try {
+                                        str = hi6.D0().y.toLanguageTag();
+                                    } catch (Exception unused2) {
+                                        str = null;
+                                    }
+                                    String jSONObject3 = jSONObject2.toString();
+                                    tbdVar2.s = str;
+                                    tbdVar2.t = jSONObject3;
+                                }
+                            }
+                            if ("local".equals(str2)) {
+                                nbd.d.put(a, g);
+                                gxa gxaVar = nbd.e;
+                                bm.r(gxaVar);
+                                bm.g3(gxaVar, 1000L);
+                            }
+                        }
+                    }
+                    return;
+                }
+                return;
         }
-        return new acd(arrayList2);
     }
 }

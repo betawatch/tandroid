@@ -1,11 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface lyd {
-    public static final /* synthetic */ int D = 0;
+public abstract class lyd implements Cloneable {
+    public final nyd a;
+    public nyd b;
+    public boolean c = false;
 
-    static {
-        yxd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", jze.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", jze.d, "com.android.vending.billing.ALTERNATIVE_BILLING", jze.e}, null);
+    public lyd(nyd nydVar) {
+        this.a = nydVar;
+        this.b = (nyd) nydVar.a(4);
+    }
+
+    public final void a(nyd nydVar) {
+        b();
+        nyd nydVar2 = this.b;
+        k9e k9eVar = k9e.c;
+        k9eVar.getClass();
+        k9eVar.a(nydVar2.getClass()).d(nydVar2, nydVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            nyd nydVar = (nyd) this.b.a(4);
+            nyd nydVar2 = this.b;
+            k9e k9eVar = k9e.c;
+            k9eVar.getClass();
+            k9eVar.a(nydVar.getClass()).d(nydVar, nydVar2);
+            this.b = nydVar;
+            this.c = false;
+        }
+    }
+
+    public final nyd c() {
+        boolean z = this.c;
+        nyd nydVar = this.b;
+        if (z) {
+            return nydVar;
+        }
+        k9e k9eVar = k9e.c;
+        k9eVar.getClass();
+        k9eVar.a(nydVar.getClass()).b(nydVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        lyd lydVar = (lyd) this.a.a(5);
+        lydVar.a(c());
+        return lydVar;
     }
 }

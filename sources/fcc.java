@@ -1,21 +1,48 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class fcc extends ShapeDrawable.ShaderFactory {
-    public final /* synthetic */ wr5 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class fcc {
+    public static final String c;
+    public static final String d;
+    public final zbc a;
+    public final yu5 b;
 
-    public fcc(wr5 wr5Var) {
-        this.a = wr5Var;
+    static {
+        String str = nmc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        wr5 wr5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, wr5Var.a, wr5Var.b, Shader.TileMode.CLAMP);
+    public fcc(zbc zbcVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= zbcVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = zbcVar;
+        this.b = yu5.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && fcc.class == obj.getClass()) {
+            fcc fccVar = (fcc) obj;
+            if (this.a.equals(fccVar.a) && this.b.equals(fccVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public fcc(zbc zbcVar, int i) {
+        this(zbcVar, yu5.u(Integer.valueOf(i)));
     }
 }

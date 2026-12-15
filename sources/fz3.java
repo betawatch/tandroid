@@ -1,229 +1,205 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.util.SparseArray;
 import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class fz3 extends zf9 {
-    public String e;
-    public TLRPC.User f;
-    public String h;
-    public boolean n;
-    public final /* synthetic */ hz3 s;
-    public final ty3 c = new ty3((Object) this, (byte) 1);
-    public int d = -1;
-    public boolean r = false;
+public final class fz3 extends dg9 {
+    public static final /* synthetic */ int r3 = 0;
+    public k27 g3;
+    public boolean h3;
+    public float i3;
+    public float j3;
+    public boolean k3;
+    public final SparseArray l3;
+    public final ArrayList m3;
+    public final ArrayList n3;
+    public final ArrayList o3;
+    public final ArrayList p3;
+    public final PorterDuffColorFilter q3;
 
-    public fz3(hz3 hz3Var) {
-        this.s = hz3Var;
+    public fz3(Context context) {
+        super(context, null);
+        this.k3 = false;
+        this.l3 = new SparseArray();
+        this.m3 = new ArrayList();
+        this.n3 = new ArrayList();
+        this.o3 = new ArrayList();
+        this.p3 = new ArrayList();
+        this.q3 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        return bh9Var.f == 2;
-    }
-
-    public final Object E(int i) {
-        int i2 = i - 1;
-        hz3 hz3Var = this.s;
-        ArrayList arrayList = hz3Var.n;
-        ArrayList arrayList2 = hz3Var.h;
-        if (!arrayList2.isEmpty() && TextUtils.isEmpty(this.e)) {
-            if (i2 >= 0 && i2 < arrayList2.size()) {
-                return arrayList2.get(i2);
-            }
-            i2 -= arrayList2.size();
-        }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        if (!arrayList2.isEmpty() && TextUtils.isEmpty(this.e)) {
-            i2--;
-        }
-        if (i2 < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        return arrayList.get(i2);
-    }
-
-    public final void F() {
-        hz3 hz3Var = this.s;
-        yz3 yz3Var = hz3Var.r;
-        if (this.r) {
+    public final void G1(int i, int i2) {
+        if (this.g3 == null || !(getLayoutManager() instanceof ac5)) {
             return;
         }
-        this.r = true;
-        hz3Var.d.c(true);
-        if (this.d >= 0) {
-            int i = yz3.y1;
-            ConnectionsManager.getInstance(yz3Var.a).cancelRequest(this.d, true);
-            this.d = -1;
-        }
-        if (this.f == null) {
-            int i2 = yz3.y1;
-            TLObject c2 = ij7.s1(yz3Var.a).c2(ij7.s1(yz3Var.a).r3);
-            if (c2 instanceof TLRPC.User) {
-                this.f = (TLRPC.User) c2;
-            }
-        }
-        if (this.f == null) {
-            if (this.n) {
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            int i3 = yz3.y1;
-            tL_contacts_resolveUsername.username = ij7.s1(yz3Var.a).r3;
-            this.d = ConnectionsManager.getInstance(yz3Var.a).sendRequest(tL_contacts_resolveUsername, new tf(this, (byte) 22));
-            return;
-        }
-        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
-        int i4 = yz3.y1;
-        tL_messages_getInlineBotResults.bot = ij7.s1(yz3Var.a).q1(this.f);
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        tL_messages_getInlineBotResults.query = str;
-        boolean isEmpty = TextUtils.isEmpty(this.h);
-        String str2 = this.h;
-        tL_messages_getInlineBotResults.offset = str2 != null ? str2 : "";
-        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
-        String str3 = "gif_search_" + tL_messages_getInlineBotResults.query + "_" + tL_messages_getInlineBotResults.offset;
-        wl7.a0(yz3Var.a).N(str3, new ek1(this, isEmpty, tL_messages_getInlineBotResults, str3));
-    }
-
-    public final void G(String str) {
-        hz3 hz3Var = this.s;
-        rz3 rz3Var = hz3Var.d;
-        if (!TextUtils.equals(this.e, str)) {
-            if (this.d != -1) {
-                yz3 yz3Var = hz3Var.r;
-                int i = yz3.y1;
-                ConnectionsManager.getInstance(yz3Var.a).cancelRequest(this.d, true);
-                this.d = -1;
-            }
-            this.r = false;
-            this.h = "";
-        }
-        boolean isEmpty = TextUtils.isEmpty(this.e);
-        this.e = str;
-        ty3 ty3Var = this.c;
-        bm.r(ty3Var);
-        if (TextUtils.isEmpty(str)) {
-            hz3Var.n.clear();
-            rz3Var.c(false);
-            f();
+        ac5 ac5Var = (ac5) getLayoutManager();
+        View m = ac5Var.m(i);
+        int K0 = ac5Var.K0();
+        if ((m == null && Math.abs(i - K0) > ac5Var.J * 9.0f) || !goa.c()) {
+            this.g3.b = ac5Var.K0() < i ? 0 : 1;
+            this.g3.d(i, i2, false, false);
         } else {
-            if (isEmpty) {
-                f();
+            cz3 cz3Var = new cz3((byte) 0, getContext(), this);
+            cz3Var.a = i;
+            cz3Var.p = i2;
+            ac5Var.v0(cz3Var);
+        }
+    }
+
+    @Override // dg9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        SparseArray sparseArray;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        dz3 dz3Var;
+        if (getVisibility() != 0) {
+            return;
+        }
+        int saveCount = canvas.getSaveCount();
+        canvas.save();
+        canvas.clipRect(0.0f, this.i3, getWidth(), this.j3);
+        if (!this.h3) {
+            super.dispatchDraw(canvas);
+            canvas.restore();
+            return;
+        }
+        Rect rect = this.F1;
+        if (!rect.isEmpty()) {
+            this.C1.setBounds(rect);
+            canvas.save();
+            fw2 fw2Var = this.n2;
+            if (fw2Var != null) {
+                fw2Var.accept(canvas);
             }
-            rz3Var.c(true);
-            bm.g3(ty3Var, 1500L);
+            this.C1.draw(canvas);
+            canvas.restore();
         }
-    }
-
-    public final void H(boolean z) {
-        hz3 hz3Var = this.s;
-        ArrayList arrayList = hz3Var.h;
-        arrayList.clear();
-        yz3 yz3Var = hz3Var.r;
-        int i = yz3.y1;
-        arrayList.addAll(new ArrayList(my6.d0(yz3Var.a).j0));
-        if (z) {
-            f();
-        }
-    }
-
-    @Override // fg9
-    public final int b() {
-        hz3 hz3Var = this.s;
-        ArrayList arrayList = hz3Var.n;
-        ArrayList arrayList2 = hz3Var.h;
         int i = 0;
-        int size = ((arrayList2.isEmpty() || !TextUtils.isEmpty(this.e)) ? 0 : arrayList2.size()) + 1;
-        if (!arrayList.isEmpty()) {
-            if (!arrayList2.isEmpty() && TextUtils.isEmpty(this.e)) {
-                i = 1;
+        int i2 = 0;
+        while (true) {
+            sparseArray = this.l3;
+            int size = sparseArray.size();
+            arrayList = this.m3;
+            if (i2 >= size) {
+                break;
             }
-            i += arrayList.size();
+            ArrayList arrayList3 = (ArrayList) sparseArray.valueAt(i2);
+            arrayList3.clear();
+            arrayList.add(arrayList3);
+            i2++;
         }
-        return size + i;
-    }
-
-    @Override // fg9
-    public final int d(int i) {
-        hz3 hz3Var = this.s;
-        ArrayList arrayList = hz3Var.h;
-        if (i == 0) {
-            return 0;
-        }
-        int i2 = i - 1;
-        if (!arrayList.isEmpty() && TextUtils.isEmpty(this.e)) {
-            i2 -= arrayList.size();
-        }
-        return (hz3Var.n.isEmpty() || arrayList.isEmpty() || !TextUtils.isEmpty(this.e) || i2 != 0) ? 2 : 1;
-    }
-
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        int i2 = bh9Var.f;
-        View view = bh9Var.a;
-        if (i2 == 0) {
-            view.setTag(34);
-            view.setLayoutParams(new ng9(-1, (int) this.s.r.n1));
-            return;
-        }
-        if (i2 == 2) {
-            mz2 mz2Var = (mz2) view;
-            Object E = E(i);
-            if (!(E instanceof TLRPC.Document)) {
-                if (E instanceof TLRPC.BotInlineResult) {
-                    mz2Var.e((TLRPC.BotInlineResult) E, this.f, true, false, false, true);
+        sparseArray.clear();
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            View childAt = getChildAt(i3);
+            if (childAt instanceof ez3) {
+                ez3 ez3Var = (ez3) childAt;
+                if (ez3Var.getY() < this.j3 && ez3Var.getY() + ez3Var.getHeight() > this.i3) {
+                    int y = this.k3 ? (int) ez3Var.getY() : ez3Var.getTop();
+                    ArrayList arrayList4 = (ArrayList) sparseArray.get(y);
+                    if (arrayList4 == null) {
+                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) io4.l(1, arrayList) : new ArrayList();
+                        sparseArray.put(y, arrayList4);
+                    }
+                    arrayList4.add(ez3Var);
                 }
-            } else {
-                TLRPC.Document document = (TLRPC.Document) E;
-                mz2Var.getClass();
-                mz2Var.d(0, "gif" + document, document);
             }
         }
+        ArrayList arrayList5 = this.p3;
+        arrayList5.clear();
+        ArrayList arrayList6 = this.o3;
+        arrayList5.addAll(arrayList6);
+        arrayList6.clear();
+        canvas.save();
+        canvas.clipRect(0, getPaddingTop(), getWidth(), getHeight() - getPaddingBottom());
+        long currentTimeMillis = System.currentTimeMillis();
+        int i4 = 0;
+        while (true) {
+            int size2 = sparseArray.size();
+            arrayList2 = this.n3;
+            if (i4 >= size2) {
+                break;
+            }
+            ArrayList arrayList7 = (ArrayList) sparseArray.valueAt(i4);
+            ez3 ez3Var2 = (ez3) arrayList7.get(i);
+            int T = RecyclerView.T(ez3Var2);
+            while (true) {
+                if (i >= arrayList5.size()) {
+                    dz3Var = null;
+                    break;
+                } else {
+                    if (((dz3) arrayList5.get(i)).N == T) {
+                        dz3Var = (dz3) arrayList5.get(i);
+                        arrayList5.remove(i);
+                        break;
+                    }
+                    i++;
+                }
+            }
+            if (dz3Var == null) {
+                if (arrayList2.isEmpty()) {
+                    dz3Var = new dz3(this);
+                    dz3Var.l(7);
+                } else {
+                    dz3Var = (dz3) io4.l(1, arrayList2);
+                }
+                dz3Var.N = T;
+                dz3Var.e();
+            }
+            arrayList6.add(dz3Var);
+            dz3Var.P = arrayList7;
+            canvas.save();
+            canvas.translate(ez3Var2.getLeft(), ez3Var2.getY());
+            dz3Var.O = ez3Var2.getLeft();
+            int measuredWidth = getMeasuredWidth() - (ez3Var2.getLeft() << 1);
+            int measuredHeight = ez3Var2.getMeasuredHeight();
+            if (measuredWidth > 0 && measuredHeight > 0) {
+                dz3Var.a(canvas, currentTimeMillis, measuredWidth, measuredHeight, getAlpha());
+            }
+            canvas.restore();
+            i4++;
+            i = 0;
+        }
+        for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+            if (arrayList2.size() < 3) {
+                arrayList2.add((dz3) arrayList5.get(i5));
+                ((dz3) arrayList5.get(i5)).P = null;
+                ((dz3) arrayList5.get(i5)).k();
+            } else {
+                ((dz3) arrayList5.get(i5)).f();
+            }
+        }
+        arrayList5.clear();
+        for (int i6 = 0; i6 < getChildCount(); i6++) {
+            View childAt2 = getChildAt(i6);
+            if (childAt2 != null && !(childAt2 instanceof ez3) && childAt2.getY() <= getHeight() - getPaddingBottom() && childAt2.getY() + childAt2.getHeight() >= getPaddingTop()) {
+                canvas.save();
+                canvas.translate((int) childAt2.getX(), (int) childAt2.getY());
+                childAt2.draw(canvas);
+                canvas.restore();
+            }
+        }
+        canvas.restore();
+        canvas.restoreToCount(saveCount);
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        hz3 hz3Var = this.s;
-        if (i == 0) {
-            view = new View(hz3Var.getContext());
-        } else if (i == 1) {
-            Context context = hz3Var.getContext();
-            yz3 yz3Var = hz3Var.r;
-            int i2 = yz3.y1;
-            odb odbVar = new odb(context, false, false, yz3Var.H0, false);
-            odbVar.a(0, fi6.M0(2131750793, null));
-            ng9 ng9Var = new ng9(-1, -2);
-            ((ViewGroup.MarginLayoutParams) ng9Var).topMargin = bm.M(2.5f);
-            ((ViewGroup.MarginLayoutParams) ng9Var).bottomMargin = bm.M(5.5f);
-            odbVar.setLayoutParams(ng9Var);
-            view = odbVar;
-        } else {
-            mz2 mz2Var = new mz2(hz3Var.getContext());
-            mz2Var.getPhotoImage().m0(7);
-            if (mz2Var.e0 == null) {
-                e61 e61Var = new e61(mz2Var, 1.0f, 3.0f);
-                e61Var.e = (byte) 120;
-                mz2Var.e0 = e61Var;
-            }
-            mz2Var.setIsKeyboard(true);
-            mz2Var.setCanPreviewGif(true);
-            view = mz2Var;
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void setLayoutManager(pg9 pg9Var) {
+        super.setLayoutManager(pg9Var);
+        this.g3 = null;
+        if (pg9Var instanceof nb6) {
+            k27 k27Var = new k27(this, (nb6) pg9Var);
+            this.g3 = k27Var;
+            k27Var.i = new bz3(this, (byte) 0);
+            k27Var.h = new gx3(this, (byte) 2);
         }
-        return new kf9(view);
     }
 }

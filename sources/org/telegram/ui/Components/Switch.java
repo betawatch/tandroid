@@ -19,15 +19,15 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class Switch extends View implements oxb {
+public class Switch extends View implements vxb {
     public int E;
     public int F;
     public Drawable G;
     public int H;
     public boolean I;
-    public tv9 J;
+    public wv9 J;
     public final int[] K;
     public byte L;
     public boolean M;
@@ -40,7 +40,7 @@ public class Switch extends View implements oxb {
     public float T;
     public Paint U;
     public Paint V;
-    public final rxb W;
+    public final yxb W;
     public final on0 a;
     public int a0;
     public final RectF b;
@@ -56,17 +56,17 @@ public class Switch extends View implements oxb {
     public int x;
     public int y;
 
-    public Switch(Context context, rxb rxbVar) {
+    public Switch(Context context, yxb yxbVar) {
         super(context);
         this.a = new on0(0, new mh0(this, (byte) 3), f73.h, 380L, true);
         this.w = 1.0f;
-        this.x = vxb.l7;
-        this.y = vxb.P6;
-        int i = vxb.X5;
+        this.x = cyb.l7;
+        this.y = cyb.P6;
+        int i = cyb.X5;
         this.E = i;
         this.F = i;
         this.K = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.W = rxbVar;
+        this.W = yxbVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -84,7 +84,7 @@ public class Switch extends View implements oxb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new gqb(this, (byte) 0));
+                this.d.addListener(new nqb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements oxb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new gqb(this, (byte) 1));
+                this.e.addListener(new nqb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements oxb {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        rxb rxbVar;
+        yxb yxbVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -193,7 +193,7 @@ public class Switch extends View implements oxb {
         int i2;
         int i3;
         Paint paint5;
-        tv9 tv9Var;
+        wv9 wv9Var;
         Drawable drawable;
         if (getVisibility() == 0) {
             int M = bm.M(31.0f);
@@ -208,7 +208,7 @@ public class Switch extends View implements oxb {
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                rxbVar = this.W;
+                yxbVar = this.W;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements oxb {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(vxb.u0(this.x, rxbVar));
-                        int a2 = a(vxb.u0(this.y, rxbVar));
+                        int a = a(cyb.u0(this.x, yxbVar));
+                        int a2 = a(cyb.u0(this.y, yxbVar));
                         if (i6 == 0 && (drawable = this.G) != null) {
                             if (this.H != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,7 +256,7 @@ public class Switch extends View implements oxb {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & ov7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & ov7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & ov7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & ov7.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & rv7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & rv7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & rv7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & rv7.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
                         float O = bm.O(f8) + measuredHeight;
@@ -264,8 +264,8 @@ public class Switch extends View implements oxb {
                         rectF.set(measuredWidth, measuredHeight, measuredWidth + i2, O);
                         canvas3.drawRoundRect(rectF, bm.O(f2), bm.O(f2), paint5);
                         canvas3.drawCircle(M2, measuredHeight2, bm.O(10.0f), paint5);
-                        if (i6 == 0 && (tv9Var = this.J) != null) {
-                            tv9Var.setBounds(M2 - bm.M(18.0f), measuredHeight2 - bm.M(18.0f), bm.M(18.0f) + M2, bm.M(18.0f) + measuredHeight2);
+                        if (i6 == 0 && (wv9Var = this.J) != null) {
+                            wv9Var.setBounds(M2 - bm.M(18.0f), measuredHeight2 - bm.M(18.0f), bm.M(18.0f) + M2, bm.M(18.0f) + measuredHeight2);
                             this.J.draw(canvas3);
                         } else if (i6 == 1) {
                             canvas3.drawBitmap(this.P, 0.0f, 0.0f, this.V);
@@ -303,8 +303,8 @@ public class Switch extends View implements oxb {
                             f3 = this.c;
                         }
                     }
-                    int u0 = vxb.u0(this.E, rxbVar);
-                    int a3 = a(vxb.u0(this.F, rxbVar));
+                    int u0 = cyb.u0(this.E, yxbVar);
+                    int a3 = a(cyb.u0(this.F, yxbVar));
                     int red3 = Color.red(u0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(u0);
@@ -312,7 +312,7 @@ public class Switch extends View implements oxb {
                     int blue3 = Color.blue(u0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & ov7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & ov7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & ov7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & ov7.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(u0))) & rv7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & rv7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & rv7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & rv7.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
                     canvas4.drawCircle(f10, f11, bm.M(8.0f), paint6);
@@ -423,17 +423,17 @@ public class Switch extends View implements oxb {
         this.I = z;
         if (this.J == null) {
             new Paint(1).setColor(-1);
-            tv9 tv9Var = new tv9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
-            this.J = tv9Var;
-            tv9Var.setRadius(bm.M(18.0f));
+            wv9 wv9Var = new wv9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{0}), null, null);
+            this.J = wv9Var;
+            wv9Var.setRadius(bm.M(18.0f));
             this.J.setCallback(this);
         }
         boolean z2 = this.h;
         byte b = this.L;
         if (!z2) {
             if (b != 1) {
-                i = vxb.M6;
-                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(vxb.u0(i, this.W))}));
+                i = cyb.M6;
+                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(cyb.u0(i, this.W))}));
                 z2 = this.h;
                 this.L = z2 ? (byte) 2 : (byte) 1;
             }
@@ -444,8 +444,8 @@ public class Switch extends View implements oxb {
             invalidate();
         }
         if (b != 2) {
-            i = vxb.N6;
-            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(vxb.u0(i, this.W))}));
+            i = cyb.N6;
+            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(cyb.u0(i, this.W))}));
             z2 = this.h;
             this.L = z2 ? (byte) 2 : (byte) 1;
         }
@@ -461,7 +461,7 @@ public class Switch extends View implements oxb {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.G = mutate;
             if (mutate != null) {
-                int u0 = vxb.u0(this.h ? this.y : this.x, this.W);
+                int u0 = cyb.u0(this.h ? this.y : this.x, this.W);
                 this.H = u0;
                 mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements oxb {
         invalidate();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         this.L = (byte) 0;
     }
@@ -530,18 +530,18 @@ public class Switch extends View implements oxb {
         if (super.verifyDrawable(drawable)) {
             return true;
         }
-        tv9 tv9Var = this.J;
-        return tv9Var != null && drawable == tv9Var;
+        wv9 wv9Var = this.J;
+        return wv9Var != null && drawable == wv9Var;
     }
 
     public int a(int i) {
         return i;
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(hqb hqbVar) {
+    public void setOnCheckedChangeListener(oqb oqbVar) {
     }
 }

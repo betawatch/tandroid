@@ -1,52 +1,111 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ve4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ef4 b;
-    public final /* synthetic */ ff4 c;
+public final class ve4 extends ah0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public /* synthetic */ ve4(ef4 ef4Var, ff4 ff4Var, byte b) {
-        this.a = b;
-        this.b = ef4Var;
-        this.c = ff4Var;
+    @Override // ca3
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new ue4(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ef4 ef4Var = this.b;
-                ff4 ff4Var = this.c;
-                ArrayList arrayList = ef4Var.m;
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                    ef4Var.m = arrayList;
+    @Override // ca3
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // ca3
+    public final long open(ia3 ia3Var) {
+        Uri uri = ia3Var.a;
+        long j = ia3Var.e;
+        this.b = uri;
+        transferInitializing(ia3Var);
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = ia3Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
                 }
-                if (ff4Var != null && !arrayList.contains(ff4Var)) {
-                    ef4Var.m.add(ff4Var);
+                this.c = j2;
+                if (j2 < 0) {
+                    throw new ue4(null, null, 2008);
                 }
-                if (!ef4Var.m.isEmpty()) {
-                    Utilities.d.a(ef4Var.f1);
-                }
-                if (ff4Var != null && ef4Var.Y != 1 && ef4Var.Y != 0) {
-                    ff4Var.a();
-                    break;
-                }
-                break;
-            default:
-                ef4 ef4Var2 = this.b;
-                ff4 ff4Var2 = this.c;
-                if (ef4Var2.m != null) {
-                    zf4.d("FileLoadOperation " + ef4Var2.r + " removing stream listener " + ff4Var2);
-                    ef4Var2.m.remove(ff4Var2);
-                    break;
-                }
-                break;
+                this.d = true;
+                transferStarted(ia3Var);
+                return this.c;
+            } catch (IOException e) {
+                throw new ue4(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new ue4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder l = j4c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            l.append(fragment);
+            throw new ue4(l.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new ue4(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new ue4(e4, 2000);
+        }
+    }
+
+    @Override // u93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = nmc.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new ue4(e, 2000);
         }
     }
 }

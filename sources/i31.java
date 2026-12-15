@@ -19,10 +19,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class i31 extends FrameLayout implements oxb {
-    public static final qo4 IN_OUT_OFFSET_Y = new c31(0);
+public abstract class i31 extends FrameLayout implements vxb {
+    public static final so4 IN_OUT_OFFSET_Y = new c31(0);
     public static final Property<i31, Float> IN_OUT_OFFSET_Y2 = new pn("offsetY", 5);
     Drawable background;
     private Drawable backgroundBeforeGlass;
@@ -40,7 +40,7 @@ public abstract class i31 extends FrameLayout implements oxb {
     public View.OnClickListener onClickListener;
     private Runnable onGlassBackgroundRemoved;
     private boolean pillStyle;
-    private final rxb resourcesProvider;
+    private final yxb resourcesProvider;
     private Drawable themeBackground;
     public boolean top;
     public boolean transitionRunningEnter;
@@ -48,19 +48,19 @@ public abstract class i31 extends FrameLayout implements oxb {
     private int wideScreenGravity;
     private int wideScreenWidth;
 
-    public i31(Context context, rxb rxbVar) {
+    public i31(Context context, yxb yxbVar) {
         super(context);
         this.callbacks = new ArrayList();
         this.wideScreenWidth = -2;
         this.wideScreenGravity = 1;
-        this.resourcesProvider = rxbVar;
+        this.resourcesProvider = yxbVar;
         setMinimumHeight(bm.M(48.0f));
-        setBackground(getThemedColor(vxb.oj));
+        setBackground(getThemedColor(cyb.oj));
         this.themeBackground = this.background;
         f();
         setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
         setWillNotDraw(false);
-        h9f.b(this, 0.02f, 1.5f);
+        r9f.b(this, 0.02f, 1.5f);
     }
 
     public static boolean d() {
@@ -104,18 +104,18 @@ public abstract class i31 extends FrameLayout implements oxb {
     }
 
     public boolean canHaveGlassBackground() {
-        return !this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(vxb.oj);
+        return !this.hasCustomBackground && this.glassBackground == null && this.backgroundColor == getThemedColor(cyb.oj);
     }
 
     public h31 createTransition() {
-        return new ohf((byte) 14);
+        return new yhf((byte) 14);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public void dispatchDraw(Canvas canvas) {
         e41 e41Var = this.bulletin;
         if (e41Var == null || !e41Var.k) {
-            dispatchDrawImpl(canvas, false, ov7.d4);
+            dispatchDrawImpl(canvas, false, rv7.d4);
             return;
         }
         im0 im0Var = this.blurVisibilityDrawable;
@@ -127,7 +127,7 @@ public abstract class i31 extends FrameLayout implements oxb {
         if (im0Var.c == null) {
             im0Var2.b(getMeasuredWidth(), getMeasuredHeight(), 6.0f, bm.M(10.0f));
         }
-        this.blurVisibilityDrawable.i = c4f.b((int) ms9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, ov7.d4);
+        this.blurVisibilityDrawable.i = m4f.b((int) ps9.e(this.inOutOffset, getMeasuredHeight(), 1.0f, 255.0f), 0, rv7.d4);
         this.blurVisibilityDrawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
         this.blurVisibilityDrawable.draw(canvas);
     }
@@ -213,7 +213,7 @@ public abstract class i31 extends FrameLayout implements oxb {
 
     public final void f() {
         if (this.pillStyle) {
-            setLayoutParams(x2f.e(-2, -2, (this.top ? 48 : 80) | 1));
+            setLayoutParams(h3f.e(-2, -2, (this.top ? 48 : 80) | 1));
             return;
         }
         boolean d = d();
@@ -224,7 +224,7 @@ public abstract class i31 extends FrameLayout implements oxb {
         } else if (z) {
             r1 = 48;
         }
-        setLayoutParams(x2f.e(i, -2, r1));
+        setLayoutParams(h3f.e(i, -2, r1));
     }
 
     public CharSequence getAccessibilityText() {
@@ -235,8 +235,8 @@ public abstract class i31 extends FrameLayout implements oxb {
         int e;
         a31 a31Var;
         e41 e41Var;
-        jza jzaVar;
-        if (this.bulletin == null || !(((a31Var = this.delegate) == null || a31Var.d()) && (jzaVar = (e41Var = this.bulletin).d) != null && jzaVar.f)) {
+        mza mzaVar;
+        if (this.bulletin == null || !(((a31Var = this.delegate) == null || a31Var.d()) && (mzaVar = (e41Var = this.bulletin).d) != null && mzaVar.f)) {
             a31 a31Var2 = this.delegate;
             if (a31Var2 == null) {
                 return 0.0f;
@@ -258,7 +258,7 @@ public abstract class i31 extends FrameLayout implements oxb {
     }
 
     public int getThemedColor(int i) {
-        return vxb.u0(i, this.resourcesProvider);
+        return cyb.u0(i, this.resourcesProvider);
     }
 
     public float getTopOffset() {
@@ -362,7 +362,7 @@ public abstract class i31 extends FrameLayout implements oxb {
         if (this.hasCustomBackground) {
             return;
         }
-        this.background = vxb.Y(bm.M(i2), i);
+        this.background = cyb.Y(bm.M(i2), i);
         this.backgroundColor = i;
     }
 
@@ -395,11 +395,11 @@ public abstract class i31 extends FrameLayout implements oxb {
         try {
             Drawable drawable = this.background;
             if (drawable != null && drawable == this.themeBackground && (drawable instanceof ShapeDrawable)) {
-                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(vxb.oj));
+                ((ShapeDrawable) drawable).getPaint().setColor(getThemedColor(cyb.oj));
                 invalidate();
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
@@ -424,7 +424,7 @@ public abstract class i31 extends FrameLayout implements oxb {
         setBackground(i, 16);
     }
 
-    @Override // oxb
+    @Override // vxb
     public void addColorKeys(HashSet hashSet) {
     }
 }

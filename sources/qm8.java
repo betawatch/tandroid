@@ -1,256 +1,244 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Rect;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.RenderEffect;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qm8 implements q87 {
-    public int E;
-    public int G;
-    public int H;
-    public Runnable I;
-    public Runnable J;
-    public ah2 K;
-    public final Activity a;
-    public final View b;
-    public final xj1 c;
-    public final hva d;
-    public final tm0 e;
-    public final h55 f;
-    public final jm0 h;
-    public final sr1 n;
-    public final rxb r;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
-    public boolean w;
-    public boolean y;
-    public boolean x = true;
-    public int F = -1;
+public final class qm8 extends i31 {
+    public final LinearLayout a;
+    public final TextView b;
+    public final gb9 c;
+    public final RectF d;
+    private final Path e;
+    public final im0 f;
+    public ValueAnimator h;
+    public float n;
+    public float r;
+    public float s;
+    public float w;
+    public boolean x;
 
-    public qm8(Activity activity, View view, xj1 xj1Var, hva hvaVar, tm0 tm0Var, h55 h55Var, jm0 jm0Var, sr1 sr1Var, rxb rxbVar) {
-        this.a = activity;
-        this.b = view;
-        this.c = xj1Var;
-        this.d = hvaVar;
-        this.e = tm0Var;
-        this.f = h55Var;
-        this.h = jm0Var;
-        this.n = sr1Var;
-        this.r = rxbVar;
-        this.s = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, rxbVar, activity);
+    public qm8(Context context, yxb yxbVar, Drawable drawable, SpannableStringBuilder spannableStringBuilder) {
+        super(context, yxbVar);
+        this.d = new RectF();
+        this.e = new Path();
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.s = 1.0f;
+        this.w = 1.0f;
+        setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        setBackground(TLObject.FLAG_31, 24);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        gb9 gb9Var = new gb9(context);
+        this.c = gb9Var;
+        gb9Var.setImageDrawable(drawable);
+        gb9Var.setColorFilter(-1);
+        linearLayout.addView(gb9Var, h3f.o(24, 24));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 15.0f);
+        textView.setGravity(16);
+        textView.setMaxLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setText(spannableStringBuilder);
+        linearLayout.addView(textView, h3f.m(1.0f, 0, -1, 12, 0, 0));
+        addView(linearLayout, h3f.e(-1, 48, 17));
+        this.f = new im0(new x78((Object) this, (byte) 7));
     }
 
-    @Override // q87
-    public final boolean a() {
-        return true;
+    public static float h(float f) {
+        return Math.max(0.0f, Math.min(1.0f, f));
     }
 
-    @Override // q87
-    public final void b(hva hvaVar, t7 t7Var) {
-        boolean z = hvaVar != null;
-        this.w = z;
-        this.c.s(z);
+    @Override // i31
+    public final h31 createTransition() {
+        return new wl4((Object) this, (byte) 29);
     }
 
-    @Override // q87
-    public final boolean c(t7 t7Var, RectF rectF) {
-        this.c.w(rectF);
+    @Override // i31, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = (getWidth() - bm.M(8.0f)) * this.n;
+        float M = bm.M(48.0f) * this.r;
+        RectF rectF = this.d;
+        rectF.set((getWidth() - width) / 2.0f, (getHeight() - M) / 2.0f, (getWidth() + width) / 2.0f, (getHeight() + M) / 2.0f);
+        this.background.setBounds(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
+        this.background.setAlpha(Math.round(this.w * 255.0f));
+        this.background.draw(canvas);
+        this.background.setAlpha(rv7.d4);
+        if (this.s > 0.0f) {
+            canvas.save();
+            this.e.rewind();
+            float f = M / 2.0f;
+            this.e.addRoundRect(rectF, f, f, Path.Direction.CW);
+            canvas.clipPath(this.e);
+            float f2 = this.s;
+            im0 im0Var = this.f;
+            if (f2 < 1.0f && im0Var.c == null) {
+                im0Var.b(getWidth(), getHeight(), 2.0f, bm.M(3.0f));
+            }
+            im0Var.setBounds(0, 0, getWidth(), getHeight());
+            im0Var.i = Math.round(this.s * 255.0f);
+            im0Var.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void g(final boolean z, Runnable runnable, Runnable runnable2, final fw2 fw2Var) {
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.transitionRunningEnter = false;
+        }
+        this.f.a();
+        i31.IN_OUT_OFFSET_Y.b(this, 0.0f);
+        runnable.run();
+        final boolean z2 = z && this.x;
+        byte b = 2;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, z2 ? 220.0f : z ? 320.0f : 180.0f);
+        this.h = ofFloat;
+        ofFloat.setDuration(z2 ? 220L : z ? 320L : 180L);
+        this.h.setInterpolator(null);
+        this.h.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: pm8
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                qm8.this.i(z2, fw2Var, z, valueAnimator2);
+            }
+        });
+        this.h.addListener(new z88(this, runnable2, b));
+        if (z2) {
+            this.w = 1.0f;
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            setAlpha(0.0f);
+            setScaleX(0.92f);
+            setScaleY(0.92f);
+            if (Build.VERSION.SDK_INT >= 31) {
+                setRenderEffect(null);
+            }
+        } else if (z) {
+            this.w = 0.0f;
+            this.s = 0.0f;
+            this.r = 0.0f;
+            this.n = 0.0f;
+        } else {
+            setAlpha(1.0f);
+            setScaleX(1.0f);
+            setScaleY(1.0f);
+        }
+        this.h.start();
+    }
+
+    @Override // i31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
+    }
+
+    public final /* synthetic */ void i(boolean z, fw2 fw2Var, boolean z2, ValueAnimator valueAnimator) {
+        RenderEffect renderEffect;
+        Shader.TileMode tileMode;
+        Float valueOf = Float.valueOf(0.0f);
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        if (z) {
+            float pow = 1.0f - ((float) Math.pow(1.0f - h(floatValue / 220.0f), 3.0d));
+            this.s = 1.0f;
+            this.r = 1.0f;
+            this.n = 1.0f;
+            this.w = 1.0f;
+            setAlpha(pow);
+            float f = (pow * 0.08f) + 0.92f;
+            setScaleX(f);
+            setScaleY(f);
+            fw2Var.accept(valueOf);
+            invalidate();
+            return;
+        }
+        if (z2) {
+            if (floatValue <= 200.0f) {
+                float h = 1.0f - h(floatValue / 200.0f);
+                this.n = (1.0f - (h * h)) * 1.027027f;
+            } else {
+                float h2 = 1.0f - h((floatValue - 200.0f) / 120.0f);
+                this.n = o40.y(h2, 0.027027028f, h2, 1.0f);
+            }
+            this.r = floatValue < 160.0f ? 1.0f - ((float) Math.pow(1.0f - (floatValue / 160.0f), 3.0d)) : (((float) Math.sin(h((floatValue - 160.0f) / 160.0f) * 3.141592653589793d)) / 48.0f) + 1.0f;
+            this.s = h((floatValue - 130.0f) / 70.0f);
+            this.w = h(floatValue / 160.0f);
+        } else {
+            this.s = 1.0f - h(floatValue / 60.0f);
+            float h3 = h(floatValue / 150.0f);
+            this.n = 1.0f - (((float) Math.pow(h3, 0.7d)) * 0.8783784f);
+            this.r = ds1.i(h3, 0.625f, h3, 1.0f);
+            this.w = (1.0f - h((floatValue - 150.0f) / 30.0f)) * (1.0f - (h3 * 0.15f));
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            float h4 = z2 ? (1.0f - h(floatValue / 160.0f)) * bm.M(6.0f) : (h(floatValue / 180.0f) + 1.0f) * bm.M(3.0f);
+            if (h4 > 0.01f) {
+                tileMode = Shader.TileMode.DECAL;
+                renderEffect = RenderEffect.createBlurEffect(h4, h4, tileMode);
+            } else {
+                renderEffect = null;
+            }
+            setRenderEffect(renderEffect);
+        }
+        fw2Var.accept(valueOf);
+        invalidate();
+    }
+
+    public final /* synthetic */ void j(Canvas canvas, int i) {
+        int saveLayerAlpha = canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i);
+        drawChild(canvas, this.a, getDrawingTime());
+        canvas.restoreToCount(saveLayerAlpha);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            this.h.cancel();
+            this.h = null;
+        }
+        this.f.a();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int min = Math.min(bm.M(304.0f), Math.max(0, View.MeasureSpec.getSize(i) - bm.M(24.0f)));
         if (this.x) {
-            rectF.bottom += bm.M(6.0f);
-            return true;
+            TextView textView = this.b;
+            int ceil = (int) Math.ceil(Layout.getDesiredWidth(textView.getText(), textView.getPaint()));
+            int paddingRight = getPaddingRight() + getPaddingLeft();
+            LinearLayout linearLayout = this.a;
+            min = Math.min(min, bm.M(24.0f) + linearLayout.getPaddingRight() + linearLayout.getPaddingLeft() + paddingRight + ((LinearLayout.LayoutParams) textView.getLayoutParams()).leftMargin + ceil);
         }
-        rectF.top -= bm.M(6.0f);
-        return true;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
     }
 
-    public final void d(FrameLayout frameLayout, int i, Runnable runnable) {
-        frameLayout.setBackground(vxb.c0(vxb.p1(0.12f, vxb.u0(vxb.y8, this.r)), 2, -1));
-        frameLayout.setMinimumWidth(bm.M(220.0f));
-        frameLayout.setOnClickListener(new pm8(this, runnable, (byte) 0));
-        this.s.a(frameLayout, x2f.o(-1, i));
-        this.G = bm.M(i) + this.G;
-    }
-
-    @Override // q87
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // q87
-    public final boolean f(t7 t7Var) {
-        return false;
-    }
-
-    @Override // q87
-    public final boolean g() {
-        return true;
-    }
-
-    @Override // q87
-    public final int getButtonsGlassBackgroundColor() {
-        return this.n.K1();
-    }
-
-    @Override // q87
-    public final jm0 getButtonsGlassColorProvider() {
-        return this.n;
-    }
-
-    @Override // q87
-    public final int getMenuAnchorTint() {
-        return 0;
-    }
-
-    @Override // q87
-    public final int getMenuDimAlpha() {
-        return 51;
-    }
-
-    @Override // q87
-    public final int getMenuExtraBelow() {
-        return this.E;
-    }
-
-    @Override // q87
-    public final jm0 getMenuGlassColorProvider() {
-        return this.h;
-    }
-
-    @Override // q87
-    public final View getMenuHostView() {
-        return this.c.F();
-    }
-
-    @Override // q87
-    public final int getMenuMaxHeight() {
-        return this.H;
-    }
-
-    @Override // q87
-    public final rxb getMenuResourcesProvider() {
-        return this.r;
-    }
-
-    @Override // q87
-    public final int getMenuRise() {
-        return 0;
-    }
-
-    @Override // q87
-    public final int getMenuShiftX() {
-        return 0;
-    }
-
-    @Override // q87
-    public final int getMenuShiftY() {
-        return 0;
-    }
-
-    @Override // q87
-    public final View getMenuView() {
-        return this.b;
-    }
-
-    @Override // q87
-    public final hva getOpenMenuOverlay() {
-        if (this.w) {
-            return this.d;
-        }
-        return null;
-    }
-
-    @Override // q87
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // q87
-    public final boolean i() {
-        return this.x;
-    }
-
-    @Override // q87
-    public final boolean j(t7 t7Var) {
-        return true;
-    }
-
-    @Override // q87
-    public final rm0 k(hva hvaVar) {
-        rm0 c = this.e.c(hvaVar, null, false);
-        c.q(this.h);
-        zs8.s(c, bm.M(22.0f), 6.0f);
-        return c;
-    }
-
-    @Override // q87
-    public final boolean l() {
-        return false;
-    }
-
-    public final void m() {
-        hva hvaVar = this.d;
-        if (hvaVar.e(this)) {
-            return;
-        }
-        RectF rectF = new RectF();
-        xj1 xj1Var = this.c;
-        xj1Var.w(rectF);
-        View F = xj1Var.F();
-        int[] iArr = new int[2];
-        F.getLocationInWindow(iArr);
-        Rect rect = new Rect();
-        F.getWindowVisibleDisplayFrame(rect);
-        float M = bm.M(24.0f) + this.G;
-        int i = this.H;
-        if (i > 0) {
-            M = Math.min(M, i);
-        }
-        int i2 = this.F;
-        int i3 = rect.bottom;
-        if (i2 > 0) {
-            i3 = Math.min(i3, i2);
-        }
-        float f = iArr[1];
-        float f2 = i3 - (rectF.bottom + f);
-        float f3 = (f + rectF.top) - rect.top;
-        int i4 = 0;
-        boolean z = f2 < M && f2 <= f3;
-        this.x = z;
-        if (z && f3 < M) {
-            i4 = (int) Math.max(0.0f, Math.min(f2 - bm.M(8.0f), M - f3));
-        }
-        this.E = i4;
-        this.I = null;
-        hvaVar.setOnClosed(new om8(this, (byte) 1));
-        hvaVar.f(this, null, this.s);
-    }
-
-    @Override // q87
-    public final void setMenuGlassFrostedProgress(float f) {
-        h55 h55Var = this.f;
-        if (h55Var != null) {
-            h55Var.j(f);
-        }
-        ah2 ah2Var = this.K;
-        if (ah2Var != null) {
-            ((zxc) ah2Var.b).setEditMenuProgress(f);
-        }
-        if (f > 0.9f) {
-            this.y = true;
-        }
-        if (!this.y || f >= 0.06f) {
-            return;
-        }
-        hva hvaVar = this.d;
-        if (hvaVar.I || !this.w) {
-            return;
-        }
-        this.y = false;
-        hvaVar.post(new om8(this, (byte) 0));
+    @Override // i31
+    public final void onShow() {
+        super.onShow();
+        this.c.d();
     }
 }

@@ -1,161 +1,125 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class k7f {
-    public static final zk6 j = new zk6("ApplicationAnalytics", null);
-    public final nle a;
-    public final zld b;
-    public final kff c;
-    public final SharedPreferences f;
-    public tbf g;
-    public af1 h;
-    public boolean i;
-    public final xh9 e = new xh9(Looper.getMainLooper(), (byte) 3);
-    public final j3e d = new j3e((Object) this, (byte) 1);
-
-    public k7f(SharedPreferences sharedPreferences, nle nleVar, zld zldVar, Bundle bundle, String str) {
-        this.f = sharedPreferences;
-        this.a = nleVar;
-        this.b = zldVar;
-        this.c = new kff(str, bundle);
+public abstract class k7f {
+    public static String a(int i, int i2, String str) {
+        if (i < 0) {
+            return qaf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return qaf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        gi6.j(ps9.j(i2, "negative size: "));
+        return null;
     }
 
-    public static void a(k7f k7fVar, int i) {
-        j.b("log session ended with error = %d", Integer.valueOf(i));
-        k7fVar.c();
-        k7fVar.a.a(k7fVar.c.a(k7fVar.g, i), ov7.E3);
-        k7fVar.e.removeCallbacks(k7fVar.d);
-        if (k7fVar.i) {
+    public static void b(int i, int i2, String str, boolean z) {
+        if (z) {
             return;
         }
-        k7fVar.g = null;
+        gi6.j(qaf.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
     }
 
-    public static void b(k7f k7fVar) {
-        tbf tbfVar = k7fVar.g;
-        SharedPreferences sharedPreferences = k7fVar.f;
-        tbfVar.getClass();
-        if (sharedPreferences == null) {
+    public static void c(int i, String str, boolean z) {
+        if (z) {
             return;
         }
-        tbf.k.b("Save the ApplicationAnalyticsSession to SharedPreferences %s", sharedPreferences);
-        SharedPreferences.Editor edit = sharedPreferences.edit();
-        edit.putString("application_id", tbfVar.b);
-        edit.putString("receiver_metrics_id", tbfVar.c);
-        edit.putLong("analytics_session_id", tbfVar.d);
-        edit.putInt("event_sequence_number", tbfVar.e);
-        edit.putString("receiver_session_id", tbfVar.f);
-        edit.putInt("device_capabilities", tbfVar.g);
-        edit.putString("device_model_name", tbfVar.h);
-        edit.putInt("analytics_session_start_type", tbfVar.j);
-        edit.putBoolean("is_output_switcher_enabled", tbfVar.i);
-        edit.apply();
+        gi6.j(qaf.a(str, Integer.valueOf(i)));
     }
 
-    public final void c() {
-        CastDevice castDevice;
-        tbf tbfVar;
-        if (!f()) {
-            zk6 zk6Var = j;
-            Log.w(zk6Var.a, zk6Var.d("The analyticsSession should not be null for logging. Create a dummy one.", new Object[0]));
-            d();
+    public static void d(long j, String str, boolean z) {
+        if (z) {
             return;
         }
-        af1 af1Var = this.h;
-        if (af1Var != null) {
-            z6f.e("Must be called from the main thread.");
-            castDevice = af1Var.k;
-        } else {
-            castDevice = null;
+        gi6.j(qaf.a(str, Long.valueOf(j)));
+    }
+
+    public static void e(String str, boolean z) {
+        if (z) {
+            return;
         }
-        if (castDevice != null) {
-            String str = castDevice.x;
-            if (!TextUtils.equals(this.g.c, str) && (tbfVar = this.g) != null) {
-                tbfVar.c = str;
-                tbfVar.g = castDevice.r;
-                tbfVar.h = castDevice.e;
+        gi6.j(str);
+    }
+
+    public static void f(boolean z) {
+        if (z) {
+            return;
+        }
+        id8.h();
+    }
+
+    public static void g(boolean z, String str, long j, long j2) {
+        if (z) {
+            return;
+        }
+        gi6.j(qaf.a(str, Long.valueOf(j), Long.valueOf(j2)));
+    }
+
+    public static void h(boolean z, String str, Comparable comparable) {
+        if (z) {
+            return;
+        }
+        gi6.j(qaf.a(str, comparable));
+    }
+
+    public static void i(boolean z, String str, Object obj, Comparable comparable) {
+        if (z) {
+            return;
+        }
+        gi6.j(qaf.a(str, obj, comparable));
+    }
+
+    public static void j(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = qaf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    gi6.j(ps9.j(i2, "negative size: "));
+                    return;
+                }
+                a = qaf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
+            throw new IndexOutOfBoundsException(a);
         }
-        z6f.h(this.g);
     }
 
-    public final void d() {
-        CastDevice castDevice;
-        tbf tbfVar;
-        j.b("Create a new ApplicationAnalyticsSession based on CastSession", new Object[0]);
-        tbf tbfVar2 = new tbf(this.b);
-        tbf.l++;
-        this.g = tbfVar2;
-        af1 af1Var = this.h;
-        tbfVar2.i = af1Var != null && af1Var.g.f;
-        zk6 zk6Var = we1.l;
-        z6f.e("Must be called from the main thread.");
-        we1 we1Var = we1.n;
-        z6f.h(we1Var);
-        z6f.e("Must be called from the main thread.");
-        tbfVar2.b = we1Var.e.a;
-        af1 af1Var2 = this.h;
-        if (af1Var2 == null) {
-            castDevice = null;
-        } else {
-            z6f.e("Must be called from the main thread.");
-            castDevice = af1Var2.k;
-        }
-        if (castDevice != null && (tbfVar = this.g) != null) {
-            tbfVar.c = castDevice.x;
-            tbfVar.g = castDevice.r;
-            tbfVar.h = castDevice.e;
-        }
-        tbf tbfVar3 = this.g;
-        z6f.h(tbfVar3);
-        af1 af1Var3 = this.h;
-        tbfVar3.j = af1Var3 != null ? af1Var3.e() : 0;
-        z6f.h(this.g);
+    public static void k(Object obj) {
+        obj.getClass();
     }
 
-    public final void e() {
-        this.e.postDelayed(this.d, 300000L);
+    public static void l(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        xad.f(str);
     }
 
-    public final boolean f() {
-        String str;
-        zk6 zk6Var = j;
-        if (this.g == null) {
-            zk6Var.b("The analytics session is null when matching with application ID.", new Object[0]);
-            return false;
+    public static void m(int i, int i2) {
+        if (i < 0 || i > i2) {
+            vu3.g(a(i, i2, "index"));
         }
-        zk6 zk6Var2 = we1.l;
-        z6f.e("Must be called from the main thread.");
-        we1 we1Var = we1.n;
-        z6f.h(we1Var);
-        z6f.e("Must be called from the main thread.");
-        String str2 = we1Var.e.a;
-        if (str2 == null || (str = this.g.b) == null || !TextUtils.equals(str, str2)) {
-            zk6Var.b("The analytics session doesn't match the application ID %s", str2);
-            return false;
-        }
-        z6f.h(this.g);
-        return true;
     }
 
-    public final boolean g(String str) {
-        String str2;
-        if (!f()) {
-            return false;
+    public static void n(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? a(i, i3, "start index") : (i2 < 0 || i2 > i3) ? a(i2, i3, "end index") : qaf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        z6f.h(this.g);
-        if (str != null && (str2 = this.g.f) != null && TextUtils.equals(str2, str)) {
-            return true;
+    }
+
+    public static void o(String str, boolean z) {
+        if (z) {
+            return;
         }
-        j.b("The analytics session doesn't match the receiver session ID %s.", str);
-        return false;
+        prb.b(str);
+    }
+
+    public static void p(boolean z) {
+        if (z) {
+            return;
+        }
+        prb.a();
     }
 }

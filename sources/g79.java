@@ -1,72 +1,56 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class g79 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class g79 extends c4 {
+    public static final Parcelable.Creator<g79> CREATOR = new dpd(2);
+    public final gqe a;
+    public final String b;
+    public final String c;
+    public final String d;
 
-    public g79() {
-        a();
+    public g79(String str, byte[] bArr, String str2, String str3) {
+        j7f.h(bArr);
+        this.a = gqe.o(bArr.length, bArr);
+        j7f.h(str);
+        this.b = str;
+        this.c = str2;
+        j7f.h(str3);
+        this.d = str3;
     }
 
-    public final void a() {
-        int M = bm.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, bm.O(4.98f));
-        this.a.lineTo(bm.O(4.95f), bm.O(9.0f));
-        this.a.lineTo(M - bm.O(4.95f), bm.O(9.0f));
-        this.a.lineTo(f, bm.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(bm.O(1.0f));
-        this.c = bm.p;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c != bm.p) {
-            a();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof g79)) {
+            return false;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(bm.O(7.56f), bm.O(8.0f), bm.M(18.0f) - bm.O(7.56f), bm.O(11.1f), paint);
-        canvas.restore();
+        g79 g79Var = (g79) obj;
+        return h6f.a(this.a, g79Var.a) && h6f.a(this.b, g79Var.b) && h6f.a(this.c, g79Var.c) && h6f.a(this.d, g79Var.d);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d});
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
+    public final String toString() {
+        StringBuilder p = ct8.p("PublicKeyCredentialUserEntity{\n id=", s3e.b(this.a.p()), ", \n name='");
+        p.append(this.b);
+        p.append("', \n icon='");
+        p.append(this.c);
+        p.append("', \n displayName='");
+        return o40.l(p, this.d, "'}");
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.c(parcel, 2, this.a.p());
+        m9f.l(parcel, 3, this.b);
+        m9f.l(parcel, 4, this.c);
+        m9f.l(parcel, 5, this.d);
+        m9f.s(parcel, r);
     }
 }

@@ -1,18 +1,19 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class fx5 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public interface fx5 {
-    void I(qu6 qu6Var, qoc qocVar, boolean z, int i, boolean z2, long j);
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    boolean z();
+    public fx5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
+    }
 }

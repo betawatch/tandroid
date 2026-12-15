@@ -14,15 +14,15 @@ import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class a00 extends vw3 {
+public final class a00 extends xw3 {
     public final /* synthetic */ byte f2;
     public final /* synthetic */ Object g2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a00(Context context, rxb rxbVar, Drawable drawable) {
-        super(context, rxbVar);
+    public a00(Context context, yxb yxbVar, Drawable drawable) {
+        super(context, yxbVar);
         this.f2 = (byte) 0;
         this.g2 = drawable;
     }
@@ -42,7 +42,7 @@ public final class a00 extends vw3 {
         }
     }
 
-    @Override // zw3
+    @Override // bx3
     public final int e() {
         switch (this.f2) {
             case 1:
@@ -57,7 +57,7 @@ public final class a00 extends vw3 {
     public final void invalidate() {
         switch (this.f2) {
             case 3:
-                if (!yo5.b) {
+                if (!ap5.b) {
                     super.invalidate();
                     break;
                 }
@@ -77,7 +77,7 @@ public final class a00 extends vw3 {
                 return onCreateInputConnection;
             case 2:
                 InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((qq8) this.g2).s) {
+                if (((tq8) this.g2).s) {
                     editorInfo.imeOptions &= -1073741825;
                 }
                 return onCreateInputConnection2;
@@ -93,12 +93,12 @@ public final class a00 extends vw3 {
         switch (b) {
             case 2:
                 super.onFocusChanged(z, i, rect);
-                ((qq8) obj).j(z);
+                ((tq8) obj).j(z);
                 break;
             case 3:
                 if (z) {
-                    ((z8a) obj).G.p();
-                    bm.g3(new v9a(this, (byte) 0), 200L);
+                    ((c9a) obj).G.p();
+                    bm.g3(new y9a(this, (byte) 0), 200L);
                 }
                 super.onFocusChanged(z, i, rect);
                 break;
@@ -108,7 +108,7 @@ public final class a00 extends vw3 {
         }
     }
 
-    @Override // zw3, android.view.View
+    @Override // bx3, android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         switch (this.f2) {
             case 1:
@@ -121,7 +121,7 @@ public final class a00 extends vw3 {
         }
     }
 
-    @Override // vw3, android.widget.EditText, android.widget.TextView
+    @Override // xw3, android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
         ClipData primaryClip;
         switch (this.f2) {
@@ -142,7 +142,7 @@ public final class a00 extends vw3 {
                     if (!TextUtils.isEmpty(sb)) {
                         arrayList.add(sb);
                     }
-                    if (((qq8) this.g2).m(arrayList)) {
+                    if (((tq8) this.g2).m(arrayList)) {
                     }
                 }
                 break;
@@ -159,16 +159,16 @@ public final class a00 extends vw3 {
             case 2:
                 if (isEnabled()) {
                     if (motionEvent.getAction() == 1) {
-                        ((qq8) obj).l(this);
+                        ((tq8) obj).l(this);
                     }
                     break;
                 }
                 break;
             case 3:
-                if (motionEvent.getAction() != 1 || !((z8a) obj).G.t()) {
+                if (motionEvent.getAction() != 1 || !((c9a) obj).G.t()) {
                     break;
                 } else {
-                    bm.g3(new v9a(this, b2), 200L);
+                    bm.g3(new y9a(this, b2), 200L);
                     break;
                 }
                 break;
@@ -176,12 +176,12 @@ public final class a00 extends vw3 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // vw3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    @Override // xw3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
     public final ActionMode startActionMode(ActionMode.Callback callback, int i) {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback, i);
-                ((qq8) this.g2).h(this, startActionMode);
+                ((tq8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback, i);
@@ -189,18 +189,18 @@ public final class a00 extends vw3 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a00(FrameLayout frameLayout, Context context, rxb rxbVar, byte b) {
-        super(context, rxbVar);
+    public /* synthetic */ a00(FrameLayout frameLayout, Context context, yxb yxbVar, byte b) {
+        super(context, yxbVar);
         this.f2 = b;
         this.g2 = frameLayout;
     }
 
-    @Override // vw3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
+    @Override // xw3, org.telegram.ui.Components.EditTextBoldCursor, android.view.View
     public final ActionMode startActionMode(ActionMode.Callback callback) {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback);
-                ((qq8) this.g2).h(this, startActionMode);
+                ((tq8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback);

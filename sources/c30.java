@@ -8,17 +8,17 @@ import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class c30 extends so {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(s5d s5dVar) {
+    public c30(c6d c6dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = s5dVar;
+        this.c = c6dVar;
     }
 
     @Override // so
@@ -30,7 +30,7 @@ public final class c30 extends so {
                 a aVar = (a) obj;
                 p30 p30Var = (p30) obj2;
                 p30Var.G2 = f;
-                sva titleTextView = aVar.getTitleTextView();
+                vva titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f2 = 1.0f - f;
                 titleTextView.setTranslationX(bm.M(-52.0f) * f2);
@@ -63,37 +63,37 @@ public final class c30 extends so {
                 mz2Var.invalidate();
                 break;
             case 3:
-                dk4 dk4Var = (dk4) obj2;
-                dk4Var.y0 = f;
-                int i = dk4Var.W;
-                rxb rxbVar = dk4Var.a;
-                dk4Var.V.setColor(hp2.f(f, vxb.u0(i, rxbVar), vxb.u0(dk4Var.e0, rxbVar)));
-                cv cvVar = dk4Var.G;
+                fk4 fk4Var = (fk4) obj2;
+                fk4Var.y0 = f;
+                int i = fk4Var.W;
+                yxb yxbVar = fk4Var.a;
+                fk4Var.V.setColor(hp2.f(f, cyb.u0(i, yxbVar), cyb.u0(fk4Var.e0, yxbVar)));
+                cv cvVar = fk4Var.G;
                 cvVar.m1();
                 cvVar.invalidate();
-                ((dk4) obj).invalidate();
+                ((fk4) obj).invalidate();
                 break;
             case 4:
                 ((View) obj).setAlpha(f);
-                xg8 xg8Var = ((PhotoViewer) obj2).D1;
-                if (xg8Var != null) {
-                    xg8Var.setVideoThumbFlashAlpha(f);
+                ah8 ah8Var = ((PhotoViewer) obj2).D1;
+                if (ah8Var != null) {
+                    ah8Var.setVideoThumbFlashAlpha(f);
                     break;
                 }
                 break;
             case 5:
-                s5d s5dVar = (s5d) obj2;
-                s5dVar.E = f;
-                s5dVar.invalidate();
+                c6d c6dVar = (c6d) obj2;
+                c6dVar.E = f;
+                c6dVar.invalidate();
                 break;
             default:
-                hed hedVar = (hed) obj2;
-                hedVar.F = f;
-                ged gedVar = hedVar.M;
-                if (gedVar != null) {
-                    gedVar.b(f);
+                qed qedVar = (qed) obj2;
+                qedVar.F = f;
+                ped pedVar = qedVar.M;
+                if (pedVar != null) {
+                    pedVar.b(f);
                 }
-                hedVar.invalidate();
+                qedVar.invalidate();
                 break;
         }
     }
@@ -110,13 +110,13 @@ public final class c30 extends so {
             case 2:
                 return Float.valueOf(((mz2) obj2).i0);
             case 3:
-                return Float.valueOf(((dk4) obj2).y0);
+                return Float.valueOf(((fk4) obj2).y0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((s5d) obj2).E);
+                return Float.valueOf(((c6d) obj2).E);
             default:
-                return Float.valueOf(((hed) obj2).F);
+                return Float.valueOf(((qed) obj2).F);
         }
     }
 
@@ -128,10 +128,10 @@ public final class c30 extends so {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(hed hedVar) {
+    public c30(qed qedVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = hedVar;
+        this.c = qedVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

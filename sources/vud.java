@@ -1,39 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vud extends s0e implements Serializable {
-    public final Comparator a;
+public final class vud implements fz7 {
+    public static final vud a = new vud();
 
-    public vud(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (obj instanceof vud) {
-            return this.a.equals(((vud) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        throw null;
     }
 }

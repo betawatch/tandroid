@@ -1,37 +1,31 @@
 // default package
 
-import org.telegram.messenger.LocationSharingService;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ik6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LocationSharingService b;
+public final class ik6 extends c4 implements dn9 {
+    public static final Parcelable.Creator<ik6> CREATOR = new mkd((byte) 3);
+    public final Status a;
+    public final jk6 b;
 
-    public /* synthetic */ ik6(LocationSharingService locationSharingService, byte b) {
-        this.a = b;
-        this.b = locationSharingService;
+    public ik6(Status status, jk6 jk6Var) {
+        this.a = status;
+        this.b = jk6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        LocationSharingService locationSharingService = this.b;
-        switch (b) {
-            case 0:
-                int i = LocationSharingService.d;
-                locationSharingService.b.postDelayed(locationSharingService.c, 1000L);
-                Utilities.d.b(new cp3((byte) 27));
-                break;
-            default:
-                if (!LocationSharingService.a().isEmpty()) {
-                    locationSharingService.c(true);
-                    break;
-                } else {
-                    locationSharingService.stopSelf();
-                    break;
-                }
-        }
+    @Override // dn9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.k(parcel, 1, this.a, i);
+        m9f.k(parcel, 2, this.b, i);
+        m9f.s(parcel, r);
     }
 }

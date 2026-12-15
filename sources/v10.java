@@ -4,7 +4,7 @@ import android.view.TextureView;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class v10 {
     public Object a;
@@ -27,9 +27,9 @@ public final class v10 {
             }
             this.d = false;
             this.a = textureView;
-            sm3 sm3Var = (sm3) this.b;
-            if (sm3Var != null) {
-                sm3Var.a(textureView);
+            bi3 bi3Var = (bi3) this.b;
+            if (bi3Var != null) {
+                bi3Var.a(textureView);
             }
         }
     }

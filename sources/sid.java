@@ -1,35 +1,29 @@
 // default package
 
-import android.accounts.Account;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class sid extends c4 {
-    public static final Parcelable.Creator<sid> CREATOR = new igd((byte) 14);
+    public static final Parcelable.Creator<sid> CREATOR = new rgd((byte) 12);
     public final int a;
-    public final Account b;
-    public final int c;
-    public final GoogleSignInAccount d;
+    public final mv2 b;
+    public final djd c;
 
-    public sid(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+    public sid(int i, mv2 mv2Var, djd djdVar) {
         this.a = i;
-        this.b = account;
-        this.c = i2;
-        this.d = googleSignInAccount;
+        this.b = mv2Var;
+        this.c = djdVar;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        c9f.k(parcel, 2, this.b, i);
-        c9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        c9f.k(parcel, 4, this.d, i);
-        c9f.s(parcel, r);
+        m9f.k(parcel, 2, this.b, i);
+        m9f.k(parcel, 3, this.c, i);
+        m9f.s(parcel, r);
     }
 }

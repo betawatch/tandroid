@@ -10,7 +10,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ct0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class ct0 implements Runnable {
                 }
                 break;
             case 3:
-                ((vw3) obj).requestFocus();
+                ((xw3) obj).requestFocus();
                 break;
             case 4:
                 v11.u(((qw0) obj).b.e.getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
@@ -58,18 +58,18 @@ public final /* synthetic */ class ct0 implements Runnable {
                     onDismissListener.onDismiss(vy0Var);
                 }
                 try {
-                    vy0Var.E();
+                    vy0Var.F();
                     break;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 8:
                 try {
-                    ((oy0) obj).b.E();
+                    ((oy0) obj).b.F();
                     break;
                 } catch (Exception e2) {
-                    zf4.g(e2, true);
+                    bg4.g(e2, true);
                     return;
                 }
             case 9:
@@ -113,11 +113,11 @@ public final /* synthetic */ class ct0 implements Runnable {
                 ArrayList f1 = bm.f1();
                 File file = (File) f1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(doa.d0)) {
+                if (!TextUtils.isEmpty(goa.d0)) {
                     int size = f1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) f1.get(i);
-                        if (file2.getAbsolutePath().startsWith(doa.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(goa.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -127,7 +127,7 @@ public final /* synthetic */ class ct0 implements Runnable {
                     bm.f3(new ir0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), la2Var));
                     break;
                 } catch (Exception e3) {
-                    zf4.g(e3, true);
+                    bg4.g(e3, true);
                     return;
                 }
                 break;
@@ -155,7 +155,7 @@ public final /* synthetic */ class ct0 implements Runnable {
                 break;
             case 20:
                 qc1 qc1Var = (qc1) obj;
-                if (we6.e(512)) {
+                if (ye6.e(512)) {
                     qc1Var.invalidateSelf();
                     break;
                 }
@@ -196,7 +196,7 @@ public final /* synthetic */ class ct0 implements Runnable {
                     ah1Var.W = -1;
                 }
                 if (o21.a) {
-                    zf4.b("admin logs chatItemAnimator enable notifications");
+                    bg4.b("admin logs chatItemAnimator enable notifications");
                     break;
                 }
                 break;

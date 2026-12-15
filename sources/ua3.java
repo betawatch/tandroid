@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ua3 implements iq4 {
+public final class ua3 implements kq4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class ua3 implements iq4 {
 
     /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
     /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
-    @Override // iq4
+    @Override // kq4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -24,7 +24,7 @@ public final class ua3 implements iq4 {
         int i;
         Object g;
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         m03 m03Var = m03.a;
         Object obj2 = this.b;
         switch (b) {
@@ -37,27 +37,27 @@ public final class ua3 implements iq4 {
                         Object obj3 = ta3Var.a;
                         i = ta3Var.b;
                         if (i != 0) {
-                            q8f.b(obj3);
-                            iq4 iq4Var = (iq4) obj2;
-                            bab babVar = (bab) obj;
-                            if (babVar instanceof yd9) {
-                                throw ((yd9) babVar).b;
+                            a9f.b(obj3);
+                            kq4 kq4Var = (kq4) obj2;
+                            eab eabVar = (eab) obj;
+                            if (eabVar instanceof be9) {
+                                throw ((be9) eabVar).b;
                             }
-                            if (babVar instanceof f93) {
-                                Object obj4 = ((f93) babVar).b;
+                            if (eabVar instanceof f93) {
+                                Object obj4 = ((f93) eabVar).b;
                                 ta3Var.b = 1;
-                                return iq4Var.c(obj4, ta3Var) == m03Var ? m03Var : fjcVar;
+                                return kq4Var.c(obj4, ta3Var) == m03Var ? m03Var : mjcVar;
                             }
-                            if (!(babVar instanceof ql4 ? true : babVar instanceof lic)) {
+                            if (!(eabVar instanceof sl4 ? true : eabVar instanceof sic)) {
                                 throw new ks2();
                             }
-                            irb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                            prb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         } else {
                             if (i == 1) {
-                                q8f.b(obj3);
-                                return fjcVar;
+                                a9f.b(obj3);
+                                return mjcVar;
                             }
-                            irb.b("call to 'resume' before 'invoke' with coroutine");
+                            prb.b("call to 'resume' before 'invoke' with coroutine");
                         }
                         return null;
                     }
@@ -70,18 +70,18 @@ public final class ua3 implements iq4 {
                 return null;
             case 1:
                 jb3 jb3Var = (jb3) obj2;
-                return ((jb3Var.h.Q() instanceof ql4) || (g = jb3Var.g(true, qz2Var)) != m03Var) ? fjcVar : g;
+                return ((jb3Var.h.Q() instanceof sl4) || (g = jb3Var.g(true, qz2Var)) != m03Var) ? mjcVar : g;
             default:
-                qia qiaVar = (qia) obj;
-                fta ftaVar = (fta) obj2;
-                qiaVar.getClass();
-                ftaVar.h = qiaVar;
-                if (ftaVar.j) {
-                    ftaVar.j = false;
-                    ftaVar.b();
+                tia tiaVar = (tia) obj;
+                ita itaVar = (ita) obj2;
+                tiaVar.getClass();
+                itaVar.h = tiaVar;
+                if (itaVar.j) {
+                    itaVar.j = false;
+                    itaVar.b();
                 }
-                Object e = ftaVar.e(qiaVar.a.a, cta.a, qz2Var);
-                return e == m03Var ? e : fjcVar;
+                Object e = itaVar.e(tiaVar.a.a, fta.a, qz2Var);
+                return e == m03Var ? e : mjcVar;
         }
     }
 }

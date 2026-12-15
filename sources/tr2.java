@@ -5,7 +5,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class tr2 extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final class tr2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = wr2Var.f(entry.getKey());
-                    if (f != -1 && w5f.a(wr2Var.l(f), entry.getValue())) {
+                    if (f != -1 && g6f.a(wr2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -89,7 +89,7 @@ public final class tr2 extends AbstractSet {
                             Objects.requireNonNull(objArr);
                             Object[] objArr2 = wr2Var.e;
                             Objects.requireNonNull(objArr2);
-                            int c = e9e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                            int c = o9e.c(key, value, e, obj2, iArr, objArr, objArr2);
                             if (c != -1) {
                                 wr2Var.h(c, e);
                                 wr2Var.h--;

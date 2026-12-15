@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm1 implements imc {
+public final /* synthetic */ class tm1 implements pmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class tm1 implements imc {
         this.b = gw1Var;
     }
 
-    @Override // imc
+    @Override // pmc
     public final Object run() {
         byte b = this.a;
         gw1 gw1Var = this.b;
@@ -19,19 +19,19 @@ public final /* synthetic */ class tm1 implements imc {
             case 0:
                 return gw1Var.getSimpleMenuOverlay();
             default:
-                if (we6.e(65536) && exb.c()) {
-                    exb exbVar = gw1Var.y0;
-                    if (exbVar == null || exbVar.e) {
-                        if (gw1Var.getParentActivity() != null && exb.c() && gw1Var.A0 != null && gw1Var.m1 != null) {
-                            exb exbVar2 = gw1Var.y0;
-                            if (exbVar2 != null) {
-                                bm.E2(exbVar2);
+                if (ye6.e(65536) && lxb.c()) {
+                    lxb lxbVar = gw1Var.y0;
+                    if (lxbVar == null || lxbVar.e) {
+                        if (gw1Var.getParentActivity() != null && lxb.c() && gw1Var.A0 != null && gw1Var.m1 != null) {
+                            lxb lxbVar2 = gw1Var.y0;
+                            if (lxbVar2 != null) {
+                                bm.E2(lxbVar2);
                             }
-                            exb exbVar3 = new exb(gw1Var.getParentActivity(), new hk1(gw1Var, r1, (byte) 3));
-                            gw1Var.y0 = exbVar3;
-                            exb[] exbVarArr = {exbVar3};
+                            lxb lxbVar3 = new lxb(gw1Var.getParentActivity(), new hk1(gw1Var, r1, (byte) 3));
+                            gw1Var.y0 = lxbVar3;
+                            lxb[] lxbVarArr = {lxbVar3};
                             uu1 uu1Var = gw1Var.m1;
-                            uu1Var.addView(exbVar3, uu1Var.indexOfChild(gw1Var.A0) + 1, x2f.c(-1.0f, -1));
+                            uu1Var.addView(lxbVar3, uu1Var.indexOfChild(gw1Var.A0) + 1, h3f.c(-1.0f, -1));
                         }
                     }
                     return gw1Var.y0;

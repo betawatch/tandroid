@@ -9,7 +9,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Trace;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class InitializationProvider extends ContentProvider {
     @Override // android.content.ContentProvider
@@ -36,11 +36,11 @@ public class InitializationProvider extends ContentProvider {
         if (context.getApplicationContext() == null) {
             return true;
         }
-        s37 O = s37.O(context);
+        v37 O = v37.O(context);
         Context context2 = (Context) O.d;
         try {
             try {
-                mcf.a("Startup");
+                wcf.a("Startup");
                 O.B(context2.getPackageManager().getProviderInfo(new ComponentName(context2.getPackageName(), InitializationProvider.class.getName()), 128).metaData);
                 return true;
             } catch (PackageManager.NameNotFoundException e) {

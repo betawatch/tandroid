@@ -1,69 +1,53 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class njb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ vba c;
+public final class njb extends ve3 {
+    public final /* synthetic */ sjb F;
 
-    public /* synthetic */ njb(vba vbaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = vbaVar;
-        this.b = arrayList;
+    public njb(sjb sjbVar) {
+        this.F = sjbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        vba vbaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    vbaVar.removeView((View) arrayList.get(i));
-                }
-                vbaVar.getClass();
-                ojb ojbVar = (ojb) vbaVar.n;
-                vbaVar.h.clear();
-                vbaVar.b = null;
-                vbaVar.c = false;
-                ojbVar.b.setAllowDrawCursor(true);
-                cjb cjbVar = ojbVar.h;
-                if (cjbVar != null) {
-                    cjbVar.run();
-                }
-                if (ojbVar.M) {
-                    ojbVar.fullScroll(ov7.N1);
-                    ojbVar.M = false;
-                    break;
-                }
-                break;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    vbaVar.removeView((View) arrayList.get(i2));
-                }
-                ArrayList arrayList2 = vbaVar.h;
-                ojb ojbVar2 = (ojb) vbaVar.n;
-                arrayList2.clear();
-                vbaVar.b = null;
-                vbaVar.c = false;
-                ojbVar2.b.setAllowDrawCursor(true);
-                cjb cjbVar2 = ojbVar2.h;
-                if (cjbVar2 != null) {
-                    cjbVar2.run();
-                }
-                if (ojbVar2.M) {
-                    ojbVar2.fullScroll(ov7.N1);
-                    ojbVar2.M = false;
-                    break;
-                }
-                break;
-        }
+    @Override // ve3
+    public final void M() {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+    }
+
+    @Override // ve3
+    public final void O() {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+    }
+
+    @Override // ve3
+    public final void P(eh9 eh9Var) {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+        sjbVar.f.invalidate();
+    }
+
+    @Override // ve3
+    public final void Q() {
+        sjb sjbVar = this.F;
+        yjb yjbVar = sjbVar.a0;
+        int i = yjb.T1;
+        yjbVar.b.invalidate();
+        sjbVar.e.invalidate();
+    }
+
+    @Override // tva
+    public final boolean t(eh9 eh9Var) {
+        return true;
     }
 }

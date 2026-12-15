@@ -1,87 +1,80 @@
 // default package
 
-import java.io.Serializable;
-import java.util.concurrent.CancellationException;
-import org.telegram.tgnet.TLObject;
+import android.graphics.PorterDuff;
+import android.view.GestureDetector;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public abstract class pxe {
-    /* JADX WARN: Removed duplicated region for block: B:30:0x007c A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0030  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Serializable a(hq4 hq4Var, iq4 iq4Var, qz2 qz2Var) {
-        qq4 qq4Var;
-        int i;
-        lh9 lh9Var;
-        Throwable th;
-        p16 p16Var;
-        CancellationException cancellationException;
-        if (qz2Var instanceof qq4) {
-            qq4Var = (qq4) qz2Var;
-            int i2 = qq4Var.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                qq4Var.c = i2 - TLObject.FLAG_31;
-                Object obj = qq4Var.b;
-                i = qq4Var.c;
-                if (i != 0) {
-                    q8f.b(obj);
-                    lh9 lh9Var2 = new lh9();
-                    try {
-                        iq4 sq4Var = new sq4(iq4Var, lh9Var2);
-                        qq4Var.a = lh9Var2;
-                        qq4Var.c = 1;
-                        Object g = hq4Var.g(sq4Var, qq4Var);
-                        m03 m03Var = m03.a;
-                        if (g == m03Var) {
-                            return m03Var;
-                        }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        lh9Var = lh9Var2;
-                        th = (Throwable) lh9Var.a;
-                        if (th == null) {
-                        }
-                        if (th != null) {
-                        }
-                    }
-                } else {
-                    if (i != 1) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    lh9Var = qq4Var.a;
-                    try {
-                        q8f.b(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th = (Throwable) lh9Var.a;
-                        if ((th == null && th.equals(th)) || ((p16Var = (p16) qq4Var.getContext().get(xl5.c)) != null && p16Var.isCancelled() && (cancellationException = p16Var.getCancellationException()) != null && cancellationException.equals(th))) {
-                            throw th;
-                        }
-                        if (th != null) {
-                            return th;
-                        }
-                        if (th instanceof CancellationException) {
-                            kve.a(th, th);
-                            throw th;
-                        }
-                        kve.a(th, th);
-                        throw th;
-                    }
-                }
-                return null;
+    public static ip4 a;
+
+    public static void a(LaunchActivity launchActivity, boolean z, boolean z2) {
+        ip4 ip4Var = a;
+        byte b = 1;
+        if (z != (ip4Var != null)) {
+            if (z) {
+                ip4 ip4Var2 = new ip4(launchActivity);
+                ip4Var2.r = new dp4(ip4Var2, (byte) 2);
+                ip4Var2.F = new ArrayList();
+                gp4 gp4Var = new gp4(ip4Var2);
+                ip4Var2.e = launchActivity.getSharedPreferences("floating_debug", 0);
+                ip4Var2.G = ViewConfiguration.get(launchActivity).getScaledTouchSlop();
+                wl4 wl4Var = new wl4(launchActivity, gp4Var);
+                ((GestureDetector) wl4Var.b).setIsLongpressEnabled(false);
+                m7a m7aVar = new m7a(ip4Var2, launchActivity, wl4Var, (byte) 15);
+                ip4Var2.a = m7aVar;
+                ImageView imageView = new ImageView(launchActivity);
+                imageView.setImageResource(R.drawable.device_phone_android);
+                ezb.s(imageView, cyb.I9, null, PorterDuff.Mode.SRC_IN);
+                m7aVar.addView(imageView);
+                m7aVar.setVisibility(8);
+                ip4Var2.addView(m7aVar, h3f.c(56.0f, 56));
+                LinearLayout linearLayout = new LinearLayout(launchActivity);
+                ip4Var2.x = linearLayout;
+                linearLayout.setOrientation(1);
+                linearLayout.setVisibility(8);
+                TextView textView = new TextView(launchActivity);
+                ip4Var2.y = textView;
+                textView.setTextSize(1, 20.0f);
+                textView.setText(hi6.M0(2131751605, null));
+                textView.setTypeface(bm.o());
+                textView.setPadding(bm.M(24.0f), bm.M(19.0f), bm.M(24.0f), bm.M(19.0f));
+                linearLayout.addView(textView, h3f.o(-1, -2));
+                dg9 dg9Var = new dg9(launchActivity, null);
+                ip4Var2.E = dg9Var;
+                dg9Var.setLayoutManager(new nb6());
+                dg9Var.setAdapter(new t82(ip4Var2, launchActivity));
+                dg9Var.setOnItemClickListener(new zk4(ip4Var2, b));
+                linearLayout.addView(dg9Var, h3f.l(1.0f, -1, 0));
+                ip4Var2.addView(linearLayout, h3f.d(-1, -1.0f, 0, 8.0f, 8.0f, 8.0f, 8.0f));
+                ip4Var2.d();
+                ip4Var2.setFitsSystemWindows(true);
+                ip4Var2.setWillNotDraw(false);
+                a = ip4Var2;
+                launchActivity.v0.addView(ip4Var2, new FrameLayout.LayoutParams(-1, -1));
+                ip4 ip4Var3 = a;
+                ip4Var3.a.setVisibility(0);
+                mza mzaVar = new mza(new uo4(0.0f));
+                mzaVar.m = ds1.n(1000.0f, 750.0f, 0.75f);
+                mzaVar.b(new p20(ip4Var3, (byte) 4));
+                mzaVar.h();
+            } else {
+                ip4Var.getClass();
+                launchActivity.v0.removeView(a);
+                a = null;
+            }
+            if (z2) {
+                goa.t1 = z;
+                goa.x();
             }
         }
-        qq4Var = new qq4(qz2Var);
-        Object obj2 = qq4Var.b;
-        i = qq4Var.c;
-        if (i != 0) {
-        }
-        return null;
     }
 }

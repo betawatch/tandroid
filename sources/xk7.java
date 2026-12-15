@@ -1,209 +1,167 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Locale;
 import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLiteException;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class xk7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wl7 b;
+    public final /* synthetic */ zl7 b;
     public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ xk7(wl7 wl7Var, long j, byte b) {
+    public /* synthetic */ xk7(zl7 zl7Var, long j, boolean z, byte b) {
         this.a = b;
-        this.b = wl7Var;
+        this.b = zl7Var;
         this.c = j;
+        this.d = z;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x003c, code lost:
+    
+        if (r0 == null) goto L18;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00a9 A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00ab A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Type inference failed for: r0v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v19 */
+    /* JADX WARN: Type inference failed for: r0v20 */
+    /* JADX WARN: Type inference failed for: r0v21 */
+    /* JADX WARN: Type inference failed for: r0v9, types: [org.telegram.SQLite.SQLiteCursor] */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        ro6 ro6Var;
-        ij7 messagesController;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor = null;
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        int i;
+        SQLiteCursor sQLiteCursor3 = this.a;
+        int i2 = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        boolean z = this.d;
         long j = this.c;
-        wl7 wl7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    SQLiteDatabase sQLiteDatabase = wl7Var.b;
-                    Locale locale = Locale.US;
-                    sQLiteDatabase.executeFast("DELETE FROM topics WHERE did = " + j).stepThis().dispose();
-                    return;
-                } catch (SQLiteException e) {
-                    e.printStackTrace();
-                    return;
-                }
-            case 1:
-                wl7 wl7Var2 = this.b;
+        zl7 zl7Var = this.b;
+        try {
+            try {
                 try {
                     try {
-                        long e2 = wl7Var2.getUserConfig().e();
-                        SQLiteDatabase sQLiteDatabase2 = wl7Var2.b;
-                        Long valueOf = Long.valueOf(e2);
-                        Long valueOf2 = Long.valueOf(j);
-                        Object[] objArr = new Object[2];
+                    } catch (Throwable th) {
+                        th = th;
+                    }
+                } catch (Exception e) {
+                    zl7Var.p(e, true);
+                    if (0 == 0) {
+                        return;
+                    }
+                }
+                switch (sQLiteCursor3) {
+                    case 0:
                         try {
-                            objArr[0] = valueOf;
-                            objArr[1] = valueOf2;
-                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT mid FROM messages_topics WHERE uid = ? AND topic_id = ?", objArr);
+                            sQLiteCursor2 = zl7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
                             try {
-                                ArrayList arrayList = new ArrayList();
-                                while (queryFinalized.next()) {
-                                    arrayList.add(Integer.valueOf(queryFinalized.intValue(0)));
+                                i = sQLiteCursor2.next() ? sQLiteCursor2.intValue(0) : 0;
+                                sQLiteCursor2.dispose();
+                            } catch (Exception e2) {
+                                e = e2;
+                                zl7Var.p(e, true);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
                                 }
-                                queryFinalized.dispose();
-                                queryFinalized = wl7Var2.b.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = ?", Long.valueOf(e2));
-                                while (queryFinalized.next()) {
-                                    int intValue = queryFinalized.intValue(0);
-                                    if (!arrayList.contains(Integer.valueOf(intValue))) {
-                                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(1);
-                                        if (xa7.R1(e2, TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false)) == j) {
-                                            arrayList.add(Integer.valueOf(intValue));
-                                        }
-                                        byteBufferValue.reuse();
-                                    }
+                                i = 0;
+                                if (!z) {
                                 }
-                                queryFinalized.dispose();
-                                if (!arrayList.isEmpty()) {
-                                    wl7Var2.S0(0, 0, e2, arrayList, true);
-                                    wl7Var2.V1(e2, -e2, arrayList, null);
-                                    try {
-                                        el7 el7Var = new el7(wl7Var2, e2, arrayList, (byte) 9);
-                                        wl7Var2 = wl7Var2;
-                                        bm.f3(el7Var);
-                                    } catch (Exception e3) {
-                                        e = e3;
-                                        wl7Var2 = wl7Var2;
-                                        wl7Var2.p(e, true);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        return;
-                                    }
+                                sQLitePreparedStatement = zl7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, r5);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                zl7Var.x1(false);
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            sQLiteCursor2 = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
+                        }
+                        int i3 = !z ? i | 1 : i & (-2);
+                        sQLitePreparedStatement = zl7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindLong(2, j);
+                        sQLitePreparedStatement.step();
+                        sQLitePreparedStatement.dispose();
+                        zl7Var.x1(false);
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    default:
+                        try {
+                            sQLiteCursor = zl7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
+                            try {
+                                boolean next = sQLiteCursor.next();
+                                sQLiteCursor3 = sQLiteCursor;
+                                if (next) {
+                                    i2 = sQLiteCursor.intValue(0);
+                                    sQLiteCursor3 = sQLiteCursor;
                                 }
                             } catch (Exception e4) {
                                 e = e4;
-                                sQLiteCursor = queryFinalized;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
+                                zl7Var.p(e, true);
+                                sQLiteCursor3 = sQLiteCursor;
+                                break;
                             }
                         } catch (Exception e5) {
                             e = e5;
-                        } catch (Throwable th2) {
-                            th = th2;
+                            sQLiteCursor = null;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
                         }
-                    } catch (Throwable th3) {
-                        th = th3;
-                    }
-                } catch (Exception e6) {
-                    e = e6;
-                }
-                return;
-            case 2:
-                try {
-                    wl7Var.b.executeFast("DELETE FROM story_pushes WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e7) {
-                    wl7Var.p(e7, true);
-                    return;
-                }
-            case 3:
-                try {
-                    wl7Var.b.executeFast("DELETE FROM wallpapers2 WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e8) {
-                    wl7Var.p(e8, true);
-                    return;
-                }
-            case 4:
-                try {
-                    wl7Var.b.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e9) {
-                    wl7Var.p(e9, true);
-                    return;
-                }
-            case 5:
-                try {
-                    wl7Var.b.executeFast("DELETE FROM pending_tasks WHERE id = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e10) {
-                    wl7Var.p(e10, true);
-                    return;
-                }
-            case 6:
-                long j2 = this.c;
-                boolean z = true;
-                try {
-                    try {
-                        SQLiteCursor queryFinalized2 = wl7Var.b.queryFinalized("SELECT uid, data FROM channel_admins_v3 WHERE did = " + j2, new Object[0]);
                         try {
-                            ro6Var = new ro6();
-                            while (queryFinalized2.next()) {
-                                NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(1);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.ChannelParticipant TLdeserialize = TLRPC.ChannelParticipant.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                    byteBufferValue2.reuse();
-                                    if (TLdeserialize != null) {
-                                        ro6Var.k(queryFinalized2.longValue(0), TLdeserialize);
-                                    }
+                            try {
+                                sQLiteCursor3.dispose();
+                                int i4 = z ? i2 | 64 : i2 & (-65);
+                                sQLitePreparedStatement = zl7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i4);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e6) {
+                                zl7Var.p(e6, true);
+                                if (0 == 0) {
+                                    return;
                                 }
                             }
-                            queryFinalized2.dispose();
-                            messagesController = wl7Var.getMessagesController();
-                            messagesController.getClass();
-                        } catch (Exception e11) {
-                            e = e11;
-                            sQLiteCursor = queryFinalized2;
+                            sQLitePreparedStatement.dispose();
+                            return;
                         } catch (Throwable th4) {
-                            th = th4;
-                            sQLiteCursor = queryFinalized2;
+                            if (0 != 0) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th4;
                         }
-                    } catch (Exception e12) {
-                        e = e12;
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
                 }
-                try {
-                    bm.f3(new v71((Object) messagesController, j2, (Object) ro6Var, z, (byte) 5));
-                    return;
-                } catch (Exception e13) {
-                    e = e13;
-                    wl7Var.p(e, true);
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                        return;
-                    }
-                    return;
-                } catch (Throwable th6) {
-                    th = th6;
-                    if (sQLiteCursor != null) {
-                        sQLiteCursor.dispose();
-                    }
-                    throw th;
+            } catch (Throwable th5) {
+                if (0 != 0) {
+                    sQLitePreparedStatement.dispose();
                 }
-            default:
-                try {
-                    wl7Var.b.executeFast("DELETE FROM dialog_photos WHERE uid = " + j).stepThis().dispose();
-                    wl7Var.b.executeFast("DELETE FROM dialog_photos_count WHERE uid = " + j).stepThis().dispose();
-                    return;
-                } catch (Exception e14) {
-                    wl7Var.p(e14, true);
-                    return;
-                }
+                throw th5;
+            }
+        } catch (Throwable th6) {
+            th = th6;
         }
     }
 }

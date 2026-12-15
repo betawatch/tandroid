@@ -4,16 +4,16 @@ import android.text.TextUtils;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zy1 implements of9 {
+public final class zy1 implements rf9 {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public zy1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    @Override // of9
+    @Override // rf9
     public final void c(int i, View view) {
         if (view instanceof lq0) {
             String command = ((lq0) view).getCommand();
@@ -27,7 +27,7 @@ public final class zy1 implements of9 {
             }
             gw1 gw1Var = chatActivityEnterView.E3;
             if (gw1Var == null || !gw1Var.p5(view)) {
-                dk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new tx1(this, command, (byte) 1));
+                dk.X(chatActivityEnterView.R, chatActivityEnterView.F3, 1, new ux1(this, command, (byte) 1));
             }
         }
     }

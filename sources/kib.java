@@ -1,99 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class kib extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final jo d;
-    public final jo e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class kib extends xc6 {
+    public final /* synthetic */ mib u0;
 
-    public kib(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.filled_link);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, x2f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new vi2(bm.M(20.0f), bm.M(2.4f), -15033089));
-        addView(imageView2, x2f.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.d = joVar;
-        joVar.setTextColor(-15033089);
-        joVar.setTextSize(bm.M(14.21f));
-        joVar.setTypeface(bm.o());
-        joVar.setEllipsizeByGradient(true);
-        io drawable = joVar.getDrawable();
-        Point point = bm.q;
-        drawable.N = point.x;
-        addView(joVar, x2f.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        jo joVar2 = new jo(context, false, false, false);
-        this.e = joVar2;
-        joVar2.setTextColor(-8355712);
-        joVar2.setTextSize(bm.M(14.21f));
-        joVar2.setEllipsizeByGradient(true);
-        joVar2.getDrawable().N = point.x;
-        addView(joVar2, x2f.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = joVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        oh6 oh6Var = new oh6(bm.M(200.0f), joVar);
-        oh6Var.e = 0.8f;
-        oh6Var.a(vxb.p1(0.4f, textColor), vxb.p1(0.08f, textColor));
-        spannableString.setSpan(oh6Var, 0, spannableString.length(), 33);
-        int textColor2 = joVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        oh6 oh6Var2 = new oh6(bm.M(140.0f), joVar2);
-        oh6Var2.e = 0.8f;
-        oh6Var2.a(vxb.p1(0.4f, textColor2), vxb.p1(0.08f, textColor2));
-        spannableString2.setSpan(oh6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(R.drawable.input_clear);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(vxb.c0(436207615, 1, bm.M(18.0f)));
-        addView(imageView3, x2f.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kib(mib mibVar, Context context, float f) {
+        super(context, f);
+        this.u0 = mibVar;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth();
-        float h1 = bm.h1();
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, width, h1, paint);
-        canvas.drawRect(0.0f, getHeight() - bm.h1(), getWidth(), getHeight(), paint);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+    public final void invalidate() {
+        this.u0.d.invalidate();
+        super.invalidate();
     }
 }

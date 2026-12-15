@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class asf extends ekf {
-    public final /* synthetic */ otf n;
-
-    public asf(otf otfVar) {
-        this.n = otfVar;
+public final class asf {
+    public final boolean equals(Object obj) {
+        return obj == this || (obj instanceof asf);
     }
 
-    @Override // ekf
-    public final String a() {
-        nmf nmfVar = (nmf) this.n.a.get();
-        return nmfVar == null ? "Completer object has been garbage collected, future will fail soon" : go4.x("tag=[", String.valueOf(nmfVar.a), "]");
+    public final int hashCode() {
+        return -228219804;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=common, enableFirelog=true, firelogEventType=1}";
     }
 }

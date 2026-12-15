@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class jef implements cz7 {
-    public static final jef a = new jef();
+import android.content.Context;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class jef implements fdf {
+    public final x86 a;
+    public final xbf b;
+
+    public jef(Context context, xbf xbfVar) {
+        this.b = xbfVar;
+        c71 c71Var = c71.e;
+        pfc.b(context);
+        mfc c = pfc.a().c(c71Var);
+        if (c71.d.contains(new n64("json"))) {
+            new x86(new zdf(c, (byte) 0));
+        }
+        this.a = new x86(new zdf(c, (byte) 1));
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // fdf
+    public final void a(oy oyVar) {
+        this.b.getClass();
+        ((ofc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), mv8.b, null), new nfc((byte) 0));
     }
 }

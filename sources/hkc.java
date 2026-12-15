@@ -1,68 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.LinearLayout;
-import androidx.core.widget.NestedScrollView;
-import org.telegram.tgnet.TLObject;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class hkc extends NestedScrollView {
-    public boolean W;
-    public final /* synthetic */ ikc a0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hkc(ikc ikcVar, Context context) {
-        super(context);
-        this.a0 = ikcVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class hkc extends ikc {
+    @Override // ikc
+    public final boolean h() {
+        if (!super.h()) {
+            return false;
+        }
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            jkc.i(th);
+            return false;
+        }
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
-    
-        if (r8 < (bm.M(90.0f) + (r0 / 2))) goto L6;
-     */
-    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        LinearLayout linearLayout = this.a0.l1;
-        measureChildWithMargins(linearLayout, i, 0, i2, 0);
-        int measuredHeight = linearLayout.getMeasuredHeight();
-        int i3 = (size / 5) << 1;
-        if (measuredHeight - (size - i3) >= bm.M(90.0f)) {
+    @Override // ikc
+    public final boolean i() {
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
+            try {
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (jkc.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        jkc.i(th);
+                        return false;
+                    }
+                }
+            } catch (Throwable th2) {
+                jkc.i(th2);
+            }
         }
-        i3 = size - measuredHeight;
-        if (i3 < 0) {
-            i3 = 0;
-        }
-        if (getPaddingTop() != i3) {
-            this.W = true;
-            setPadding(0, i3, 0, 0);
-            this.W = false;
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        this.a0.z0();
-    }
-
-    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.W) {
-            return;
-        }
-        super.requestLayout();
+        return false;
     }
 }

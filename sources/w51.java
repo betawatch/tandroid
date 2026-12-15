@@ -17,9 +17,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class w51 extends mjc implements kv7 {
+public final class w51 extends tjc implements nv7 {
     public static de e;
 
     public static int e0(ArrayList arrayList) {
@@ -48,46 +48,46 @@ public final class w51 extends mjc implements kv7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r11v0, types: [org.telegram.ui.ActionBar.AlertDialog$Builder] */
-    public static void h0(Activity activity, int i, TL_account.TL_businessChatLink tL_businessChatLink, rxb rxbVar) {
+    public static void h0(Activity activity, int i, TL_account.TL_businessChatLink tL_businessChatLink, yxb yxbVar) {
         e Q = LaunchActivity.Q();
         Activity X = bm.X(activity);
         View currentFocus = X != null ? X.getCurrentFocus() : null;
         byte b = 1;
         byte b2 = 0;
-        boolean z = Q != null && (Q.getFragmentView() instanceof jwa) && ((jwa) Q.getFragmentView()).J() > bm.M(20.0f);
+        boolean z = Q != null && (Q.getFragmentView() instanceof mwa) && ((mwa) Q.getFragmentView()).J() > bm.M(20.0f);
         de[] deVarArr = new de[1];
-        ?? ieVar = z ? new ie(0, rxbVar, activity) : new AlertDialog$Builder(0, rxbVar, activity);
-        String M0 = fi6.M0(2131752674, null);
+        ?? ieVar = z ? new ie(0, yxbVar, activity) : new AlertDialog$Builder(0, yxbVar, activity);
+        String M0 = hi6.M0(2131752674, null);
         de deVar = ieVar.a;
         deVar.S = M0;
-        t51 t51Var = new t51(activity, rxbVar);
-        my6.d0(i).O(bm.G0(), true);
+        t51 t51Var = new t51(activity, yxbVar);
+        py6.d0(i).O(bm.G0(), true);
         t51Var.setInputType(49153);
         t51Var.setTextSize(1, 18.0f);
         t51Var.setText(tL_businessChatLink.title);
-        int i2 = vxb.d5;
-        xyb.X(t51Var, i2, rxbVar);
-        xyb.l(t51Var, 34, vxb.Gi, rxbVar);
-        xyb.l(t51Var, 30, vxb.He, null);
-        t51Var.setHintText(fi6.M0(2131752676, null));
+        int i2 = cyb.d5;
+        ezb.X(t51Var, i2, yxbVar);
+        ezb.l(t51Var, 34, cyb.Gi, yxbVar);
+        ezb.l(t51Var, 30, cyb.He, null);
+        t51Var.setHintText(hi6.M0(2131752676, null));
         t51Var.setSingleLine(true);
         t51Var.setFocusable(true);
-        xyb.F(t51Var, vxb.e6, vxb.f6, vxb.j7, rxbVar);
+        ezb.F(t51Var, cyb.e6, cyb.f6, cyb.j7, yxbVar);
         t51Var.setImeOptions(6);
         t51Var.setBackgroundDrawable(null);
         t51Var.setPadding(0, 0, bm.M(42.0f), 0);
         LinearLayout k = zu2.k(activity, 1);
         TextView textView = new TextView(activity);
-        xyb.X(textView, i2, rxbVar);
+        ezb.X(textView, i2, yxbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(fi6.M0(2131752675, null));
-        k.addView(textView, x2f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
-        k.addView(t51Var, x2f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        textView.setText(hi6.M0(2131752675, null));
+        k.addView(textView, h3f.k(24.0f, 5.0f, 24.0f, 12.0f, -1, -2));
+        k.addView(t51Var, h3f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         ieVar.n(k);
         deVar.a = bm.M(292.0f);
         t51Var.setOnEditorActionListener(new vf(t51Var, i, tL_businessChatLink, deVarArr, currentFocus, (byte) 1));
-        ieVar.j(fi6.M0(2131751313, null), new wf(t51Var, i, tL_businessChatLink, b));
-        ieVar.g(fi6.M0(2131752564, null), new ao0((byte) 14));
+        ieVar.j(hi6.M0(2131751313, null), new wf(t51Var, i, tL_businessChatLink, b));
+        ieVar.g(hi6.M0(2131752564, null), new ao0((byte) 14));
         if (z) {
             e = deVar;
             deVarArr[0] = deVar;
@@ -105,20 +105,20 @@ public final class w51 extends mjc implements kv7 {
         t51Var.setSelection(t51Var.getText().length());
     }
 
-    @Override // mjc
-    public final void a0(ArrayList arrayList, kjc kjcVar) {
-        owb owbVar = null;
-        String M0 = fi6.M0(2131752685, null);
-        String M02 = fi6.M0(2131752678, null);
-        zhc zhcVar = new zhc(2);
-        zhcVar.m = M0;
-        zhcVar.p = M02;
-        zhcVar.k = R.raw.biz_links;
-        arrayList.add(zhcVar);
-        kjcVar.V();
+    @Override // tjc
+    public final void a0(ArrayList arrayList, rjc rjcVar) {
+        vwb vwbVar = null;
+        String M0 = hi6.M0(2131752685, null);
+        String M02 = hi6.M0(2131752678, null);
+        gic gicVar = new gic(2);
+        gicVar.m = M0;
+        gicVar.p = M02;
+        gicVar.k = R.raw.biz_links;
+        arrayList.add(gicVar);
+        rjcVar.V();
         a61 d = a61.d(this.currentAccount);
-        if (d.b.size() < ij7.s1(d.a).n4.v2.f()) {
-            zhc c = zhc.c(1, R.drawable.menu_link_create, fi6.M0(2131752684, null));
+        if (d.b.size() < lj7.s1(d.a).n4.v2.f()) {
+            gic c = gic.c(1, R.drawable.menu_link_create, hi6.M0(2131752684, null));
             c.r = true;
             arrayList.add(c);
         }
@@ -131,15 +131,15 @@ public final class w51 extends mjc implements kv7 {
             i2++;
             v51 v51Var = new v51();
             v51Var.a = (TL_account.TL_businessChatLink) obj;
-            zhc zhcVar2 = new zhc(29);
-            zhcVar2.H = v51Var;
-            arrayList.add(zhcVar2);
+            gic gicVar2 = new gic(29);
+            gicVar2.H = v51Var;
+            arrayList.add(gicVar2);
         }
-        kjcVar.U();
-        TLRPC.User f = wkc.h(this.currentAccount).f();
-        String l = o40.l(new StringBuilder(), ij7.s1(this.currentAccount).P2, "/");
+        rjcVar.U();
+        TLRPC.User f = dlc.h(this.currentAccount).f();
+        String l = o40.l(new StringBuilder(), lj7.s1(this.currentAccount).P2, "/");
         ArrayList arrayList3 = new ArrayList(2);
-        String p = klc.p(f);
+        String p = rlc.p(f);
         if (p != null) {
             arrayList3.add(l.concat(p));
         }
@@ -153,7 +153,7 @@ public final class w51 extends mjc implements kv7 {
         if (arrayList3.isEmpty()) {
             return;
         }
-        String a0 = arrayList3.size() == 2 ? fi6.a0(null, null, 2131752679, arrayList3.get(0), arrayList3.get(1)) : fi6.a0(null, null, 2131752680, arrayList3.get(0));
+        String a0 = arrayList3.size() == 2 ? hi6.a0(null, null, 2131752679, arrayList3.get(0), arrayList3.get(1)) : hi6.a0(null, null, 2131752680, arrayList3.get(0));
         SpannableString spannableString = new SpannableString(a0);
         int size2 = arrayList3.size();
         while (i < size2) {
@@ -162,24 +162,24 @@ public final class w51 extends mjc implements kv7 {
             String str = (String) obj2;
             int indexOf = a0.indexOf(str);
             if (indexOf > -1) {
-                pj pjVar = new pj(o40.j("https://", str), owbVar);
+                pj pjVar = new pj(o40.j("https://", str), vwbVar);
                 pjVar.f = this;
                 spannableString.setSpan(pjVar, indexOf, str.length() + indexOf, 33);
             }
         }
-        arrayList.add(zhc.E(spannableString));
+        arrayList.add(gic.E(spannableString));
     }
 
-    @Override // mjc
+    @Override // tjc
     public final CharSequence b0() {
-        return fi6.M0(2131752685, null);
+        return hi6.M0(2131752685, null);
     }
 
-    @Override // mjc, org.telegram.ui.ActionBar.e
+    @Override // tjc, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
         setHasOwnBackground(true);
         super.createView(context);
-        this.simpleActionBar.setTitle(fi6.M0(2131752685, null));
+        this.simpleActionBar.setTitle(hi6.M0(2131752685, null));
         this.b.setBackground(null);
         this.a.y1();
         this.a.setSectionsDrawBackground(true);
@@ -187,17 +187,17 @@ public final class w51 extends mjc implements kv7 {
         return this.fragmentView;
     }
 
-    @Override // mjc
-    public final boolean d0(zhc zhcVar, View view) {
+    @Override // tjc
+    public final boolean d0(gic gicVar, View view) {
         final byte b = 0;
-        if (zhcVar.a == 29) {
-            Object obj = zhcVar.H;
+        if (gicVar.a == 29) {
+            Object obj = gicVar.H;
             if (obj instanceof v51) {
                 final TL_account.TL_businessChatLink tL_businessChatLink = ((v51) obj).a;
-                q06 K = q06.K(this, view);
-                K.b(R.drawable.msg_copy, fi6.M0(2131751726, null), new ct0(tL_businessChatLink, (byte) 13), false);
+                s06 K = s06.K(this, view);
+                K.b(R.drawable.msg_copy, hi6.M0(2131751726, null), new ct0(tL_businessChatLink, (byte) 13), false);
                 final byte b2 = 2;
-                K.b(R.drawable.msg_share, fi6.M0(2131748643, null), new Runnable(this) { // from class: q51
+                K.b(R.drawable.msg_share, hi6.M0(2131748643, null), new Runnable(this) { // from class: q51
                     public final /* synthetic */ w51 b;
 
                     {
@@ -215,16 +215,16 @@ public final class w51 extends mjc implements kv7 {
                                 break;
                             case 1:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w51Var.getResourceProvider(), w51Var.getParentActivity());
-                                String M0 = fi6.M0(2131752682, null);
+                                String M0 = hi6.M0(2131752682, null);
                                 de deVar = alertDialog$Builder.a;
                                 deVar.S = M0;
-                                deVar.U = fi6.M0(2131752683, null);
-                                alertDialog$Builder.j(fi6.M0(2131745963, null), new q11(w51Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                                deVar.U = hi6.M0(2131752683, null);
+                                alertDialog$Builder.j(hi6.M0(2131745963, null), new q11(w51Var, tL_businessChatLink2, (byte) 2));
+                                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
                                 w51Var.showDialog(deVar);
                                 TextView textView = (TextView) deVar.d(-1);
                                 if (textView != null) {
-                                    xyb.X(textView, vxb.k7, w51Var.getResourceProvider());
+                                    ezb.X(textView, cyb.k7, w51Var.getResourceProvider());
                                     break;
                                 }
                                 break;
@@ -238,7 +238,7 @@ public final class w51 extends mjc implements kv7 {
                         }
                     }
                 }, false);
-                K.b(R.drawable.msg_edit, fi6.M0(2131745920, null), new Runnable(this) { // from class: q51
+                K.b(R.drawable.msg_edit, hi6.M0(2131745920, null), new Runnable(this) { // from class: q51
                     public final /* synthetic */ w51 b;
 
                     {
@@ -256,16 +256,16 @@ public final class w51 extends mjc implements kv7 {
                                 break;
                             case 1:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w51Var.getResourceProvider(), w51Var.getParentActivity());
-                                String M0 = fi6.M0(2131752682, null);
+                                String M0 = hi6.M0(2131752682, null);
                                 de deVar = alertDialog$Builder.a;
                                 deVar.S = M0;
-                                deVar.U = fi6.M0(2131752683, null);
-                                alertDialog$Builder.j(fi6.M0(2131745963, null), new q11(w51Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                                deVar.U = hi6.M0(2131752683, null);
+                                alertDialog$Builder.j(hi6.M0(2131745963, null), new q11(w51Var, tL_businessChatLink2, (byte) 2));
+                                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
                                 w51Var.showDialog(deVar);
                                 TextView textView = (TextView) deVar.d(-1);
                                 if (textView != null) {
-                                    xyb.X(textView, vxb.k7, w51Var.getResourceProvider());
+                                    ezb.X(textView, cyb.k7, w51Var.getResourceProvider());
                                     break;
                                 }
                                 break;
@@ -280,7 +280,7 @@ public final class w51 extends mjc implements kv7 {
                     }
                 }, false);
                 final byte b3 = 1;
-                K.b(R.drawable.msg_delete, fi6.M0(2131751557, null), new Runnable(this) { // from class: q51
+                K.b(R.drawable.msg_delete, hi6.M0(2131751557, null), new Runnable(this) { // from class: q51
                     public final /* synthetic */ w51 b;
 
                     {
@@ -298,16 +298,16 @@ public final class w51 extends mjc implements kv7 {
                                 break;
                             case 1:
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, w51Var.getResourceProvider(), w51Var.getParentActivity());
-                                String M0 = fi6.M0(2131752682, null);
+                                String M0 = hi6.M0(2131752682, null);
                                 de deVar = alertDialog$Builder.a;
                                 deVar.S = M0;
-                                deVar.U = fi6.M0(2131752683, null);
-                                alertDialog$Builder.j(fi6.M0(2131745963, null), new q11(w51Var, tL_businessChatLink2, (byte) 2));
-                                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+                                deVar.U = hi6.M0(2131752683, null);
+                                alertDialog$Builder.j(hi6.M0(2131745963, null), new q11(w51Var, tL_businessChatLink2, (byte) 2));
+                                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
                                 w51Var.showDialog(deVar);
                                 TextView textView = (TextView) deVar.d(-1);
                                 if (textView != null) {
-                                    xyb.X(textView, vxb.k7, w51Var.getResourceProvider());
+                                    ezb.X(textView, cyb.k7, w51Var.getResourceProvider());
                                     break;
                                 }
                                 break;
@@ -329,24 +329,24 @@ public final class w51 extends mjc implements kv7 {
         return false;
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        kjc kjcVar;
-        if (i == ov7.L1 || i == ov7.m0) {
+        rjc rjcVar;
+        if (i == rv7.L1 || i == rv7.m0) {
             za zaVar = this.a;
-            if (zaVar == null || (kjcVar = zaVar.h3) == null) {
+            if (zaVar == null || (rjcVar = zaVar.h3) == null) {
                 return;
             }
-            kjcVar.O(true);
+            rjcVar.O(true);
             return;
         }
-        if (i != ov7.M1) {
-            if (i == ov7.N1) {
+        if (i != rv7.M1) {
+            if (i == rv7.N1) {
                 a61.d(this.currentAccount).a(this, ((TL_account.TL_businessChatLink) objArr[0]).link);
             }
         } else {
             TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) objArr[0];
-            Bundle j = a37.j(6, "chatMode");
+            Bundle j = d37.j(6, "chatMode");
             j.putString("business_link", tL_businessChatLink.link);
             presentFragment(new gw1(j));
         }
@@ -361,7 +361,7 @@ public final class w51 extends mjc implements kv7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -385,10 +385,10 @@ public final class w51 extends mjc implements kv7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ov7.L1);
-        getNotificationCenter().b(this, ov7.M1);
-        getNotificationCenter().b(this, ov7.N1);
-        getNotificationCenter().b(this, ov7.m0);
+        getNotificationCenter().b(this, rv7.L1);
+        getNotificationCenter().b(this, rv7.M1);
+        getNotificationCenter().b(this, rv7.N1);
+        getNotificationCenter().b(this, rv7.m0);
         a61 d = a61.d(this.currentAccount);
         if (d.d) {
             d.e(false, true);
@@ -401,10 +401,10 @@ public final class w51 extends mjc implements kv7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ov7.L1);
-        getNotificationCenter().n(this, ov7.M1);
-        getNotificationCenter().n(this, ov7.N1);
-        getNotificationCenter().n(this, ov7.m0);
+        getNotificationCenter().n(this, rv7.L1);
+        getNotificationCenter().n(this, rv7.M1);
+        getNotificationCenter().n(this, rv7.N1);
+        getNotificationCenter().n(this, rv7.m0);
         e41.e();
         super.onFragmentDestroy();
     }

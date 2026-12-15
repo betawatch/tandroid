@@ -1,35 +1,36 @@
 // default package
 
-import android.view.Surface;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class ez9 implements k0a {
-    public final fz9 a;
-    public final k0a b;
+public final /* synthetic */ class ez9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-    public ez9(fz9 fz9Var, k0a k0aVar) {
-        this.a = fz9Var;
-        this.b = k0aVar;
+    public /* synthetic */ ez9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
     }
 
-    @Override // k0a
-    public final void a(int i, int i2) {
-        if (this.a.W != i || this.a.X != i2) {
-            this.a.W = i;
-            this.a.X = i2;
-            bm.f3(new fv9(this, (byte) 7));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new ez9(iArr, runnable, b2));
+                break;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
         }
-        this.b.a(i, i2);
-    }
-
-    @Override // k0a
-    public final boolean b() {
-        return this.b.b();
-    }
-
-    @Override // k0a
-    public final Surface getSurface() {
-        return this.b.getSurface();
     }
 }

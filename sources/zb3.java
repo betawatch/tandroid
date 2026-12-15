@@ -6,31 +6,31 @@ import android.widget.FrameLayout;
 import java.util.Date;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class zb3 extends FrameLayout {
-    public final sva a;
+    public final vva a;
     public long b;
 
-    public zb3(Context context, rxb rxbVar) {
+    public zb3(Context context, yxb yxbVar) {
         super(context);
-        sva svaVar = new sva(context);
-        svaVar.setTextSize(16);
-        xyb.W(svaVar, vxb.d5, rxbVar);
-        svaVar.setGravity(fi6.a0 ? 5 : 3);
-        addView(svaVar);
-        sva svaVar2 = new sva(context);
-        this.a = svaVar2;
-        svaVar2.setTextSize(16);
-        xyb.W(svaVar2, vxb.F6, rxbVar);
-        svaVar2.setGravity(fi6.a0 ? 3 : 5);
-        addView(svaVar2);
-        svaVar.l(fi6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
-        boolean z = fi6.a0;
-        svaVar.setLayoutParams(x2f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
-        boolean z2 = fi6.a0;
-        svaVar2.setLayoutParams(x2f.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
-        xyb.h(vxb.b5, rxbVar, this);
+        vva vvaVar = new vva(context);
+        vvaVar.setTextSize(16);
+        ezb.W(vvaVar, cyb.d5, yxbVar);
+        vvaVar.setGravity(hi6.a0 ? 5 : 3);
+        addView(vvaVar);
+        vva vvaVar2 = new vva(context);
+        this.a = vvaVar2;
+        vvaVar2.setTextSize(16);
+        ezb.W(vvaVar2, cyb.F6, yxbVar);
+        vvaVar2.setGravity(hi6.a0 ? 3 : 5);
+        addView(vvaVar2);
+        vvaVar.l(hi6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
+        boolean z = hi6.a0;
+        vvaVar.setLayoutParams(h3f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
+        boolean z2 = hi6.a0;
+        vvaVar2.setLayoutParams(h3f.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
+        ezb.h(cyb.b5, yxbVar, this);
     }
 
     public long getSelectedTime() {
@@ -45,6 +45,6 @@ public final class zb3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(fi6.a0("formatDateAtTime", null, 2131742240, fi6.D0().p0().format(date), fi6.D0().o0().format(date)), false);
+        this.a.l(hi6.a0("formatDateAtTime", null, 2131742240, hi6.D0().p0().format(date), hi6.D0().o0().format(date)), false);
     }
 }

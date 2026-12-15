@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class uy implements hxa {
+public final class uy implements kxa {
     public final /* synthetic */ byte a = 2;
     public final long b;
     public final int c;
@@ -41,11 +41,11 @@ public final class uy implements hxa {
         switch (this.a) {
             case 0:
                 StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                sb.append(gmc.f0(this.c));
+                sb.append(nmc.f0(this.c));
                 sb.append(", size=");
                 sb.append(this.b);
                 sb.append(", minHeaderSize=");
-                return ms9.k(sb, this.d, "}");
+                return ps9.k(sb, this.d, "}");
             default:
                 return super.toString();
         }

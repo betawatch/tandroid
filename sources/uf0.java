@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class uf0 extends xg0 {
     @Override // xg0
@@ -60,14 +60,14 @@ public final class uf0 extends xg0 {
         if (b == 2) {
             this.g0 = true;
             this.w0 = 0.0f;
-            ycc yccVar = this.A0;
-            float f15 = yccVar.f;
+            fdc fdcVar = this.A0;
+            float f15 = fdcVar.f;
             f2 = 1.0f - f15;
-            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, yccVar.d, yccVar.e);
+            canvas2.scale((f15 * 2.0f) + 1.0f, 1.0f, fdcVar.d, fdcVar.e);
         } else if (b == 1) {
-            ycc yccVar2 = this.A0;
-            f2 = yccVar2.f;
-            canvas2.scale(f2, 1.0f, yccVar2.d, yccVar2.e);
+            fdc fdcVar2 = this.A0;
+            f2 = fdcVar2.f;
+            canvas2.scale(f2, 1.0f, fdcVar2.d, fdcVar2.e);
         } else {
             f = 1.0f;
             i = 0;
@@ -142,7 +142,7 @@ public final class uf0 extends xg0 {
                         paint2.setStrokeWidth(f17);
                         paint2.setAlpha(i16);
                         canvas2.drawLine(f25, f20, f25, getMeasuredHeight() - this.s, paint2);
-                        paint2.setAlpha(ov7.d4);
+                        paint2.setAlpha(rv7.d4);
                     }
                 } else {
                     i2 = i;

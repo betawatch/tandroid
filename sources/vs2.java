@@ -7,9 +7,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.window.OnBackInvokedDispatcher;
 import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vs2 implements s96 {
+public final class vs2 implements u96 {
     public static byte c = 0;
     public static Field d;
     public static Field e;
@@ -22,11 +22,11 @@ public final class vs2 implements s96 {
         this.b = at2Var;
     }
 
-    @Override // s96
-    public final void b(v96 v96Var, l96 l96Var) {
+    @Override // u96
+    public final void b(x96 x96Var, n96 n96Var) {
         switch (this.a) {
             case 0:
-                if (l96Var == l96.ON_STOP) {
+                if (n96Var == n96.ON_STOP) {
                     Window window = this.b.getWindow();
                     View peekDecorView = window != null ? window.peekDecorView() : null;
                     if (peekDecorView != null) {
@@ -37,7 +37,7 @@ public final class vs2 implements s96 {
                 }
                 return;
             case 1:
-                if (l96Var == l96.ON_DESTROY) {
+                if (n96Var == n96.ON_DESTROY) {
                     this.b.b.c = null;
                     if (!this.b.isChangingConfigurations()) {
                         this.b.f().a();
@@ -57,24 +57,24 @@ public final class vs2 implements s96 {
                         at2Var2.f = xs2Var.a;
                     }
                     if (at2Var2.f == null) {
-                        at2Var2.f = new src();
+                        at2Var2.f = new asc();
                     }
                 }
                 at2Var2.d.b(this);
                 return;
             case 3:
-                if (l96Var != l96.ON_CREATE || Build.VERSION.SDK_INT < 33) {
+                if (n96Var != n96.ON_CREATE || Build.VERSION.SDK_INT < 33) {
                     return;
                 }
-                a08 a08Var = this.b.n;
-                OnBackInvokedDispatcher a = ws2.a((at2) v96Var);
-                a08Var.getClass();
+                d08 d08Var = this.b.n;
+                OnBackInvokedDispatcher a = ws2.a((at2) x96Var);
+                d08Var.getClass();
                 a.getClass();
-                a08Var.e = a;
-                a08Var.b(a08Var.g);
+                d08Var.e = a;
+                d08Var.b(d08Var.g);
                 return;
             default:
-                if (l96Var == l96.ON_DESTROY) {
+                if (n96Var == n96.ON_DESTROY) {
                     if (c == 0) {
                         try {
                             c = (byte) 2;

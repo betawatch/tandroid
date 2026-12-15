@@ -2,14 +2,14 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzif {
-    private final u86 zza;
+    private final w86 zza;
 
     public zzif() {
         int i = zzby.zza;
-        this.zza = y2f.b(zzie.zza);
+        this.zza = i3f.b(zzie.zza);
     }
 
     public static final /* synthetic */ zzhm zza(zzif zzifVar) {
@@ -33,16 +33,16 @@ public final class zzif {
                 i = zzicVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        q8f.b(obj);
+                        a9f.b(obj);
                         return obj;
                     }
-                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    prb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                q8f.b(obj);
+                a9f.b(obj);
                 zzid zzidVar = new zzid(zzifVar, zzcyVar, zzyeVar, null);
                 zzicVar.zzc = 1;
-                Object b = lpe.b(zzidVar, zzicVar);
+                Object b = vpe.b(zzidVar, zzicVar);
                 m03 m03Var = m03.a;
                 return b == m03Var ? m03Var : b;
             }

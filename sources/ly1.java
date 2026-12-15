@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ly1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,15 +38,15 @@ public final class ly1 implements Runnable {
                 bm.g3(ly1Var, 100L);
                 return;
             case 1:
-                nq3 nq3Var = chatActivityEnterView.y6;
-                if (nq3Var == null || !nq3Var.d) {
+                pq3 pq3Var = chatActivityEnterView.y6;
+                if (pq3Var == null || !pq3Var.d) {
                     j = 0;
                 } else {
-                    long j3 = nq3Var.e;
+                    long j3 = pq3Var.e;
                     if (j3 == 0) {
                         j2 = 0;
                     } else {
-                        j2 = j3 + nq3Var.a + (nq3Var.C ? 180L : 0L);
+                        j2 = j3 + pq3Var.a + (pq3Var.C ? 180L : 0L);
                     }
                     j = j2 - SystemClock.uptimeMillis();
                 }
@@ -58,24 +58,24 @@ public final class ly1 implements Runnable {
                 chatActivityEnterView.A6 = false;
                 chatActivityEnterView.B6 = true;
                 chatActivityEnterView.D6 = SystemClock.uptimeMillis();
-                nq3 nq3Var2 = chatActivityEnterView.y6;
-                if (nq3Var2 != null) {
-                    nq3Var2.c();
+                pq3 pq3Var2 = chatActivityEnterView.y6;
+                if (pq3Var2 != null) {
+                    pq3Var2.c();
                 }
                 try {
                     chatActivityEnterView.D1();
                     return;
                 } finally {
                     chatActivityEnterView.B6 = false;
-                    bm.g3(new mx1(chatActivityEnterView, (byte) 26), 450L);
+                    bm.g3(new nx1(chatActivityEnterView, (byte) 26), 450L);
                 }
             case 2:
                 jy1 jy1Var = chatActivityEnterView.K0;
                 if (chatActivityEnterView.N2 || chatActivityEnterView.u3 || chatActivityEnterView.F0 == null || jy1Var == null) {
                     return;
                 }
-                xp3 xp3Var = chatActivityEnterView.j1;
-                if (xp3Var == null || !xp3Var.s()) {
+                zp3 zp3Var = chatActivityEnterView.j1;
+                if (zp3Var == null || !zp3Var.s()) {
                     if (chatActivityEnterView.F0.length() == 0) {
                         return;
                     }

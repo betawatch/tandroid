@@ -1,27 +1,35 @@
 // default package
 
-import android.media.VolumeProvider;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class kyc extends VolumeProvider {
-    public final /* synthetic */ m14 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class kyc extends AnimatorListenerAdapter {
+    public final /* synthetic */ yd2 a;
+    public final /* synthetic */ ba7 b;
+    public final /* synthetic */ lyc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kyc(m14 m14Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = m14Var;
+    public kyc(lyc lycVar, yd2 yd2Var, ba7 ba7Var) {
+        this.c = lycVar;
+        this.a = yd2Var;
+        this.b = ba7Var;
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        m14 m14Var = this.a;
-        ((t55) ((jp3) m14Var.f).d).a.post(new r55(m14Var, i, (byte) 1));
-    }
-
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        m14 m14Var = this.a;
-        ((t55) ((jp3) m14Var.f).d).a.post(new r55(m14Var, i, (byte) 0));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.setEnterTransitionInProgress(false);
+        ba7 ba7Var = this.b;
+        ArrayList arrayList = ba7Var.a;
+        lyc lycVar = this.c;
+        arrayList.remove(lycVar);
+        ba7Var.a();
+        ba7Var.c.invalidate();
+        ChatActivityEnterView.RecordCircle recordCircle = lycVar.g;
+        if (recordCircle != null) {
+            recordCircle.O = false;
+        }
     }
 }

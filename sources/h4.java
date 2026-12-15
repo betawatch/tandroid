@@ -3,29 +3,29 @@
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class h4 implements za4 {
+public final class h4 implements bb4 {
     public final g4 a = new g4(null, 0, "audio/ac4", (byte) 1);
-    public final p68 b = new p68(TLObject.FLAG_14);
+    public final s68 b = new s68(TLObject.FLAG_14);
     public boolean c;
 
-    @Override // za4
-    public final int b(ab4 ab4Var, e31 e31Var) {
-        p68 p68Var = this.b;
-        int read = ((yd3) ab4Var).read(p68Var.a, 0, TLObject.FLAG_14);
+    @Override // bb4
+    public final int b(cb4 cb4Var, e31 e31Var) {
+        s68 s68Var = this.b;
+        int read = ((yd3) cb4Var).read(s68Var.a, 0, TLObject.FLAG_14);
         if (read == -1) {
             return -1;
         }
-        p68Var.N(0);
-        p68Var.M(read);
+        s68Var.N(0);
+        s68Var.M(read);
         boolean z = this.c;
         g4 g4Var = this.a;
         if (!z) {
             g4Var.o = 0L;
             this.c = true;
         }
-        g4Var.b(p68Var);
+        g4Var.b(s68Var);
         return 0;
     }
 
@@ -33,24 +33,24 @@ public final class h4 implements za4 {
     
         return false;
      */
-    @Override // za4
+    @Override // bb4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(ab4 ab4Var) {
+    public final boolean c(cb4 cb4Var) {
         yd3 yd3Var;
         int i;
-        p68 p68Var = new p68(10);
+        s68 s68Var = new s68(10);
         int i2 = 0;
         while (true) {
-            yd3Var = (yd3) ab4Var;
-            yd3Var.f(p68Var.a, 0, 10, false);
-            p68Var.N(0);
-            if (p68Var.D() != 4801587) {
+            yd3Var = (yd3) cb4Var;
+            yd3Var.f(s68Var.a, 0, 10, false);
+            s68Var.N(0);
+            if (s68Var.D() != 4801587) {
                 break;
             }
-            p68Var.O(3);
-            int z = p68Var.z();
+            s68Var.O(3);
+            int z = s68Var.z();
             i2 += z + 10;
             yd3Var.a(z, false);
         }
@@ -60,9 +60,9 @@ public final class h4 implements za4 {
         int i4 = i2;
         while (true) {
             int i5 = 7;
-            yd3Var.f(p68Var.a, 0, 7, false);
-            p68Var.N(0);
-            int H = p68Var.H();
+            yd3Var.f(s68Var.a, 0, 7, false);
+            s68Var.N(0);
+            int H = s68Var.H();
             if (H != 44096 && H != 44097) {
                 yd3Var.f = 0;
                 i4++;
@@ -76,7 +76,7 @@ public final class h4 implements za4 {
                 if (i3 >= 4) {
                     return true;
                 }
-                byte[] bArr = p68Var.a;
+                byte[] bArr = s68Var.a;
                 if (bArr.length < 7) {
                     i = -1;
                 } else {
@@ -99,31 +99,31 @@ public final class h4 implements za4 {
         }
     }
 
-    @Override // za4
+    @Override // bb4
     public final void d(long j, long j2) {
         this.c = false;
         this.a.d();
     }
 
-    @Override // za4
+    @Override // bb4
     public final List e() {
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
-    @Override // za4
-    public final void f(bb4 bb4Var) {
-        this.a.h(bb4Var, new mgc(0, 1));
-        bb4Var.C();
-        bb4Var.w0(new zd0(-9223372036854775807L));
+    @Override // bb4
+    public final void f(db4 db4Var) {
+        this.a.h(db4Var, new tgc(0, 1));
+        db4Var.C();
+        db4Var.w0(new zd0(-9223372036854775807L));
     }
 
-    @Override // za4
-    public final za4 a() {
+    @Override // bb4
+    public final bb4 a() {
         return this;
     }
 
-    @Override // za4
+    @Override // bb4
     public final void release() {
     }
 }

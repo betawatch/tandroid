@@ -1,25 +1,27 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ic9 extends oo4 {
-    public final /* synthetic */ nc9 V;
+public final class ic9 extends dg9 {
+    public final /* synthetic */ qc9 g3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ic9(nc9 nc9Var, Context context, rxb rxbVar) {
-        super(context, rxbVar);
-        this.V = nc9Var;
+    public ic9(qc9 qc9Var, Context context, yxb yxbVar) {
+        super(context, yxbVar);
+        this.g3 = qc9Var;
     }
 
-    @Override // oo4
-    public final int getAdditionalHeight() {
-        s97 s97Var;
-        nc9 nc9Var = this.V;
-        if (nc9Var.I.isEmpty() || (s97Var = nc9Var.K) == null) {
-            return 0;
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        qc9 qc9Var = this.g3;
+        v97 v97Var = qc9Var.K;
+        if (v97Var != null) {
+            v97Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
         }
-        return bm.M(8.0f) + s97Var.getMeasuredHeight();
+        super.onMeasure(i, i2);
+        qc9Var.f();
     }
 }

@@ -1,82 +1,13 @@
 // default package
 
-import java.lang.ref.Reference;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.Semaphore;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mh9 implements Iterator {
+public final class mh9 implements Serializable {
     public int a;
-    public Object b;
-    public final /* synthetic */ nh9 c;
 
-    public mh9(nh9 nh9Var) {
-        this.c = nh9Var;
-        this.a = nh9Var.b.size();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Object obj;
-        int i;
-        synchronized (this.c.b) {
-            this.b = null;
-            while (true) {
-                obj = this.b;
-                if (obj != null || (i = this.a) <= 0) {
-                    break;
-                }
-                ArrayList arrayList = this.c.b;
-                int i2 = i - 1;
-                this.a = i2;
-                Reference reference = (Reference) arrayList.get(i2);
-                Object obj2 = reference.get();
-                if (obj2 != null && !this.c.c.contains(reference)) {
-                    this.b = obj2;
-                    obj = obj2;
-                    break;
-                }
-            }
-            if (obj == null) {
-                nh9 nh9Var = this.c;
-                if (nh9Var.a) {
-                    ArrayList arrayList2 = nh9Var.b;
-                    ArrayList arrayList3 = nh9Var.d;
-                    ArrayList arrayList4 = nh9Var.c;
-                    if (!nh9Var.e) {
-                        throw new IllegalStateException();
-                    }
-                    nh9Var.e = false;
-                    if (!arrayList4.isEmpty()) {
-                        arrayList2.removeAll(arrayList4);
-                        arrayList4.clear();
-                    }
-                    if (!arrayList3.isEmpty()) {
-                        arrayList2.addAll(arrayList3);
-                        arrayList3.clear();
-                    }
-                }
-            }
-        }
-        if (this.b != null) {
-            return true;
-        }
-        Semaphore semaphore = this.c.f;
-        if (semaphore != null) {
-            semaphore.release();
-        }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        if (obj != null) {
-            return obj;
-        }
-        e95.p();
-        return null;
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

@@ -1,104 +1,180 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.method.LinkMovementMethod;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ul5 extends mjc {
-    public boolean e;
+public final class ul5 extends FrameLayout {
+    public final fc4 a;
+    public final rl5 b;
+    public final TextView c;
+    public final fd6 d;
+    public final yxb e;
+    public final cd6 f;
+    public final Paint[] h;
+    public ValueAnimator n;
 
-    @Override // mjc
-    public final void a0(ArrayList arrayList, kjc kjcVar) {
-        ava avaVar = (ava) isd.h.a();
-        zua zuaVar = (zua) isd.i.a();
-        arrayList.add(zhc.v(fi6.M0(2131749061, null)));
-        zhc y = zhc.y(11, fi6.M0(2131749060, null));
-        y.N(avaVar == ava.b);
-        arrayList.add(y);
-        zhc y2 = zhc.y(10, fi6.M0(2131749059, null));
-        y2.N(avaVar == ava.a);
-        arrayList.add(y2);
-        arrayList.add(zhc.E(fi6.M0(2131749058, null)));
-        arrayList.add(zhc.v(fi6.M0(2131749054, null)));
-        zhc y3 = zhc.y(20, fi6.M0(2131749053, null));
-        y3.N(zuaVar == zua.a);
-        arrayList.add(y3);
-        zhc y4 = zhc.y(21, fi6.M0(2131749052, null));
-        y4.N(zuaVar == zua.b);
-        arrayList.add(y4);
-        arrayList.add(zhc.E(null));
-        arrayList.add(zhc.v(fi6.M0(2131749057, null)));
-        zhc i = zhc.i(30, fi6.M0(2131749056, null));
-        i.N(this.e);
-        arrayList.add(i);
-        arrayList.add(zhc.E(fi6.M0(2131749055, null)));
+    public ul5(Context context, yxb yxbVar) {
+        super(context);
+        this.e = yxbVar;
+        LinearLayout i = ps9.i(context, 1);
+        fc4 fc4Var = new fc4(context, 1, 0, (byte) 1);
+        this.a = fc4Var;
+        Bitmap createBitmap = Bitmap.createBitmap(50, 50, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        int i2 = cyb.vk;
+        canvas.drawColor(hp2.f(0.5f, cyb.u0(i2, yxbVar), cyb.u0(cyb.b5, yxbVar)));
+        fc4Var.setBackgroundBitmap(createBitmap);
+        ww4 ww4Var = fc4Var.b;
+        ww4Var.z = i2;
+        ww4Var.A = cyb.uk;
+        ww4Var.b();
+        i.addView(fc4Var, h3f.r(rv7.p2, rv7.p2, 1));
+        rl5 rl5Var = new rl5(this, context);
+        this.b = rl5Var;
+        this.h = new Paint[20];
+        a(0.0f);
+        y4b y4bVar = rl5Var.a;
+        y4bVar.q = false;
+        y4bVar.J = false;
+        y4bVar.K = true;
+        y4bVar.H = true;
+        y4bVar.l = new d32(this, (byte) 3);
+        y4bVar.c();
+        fc4Var.setStarParticlesView(rl5Var);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        ct8.w(textView, 1, 22.0f);
+        int i3 = cyb.A6;
+        ezb.X(textView, i3, yxbVar);
+        textView.setGravity(1);
+        i.addView(textView, h3f.t(-2, -2, 1, 24, -8, 24, 0));
+        cd6 cd6Var = new cd6(this);
+        this.f = cd6Var;
+        fd6 fd6Var = new fd6(context, cd6Var, yxbVar);
+        this.d = fd6Var;
+        fd6Var.setTextSize(1, 15.0f);
+        fd6Var.setGravity(17);
+        ezb.X(fd6Var, i3, yxbVar);
+        fd6Var.setMovementMethod(LinkMovementMethod.getInstance());
+        ezb.G(fd6Var, cyb.D6, yxbVar);
+        fd6Var.setImportantForAccessibility(2);
+        i.addView(fd6Var, h3f.d(-1, -2.0f, 17, 24.0f, 8.0f, 24.0f, 18.0f));
+        setClipChildren(false);
+        addView(rl5Var, h3f.e(-1, rv7.J3, 48));
+        addView(i);
+        setWillNotDraw(false);
     }
 
-    @Override // mjc
-    public final CharSequence b0() {
-        return fi6.M0(2131749051, null);
-    }
-
-    @Override // mjc
-    public final void c0(zhc zhcVar, View view) {
-        int i = zhcVar.d;
-        if (i == 10 || i == 11) {
-            isd.h.b(i == 10 ? ava.a : ava.b);
-            e0();
-        } else if (i == 20 || i == 21) {
-            isd.i.b(i == 21 ? zua.b : zua.a);
-            e0();
-        } else {
-            if (i != 30) {
+    public final void a(float f) {
+        int i = cyb.uk;
+        yxb yxbVar = this.e;
+        int u0 = cyb.u0(i, yxbVar);
+        int u02 = cyb.u0(cyb.vk, yxbVar);
+        int f2 = hp2.f(f, u0, -371690);
+        int f3 = hp2.f(f, u02, -14281);
+        int i2 = 0;
+        while (true) {
+            Paint[] paintArr = this.h;
+            if (i2 >= paintArr.length) {
                 return;
             }
-            this.e = !this.e;
-            this.simpleActionBar.getDoneButton().a(this.e, true);
+            paintArr[i2] = new Paint(1);
+            paintArr[i2].setColorFilter(new PorterDuffColorFilter(hp2.f(i2 / (paintArr.length - 1), f2, f3), PorterDuff.Mode.SRC_IN));
+            i2++;
         }
-        this.a.h3.O(true);
     }
 
-    @Override // mjc, org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.fragmentView = super.createView(context);
-        this.a.y1();
-        this.a.setSectionsDrawBackground(true);
-        e0();
-        return this.fragmentView;
-    }
-
-    @Override // mjc
-    public final boolean d0(zhc zhcVar, View view) {
-        return false;
-    }
-
-    public final void e0() {
-        yua yuaVar = this.simpleActionBar;
-        bva bvaVar = yuaVar.n;
-        if (bvaVar != null) {
-            yuaVar.removeView(bvaVar);
-            yuaVar.n = null;
-            yuaVar.r();
-            yuaVar.requestLayout();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        cd6 cd6Var = this.f;
+        if (cd6Var != null) {
+            canvas.save();
+            fd6 fd6Var = this.d;
+            canvas.translate(fd6Var.getLeft(), fd6Var.getTop());
+            if (cd6Var.g(canvas)) {
+                invalidate();
+            }
+            canvas.restore();
         }
-        this.simpleActionBar.C(1, fi6.M0(2131745586, null), null, null).a(this.e, false);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ag9 getListViewForSimpleGlass() {
-        return this.a;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        fc4 fc4Var = this.a;
+        rl5 rl5Var = this.b;
+        rl5Var.setTranslationY(((fc4Var.getMeasuredHeight() / 2.0f) + fc4Var.getTop()) - (rl5Var.getMeasuredHeight() / 2.0f));
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
+    public void setBoostViaGifsText(TLRPC.Chat chat) {
+        setOutlineProvider(new sl5());
+        setClipToOutline(true);
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) getLayoutParams();
+        marginLayoutParams.topMargin = -bm.M(6.0f);
+        setLayoutParams(marginLayoutParams);
+        int i = cyb.U6;
+        yxb yxbVar = this.e;
+        ezb.h(i, yxbVar, this);
+        this.c.setText(hi6.a0("BoostingBoostsViaGifts", null, 2131753549, new Object[0]));
+        String a0 = hi6.a0(null, null, bf2.V(chat) ? 2131753497 : 2131753492, new Object[0]);
+        fd6 fd6Var = this.d;
+        fd6Var.setText(a0);
+        ezb.X(fd6Var, cyb.l5, yxbVar);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setPaused(boolean z) {
+        this.a.setPaused(z);
+        this.b.setPaused(z);
+    }
+
+    public void setStars(final boolean z) {
+        ValueAnimator valueAnimator = this.n;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        fc4 fc4Var = this.a;
+        final float f = fc4Var.b.l;
+        final float f2 = z ? 1.0f : 0.0f;
+        this.n = ValueAnimator.ofFloat(0.0f, 1.0f);
+        final float[] fArr = {0.0f};
+        bm.r(fc4Var.f0);
+        fc4Var.a();
+        fc4Var.l();
+        this.n.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: pl5
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                ul5 ul5Var = ul5.this;
+                float[] fArr2 = fArr;
+                float f3 = f;
+                float f4 = f2;
+                boolean z2 = z;
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                float f5 = floatValue - fArr2[0];
+                fArr2[0] = floatValue;
+                ul5Var.a.b.l = bm.U1(f3, f4, floatValue);
+                ww4 ww4Var = ul5Var.a.b;
+                ww4Var.f = (f5 * 360.0f * (z2 ? 1 : -1)) + ww4Var.f;
+                ul5Var.a.b.b();
+                ul5Var.a(ul5Var.a.b.l);
+            }
+        });
+        this.n.addListener(new tl5(this, fArr, f, f2, z));
+        this.n.setDuration(680L);
+        this.n.setInterpolator(f73.h);
+        this.n.start();
     }
 }

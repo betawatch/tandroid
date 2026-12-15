@@ -4,9 +4,9 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pm1 implements qmc {
+public final /* synthetic */ class pm1 implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gw1 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class pm1 implements qmc {
         this.b = gw1Var;
     }
 
-    @Override // qmc
+    @Override // xmc
     public final void a(Object obj) {
         byte b = this.a;
         gw1 gw1Var = this.b;
@@ -32,7 +32,7 @@ public final /* synthetic */ class pm1 implements qmc {
                 break;
             case 2:
             case 9:
-                gw1Var.ec((md7) obj);
+                gw1Var.ec((pd7) obj);
                 break;
             case 3:
                 TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
@@ -93,7 +93,7 @@ public final /* synthetic */ class pm1 implements qmc {
                     int l72 = gw1Var.l7();
                     if (yd2Var.f7 != l72) {
                         yd2Var.f7 = l72;
-                        yd2Var.h4();
+                        yd2Var.i4();
                         yd2Var.invalidate();
                         break;
                     }
@@ -101,9 +101,9 @@ public final /* synthetic */ class pm1 implements qmc {
                 break;
             case 6:
                 Long l = (Long) obj;
-                kbc kbcVar = gw1Var.g2;
-                if (kbcVar != null) {
-                    kbcVar.k(l.longValue(), true);
+                rbc rbcVar = gw1Var.g2;
+                if (rbcVar != null) {
+                    rbcVar.k(l.longValue(), true);
                     break;
                 }
                 break;
@@ -111,10 +111,10 @@ public final /* synthetic */ class pm1 implements qmc {
                 gw1Var.f0.c.add(((t7) obj).getIconView());
                 break;
             case 8:
-                md7 md7Var = (md7) obj;
+                pd7 pd7Var = (pd7) obj;
                 gw1 gw1Var2 = this.b;
-                gw1Var2.y5 = md7Var;
-                gw1Var2.H5.k.suggested_post = md7Var.c();
+                gw1Var2.y5 = pd7Var;
+                gw1Var2.H5.k.suggested_post = pd7Var.c();
                 gw1Var2.Zb(true, null, gw1Var2.H5, null, null, true, 0, null, false, 0L, null, true);
                 break;
             default:

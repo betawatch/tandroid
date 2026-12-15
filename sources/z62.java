@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class z62 extends rte {
+public final class z62 extends bue {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -17,7 +17,7 @@ public final class z62 extends rte {
         this.c = objArr2;
     }
 
-    @Override // rte
+    @Override // bue
     public final boolean a(int i, int i2) {
         byte b = this.a;
         Object obj = this.b;
@@ -42,7 +42,7 @@ public final class z62 extends rte {
         }
     }
 
-    @Override // rte
+    @Override // bue
     public final boolean b(int i, int i2) {
         TLRPC.TL_contact tL_contact;
         String str;
@@ -53,8 +53,8 @@ public final class z62 extends rte {
             case 0:
                 Object obj3 = ((Object[]) obj2)[i];
                 Object obj4 = ((Object[]) obj)[i2];
-                if ((obj3 instanceof ix4) && (obj4 instanceof ix4)) {
-                    return ((ix4) obj3).d((ix4) obj4);
+                if ((obj3 instanceof kx4) && (obj4 instanceof kx4)) {
+                    return ((kx4) obj3).d((kx4) obj4);
                 }
                 if (obj3 != obj4) {
                     return (obj3 instanceof Integer) && obj3.equals(obj4);
@@ -96,26 +96,26 @@ public final class z62 extends rte {
                 }
                 return false;
             case 2:
-                return ((Integer) ((ArrayList) obj2).get(i)).equals(((w34) obj).n.get(i2));
+                return ((Integer) ((ArrayList) obj2).get(i)).equals(((y34) obj).n.get(i2));
             case 3:
-                return ((Long) ((ArrayList) obj2).get(i)).longValue() == ((s05) ((w05) obj).j1.get(i2)).a;
+                return ((Long) ((ArrayList) obj2).get(i)).longValue() == ((u05) ((y05) obj).j1.get(i2)).a;
             case 4:
-                ai5 ai5Var = (ai5) obj;
+                ci5 ci5Var = (ci5) obj;
                 ArrayList arrayList = (ArrayList) obj2;
-                if (i >= arrayList.size() || i2 >= ai5Var.e.size()) {
+                if (i >= arrayList.size() || i2 >= ci5Var.e.size()) {
                     return false;
                 }
-                return ((af2) arrayList.get(i)).equals(ai5Var.e.get(i2));
+                return ((af2) arrayList.get(i)).equals(ci5Var.e.get(i2));
             case 5:
-                return Objects.equals(((ArrayList) obj2).get(i), ((vf9) obj).n.get(i2));
+                return Objects.equals(((ArrayList) obj2).get(i), ((yf9) obj).n.get(i2));
             case 6:
-                return ((Long) ((ArrayList) obj2).get(i)).equals(((jaa) obj).w0.get(i2));
+                return ((Long) ((ArrayList) obj2).get(i)).equals(((maa) obj).w0.get(i2));
             default:
-                return ((hac) ((ArrayList) obj2).get(i)).a() == ((hac) ((gac) obj).c.get(i2)).a();
+                return ((oac) ((ArrayList) obj2).get(i)).a() == ((oac) ((nac) obj).c.get(i2)).a();
         }
     }
 
-    @Override // rte
+    @Override // bue
     public final int c() {
         byte b = this.a;
         Object obj = this.c;
@@ -125,21 +125,21 @@ public final class z62 extends rte {
             case 1:
                 return ((ArrayList) this.b).size();
             case 2:
-                return ((w34) obj).n.size();
+                return ((y34) obj).n.size();
             case 3:
-                return ((w05) obj).j1.size();
+                return ((y05) obj).j1.size();
             case 4:
-                return ((ai5) obj).e.size();
+                return ((ci5) obj).e.size();
             case 5:
-                return ((vf9) obj).n.size();
+                return ((yf9) obj).n.size();
             case 6:
-                return ((jaa) obj).w0.size();
+                return ((maa) obj).w0.size();
             default:
-                return ((gac) obj).c.size();
+                return ((nac) obj).c.size();
         }
     }
 
-    @Override // rte
+    @Override // bue
     public final int d() {
         byte b = this.a;
         Object obj = this.b;

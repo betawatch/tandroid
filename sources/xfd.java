@@ -1,48 +1,20 @@
 // default package
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
+import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class xfd {
-    public final String a;
+public final class xfd implements ym4 {
+    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final sed a;
 
-    public xfd(String str) {
-        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
-    }
-
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
-            try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = go4.q(str2, " [", TextUtils.join(", ", objArr), "]");
-            }
-        }
-        return go4.x(str, " : ", str2);
-    }
-
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
-        }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+    public xfd(Context context, sed sedVar, b53 b53Var, qfd qfdVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = sedVar;
+        mpb mpbVar = new mpb();
+        mf3 mf3Var = as3.a;
+        xoe.c(mpbVar, sp6.a);
     }
 }

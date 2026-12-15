@@ -5,87 +5,87 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class t81 extends nsc {
+public final class t81 extends vsc {
     public o8 a;
     public final /* synthetic */ Context b;
-    public final /* synthetic */ j45 c;
+    public final /* synthetic */ l45 c;
     public final /* synthetic */ e d;
-    public final /* synthetic */ eua e;
+    public final /* synthetic */ hua e;
     public final /* synthetic */ j91 f;
 
-    public t81(j91 j91Var, Context context, j45 j45Var, e eVar, eua euaVar) {
+    public t81(j91 j91Var, Context context, l45 l45Var, e eVar, hua huaVar) {
         this.f = j91Var;
         this.b = context;
-        this.c = j45Var;
+        this.c = l45Var;
         this.d = eVar;
-        this.e = euaVar;
+        this.e = huaVar;
     }
 
-    @Override // nsc
+    @Override // vsc
     public final void b(View view, int i, int i2) {
         j91 j91Var = this.f;
-        ag9 a = j91Var.a(view);
+        dg9 a = j91Var.a(view);
         ArrayList arrayList = j91Var.f;
         a.setAdapter(((h91) arrayList.get(i)).c);
         if (((h91) arrayList.get(i)).b == 1 || ((h91) arrayList.get(i)).b == 4) {
             view.getContext();
-            a.setLayoutManager(new yb5(3));
+            a.setLayoutManager(new ac5(3));
         } else {
             view.getContext();
-            a.setLayoutManager(new lb6());
+            a.setLayoutManager(new nb6());
         }
         a.setTag(Integer.valueOf(((h91) arrayList.get(i)).b));
         view.setTag(Integer.valueOf(((h91) arrayList.get(i)).b));
         if (this.e != null) {
-            ((dg9) j91Var.n).L(view);
+            ((gg9) j91Var.n).L(view);
         }
     }
 
-    @Override // nsc
+    @Override // vsc
     public final View d(int i) {
         Context context = this.b;
-        ag9 ag9Var = new ag9(context, null);
-        j45 j45Var = this.c;
-        if (j45Var != null) {
-            j45Var.b(ag9Var);
+        dg9 dg9Var = new dg9(context, null);
+        l45 l45Var = this.c;
+        if (l45Var != null) {
+            l45Var.b(dg9Var);
         }
-        ve3 ve3Var = (ve3) ag9Var.getItemAnimator();
+        ve3 ve3Var = (ve3) dg9Var.getItemAnimator();
         ve3Var.C = false;
         ve3Var.m = false;
-        ag9Var.setClipToPadding(false);
-        if (i != 1 && i != 4 && j45Var != null) {
-            ag9Var.setSections(false);
+        dg9Var.setClipToPadding(false);
+        if (i != 1 && i != 4 && l45Var != null) {
+            dg9Var.setSections(false);
         }
-        ag9Var.setCaptureSectionsDecoratorAllowed(true);
+        dg9Var.setCaptureSectionsDecoratorAllowed(true);
         j91 j91Var = this.f;
         if (i == 1) {
-            ag9Var.setPadding(bm.M(2.0f), 0, 0, j91Var.w);
+            dg9Var.setPadding(bm.M(2.0f), 0, 0, j91Var.w);
         } else {
-            ag9Var.setPadding(0, 0, 0, j91Var.w);
+            dg9Var.setPadding(0, 0, 0, j91Var.w);
         }
-        ag9Var.setOnItemClickListener(new s81(this, ag9Var));
-        ag9Var.setOnItemLongClickListener(new cf((Object) this, (Object) ag9Var, (Object) this.d, (byte) 9));
-        return this.e == null ? ag9Var : new i91(ag9Var, context);
+        dg9Var.setOnItemClickListener(new s81(this, dg9Var));
+        dg9Var.setOnItemLongClickListener(new cf((Object) this, (Object) dg9Var, (Object) this.d, (byte) 9));
+        return this.e == null ? dg9Var : new i91(dg9Var, context);
     }
 
-    @Override // nsc
+    @Override // vsc
     public final int e() {
         return this.f.f.size();
     }
 
-    @Override // nsc
+    @Override // vsc
     public final int f(int i) {
         return ((h91) this.f.f.get(i)).b;
     }
 
-    @Override // nsc
+    @Override // vsc
     public final CharSequence g(int i) {
         return ((h91) this.f.f.get(i)).a;
     }
 
-    @Override // nsc
+    @Override // vsc
     public final int h(int i) {
         return ((h91) this.f.f.get(i)).b;
     }

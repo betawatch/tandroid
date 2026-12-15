@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sh implements View.OnClickListener {
     public final /* synthetic */ byte a = 1;
@@ -21,15 +21,15 @@ public final /* synthetic */ class sh implements View.OnClickListener {
     public final /* synthetic */ Object n;
     public final /* synthetic */ Object r;
 
-    public /* synthetic */ sh(FrameLayout frameLayout, rxb rxbVar, vy0 vy0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, yf7 yf7Var) {
+    public /* synthetic */ sh(FrameLayout frameLayout, yxb yxbVar, vy0 vy0Var, FrameLayout frameLayout2, int[] iArr, String[] strArr, int[] iArr2, bg7 bg7Var) {
         this.c = frameLayout;
-        this.d = rxbVar;
+        this.d = yxbVar;
         this.e = vy0Var;
         this.f = frameLayout2;
         this.b = iArr;
         this.h = strArr;
         this.n = iArr2;
-        this.r = yf7Var;
+        this.r = bg7Var;
     }
 
     @Override // android.view.View.OnClickListener
@@ -45,65 +45,65 @@ public final /* synthetic */ class sh implements View.OnClickListener {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                uu3 uu3Var = (uu3) obj2;
-                rjd rjdVar = (rjd) obj;
+                wu3 wu3Var = (wu3) obj2;
+                akd akdVar = (akd) obj;
                 ((boolean[]) obj5)[0] = false;
-                int c = (int) (dk.c(null, (ly7) obj4, (ly7) callback, (ly7) viewGroup, (ly7) obj3) / 1000);
+                int c = (int) (dk.c(null, (oy7) obj4, (oy7) callback, (oy7) viewGroup, (oy7) obj3) / 1000);
                 int i = iArr[0];
-                vw3 vw3Var = (vw3) uu3Var.c;
-                int i2 = uu3Var.a;
-                int i3 = uu3Var.b;
-                Editable text = vw3Var.getText();
-                owb owbVar = new owb();
-                owbVar.a |= 128;
-                owbVar.b = i2;
-                owbVar.c = i3;
+                xw3 xw3Var = (xw3) wu3Var.c;
+                int i2 = wu3Var.a;
+                int i3 = wu3Var.b;
+                Editable text = xw3Var.getText();
+                vwb vwbVar = new vwb();
+                vwbVar.a |= 128;
+                vwbVar.b = i2;
+                vwbVar.c = i3;
                 TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = new TLRPC.TL_messageEntityFormattedDate();
                 tL_messageEntityFormattedDate.date = c;
                 tL_messageEntityFormattedDate.flags = i;
                 tL_messageEntityFormattedDate.applyFlags();
                 try {
-                    text.setSpan(new is4(text.subSequence(i2, i3).toString(), owbVar, tL_messageEntityFormattedDate), i2, i3, 33);
+                    text.setSpan(new ks4(text.subSequence(i2, i3).toString(), vwbVar, tL_messageEntityFormattedDate), i2, i3, 33);
                 } catch (Exception unused) {
                 }
-                tw3 tw3Var = vw3Var.U1;
-                if (tw3Var != null) {
-                    tw3Var.e();
+                vw3 vw3Var = xw3Var.U1;
+                if (vw3Var != null) {
+                    vw3Var.e();
                 }
-                ((vy0) rjdVar.a).w0.run();
+                ((vy0) akdVar.a).w0.run();
                 break;
             default:
                 FrameLayout frameLayout = (FrameLayout) obj5;
-                rxb rxbVar = (rxb) obj4;
+                yxb yxbVar = (yxb) obj4;
                 vy0 vy0Var = (vy0) callback;
                 FrameLayout frameLayout2 = (FrameLayout) viewGroup;
                 String[] strArr = (String[]) obj3;
                 int[] iArr2 = (int[]) obj2;
-                yf7 yf7Var = (yf7) obj;
+                bg7 bg7Var = (bg7) obj;
                 byte b2 = 2;
-                if (wkc.h(wkc.t0).p()) {
-                    q06 I = q06.I(vy0Var.c, rxbVar, frameLayout2);
+                if (dlc.h(dlc.t0).p()) {
+                    s06 I = s06.I(vy0Var.c, yxbVar, frameLayout2);
                     for (int i4 = 0; i4 < iArr.length; i4++) {
-                        I.b(0, strArr[i4], new ml7(iArr2, iArr[i4], yf7Var, b2), false);
+                        I.b(0, strArr[i4], new pl7(iArr2, iArr[i4], bg7Var, b2), false);
                     }
                     I.i = (byte) 1;
                     I.c0();
                     break;
                 } else {
-                    new m41(frameLayout, rxbVar).Q(R.raw.star_premium_2, 36, bm.Q2(fi6.M0(2131748215, null), -1, 2, new vc((byte) 1), null)).j();
+                    new m41(frameLayout, yxbVar).Q(R.raw.star_premium_2, 36, bm.Q2(hi6.M0(2131748215, null), -1, 2, new vc((byte) 1), null)).j();
                     break;
                 }
         }
     }
 
-    public /* synthetic */ sh(boolean[] zArr, ly7 ly7Var, ly7 ly7Var2, ly7 ly7Var3, ly7 ly7Var4, uu3 uu3Var, int[] iArr, rjd rjdVar) {
+    public /* synthetic */ sh(boolean[] zArr, oy7 oy7Var, oy7 oy7Var2, oy7 oy7Var3, oy7 oy7Var4, wu3 wu3Var, int[] iArr, akd akdVar) {
         this.c = zArr;
-        this.d = ly7Var;
-        this.e = ly7Var2;
-        this.f = ly7Var3;
-        this.h = ly7Var4;
-        this.n = uu3Var;
+        this.d = oy7Var;
+        this.e = oy7Var2;
+        this.f = oy7Var3;
+        this.h = oy7Var4;
+        this.n = wu3Var;
         this.b = iArr;
-        this.r = rjdVar;
+        this.r = akdVar;
     }
 }

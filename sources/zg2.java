@@ -10,9 +10,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zg2 implements jmc {
+public final /* synthetic */ class zg2 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
@@ -26,7 +26,7 @@ public final /* synthetic */ class zg2 implements jmc {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:66:0x01b3  */
-    @Override // jmc
+    @Override // qmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,16 +52,16 @@ public final /* synthetic */ class zg2 implements jmc {
                     ArrayList arrayList2 = new ArrayList(tL_themes.themes.size());
                     for (int i = 0; i < tL_themes.themes.size(); i++) {
                         TLRPC.TL_theme tL_theme = tL_themes.themes.get(i);
-                        oy3.k(tL_theme.emoticon);
+                        qy3.k(tL_theme.emoticon);
                         SerializedData serializedData = new SerializedData(tL_theme.getObjectSize());
                         tL_theme.serializeToStream(serializedData);
                         edit.putString("theme_" + i, Utilities.f(serializedData.toByteArray()));
-                        c24 c24Var = new c24(hh2Var.currentAccount, tL_theme);
-                        c24Var.p(0, null);
-                        c24Var.p(1, null);
-                        c24Var.n(0, null);
-                        c24Var.n(1, null);
-                        arrayList2.add(c24Var);
+                        e24 e24Var = new e24(hh2Var.currentAccount, tL_theme);
+                        e24Var.p(0, null);
+                        e24Var.p(1, null);
+                        e24Var.n(0, null);
+                        e24Var.n(1, null);
+                        arrayList2.add(e24Var);
                     }
                     edit.apply();
                     arrayList = arrayList2;
@@ -81,7 +81,7 @@ public final /* synthetic */ class zg2 implements jmc {
                 break;
             case 1:
                 ji2 ji2Var = (ji2) this.c;
-                pub pubVar = (pub) this.d;
+                wub wubVar = (wub) this.d;
                 boolean z2 = this.b;
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
@@ -91,53 +91,53 @@ public final /* synthetic */ class zg2 implements jmc {
                 } else {
                     ji2Var.getClass();
                     if (tL_error2 != null) {
-                        pubVar.setChecked(z2);
+                        wubVar.setChecked(z2);
                         m41.b0(ji2Var).g0(tL_error2, false);
                         break;
                     }
                 }
                 break;
             default:
-                w89 w89Var = (w89) this.c;
+                z89 z89Var = (z89) this.c;
                 int[] iArr = (int[]) this.d;
                 boolean z3 = this.b;
                 TLRPC.TL_exportedNoPaidMessagesToken tL_exportedNoPaidMessagesToken = (TLRPC.TL_exportedNoPaidMessagesToken) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
-                g99 g99Var = w89Var.b;
-                if (w89Var.n == iArr[0] && !w89Var.F) {
-                    w89Var.n = 0;
+                j99 j99Var = z89Var.b;
+                if (z89Var.n == iArr[0] && !z89Var.F) {
+                    z89Var.n = 0;
                     if (tL_exportedNoPaidMessagesToken == null) {
                         String str = tL_error3 != null ? tL_error3.text : null;
-                        zf4.d("QrShare: exportNoPaidMessagesToken " + str);
-                        TLRPC.TL_exportedNoPaidMessagesToken tL_exportedNoPaidMessagesToken2 = w89Var.f;
+                        bg4.d("QrShare: exportNoPaidMessagesToken " + str);
+                        TLRPC.TL_exportedNoPaidMessagesToken tL_exportedNoPaidMessagesToken2 = z89Var.f;
                         if (tL_exportedNoPaidMessagesToken2 != null) {
                             if ((tL_exportedNoPaidMessagesToken2.expires != 0) == z3) {
                                 if (str != null) {
-                                    g99Var.getClass();
-                                    g99Var.d1(R.drawable.msg_warning, fi6.M0(2131751064, null), null);
+                                    j99Var.getClass();
+                                    j99Var.d1(R.drawable.msg_warning, hi6.M0(2131751064, null), null);
                                     break;
                                 }
                             }
                         }
-                        w89Var.d = (byte) 0;
-                        w89Var.f().edit().putBoolean("qrNoPaidPermanent", false).apply();
-                        if (g99Var.w0) {
-                            g99Var.U0(str != null ? fi6.M0(2131751064, null) : null);
+                        z89Var.d = (byte) 0;
+                        z89Var.f().edit().putBoolean("qrNoPaidPermanent", false).apply();
+                        if (j99Var.w0) {
+                            j99Var.U0(str != null ? hi6.M0(2131751064, null) : null);
                             break;
                         } else if (str != null) {
-                            g99Var.d1(R.drawable.msg_warning, fi6.M0(2131751064, null), null);
+                            j99Var.d1(R.drawable.msg_warning, hi6.M0(2131751064, null), null);
                             break;
                         }
                     } else {
-                        byte b = w89Var.d;
+                        byte b = z89Var.d;
                         if (b != 0) {
                             if (z3 == (b == 1)) {
                                 if (tL_exportedNoPaidMessagesToken.expires == 0) {
-                                    w89Var.f().edit().putString("qrNoPaidToken", tL_exportedNoPaidMessagesToken.token).putString("qrNoPaidUrl", tL_exportedNoPaidMessagesToken.url).apply();
+                                    z89Var.f().edit().putString("qrNoPaidToken", tL_exportedNoPaidMessagesToken.token).putString("qrNoPaidUrl", tL_exportedNoPaidMessagesToken.url).apply();
                                 }
-                                w89Var.f = tL_exportedNoPaidMessagesToken;
-                                w89Var.h = SystemClock.elapsedRealtime();
-                                g99Var.setFreeLink(w89Var.d(tL_exportedNoPaidMessagesToken));
+                                z89Var.f = tL_exportedNoPaidMessagesToken;
+                                z89Var.h = SystemClock.elapsedRealtime();
+                                j99Var.setFreeLink(z89Var.d(tL_exportedNoPaidMessagesToken));
                                 break;
                             }
                         }

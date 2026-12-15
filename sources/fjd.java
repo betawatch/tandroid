@@ -1,38 +1,47 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class fjd {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        fjd.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
+public final class fjd extends y55 {
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
             return null;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        return queryLocalInterface instanceof gid ? (gid) queryLocalInterface : new gid(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(ms9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
+    @Override // rh0
+    public final xb4[] f() {
+        return ttd.b;
     }
 
-    public static void c(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+    @Override // rh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

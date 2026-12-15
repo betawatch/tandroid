@@ -1,308 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.ComponentName;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
+import android.util.Log;
+import android.util.SparseArray;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum vkf implements axd {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(11),
-    n(12),
-    r(13),
-    s(14),
-    w(21),
-    x(22),
-    y(23),
-    E(24),
-    F(ov7.W1),
-    G(ov7.X1),
-    H(ov7.Y1),
-    I(ov7.Z1),
-    J(ov7.g2),
-    K(ov7.h2),
-    L(ov7.i2),
-    M(ov7.j2),
-    N(ov7.k2),
-    O(ov7.q2),
-    P(ov7.r2),
-    Q(ov7.t2),
-    R(ov7.s2),
-    S(ov7.A2),
-    T(ov7.B2),
-    U(ov7.C2),
-    V(ov7.D2),
-    W(ov7.E2),
-    X(ov7.P3),
-    Y(ov7.Q3),
-    Z(ov7.R3),
-    a0(ov7.S3),
-    b0(ov7.T3),
-    c0(ov7.U2),
-    d0(ov7.V2),
-    e0(ov7.W2),
-    f0(ov7.X2),
-    g0(ov7.h5),
-    h0(ov7.i5),
-    i0(ov7.j5),
-    j0(ov7.k5),
-    k0(ov7.l5),
-    l0(ov7.r5),
-    m0(ov7.s5),
-    n0(ov7.t5),
-    o0(ov7.u5),
-    p0(ov7.v5),
-    q0(ov7.B5),
-    r0(ov7.C5),
-    s0(ov7.D5),
-    t0(ov7.E5),
-    u0(ov7.L5),
-    v0(ov7.M5),
-    w0(ov7.N5),
-    x0(ov7.O5),
-    y0(ov7.V5),
-    z0(ov7.W5),
-    A0(ov7.X5),
-    B0(ov7.Y5),
-    C0(31),
-    D0(32),
-    E0(33),
-    F0(41),
-    G0(42),
-    H0(43),
-    I0(51),
-    J0(52),
-    K0(53),
-    L0(61),
-    M0(62),
-    N0(63),
-    O0(71),
-    P0(72),
-    Q0(73),
-    R0(81),
-    S0(82),
-    T0(83),
-    U0(91),
-    V0(92),
-    W0(93),
-    X0(ov7.v1),
-    Y0(ov7.w1),
-    Z0(ov7.x1),
-    a1(ov7.F1),
-    b1(ov7.G1),
-    c1(123),
-    d1(ov7.O1),
-    e1(ov7.P1),
-    f1(ov7.Q1),
-    g1(ov7.m1),
-    h1(ov7.n1),
-    i1(ov7.o1),
-    j1(ov7.p1),
-    k1(ov7.K2),
-    l1(ov7.L2),
-    m1(ov7.M2),
-    n1(ov7.N2),
-    o1(100),
-    p1(101),
-    q1(ov7.Z3),
-    r1(ov7.a4),
-    s1(ov7.i4),
-    t1(ov7.j4),
-    u1(ov7.d3),
-    v1(ov7.e3),
-    w1(ov7.f3),
-    x1(203),
-    y1(ov7.h3),
-    z1(ov7.i3),
-    A1(ov7.j3),
-    B1(ov7.k3),
-    C1(ov7.l3),
-    D1(ov7.m3),
-    E1(ov7.n3),
-    F1(ov7.o3),
-    G1(212),
-    H1(ov7.p3),
-    I1(ov7.q3),
-    J1(ov7.r3),
-    K1(ov7.s3),
-    L1(ov7.t3),
-    M1(ov7.u3),
-    N1(ov7.v3),
-    O1(ov7.w3),
-    P1(ov7.t4),
-    Q1(ov7.u4),
-    R1(ov7.v4),
-    S1(ov7.D4),
-    T1(ov7.N4),
-    U1(ov7.O4),
-    V1(ov7.P4),
-    W1(ov7.X4),
-    X1(ov7.Y4),
-    Y1(361),
-    Z1(371),
-    a2(381),
-    b2(391),
-    c2(401),
-    d2(402),
-    e2(403),
-    f2(404),
-    g2(405),
-    h2(411),
-    i2(412),
-    j2(413),
-    k2(414),
-    l2(415),
-    m2(421),
-    n2(422),
-    o2(423),
-    p2(424),
-    q2(441),
-    r2(461),
-    s2(462),
-    t2(463),
-    u2(464),
-    v2(431),
-    w2(432),
-    x2(442),
-    y2(443),
-    z2(471),
-    A2(472),
-    B2(473),
-    C2(474),
-    D2(475),
-    E2(451),
-    F2(452),
-    G2(453),
-    H2(454),
-    I2(481),
-    J2(482),
-    K2(483),
-    L2(484),
-    M2(491),
-    N2(492),
-    O2(501),
-    P2(502),
-    Q2(503),
-    R2(504),
-    S2(511),
-    T2(512),
-    U2(513),
-    V2(514),
-    W2(521),
-    X2(522),
-    Y2(523),
-    Z2(524),
-    a3(531),
-    b3(532),
-    c3(533),
-    d3(534),
-    e3(541),
-    f3(542),
-    g3(543),
-    h3(544),
-    i3(551),
-    j3(552),
-    k3(553),
-    l3(554),
-    m3(561),
-    n3(562),
-    o3(563),
-    p3(564),
-    q3(571),
-    r3(572),
-    s3(573),
-    t3(574),
-    u3(581),
-    v3(582),
-    w3(583),
-    x3(584),
-    y3(591),
-    z3(592),
-    A3(593),
-    B3(594),
-    C3(601),
-    D3(602),
-    E3(603),
-    F3(604),
-    G3(605),
-    H3(611),
-    I3(612),
-    J3(613),
-    K3(614),
-    L3(621),
-    M3(622),
-    N3(623),
-    O3(624),
-    P3(631),
-    Q3(632),
-    R3(633),
-    S3(634),
-    T3(641),
-    U3(642),
-    V3(643),
-    W3(644),
-    X3(651),
-    Y3(652),
-    Z3(659),
-    a4(653),
-    b4(654),
-    c4(655),
-    d4(656),
-    e4(657),
-    f4(658),
-    g4(671),
-    h4(672),
-    i4(673),
-    j4(681),
-    k4(682),
-    l4(683),
-    m4(684),
-    n4(691),
-    o4(692),
-    p4(693),
-    q4(694),
-    r4(701),
-    s4(702),
-    t4(703),
-    u4(704),
-    v4(711),
-    w4(712),
-    x4(713),
-    y4(714),
-    z4(721),
-    A4(722),
-    B4(723),
-    C4(724),
-    D4(725),
-    E4(731),
-    F4(732),
-    G4(733),
-    H4(734),
-    I4(735),
-    J4(741),
-    K4(742),
-    L4(743),
-    M4(744),
-    N4(745),
-    O4(751),
-    P4(752),
-    Q4(753),
-    R4(754),
-    S4(761),
-    T4(762),
-    U4(763),
-    V4(764);
+public final /* synthetic */ class vkf implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    vkf(int i) {
-        this.a = i;
+    public /* synthetic */ vkf(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // axd
-    public final int zza() {
-        return this.a;
+    private final boolean a(Message message) {
+        int i = message.arg1;
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
+            sb.append("Received response to request: ");
+            sb.append(i);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        bnf bnfVar = (bnf) this.b;
+        synchronized (bnfVar) {
+            SparseArray sparseArray = bnfVar.e;
+            uqf uqfVar = (uqf) sparseArray.get(i);
+            if (uqfVar == null) {
+                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
+                sb2.append("Received response for unknown request: ");
+                sb2.append(i);
+                Log.w("MessengerIpcClient", sb2.toString());
+                return true;
+            }
+            sparseArray.remove(i);
+            bnfVar.d();
+            Bundle data = message.getData();
+            if (data.getBoolean("unsupported", false)) {
+                uqfVar.c(new e50("Not supported by GmsCore", null));
+                return true;
+            }
+            switch (uqfVar.e) {
+                case 0:
+                    if (data.getBoolean("ack", false)) {
+                        uqfVar.b(null);
+                        return true;
+                    }
+                    uqfVar.c(new e50("Invalid response to one way request", null));
+                    return true;
+                default:
+                    Bundle bundle = data.getBundle("data");
+                    if (bundle == null) {
+                        bundle = Bundle.EMPTY;
+                    }
+                    uqfVar.b(bundle);
+                    return true;
+            }
+        }
+    }
+
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                return a(message);
+            default:
+                int i = message.what;
+                if (i == 0) {
+                    zof zofVar = (zof) this.b;
+                    synchronized (zofVar.a) {
+                        nif nifVar = (nif) message.obj;
+                        xkf xkfVar = (xkf) zofVar.a.get(nifVar);
+                        if (xkfVar != null && xkfVar.a.isEmpty()) {
+                            if (xkfVar.c) {
+                                nif nifVar2 = xkfVar.e;
+                                zof zofVar2 = xkfVar.h;
+                                zofVar2.c.removeMessages(1, nifVar2);
+                                zofVar2.d.X(zofVar2.b, xkfVar);
+                                xkfVar.c = false;
+                                xkfVar.b = (byte) 2;
+                            }
+                            zofVar.a.remove(nifVar);
+                        }
+                    }
+                } else {
+                    if (i != 1) {
+                        return false;
+                    }
+                    zof zofVar3 = (zof) this.b;
+                    synchronized (zofVar3.a) {
+                        nif nifVar3 = (nif) message.obj;
+                        xkf xkfVar2 = (xkf) zofVar3.a.get(nifVar3);
+                        if (xkfVar2 != null && xkfVar2.b == 3) {
+                            String valueOf = String.valueOf(nifVar3);
+                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
+                            sb.append("Timeout waiting for ServiceConnection callback ");
+                            sb.append(valueOf);
+                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
+                            ComponentName componentName = xkfVar2.f;
+                            if (componentName == null) {
+                                nifVar3.getClass();
+                                componentName = null;
+                            }
+                            if (componentName == null) {
+                                String str = nifVar3.b;
+                                j7f.h(str);
+                                componentName = new ComponentName(str, "unknown");
+                            }
+                            xkfVar2.onServiceDisconnected(componentName);
+                        }
+                    }
+                }
+                return true;
+        }
     }
 }

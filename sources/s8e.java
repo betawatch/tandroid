@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.IInterface;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class s8e extends x43 {
-    public final wm7 b;
+public interface s8e extends IInterface {
+    boolean getBooleanFlagValue(String str, boolean z, int i);
 
-    public s8e(wm7 wm7Var) {
-        super((byte) 4);
-        this.b = wm7Var;
-    }
+    int getIntFlagValue(String str, int i, int i2);
 
-    @Override // x43
-    public final Object a(Object obj) {
-        ytf b = guf.b();
-        wm7 wm7Var = this.b;
-        return new b2f(wm7Var, (ynb) obj, b, new bza(wm7Var.b(), (byte) 27));
-    }
+    long getLongFlagValue(String str, long j, int i);
+
+    String getStringFlagValue(String str, String str2, int i);
+
+    void init(jr5 jr5Var);
 }

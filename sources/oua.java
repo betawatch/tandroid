@@ -1,19 +1,16 @@
 // default package
 
-import android.telephony.SubscriptionManager;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oua extends SubscriptionManager.OnSubscriptionsChangedListener {
-    public boolean a;
+public final class oua extends c4 {
+    public static final Parcelable.Creator<oua> CREATOR = new q37((byte) 19);
 
-    @Override // android.telephony.SubscriptionManager.OnSubscriptionsChangedListener
-    public final void onSubscriptionsChanged() {
-        if (this.a) {
-            this.a = false;
-        } else {
-            Utilities.d.b(new in6((byte) 29));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        m9f.s(parcel, m9f.r(parcel, 20293));
     }
 }

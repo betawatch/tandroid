@@ -3,13 +3,13 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class dw1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ un7 a;
+    public final /* synthetic */ xn7 a;
 
-    public dw1(un7 un7Var) {
-        this.a = un7Var;
+    public dw1(xn7 xn7Var) {
+        this.a = xn7Var;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener

@@ -1,24 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class by9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+import java.io.File;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public by9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class by9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
+
+    public by9(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

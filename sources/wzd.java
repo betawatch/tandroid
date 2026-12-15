@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class wzd implements cz7 {
-    public static final wzd a = new wzd();
+public final class wzd {
+    public static final wzd a;
+    public static final /* synthetic */ wzd[] b;
 
     static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)));
+        wzd wzdVar = new wzd("DEFAULT", 0);
+        a = wzdVar;
+        b = new wzd[]{wzdVar, new wzd("SIGNED", 1), new wzd("FIXED", 2)};
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static wzd[] values() {
+        return (wzd[]) b.clone();
     }
 }

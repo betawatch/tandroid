@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentValues;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzgy extends spb implements ew4 {
+final class zzgy extends zpb implements gw4 {
     final /* synthetic */ zzgz zza;
     final /* synthetic */ zzzm zzb;
 
@@ -21,9 +21,9 @@ final class zzgy extends spb implements ew4 {
         return new zzgy(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgy) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzgy) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     @Override // yg0
@@ -34,7 +34,7 @@ final class zzgy extends spb implements ew4 {
         zzgo zzgoVar4;
         zzgo zzgoVar5;
         zzgo zzgoVar6;
-        q8f.b(obj);
+        a9f.b(obj);
         zzzm zzzmVar = this.zzb;
         zzgz zzgzVar = this.zza;
         synchronized (zzgs.class) {
@@ -61,6 +61,6 @@ final class zzgy extends spb implements ew4 {
                 }
             }
         }
-        return fjc.a;
+        return mjc.a;
     }
 }

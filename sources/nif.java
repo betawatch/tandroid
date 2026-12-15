@@ -1,17 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class nif {
+    public final String a;
+    public final String b;
+    public final boolean c;
+
+    public nif(String str, String str2, boolean z) {
+        j7f.f(str);
+        this.a = str;
+        j7f.f(str2);
+        this.b = str2;
+        this.c = z;
+    }
+
     public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof nif);
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nif)) {
+            return false;
+        }
+        nif nifVar = (nif) obj;
+        return h6f.a(this.a, nifVar.a) && h6f.a(this.b, nifVar.b) && h6f.a(null, null) && this.c == nifVar.c;
     }
 
     public final int hashCode() {
-        return -1705342425;
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
     }
 
     public final String toString() {
-        return "MLKitLoggingOptions{libraryName=play-services-mlkit-image-labeling, enableFirelog=true, firelogEventType=1}";
+        String str = this.a;
+        if (str != null) {
+            return str;
+        }
+        j7f.h(null);
+        throw null;
     }
 }

@@ -1,173 +1,86 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public class ph4 extends yb5 {
-    public final SparseArray Q;
-    public int R;
-    public int S;
-    public int T;
-    public final int U;
-    public final ag9 V;
-    public boolean W;
-    public boolean X;
-
-    public ph4(int i, bf5 bf5Var) {
-        super(i, false);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = bf5Var;
-        this.U = 0;
-    }
-
-    public boolean A1() {
-        return true;
-    }
-
-    @Override // mg9
-    public final void P() {
-        this.Q.clear();
-        z1();
-    }
-
-    @Override // yb5, mg9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        super.U(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override // yb5, mg9
-    public final void V(RecyclerView recyclerView) {
-        this.Q.clear();
-        z1();
-        super.V(recyclerView);
-    }
-
-    @Override // yb5, mg9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        super.W(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override // yb5, mg9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        super.X(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override // mg9
-    public final void Y() {
-        z1();
-    }
-
-    @Override // yb5, mg9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        super.Z(recyclerView, i, i2, obj);
-        z1();
-    }
-
-    @Override // mg9
-    public final void c0(yj2 yj2Var, yg9 yg9Var, int i, int i2) {
-        int i3 = this.S;
-        this.T = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.S = size;
-        if (i3 != size) {
-            z1();
-        }
-        super.c0(yj2Var, yg9Var, i, i2);
-    }
-
-    @Override // lb6, mg9
-    public final boolean e() {
-        return this.X;
-    }
-
-    @Override // yb5
-    public final void v1(int i, View view, boolean z) {
-        if (this.V.I(view).b() == A() - 1) {
-            ((ViewGroup.MarginLayoutParams) ((ng9) view.getLayoutParams())).height = Math.max(this.R, 0);
-        }
-        super.v1(i, view, z);
-    }
-
-    public final void z1() {
-        ag9 ag9Var;
-        fg9 adapter;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ph4 extends lg4 {
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0032  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(Object obj, rz2 rz2Var) {
+        oh4 oh4Var;
         int i;
-        ag9 ag9Var2;
-        if (this.S <= 0 || !A1() || (adapter = (ag9Var = this.V).getAdapter()) == null) {
-            return;
-        }
-        int i2 = this.J;
-        boolean z = true;
-        int b = adapter.b() - 1;
-        yp ypVar = this.O;
-        boolean z2 = true;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            i = this.U;
-            if (i3 >= b) {
-                ag9Var2 = ag9Var;
-                break;
-            }
-            int i6 = ypVar.i(i3);
-            i4 += i6;
-            if (i6 == i2 || i4 > i2) {
-                z2 = z;
-                i4 = i6;
-            }
-            if (z2) {
-                int d = adapter.d(i3);
-                SparseArray sparseArray = this.Q;
-                bh9 bh9Var = (bh9) sparseArray.get(d, null);
-                if (bh9Var == null) {
-                    bh9Var = adapter.a(ag9Var, d);
-                    View view = bh9Var.a;
-                    sparseArray.put(d, bh9Var);
-                    if (view.getLayoutParams() == null) {
-                        view.setLayoutParams(n());
+        FileOutputStream fileOutputStream;
+        FileOutputStream fileOutputStream2;
+        if (rz2Var instanceof oh4) {
+            oh4Var = (oh4) rz2Var;
+            int i2 = oh4Var.e;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                oh4Var.e = i2 - TLObject.FLAG_31;
+                Object obj2 = oh4Var.c;
+                i = oh4Var.e;
+                mjc mjcVar = mjc.a;
+                if (i != 0) {
+                    a9f.b(obj2);
+                    if (this.c.get()) {
+                        prb.b("This scope has already been closed.");
+                        return null;
+                    }
+                    FileOutputStream fileOutputStream3 = new FileOutputStream(this.a);
+                    try {
+                        sha shaVar = this.b;
+                        tic ticVar = new tic(fileOutputStream3);
+                        oh4Var.a = fileOutputStream3;
+                        oh4Var.b = fileOutputStream3;
+                        oh4Var.e = 1;
+                        shaVar.h(obj, ticVar);
+                        m03 m03Var = m03.a;
+                        if (mjcVar == m03Var) {
+                            return m03Var;
+                        }
+                        fileOutputStream2 = fileOutputStream3;
+                        fileOutputStream = fileOutputStream2;
+                    } catch (Throwable th) {
+                        th = th;
+                        fileOutputStream = fileOutputStream3;
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    fileOutputStream2 = oh4Var.b;
+                    fileOutputStream = oh4Var.a;
+                    try {
+                        a9f.b(obj2);
+                    } catch (Throwable th2) {
+                        th = th2;
+                        try {
+                            throw th;
+                        } catch (Throwable th3) {
+                            i7e.a(fileOutputStream, th);
+                            throw th3;
+                        }
                     }
                 }
-                View view2 = bh9Var.a;
-                if (this.W) {
-                    adapter.t(bh9Var, i3);
-                }
-                ng9 ng9Var = (ng9) view2.getLayoutParams();
-                ag9Var2 = ag9Var;
-                view2.measure(mg9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) ng9Var).leftMargin + ((ViewGroup.MarginLayoutParams) ng9Var).rightMargin, ((ViewGroup.MarginLayoutParams) ng9Var).width), mg9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) ng9Var).topMargin + ((ViewGroup.MarginLayoutParams) ng9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) ng9Var).height));
-                i5 += view2.getMeasuredHeight();
-                if (i5 >= (this.S - i) - ag9Var2.getPaddingBottom()) {
-                    break;
-                } else {
-                    z2 = false;
-                }
-            } else {
-                ag9Var2 = ag9Var;
+                fileOutputStream2.getFD().sync();
+                i7e.a(fileOutputStream, null);
+                return mjcVar;
             }
-            i3++;
-            ag9Var = ag9Var2;
-            z = true;
         }
-        this.R = Math.max(0, ((this.S - i5) - i) - ag9Var2.getPaddingBottom());
-    }
-
-    public ph4(int i, int i2, ag9 ag9Var) {
-        super(i);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = ag9Var;
-        this.U = i2;
+        oh4Var = new oh4(this, rz2Var);
+        Object obj22 = oh4Var.c;
+        i = oh4Var.e;
+        mjc mjcVar2 = mjc.a;
+        if (i != 0) {
+        }
+        fileOutputStream2.getFD().sync();
+        i7e.a(fileOutputStream, null);
+        return mjcVar2;
     }
 }

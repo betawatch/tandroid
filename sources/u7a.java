@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public interface u7a {
-    boolean d();
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-    boolean e();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class u7a {
+    public final iv9 a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
 
-    t7a f(long j);
-
-    long h();
+    public u7a(iv9 iv9Var) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = iv9Var;
+        paint.setStrokeWidth(bm.M(1.33f));
+    }
 }

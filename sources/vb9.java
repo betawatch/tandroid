@@ -1,6 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.media.Rating;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vb9 extends fa3 {
+public abstract class vb9 {
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
+    }
+
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
+    }
+
+    public static float c(Rating rating) {
+        return rating.getStarRating();
+    }
+
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
+    }
+
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
+    }
 }

@@ -1,58 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class obc {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final fs4 g;
-    public final boolean h;
-    public final yu5 i;
-    public final yu5 j;
-    public final int k;
-    public final int l;
-    public final boolean m;
-    public final qbc[] n;
+import android.animation.ValueAnimator;
 
-    public obc(nbc nbcVar) {
-        this.a = nbcVar.a;
-        this.b = nbcVar.b;
-        this.c = nbcVar.c;
-        this.d = nbcVar.d;
-        this.e = nbcVar.e;
-        this.f = nbcVar.f;
-        fs4 fs4Var = nbcVar.g;
-        fs4Var.getClass();
-        this.g = fs4Var;
-        this.h = nbcVar.h;
-        this.n = nbcVar.i;
-        this.k = nbcVar.j;
-        this.i = nbcVar.k;
-        this.j = nbcVar.l;
-        this.m = nbcVar.m;
-        this.l = nbcVar.n;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class obc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qbc b;
+
+    public /* synthetic */ obc(qbc qbcVar, byte b) {
+        this.a = b;
+        this.b = qbcVar;
     }
 
-    public final nbc a() {
-        nbc nbcVar = new nbc();
-        nbcVar.a = this.a;
-        nbcVar.b = this.b;
-        nbcVar.c = this.c;
-        nbcVar.d = this.d;
-        nbcVar.e = this.e;
-        nbcVar.f = this.f;
-        nbcVar.g = this.g;
-        nbcVar.h = this.h;
-        nbcVar.i = this.n;
-        nbcVar.j = this.k;
-        nbcVar.k = this.i;
-        nbcVar.l = this.j;
-        nbcVar.m = this.m;
-        nbcVar.n = this.l;
-        return nbcVar;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        qbc qbcVar = this.b;
+        switch (b) {
+            case 0:
+                qbcVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qbcVar.h();
+                qbcVar.g();
+                break;
+            default:
+                qbcVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                qbcVar.h.invalidate();
+                break;
+        }
     }
 }

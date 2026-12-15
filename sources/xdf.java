@@ -1,28 +1,40 @@
 // default package
 
-import android.os.Build;
-import android.webkit.WebView;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public abstract class xdf {
-    public static InvocationHandler a() {
-        ClassLoader classLoader;
-        if (Build.VERSION.SDK_INT >= 28) {
-            classLoader = gp.v();
-        } else {
-            try {
-                Method declaredMethod = WebView.class.getDeclaredMethod("getFactory", null);
-                declaredMethod.setAccessible(true);
-                classLoader = declaredMethod.invoke(null, null).getClass().getClassLoader();
-            } catch (IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
-                irb.c(e);
-                return null;
-            }
+    public static csc a(View view, esc escVar) {
+        csc cscVar = escVar.b;
+        if (cscVar != null) {
+            return cscVar;
         }
-        return (InvocationHandler) Class.forName("org.chromium.support_lib_glue.SupportLibReflectionUtil", false, classLoader).getDeclaredMethod("createWebViewProviderFactory", null).invoke(null, null);
+        View rootView = view.getRootView();
+        if (view == rootView) {
+            gi6.j("Cannot add OnPostDrawListener to root view");
+            return null;
+        }
+        if (!(rootView instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) rootView;
+        csc cscVar2 = (csc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
+        if (cscVar2 == null) {
+            ls1 ls1Var = new ls1(viewGroup.getContext());
+            csc cscVar3 = new csc(ls1Var);
+            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, cscVar3);
+            if (viewGroup instanceof FrameLayout) {
+                viewGroup.addView(ls1Var, new FrameLayout.LayoutParams(1, 1, 17));
+            } else {
+                viewGroup.addView(ls1Var, new ViewGroup.LayoutParams(1, 1));
+            }
+            cscVar2 = cscVar3;
+        }
+        escVar.b = cscVar2;
+        return cscVar2;
     }
 }

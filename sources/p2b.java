@@ -1,37 +1,76 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class p2b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ec8 b;
-    public final /* synthetic */ p4b c;
+public final /* synthetic */ class p2b implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ s4b b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public p2b(p4b p4bVar, int i, ec8 ec8Var) {
-        this.c = p4bVar;
-        this.a = i;
-        this.b = ec8Var;
+    public /* synthetic */ p2b(s4b s4bVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = s4bVar;
+        this.e = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.f = z;
+        this.c = tL_error;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        p4b p4bVar = this.c;
-        p4bVar.L1();
-        x2b x2bVar = p4bVar.X1;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        x2bVar.setVisibility(b == 0 ? 0 : 8);
-        p4bVar.m2.setVisibility(b == 1 ? 0 : 8);
-        p4bVar.v2.setVisibility(b == 2 ? 0 : 8);
-        p4bVar.x2.setVisibility(b == 3 ? 0 : 8);
-        p4bVar.y2();
-        p4bVar.X2 = null;
-        ec8 ec8Var = this.b;
-        if (ec8Var != null) {
-            ec8Var.run();
+        byte b2 = 0;
+        boolean z = this.f;
+        TLObject tLObject = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        s4b s4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (!(tLObject instanceof TL_account.tmpPassword)) {
+                    s4bVar.M1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    dlc.h(s4bVar.a).y = tmppassword;
+                    dlc.h(s4bVar.a).u(false);
+                    s4bVar.z1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
+            default:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.E = password;
+                    TwoStepVerificationActivity.g0(password);
+                    TLRPC.TL_inputCheckPasswordSRP f0 = twoStepVerificationActivity.f0();
+                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+                    gettmppassword.password = f0;
+                    gettmppassword.period = 600;
+                    ConnectionsManager.getInstance(s4bVar.a).sendRequest(gettmppassword, new h2b(s4bVar, twoStepVerificationActivity, z, b2));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.u0();
+                    }
+                    m41.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ p2b(s4b s4bVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = s4bVar;
+        this.c = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.e = tLObject;
+        this.f = z;
     }
 }

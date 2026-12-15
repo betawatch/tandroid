@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Scanner;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class up2 {
     public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
@@ -94,12 +94,12 @@ public abstract class up2 {
             if (nf1Var.b() >= 24) {
                 return nf1Var.f(24);
             }
-            throw s68.a("AAC header insufficient data", null);
+            throw v68.a("AAC header insufficient data", null);
         }
         if (f < 13) {
             return b[f];
         }
-        throw s68.a("AAC header wrong Sampling Frequency Index", null);
+        throw v68.a("AAC header wrong Sampling Frequency Index", null);
     }
 
     public static String g(byte[] bArr) {
@@ -138,7 +138,7 @@ public abstract class up2 {
         }
         int f2 = f(nf1Var);
         int f3 = nf1Var.f(4);
-        String j = ms9.j(f, "mp4a.40.");
+        String j = ps9.j(f, "mp4a.40.");
         if (f == 5 || f == 29) {
             f2 = f(nf1Var);
             int f4 = nf1Var.f(5);
@@ -160,18 +160,18 @@ public abstract class up2 {
                     case 23:
                         break;
                     default:
-                        throw s68.d("Unsupported audio object type: " + f);
+                        throw v68.d("Unsupported audio object type: " + f);
                 }
             }
             if (nf1Var.e()) {
-                zpd.f("AacUtil", "Unexpected frameLengthFlag = 1");
+                jqd.f("AacUtil", "Unexpected frameLengthFlag = 1");
             }
             if (nf1Var.e()) {
                 nf1Var.n(14);
             }
             boolean e = nf1Var.e();
             if (f3 == 0) {
-                oad.b();
+                xad.b();
                 return null;
             }
             if (f == 6 || f == 20) {
@@ -195,13 +195,13 @@ public abstract class up2 {
                 case 23:
                     int f5 = nf1Var.f(2);
                     if (f5 == 2 || f5 == 3) {
-                        throw s68.d("Unsupported epConfig: " + f5);
+                        throw v68.d("Unsupported epConfig: " + f5);
                     }
             }
         }
         int i = c[f3];
         if (i == -1) {
-            throw s68.a(null, null);
+            throw v68.a(null, null);
         }
         h1 h1Var = new h1();
         h1Var.a = f2;

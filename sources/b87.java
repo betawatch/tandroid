@@ -1,40 +1,46 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class b87 extends lg9 {
-    public final /* synthetic */ c87 a;
+public final class b87 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ g87 b;
 
-    public b87(c87 c87Var) {
-        this.a = c87Var;
+    public b87(g87 g87Var, e eVar) {
+        this.b = g87Var;
+        this.a = eVar;
     }
 
-    @Override // lg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
-        int T;
-        rect.left = 0;
-        rect.right = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        mg9 layoutManager = recyclerView.getLayoutManager();
-        d87 d87Var = this.a.k3;
-        if (layoutManager != d87Var.d || (T = RecyclerView.T(view)) == 0 || d87Var.f.N()) {
+    public final void a(boolean z) {
+        g87 g87Var = this.b;
+        w77 w77Var = g87Var.f;
+        if (g87Var.getNeededLayoutManager() != g87Var.getCurrentLayoutManager() && g87Var.a()) {
+            if (w77Var.N0 > 0) {
+                g87Var.P = true;
+                g87Var.o(false);
+                return;
+            }
+            g87Var.b.setLayoutManager(g87Var.getNeededLayoutManager());
+        }
+        if (z && !g87Var.a()) {
+            z = false;
+        }
+        g87Var.o((!z || w77Var.K() > 0) ? z : false);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        g87 g87Var = this.b;
+        f86 f86Var = g87Var.L;
+        if (g87Var.b.getLayoutManager() == g87Var.d || !g87Var.K) {
             return;
         }
-        if (d87Var.f.I() == null && d87Var.f.V == null) {
-            rect.top = bm.M(2.0f);
-        } else {
-            T--;
-            w77 w77Var = d87Var.d;
-            w77Var.z1();
-            if (T > w77Var.U) {
-                rect.top = bm.M(2.0f);
-            }
-        }
-        rect.right = d87Var.d.C1(T) ? 0 : bm.M(2.0f);
+        bm.r(f86Var);
+        bm.g3(f86Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
     }
 }

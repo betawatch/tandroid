@@ -5,19 +5,19 @@ import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class m31 extends gd9 {
+public final class m31 extends jd9 {
     public final /* synthetic */ byte n1 = 1;
     public final /* synthetic */ Object o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(iz2 iz2Var, Context context, int i, rxb rxbVar) {
-        super(4, i, rxbVar, context, null);
+    public m31(iz2 iz2Var, Context context, int i, yxb yxbVar) {
+        super(4, i, yxbVar, context, null);
         this.o1 = iz2Var;
     }
 
-    @Override // gd9, android.view.ViewGroup, android.view.View
+    @Override // jd9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         e41 e41Var;
         switch (this.n1) {
@@ -36,7 +36,7 @@ public final class m31 extends gd9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // gd9
+    @Override // jd9
     public final void g() {
         switch (this.n1) {
             case 1:
@@ -54,7 +54,7 @@ public final class m31 extends gd9 {
                     ((WindowManager) iz2Var.w.getSystemService("window")).updateViewLayout(iz2Var.y, iz2Var.x);
                     break;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             default:
@@ -63,7 +63,7 @@ public final class m31 extends gd9 {
         }
     }
 
-    @Override // gd9
+    @Override // jd9
     public final void j() {
         switch (this.n1) {
             case 0:
@@ -77,8 +77,8 @@ public final class m31 extends gd9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(p31 p31Var, e eVar, Context context, int i, rxb rxbVar) {
-        super(3, i, rxbVar, context, eVar);
+    public m31(p31 p31Var, e eVar, Context context, int i, yxb yxbVar) {
+        super(3, i, yxbVar, context, eVar);
         this.o1 = p31Var;
     }
 }

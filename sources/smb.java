@@ -1,7 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class smb implements na4 {
-    public final /* synthetic */ byte a;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class smb extends wt5 {
+    public final ArrayList a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+
+    public smb(TL_stories.StoryItem storyItem) {
+        for (int i = 0; i < storyItem.media_areas.size(); i++) {
+            if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaSuggestedReaction) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new pmb(this, (TL_stories.TL_mediaAreaSuggestedReaction) storyItem.media_areas.get(i)));
+            } else if (storyItem.media_areas.get(i) instanceof TL_stories.TL_mediaAreaWeather) {
+                if (this.a == null) {
+                    this.a = new ArrayList();
+                }
+                this.a.add(new rmb(this, (TL_stories.TL_mediaAreaWeather) storyItem.media_areas.get(i)));
+            }
+        }
+    }
+
+    @Override // wt5
+    public final void a(ImageReceiver imageReceiver) {
+        ArrayList arrayList = this.a;
+        if (arrayList != null) {
+            for (int i = 0; i < arrayList.size(); i++) {
+                ((omb) arrayList.get(i)).c(imageReceiver.e);
+                ((omb) arrayList.get(i)).b(true);
+            }
+        }
+    }
 }

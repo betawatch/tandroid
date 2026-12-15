@@ -1,12 +1,12 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzhg {
-    private final ew4 zza;
+    private final gw4 zza;
 
-    public zzhg(ew4 ew4Var) {
-        this.zza = ew4Var;
+    public zzhg(gw4 gw4Var) {
+        this.zza = gw4Var;
     }
 
     public final Object zza(zzhk zzhkVar, qz2 qz2Var) {

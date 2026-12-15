@@ -1,9 +1,25 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface mr7 extends lr7 {
-    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
+public final class mr7 extends View.BaseSavedState {
+    public static final Parcelable.Creator<mr7> CREATOR = new q37((byte) 4);
+    public int a;
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" scrollPosition=");
+        return ps9.k(sb, this.a, "}");
+    }
+
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.a);
+    }
 }

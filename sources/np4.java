@@ -1,29 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class np4 implements nv3 {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ h63 b;
+public final class np4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tp4 b;
 
-    public np4(h63 h63Var, ArrayList arrayList) {
-        this.b = h63Var;
-        this.a = arrayList;
+    public /* synthetic */ np4(tp4 tp4Var, byte b) {
+        this.a = b;
+        this.b = tp4Var;
     }
 
-    @Override // nv3
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
-        ArrayList arrayList = jzaVar.k;
-        int indexOf = arrayList.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList.set(indexOf, null);
-        }
-        ArrayList arrayList2 = this.a;
-        arrayList2.add(jzaVar);
-        if (arrayList2.size() == 2) {
-            this.b.b();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tp4 tp4Var = this.b;
+        switch (b) {
+            case 0:
+                tp4Var.t();
+                if (tp4Var.b.k()) {
+                    bm.g3(this, 500L);
+                    break;
+                }
+                break;
+            default:
+                if (!tp4Var.b.U()) {
+                    tp4Var.x = false;
+                    tp4Var.q(false);
+                    tp4Var.z = false;
+                    break;
+                } else {
+                    bm.g3(this, 1500L);
+                    break;
+                }
         }
     }
 }

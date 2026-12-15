@@ -9,9 +9,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class z42 extends zf9 {
+public final class z42 extends cg9 {
     public final /* synthetic */ byte c;
     public final Context d;
     public ArrayList e;
@@ -33,11 +33,11 @@ public final class z42 extends zf9 {
         }
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
         switch (this.c) {
             case 0:
-                if (bh9Var.f != 1) {
+                if (eh9Var.f != 1) {
                 }
                 break;
         }
@@ -58,7 +58,7 @@ public final class z42 extends zf9 {
         return (a52) arrayList.get(i2);
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int b() {
         switch (this.c) {
             case 0:
@@ -77,7 +77,7 @@ public final class z42 extends zf9 {
         }
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int d(int i) {
         switch (this.c) {
             case 0:
@@ -94,7 +94,7 @@ public final class z42 extends zf9 {
         }
     }
 
-    @Override // fg9
+    @Override // ig9
     public final void f() {
         switch (this.c) {
             case 0:
@@ -107,77 +107,77 @@ public final class z42 extends zf9 {
         }
     }
 
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
         byte b = this.c;
         Object obj = this.n;
         String str = null;
         switch (b) {
             case 0:
                 h52 h52Var = (h52) obj;
-                int i2 = bh9Var.f;
-                View view = bh9Var.a;
+                int i2 = eh9Var.f;
+                View view = eh9Var.a;
                 if (i2 == 0) {
-                    tl5 tl5Var = (tl5) view;
+                    vl5 vl5Var = (vl5) view;
                     if (!h52Var.q0) {
-                        tl5Var.setText(fi6.M0(2131746010, null));
+                        vl5Var.setText(hi6.M0(2131746010, null));
                         break;
                     } else {
-                        tl5Var.setText(fi6.M0(2131746009, null));
+                        vl5Var.setText(hi6.M0(2131746009, null));
                         break;
                     }
                 } else if (i2 == 1) {
                     a52 E = E(i);
-                    foa foaVar = (foa) view;
+                    ioa ioaVar = (ioa) view;
                     int i3 = E.a;
                     if (i3 != 0) {
-                        foaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
+                        ioaVar.d(E.b, E.c, null, null, i3, i != this.e.size() - 1);
                     } else {
-                        foaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
+                        ioaVar.d(E.b, E.c, E.d.toUpperCase().substring(0, Math.min(E.d.length(), 4)), E.e, 0, false);
                     }
                     File file = E.f;
                     if (file == null) {
-                        foaVar.b(false, !h52Var.j0);
+                        ioaVar.b(false, !h52Var.j0);
                         break;
                     } else {
-                        foaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
+                        ioaVar.b(h52Var.g0.containsKey(file.toString()), !h52Var.j0);
                         break;
                     }
                 }
                 break;
             default:
                 x03 x03Var = (x03) this.e.get(i);
-                nwb nwbVar = (nwb) bh9Var.a;
-                CharSequence m = oy3.m(b13.b0(x03Var), nwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+                uwb uwbVar = (uwb) eh9Var.a;
+                CharSequence m = qy3.m(b13.b0(x03Var), uwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
                 if (((b13) obj).h) {
                     str = "+" + x03Var.c;
                 }
-                nwbVar.c(m, str, false, false);
+                uwbVar.c(m, str, false, false);
                 break;
         }
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        View tl5Var;
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        View vl5Var;
         byte b = this.c;
         Context context = this.d;
         switch (b) {
             case 0:
-                rxb rxbVar = ((h52) this.n).c;
+                yxb yxbVar = ((h52) this.n).c;
                 if (i == 0) {
-                    tl5Var = new tl5(context, rxbVar);
+                    vl5Var = new vl5(context, yxbVar);
                 } else if (i == 1) {
-                    tl5Var = new foa(1, rxbVar, context);
+                    vl5Var = new ioa(1, yxbVar, context);
                 } else if (i != 2) {
-                    tl5Var = new View(context);
-                    tl5Var.setTag(-33024);
+                    vl5Var = new View(context);
+                    vl5Var.setTag(-33024);
                 } else {
-                    tl5Var = new wla(context, (ms9) null);
+                    vl5Var = new zla(context, (ps9) null);
                 }
-                return new kf9(tl5Var);
+                return new nf9(vl5Var);
             default:
-                return new kf9(b13.a0(context));
+                return new nf9(b13.a0(context));
         }
     }
 

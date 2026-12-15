@@ -1,11 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class n65 implements zp5 {
-    public final el0 a;
+import android.os.Bundle;
+import org.telegram.messenger.a;
 
-    public n65(el0 el0Var) {
-        this.a = el0Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class n65 implements f65 {
+    public final /* synthetic */ wp5 a;
+
+    public n65(wp5 wp5Var) {
+        this.a = wp5Var;
+    }
+
+    @Override // f65
+    public final void onConnected(Bundle bundle) {
+        bk6 bk6Var = (bk6) this.a;
+        bk6Var.M = true;
+        try {
+            ((lp3) a.i()).checkLocationSettings(bk6Var.O, new uj6(bk6Var, (byte) 1));
+        } catch (Throwable th) {
+            bg4.g(th, true);
+        }
+    }
+
+    @Override // f65
+    public final void onConnectionSuspended(int i) {
+        this.a.getClass();
     }
 }

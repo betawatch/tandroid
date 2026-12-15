@@ -1,104 +1,47 @@
 // default package
 
-import android.net.Uri;
-import android.os.Build;
-import android.os.SystemClock;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class kue {
-    public static qy6 a(ca3 ca3Var, String str, byte[] bArr, Map map) {
-        Throwable th;
-        Throwable th2;
-        Map map2;
-        List list;
-        byte[] b;
-        ia3 ia3Var;
-        ubb ubbVar = new ubb(ca3Var);
-        Map map3 = Collections.EMPTY_MAP;
-        Uri parse = Uri.parse(str);
-        a7f.l(parse, "The uri must be set.");
-        ia3 ia3Var2 = new ia3(parse, 2, bArr, map, 0L, -1L, null, 1);
-        int i = 0;
-        ia3 ia3Var3 = ia3Var2;
-        while (true) {
-            try {
-                ga3 ga3Var = new ga3(ubbVar, ia3Var3);
-                try {
-                    b = v61.b(ga3Var);
-                    ia3Var = ia3Var2;
-                } catch (uo5 e) {
-                    e = e;
-                }
-                try {
-                    yg6 yg6Var = new yg6(-1L, ia3Var, SystemClock.elapsedRealtime());
-                    yg6Var.d = ubbVar.c;
-                    yg6Var.e = ubbVar.d;
-                    yg6Var.g = b.length;
-                    zg6 zg6Var = new zg6(yg6Var);
-                    oq4 oq4Var = new oq4(b);
-                    oq4Var.c = zg6Var;
-                    qy6 qy6Var = new qy6(oq4Var);
-                    String str2 = gmc.a;
-                    try {
-                        ga3Var.close();
-                    } catch (IOException unused) {
-                    }
-                    return qy6Var;
-                } catch (uo5 e2) {
-                    e = e2;
-                    ia3Var2 = ia3Var;
-                    try {
-                        int i2 = e.c;
-                        String str3 = null;
-                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
-                            str3 = (String) list.get(0);
-                        }
-                        if (str3 == null) {
-                            throw e;
-                        }
-                        i++;
-                        ha3 a = ia3Var3.a();
-                        a.a = Uri.parse(str3);
-                        ia3Var3 = a.a();
-                        String str4 = gmc.a;
-                        try {
-                            ga3Var.close();
-                        } catch (IOException unused2) {
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        th2 = th;
-                        String str5 = gmc.a;
-                        try {
-                            ga3Var.close();
-                            throw th2;
-                        } catch (IOException unused3) {
-                            throw th2;
-                        }
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    th2 = th;
-                    String str52 = gmc.a;
-                    ga3Var.close();
-                    throw th2;
-                }
-            } catch (Exception e3) {
-                throw new ry6(ia3Var2, ubbVar.c, ubbVar.a.getResponseHeaders(), ubbVar.b, e3);
-            }
+public final class kue extends ive {
+    public final long a;
+
+    public kue(long j) {
+        this.a = j;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        ive iveVar = (ive) obj;
+        if (zza() != iveVar.zza()) {
+            return zza() - iveVar.zza();
         }
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((kue) iveVar).a);
+        if (abs < abs2) {
+            return -1;
+        }
+        return abs > abs2 ? 1 : 0;
     }
 
-    public static boolean b(Throwable th) {
-        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(");
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && kue.class == obj.getClass() && this.a == ((kue) obj).a;
     }
 
-    public static boolean c(Throwable th) {
-        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(");
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // ive
+    public final int zza() {
+        return ive.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

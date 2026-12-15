@@ -1,77 +1,88 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ttc extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public final class ttc extends FrameLayout {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public ttc(View[] viewArr) {
-        this.a = (byte) 0;
-        this.b = new f73(0.33d, 0.0d, 0.67d, 1.0d);
-        this.c = viewArr;
+    public ttc(Context context) {
+        super(context);
+        this.d = 68;
+        this.e = true;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                f73 f73Var = (f73) obj;
-                canvas.save();
-                canvas.translate(f + bm.M(4.0f), i4 / 2.0f);
-                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
-                for (int i6 = 0; i6 < 3; i6++) {
-                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
-                    canvas.drawCircle(bm.O((f73Var.getInterpolation(min) * 16.0f) + 1.667f), bm.M(3.0f), bm.O((min <= 0.425f ? f73Var.getInterpolation(min / 0.425f) : 1.0f - f73Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.e) {
+            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
+            for (int i5 = 0; i5 < getChildCount(); i5++) {
+                View childAt = getChildAt(i5);
+                if (childAt.getVisibility() != 8) {
+                    int i6 = this.c;
+                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
+                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
                 }
-                canvas.restore();
-                for (View view : (View[]) obj2) {
-                    view.invalidate();
-                }
-                break;
-            default:
-                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
-                float f2 = go4.f(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
-                float M = f + bm.M(8.0f);
-                Paint paint2 = (Paint) obj2;
-                paint2.setStyle(Paint.Style.STROKE);
-                paint2.setStrokeWidth(bm.M(1.1f));
-                paint2.setColor(paint.getColor());
-                canvas.drawCircle(M, f2, bm.M(7.5f), paint2);
-                TextPaint textPaint = (TextPaint) obj;
-                textPaint.setColor(paint.getColor());
-                textPaint.setTextSize(bm.M(10.5f));
-                textPaint.setTextAlign(Paint.Align.CENTER);
-                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
-                canvas.drawText(charSequence, i, i2, M, zu2.A(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, f2), textPaint);
-                break;
+            }
+            return;
+        }
+        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
+        int i7 = 0;
+        for (int i8 = 0; i8 < getChildCount(); i8++) {
+            View childAt2 = getChildAt(i8);
+            if (childAt2.getVisibility() != 8) {
+                int i9 = i7 * measuredWidth;
+                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
+                i7++;
+            }
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return bm.M(20.0f);
-            default:
-                return bm.M(18.0f);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = 0;
+        for (int i3 = 0; i3 < getChildCount(); i3++) {
+            if (getChildAt(i3).getVisibility() != 8) {
+                this.a++;
+            }
         }
+        this.b = bm.M(this.d);
+        this.c = ((size / getChildCount()) - this.b) / 2;
+        int i4 = 0;
+        for (int i5 = 0; i5 < getChildCount(); i5++) {
+            if (getChildAt(i5).getVisibility() != 8) {
+                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
+                if (getChildAt(i5).getMeasuredHeight() > i4) {
+                    i4 = getChildAt(i5).getMeasuredHeight();
+                }
+            }
+        }
+        setMeasuredDimension(size, Math.max(i4, bm.M(80.0f)));
     }
 
-    public ttc() {
-        this.a = (byte) 1;
-        this.b = new TextPaint(1);
-        this.c = new Paint(1);
+    public void setChildSize(int i) {
+        this.d = i;
+    }
+
+    public void setUseStartPadding(boolean z) {
+        this.e = z;
     }
 }

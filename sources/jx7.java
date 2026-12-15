@@ -1,70 +1,96 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jx7 {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public final String d;
-    public final TLRPC.User e;
-    public final TLRPC.Chat f;
-    public final bw7 g;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ String i;
-    public final /* synthetic */ long[] j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ Uri l;
-    public final /* synthetic */ byte m;
-    public final /* synthetic */ boolean n;
-    public final /* synthetic */ boolean o;
-    public final /* synthetic */ boolean p;
-    public final /* synthetic */ byte q;
-    public final /* synthetic */ mx7 r;
+public final /* synthetic */ class jx7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ px7 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public jx7(mx7 mx7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, bw7 bw7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
-        this.r = mx7Var;
-        this.h = j2;
-        this.i = str2;
-        this.j = jArr;
-        this.k = i2;
-        this.l = uri;
-        this.m = i3;
-        this.n = z2;
-        this.o = z3;
-        this.p = z4;
-        this.q = i4;
-        this.a = i;
-        this.d = str;
-        this.e = user;
-        this.f = chat;
-        this.g = bw7Var;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ jx7(px7 px7Var, int i, byte b) {
+        this.a = b;
+        this.b = px7Var;
+        this.c = i;
     }
 
-    public final void a() {
-        bw7 bw7Var = this.g;
-        boolean z = o21.a;
-        int i = this.a;
-        if (z) {
-            StringBuilder l = ms9.l(i, "show dialog notification with id ", " ");
-            l.append(this.b);
-            l.append(" user=");
-            l.append(this.e);
-            l.append(" chat=");
-            l.append(this.f);
-            zf4.l(l.toString());
-        }
-        try {
-            mx7.m0.e(null, i, bw7Var.b());
-        } catch (SecurityException e) {
-            zf4.g(e, true);
-            this.r.P(bw7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        px7 px7Var = this.b;
+        switch (b) {
+            case 0:
+                px7Var.getClass();
+                rv7.e().k(rv7.L4, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(rv7.f2, Integer.valueOf(i));
+                break;
+            case 1:
+                rv7.e().k(rv7.L4, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(rv7.f2, Integer.valueOf(i));
+                break;
+            case 2:
+                rv7.e().k(rv7.L4, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(rv7.f2, Integer.valueOf(i));
+                break;
+            case 3:
+                rv7.e().k(rv7.L4, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(rv7.f2, Integer.valueOf(i));
+                break;
+            case 4:
+                if (px7Var.J == 0) {
+                    px7Var.w.clear();
+                    rv7.e().k(rv7.i4, new Object[0]);
+                }
+                rv7.e().k(rv7.L4, Integer.valueOf(px7Var.currentAccount));
+                px7Var.getNotificationCenter().k(rv7.f2, Integer.valueOf(i));
+                break;
+            case 5:
+                to6 to6Var = px7Var.c;
+                ArrayList arrayList = px7Var.a;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < arrayList.size()) {
+                    ab7 ab7Var = (ab7) arrayList.get(i2);
+                    if (ab7Var.J && Math.abs(ab7Var.f1()) == i) {
+                        arrayList.remove(i2);
+                        SparseArray sparseArray = (SparseArray) to6Var.f(ab7.B0(ab7Var.k));
+                        if (sparseArray != null) {
+                            sparseArray.remove(ab7Var.f1());
+                            if (sparseArray.size() <= 0) {
+                                to6Var.l(ab7.B0(ab7Var.k));
+                            }
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(Integer.valueOf(ab7Var.f1()));
+                        px7Var.getMessagesStorage().F(arrayList2, ab7.B0(ab7Var.k));
+                        i2--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                if (z) {
+                    px7Var.Z(false);
+                    break;
+                }
+                break;
+            case 6:
+                px7Var.getClass();
+                to6 to6Var2 = new to6();
+                to6Var2.k(0L, y3f.a(Integer.valueOf(i)));
+                px7Var.M(to6Var2, false);
+                break;
+            case 7:
+                if (o21.a) {
+                    bg4.b("set last online from other device = " + i);
+                }
+                px7Var.M = i;
+                break;
+            default:
+                px7Var.h(i);
+                break;
         }
     }
 }

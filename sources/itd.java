@@ -1,17 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class itd {
-    public static final vb4 a;
-    public static final vb4 b;
-    public static final vb4[] c;
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    static {
-        vb4 vb4Var = new vb4("CLIENT_TELEMETRY", 1L);
-        a = vb4Var;
-        vb4 vb4Var2 = new vb4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = vb4Var2;
-        c = new vb4[]{vb4Var, vb4Var2};
+    public static boolean a(yd3 yd3Var) {
+        s68 s68Var = new s68(8);
+        int i = h7d.a(yd3Var, s68Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
+        }
+        yd3Var.f(s68Var.a, 0, 4, false);
+        s68Var.N(0);
+        int m = s68Var.m();
+        if (m == 1463899717) {
+            return true;
+        }
+        jqd.c("WavHeaderReader", "Unsupported form type: " + m);
+        return false;
+    }
+
+    public static h7d b(int i, yd3 yd3Var, s68 s68Var) {
+        h7d a2 = h7d.a(yd3Var, s68Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 == i) {
+                return a2;
+            }
+            ct8.q(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+            long j = a2.b;
+            long j2 = 8 + j;
+            if (j % 2 != 0) {
+                j2 = 9 + j;
+            }
+            if (j2 > 2147483647L) {
+                throw v68.d("Chunk is too large (~2GB+) to skip; id: " + i2);
+            }
+            yd3Var.l((int) j2, false);
+            a2 = h7d.a(yd3Var, s68Var);
+        }
     }
 }

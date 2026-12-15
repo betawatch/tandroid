@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class el implements nv3 {
+public final /* synthetic */ class el implements pv3 {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -17,8 +17,8 @@ public final /* synthetic */ class el implements nv3 {
         this.b = f;
     }
 
-    @Override // nv3
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    @Override // pv3
+    public final void a(mza mzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.d;
         float f3 = this.b;
@@ -35,16 +35,16 @@ public final /* synthetic */ class el implements nv3 {
                 view.setTag(R.id.spring_was_translation_x_tag, null);
                 break;
             default:
-                gy4 gy4Var = (gy4) obj2;
-                dy4 dy4Var = (dy4) obj;
-                fy4 fy4Var = gy4Var.h1;
+                iy4 iy4Var = (iy4) obj2;
+                fy4 fy4Var = (fy4) obj;
+                hy4 hy4Var = iy4Var.h1;
                 if (!z) {
-                    fy4Var.setTranslationY(f3);
-                    fy4Var.L = false;
-                    gy4Var.j1 = null;
-                    gy4Var.k1 = null;
-                    if (dy4Var != null) {
-                        dy4Var.run();
+                    hy4Var.setTranslationY(f3);
+                    hy4Var.L = false;
+                    iy4Var.j1 = null;
+                    iy4Var.k1 = null;
+                    if (fy4Var != null) {
+                        fy4Var.run();
                         break;
                     }
                 }
@@ -52,9 +52,9 @@ public final /* synthetic */ class el implements nv3 {
         }
     }
 
-    public /* synthetic */ el(gy4 gy4Var, float f, dy4 dy4Var) {
-        this.c = gy4Var;
+    public /* synthetic */ el(iy4 iy4Var, float f, fy4 fy4Var) {
+        this.c = iy4Var;
         this.b = f;
-        this.d = dy4Var;
+        this.d = fy4Var;
     }
 }

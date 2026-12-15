@@ -1,31 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class cvf extends evf {
-    @Override // evf
-    public final void a(long j, Object obj) {
-        rsf rsfVar = (rsf) ((juf) mwf.g(obj, j));
-        if (rsfVar.a) {
-            rsfVar.a = false;
-        }
-    }
+import java.io.Serializable;
 
-    @Override // evf
-    public final void b(long j, Object obj, Object obj2) {
-        juf jufVar = (juf) mwf.g(obj, j);
-        juf jufVar2 = (juf) mwf.g(obj2, j);
-        int size = jufVar.size();
-        int size2 = jufVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((rsf) jufVar).a) {
-                jufVar = jufVar.zzg(size2 + size);
-            }
-            jufVar.addAll(jufVar2);
-        }
-        if (size > 0) {
-            jufVar2 = jufVar;
-        }
-        mwf.i(obj, j, jufVar2);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public enum cvf {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(ntf.class, ntf.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    cvf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

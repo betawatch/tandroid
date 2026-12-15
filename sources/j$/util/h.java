@@ -11,7 +11,7 @@ import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes4.dex */
 public class h implements java.util.Collection, Serializable, Collection {
     private static final long serialVersionUID = 3053995032091335093L;
@@ -175,7 +175,7 @@ public class h implements java.util.Collection, Serializable, Collection {
         return Collection.-EL.b(this.a);
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
+    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
     public final Spliterator spliterator() {
         return Collection.-EL.c(this.a);
     }

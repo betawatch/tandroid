@@ -1,43 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ugb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bhb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
+public final class ugb extends FrameLayout {
+    public ef8 a;
+    public long b;
+    public ArrayList c;
+    public boolean d;
+    public final /* synthetic */ dmb e;
 
-    public /* synthetic */ ugb(bhb bhbVar, float f, float f2, byte b) {
-        this.a = b;
-        this.b = bhbVar;
-        this.c = f;
-        this.d = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ugb(dmb dmbVar, Context context) {
+        super(context);
+        this.e = dmbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        float f = this.d;
-        float f2 = this.c;
-        bhb bhbVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bhbVar.setScrollY((int) bm.U1(f2, 0.0f, floatValue));
-                ahb ahbVar = bhbVar.b0;
-                ahbVar.x = bm.U1(f, 0.0f, floatValue);
-                ahbVar.invalidate();
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bhbVar.setScrollY((int) bm.U1(f2, Math.min((bhbVar.getMeasuredHeight() - bhbVar.u0) - bm.M(64.0f), bhbVar.r0.getBottom() - bhbVar.getMeasuredHeight()), floatValue2));
-                ahb ahbVar2 = bhbVar.b0;
-                ahbVar2.x = bm.U1(f, 1.0f, floatValue2);
-                ahbVar2.invalidate();
-                break;
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            invalidate();
+            this.a.setIsVisible(z);
+            this.e.A();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            super.dispatchDraw(canvas);
         }
     }
 }

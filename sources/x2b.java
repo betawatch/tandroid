@@ -1,48 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class x2b extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p4b b;
+public final class x2b extends ClickableSpan {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ s4b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x2b(p4b p4bVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = p4bVar;
+    public x2b(s4b s4bVar, long j) {
+        this.b = s4bVar;
+        this.a = j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.a;
-        p4b p4bVar = this.b;
-        switch (b) {
-            case 0:
-                if (p4bVar.W2.c(0)) {
-                    break;
-                }
-                break;
-            case 1:
-                if (p4bVar.W2.c(1)) {
-                    break;
-                }
-                break;
-            case 2:
-                if (p4bVar.W2.c(2)) {
-                    break;
-                }
-                break;
-            default:
-                if (p4bVar.W2.c(3)) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.b.V1(this.a);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
     }
 }

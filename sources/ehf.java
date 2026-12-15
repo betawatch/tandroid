@@ -1,44 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class ehf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = hhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ei6.j(ms9.j(i2, "negative size: "));
-                    return;
-                }
-                a = hhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+    public void a(off offVar, off offVar2) {
+        offVar.b = offVar2;
+    }
+
+    public void b(off offVar, Thread thread) {
+        offVar.a = thread;
+    }
+
+    public boolean c(okf okfVar, wre wreVar, wre wreVar2) {
+        synchronized (okfVar) {
+            if (okfVar.b != wreVar) {
+                return false;
             }
-            throw new IndexOutOfBoundsException(a);
+            okfVar.b = wreVar2;
+            return true;
         }
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            tu3.g(d(i, i2, "index"));
+    public boolean d(okf okfVar, Object obj, Object obj2) {
+        synchronized (okfVar) {
+            if (okfVar.a != obj) {
+                return false;
+            }
+            okfVar.a = obj2;
+            return true;
         }
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : hhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public boolean e(okf okfVar, off offVar, off offVar2) {
+        synchronized (okfVar) {
+            if (okfVar.c != offVar) {
+                return false;
+            }
+            okfVar.c = offVar2;
+            return true;
         }
-    }
-
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return hhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return hhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ei6.j(ms9.j(i2, "negative size: "));
-        return null;
     }
 }

@@ -1,29 +1,16 @@
 // default package
 
-import android.opengl.EGL14;
-import android.opengl.EGLSurface;
-import android.view.Surface;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public final class x1d {
-    public final y1d a;
-    public final Surface b;
-    public volatile boolean d;
-    public volatile w1d e;
-    public int f;
-    public int g;
-    public boolean i;
-    public boolean j;
-    public volatile boolean c = true;
-    public EGLSurface h = EGL14.EGL_NO_SURFACE;
-    public int k = -1;
-    public float l = -1.0f;
-
-    public x1d(y1d y1dVar, Surface surface, int i) {
-        this.a = y1dVar;
-        this.b = surface;
-        this.g = i;
-        this.f = i;
-    }
+    public boolean a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public long h;
+    public long i;
+    public long j;
 }

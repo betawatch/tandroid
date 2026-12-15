@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ij2 extends t16 implements hj2 {
+public final class ij2 extends v16 implements hj2 {
     public final kj2 e;
 
     public ij2(kj2 kj2Var) {
@@ -15,17 +15,17 @@ public final class ij2 extends t16 implements hj2 {
     }
 
     @Override // hj2
-    public final p16 getParent() {
+    public final r16 getParent() {
         return j();
     }
 
-    @Override // t16
+    @Override // v16
     public final boolean k() {
         return true;
     }
 
-    @Override // t16
+    @Override // v16
     public final void l(Throwable th) {
-        ((d26) this.e).i(j());
+        ((f26) this.e).i(j());
     }
 }

@@ -1,40 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.os.SystemClock;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ax5 extends mf0 {
-    public final tf1 H;
-    public final /* synthetic */ Paint I;
-    public final /* synthetic */ r J;
+public final /* synthetic */ class ax5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ax5(r rVar, Context context, Paint paint) {
-        super(context);
-        this.J = rVar;
-        this.I = paint;
-        this.H = new tf1();
+    public /* synthetic */ ax5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    @Override // mf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.J.o0) {
-            float min = Math.min(getWidth(), getHeight()) * 0.5f;
-            RectF rectF = bm.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, min, min, this.I);
-            rectF.inset(bm.M(1.0f), bm.M(1.0f));
-            int width = getWidth();
-            tf1 tf1Var = this.H;
-            tf1Var.f = width;
-            tf1Var.a(min, canvas, rectF, null);
-            invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        ey9 ey9Var;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                ey9 ey9Var2 = rVar.S;
+                if (ey9Var2 != null && ey9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                break;
+            default:
+                int i2 = r.N0;
+                fy9 fy9Var = rVar.Q;
+                if (fy9Var != null && (ey9Var = rVar.S) != null) {
+                    if (ey9Var.a != 3) {
+                        if (ey9Var.e) {
+                            fy9Var.p();
+                            break;
+                        }
+                    } else {
+                        rVar.r();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

@@ -1,12 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class e45 {
-    public boolean a;
-    public final /* synthetic */ j45 b;
+public final class e45 implements lsc {
+    public int a;
+    public final /* synthetic */ d34 b;
+    public final /* synthetic */ l45 c;
 
-    public e45(j45 j45Var) {
-        this.b = j45Var;
+    public e45(l45 l45Var, d34 d34Var) {
+        this.c = l45Var;
+        this.b = d34Var;
+        this.a = d34Var.getScrollX();
+    }
+
+    @Override // lsc
+    public final void b(float f, int i, int i2) {
+        int scrollX = this.b.getScrollX();
+        this.c.h(scrollX - this.a, 0);
+        this.a = scrollX;
+    }
+
+    @Override // lsc
+    public final void c(int i) {
+        this.c.g++;
+    }
+
+    @Override // lsc
+    public final void a(int i) {
     }
 }

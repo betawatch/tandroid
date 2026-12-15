@@ -1,138 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import org.telegram.ui.Components.Crop.CropAreaView;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class jo4 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jo4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ oo4 b;
+    public final /* synthetic */ hp9 c;
 
-    public /* synthetic */ jo4(Object obj, float f, Runnable runnable, byte b) {
+    public /* synthetic */ jo4(oo4 oo4Var, hp9 hp9Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = runnable;
+        this.b = oo4Var;
+        this.c = hp9Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        h38 h38Var;
-        c5b c5bVar;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        float f = this.b;
-        Object obj = this.d;
+        hp9 hp9Var = this.c;
+        oo4 oo4Var = this.b;
+        oo4Var.getClass();
         switch (b) {
             case 0:
-                mo4 mo4Var = (mo4) obj;
-                mo4Var.h = f;
-                mo4Var.i();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                ff5 ff5Var = (ff5) obj;
-                ff5Var.h = f;
-                ff5Var.a.invalidate();
-                ef5 ef5Var = (ef5) runnable;
-                if (ef5Var != null) {
-                    ef5Var.run();
-                    break;
-                }
-                break;
-            case 2:
-                j38 j38Var = (j38) obj;
-                j38Var.n = f;
-                j38Var.invalidate();
-                if (animator == j38Var.r && (h38Var = (h38) runnable) != null) {
-                    h38Var.run();
-                    break;
-                }
-                break;
-            case 3:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                photoViewer.o6 = null;
-                photoViewer.e6 = 0.0f;
-                photoViewer.a6 = 0.0f;
-                photoViewer.f6 = 0.0f;
-                float z1 = photoViewer.z1(false);
-                photoViewer.d6 = z1;
-                photoViewer.Z5 = z1;
-                photoViewer.f0.invalidate();
-                CropAreaView cropAreaView = photoViewer.D1.b.a;
-                float z12 = photoViewer.z1(false);
-                cropAreaView.o0 = 0.0f;
-                cropAreaView.p0 = z12;
-                cropAreaView.q0 = 0.0f;
-                cropAreaView.r0 = 0.0f;
-                cropAreaView.invalidate();
-                photoViewer.D1.c.setRotated(false);
-                if (Math.abs(f) > 0.0f) {
-                    xg8 xg8Var = photoViewer.D1;
-                    o63 o63Var = xg8Var.c;
-                    if (o63Var != null) {
-                        o63Var.b(0.0f);
-                        o63Var.setRotated(false);
-                    }
-                    boolean m = xg8Var.b.m(f);
-                    ImageView imageView = photoViewer.c1;
-                    if (m) {
-                        xyb.s(imageView, vxb.ig, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
-                    } else {
-                        imageView.setColorFilter((ColorFilter) null);
-                    }
-                }
-                iu6 iu6Var = photoViewer.W4.c;
-                if (iu6Var != null) {
-                    iu6Var.b = 0.0f;
-                    iu6Var.a = 0.0f;
-                    iu6Var.f = 1.0f;
-                    iu6Var.e = 1.0f;
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 4:
-                d5b d5bVar = (d5b) obj;
-                d5bVar.E = f;
-                d5bVar.invalidate();
-                if (animator == d5bVar.F && (c5bVar = (c5b) runnable) != null) {
-                    c5bVar.run();
-                    break;
-                }
+                bm.g3(new jo4(oo4Var, hp9Var, (byte) 1), 320L);
                 break;
             default:
-                nlb nlbVar = (nlb) obj;
-                nlbVar.M = null;
-                nlbVar.J = f;
-                nlbVar.i();
-                nlbVar.r.invalidate();
-                nlbVar.n.invalidate();
-                runnable.run();
-                nlbVar.Q.e();
-                ov7.e().k(ov7.m1, 512);
-                ov7.e().o();
-                nlbVar.m();
-                Runnable runnable2 = nlbVar.R;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    nlbVar.R = null;
-                }
-                nlbVar.r.invalidate();
-                nlbVar.i0.invalidate();
+                hp9Var.a(new bi3(oo4Var, (byte) 10));
                 break;
         }
     }

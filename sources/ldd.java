@@ -1,51 +1,35 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ldd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mdd b;
-
-    public /* synthetic */ ldd(mdd mddVar, byte b) {
-        this.a = b;
-        this.b = mddVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        edd a;
-        byte b = this.a;
-        mdd mddVar = this.b;
-        switch (b) {
-            case 0:
-                if (mddVar.w != 0) {
-                    mddVar.i(false);
-                    break;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class ldd {
+    public static int a(int i) {
+        int statusBars;
+        int i2 = 0;
+        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
+            if ((i & i3) != 0) {
+                if (i3 == 1) {
+                    statusBars = WindowInsets.Type.statusBars();
+                } else if (i3 == 2) {
+                    statusBars = WindowInsets.Type.navigationBars();
+                } else if (i3 == 4) {
+                    statusBars = WindowInsets.Type.captionBar();
+                } else if (i3 == 8) {
+                    statusBars = WindowInsets.Type.ime();
+                } else if (i3 == 16) {
+                    statusBars = WindowInsets.Type.systemGestures();
+                } else if (i3 == 32) {
+                    statusBars = WindowInsets.Type.mandatorySystemGestures();
+                } else if (i3 == 64) {
+                    statusBars = WindowInsets.Type.tappableElement();
+                } else if (i3 == 128) {
+                    statusBars = WindowInsets.Type.displayCutout();
                 }
-                break;
-            default:
-                int i = mddVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    mddVar.H = i2;
-                    if (i2 == 0) {
-                        if (mddVar.I) {
-                            a = mddVar.r;
-                        } else {
-                            View view = mddVar.F;
-                            RectF rectF = ccd.e;
-                            WeakHashMap weakHashMap = jrc.a;
-                            a = ccd.a(crc.a(view), view, view.getRootView());
-                        }
-                        mddVar.k(a, false);
-                        break;
-                    }
-                }
-                break;
+                i2 |= statusBars;
+            }
         }
+        return i2;
     }
 }

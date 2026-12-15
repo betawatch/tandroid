@@ -1,24 +1,72 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.a;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ez8 extends h29 {
-    public final /* synthetic */ ProfileActivity t1;
+public final class ez8 extends ug9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ez8(ProfileActivity profileActivity, Context context, long j, a aVar, uy8 uy8Var, dz8 dz8Var, d29 d29Var, y19 y19Var) {
-        super(context, j, aVar, uy8Var, dz8Var, d29Var, y19Var);
-        this.t1 = profileActivity;
+    public /* synthetic */ ez8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // h29
-    public final void setCustomAvatarProgress(float f) {
-        ProfileActivity profileActivity = this.t1;
-        profileActivity.t5 = f;
-        profileActivity.O1();
+    @Override // ug9
+    public final void a(RecyclerView recyclerView, int i) {
+        View m;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                if (i == 1) {
+                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            default:
+                if (i == 1) {
+                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
+                }
+                if (profileActivity.G0 && i != 2) {
+                    profileActivity.G0 = false;
+                }
+                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.L3(m, 0.0f);
+                }
+                iva ivaVar = profileActivity.U0;
+                if (ivaVar != null) {
+                    boolean z = i != 0;
+                    profileActivity.z1 = z;
+                    ivaVar.setEnabled((z || profileActivity.q2) ? false : true);
+                }
+                wy8 wy8Var = profileActivity.O;
+                boolean z2 = profileActivity.a.J1;
+                wy8Var.getClass();
+                break;
+        }
+    }
+
+    @Override // ug9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                um5 um5Var = profileActivity.X;
+                if (um5Var != null) {
+                    um5Var.f(true);
+                }
+                profileActivity.M1();
+                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
+                    profileActivity.i2(false);
+                }
+                wy8 wy8Var = profileActivity.O;
+                wy8Var.setPinnedToTop(wy8Var.getY() <= 0.0f);
+                profileActivity.U3();
+                break;
+        }
     }
 }

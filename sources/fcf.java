@@ -1,29 +1,31 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fcf implements vcf {
-    public final ArrayList a;
+public final class fcf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final avf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public fcf(Context context, nbf nbfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        nbfVar.getClass();
-        arrayList.add(new zdf(context, nbfVar));
-    }
-
-    @Override // vcf
-    public final void a(oy oyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((vcf) obj).a(oyVar);
-        }
+    public /* synthetic */ fcf(f8f f8fVar) {
+        this.a = f8fVar.a;
+        this.b = f8fVar.b;
+        this.c = f8fVar.c;
+        this.d = f8fVar.d;
+        this.e = (avf) f8fVar.k;
+        this.f = f8fVar.e;
+        this.g = f8fVar.f;
+        this.h = f8fVar.g;
+        this.i = f8fVar.h;
+        this.j = f8fVar.i;
+        this.k = f8fVar.j;
     }
 }

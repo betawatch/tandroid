@@ -1,40 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class dee extends c4 {
-    public static final Parcelable.Creator<dee> CREATOR = new xde((byte) 12);
-    public final wpe a;
-    public final wpe b;
+public final class dee implements fz7 {
+    public static final dee a = new dee();
 
-    public dee(wpe wpeVar, wpe wpeVar2) {
-        this.a = wpeVar;
-        this.b = wpeVar2;
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dee)) {
-            return false;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        dee deeVar = (dee) obj;
-        return x5f.a(this.a, deeVar.a) && x5f.a(this.b, deeVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        wpe wpeVar = this.a;
-        c9f.c(parcel, 1, wpeVar == null ? null : wpeVar.p());
-        wpe wpeVar2 = this.b;
-        c9f.c(parcel, 2, wpeVar2 != null ? wpeVar2.p() : null);
-        c9f.s(parcel, r);
+        throw null;
     }
 }

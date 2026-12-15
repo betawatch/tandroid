@@ -21,9 +21,9 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, sd2, bw5, o39, jm0, bla, w43 {
+public final class bm2 implements c03, had, et2, ife, edc, l40, e02, r40, y59, sd2, dw5, r39, jm0, ela, w43 {
     public final /* synthetic */ byte a;
     public static final /* synthetic */ bm2 b = new bm2(1);
     public static final String[] c = new String[0];
@@ -200,8 +200,8 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final /* synthetic */ boolean A1(xa7 xa7Var) {
-        return ds1.a(xa7Var);
+    public final /* synthetic */ boolean A1(ab7 ab7Var) {
+        return ds1.a(ab7Var);
     }
 
     @Override // sd2
@@ -210,11 +210,11 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final zvb B2() {
+    public final gwb B2() {
         return null;
     }
 
-    @Override // o39
+    @Override // r39
     public final void C() {
         Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
     }
@@ -236,7 +236,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
 
     @Override // et2
     public final Object H(mo2 mo2Var) {
-        return new nwd((s8e) mo2Var.a(s8e.class), (m84) mo2Var.a(m84.class));
+        return new xwd((c9e) mo2Var.a(c9e.class), (o84) mo2Var.a(o84.class));
     }
 
     @Override // sd2
@@ -279,7 +279,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return 872415231;
     }
 
-    @Override // y9d
+    @Override // had
     public final String[] M0() {
         return c;
     }
@@ -317,7 +317,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
                 break;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    ei6.j("Output must be 2 or 1 channels");
+                    gi6.j("Output must be 2 or 1 channels");
                     break;
                 } else {
                     int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -329,7 +329,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
                             shortBuffer2.put(s2);
                             shortBuffer2.put(s3);
                         } else if (i2 == 1) {
-                            shortBuffer2.put(ohf.x3(s2, s3));
+                            shortBuffer2.put(yhf.x3(s2, s3));
                         }
                     }
                     break;
@@ -358,7 +358,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final um8 Y1() {
+    public final xm8 Y1() {
         return null;
     }
 
@@ -367,7 +367,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return null;
     }
 
-    @Override // xcc
+    @Override // edc
     public final Object apply(Object obj) {
         return (byte[]) obj;
     }
@@ -387,7 +387,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return 0.0f;
     }
 
-    @Override // y9d
+    @Override // had
     public final WebViewProviderBoundaryInterface createWebView(WebView webView) {
         throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
     }
@@ -423,7 +423,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final boolean f2(xa7 xa7Var) {
+    public final boolean f2(ab7 ab7Var) {
         return true;
     }
 
@@ -442,18 +442,18 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return 0;
     }
 
-    @Override // w59
+    @Override // z59
     public final Object get() {
-        return wmc.a;
+        return dnc.a;
     }
 
-    @Override // y9d
+    @Override // had
     public final StaticsBoundaryInterface getStatics() {
         throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
     }
 
-    @Override // bla
-    public final kka h0(oef oefVar, JSONObject jSONObject) {
+    @Override // ela
+    public final nka h0(yef yefVar, JSONObject jSONObject) {
         jSONObject.optInt("settings_version", 0);
         int optInt = jSONObject.optInt("cache_duration", 3600);
         double optDouble = jSONObject.optDouble("on_demand_upload_rate_per_minute", 10.0d);
@@ -461,7 +461,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         int optInt2 = jSONObject.optInt("on_demand_backoff_step_duration_seconds", 60);
         p40 p40Var = jSONObject.has("session") ? new p40(jSONObject.getJSONObject("session").optInt("max_custom_exception_events", 8)) : new p40(new JSONObject().optInt("max_custom_exception_events", 8));
         JSONObject jSONObject2 = jSONObject.getJSONObject("features");
-        return new kka(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), p40Var, new r10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
+        return new nka(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), p40Var, new r10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
     }
 
     @Override // jm0
@@ -469,7 +469,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return 0;
     }
 
-    @Override // o39
+    @Override // r39
     public final void i(int i, Serializable serializable) {
         String str;
         switch (i) {
@@ -575,9 +575,9 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return false;
     }
 
-    @Override // bw5
-    public final aw5 v1(vt4 vt4Var) {
-        return new cw5(vt4Var);
+    @Override // dw5
+    public final cw5 v1(xt4 xt4Var) {
+        return new ew5(xt4Var);
     }
 
     @Override // sd2
@@ -591,7 +591,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final boolean y2(yd2 yd2Var, xa7 xa7Var) {
+    public final boolean y2(yd2 yd2Var, ab7 ab7Var) {
         return false;
     }
 
@@ -605,7 +605,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
         return false;
     }
 
-    @Override // yee
+    @Override // ife
     public final Object zza() {
         throw new IllegalStateException();
     }
@@ -735,7 +735,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final void E1(ua7 ua7Var) {
+    public final void E1(xa7 xa7Var) {
     }
 
     @Override // sd2
@@ -783,7 +783,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final void b0(xa7 xa7Var) {
+    public final void b0(ab7 ab7Var) {
     }
 
     @Override // sd2
@@ -807,7 +807,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final void l0(xa7 xa7Var) {
+    public final void l0(ab7 ab7Var) {
     }
 
     @Override // e02
@@ -891,7 +891,7 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final void c2(yd2 yd2Var, ec8 ec8Var) {
+    public final void c2(yd2 yd2Var, hc8 hc8Var) {
     }
 
     @Override // sd2
@@ -1003,6 +1003,6 @@ public final class bm2 implements c03, y9d, et2, yee, xcc, l40, e02, r40, v59, s
     }
 
     @Override // sd2
-    public final void I1(xa7 xa7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void I1(ab7 ab7Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

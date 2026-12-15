@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ihd {
-    public final om7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-    public ihd(om7 om7Var, int i, long j, int i2) {
-        this.a = om7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class ihd {
+    public static final ExecutorService a;
+
+    static {
+        ry7 ry7Var = new ry7();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(2, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), ry7Var);
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+        a = Executors.unconfigurableExecutorService(threadPoolExecutor);
     }
 }

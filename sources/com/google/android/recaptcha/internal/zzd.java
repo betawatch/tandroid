@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzd extends spb implements ew4 {
+final class zzd extends zpb implements gw4 {
     int zza;
     final /* synthetic */ zzg zzb;
     final /* synthetic */ long zzc;
@@ -24,9 +24,9 @@ final class zzd extends spb implements ew4 {
         return zzdVar;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzd) create((zzgr) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzd) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:23:0x003e, code lost:
@@ -43,7 +43,7 @@ final class zzd extends spb implements ew4 {
     */
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         m03 m03Var = m03.a;
         try {
         } catch (Exception e) {
@@ -53,24 +53,24 @@ final class zzd extends spb implements ew4 {
             obj = zzgVar.zzf(e, this);
         }
         if (i == 0) {
-            q8f.b(obj);
+            a9f.b(obj);
             zzgr zzgrVar = (zzgr) this.zze;
             zzg zzgVar2 = this.zzb;
             if (zzgVar2.zzi()) {
-                return fjcVar;
+                return mjcVar;
             }
             long j = this.zzc;
             zzc zzcVar = new zzc(zzgrVar, zzgVar2, this.zzd, null);
             this.zza = 1;
-            obj = gbf.a(j, zzcVar, this);
+            obj = qbf.a(j, zzcVar, this);
         } else {
             if (i != 1) {
                 if (i != 2) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    q8f.b(obj);
+                    a9f.b(obj);
                     throw zzcgVar;
                 }
-                q8f.b(obj);
+                a9f.b(obj);
                 zzg zzgVar3 = this.zzb;
                 zzcg zzcgVar2 = (zzcg) obj;
                 this.zze = zzcgVar2;
@@ -80,10 +80,10 @@ final class zzd extends spb implements ew4 {
                 }
                 return m03Var;
             }
-            q8f.b(obj);
+            a9f.b(obj);
         }
-        q8f.b(((zm9) obj).a);
+        a9f.b(((cn9) obj).a);
         this.zzb.zza = true;
-        return fjcVar;
+        return mjcVar;
     }
 }

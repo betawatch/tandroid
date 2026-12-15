@@ -1,50 +1,53 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.widget.TextView;
+import android.os.Bundle;
+import android.text.Editable;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class m04 implements InputFilter {
-    public final TextView a;
-    public l04 b;
+public final class m04 extends InputConnectionWrapper {
+    public final EditText a;
+    public final zl5 b;
 
-    public m04(TextView textView) {
-        this.a = textView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m04(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
+        super(inputConnection, false);
+        zl5 zl5Var = new zl5((byte) 19);
+        this.a = editText;
+        this.b = zl5Var;
+        if (h04.j != null) {
+            h04 a = h04.a();
+            if (a.b() != 1 || editorInfo == null) {
+                return;
+            }
+            if (editorInfo.extras == null) {
+                editorInfo.extras = new Bundle();
+            }
+            nk nkVar = a.e;
+            nkVar.getClass();
+            Bundle bundle = editorInfo.extras;
+            om7 om7Var = (om7) ((o9d) nkVar.c).a;
+            int a2 = om7Var.a(4);
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? om7Var.b.getInt(a2 + om7Var.a) : 0);
+            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+        }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = f04.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return f04.a().e(0, charSequence.length(), charSequence);
-                    }
-                }
-            }
-            f04 a = f04.a();
-            l04 l04Var = this.b;
-            if (l04Var == null) {
-                l04Var = new l04(textView, this);
-                this.b = l04Var;
-            }
-            a.f(l04Var);
-            return charSequence;
-        }
-        return charSequence;
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean deleteSurroundingText(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        return vj2.t(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
+    }
+
+    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
+    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
+        Editable editableText = this.a.getEditableText();
+        this.b.getClass();
+        return vj2.t(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
     }
 }

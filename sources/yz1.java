@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class yz1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -41,17 +41,17 @@ public final class yz1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                e44 e44Var = (e44) frameLayout;
-                e44Var.r.setVisibility(b2 == 1 ? 0 : 8);
-                e44Var.h.setVisibility(b2 == 2 ? 0 : 8);
-                e44Var.n.setVisibility(b2 != 3 ? 8 : 0);
+                g44 g44Var = (g44) frameLayout;
+                g44Var.r.setVisibility(b2 == 1 ? 0 : 8);
+                g44Var.h.setVisibility(b2 == 2 ? 0 : 8);
+                g44Var.n.setVisibility(b2 != 3 ? 8 : 0);
                 break;
             default:
-                hi5 hi5Var = (hi5) frameLayout;
-                if (!hi5Var.c()) {
-                    hi5Var.b(b2);
+                ji5 ji5Var = (ji5) frameLayout;
+                if (!ji5Var.c()) {
+                    ji5Var.b(b2);
                 }
-                hi5Var.e0 = null;
+                ji5Var.e0 = null;
                 break;
         }
     }
@@ -60,10 +60,10 @@ public final class yz1 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 1:
-                e44 e44Var = (e44) this.c;
-                e44Var.r.setVisibility(0);
-                e44Var.h.setVisibility(0);
-                e44Var.n.setVisibility(0);
+                g44 g44Var = (g44) this.c;
+                g44Var.r.setVisibility(0);
+                g44Var.h.setVisibility(0);
+                g44Var.n.setVisibility(0);
                 break;
             default:
                 super.onAnimationStart(animator);

@@ -1,100 +1,90 @@
 // default package
 
 import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.RequestDelegate;
+import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vt6 implements RequestDelegate {
+public final /* synthetic */ class vt6 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ kv7 d;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ vt6(kv7 kv7Var, int i, int i2, byte b) {
+    public /* synthetic */ vt6(Object obj, int i, long j, int i2, byte b) {
         this.a = b;
-        this.d = kv7Var;
+        this.e = obj;
         this.b = i;
-        this.c = i2;
+        this.c = j;
+        this.d = i2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        kv7 kv7Var = this.d;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
-                bm.f3(new q01((MediaController) kv7Var, this.b, tL_error, tLObject, this.c));
-                break;
-            case 1:
-                ij7 ij7Var = (ij7) kv7Var;
-                LongSparseIntArray longSparseIntArray = ij7Var.R0;
-                int i = 0;
-                if (tL_error == null) {
-                    TLRPC.updates_Difference updates_difference = (TLRPC.updates_Difference) tLObject;
-                    if (updates_difference instanceof TLRPC.TL_updates_differenceTooLong) {
-                        bm.f3(new ir1((Object) ij7Var, (Object) updates_difference, this.b, this.c, (byte) 7));
-                        break;
-                    } else {
-                        if (updates_difference instanceof TLRPC.TL_updates_differenceSlice) {
-                            TLRPC.TL_updates_state tL_updates_state = updates_difference.intermediate_state;
-                            ij7Var.Y0(tL_updates_state.pts, tL_updates_state.date, tL_updates_state.qts, true);
+                MediaController mediaController = (MediaController) this.e;
+                int i = this.b;
+                long j = this.c;
+                int i2 = this.d;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                mediaController.x1 = null;
+                if (mediaController.y1) {
+                    MediaController.h0(true);
+                    TLRPC.TL_document tL_document = new TLRPC.TL_document();
+                    mediaController.e1 = tL_document;
+                    tL_document.file_reference = new byte[0];
+                    tL_document.dc_id = TLObject.FLAG_31;
+                    tL_document.id = goa.p();
+                    mediaController.e1.user_id = dlc.h(i).e();
+                    mediaController.e1.mime_type = "audio/ogg";
+                    goa.x();
+                    try {
+                        mediaController.w1 = new b40(a.b, wf4.A(1), new cu6(mediaController));
+                        q40 q40Var = mediaController.w1.b;
+                        q40Var.getClass();
+                        q40.s();
+                        if (q40Var.G != 1 || !q40Var.g()) {
+                            throw new IllegalStateException("Unable to start AudioRecorderV2");
                         }
-                        ro6 ro6Var = new ro6();
-                        ro6 ro6Var2 = new ro6();
-                        for (int i2 = 0; i2 < updates_difference.users.size(); i2++) {
-                            TLRPC.User user = updates_difference.users.get(i2);
-                            ro6Var.k(user.id, user);
+                        q40Var.h.b("start requested");
+                        q40Var.d();
+                        q40Var.u(2);
+                        q40Var.w(0L, -1L, null);
+                        if (o21.a) {
+                            bg4.b("AudioRecorderV2 selected: account=" + i + ", dialog=" + j + ", guid=" + i2);
+                            return;
                         }
-                        for (int i3 = 0; i3 < updates_difference.chats.size(); i3++) {
-                            TLRPC.Chat chat = updates_difference.chats.get(i3);
-                            ro6Var2.k(chat.id, chat);
-                        }
-                        ArrayList arrayList = new ArrayList();
-                        if (!updates_difference.other_updates.isEmpty()) {
-                            while (i < updates_difference.other_updates.size()) {
-                                TLRPC.Update update = updates_difference.other_updates.get(i);
-                                if (update instanceof TL_update.TL_updateMessageID) {
-                                    arrayList.add((TL_update.TL_updateMessageID) update);
-                                    updates_difference.other_updates.remove(i);
-                                } else {
-                                    if (ij7.V1(update) == 2) {
-                                        long S1 = ij7.S1(update);
-                                        int i4 = longSparseIntArray.get(S1);
-                                        if (i4 == 0 && (i4 = ij7Var.getMessagesStorage().O(S1)) != 0) {
-                                            longSparseIntArray.put(S1, i4);
-                                        }
-                                        if (i4 != 0 && ij7.T1(update) <= i4) {
-                                            updates_difference.other_updates.remove(i);
-                                        }
-                                    }
-                                    i++;
-                                }
-                                i--;
-                                i++;
-                            }
-                        }
-                        bm.f3(new xe7(ij7Var, updates_difference, (byte) 15));
-                        ij7Var.getMessagesStorage().a.b(new j25((Object) ij7Var, (Object) updates_difference, (Object) arrayList, (Object) ro6Var, (Object) ro6Var2, (byte) 23));
-                        break;
+                        return;
+                    } catch (Exception e) {
+                        bg4.e("AudioRecorderV2 failed", e);
+                        rv7.f(mediaController.g1).k(rv7.o2, Integer.valueOf(mediaController.f1));
+                        mediaController.t(false);
+                        return;
                     }
-                } else {
-                    ij7Var.a2 = false;
-                    ij7Var.getConnectionsManager().setIsUpdating(false);
-                    zf4.b("received: isUpdating = false");
-                    break;
                 }
-                break;
+                return;
             default:
-                bm.f3(new ooa((nsa) kv7Var, tL_error, this.b, this.c, tLObject, (byte) 0));
-                break;
+                zl7 zl7Var = (zl7) this.e;
+                int i3 = this.b;
+                long j2 = this.c;
+                int i4 = this.d;
+                try {
+                    SQLiteDatabase sQLiteDatabase = zl7Var.b;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("UPDATE OR REPLACE widget_state SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    zl7Var.b.executeFast("UPDATE OR REPLACE widget_heights SET mid = " + i3 + " WHERE uid = " + j2 + " AND mid = " + i4).stepThis().dispose();
+                    return;
+                } catch (Exception e2) {
+                    zl7Var.p(e2, true);
+                    return;
+                }
         }
     }
 }

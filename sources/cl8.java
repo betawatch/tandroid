@@ -1,86 +1,141 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.webkit.CookieManager;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.RadialProgressView;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.transition.Transition;
+import android.transition.TransitionValues;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class cl8 extends gm8 {
-    public final Rect N;
-    public final /* synthetic */ PhotoViewer O;
+public final class cl8 extends Transition {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cl8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
-        super(context);
-        this.O = photoViewer;
-        this.a = wkc.t0;
-        this.w = new ArrayList();
-        this.M = new dl8(this, (byte) 6);
-        this.b = photoViewer2;
-        this.r = c8Var;
-        dy3 dy3Var = new dy3(this, context, context, (byte) 1);
-        this.f = dy3Var;
-        dy3Var.getSettings().setJavaScriptEnabled(true);
-        dy3Var.getSettings().setDomStorageEnabled(true);
-        dy3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        dy3Var.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(dy3Var, true);
-        dy3Var.setWebViewClient(new pv(this, (byte) 2));
-        addView(dy3Var, x2f.e(-1, -1, 51));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(17);
-        linearLayout.setVisibility(8);
-        addView(linearLayout, x2f.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        xyb.X(textView, vxb.s6, null);
-        textView.setGravity(17);
-        linearLayout.addView(textView, x2f.r(-2, -2, 1));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 16.0f);
-        int i = vxb.h6;
-        xyb.X(textView2, i, null);
-        textView2.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(12.0f), bm.M(8.0f));
-        int i2 = nxb.a;
-        textView2.setBackground(nxb.d(0, nxb.b(vxb.v0(null, i, false)), 12.0f));
-        textView2.setVisibility(8);
-        linearLayout.addView(textView2, x2f.t(-2, -2, 1, 0, 8, 0, 0));
-        wb wbVar = new wb((byte) 28, context, this);
-        this.h = wbVar;
-        wbVar.setBackgroundColor(-16777216);
-        wbVar.setVisibility(4);
-        addView(wbVar, x2f.c(-1.0f, -1));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.n = radialProgressView;
-        radialProgressView.setVisibility(4);
-        addView(radialProgressView, x2f.e(-2, -2, 17));
-        this.N = new Rect();
+    public /* synthetic */ cl8(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void j(Canvas canvas, int i, int i2) {
-        Bitmap n = this.O.B4.n();
-        if (n != null) {
-            float min = Math.min(i / n.getWidth(), i2 / n.getHeight());
-            int width = (int) (n.getWidth() * min);
-            int height = (int) (n.getHeight() * min);
-            int i3 = (i2 - height) / 2;
-            int i4 = (i - width) / 2;
-            Rect rect = this.N;
-            rect.set(i4, i3, width + i4, height + i3);
-            canvas.drawBitmap(n, (Rect) null, rect, (Paint) null);
+    @Override // android.transition.Transition
+    public final void captureEndValues(TransitionValues transitionValues) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (transitionValues.view == photoViewer.R1) {
+                    transitionValues.values.put("translationY", Integer.valueOf(photoViewer.U1.getPendingMarginTopDiff()));
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                if (transitionValues.view == secretMediaViewer.Y) {
+                    transitionValues.values.put("translationY", Integer.valueOf(secretMediaViewer.Z.getPendingMarginTopDiff()));
+                    break;
+                }
+                break;
+            default:
+                transitionValues.values.put("start", Boolean.FALSE);
+                peb pebVar = (peb) obj;
+                transitionValues.values.put("offset", Integer.valueOf(pebVar.b.getTop() + pebVar.U1));
+                break;
         }
+    }
+
+    @Override // android.transition.Transition
+    public final void captureStartValues(TransitionValues transitionValues) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                View view = transitionValues.view;
+                zk8 zk8Var = ((PhotoViewer) obj).U1;
+                if (view == zk8Var) {
+                    transitionValues.values.put("scrollY", Integer.valueOf(zk8Var.getScrollY()));
+                    break;
+                }
+                break;
+            case 1:
+                break;
+            case 2:
+                View view2 = transitionValues.view;
+                zk8 zk8Var2 = ((SecretMediaViewer) obj).Z;
+                if (view2 == zk8Var2) {
+                    transitionValues.values.put("scrollY", Integer.valueOf(zk8Var2.getScrollY()));
+                    break;
+                }
+                break;
+            default:
+                transitionValues.values.put("start", Boolean.TRUE);
+                peb pebVar = (peb) obj;
+                transitionValues.values.put("offset", Integer.valueOf(pebVar.b.getTop() + pebVar.U1));
+                break;
+        }
+    }
+
+    @Override // android.transition.Transition
+    public final Animator createAnimator(ViewGroup viewGroup, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        int intValue;
+        int intValue2;
+        byte b = this.a;
+        Object obj = this.b;
+        byte b2 = 1;
+        byte b3 = 0;
+        switch (b) {
+            case 0:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (transitionValues.view == photoViewer.U1) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
+                    ofInt.addListener(new bl8(this, b3));
+                    ofInt.addUpdateListener(new sf6(this, (byte) 16));
+                    return ofInt;
+                }
+                if (transitionValues2.view != photoViewer.R1 || (intValue = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
+                    return null;
+                }
+                ObjectAnimator ofFloat = ObjectAnimator.ofFloat(photoViewer.R1, (Property<pl8, Float>) View.TRANSLATION_Y, 0.0f, intValue);
+                ofFloat.addListener(new bl8(this, b2));
+                return ofFloat;
+            case 1:
+                ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat2.addUpdateListener(new e29(this, (byte) 21));
+                return ofFloat2;
+            case 2:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) obj;
+                if (transitionValues.view == secretMediaViewer.Z) {
+                    ValueAnimator ofInt2 = ValueAnimator.ofInt(((Integer) transitionValues.values.get("scrollY")).intValue(), 0);
+                    ofInt2.addListener(new x6a(this, b3));
+                    ofInt2.addUpdateListener(new e29(this, (byte) 26));
+                    return ofInt2;
+                }
+                if (transitionValues2.view != secretMediaViewer.Y || (intValue2 = ((Integer) transitionValues2.values.get("translationY")).intValue()) == 0) {
+                    return null;
+                }
+                ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(secretMediaViewer.Y, (Property<pl8, Float>) View.TRANSLATION_Y, 0.0f, intValue2);
+                ofFloat3.addListener(new x6a(this, b2));
+                return ofFloat3;
+            default:
+                int i = ((peb) obj).U1;
+                int intValue3 = ((Integer) transitionValues.values.get("offset")).intValue() - ((Integer) transitionValues2.values.get("offset")).intValue();
+                ValueAnimator ofFloat4 = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat4.setDuration(250L);
+                ofFloat4.addUpdateListener(new co(this, intValue3, i, (byte) 5));
+                return ofFloat4;
+        }
+    }
+
+    private final void a(TransitionValues transitionValues) {
+    }
+
+    private final void b(TransitionValues transitionValues) {
     }
 }

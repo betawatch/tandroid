@@ -1,6 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class fm9 extends Exception {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class fm9 implements nv7 {
+    public final int a;
+    public final u6b b;
+    public final xl9 c;
+    public cm9 d;
+    public boolean e;
+
+    public fm9(int i, long j) {
+        this.a = i;
+        u6b u6bVar = new u6b(i, 0L, false);
+        this.b = u6bVar;
+        u6bVar.p = j;
+        xl9 xl9Var = new xl9(i, j, new lb7(this, (byte) 29));
+        xl9Var.x = true;
+        this.c = xl9Var;
+    }
+
+    public final void a() {
+        if (this.e) {
+            return;
+        }
+        rv7.f(this.a).b(this, rv7.J3);
+        this.b.a();
+        this.c.q(false);
+        this.e = true;
+    }
+
+    public final void b() {
+        if (this.e) {
+            rv7.f(this.a).n(this, rv7.J3);
+            this.b.f();
+            this.c.i();
+            this.e = false;
+        }
+    }
+
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        cm9 cm9Var;
+        if (i == rv7.J3 && objArr[1] == this.b && (cm9Var = this.d) != null) {
+            cm9Var.run();
+        }
+    }
 }

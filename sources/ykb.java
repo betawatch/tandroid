@@ -1,15 +1,155 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.io.File;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class ykb extends g63 {
-    public final /* synthetic */ nlb F;
+public final class ykb extends r58 {
+    public boolean e2;
+    public final /* synthetic */ ulb f2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ykb(nlb nlbVar, Context context, clb clbVar) {
-        super(context, clbVar);
-        this.F = nlbVar;
+    public ykb(ulb ulbVar, Context context, boolean z, File file, boolean z2, boolean z3, tlb tlbVar, Activity activity, int i, Bitmap bitmap, Bitmap bitmap2, int i2, ArrayList arrayList, dib dibVar, int i3, int i4, ku6 ku6Var, cn0 cn0Var, s83 s83Var, v10 v10Var, jlb jlbVar) {
+        super(context, z, file, z2, z3, tlbVar, activity, i, bitmap, bitmap2, i2, arrayList, dibVar, i3, i4, ku6Var, cn0Var, s83Var, v10Var, jlbVar);
+        this.f2 = ulbVar;
+    }
+
+    @Override // e74
+    public final void B(boolean z) {
+        ulb ulbVar = this.f2;
+        ulbVar.p1.a(true, z, ulbVar.j0);
+    }
+
+    @Override // e74
+    public final void C() {
+        ulb ulbVar = this.f2;
+        ulbVar.w1.I0(false);
+        ulbVar.d1.clearAnimation();
+        ViewPropertyAnimator duration = ulbVar.d1.animate().alpha(0.0f).setDuration(180L);
+        f73 f73Var = f73.g;
+        duration.setInterpolator(f73Var).start();
+        if (ulbVar.h0 != 2) {
+            ulbVar.Z0.clearAnimation();
+            ulbVar.Z0.animate().alpha(0.0f).setDuration(180L).setInterpolator(f73Var).start();
+        }
+        P0(o(), false);
+    }
+
+    public final void P0(boolean z, boolean z2) {
+        ulb ulbVar = this.f2;
+        rfc rfcVar = ulbVar.q1;
+        if (!z) {
+            rfcVar.a(false, z2);
+            ulbVar.q1.clearAnimation();
+            ulbVar.q1.animate().alpha(0.0f).withEndAction(new q48(this, (byte) 1)).setDuration(180L).setInterpolator(f73.g).setStartDelay(z2 ? 500L : 0L).start();
+        } else {
+            rfcVar.setVisibility(0);
+            ulbVar.q1.setAlpha(0.0f);
+            ulbVar.q1.clearAnimation();
+            ulbVar.q1.animate().alpha(1.0f).setDuration(180L).setInterpolator(f73.g).start();
+        }
+    }
+
+    @Override // e74
+    public final void d(boolean z) {
+        ulb ulbVar = this.f2;
+        ulbVar.p1.b(ulbVar.d1.getText());
+        ulbVar.p1.a(false, z && this.e2, null);
+    }
+
+    @Override // e74
+    public final void e(boolean z) {
+        g74 g74Var;
+        if (!o()) {
+            z = false;
+        }
+        ulb ulbVar = this.f2;
+        ulbVar.d1.clearAnimation();
+        ViewPropertyAnimator duration = ulbVar.d1.animate().alpha(ulbVar.h0 == -1 ? 1.0f : 0.0f).setDuration(180L);
+        f73 f73Var = f73.g;
+        duration.setInterpolator(f73Var).start();
+        ulbVar.Z0.clearAnimation();
+        ViewPropertyAnimator animate = ulbVar.Z0.animate();
+        int i = ulbVar.h0;
+        animate.alpha((i == -1 || i == 2) ? 1.0f : 0.0f).setDuration(180L).setInterpolator(f73Var).start();
+        P0(false, z);
+        if (z && (g74Var = this.k0) != null) {
+            v0(g74Var);
+        }
+        N0();
+        this.Q1 = true;
+        this.e2 = false;
+    }
+
+    @Override // e74
+    public final void f() {
+        this.e2 = false;
+        P0(o(), false);
+        this.f2.p1.a(false, false, null);
+    }
+
+    @Override // e74
+    public final void g() {
+        this.e2 = true;
+        this.f2.w1.I0(false);
+        P0(false, false);
+    }
+
+    @Override // r58
+    public final void i0() {
+        ulb ulbVar = this.f2;
+        ulbVar.d1.f.l();
+        ulbVar.l0(0, false, true);
+        g74 g74Var = this.k0;
+        if (!(g74Var instanceof wvb) || this.l0) {
+            return;
+        }
+        wvb wvbVar = (wvb) g74Var;
+        if (wvbVar instanceof yd1) {
+            yd1 yd1Var = (yd1) wvbVar;
+            yd1Var.z();
+            if (yd1Var.E0 == null) {
+                return;
+            }
+        }
+        this.l0 = true;
+        wvbVar.q();
+        View focusedView = wvbVar.getFocusedView();
+        focusedView.requestFocus();
+        bm.H3(focusedView);
+    }
+
+    @Override // e74
+    public final void j(boolean z) {
+        this.f2.q1.a(z, false);
+    }
+
+    @Override // r58
+    public final void s0(boolean z) {
+        ulb ulbVar = this.f2;
+        jlb jlbVar = ulbVar.Y0;
+        if (jlbVar != null) {
+            jlbVar.x(6, z);
+            n91 n91Var = ulbVar.k1;
+            if (n91Var != null) {
+                ((go8) n91Var.c).a(ulbVar.Y0.j(), true);
+            }
+        }
+        klb klbVar = ulbVar.d1;
+        if (klbVar != null) {
+            klbVar.e0 = z;
+            klbVar.M.b(z);
+        }
+    }
+
+    @Override // e74
+    public final void x() {
+        this.f2.w1.I0(false);
     }
 }

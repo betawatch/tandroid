@@ -2,21 +2,21 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ParkedOnlyOnClickListener implements e08 {
-    private final e08 mListener;
+public final class ParkedOnlyOnClickListener implements h08 {
+    private final h08 mListener;
 
-    private ParkedOnlyOnClickListener(e08 e08Var) {
-        this.mListener = e08Var;
+    private ParkedOnlyOnClickListener(h08 h08Var) {
+        this.mListener = h08Var;
     }
 
-    public static ParkedOnlyOnClickListener create(e08 e08Var) {
-        Objects.requireNonNull(e08Var);
-        return new ParkedOnlyOnClickListener(e08Var);
+    public static ParkedOnlyOnClickListener create(h08 h08Var) {
+        Objects.requireNonNull(h08Var);
+        return new ParkedOnlyOnClickListener(h08Var);
     }
 
-    @Override // e08
+    @Override // h08
     public void onClick() {
         this.mListener.onClick();
     }

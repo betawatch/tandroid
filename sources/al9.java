@@ -1,24 +1,18 @@
 // default package
 
-import java.io.Serializable;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class al9 implements z2b, omc {
-    public final /* synthetic */ em9 a;
+public final class al9 {
+    public final boolean a;
+    public final CharSequence b;
 
-    public /* synthetic */ al9(em9 em9Var) {
-        this.a = em9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public al9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    @Override // z2b
-    public final void a(TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
-        this.a.k0(tL_starGiftUnique, j, z);
-    }
-
-    @Override // omc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.o0((zhc) obj);
+    public static al9 a(CharSequence charSequence) {
+        return new al9(0, charSequence);
     }
 }

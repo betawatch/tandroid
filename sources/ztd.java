@@ -1,6 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface ztd {
+public abstract class ztd {
+    public static final xb4 a;
+    public static final xb4[] b;
+
+    static {
+        xb4 xb4Var = new xb4("sms_code_autofill", 2L);
+        xb4 xb4Var2 = new xb4("sms_code_browser", 2L);
+        xb4 xb4Var3 = new xb4("sms_retrieve", 1L);
+        a = xb4Var3;
+        b = new xb4[]{xb4Var, xb4Var2, xb4Var3, new xb4("user_consent", 3L)};
+    }
 }

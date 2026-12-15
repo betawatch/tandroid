@@ -1,38 +1,48 @@
 // default package
 
-import org.webrtc.MediaConstraints;
+import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zc8 implements NativeLifecycleLock.NativeRunnable {
+public final /* synthetic */ class zc8 implements NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ SdpObserver c;
-    public final /* synthetic */ MediaConstraints d;
+    public final /* synthetic */ MediaStream c;
 
-    public /* synthetic */ zc8(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public /* synthetic */ zc8(PeerConnection peerConnection, MediaStream mediaStream, byte b) {
         this.a = b;
         this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.c = mediaStream;
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$addStream$17;
+        lambda$addStream$17 = this.b.lambda$addStream$17(this.c);
+        return lambda$addStream$17;
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
-        SdpObserver sdpObserver = this.c;
+        MediaStream mediaStream = this.c;
         PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                peerConnection.lambda$removeStream$19(mediaStream);
                 break;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                peerConnection.lambda$dispose$47(mediaStream);
                 break;
         }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$addStream$16;
+        lambda$addStream$16 = this.b.lambda$addStream$16(this.c, j);
+        return lambda$addStream$16;
     }
 }

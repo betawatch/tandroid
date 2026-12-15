@@ -1,51 +1,62 @@
 // default package
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class djc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+public final class djc extends g3a {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-    public djc(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.c = optString;
-        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
-        if (TextUtils.isEmpty(optString)) {
-            ei6.j("Product type cannot be empty.");
-            throw null;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public djc(qz2 qz2Var, d03 d03Var) {
+        super(qz2Var, d03Var.get(r0) == null ? d03Var.plus(r0) : d03Var);
+        ejc ejcVar = ejc.a;
+        this.f = new ThreadLocal();
+        if (qz2Var.getContext().get(bm2.b) instanceof g03) {
+            return;
         }
-        jSONObject.optString("serializedDocid");
+        Object c = etd.c(d03Var, null);
+        etd.a(d03Var, c);
+        T(d03Var, c);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof djc) {
-            return TextUtils.equals(this.a, ((djc) obj).a);
-        }
-        return false;
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public final void T(d03 d03Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new f68(d03Var, obj));
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return ms9.k(sb, this.d, "}");
+    @Override // g3a, f26
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            f68 f68Var = (f68) this.f.get();
+            if (f68Var != null) {
+                etd.a((d03) f68Var.a, f68Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = bae.a(obj);
+        qz2 qz2Var = this.e;
+        d03 context = qz2Var.getContext();
+        Object c = etd.c(context, null);
+        djc c2 = c != etd.a ? dpe.c(qz2Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                etd.a(context, c);
+            }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                etd.a(context, c);
+            }
+            throw th;
+        }
     }
 }

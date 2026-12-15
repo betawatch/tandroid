@@ -1,47 +1,54 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class def extends x43 {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ def(byte b) {
-        super((byte) 4);
-        this.b = b;
+public abstract class def {
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
+        }
+        return i2;
     }
 
-    @Override // x43
-    public final Object a(Object obj) {
-        switch (this.b) {
-            case 0:
-                nbf nbfVar = (nbf) obj;
-                wm7 c = wm7.c();
-                return new zcf(c.b(), (ssa) c.a(ssa.class), new fcf(wm7.c().b(), nbfVar), nbfVar.a);
-            case 1:
-                wm7 c2 = wm7.c();
-                return new lgf(c2.b(), (ssa) c2.a(ssa.class), new cgf(wm7.c().b(), (qff) obj));
-            case 2:
-                wm7 c3 = wm7.c();
-                return new gjf(c3.b(), (ssa) c3.a(ssa.class), new uif(wm7.c().b(), (nif) obj));
-            case 3:
-                wm7 c4 = wm7.c();
-                Context b = wm7.c().b();
-                ArrayList arrayList = new ArrayList();
-                ((qrf) obj).getClass();
-                bod bodVar = new bod();
-                c71 c71Var = c71.e;
-                ifc.b(b);
-                ifc.a().c(c71Var);
-                c71.d.contains(new l64("json"));
-                arrayList.add(bodVar);
-                return new nsf(c4.b(), (ssa) c4.a(ssa.class));
-            default:
-                wm7 c5 = wm7.c();
-                return new ytf(c5.b(), (ssa) c5.a(ssa.class), new ttf(wm7.c().b(), (mtf) obj));
+    public static r89 b(s68 s68Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, s68Var, false);
         }
+        s68Var.y((int) s68Var.r(), StandardCharsets.UTF_8);
+        long r = s68Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = s68Var.y((int) s68Var.r(), StandardCharsets.UTF_8);
+        }
+        if (z2 && (s68Var.A() & 1) == 0) {
+            throw v68.a("framing bit expected to be set", null);
+        }
+        return new r89(strArr, (byte) 20);
+    }
+
+    public static boolean c(int i, s68 s68Var, boolean z) {
+        if (s68Var.a() < 7) {
+            if (z) {
+                return false;
+            }
+            throw v68.a("too short header: " + s68Var.a(), null);
+        }
+        if (s68Var.A() != i) {
+            if (z) {
+                return false;
+            }
+            throw v68.a("expected header type " + Integer.toHexString(i), null);
+        }
+        if (s68Var.A() == 118 && s68Var.A() == 111 && s68Var.A() == 114 && s68Var.A() == 98 && s68Var.A() == 105 && s68Var.A() == 115) {
+            return true;
+        }
+        if (z) {
+            return false;
+        }
+        throw v68.a("expected characters 'vorbis'", null);
     }
 }

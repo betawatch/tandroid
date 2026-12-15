@@ -1,30 +1,64 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class kh6 extends cq7 {
+    public final njd l;
+    public x96 m;
+    public w41 n;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class kh6 extends FrameLayout {
-    public final int a;
-
-    public kh6(Context context, int i, int i2) {
-        super(context);
-        this.a = i2;
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        radialProgressView.setSize(i);
-        addView(radialProgressView, x2f.e(-2, -2, 17));
+    public kh6(njd njdVar) {
+        this.l = njdVar;
+        if (njdVar.a == null) {
+            njdVar.a = this;
+        } else {
+            prb.b("There is already a listener registered");
+            throw null;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // cq7
+    public final void e() {
+        njd njdVar = this.l;
+        njdVar.b = true;
+        njdVar.d = false;
+        njdVar.c = false;
+        njdVar.i.drainPermits();
+        njdVar.c();
     }
 
-    public kh6(Context context) {
-        this(context, bm.M(40.0f), bm.M(54.0f));
+    @Override // cq7
+    public final void f() {
+        this.l.b = false;
+    }
+
+    @Override // cq7
+    public final void h(iz7 iz7Var) {
+        super.h(iz7Var);
+        this.m = null;
+        this.n = null;
+    }
+
+    public final void j() {
+        x96 x96Var = this.m;
+        w41 w41Var = this.n;
+        if (x96Var == null || w41Var == null) {
+            return;
+        }
+        super.h(w41Var);
+        d(x96Var, w41Var);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        sb.append("LoaderInfo{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" #0 : ");
+        Class<?> cls = this.l.getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append("}}");
+        return sb.toString();
     }
 }

@@ -1,251 +1,112 @@
 // default package
 
-import java.lang.reflect.Field;
-import java.nio.Buffer;
-import java.nio.ByteOrder;
-import java.security.AccessController;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import libcore.io.Memory;
-import sun.misc.Unsafe;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class tue {
-    public static final Unsafe a;
-    public static final Class b;
-    public static final bkc c;
-    public static final boolean d;
-    public static final boolean e;
-    public static final long f;
-    public static final boolean g;
+public final class tue extends ive {
+    public final int a;
+    public final fzd b;
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
-    static {
-        Unsafe unsafe;
-        boolean z;
-        bkc bkcVar;
-        boolean z2;
-        Field b2;
-        bkc bkcVar2;
-        fue fueVar = null;
-        try {
-            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 4));
-        } catch (Throwable unused) {
-            unsafe = null;
-        }
-        a = unsafe;
-        int i = m7e.a;
-        b = Memory.class;
-        Class<?> cls = Long.TYPE;
-        boolean l = l(cls);
-        Class<?> cls2 = Integer.TYPE;
-        boolean l2 = l(cls2);
-        char c2 = 1;
-        byte b3 = 0;
-        if (unsafe != null) {
-            if (l) {
-                fueVar = new fue(unsafe, c2 == true ? 1 : 0);
-            } else if (l2) {
-                fueVar = new fue(unsafe, b3);
+    public tue(fzd fzdVar) {
+        fzdVar.getClass();
+        this.b = fzdVar;
+        bkc u = fzdVar.entrySet().u();
+        int i = 0;
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            int a = ((ive) entry.getKey()).a();
+            i = i < a ? a : i;
+            int a2 = ((ive) entry.getValue()).a();
+            if (i < a2) {
+                i = a2;
             }
         }
-        c = fueVar;
-        if (fueVar != null) {
-            try {
-                Class<?> cls3 = fueVar.a.getClass();
-                cls3.getMethod("objectFieldOffset", Field.class);
-                cls3.getMethod("getLong", Object.class, cls);
-            } catch (Throwable th) {
-                Logger.getLogger(tue.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
-            }
-            if (b() != null) {
-                z = true;
-                d = z;
-                bkcVar = c;
-                if (bkcVar != null) {
-                    try {
-                        Class<?> cls4 = bkcVar.a.getClass();
-                        cls4.getMethod("objectFieldOffset", Field.class);
-                        cls4.getMethod("arrayBaseOffset", Class.class);
-                        cls4.getMethod("arrayIndexScale", Class.class);
-                        cls4.getMethod("getInt", Object.class, cls);
-                        cls4.getMethod("putInt", Object.class, cls, cls2);
-                        cls4.getMethod("getLong", Object.class, cls);
-                        cls4.getMethod("putLong", Object.class, cls, cls);
-                        cls4.getMethod("getObject", Object.class, cls);
-                        cls4.getMethod("putObject", Object.class, cls, Object.class);
-                        z2 = true;
-                    } catch (Throwable th2) {
-                        Logger.getLogger(tue.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
-                    }
-                    e = z2;
-                    f = m(byte[].class);
-                    m(boolean[].class);
-                    a(boolean[].class);
-                    m(int[].class);
-                    a(int[].class);
-                    m(long[].class);
-                    a(long[].class);
-                    m(float[].class);
-                    a(float[].class);
-                    m(double[].class);
-                    a(double[].class);
-                    m(Object[].class);
-                    a(Object[].class);
-                    b2 = b();
-                    if (b2 != null && (bkcVar2 = c) != null) {
-                        bkcVar2.a.objectFieldOffset(b2);
-                    }
-                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-                }
-                z2 = false;
-                e = z2;
-                f = m(byte[].class);
-                m(boolean[].class);
-                a(boolean[].class);
-                m(int[].class);
-                a(int[].class);
-                m(long[].class);
-                a(long[].class);
-                m(float[].class);
-                a(float[].class);
-                m(double[].class);
-                a(double[].class);
-                m(Object[].class);
-                a(Object[].class);
-                b2 = b();
-                if (b2 != null) {
-                    bkcVar2.a.objectFieldOffset(b2);
-                }
-                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-            }
-        }
-        z = false;
-        d = z;
-        bkcVar = c;
-        if (bkcVar != null) {
-        }
-        z2 = false;
-        e = z2;
-        f = m(byte[].class);
-        m(boolean[].class);
-        a(boolean[].class);
-        m(int[].class);
-        a(int[].class);
-        m(long[].class);
-        a(long[].class);
-        m(float[].class);
-        a(float[].class);
-        m(double[].class);
-        a(double[].class);
-        m(Object[].class);
-        a(Object[].class);
-        b2 = b();
-        if (b2 != null) {
-        }
-        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
-    }
-
-    public static void a(Class cls) {
-        if (e) {
-            c.a.arrayIndexScale(cls);
+        int i2 = i + 1;
+        this.a = i2;
+        if (i2 > 8) {
+            throw new in2("Exceeded cutoff limit for max depth of cbor value");
         }
     }
 
-    public static Field b() {
-        Field field;
-        Field field2;
-        int i = m7e.a;
+    @Override // ive
+    public final int a() {
+        return this.a;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        int compareTo;
+        ive iveVar = (ive) obj;
+        int zza = iveVar.zza();
+        int c = ive.c((byte) -96);
+        if (c != zza) {
+            return c - iveVar.zza();
+        }
+        fzd fzdVar = ((tue) iveVar).b;
+        fzd fzdVar2 = this.b;
+        if (fzdVar2.d.size() != fzdVar.d.size()) {
+            return fzdVar2.d.size() - fzdVar.d.size();
+        }
+        bkc u = fzdVar2.entrySet().u();
+        bkc u2 = fzdVar.entrySet().u();
+        do {
+            if (!u.hasNext() && !u2.hasNext()) {
+                return 0;
+            }
+            Map.Entry entry = (Map.Entry) u.next();
+            Map.Entry entry2 = (Map.Entry) u2.next();
+            int compareTo2 = ((ive) entry.getKey()).compareTo((ive) entry2.getKey());
+            if (compareTo2 != 0) {
+                return compareTo2;
+            }
+            compareTo = ((ive) entry.getValue()).compareTo((ive) entry2.getValue());
+        } while (compareTo == 0);
+        return compareTo;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && tue.class == obj.getClass()) {
+            return this.b.equals(((tue) obj).b);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(ive.c((byte) -96)), this.b});
+    }
+
+    public final String toString() {
+        fzd fzdVar = this.b;
+        if (fzdVar.isEmpty()) {
+            return "{}";
+        }
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        bkc u = fzdVar.entrySet().u();
+        while (u.hasNext()) {
+            Map.Entry entry = (Map.Entry) u.next();
+            linkedHashMap.put(((ive) entry.getKey()).toString().replace("\n", "\n  "), ((ive) entry.getValue()).toString().replace("\n", "\n  "));
+        }
+        bsd bsdVar = new bsd();
+        StringBuilder sb = new StringBuilder("{\n  ");
         try {
-            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
-        } catch (Throwable unused) {
-            field = null;
-        }
-        if (field != null) {
-            return field;
-        }
-        try {
-            field2 = Buffer.class.getDeclaredField("address");
-        } catch (Throwable unused2) {
-            field2 = null;
-        }
-        if (field2 == null || field2.getType() != Long.TYPE) {
+            dgf.a(sb, linkedHashMap.entrySet().iterator(), bsdVar);
+            sb.append("\n}");
+            return sb.toString();
+        } catch (IOException e) {
+            i57.a(e);
             return null;
         }
-        return field2;
     }
 
-    public static void c(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = unsafe.getInt(obj, j2);
-        int i2 = ((~((int) j)) & 3) << 3;
-        unsafe.putInt(obj, j2, (i & (~(ov7.d4 << i2))) | ((b2 & 255) << i2));
-    }
-
-    public static void d(Object obj, long j, byte b2) {
-        Unsafe unsafe = c.a;
-        long j2 = (-4) & j;
-        int i = (((int) j) & 3) << 3;
-        unsafe.putInt(obj, j2, (unsafe.getInt(obj, j2) & (~(ov7.d4 << i))) | ((b2 & 255) << i));
-    }
-
-    public static int e(Object obj, long j) {
-        return c.a.getInt(obj, j);
-    }
-
-    public static long f(Object obj, long j) {
-        return c.a.getLong(obj, j);
-    }
-
-    public static Object g(Object obj, long j) {
-        return c.a.getObject(obj, j);
-    }
-
-    public static void h(Object obj, long j, int i) {
-        c.a.putInt(obj, j, i);
-    }
-
-    public static void i(Object obj, long j, Object obj2) {
-        c.a.putObject(obj, j, obj2);
-    }
-
-    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & ov7.d4)) != 0;
-    }
-
-    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
-        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & ov7.d4)) != 0;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static boolean l(Class cls) {
-        int i = m7e.a;
-        try {
-            Class cls2 = b;
-            Class cls3 = Boolean.TYPE;
-            cls2.getMethod("peekLong", cls, cls3);
-            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
-            Class cls4 = Integer.TYPE;
-            cls2.getMethod("pokeInt", cls, cls4, cls3);
-            cls2.getMethod("peekInt", cls, cls3);
-            cls2.getMethod("pokeByte", cls, Byte.TYPE);
-            cls2.getMethod("peekByte", cls);
-            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
-            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
-            return true;
-        } catch (Throwable unused) {
-            return false;
-        }
-    }
-
-    public static int m(Class cls) {
-        if (e) {
-            return c.a.arrayBaseOffset(cls);
-        }
-        return -1;
+    @Override // ive
+    public final int zza() {
+        return ive.c((byte) -96);
     }
 }

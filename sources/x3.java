@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class x3 extends v0e {
+public final class x3 extends f1e {
     public final AtomicReferenceFieldUpdater a;
     public final AtomicReferenceFieldUpdater b;
     public final AtomicReferenceFieldUpdater c;
@@ -19,7 +19,7 @@ public final class x3 extends v0e {
         this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // v0e
+    @Override // f1e
     public final boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -31,7 +31,7 @@ public final class x3 extends v0e {
         return false;
     }
 
-    @Override // v0e
+    @Override // f1e
     public final boolean b(b4 b4Var, Object obj, Object obj2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -43,7 +43,7 @@ public final class x3 extends v0e {
         return false;
     }
 
-    @Override // v0e
+    @Override // f1e
     public final boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
         AtomicReferenceFieldUpdater atomicReferenceFieldUpdater;
         do {
@@ -55,12 +55,12 @@ public final class x3 extends v0e {
         return false;
     }
 
-    @Override // v0e
+    @Override // f1e
     public final void d(a4 a4Var, a4 a4Var2) {
         this.b.lazySet(a4Var, a4Var2);
     }
 
-    @Override // v0e
+    @Override // f1e
     public final void e(a4 a4Var, Thread thread) {
         this.a.lazySet(a4Var, thread);
     }

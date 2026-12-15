@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class CheckBoxSquare extends View {
     public final RectF a;
@@ -24,18 +24,18 @@ public class CheckBoxSquare extends View {
     public int s;
     public int w;
     public int x;
-    public final rxb y;
+    public final yxb y;
 
-    public CheckBoxSquare(rxb rxbVar, Context context, boolean z) {
+    public CheckBoxSquare(yxb yxbVar, Context context, boolean z) {
         super(context);
-        this.y = rxbVar;
-        if (vxb.m0 == null) {
-            vxb.N(context);
+        this.y = yxbVar;
+        if (cyb.m0 == null) {
+            cyb.N(context);
         }
         boolean z2 = this.r;
-        this.s = z2 ? vxb.s5 : vxb.S6;
-        this.w = z2 ? vxb.q5 : vxb.Q6;
-        this.x = z2 ? vxb.r5 : vxb.R6;
+        this.s = z2 ? cyb.s5 : cyb.S6;
+        this.w = z2 ? cyb.q5 : cyb.Q6;
+        this.x = z2 ? cyb.r5 : cyb.R6;
         this.a = new RectF();
         Bitmap createBitmap = Bitmap.createBitmap(bm.M(18.0f), bm.M(18.0f), Bitmap.Config.ARGB_4444);
         this.b = createBitmap;
@@ -86,21 +86,21 @@ public class CheckBoxSquare extends View {
             return;
         }
         int i = this.s;
-        rxb rxbVar = this.y;
-        int u0 = vxb.u0(i, rxbVar);
-        int u02 = vxb.u0(this.w, rxbVar);
+        yxb yxbVar = this.y;
+        int u0 = cyb.u0(i, yxbVar);
+        int u02 = cyb.u0(this.w, yxbVar);
         float f3 = this.d;
         if (f3 <= 0.5f) {
             f2 = f3 / 0.5f;
-            vxb.m0.setColor(Color.rgb(Color.red(u0) + ((int) ((Color.red(u02) - Color.red(u0)) * f2)), Color.green(u0) + ((int) ((Color.green(u02) - Color.green(u0)) * f2)), Color.blue(u0) + ((int) ((Color.blue(u02) - Color.blue(u0)) * f2))));
+            cyb.m0.setColor(Color.rgb(Color.red(u0) + ((int) ((Color.red(u02) - Color.red(u0)) * f2)), Color.green(u0) + ((int) ((Color.green(u02) - Color.green(u0)) * f2)), Color.blue(u0) + ((int) ((Color.blue(u02) - Color.blue(u0)) * f2))));
             f = f2;
         } else {
-            vxb.m0.setColor(u02);
+            cyb.m0.setColor(u02);
             f = 2.0f - (f3 / 0.5f);
             f2 = 1.0f;
         }
         if (this.n) {
-            vxb.m0.setColor(vxb.u0(this.r ? vxb.t5 : vxb.T6, rxbVar));
+            cyb.m0.setColor(cyb.u0(this.r ? cyb.t5 : cyb.T6, yxbVar));
         }
         float M = bm.M(1.0f) * f;
         RectF rectF = this.a;
@@ -109,19 +109,19 @@ public class CheckBoxSquare extends View {
         bitmap.eraseColor(0);
         float M2 = bm.M(4.0f);
         float M3 = bm.M(4.0f);
-        Paint paint = vxb.m0;
+        Paint paint = cyb.m0;
         Canvas canvas2 = this.c;
         canvas2.drawRoundRect(rectF, M2, M3, paint);
         if (f2 != 1.0f) {
             float min = Math.min(bm.M(7.0f), (bm.M(7.0f) * f2) + M);
             rectF.set(bm.M(1.33f) + min, bm.M(1.33f) + min, bm.M(16.66f) - min, bm.M(16.66f) - min);
-            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), vxb.k0);
+            canvas2.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), cyb.k0);
         }
         if (this.d > 0.5f) {
-            vxb.l0.setColor(vxb.u0(this.x, rxbVar));
+            cyb.l0.setColor(cyb.u0(this.x, yxbVar));
             float f4 = 1.0f - f;
-            canvas2.drawLine(bm.M(7.0f), (int) bm.O(13.0f), (int) (bm.M(7.0f) - (bm.M(3.0f) * f4)), (int) (bm.O(13.0f) - (bm.M(3.0f) * f4)), vxb.l0);
-            canvas2.drawLine((int) bm.O(7.0f), (int) bm.O(13.0f), (int) ((bm.M(7.0f) * f4) + bm.O(7.0f)), (int) (bm.O(13.0f) - (bm.M(7.0f) * f4)), vxb.l0);
+            canvas2.drawLine(bm.M(7.0f), (int) bm.O(13.0f), (int) (bm.M(7.0f) - (bm.M(3.0f) * f4)), (int) (bm.O(13.0f) - (bm.M(3.0f) * f4)), cyb.l0);
+            canvas2.drawLine((int) bm.O(7.0f), (int) bm.O(13.0f), (int) ((bm.M(7.0f) * f4) + bm.O(7.0f)), (int) (bm.O(13.0f) - (bm.M(7.0f) * f4)), cyb.l0);
         }
         canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
     }

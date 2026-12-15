@@ -1,45 +1,117 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.Components.p;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class xzb extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ p0c e;
+public final class xzb implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public int b = 0;
+    public final /* synthetic */ w0c c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xzb(p0c p0cVar, boolean z, int i, int i2, boolean z2) {
-        this.e = p0cVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public /* synthetic */ xzb(w0c w0cVar, byte b) {
+        this.a = b;
+        this.c = w0cVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        p0c p0cVar = this.e;
-        p0cVar.t1 = null;
-        FrameLayout[] frameLayoutArr = p0cVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (!this.a) {
-            frameLayoutArr[i].setVisibility(4);
-        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-            frameLayoutArr[z ? 1 : 0].setVisibility(4);
-        }
-        byte b = p0cVar.b;
-        if (b == 1 || b == 2) {
-            p0cVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
-        } else if (i == 1) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        w0c w0cVar = this.c;
+        switch (b) {
+            case 0:
+                w0cVar.H0.setRotation(this.b);
+                this.b -= 45;
+                w0cVar.H0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(f73.g).start();
+                m0c[] m0cVarArr = w0cVar.y0;
+                m0c m0cVar = m0cVarArr[0];
+                if (m0cVar != null) {
+                    Drawable background = m0cVar.getBackground();
+                    if (background instanceof xn7) {
+                        ((xn7) background).y(false);
+                    } else {
+                        ayb aybVar = w0cVar.w;
+                        if (w0cVar.b == 2) {
+                            w0cVar.j1 += 45;
+                            while (true) {
+                                int i = w0cVar.j1;
+                                if (i >= 360) {
+                                    w0cVar.j1 = i - 360;
+                                } else {
+                                    w0cVar.g1(w0cVar.b1, 0, true);
+                                }
+                            }
+                        } else if (aybVar != null) {
+                            aybVar.n += 45;
+                            while (true) {
+                                int i2 = aybVar.n;
+                                if (i2 >= 360) {
+                                    aybVar.n = i2 - 360;
+                                } else {
+                                    cyb.r1(false, false);
+                                }
+                            }
+                        }
+                    }
+                }
+                m0c m0cVar2 = m0cVarArr[1];
+                if (m0cVar2 != null) {
+                    Drawable background2 = m0cVar2.getBackground();
+                    if (background2 instanceof xn7) {
+                        ((xn7) background2).y(false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                qxb qxbVar = w0cVar.T;
+                w0cVar.I0.setRotation(this.b);
+                this.b -= 45;
+                w0cVar.I0.animate().rotationBy(-45.0f).setDuration(300L).setInterpolator(f73.g).start();
+                ayb aybVar2 = w0cVar.w;
+                if (!aybVar2.i) {
+                    int i3 = aybVar2.h;
+                    int i4 = aybVar2.e;
+                    if (i3 != 0) {
+                        if (i4 == 0) {
+                            i4 = aybVar2.c;
+                        }
+                        aybVar2.e = aybVar2.f;
+                        aybVar2.f = aybVar2.g;
+                        aybVar2.g = i3;
+                        aybVar2.h = i4;
+                        i3 = i4;
+                    } else {
+                        if (i4 == 0) {
+                            i4 = aybVar2.c;
+                        }
+                        aybVar2.e = aybVar2.f;
+                        aybVar2.f = aybVar2.g;
+                        aybVar2.g = i4;
+                    }
+                    w0cVar.X.e(i3, 3);
+                    w0cVar.X.e(aybVar2.g, 2);
+                    w0cVar.X.e(aybVar2.f, 1);
+                    p pVar = w0cVar.X;
+                    int i5 = aybVar2.e;
+                    if (i5 == 0) {
+                        i5 = aybVar2.c;
+                    }
+                    pVar.e(i5, 0);
+                    w0cVar.M0[1].b(0, aybVar2.e);
+                    w0cVar.M0[1].b(1, aybVar2.f);
+                    w0cVar.M0[1].b(2, aybVar2.g);
+                    w0cVar.M0[1].b(3, aybVar2.h);
+                    cyb.r1(true, true);
+                    w0cVar.w0.m1();
+                    break;
+                } else if (qxbVar.k() != null) {
+                    qxbVar.k().y(false);
+                    break;
+                }
+                break;
         }
     }
 }

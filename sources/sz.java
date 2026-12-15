@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sz implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -30,7 +30,7 @@ public final /* synthetic */ class sz implements View.OnClickListener {
                     break;
                 } else {
                     bm.C3(e00Var.R1);
-                    o40.w(fi6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new m41(e00Var.c, e00Var.H0), R.raw.info, 36);
+                    o40.w(hi6.G(e, "Gift2AuctionMinimumBidIncreased", new Object[0]), new m41(e00Var.c, e00Var.H0), R.raw.info, 36);
                     break;
                 }
             default:

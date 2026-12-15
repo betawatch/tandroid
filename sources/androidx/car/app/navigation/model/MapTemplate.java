@@ -6,9 +6,9 @@ import androidx.car.app.model.ItemList;
 import androidx.car.app.model.Pane;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class MapTemplate implements hub {
+public final class MapTemplate implements oub {
     private final ActionStrip mActionStrip;
     private final Header mHeader;
     private final ItemList mItemList;
@@ -58,7 +58,7 @@ public final class MapTemplate implements hub {
         return Objects.hash(this.mMapController, this.mPane, this.mItemList, this.mHeader, this.mActionStrip);
     }
 
-    public MapTemplate(cr6 cr6Var) {
+    public MapTemplate(er6 er6Var) {
         throw null;
     }
 }

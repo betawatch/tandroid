@@ -1,35 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.text.TextPaint;
-import android.view.View;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class s2b extends TextView {
-    public final /* synthetic */ float a;
+public final class s2b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hc8 b;
+    public final /* synthetic */ s4b c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s2b(Context context, float f) {
-        super(context);
-        this.a = f;
+    /* JADX WARN: Multi-variable type inference failed */
+    public s2b(s4b s4bVar, int i, hc8 hc8Var) {
+        this.c = s4bVar;
+        this.a = i;
+        this.b = hc8Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (View.MeasureSpec.getMode(i) != 0) {
-            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
-            TextPaint textPaint = new TextPaint(getPaint());
-            float f = this.a;
-            textPaint.setTextSize(f);
-            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
-                f = (float) Math.floor((f * r3) / r1);
-            }
-            if (getTextSize() != f) {
-                setTextSize(0, f);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        s4b s4bVar = this.c;
+        s4bVar.L1();
+        a3b a3bVar = s4bVar.X1;
+        byte b = this.a;
+        a3bVar.setVisibility(b == 0 ? 0 : 8);
+        s4bVar.m2.setVisibility(b == 1 ? 0 : 8);
+        s4bVar.v2.setVisibility(b == 2 ? 0 : 8);
+        s4bVar.x2.setVisibility(b == 3 ? 0 : 8);
+        s4bVar.y2();
+        s4bVar.X2 = null;
+        hc8 hc8Var = this.b;
+        if (hc8Var != null) {
+            hc8Var.run();
         }
-        super.onMeasure(i, i2);
     }
 }

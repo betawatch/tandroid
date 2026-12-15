@@ -10,18 +10,18 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class cw extends View {
-    public final /* synthetic */ ep5 a;
+    public final /* synthetic */ gp5 a;
     public final /* synthetic */ ay b;
     public final /* synthetic */ dw c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cw(dw dwVar, Activity activity, ep5 ep5Var, ay ayVar) {
+    public cw(dw dwVar, Activity activity, gp5 gp5Var, ay ayVar) {
         super(activity);
         this.c = dwVar;
-        this.a = ep5Var;
+        this.a = gp5Var;
         this.b = ayVar;
     }
 
@@ -49,12 +49,12 @@ public final class cw extends View {
         if (pageblockpreformatted != null) {
             CharSequence charSequence = dwVar.h;
             ay ayVar = this.b;
-            ep5 ep5Var = this.a;
+            gp5 gp5Var = this.a;
             if (charSequence == null) {
                 TL_iv.RichText richText = pageblockpreformatted.text;
                 int M = bm.M(5000.0f);
                 HashSet hashSet = o.d1;
-                CharSequence z = o.z(ep5Var, ayVar.F, this, richText, richText, pageblockpreformatted, M);
+                CharSequence z = o.z(gp5Var, ayVar.F, this, richText, richText, pageblockpreformatted, M);
                 dwVar.h = z;
                 TL_iv.pageBlockPreformatted pageblockpreformatted2 = dwVar.f;
                 boolean z2 = pageblockpreformatted2.diff;
@@ -65,7 +65,7 @@ public final class cw extends View {
                     dwVar.h = xm2.b(dwVar.h, dwVar.f.language);
                 }
             }
-            yw m = o.m(ep5Var, this, dwVar.h, null, bm.M(5000.0f), 0, dwVar.f, ayVar);
+            yw m = o.m(gp5Var, this, dwVar.h, null, bm.M(5000.0f), 0, dwVar.f, ayVar);
             dwVar.c = m;
             if (m != null) {
                 i3 = m.d.getHeight();

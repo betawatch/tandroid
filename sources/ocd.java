@@ -1,37 +1,11 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.view.Window;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class ocd {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
-    public ocd(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
-    }
-
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+    public static void a(Window.Callback callback, boolean z) {
+        callback.onPointerCaptureChanged(z);
     }
 }

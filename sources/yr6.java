@@ -1,321 +1,352 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.BubbleActivity;
+import java.util.BitSet;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class yr6 extends FrameLayout {
-    public boolean E;
-    public float F;
-    public float G;
-    public boolean H;
-    public float I;
-    public final ArrayList J;
-    public final Rect K;
-    public final int a;
-    public final zic b;
-    public final rr3 c;
-    public final iu6 d;
-    public final lj9 e;
-    public final Bitmap f;
-    public final int h;
-    public final boolean n;
-    public final FrameLayout r;
-    public final TextView s;
-    public final TextView w;
-    public final r58 x;
-    public ewa y;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class yr6 implements cw5 {
+    public static final Pattern j = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
+    public static final Pattern k = Pattern.compile("^ *(?:\n *)?");
+    public static final Pattern l = Pattern.compile("^[\\p{Zs}\t\r\n\f]");
+    public static final Pattern m = Pattern.compile("^[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]");
+    public static final Pattern n = Pattern.compile("\\s+");
+    public final xt4 a;
+    public final BitSet b;
+    public final HashMap c;
+    public final HashMap d;
+    public rp6 e;
+    public String f;
+    public int g;
+    public jh3 h;
+    public j01 i;
 
-    public yr6(Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, iu6 iu6Var) {
-        super(context);
-        uk8 uk8Var = (uk8) this;
-        vl4 vl4Var = new vl4(uk8Var, (byte) 15);
-        this.J = new ArrayList();
-        this.K = new Rect();
-        this.a = i;
-        this.n = context instanceof BubbleActivity;
-        zic zicVar = new zic();
-        this.b = zicVar;
-        zicVar.a = new oef((byte) 21);
-        rr3 rr3Var = new rr3("MaskPaint", true);
-        this.c = rr3Var;
-        this.d = iu6Var;
-        this.f = bitmap;
-        this.h = i2;
-        y58 y58Var = new y58(getPaintingSize(), bitmap2, i2, null);
-        y58Var.G = true;
-        lj9 lj9Var = new lj9(context, y58Var, bitmap, null, null);
-        this.e = lj9Var;
-        lj9Var.setAlpha(0.0f);
-        lj9Var.setDelegate(new t64(uk8Var));
-        lj9Var.setUndoStore(zicVar);
-        lj9Var.setQueue(rr3Var);
-        lj9Var.setVisibility(4);
-        lj9Var.setBrush(new c21());
-        lj9Var.setBrushSize(vl4Var.get());
-        lj9Var.setColor(-65536);
-        addView(lj9Var, x2f.e(-1, -1, 51));
-        r58 r58Var = new r58(context);
-        this.x = r58Var;
-        r58Var.b(0.05f, 1.0f);
-        r58Var.setBrushWeight(vl4Var.get());
-        r58Var.setRenderView(lj9Var);
-        r58Var.setValueOverride(vl4Var);
-        r58Var.setTranslationX(-bm.M(18.0f));
-        r58Var.setAlpha(0.0f);
-        addView(r58Var, x2f.c(-1.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.r = frameLayout;
-        frameLayout.setAlpha(0.0f);
-        frameLayout.setVisibility(8);
-        addView(frameLayout, x2f.e(-1, 44, 80));
-        TextView textView = new TextView(context);
-        this.s = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTypeface(bm.o());
-        textView.setBackground(vxb.c0(vxb.p1(0.15f, -1), 3, -1));
-        textView.setPadding(bm.M(28.0f), 0, bm.M(28.0f), 0);
-        textView.setText(fi6.M0(2131752564, null).toUpperCase());
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        TextView l = zs8.l(frameLayout, textView, x2f.d(-2, 44.0f, 3, -8.0f, 0.0f, 0.0f, 0.0f), context);
-        this.w = l;
-        zu2.r(l, 1, 15.0f);
-        int i3 = vxb.ig;
-        tv9 c0 = vxb.c0(vxb.p1(0.15f, vxb.v0(null, i3, false)), 3, -1);
-        tyb K = xyb.K(0.15f, i3);
-        l.setBackground(c0);
-        xyb.j(l, c0, null, K, null);
-        l.setPadding(bm.M(28.0f), 0, bm.M(28.0f), 0);
-        l.setText(fi6.M0(2131745586, null).toUpperCase());
-        xyb.X(l, i3, null);
-        l.setGravity(17);
-        frameLayout.addView(l, x2f.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));
-    }
-
-    private ewa getPaintingSize() {
-        ewa ewaVar = this.y;
-        if (ewaVar != null) {
-            return ewaVar;
+    public yr6(xt4 xt4Var, ArrayList arrayList, ArrayList arrayList2) {
+        f0b f0bVar;
+        this.a = xt4Var;
+        HashMap hashMap = new HashMap(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            fw5 fw5Var = (fw5) obj;
+            char c = fw5Var.c();
+            List list = (List) hashMap.get(Character.valueOf(c));
+            if (list == null) {
+                list = new ArrayList(1);
+                hashMap.put(Character.valueOf(c), list);
+            }
+            list.add(fw5Var);
         }
-        Bitmap bitmap = this.f;
-        ewa ewaVar2 = new ewa(bitmap.getWidth(), bitmap.getHeight());
-        ewaVar2.a = 1280.0f;
-        float floor = (float) Math.floor((1280.0f * r0) / r1);
-        ewaVar2.b = floor;
-        if (floor > 1280.0f) {
-            ewaVar2.b = 1280.0f;
-            ewaVar2.a = (float) Math.floor((1280.0f * r1) / r0);
+        this.c = hashMap;
+        HashMap hashMap2 = new HashMap();
+        int size2 = arrayList2.size();
+        while (i < size2) {
+            Object obj2 = arrayList2.get(i);
+            i++;
+            kh3 kh3Var = (kh3) obj2;
+            char e = kh3Var.e();
+            char b = kh3Var.b();
+            if (e == b) {
+                kh3 kh3Var2 = (kh3) hashMap2.get(Character.valueOf(e));
+                if (kh3Var2 == null || kh3Var2.e() != kh3Var2.b()) {
+                    b(e, kh3Var, hashMap2);
+                } else {
+                    if (kh3Var2 instanceof f0b) {
+                        f0bVar = (f0b) kh3Var2;
+                    } else {
+                        f0b f0bVar2 = new f0b(e);
+                        f0bVar2.f(kh3Var2);
+                        f0bVar = f0bVar2;
+                    }
+                    f0bVar.f(kh3Var);
+                    hashMap2.put(Character.valueOf(e), f0bVar);
+                }
+            } else {
+                b(e, kh3Var, hashMap2);
+                b(b, kh3Var, hashMap2);
+            }
         }
-        this.y = ewaVar2;
-        return ewaVar2;
+        this.d = hashMap2;
+        Set keySet = this.c.keySet();
+        Set keySet2 = hashMap2.keySet();
+        BitSet bitSet = new BitSet();
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            bitSet.set(((Character) it.next()).charValue());
+        }
+        Iterator it2 = keySet2.iterator();
+        while (it2.hasNext()) {
+            bitSet.set(((Character) it2.next()).charValue());
+        }
+        this.b = bitSet;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        lj9 lj9Var = this.e;
-        float translationX = ((x - lj9Var.getTranslationX()) - (getMeasuredWidth() / 2.0f)) / lj9Var.getScaleX();
-        float y = ((motionEvent.getY() - lj9Var.getTranslationY()) - (getMeasuredHeight() / 2.0f)) / lj9Var.getScaleY();
-        double d = translationX;
-        double radians = (float) Math.toRadians(-lj9Var.getRotation());
-        double d2 = y;
-        float measuredWidth = (lj9Var.getMeasuredWidth() / 2.0f) + ((float) ((Math.cos(radians) * d) - (Math.sin(radians) * d2)));
-        float measuredHeight = (lj9Var.getMeasuredHeight() / 2.0f) + ((float) zs8.d(radians, d2, Math.sin(radians) * d));
-        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-        obtain.setLocation(measuredWidth, measuredHeight);
-        lj9Var.e(obtain);
-        obtain.recycle();
+    public static void b(char c, kh3 kh3Var, HashMap hashMap) {
+        if (((kh3) hashMap.put(Character.valueOf(c), kh3Var)) == null) {
+            return;
+        }
+        throw new IllegalArgumentException("Delimiter processor conflict with delimiter char '" + c + "'");
     }
 
-    public final void b(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7;
-        float f8;
-        this.F = f2;
-        float f9 = 0.0f + f3;
-        this.G = f9;
-        lj9 lj9Var = this.e;
-        iu6 iu6Var = this.d;
-        if (iu6Var != null) {
-            float f10 = iu6Var.c * 1.0f;
-            int measuredWidth = lj9Var.getMeasuredWidth();
-            int measuredHeight = lj9Var.getMeasuredHeight();
-            if (measuredWidth == 0 || measuredHeight == 0) {
+    @Override // cw5
+    public final void a(String str, rp6 rp6Var) {
+        rp6 uubVar;
+        boolean z;
+        boolean z2;
+        b12 b12Var;
+        this.f = str.trim();
+        this.g = 0;
+        this.h = null;
+        this.i = null;
+        this.e = rp6Var;
+        while (true) {
+            char d = d();
+            if (d == 0) {
+                uubVar = null;
+            } else {
+                List list = (List) this.c.get(Character.valueOf(d));
+                if (list != null) {
+                    int i = this.g;
+                    Iterator it = list.iterator();
+                    uubVar = null;
+                    while (true) {
+                        if (!it.hasNext()) {
+                            break;
+                        }
+                        fw5 fw5Var = (fw5) it.next();
+                        fw5Var.a = this;
+                        fw5Var.b = this.e;
+                        fw5Var.c = this.f;
+                        fw5Var.d = this.g;
+                        rp6 b = fw5Var.b();
+                        this.g = fw5Var.d;
+                        if (b != null) {
+                            uubVar = b;
+                            break;
+                        } else {
+                            this.g = i;
+                            uubVar = b;
+                        }
+                    }
+                } else {
+                    kh3 kh3Var = (kh3) this.d.get(Character.valueOf(d));
+                    int i2 = this.g;
+                    if (kh3Var != null) {
+                        int i3 = 0;
+                        while (d() == d) {
+                            i3++;
+                            this.g++;
+                        }
+                        if (i3 < kh3Var.c()) {
+                            this.g = i2;
+                            b12Var = null;
+                        } else {
+                            String substring = i2 == 0 ? "\n" : this.f.substring(i2 - 1, i2);
+                            char d2 = d();
+                            String valueOf = d2 != 0 ? String.valueOf(d2) : "\n";
+                            Pattern pattern = j;
+                            boolean matches = pattern.matcher(substring).matches();
+                            Pattern pattern2 = l;
+                            boolean matches2 = pattern2.matcher(substring).matches();
+                            boolean matches3 = pattern.matcher(valueOf).matches();
+                            boolean matches4 = pattern2.matcher(valueOf).matches();
+                            boolean z3 = !matches4 && (!matches3 || matches2 || matches);
+                            boolean z4 = !matches2 && (!matches || matches4 || matches3);
+                            if (d == '_') {
+                                z2 = z3 && (!z4 || matches);
+                                z = z4 && (!z3 || matches3);
+                            } else {
+                                boolean z5 = z3 && d == kh3Var.e();
+                                z = z4 && d == kh3Var.b();
+                                z2 = z5;
+                            }
+                            this.g = i2;
+                            b12Var = new b12(i3, z2, z);
+                        }
+                        if (b12Var != null) {
+                            int i4 = b12Var.a;
+                            int i5 = i2 + i4;
+                            this.g = i5;
+                            uub uubVar2 = new uub(this.f.substring(i2, i5));
+                            boolean z6 = b12Var.c;
+                            boolean z7 = b12Var.b;
+                            jh3 jh3Var = this.h;
+                            jh3 jh3Var2 = new jh3(uubVar2, d, z6, z7, jh3Var);
+                            this.h = jh3Var2;
+                            jh3Var2.g = i4;
+                            jh3Var2.h = i4;
+                            if (jh3Var != null) {
+                                jh3Var.f = jh3Var2;
+                            }
+                            uubVar = uubVar2;
+                        }
+                        uubVar = null;
+                    } else {
+                        int length = this.f.length();
+                        while (true) {
+                            int i6 = this.g;
+                            if (i6 == length) {
+                                break;
+                            }
+                            if (this.b.get(this.f.charAt(i6))) {
+                                break;
+                            } else {
+                                this.g++;
+                            }
+                        }
+                        int i7 = this.g;
+                        if (i2 != i7) {
+                            uubVar = new uub(this.f.substring(i2, i7));
+                        }
+                        uubVar = null;
+                    }
+                }
+                if (uubVar == null) {
+                    this.g++;
+                    uubVar = new uub(String.valueOf(d));
+                }
+            }
+            if (uubVar == null) {
+                break;
+            } else {
+                rp6Var.b(uubVar);
+            }
+        }
+        e(null);
+        rp6 rp6Var2 = (rp6) rp6Var.c;
+        rp6 rp6Var3 = (rp6) rp6Var.d;
+        if (rp6Var2 == rp6Var3) {
+            return;
+        }
+        y0f.b(rp6Var2, rp6Var3);
+    }
+
+    public final String c(Pattern pattern) {
+        if (this.g >= this.f.length()) {
+            return null;
+        }
+        Matcher matcher = pattern.matcher(this.f);
+        matcher.region(this.g, this.f.length());
+        if (!matcher.find()) {
+            return null;
+        }
+        this.g = matcher.end();
+        return matcher.group();
+    }
+
+    public final char d() {
+        if (this.g < this.f.length()) {
+            return this.f.charAt(this.g);
+        }
+        return (char) 0;
+    }
+
+    public final void e(jh3 jh3Var) {
+        boolean z;
+        rp6 rp6Var;
+        HashMap hashMap = new HashMap();
+        jh3 jh3Var2 = this.h;
+        while (jh3Var2 != null) {
+            jh3 jh3Var3 = jh3Var2.e;
+            if (jh3Var3 == jh3Var) {
+                break;
+            } else {
+                jh3Var2 = jh3Var3;
+            }
+        }
+        while (jh3Var2 != null) {
+            uub uubVar = jh3Var2.a;
+            char c = jh3Var2.b;
+            kh3 kh3Var = (kh3) this.d.get(Character.valueOf(c));
+            if (!jh3Var2.d || kh3Var == null) {
+                jh3Var2 = jh3Var2.f;
+            } else {
+                char e = kh3Var.e();
+                jh3 jh3Var4 = jh3Var2;
+                int i = 0;
+                boolean z2 = false;
+                while (true) {
+                    jh3Var4 = jh3Var4.e;
+                    if (jh3Var4 == null || jh3Var4 == jh3Var || jh3Var4 == hashMap.get(Character.valueOf(c))) {
+                        break;
+                    }
+                    if (jh3Var4.c && jh3Var4.b == e) {
+                        i = kh3Var.d(jh3Var4, jh3Var2);
+                        z2 = true;
+                        if (i > 0) {
+                            z = true;
+                            break;
+                        }
+                    }
+                }
+                z = z2;
+                z2 = false;
+                if (z2) {
+                    uub uubVar2 = jh3Var4.a;
+                    jh3Var4.g -= i;
+                    jh3Var2.g -= i;
+                    uubVar2.g = zu2.l(i, 0, uubVar2.g);
+                    uubVar.g = zu2.l(i, 0, uubVar.g);
+                    jh3 jh3Var5 = jh3Var2.e;
+                    while (jh3Var5 != null && jh3Var5 != jh3Var4) {
+                        jh3 jh3Var6 = jh3Var5.e;
+                        f(jh3Var5);
+                        jh3Var5 = jh3Var6;
+                    }
+                    if (uubVar2 != uubVar && (rp6Var = (rp6) uubVar2.f) != uubVar) {
+                        y0f.b(rp6Var, (rp6) uubVar.e);
+                    }
+                    kh3Var.a(uubVar2, uubVar, i);
+                    if (jh3Var4.g == 0) {
+                        jh3Var4.a.g();
+                        f(jh3Var4);
+                    }
+                    if (jh3Var2.g == 0) {
+                        jh3 jh3Var7 = jh3Var2.f;
+                        uubVar.g();
+                        f(jh3Var2);
+                        jh3Var2 = jh3Var7;
+                    }
+                } else {
+                    if (!z) {
+                        hashMap.put(Character.valueOf(c), jh3Var2.e);
+                        if (!jh3Var2.c) {
+                            f(jh3Var2);
+                        }
+                    }
+                    jh3Var2 = jh3Var2.f;
+                }
+            }
+        }
+        while (true) {
+            jh3 jh3Var8 = this.h;
+            if (jh3Var8 == null || jh3Var8 == jh3Var) {
                 return;
+            } else {
+                f(jh3Var8);
             }
-            int i = iu6Var.k;
-            if (i == 90 || i == 270) {
-                measuredHeight = measuredWidth;
-                measuredWidth = measuredHeight;
-            }
-            float max = Math.max(f5 / ((int) (iu6Var.e * r5)), f6 / ((int) (iu6Var.f * r6)));
-            f7 = f10 * max;
-            float B = c4c.B(iu6Var.a, measuredWidth, f, max);
-            float f11 = iu6Var.c;
-            f2 += B * f11;
-            f9 += iu6Var.b * measuredHeight * f * max * f11;
-            f8 = iu6Var.d + i + f4;
+        }
+    }
+
+    public final void f(jh3 jh3Var) {
+        jh3 jh3Var2 = jh3Var.e;
+        if (jh3Var2 != null) {
+            jh3Var2.f = jh3Var.f;
+        }
+        jh3 jh3Var3 = jh3Var.f;
+        if (jh3Var3 == null) {
+            this.h = jh3Var2;
         } else {
-            f7 = this.I * 1.0f;
-            f8 = f4;
+            jh3Var3.e = jh3Var2;
         }
-        float f12 = f * f7;
-        float f13 = Float.isNaN(f12) ? 1.0f : f12;
-        lj9Var.setScaleX(f13);
-        lj9Var.setScaleY(f13);
-        lj9Var.setTranslationX(f2);
-        lj9Var.setTranslationY(f9);
-        lj9Var.setRotation(f8);
-        lj9Var.invalidate();
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        iu6 iu6Var;
-        if (view == this.e && (iu6Var = this.d) != null) {
-            canvas.save();
-            r1 = this.n ? 0 : bm.m;
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + r1;
-            int measuredWidth = view.getMeasuredWidth();
-            int measuredHeight = view.getMeasuredHeight();
-            int i = iu6Var.k;
-            if (i == 90 || i == 270) {
-                measuredHeight = measuredWidth;
-                measuredWidth = measuredHeight;
-            }
-            int scaleX = (int) ((view.getScaleX() * (measuredWidth * iu6Var.e)) / iu6Var.c);
-            int scaleY = (int) ((view.getScaleY() * (measuredHeight * iu6Var.f)) / iu6Var.c);
-            float ceil = ((float) Math.ceil((getMeasuredWidth() - scaleX) / 2.0f)) + this.F;
-            float additionalBottom = (((getAdditionalBottom() + ((getMeasuredHeight() - currentActionBarHeight) - bm.M(48.0f))) - scaleY) / 2.0f) + bm.M(8.0f) + r1 + this.G;
-            canvas.clipRect(Math.max(0.0f, ceil), Math.max(0.0f, additionalBottom), Math.min(ceil + scaleX, getMeasuredWidth()), Math.min(getMeasuredHeight(), additionalBottom + scaleY));
-            r1 = 1;
-        }
-        boolean drawChild = super.drawChild(canvas, view, j);
-        if (r1 != 0) {
-            canvas.restore();
-        }
-        return drawChild;
-    }
-
-    public int getAdditionalBottom() {
-        return 0;
-    }
-
-    public int getAdditionalTop() {
-        return 0;
-    }
-
-    public Bitmap getBitmap() {
-        Bitmap c = this.e.c(false, false);
-        int i = this.h;
-        if (i == 0) {
-            return c;
-        }
-        int width = c.getWidth();
-        int height = c.getHeight();
-        if ((i / 90) % 2 != 0) {
-            width = c.getHeight();
-            height = c.getWidth();
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.translate(width / 2.0f, height / 2.0f);
-        canvas.rotate(-i);
-        RectF rectF = bm.P;
-        rectF.set((-c.getWidth()) / 2.0f, (-c.getHeight()) / 2.0f, c.getWidth() / 2.0f, c.getHeight() / 2.0f);
-        canvas.drawBitmap(c, (Rect) null, rectF, new Paint(3));
-        c.recycle();
-        return createBitmap;
-    }
-
-    public lj9 getRenderView() {
-        return this.e;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        if (!this.n) {
-            Typeface typeface = bm.a;
-        }
-        lj9 lj9Var = this.e;
-        int ceil = (int) Math.ceil((i5 - lj9Var.getMeasuredWidth()) / 2.0f);
-        int measuredHeight = (i6 - lj9Var.getMeasuredHeight()) / 2;
-        lj9Var.layout(ceil, measuredHeight, lj9Var.getMeasuredWidth() + ceil, lj9Var.getMeasuredHeight() + measuredHeight);
-        FrameLayout frameLayout = this.r;
-        frameLayout.layout(0, i6 - frameLayout.getMeasuredHeight(), frameLayout.getMeasuredWidth(), i6);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        float f;
-        float f2;
-        this.H = true;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        int i3 = bm.q.y;
-        Bitmap bitmap = this.f;
-        if (bitmap != null) {
-            f2 = bitmap.getWidth();
-            f = bitmap.getHeight();
-        } else {
-            f = size2;
-            f2 = size;
-        }
-        float f3 = size;
-        float floor = (float) Math.floor((f3 * f) / f2);
-        float f4 = i3;
-        if (floor > f4) {
-            f3 = (float) Math.floor((f2 * f4) / f);
-            floor = f4;
-        }
-        this.e.measure(View.MeasureSpec.makeMeasureSpec((int) f3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) floor, TLObject.FLAG_30));
-        this.I = 1.0f;
-        measureChild(this.x, i, i2);
-        measureChild(this.r, i, i2);
-        this.H = false;
-        if (Build.VERSION.SDK_INT >= 29) {
-            ArrayList arrayList = this.J;
-            arrayList.clear();
-            Rect rect = this.K;
-            arrayList.add(rect);
-            int measuredHeight = (int) (getMeasuredHeight() * 0.3f);
-            rect.set(0, (getMeasuredHeight() - measuredHeight) / 2, bm.M(20.0f), (getMeasuredHeight() + measuredHeight) / 2);
-            setSystemGestureExclusionRects(arrayList);
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.H) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setEraser(boolean z) {
-        if (this.E == z) {
-            return;
-        }
-        this.E = z;
-        this.e.setBrush(z ? new a21() : new c21());
     }
 }

@@ -1,17 +1,35 @@
 // default package
 
-import android.text.Editable;
+import java.util.concurrent.ThreadPoolExecutor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class j04 extends Editable.Factory {
-    public static final Object a = new Object();
-    public static volatile j04 b;
-    public static Class c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class j04 extends fve {
+    public final /* synthetic */ fve a;
+    public final /* synthetic */ ThreadPoolExecutor b;
 
-    @Override // android.text.Editable.Factory
-    public final Editable newEditable(CharSequence charSequence) {
-        Class cls = c;
-        return cls != null ? new wxa(cls, charSequence) : super.newEditable(charSequence);
+    public j04(fve fveVar, ThreadPoolExecutor threadPoolExecutor) {
+        this.a = fveVar;
+        this.b = threadPoolExecutor;
+    }
+
+    @Override // fve
+    public final void a(Throwable th) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.a(th);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
+    }
+
+    @Override // fve
+    public final void b(o9d o9dVar) {
+        ThreadPoolExecutor threadPoolExecutor = this.b;
+        try {
+            this.a.b(o9dVar);
+        } finally {
+            threadPoolExecutor.shutdown();
+        }
     }
 }

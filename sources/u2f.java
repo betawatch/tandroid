@@ -1,26 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class u2f implements fz7 {
+    public static final u2f a = new u2f();
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class u2f {
-    public static boolean a(t86 t86Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(t86Var.a(context));
-        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && t86Var == t86.h);
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)), 4)));
     }
 
-    public static void b(t86 t86Var) {
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        t86[] values = t86.values();
-        int length = values.length;
-        for (int i = 0; i < length; i++) {
-            t86 t86Var2 = values[i];
-            packageManager.setComponentEnabledSetting(t86Var2.a(context), t86Var2 == t86Var ? 1 : 2, 1);
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

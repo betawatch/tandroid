@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class rxd implements cz7 {
-    public static final rxd a = new rxd();
+public final class rxd {
+    public static final rxd a;
+    public static final /* synthetic */ rxd[] b;
 
     static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+        rxd rxdVar = new rxd("DEFAULT", 0);
+        a = rxdVar;
+        b = new rxd[]{rxdVar, new rxd("SIGNED", 1), new rxd("FIXED", 2)};
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static rxd[] values() {
+        return (rxd[]) b.clone();
     }
 }

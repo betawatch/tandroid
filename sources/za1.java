@@ -10,7 +10,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class za1 extends View {
     public final ImageReceiver a;
@@ -30,7 +30,7 @@ public final class za1 extends View {
         super(context);
         this.a = new ImageReceiver(this);
         this.b = new ImageReceiver(this);
-        this.c = new ad0((rxb) null);
+        this.c = new ad0((yxb) null);
         ql0 ql0Var = new ql0(9);
         this.d = ql0Var;
         ql0 ql0Var2 = new ql0(12);
@@ -40,7 +40,7 @@ public final class za1 extends View {
         Paint paint2 = new Paint();
         this.h = paint2;
         paint2.setColor(TLObject.FLAG_31);
-        paint.setColor(vxb.v0(null, vxb.Zg, false));
+        paint.setColor(cyb.v0(null, cyb.Zg, false));
         ql0Var.a = 48.0f;
         ql0Var.b = 58.999996f;
         ql0Var2.a = 51.0f;
@@ -50,23 +50,23 @@ public final class za1 extends View {
     }
 
     public final void a(TLObject tLObject) {
-        qt5 qt5Var;
-        qt5 a;
+        st5 st5Var;
+        st5 a;
         ad0 ad0Var = this.c;
         ad0Var.o(tLObject);
         this.a.U(tLObject, ad0Var, null);
         if (tLObject instanceof TLRPC.User) {
-            a = qt5.l(wkc.t0, 1, (TLRPC.User) tLObject);
+            a = st5.l(dlc.t0, 1, (TLRPC.User) tLObject);
         } else {
             if (!(tLObject instanceof TLRPC.Chat)) {
-                qt5Var = null;
-                this.b.d0(qt5Var, "50_50_b", new ColorDrawable(vxb.v0(null, vxb.ch, false)), null, tLObject, 0);
+                st5Var = null;
+                this.b.d0(st5Var, "50_50_b", new ColorDrawable(cyb.v0(null, cyb.ch, false)), null, tLObject, 0);
                 invalidate();
             }
-            a = qt5.a(1, (TLRPC.Chat) tLObject);
+            a = st5.a(1, (TLRPC.Chat) tLObject);
         }
-        qt5Var = a;
-        this.b.d0(qt5Var, "50_50_b", new ColorDrawable(vxb.v0(null, vxb.ch, false)), null, tLObject, 0);
+        st5Var = a;
+        this.b.d0(st5Var, "50_50_b", new ColorDrawable(cyb.v0(null, cyb.ch, false)), null, tLObject, 0);
         invalidate();
     }
 

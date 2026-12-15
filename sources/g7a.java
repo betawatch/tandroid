@@ -1,577 +1,373 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.app.Dialog;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.BitmapShader;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import android.hardware.Sensor;
+import android.hardware.SensorManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.PowerManager;
+import android.view.Choreographer;
+import android.view.TextureView;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.TextView;
+import java.util.WeakHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class g7a extends ScrollView implements fp5 {
-    public boolean E;
-    public float[] F;
-    public int G;
-    public float[] H;
-    public int I;
-    public boolean J;
-    public ArrayList K;
-    public final fv9 L;
-    public final ArrayList M;
-    public final ArrayList N;
-    public final rxb a;
-    public final u1 b;
-    public final float c;
-    public final Paint d;
-    public final Paint e;
-    public final Paint f;
-    public final Rect h;
-    public final RectF n;
-    public final RectF r;
-    public final Matrix s;
-    public Bitmap w;
-    public int x;
-    public int y;
+public final class g7a extends Dialog {
+    public TextView E;
+    public final cw3 F;
+    public float G;
+    public float H;
+    public boolean I;
+    public float J;
+    public boolean K;
+    public float L;
+    public yxb M;
+    public ab7 N;
+    public f7a O;
+    public yd2 P;
+    public TextureView Q;
+    public boolean R;
+    public final RectF S;
+    public boolean T;
+    public float U;
+    public float V;
+    public x50 W;
+    public boolean X;
+    public nn1 Y;
+    public bh2 Z;
+    public final Activity a;
+    public final b7a a0;
+    public final s86 b;
+    public float b0;
+    public final e7a c;
+    public boolean c0;
+    public lxb d;
+    public de d0;
+    public uw5 e;
+    public ValueAnimator e0;
+    public Bitmap f;
+    public ValueAnimator f0;
+    public BitmapShader h;
+    public Paint n;
+    public Matrix r;
+    public float s;
+    public float w;
+    public tpc x;
+    public um5 y;
 
-    public g7a(Context context, u1 u1Var, rxb rxbVar, boolean z) {
-        super(context);
-        this.c = bm.M(16.0f);
-        this.d = new Paint();
-        this.e = new Paint();
-        this.f = new Paint(3);
-        this.h = new Rect();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new Matrix();
-        this.F = new float[80];
-        this.H = new float[32];
-        this.L = new fv9(this, (byte) 19);
-        this.M = new ArrayList();
-        this.N = new ArrayList();
-        this.a = rxbVar;
-        this.b = u1Var;
-        setWillNotDraw(false);
-        u1Var.setPadding(bm.M(12.0f), bm.M(z ? 12.0f : 4.0f), bm.M(12.0f), bm.M(12.0f));
-    }
-
-    private void setOverscrolling(boolean z) {
-        if (this.J != z) {
-            this.J = z;
-            invalidate();
-            ArrayList arrayList = this.K;
-            if (arrayList != null) {
-                for (int size = arrayList.size() - 1; size >= 0; size--) {
-                    e45 e45Var = (e45) this.K.get(size);
-                    if (e45Var.a != z) {
-                        e45Var.a = z;
-                        j45 j45Var = e45Var.b;
-                        j45Var.h++;
-                        j45Var.j += z ? 1 : -1;
-                    }
-                }
-            }
+    public g7a(Activity activity) {
+        super(activity, R.style.TransparentDialog);
+        this.e = uw5.e;
+        this.S = new RectF();
+        this.U = 0.0f;
+        this.V = 0.0f;
+        byte b = 0;
+        this.a0 = new b7a(this, b);
+        this.b0 = 0.0f;
+        this.c0 = false;
+        this.a = activity;
+        bm.T(getWindow());
+        s86 s86Var = new s86((byte) 20, activity, this);
+        this.b = s86Var;
+        s86Var.setOnClickListener(new c7a(this, b));
+        e7a e7aVar = new e7a(this, activity);
+        this.c = e7aVar;
+        e7aVar.setClipToPadding(false);
+        s86Var.addView(e7aVar, h3f.e(-1, -1, rv7.D1));
+        d7a d7aVar = new d7a(this, b);
+        WeakHashMap weakHashMap = rrc.a;
+        jrc.i(s86Var, d7aVar);
+        if (goa.o0) {
+            this.F = new cw3();
         }
     }
 
-    @Override // fp5
-    public final void a(lob lobVar, RectF rectF) {
-        lobVar.b = true;
+    public final void a(boolean z, b7a b7aVar) {
+        ValueAnimator valueAnimator = this.e0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator valueAnimator2 = this.f0;
+        if (valueAnimator2 != null) {
+            valueAnimator2.cancel();
+        }
+        d();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
+        this.e0 = ofFloat;
+        ofFloat.addUpdateListener(new k30((byte) 8, this, z));
+        this.e0.addListener(new nx((Object) this, z, (Object) b7aVar, (byte) 12));
+        long j = (z || this.Z != null) ? 520L : 330L;
+        ValueAnimator valueAnimator3 = this.e0;
+        f73 f73Var = f73.h;
+        valueAnimator3.setInterpolator(f73Var);
+        this.e0.setDuration(j);
+        this.e0.start();
+        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
+        this.f0 = ofFloat2;
+        ofFloat2.addUpdateListener(new e29(this, (byte) 27));
+        this.f0.addListener(new fj4((byte) 29, this, z));
+        this.f0.setDuration((long) (j * 1.5f));
+        this.f0.setInterpolator(f73Var);
+        this.f0.start();
     }
 
-    public final void b(View view, View view2) {
-        if (view == null || view2 == null) {
+    public final /* synthetic */ void b() {
+        super.dismiss();
+    }
+
+    public final /* synthetic */ void c() {
+        super.dismiss();
+    }
+
+    public final void d() {
+        if (this.I) {
             return;
         }
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = view2.getLayoutParams();
-        ViewParent parent = view.getParent();
-        float f = 0.0f;
-        u1 u1Var = this.b;
-        float f2 = (parent == u1Var || !(layoutParams instanceof ViewGroup.MarginLayoutParams)) ? 0.0f : ((ViewGroup.MarginLayoutParams) layoutParams).topMargin;
-        float f3 = (view2.getParent() == u1Var || !(layoutParams2 instanceof ViewGroup.MarginLayoutParams)) ? 0.0f : ((ViewGroup.MarginLayoutParams) layoutParams2).bottomMargin;
-        View view3 = view2;
-        while ((view3.getParent() instanceof ViewGroup) && view3.getParent() != u1Var) {
-            ViewGroup viewGroup = (ViewGroup) view3.getParent();
-            int childCount = viewGroup.getChildCount() - 1;
-            while (true) {
-                if (childCount >= 0) {
-                    View childAt = viewGroup.getChildAt(childCount);
-                    if (childAt.getVisibility() != 8) {
-                        if (childAt != view3) {
-                            break;
-                        }
+        s86 s86Var = this.b;
+        if (s86Var.getWidth() > 0) {
+            yd2 yd2Var = this.P;
+            if (yd2Var != null) {
+                int[] iArr = new int[2];
+                yd2Var.getLocationOnScreen(iArr);
+                float f = iArr[0] - this.e.a;
+                int width = s86Var.getWidth();
+                uw5 uw5Var = this.e;
+                this.G = f - ((((width - uw5Var.a) - uw5Var.c) - this.P.getWidth()) / 2.0f);
+                float f2 = iArr[1] - this.e.b;
+                int height = s86Var.getHeight();
+                uw5 uw5Var2 = this.e;
+                this.H = io4.w(((height - uw5Var2.b) - uw5Var2.d) - this.P.getHeight(), this.L, 2.0f, f2);
+                if (!this.K) {
+                    this.K = true;
+                    float i = (Utilities.i((this.P.getHeight() / 2.0f) + iArr[1], s86Var.getHeight() * 0.7f, s86Var.getHeight() * 0.3f) - (this.P.getHeight() / 2.0f)) - ((s86Var.getHeight() - this.P.getHeight()) / 2.0f);
+                    this.J = i;
+                    if (this.T) {
+                        this.J = 0.0f;
                     } else {
-                        childCount--;
+                        this.J = bm.U1(0.0f, i, 0.78f);
                     }
                 }
-            }
-            f += viewGroup.getPaddingBottom();
-            view3 = viewGroup;
-        }
-        float f4 = f3 + f;
-        float i = i(view) + u1Var.getX();
-        float j = (j(view) + u1Var.getY()) - f2;
-        float width = view.getWidth() + i;
-        float j2 = j(view2) + u1Var.getY() + view2.getHeight() + f4;
-        if (width <= i || j2 <= j) {
-            return;
-        }
-        int i2 = this.G;
-        int i3 = i2 + 5;
-        float[] fArr = this.F;
-        if (i3 > fArr.length) {
-            float[] fArr2 = new float[fArr.length << 1];
-            System.arraycopy(fArr, 0, fArr2, 0, i2);
-            this.F = fArr2;
-            fArr = fArr2;
-        }
-        int i4 = this.G;
-        int i5 = i4 + 1;
-        this.G = i5;
-        fArr[i4] = i;
-        int i6 = i4 + 2;
-        this.G = i6;
-        fArr[i5] = j;
-        int i7 = i4 + 3;
-        this.G = i7;
-        fArr[i6] = width;
-        int i8 = i4 + 4;
-        this.G = i8;
-        fArr[i7] = j2;
-        this.G = i4 + 5;
-        fArr[i8] = view.getAlpha();
-    }
-
-    public final void c() {
-        int i = 0;
-        this.G = 0;
-        ArrayList arrayList = this.N;
-        arrayList.clear();
-        h(this.b, 0.0f, 0.0f);
-        int size = arrayList.size();
-        while (true) {
-            View view = null;
-            View view2 = null;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                View view3 = (View) obj;
-                if (Objects.equals(view3.getTag(), -33024) || (view3 instanceof fvb) || (view3 instanceof wla) || (view3 instanceof cl4)) {
-                    b(view, view2);
-                } else {
-                    if (view != null && Math.abs(view2.getAlpha() - view3.getAlpha()) > 0.1f) {
-                        b(view, view2);
-                        view = null;
-                    }
-                    if (view == null) {
-                        view = view3;
-                    }
-                    view2 = view3;
-                }
-            }
-            b(view, view2);
-            return;
-        }
-    }
-
-    public final void d(Canvas canvas, int i, float f, float f2, float f3, float f4, RectF rectF) {
-        if (rectF.intersects(f, f2, f3, f4)) {
-            int i2 = (i & 1) == 0 ? 0 : this.x;
-            int i3 = i >= 2 ? this.x : 0;
-            int i4 = this.x;
-            Rect rect = this.h;
-            rect.set(i2, i3, i2 + i4, i4 + i3);
-            RectF rectF2 = this.n;
-            rectF2.set(f, f2, f3, f4);
-            canvas.drawBitmap(this.w, rect, rectF2, this.f);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        int o = hp2.o(vxb.u0(vxb.U6, this.a), ov7.d4);
-        Paint paint = this.d;
-        paint.setColor(o);
-        if (this.y != o) {
-            this.y = o;
-            this.w = null;
-        }
-        c();
-        if (this.E) {
-            float scrollX = getScrollX();
-            float scrollY = getScrollY();
-            float width = scrollX + getWidth();
-            float height = getHeight() + scrollY;
-            u1 u1Var = this.b;
-            float y = ms9.y(u1Var.getX(), u1Var.getPaddingLeft(), width, scrollX);
-            float max = Math.max(y, Math.min(width, (u1Var.getX() + u1Var.getWidth()) - u1Var.getPaddingRight()));
-            boolean z2 = false;
-            this.I = 0;
-            for (int i = 0; i < this.G; i += 5) {
-                float max2 = Math.max(scrollY, this.F[i + 1]);
-                float min = Math.min(height, this.F[i + 3]);
-                if (min > max2) {
-                    int i2 = this.I;
-                    int i3 = i2 + 2;
-                    float[] fArr = this.H;
-                    if (i3 > fArr.length) {
-                        float[] fArr2 = new float[fArr.length << 1];
-                        System.arraycopy(fArr, 0, fArr2, 0, i2);
-                        this.H = fArr2;
-                        fArr = fArr2;
-                    }
-                    int i4 = this.I;
-                    int i5 = i4 + 1;
-                    this.I = i5;
-                    fArr[i4] = max2;
-                    this.I = i4 + 2;
-                    fArr[i5] = min;
-                }
-            }
-            for (int i6 = 2; i6 < this.I; i6 += 2) {
-                float[] fArr3 = this.H;
-                float f4 = fArr3[i6];
-                float f5 = fArr3[i6 + 1];
-                int i7 = i6 - 2;
-                while (i7 >= 0) {
-                    float[] fArr4 = this.H;
-                    float f6 = fArr4[i7];
-                    if (f6 > f4) {
-                        fArr4[i7 + 2] = f6;
-                        fArr4[i7 + 3] = fArr4[i7 + 1];
-                        i7 -= 2;
-                    }
-                }
-                float[] fArr5 = this.H;
-                fArr5[i7 + 2] = f4;
-                fArr5[i7 + 3] = f5;
-            }
-            int i8 = 0;
-            int i9 = 0;
-            while (i8 < this.I) {
-                float[] fArr6 = this.H;
-                float f7 = fArr6[i8];
-                float f8 = fArr6[i8 + 1];
-                if (i9 > 0) {
-                    int i10 = i9 - 1;
-                    z = z2;
-                    float f9 = fArr6[i10];
-                    if (f7 <= 1.0f + f9) {
-                        fArr6[i10] = Math.max(f9, f8);
-                        i8 += 2;
-                        z2 = z;
-                    }
-                } else {
-                    z = z2;
-                }
-                int i11 = i9 + 1;
-                fArr6[i9] = f7;
-                i9 += 2;
-                fArr6[i11] = f8;
-                i8 += 2;
-                z2 = z;
-            }
-            boolean z3 = z2;
-            this.I = i9;
-            if (i9 == 0 || y >= max) {
-                canvas.drawRect(scrollX, scrollY, width, height, paint);
+                e();
             } else {
-                float[] fArr7 = this.H;
-                float f10 = fArr7[z3 ? 1 : 0];
-                float f11 = fArr7[i9 - 1];
-                if (f10 > scrollY) {
-                    canvas.drawRect(scrollX, scrollY, width, Math.min(height, f10 + 1.0f), paint);
-                }
-                if (f11 < height) {
-                    canvas.drawRect(scrollX, Math.max(scrollY, f11 - 1.0f), width, height, paint);
-                    f = height;
-                } else {
-                    f = height;
-                }
-                float max3 = Math.max(scrollY, f10);
-                float min2 = Math.min(f, f11);
-                if (min2 > max3) {
-                    canvas.drawRect(scrollX, max3, Math.min(width, y + 1.0f), min2, paint);
-                    canvas.drawRect(Math.max(scrollX, max - 1.0f), max3, width, min2, paint);
-                }
-                int i12 = 2;
-                while (i12 < this.I) {
-                    float[] fArr8 = this.H;
-                    float f12 = fArr8[i12 - 1];
-                    float f13 = fArr8[i12];
-                    if (f13 > f12) {
-                        f2 = y;
-                        f3 = max;
-                        canvas.drawRect(f2, Math.max(scrollY, f12 - 1.0f), f3, Math.min(f, f13 + 1.0f), paint);
-                    } else {
-                        f2 = y;
-                        f3 = max;
-                    }
-                    i12 += 2;
-                    y = f2;
-                    max = f3;
-                }
+                this.H = 0.0f;
+                this.G = 0.0f;
             }
-            g(canvas);
-        } else {
-            g(canvas);
-        }
-        super.dispatchDraw(canvas);
-        float scrollX2 = getScrollX();
-        float scrollY2 = getScrollY();
-        float width2 = getWidth() + getScrollX();
-        float height2 = getHeight() + getScrollY();
-        RectF rectF = this.r;
-        rectF.set(scrollX2, scrollY2, width2, height2);
-        f(canvas, rectF);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x013b, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x013f, code lost:
-    
-        throw r0;
-     */
-    @Override // fp5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void e(Canvas canvas, RectF rectF) {
-        RectF rectF2 = this.n;
-        Paint paint = this.e;
-        Matrix matrix = this.s;
-        u1 u1Var = this.b;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        if (this.J && getOverScrollMode() != 2) {
-            canvas.save();
-            try {
-                canvas.clipRect(rectF);
-                if (getMatrix().invert(matrix)) {
-                    canvas.concat(matrix);
-                }
-                canvas.translate(-getX(), -getY());
-                try {
-                    super.drawChild(canvas, this, uptimeMillis);
-                } catch (Throwable th) {
-                    zf4.g(th, true);
-                }
-                return;
-            } finally {
-            }
-        }
-        int i = vxb.U6;
-        rxb rxbVar = this.a;
-        int o = hp2.o(vxb.u0(i, rxbVar), ov7.d4);
-        this.d.setColor(o);
-        if (this.y != o) {
-            this.y = o;
-            this.w = null;
-        }
-        float scrollX = getScrollX();
-        float scrollY = getScrollY();
-        RectF rectF3 = this.r;
-        rectF3.set(rectF);
-        rectF3.offset(scrollX, scrollY);
-        c();
-        int u0 = vxb.u0(vxb.X5, rxbVar);
-        canvas.save();
-        try {
-            canvas.clipRect(rectF);
-            canvas.translate(-scrollX, -scrollY);
-            for (int i2 = 0; i2 < this.G; i2 += 5) {
-                float[] fArr = this.F;
-                int i3 = i2 + 1;
-                int i4 = i2 + 2;
-                int i5 = i2 + 3;
-                if (rectF3.intersects(fArr[i2], fArr[i3], fArr[i4], fArr[i5])) {
-                    paint.setColor(hp2.o(u0, Math.round(Color.alpha(u0) * Math.max(0.0f, Math.min(1.0f, this.F[i2 + 4])))));
-                    float[] fArr2 = this.F;
-                    rectF2.set(fArr2[i2], fArr2[i3], fArr2[i4], fArr2[i5]);
-                    float f = this.c;
-                    canvas.drawRoundRect(rectF2, f, f, paint);
-                }
-            }
-            canvas.save();
-            canvas.translate(u1Var.getX(), u1Var.getY());
-            float x = u1Var.getX();
-            float y = u1Var.getY();
-            for (int i6 = 0; i6 < u1Var.getChildCount(); i6++) {
-                View childAt = u1Var.getChildAt(i6);
-                if (childAt.getVisibility() == 0) {
-                    float x2 = childAt.getX() + x;
-                    float y2 = childAt.getY() + y;
-                    if (rectF3.intersects(x2, y2, childAt.getWidth() + x2, childAt.getHeight() + y2)) {
-                        u1Var.drawChild(canvas, childAt, uptimeMillis);
-                    }
-                }
-            }
-            canvas.restore();
-            f(canvas, rectF3);
-        } finally {
+            this.I = true;
         }
     }
 
-    public final void f(Canvas canvas, RectF rectF) {
-        if (this.G != 0) {
-            float f = this.c;
-            if (f > 0.0f) {
-                int max = Math.max(1, (int) Math.ceil(f));
-                if (this.w == null || this.x != max) {
-                    this.x = max;
-                    int i = max << 1;
-                    this.w = Bitmap.createBitmap(i, i, Bitmap.Config.ARGB_8888);
-                    Canvas canvas2 = new Canvas(this.w);
-                    canvas2.drawColor(this.d.getColor());
-                    Paint paint = new Paint(1);
-                    paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                    float f2 = max;
-                    canvas2.drawCircle(f2, f2, f, paint);
-                }
-                for (int i2 = 0; i2 < this.G; i2 += 5) {
-                    float[] fArr = this.F;
-                    float f3 = fArr[i2];
-                    float f4 = fArr[i2 + 1];
-                    float f5 = fArr[i2 + 2];
-                    float f6 = fArr[i2 + 3];
-                    float f7 = this.x;
-                    d(canvas, 0, f3, f4, f3 + f7, f4 + f7, rectF);
-                    float f8 = this.x;
-                    d(canvas, 1, f5 - f8, f4, f5, f4 + f8, rectF);
-                    float f9 = this.x;
-                    d(canvas, 2, f3, f6 - f9, f3 + f9, f6, rectF);
-                    float f10 = this.x;
-                    d(canvas, 3, f5 - f10, f6 - f10, f5, f6, rectF);
-                }
-            }
-        }
-    }
-
-    public final void g(Canvas canvas) {
-        float scrollX = getScrollX();
-        float scrollY = getScrollY();
-        float width = getWidth() + getScrollX();
-        float height = getHeight() + getScrollY();
-        RectF rectF = this.r;
-        rectF.set(scrollX, scrollY, width, height);
-        for (int i = 0; i < this.G; i += 5) {
-            float[] fArr = this.F;
-            int i2 = i + 1;
-            int i3 = i + 2;
-            int i4 = i + 3;
-            if (rectF.intersects(fArr[i], fArr[i2], fArr[i3], fArr[i4])) {
-                float f = this.F[i + 4];
-                int u0 = vxb.u0(vxb.X5, this.a);
-                int round = Math.round(Math.max(0.0f, Math.min(1.0f, f)) * Color.alpha(u0));
-                int o = !this.E ? hp2.o(u0, round) : hp2.k(hp2.o(u0, round), this.d.getColor());
-                Paint paint = this.e;
-                paint.setColor(o);
-                float[] fArr2 = this.F;
-                canvas.drawRect(fArr2[i], fArr2[i2], fArr2[i3], fArr2[i4], paint);
-            }
-        }
-    }
-
-    public final void h(LinearLayout linearLayout, float f, float f2) {
-        for (int i = 0; i < linearLayout.getChildCount(); i++) {
-            View childAt = linearLayout.getChildAt(i);
-            if (childAt.getVisibility() == 0) {
-                if (childAt instanceof LinearLayout) {
-                    LinearLayout linearLayout2 = (LinearLayout) childAt;
-                    if (linearLayout2.getOrientation() == 1) {
-                        float x = childAt.getX() + f;
-                        u1 u1Var = this.b;
-                        if (x <= u1Var.getPaddingLeft() && childAt.getX() + f + childAt.getWidth() >= u1Var.getWidth() - u1Var.getPaddingRight()) {
-                            h(linearLayout2, childAt.getX() + f, childAt.getY() + f2);
-                        }
-                    }
-                }
-                this.N.add(childAt);
-            }
-        }
-    }
-
-    public final float i(View view) {
-        if (view == this.b) {
-            return 0.0f;
-        }
-        if (!(view.getParent() instanceof View)) {
-            return view.getX();
-        }
-        return view.getX() + i((View) view.getParent());
-    }
-
-    public final float j(View view) {
-        if (view == this.b) {
-            return 0.0f;
-        }
-        if (!(view.getParent() instanceof View)) {
-            return view.getY();
-        }
-        return view.getY() + j((View) view.getParent());
-    }
-
-    public final /* synthetic */ void k() {
-        setOverscrolling(false);
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.L);
-        setOverscrolling(false);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
-        ArrayList arrayList = this.M;
-        int size = arrayList.size();
-        int i5 = 0;
-        while (i5 < size) {
-            Object obj = arrayList.get(i5);
-            i5++;
-            ((Runnable) obj).run();
-        }
-        invalidate();
-        this.b.invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean overScrollBy(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        long j = i4 + i2;
-        if (getOverScrollMode() != 2 && (j < 0 || j > i6)) {
-            setOverscrolling(true);
-            fv9 fv9Var = this.L;
-            removeCallbacks(fv9Var);
-            postDelayed(fv9Var, 500L);
-        }
-        return super.overScrollBy(i, i2, i3, i4, i5, i6, i7, i8, z);
-    }
-
-    public void setDrawBackground(boolean z) {
-        if (this.E == z) {
+    @Override // android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        f7a f7aVar;
+        if (this.c0) {
             return;
         }
-        this.E = z;
-        invalidate();
+        de deVar = this.d0;
+        if (deVar != null) {
+            deVar.dismiss();
+            this.d0 = null;
+        }
+        byte b = 1;
+        this.c0 = true;
+        um5 um5Var = this.y;
+        if (um5Var != null) {
+            um5Var.f(true);
+        }
+        tpc tpcVar = this.x;
+        if (tpcVar != null) {
+            tpcVar.f0();
+            this.x.l0();
+            this.x = null;
+        }
+        if (!this.T && (f7aVar = this.O) != null && f7aVar.getSeekBarWaveform() != null) {
+            v7a seekBarWaveform = this.O.getSeekBarWaveform();
+            seekBarWaveform.L = this.s;
+            yd2 yd2Var = seekBarWaveform.n;
+            if (yd2Var != null) {
+                yd2Var.invalidate();
+            }
+        }
+        this.I = false;
+        d();
+        a(false, new b7a(this, (byte) 3));
+        s86 s86Var = this.b;
+        s86Var.invalidate();
+        bh2 bh2Var = this.Z;
+        if (bh2Var != null) {
+            yd2 yd2Var2 = this.P;
+            if (yd2Var2 != null) {
+                yd2Var2.Gb = true;
+            }
+            bm.f3(bh2Var);
+            this.Z = null;
+            lxb lxbVar = new lxb(this.a, null);
+            this.d = lxbVar;
+            s86Var.addView(lxbVar, h3f.e(-1, -1, rv7.D1));
+            lxb lxbVar2 = this.d;
+            f7a f7aVar2 = this.O;
+            b7a b7aVar = new b7a(this, b);
+            jxb jxbVar = lxbVar2.a;
+            if (jxbVar != null) {
+                jxbVar.b(1.5f, f7aVar2, b7aVar);
+                Choreographer.getInstance().postFrameCallback(lxbVar2.b);
+            } else {
+                kxb kxbVar = new kxb(f7aVar2, b7aVar);
+                kxbVar.g = 1.5f;
+                lxbVar2.c.add(kxbVar);
+            }
+            WindowManager.LayoutParams attributes = getWindow().getAttributes();
+            attributes.flags |= 16;
+            getWindow().setAttributes(attributes);
+        }
+        cw3 cw3Var = this.F;
+        if (cw3Var != null) {
+            PowerManager.WakeLock wakeLock = cw3Var.h;
+            SensorManager sensorManager = cw3Var.a;
+            if (cw3Var.n) {
+                Sensor sensor = cw3Var.f;
+                if (sensor != null) {
+                    sensorManager.unregisterListener(cw3Var, sensor);
+                }
+                Sensor sensor2 = cw3Var.e;
+                if (sensor2 != null) {
+                    sensorManager.unregisterListener(cw3Var, sensor2);
+                }
+                Sensor sensor3 = cw3Var.d;
+                if (sensor3 != null) {
+                    sensorManager.unregisterListener(cw3Var, sensor3);
+                }
+                sensorManager.unregisterListener(cw3Var, cw3Var.c);
+                if (wakeLock != null && wakeLock.isHeld()) {
+                    wakeLock.release();
+                }
+                cw3Var.n = false;
+            }
+        }
+    }
+
+    public final void e() {
+        if (this.d == null) {
+            this.O.setTranslationX(bm.U1(this.G, 0.0f, this.s));
+            this.O.setTranslationY(bm.U1(this.H, this.J, this.s));
+            um5 um5Var = this.y;
+            if (um5Var != null) {
+                um5Var.setTranslationX(bm.U1(this.G, 0.0f, this.s));
+                this.y.setTranslationY(bm.U1(this.H, this.J, this.s));
+            }
+            if (this.Q != null) {
+                this.c.invalidate();
+            }
+        }
+    }
+
+    @Override // android.app.Dialog
+    public final void onBackPressed() {
+        ab7 ab7Var;
+        de deVar = this.d0;
+        if (deVar != null) {
+            deVar.dismiss();
+            this.d0 = null;
+            return;
+        }
+        if (this.c0 || (ab7Var = this.N) == null || ab7Var.Q3()) {
+            super.onBackPressed();
+            return;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.M, getContext());
+        String M0 = hi6.M0(this.T ? 2131743150 : 2131743072, null);
+        de deVar2 = alertDialog$Builder.a;
+        deVar2.S = M0;
+        deVar2.U = hi6.M0(this.T ? 2131743151 : 2131743073, null);
+        alertDialog$Builder.j(hi6.M0(2131751730, null), new d7a(this, (byte) 1));
+        alertDialog$Builder.g(hi6.M0(2131751557, null), new d7a(this, (byte) 2));
+        this.d0 = deVar2;
+        deVar2.show();
+        TextView textView = (TextView) this.d0.d(-2);
+        if (textView != null) {
+            ezb.X(textView, cyb.k7, null);
+        }
+    }
+
+    @Override // android.app.Dialog
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Window window = getWindow();
+        window.setWindowAnimations(R.style.DialogNoAnimation);
+        ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
+        s86 s86Var = this.b;
+        setContentView(s86Var, layoutParams);
+        WindowManager.LayoutParams attributes = window.getAttributes();
+        attributes.width = -1;
+        attributes.height = -1;
+        attributes.gravity = rv7.D1;
+        attributes.dimAmount = 0.0f;
+        int i = attributes.flags & (-3);
+        attributes.softInputMode = 48;
+        attributes.flags = (-2013069056) | i;
+        boolean z = o21.a;
+        attributes.flags = i | (-2013060864);
+        bm.i2();
+        attributes.flags |= 1152;
+        window.setAttributes(attributes);
+        s86Var.setSystemUiVisibility(1284);
+        bm.m3(s86Var, !cyb.I.o());
+    }
+
+    @Override // android.app.Dialog
+    public final void show() {
+        if (bm.N1(getContext())) {
+            super.show();
+            yd2 yd2Var = this.P;
+            if (yd2Var != null) {
+                yd2Var.setVisibility(4);
+            }
+            bm.m2(new to9(this, yd2Var, (byte) 5), 14.0f);
+            this.X = true;
+            a(true, null);
+            nn1 nn1Var = this.Y;
+            if (nn1Var != null) {
+                bm.f3(nn1Var);
+                this.Y = null;
+            }
+            cw3 cw3Var = this.F;
+            if (cw3Var != null) {
+                PowerManager.WakeLock wakeLock = cw3Var.h;
+                SensorManager sensorManager = cw3Var.a;
+                if (cw3Var.n) {
+                    return;
+                }
+                Sensor sensor = cw3Var.f;
+                if (sensor != null) {
+                    sensorManager.registerListener(cw3Var, sensor, 30000);
+                }
+                Sensor sensor2 = cw3Var.e;
+                if (sensor2 != null) {
+                    sensorManager.registerListener(cw3Var, sensor2, 30000);
+                }
+                Sensor sensor3 = cw3Var.d;
+                if (sensor3 != null) {
+                    sensorManager.registerListener(cw3Var, sensor3, 30000);
+                }
+                sensorManager.registerListener(cw3Var, cw3Var.c, 3);
+                if (wakeLock != null && Build.MANUFACTURER.equalsIgnoreCase("samsung")) {
+                    wakeLock.acquire();
+                }
+                cw3Var.n = true;
+            }
+        }
     }
 }

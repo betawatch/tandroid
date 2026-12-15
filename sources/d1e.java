@@ -1,101 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class d1e extends uxd {
-    public static final Object[] F;
-    public static final d1e G;
-    public final transient int E;
-    public final transient Object[] s;
-    public final transient int w;
-    public final transient Object[] x;
-    public final transient int y;
+public final class d1e implements fz7 {
+    public static final d1e a = new d1e();
 
     static {
-        Object[] objArr = new Object[0];
-        F = objArr;
-        G = new d1e(0, 0, 0, objArr, objArr);
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)), 4)));
     }
 
-    public d1e(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        super((byte) 4);
-        this.s = objArr;
-        this.w = i;
-        this.x = objArr2;
-        this.y = i2;
-        this.E = i3;
-    }
-
-    @Override // uxd
-    public final exd B() {
-        return exd.A(this.E, this.s);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        Object[] objArr = this.x;
-        if (objArr.length == 0) {
-            return false;
-        }
-        int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
-        while (true) {
-            int i = rotateLeft & this.y;
-            Object obj2 = objArr[i];
-            if (obj2 == null) {
-                return false;
-            }
-            if (obj2.equals(obj)) {
-                return true;
-            }
-            rotateLeft = i + 1;
-        }
-    }
-
-    @Override // uxd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.w;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return A().listIterator(0);
-    }
-
-    @Override // red
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.s;
-        int i = this.E;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // red
-    public final int q() {
-        return this.E;
-    }
-
-    @Override // red
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.E;
-    }
-
-    @Override // red
-    public final ujc u() {
-        return A().listIterator(0);
-    }
-
-    @Override // red
-    public final Object[] v() {
-        return this.s;
+        throw null;
     }
 }

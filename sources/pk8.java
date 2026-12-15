@@ -1,86 +1,88 @@
 // default package
 
-import android.R;
-import android.net.Uri;
-import org.telegram.messenger.Utilities;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.VideoFramesRewinder;
+import org.telegram.messenger.video.VideoPlayerRewinder;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pk8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w41 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class pk8 extends VideoPlayerRewinder {
+    public final /* synthetic */ PhotoViewer a;
 
-    public /* synthetic */ pk8(w41 w41Var, byte b) {
-        this.a = b;
-        this.b = w41Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pk8(PhotoViewer photoViewer, VideoFramesRewinder videoFramesRewinder) {
+        super(videoFramesRewinder);
+        this.a = photoViewer;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
-    
-        if (r1 != 7) goto L28;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        no2 no2Var;
-        byte b = this.a;
-        w41 w41Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) w41Var.c;
-                pl8 pl8Var = photoViewer.F2;
-                if (pl8Var != null) {
-                    mpc mpcVar = photoViewer.G2;
-                    if (pl8Var.e != mpcVar) {
-                        pl8Var.c = false;
-                        pl8Var.d = false;
-                        if (pl8Var.b) {
-                            pl8Var.a++;
-                            pl8Var.b = false;
-                        }
-                        pl8Var.setImageResource(R.color.transparent);
-                    }
-                    if (mpcVar != null) {
-                        o94 o94Var = mpcVar.d;
-                        if (o94Var != null) {
-                            try {
-                                o94Var.y1();
-                                fs4 fs4Var = o94Var.S;
-                                if (fs4Var != null && (no2Var = fs4Var.L) != null) {
-                                    int i = no2Var.c;
-                                    if (i != 6) {
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                        long U = mpcVar.U() - mpcVar.S();
-                        if (!pl8Var.c && !pl8Var.d && !pl8Var.b && U < 5250.0f) {
-                            Uri uri = mpcVar.G;
-                            int i2 = pl8Var.a + 1;
-                            pl8Var.a = i2;
-                            Utilities.e.b(new tc5((Object) pl8Var, (Object) uri, i2, (byte) 26));
-                            pl8Var.b = true;
-                        }
-                    }
-                    pl8Var.e = mpcVar;
-                    break;
-                }
-                break;
-            case 1:
-                pl8 pl8Var2 = ((PhotoViewer) w41Var.c).F2;
-                int i3 = pl8.r;
-                pl8Var2.a();
-                break;
-            default:
-                pl8 pl8Var3 = ((PhotoViewer) w41Var.c).F2;
-                int i4 = pl8.r;
-                pl8Var3.a();
-                break;
+    @Override // org.telegram.messenger.video.VideoPlayerRewinder
+    public final void onRewindCanceled() {
+        tp4 tp4Var;
+        MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.h1(obtain);
+        photoViewer.A1.d(false);
+        gn8 gn8Var = photoViewer.W8;
+        if (gn8Var == null || (tp4Var = gn8Var.e) == null) {
+            return;
+        }
+        tp4Var.I.d(false);
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerRewinder
+    public final void onRewindStart(boolean z) {
+        tp4 tp4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.c(false);
+        boolean z2 = !z;
+        photoViewer.A1.b(z2);
+        photoViewer.A1.d(true);
+        photoViewer.f0.invalidate();
+        gn8 gn8Var = photoViewer.W8;
+        if (gn8Var == null || (tp4Var = gn8Var.e) == null) {
+            return;
+        }
+        apc apcVar = tp4Var.I;
+        apcVar.c(false);
+        apcVar.b(z2);
+        apcVar.d(true);
+        ls1 ls1Var = tp4Var.q;
+        if (ls1Var != null) {
+            ls1Var.invalidate();
+        }
+        mp4 mp4Var = tp4Var.o;
+        if (mp4Var != null) {
+            mp4Var.invalidate();
+        }
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerRewinder
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        tp4 tp4Var;
+        PhotoViewer photoViewer = this.a;
+        photoViewer.A1.e(Math.abs(j));
+        if (z) {
+            photoViewer.q3.h(false, f);
+            photoViewer.r3.invalidate();
+        }
+        gn8 gn8Var = photoViewer.W8;
+        if (gn8Var == null || (tp4Var = gn8Var.e) == null) {
+            return;
+        }
+        tp4Var.I.e(0L);
+        if (z) {
+            tp4Var.L = f;
+            ls1 ls1Var = tp4Var.q;
+            if (ls1Var != null) {
+                ls1Var.invalidate();
+            }
+            mp4 mp4Var = tp4Var.o;
+            if (mp4Var != null) {
+                mp4Var.invalidate();
+            }
         }
     }
 }

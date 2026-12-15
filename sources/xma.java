@@ -1,84 +1,91 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class xma implements kv7 {
-    public final /* synthetic */ TLRPC.Dialog a;
-    public final /* synthetic */ AtomicReference b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ qna d;
+public final class xma extends lx3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final /* synthetic */ tna h0;
 
-    public xma(qna qnaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
-        this.d = qnaVar;
-        this.a = dialog;
-        this.b = atomicReference;
-        this.c = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xma(tna tnaVar, Context context, ena enaVar, yxb yxbVar) {
+        super(context, enaVar, null, 1, true, yxbVar);
+        this.h0 = tnaVar;
     }
 
-    @Override // kv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qna qnaVar = this.d;
-        ag9 ag9Var = qnaVar.v1;
-        ona onaVar = qnaVar.C1;
-        a aVar = qnaVar.q2;
-        long longValue = ((Long) objArr[0]).longValue();
-        TLRPC.Dialog dialog = this.a;
-        if (longValue == (-dialog.id)) {
-            ArrayList arrayList = onaVar.f;
-            AtomicReference atomicReference = this.b;
-            boolean z = (arrayList == null && ij7.s1(qnaVar.a).j4.l(-dialog.id) != null) || atomicReference.get() == null;
-            onaVar.f = ij7.s1(qnaVar.a).j4.l(-dialog.id);
-            onaVar.d = klc.w(ij7.s1(qnaVar.a).X1(Long.valueOf(dialog.id)));
-            onaVar.e = klc.x(ij7.s1(qnaVar.a).X1(Long.valueOf(dialog.id)));
-            if (z) {
-                onaVar.f();
+    @Override // lx3
+    public final void c() {
+        this.h0.O0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            xw3 editText = this.h0.j1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new daa(editText, (byte) 7));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            if (onaVar.f != null) {
-                ov7.f(qnaVar.a).n(this, ov7.v5);
-            }
-            if (z) {
-                ag9Var.setVisibility(0);
-                ag9Var.setAlpha(0.0f);
-                aVar.setVisibility(0);
-                aVar.setAlpha(0.0f);
-                if (klc.w(ij7.s1(qnaVar.a).X1(Long.valueOf(dialog.id)))) {
-                    aVar.setTitle(ri3.t(ij7.s1(qnaVar.a).X1(Long.valueOf(dialog.id))));
-                    aVar.setSubtitle(fi6.M0(2131745303, null));
-                } else if (bf2.o0(qnaVar.a, dialog.id)) {
-                    int i3 = qnaVar.a;
-                    aVar.setTitle(ms4.i(i3, ij7.s1(i3).M0(Long.valueOf(-dialog.id)), false));
-                    aVar.setSubtitle(fi6.M0(2131745303, null));
-                } else {
-                    aVar.setTitle(ij7.s1(qnaVar.a).M0(Long.valueOf(-dialog.id)).title);
-                    aVar.setSubtitle(fi6.M0(2131745283, null));
-                }
-                qnaVar.D2 = qnaVar.C2;
-                jza jzaVar = qnaVar.s2;
-                if (jzaVar != null) {
-                    jzaVar.d();
-                }
-                int[] iArr = new int[2];
-                jza jzaVar2 = new jza(new so4(0.0f));
-                kza kzaVar = new kza(1000.0f);
-                gw1 gw1Var = qnaVar.W1;
-                kzaVar.b((gw1Var == null || !gw1Var.b) ? 800.0f : 10.0f);
-                kzaVar.a(1.0f);
-                jzaVar2.m = kzaVar;
-                qnaVar.s2 = jzaVar2;
-                jzaVar2.b(new ima(this, this.c, iArr, (byte) 1));
-                qnaVar.s2.a(new qx0(this, (byte) 12));
-                qnaVar.s2.h();
-                if (atomicReference.get() != null) {
-                    bm.r((Runnable) atomicReference.get());
-                    atomicReference.set(null);
-                }
-            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(f73.f);
+            ofFloat.start();
+            this.d0 = false;
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // lx3
+    public final void g() {
+        super.g();
+        o54 emojiView = getEmojiView();
+        tna tnaVar = this.h0;
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.x2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(tnaVar.x2.d);
+        }
+        FrameLayout frameLayout = tnaVar.T1;
+        if (frameLayout != null) {
+            frameLayout.bringToFront();
+        }
+        wma wmaVar = tnaVar.i1;
+        if (wmaVar != null) {
+            wmaVar.bringToFront();
+        }
+        wma wmaVar2 = tnaVar.l1;
+        if (wmaVar2 != null) {
+            wmaVar2.bringToFront();
+        }
+    }
+
+    @Override // lx3
+    public final void t(int i, int i2) {
+        tna tnaVar = this.h0;
+        wma wmaVar = tnaVar.i1;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
+        } else {
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
+        }
+        tnaVar.m2 = wmaVar.getTop() + tnaVar.l2;
+        wmaVar.invalidate();
     }
 }

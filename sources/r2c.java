@@ -1,214 +1,213 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.graphics.Path;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class r2c extends Drawable {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public int e;
-    public int f;
-    public Drawable g;
-    public int h;
-    public final Context i;
-    public final rxb j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public ColorFilter n;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public class r2c extends Path {
+    public final int a = bm.M(10.0f);
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
 
-    public r2c(Context context, rxb rxbVar) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.d = 0.0f;
-        this.e = 0;
-        this.f = -1;
-        this.i = context;
-        this.j = rxbVar;
-        textPaint.setTypeface(bm.q1("fonts/rcondensedbold.ttf"));
-        paint.setStrokeWidth(bm.M(1.0f));
-        paint.setStyle(Paint.Style.STROKE);
+    public r2c() {
+        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
+        float M = bm.M(2.0f);
     }
 
-    public static r2c a(int i) {
-        r2c r2cVar = new r2c(a.b, null);
-        r2cVar.b(i);
-        r2cVar.l = true;
-        return r2cVar;
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((l2c) arrayList.get(i2)).e;
+            }
+        }
+        return i;
     }
 
-    public final void b(int i) {
-        String valueOf;
-        if (this.f != i) {
-            this.f = i;
-            boolean z = this.m;
-            Context context = this.i;
-            if (z) {
-                this.g = context.getDrawable(R.drawable.msg_autodelete_badge2).mutate();
-            } else {
-                Drawable mutate = context.getDrawable(i == 0 ? R.drawable.msg_mini_autodelete : R.drawable.msg_mini_autodelete_empty).mutate();
-                this.g = mutate;
-                mutate.setColorFilter(this.n);
-            }
-            invalidateSelf();
-            int i2 = this.f;
-            if (i2 >= 1 && i2 < 60) {
-                valueOf = String.valueOf(i);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745328, null));
-                }
-            } else if (i2 >= 60 && i2 < 3600) {
-                valueOf = String.valueOf(i / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745330, null));
-                }
-            } else if (i2 >= 3600 && i2 < 86400) {
-                valueOf = String.valueOf((i / 60) / 60);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745331, null));
-                }
-            } else if (i2 >= 86400 && i2 < 604800) {
-                valueOf = String.valueOf(((i / 60) / 60) / 24);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745332, null));
-                }
-            } else if (i2 < 2678400) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 7);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745327, null));
-                } else if (valueOf.length() > 2) {
-                    valueOf = "c";
-                }
-            } else if (i2 < 31449600) {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 30);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745329, null));
-                }
-            } else {
-                valueOf = String.valueOf((((i / 60) / 60) / 24) / 364);
-                if (valueOf.length() < 2) {
-                    valueOf = valueOf.concat(fi6.M0(2131745326, null));
-                }
-            }
-            String str = valueOf;
-            float M = bm.M(11.0f);
-            TextPaint textPaint = this.a;
-            textPaint.setTextSize(M);
-            float measureText = textPaint.measureText(str);
-            this.d = measureText;
-            if (measureText > bm.M(13.0f)) {
-                textPaint.setTextSize(bm.M(9.0f));
-                this.d = textPaint.measureText(str);
-            }
-            if (this.d > bm.M(13.0f)) {
-                textPaint.setTextSize(bm.M(6.0f));
-                this.d = textPaint.measureText(str);
-            }
-            try {
-                StaticLayout staticLayout = new StaticLayout(str, textPaint, (int) Math.ceil(this.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                this.c = staticLayout;
-                this.e = staticLayout.getHeight();
-            } catch (Exception e) {
-                this.c = null;
-                zf4.g(e, true);
-            }
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M = bm.M(23.0f);
-        int M2 = bm.M(23.0f);
-        boolean z = this.m;
-        Paint paint = this.b;
-        TextPaint textPaint = this.a;
-        rxb rxbVar = this.j;
-        if (z) {
-            textPaint.setColor(-1);
-        } else if (this.l) {
-            textPaint.setColor(vxb.u0(vxb.z8, rxbVar));
-        } else {
-            if (!this.k) {
-                paint.setColor(vxb.u0(vxb.m8, rxbVar));
-            }
-            textPaint.setColor(vxb.u0(vxb.u8, rxbVar));
-        }
-        if (this.g != null) {
-            if (!this.l && !this.m) {
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-                int u0 = vxb.u0(vxb.u8, rxbVar);
-                if (this.h != u0) {
-                    this.h = u0;
-                    this.g.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
-                }
-            }
-            if (this.m) {
-                this.g.setBounds(getBounds().left, getBounds().top, this.g.getIntrinsicWidth() + getBounds().left, this.g.getIntrinsicHeight() + getBounds().top);
-                this.g.draw(canvas);
-            } else {
-                Rect rect = bm.Q;
-                rect.set(getBounds().centerX() - bm.M(10.5f), getBounds().centerY() - bm.M(10.5f), this.g.getIntrinsicWidth() + (getBounds().centerX() - bm.M(10.5f)), this.g.getIntrinsicHeight() + (getBounds().centerY() - bm.M(10.5f)));
-                this.g.setBounds(rect);
-                this.g.draw(canvas);
-            }
-        }
-        if (this.f == 0 || this.c == null) {
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8 = f;
+        float f9 = f3;
+        if (arrayList == null || arrayList.isEmpty()) {
+            rewind();
             return;
         }
-        int i = bm.p != 3.0f ? 0 : -1;
-        canvas.save();
-        if (this.m) {
-            canvas.translate((float) (((getBounds().width() / 2) - Math.ceil(this.d / 2.0f)) + i), (getBounds().height() - this.e) / 2.0f);
-            this.c.draw(canvas);
+        float f10 = 0.0f;
+        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
+            ArrayList arrayList2 = this.c;
+            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((l2c) arrayList.get(i)).b)) {
+                    }
+                }
+            }
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
+                return;
+            }
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((l2c) arrayList.get(i2)).a.e(false, ((l2c) arrayList.get(i2)).c))) {
+                    return;
+                }
+            }
+        }
+        ArrayList arrayList4 = this.c;
+        if (arrayList4 == null) {
+            this.c = new ArrayList();
         } else {
-            canvas.translate(((int) ((M / 2) - Math.ceil(this.d / 2.0f))) + i, (M2 - this.e) / 2.0f);
-            this.c.draw(canvas);
+            arrayList4.clear();
         }
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(23.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.n = colorFilter;
-        if (this.l) {
-            this.g.setColorFilter(colorFilter);
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            i3 = io4.g(arrayList.get(i3) == null ? 0 : ((l2c) arrayList.get(i3)).b, i3, 1, this.c);
+        }
+        ArrayList arrayList5 = this.d;
+        if (arrayList5 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList5.clear();
+        }
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((l2c) arrayList.get(i4)).a.e(false, ((l2c) arrayList.get(i4)).c)));
+        }
+        this.i = f8;
+        this.j = f2;
+        this.k = f9;
+        this.g = 0.0f;
+        this.f = f5;
+        this.e = f4;
+        this.h = f6;
+        ArrayList arrayList6 = this.d;
+        rewind();
+        float round = Math.round(bm.O(3.3333f));
+        int i5 = 0;
+        for (int i6 = 0; i6 < arrayList.size(); i6++) {
+            if (arrayList.get(i6) != null) {
+                i5 = Math.max(i5, ((l2c) arrayList.get(i6)).b);
+            }
+        }
+        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
+        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + bm.M(2.0f);
+            float f12 = f10;
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                short s = (arrayList.get(i8) == null || max >= ((l2c) arrayList.get(i8)).b) ? (short) 0 : ((l2c) arrayList.get(i8)).d[max];
+                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
+                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = 0;
+                }
+                i7 += s;
+            }
+            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
+            if (M < f2 || M > f9) {
+                f13 *= f12;
+                if (f13 <= f12) {
+                    f7 = f12;
+                    max++;
+                    f8 = f;
+                    f9 = f3;
+                    f10 = f7;
+                }
+            }
+            f7 = f12;
+            float max2 = Math.max(f13, bm.U1(bm.O(0.66f), bm.O(1.5f), f7));
+            RectF rectF = bm.P;
+            rectF.set(M, bm.U1(f6 - max2, zu2.A(f4, max2, 2.0f, f6), f7), bm.O(1.66f) + M, bm.U1(f6, io4.w(f4, max2, 2.0f, f6), f7));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f3;
+            f10 = f7;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, l2c l2cVar) {
+        ArrayList arrayList;
+        float f8 = f;
+        float f9 = f2;
+        float f10 = f3;
+        if (l2cVar == null) {
+            rewind();
+            return;
+        }
+        int i = l2cVar.b;
+        gn gnVar = l2cVar.a;
+        float e = gnVar.e(false, l2cVar.c);
+        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
+                return;
+            }
+        }
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList3.clear();
+        }
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(e));
+        this.i = f8;
+        this.j = f9;
+        this.k = f10;
+        this.g = f4;
+        this.f = f6;
+        this.e = f5;
+        this.h = f7;
+        float e2 = gnVar.e(false, l2cVar.c);
+        rewind();
+        float round = Math.round(bm.O(3.3333f));
+        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + bm.M(2.0f);
+            float f12 = f6 <= 0.0f ? 0.0f : (l2cVar.d[max] / f6) * f5 * 0.6f;
+            if (f11 < e2 && max + 1 > e2) {
+                f12 *= e2 - f11;
+            } else if (f11 > e2) {
+                f12 = 0.0f;
+            }
+            if (M < f9 || M > f10) {
+                f12 *= f4;
+                if (f12 <= 0.0f) {
+                    max++;
+                    f8 = f;
+                    f9 = f2;
+                    f10 = f3;
+                }
+            }
+            float max2 = Math.max(f12, bm.U1(bm.O(0.66f), bm.O(1.5f), f4));
+            RectF rectF = bm.P;
+            rectF.set(M, bm.U1(f7 - max2, zu2.A(f5, max2, 2.0f, f7), f4), bm.O(1.66f) + M, bm.U1(f7, io4.w(f5, max2, 2.0f, f7), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f2;
+            f10 = f3;
+        }
     }
 }

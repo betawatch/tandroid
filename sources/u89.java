@@ -1,23 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class u89 {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final long f;
-    public final boolean g;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-    public u89(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
-        this.a = str;
-        this.b = str2;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
-        this.f = j;
-        this.g = z4;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class u89 extends ViewOutlineProvider {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v89 b;
+
+    public /* synthetic */ u89(v89 v89Var, byte b) {
+        this.a = b;
+        this.b = v89Var;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        v89 v89Var = this.b;
+        switch (b) {
+            case 0:
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(v89Var.n - translationX), Math.round(v89Var.r - translationY), Math.round(v89Var.s - translationX), Math.round(v89Var.w - translationY), v89Var.x);
+                break;
+            default:
+                int height = view.getHeight();
+                outline.setRoundRect(v89Var.b0, v89Var.c0, view.getWidth() - v89Var.b0, view.getHeight() - v89Var.d0, ((height - r3) - v89Var.d0) / 2.0f);
+                break;
+        }
     }
 }

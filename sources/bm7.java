@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class bm7 {
-    public final am7 a;
+public enum bm7 implements q59 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    c(3);
 
-    public bm7(am7 am7Var) {
-        this.a = am7Var;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    bm7(int i) {
+        this.a = i;
+    }
+
+    @Override // q59
+    public final int a() {
+        return this.a;
     }
 }

@@ -5,7 +5,7 @@ import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jp1 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -29,11 +29,11 @@ public final /* synthetic */ class jp1 implements DialogInterface.OnCancelListen
                 zArr[0] = true;
                 break;
             case 2:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 zArr[0] = true;
                 break;
             case 3:
-                ConcurrentHashMap concurrentHashMap2 = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap2 = MediaController.K1;
                 zArr[0] = true;
                 break;
             default:

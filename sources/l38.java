@@ -1,36 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class l38 extends View {
-    public final Paint a;
-    public float b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class l38 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n38 b;
 
-    public l38(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(bm.M(2.0f));
+    public /* synthetic */ l38(n38 n38Var, byte b) {
+        this.a = b;
+        this.b = n38Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-5.33f, 0.0f, this.b)), paint);
-    }
-
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n38 n38Var = this.b;
+        switch (b) {
+            case 0:
+                n38Var.invalidate();
+                n38Var.b();
+                break;
+            default:
+                ArrayList arrayList = n38Var.e;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((db9) obj).y(true);
+                }
+                arrayList.clear();
+                break;
+        }
     }
 }

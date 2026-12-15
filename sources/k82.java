@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class k82 extends ve3 {
     public final /* synthetic */ v82 F;
@@ -10,8 +10,8 @@ public final class k82 extends ve3 {
     }
 
     @Override // ve3
-    public final void P(bh9 bh9Var) {
-        if (bh9Var.b() == 0) {
+    public final void P(eh9 eh9Var) {
+        if (eh9Var.b() == 0) {
             v82 v82Var = this.F;
             v82Var.d.q1(v82Var, 0);
         }

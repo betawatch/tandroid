@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xc3 implements pe6 {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ iqc b;
+public final /* synthetic */ class xc3 implements re6 {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ qqc b;
 
-    @Override // pe6
+    @Override // re6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 0:
-                iqc iqcVar = this.b;
-                ((pk) obj).s(iqcVar);
-                int i = iqcVar.a;
+                qqc qqcVar = this.b;
+                ((pk) obj).s(qqcVar);
+                int i = qqcVar.a;
                 break;
             default:
-                ((so8) obj).b(this.b);
+                ((vo8) obj).b(this.b);
                 break;
         }
     }
 
-    public /* synthetic */ xc3(iqc iqcVar) {
-        this.b = iqcVar;
+    public /* synthetic */ xc3(qqc qqcVar) {
+        this.b = qqcVar;
     }
 }

@@ -18,7 +18,7 @@ import java.util.concurrent.TimeUnit;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class p6 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -71,7 +71,7 @@ public final class p6 implements Runnable {
                                 SoftReference softReference = FirebaseInstanceIdReceiver.b;
                                 executor = softReference != null ? (Executor) softReference.get() : null;
                                 if (executor == null) {
-                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new oy7("pscm-ack-executor"));
+                                    ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new ry7("pscm-ack-executor"));
                                     threadPoolExecutor.allowCoreThreadTimeOut(true);
                                     executor = Executors.unconfigurableExecutorService(threadPoolExecutor);
                                     FirebaseInstanceIdReceiver.b = new SoftReference(executor);
@@ -79,7 +79,7 @@ public final class p6 implements Runnable {
                             }
                             executor.execute(new b02(context, gm2Var, countDownLatch, false, (byte) 8));
                             try {
-                                i2 = ((Integer) Tasks.await(new r37(context, (byte) 1).N(intent))).intValue();
+                                i2 = ((Integer) Tasks.await(new u37(context, (byte) 1).N(intent))).intValue();
                             } catch (InterruptedException | ExecutionException e) {
                                 Log.e("FirebaseMessaging", "Failed to send message to service.", e);
                             }

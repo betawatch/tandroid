@@ -1,44 +1,122 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraView;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hx9 implements CameraView.CameraViewDelegate, CameraController.VideoTakeCallback {
-    public final /* synthetic */ jx9 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class hx9 extends Drawable {
+    public long a;
+    public boolean b;
+    public Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public int g;
+    public int h;
+    public int i;
+    public yd2 j;
+    public float k;
+    public int l;
+    public int m;
+    public yxb n;
 
-    public /* synthetic */ hx9(jx9 jx9Var) {
-        this.a = jx9Var;
+    public final void a() {
+        if (this.b) {
+            return;
+        }
+        this.a = System.currentTimeMillis();
+        this.b = true;
+        this.j.invalidate();
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        jx9 jx9Var = this.a;
-        ix9 ix9Var = jx9Var.a;
-        if (jx9Var.c > 0) {
-            return;
+    public final void b() {
+        if (this.b) {
+            this.b = false;
         }
-        CameraController.getInstance().recordVideo(ix9Var.getCameraSessionObject(), jx9Var.b, false, new hx9(jx9Var), new gx9(jx9Var, (byte) 1), ix9Var, true);
     }
 
-    @Override // org.telegram.messenger.camera.CameraController.VideoTakeCallback
-    public final void onFinishVideoRecording(String str, long j) {
-        long currentTimeMillis = System.currentTimeMillis();
-        jx9 jx9Var = this.a;
-        jx9Var.d = currentTimeMillis;
-        bm.r(jx9Var.h);
-        if (jx9Var.y) {
-            return;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.c;
+        paint.setColor(hp2.f(this.k, cyb.u0(cyb.Tc, this.n), this.l));
+        int i = this.m;
+        if (i != 255) {
+            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
         }
-        if (j <= 1000) {
-            jx9Var.a(false);
-            return;
+        int i2 = getBounds().left;
+        int i3 = getBounds().top;
+        int i4 = 0;
+        while (i4 < 3) {
+            Canvas canvas2 = canvas;
+            canvas2.drawRect(bm.M(2.0f) + i2, bm.M((this.d * 7.0f) + 2.0f) + i3, bm.M(4.0f) + i2, bm.M(10.0f) + i3, paint);
+            canvas2.drawRect(bm.M(5.0f) + i2, bm.M((this.e * 7.0f) + 2.0f) + i3, bm.M(7.0f) + i2, bm.M(10.0f) + i3, paint);
+            canvas2.drawRect(bm.M(8.0f) + i2, bm.M((this.f * 7.0f) + 2.0f) + i3, bm.M(10.0f) + i2, bm.M(10.0f) + i3, paint);
+            i4++;
+            canvas = canvas2;
         }
-        jx9Var.a.destroy(true, null);
-        zp0 zp0Var = jx9Var.n;
-        if (zp0Var != null) {
-            zp0Var.a(jx9Var.b, str, Long.valueOf(j));
+        if (this.b) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
+            }
+            float f = j;
+            float f2 = ((f / 300.0f) * this.g) + this.d;
+            this.d = f2;
+            if (f2 > 1.0f) {
+                this.g = -1;
+                this.d = 1.0f;
+            } else if (f2 < 0.0f) {
+                this.g = 1;
+                this.d = 0.0f;
+            }
+            float f3 = ((f / 310.0f) * this.h) + this.e;
+            this.e = f3;
+            if (f3 > 1.0f) {
+                this.h = -1;
+                this.e = 1.0f;
+            } else if (f3 < 0.0f) {
+                this.h = 1;
+                this.e = 0.0f;
+            }
+            float f4 = ((f / 320.0f) * this.i) + this.f;
+            this.f = f4;
+            if (f4 > 1.0f) {
+                this.i = -1;
+                this.f = 1.0f;
+            } else if (f4 < 0.0f) {
+                this.i = 1;
+                this.f = 0.0f;
+            }
+            this.j.invalidate();
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(12.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.m = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

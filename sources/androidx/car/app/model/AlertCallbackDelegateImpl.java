@@ -5,13 +5,13 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.IAlertCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class AlertCallbackDelegateImpl implements zc {
     private final IAlertCallback mCallback;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
     static class AlertCallbackStub extends IAlertCallback.Stub {
         private final yc mCallback;
 
@@ -47,23 +47,23 @@ public class AlertCallbackDelegateImpl implements zc {
         return new AlertCallbackDelegateImpl(ycVar);
     }
 
-    public void sendCancel(int i, h08 h08Var) {
+    public void sendCancel(int i, k08 k08Var) {
         try {
             IAlertCallback iAlertCallback = this.mCallback;
             Objects.requireNonNull(iAlertCallback);
             iAlertCallback.onAlertCancelled(i, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            irb.c(e);
+            prb.c(e);
         }
     }
 
-    public void sendDismiss(h08 h08Var) {
+    public void sendDismiss(k08 k08Var) {
         try {
             IAlertCallback iAlertCallback = this.mCallback;
             Objects.requireNonNull(iAlertCallback);
             iAlertCallback.onAlertDismissed(androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            irb.c(e);
+            prb.c(e);
         }
     }
 

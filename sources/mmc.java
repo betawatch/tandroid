@@ -1,9 +1,54 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class mmc {
+    public static final kmc a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public interface mmc {
-    void h(Object obj, TLRPC.Document document, Boolean bool);
+    static {
+        a = (jkc.e && jkc.d && !rk.a()) ? new kmc((byte) 1) : new kmc((byte) 0);
+    }
+
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        while (i < length && str.charAt(i) < 128) {
+            i++;
+        }
+        int i2 = length;
+        while (true) {
+            if (i >= length) {
+                break;
+            }
+            char charAt = str.charAt(i);
+            if (charAt < 2048) {
+                i2 += (127 - charAt) >>> 31;
+                i++;
+            } else {
+                int length2 = str.length();
+                int i3 = 0;
+                while (i < length2) {
+                    char charAt2 = str.charAt(i);
+                    if (charAt2 < 2048) {
+                        i3 += (127 - charAt2) >>> 31;
+                    } else {
+                        i3 += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i) < 65536) {
+                                throw new lmc(i, length2);
+                            }
+                            i++;
+                        }
+                    }
+                    i++;
+                }
+                i2 += i3;
+            }
+        }
+        if (i2 >= length) {
+            return i2;
+        }
+        oqf.d(i2 + 4294967296L);
+        return 0;
+    }
 }

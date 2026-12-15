@@ -1,22 +1,13 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class wk6 {
-    public static final /* synthetic */ int c = 0;
-    public final String a;
-    public final List b;
+    public final long a;
+    public final vk6 b;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
-    }
-
-    public wk6(String str, List list) {
-        this.a = str;
-        this.b = list;
+    public wk6(long j, vk6 vk6Var) {
+        this.a = j;
+        this.b = vk6Var;
     }
 }

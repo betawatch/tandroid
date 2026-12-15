@@ -1,95 +1,43 @@
 // default package
 
 import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class suc implements j26, vd {
-    public final /* synthetic */ TLRPC.User a;
-    public final /* synthetic */ TLRPC.Chat b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ Activity h;
-    public final /* synthetic */ e n;
-    public final /* synthetic */ k5 r;
+public final class suc extends LinearLayout {
+    public final /* synthetic */ wuc a;
 
-    public /* synthetic */ suc(TLRPC.User user, TLRPC.Chat chat, String str, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var) {
-        this.a = user;
-        this.b = chat;
-        this.c = str;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.h = activity;
-        this.n = eVar;
-        this.r = k5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public suc(wuc wucVar, Activity activity) {
+        super(activity);
+        this.a = wucVar;
     }
 
-    @Override // j26
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.d;
-        Activity activity = this.h;
-        k5 k5Var = this.r;
-        TLRPC.Chat chat = this.b;
-        String str = this.c;
-        if (z4 && z2) {
-            sf5.N0((LaunchActivity) activity, k5Var, chat, inputPeer, z, str);
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState == null || TextUtils.isEmpty(text)) {
             return;
         }
-        TLRPC.User user = this.a;
-        boolean z5 = this.e;
-        boolean z6 = this.f;
-        e eVar = this.n;
-        if (z || str == null) {
-            zuc.b(user, chat, str, inputPeer, z, z5, z6, z4, activity, eVar, k5Var, false, true, z3);
-            return;
-        }
-        yuc yucVar = new yuc(activity, chat, user, chat, str, inputPeer, z5, z6, z4, activity, eVar, k5Var, z3);
-        if (eVar != null) {
-            eVar.showDialog(yucVar);
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        final TLRPC.User user = this.a;
-        final TLRPC.Chat chat = this.b;
-        final String str = this.c;
-        final boolean z = this.d;
-        final boolean z2 = this.e;
-        final boolean z3 = this.f;
-        final Activity activity = this.h;
-        final e eVar = this.n;
-        final k5 k5Var = this.r;
-        if (sharedInstance != null) {
-            VoIPService.getSharedInstance().hangUp(new Runnable() { // from class: uuc
-                @Override // java.lang.Runnable
-                public final void run() {
-                    zuc.a = 0L;
-                    zuc.b(TLRPC.User.this, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
-                }
-            });
+        StringBuilder sb = new StringBuilder(text);
+        sb.append(", ");
+        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
+            sb.append(hi6.M0(2131742854, null));
         } else {
-            zuc.b(user, chat, str, null, false, z, z2, z3, activity, eVar, k5Var, true, true, false);
+            sb.append(hi6.M0(2131742851, null));
         }
-    }
-
-    public /* synthetic */ suc(boolean z, Activity activity, k5 k5Var, TLRPC.Chat chat, String str, TLRPC.User user, boolean z2, boolean z3, e eVar) {
-        this.d = z;
-        this.h = activity;
-        this.r = k5Var;
-        this.b = chat;
-        this.c = str;
-        this.a = user;
-        this.e = z2;
-        this.f = z3;
-        this.n = eVar;
+        long callDuration = sharedState.getCallDuration();
+        if (callDuration > 0) {
+            sb.append(", ");
+            sb.append(hi6.z((int) (callDuration / 1000)));
+        }
+        accessibilityNodeInfo.setText(sb);
     }
 }

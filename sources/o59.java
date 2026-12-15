@@ -1,24 +1,21 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class o59 {
-    public static final o59 a;
-    public static final /* synthetic */ o59[] b;
+public abstract class o59 {
+    public static final w59 a;
 
     static {
-        o59 o59Var = new o59("DEFAULT", 0);
-        a = o59Var;
-        b = new o59[]{o59Var, new o59("SIGNED", 1), new o59("FIXED", 2)};
-    }
-
-    public static o59 valueOf(String str) {
-        return (o59) Enum.valueOf(o59.class, str);
-    }
-
-    public static o59[] values() {
-        return (o59[]) b.clone();
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(o59.class, s80.a);
+        hashMap2.remove(o59.class);
+        hashMap.put(em7.class, r80.a);
+        hashMap2.remove(em7.class);
+        hashMap.put(dm7.class, q80.a);
+        hashMap2.remove(dm7.class);
+        a = new w59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

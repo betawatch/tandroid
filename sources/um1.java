@@ -15,7 +15,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class um1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
         int i;
         int i2;
         final byte b = 2;
-        xa7 xa7Var = null;
+        ab7 ab7Var = null;
         final byte b2 = 0;
         final byte b3 = 1;
         switch (this.a) {
@@ -44,7 +44,7 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
                 break;
             case 1:
                 gw1 gw1Var2 = this.b;
-                za6.i1(gw1Var2, gw1Var2.S1, gw1Var2.T1, gw1Var2.l6, false);
+                bb6.i1(gw1Var2, gw1Var2.S1, gw1Var2.T1, gw1Var2.l6, false);
                 break;
             case 2:
                 gw1 gw1Var3 = this.b;
@@ -69,8 +69,8 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
                 gw1Var4.C3 = true;
                 gw1Var4.D3 = null;
                 gw1Var4.E3 = null;
-                gw1Var4.k0.setSearchFieldHint(fi6.M0(2131745397, null));
-                gw1Var4.k0.setSearchFieldCaption(fi6.M0(2131745406, null));
+                gw1Var4.k0.setSearchFieldHint(hi6.M0(2131745397, null));
+                gw1Var4.k0.setSearchFieldCaption(hi6.M0(2131745406, null));
                 bm.H3(gw1Var4.k0.getSearchField());
                 gw1Var4.k0.o();
                 break;
@@ -98,13 +98,13 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
             case 9:
                 gw1 gw1Var7 = this.b;
                 if (gw1Var7.r4 != null) {
-                    s8c s8cVar = gw1Var7.getMessagesController().j4;
+                    z8c z8cVar = gw1Var7.getMessagesController().j4;
                     long j = gw1Var7.e.id;
                     TLRPC.TL_forumTopic tL_forumTopic = gw1Var7.r4;
                     int i3 = tL_forumTopic.id;
                     z = false;
                     tL_forumTopic.closed = false;
-                    s8cVar.z(i3, j, false);
+                    z8cVar.z(i3, j, false);
                 } else {
                     z = false;
                 }
@@ -159,7 +159,7 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
                 break;
             case 14:
                 gw1 gw1Var10 = this.b;
-                gw1Var10.showDialog(new ot8((e) gw1Var10, 28, true));
+                gw1Var10.showDialog(new rt8((e) gw1Var10, 28, true));
                 break;
             case 15:
                 gw1 gw1Var11 = this.b;
@@ -183,16 +183,16 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
                 gw1 gw1Var12 = this.b;
                 SparseArray[] sparseArrayArr = gw1Var12.o6;
                 for (int i5 = 1; i5 >= 0; i5--) {
-                    if (xa7Var == null && sparseArrayArr[i5].size() != 0) {
-                        xa7Var = (xa7) gw1Var12.G6[i5].get(sparseArrayArr[i5].keyAt(0));
+                    if (ab7Var == null && sparseArrayArr[i5].size() != 0) {
+                        ab7Var = (ab7) gw1Var12.G6[i5].get(sparseArrayArr[i5].keyAt(0));
                     }
                     sparseArrayArr[i5].clear();
                     gw1Var12.p6[i5].clear();
                     gw1Var12.q6[i5].clear();
                 }
                 gw1Var12.y7();
-                if (xa7Var != null && ((i2 = xa7Var.k.id) > 0 || (i2 < 0 && gw1Var12.h != null))) {
-                    gw1Var12.cc(xa7Var);
+                if (ab7Var != null && ((i2 = ab7Var.k.id) > 0 || (i2 < 0 && gw1Var12.h != null))) {
+                    gw1Var12.cc(ab7Var);
                 }
                 gw1Var12.hd(0, true);
                 gw1Var12.Hd(false);
@@ -203,9 +203,9 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
                 break;
             case 22:
                 gw1 gw1Var13 = this.b;
-                xa7 xa7Var2 = gw1Var13.v5;
-                if (xa7Var2 != null) {
-                    gw1Var13.V9(xa7Var2, false, false);
+                ab7 ab7Var2 = gw1Var13.v5;
+                if (ab7Var2 != null) {
+                    gw1Var13.V9(ab7Var2, false, false);
                     v11.t(gw1Var13.getParentActivity(), Uri.parse(gw1Var13.v5.T0), true, false, false, null, null, false, gw1Var13.getMessagesController().n4.J2.f, false, false);
                     break;
                 }
@@ -213,14 +213,14 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
             case 23:
                 gw1 gw1Var14 = this.b;
                 if (bm.g(gw1Var14.v5.W0)) {
-                    new m41(x21.a(gw1Var14.getParentActivity()), gw1Var14.Ga).i(fi6.M0(2131743750, null)).j();
+                    new m41(x21.a(gw1Var14.getParentActivity()), gw1Var14.Ga).i(hi6.M0(2131743750, null)).j();
                     break;
                 }
                 break;
             case 24:
                 gw1 gw1Var15 = this.b;
                 if (bm.g(gw1Var15.v5.X0)) {
-                    new m41(x21.a(gw1Var15.getParentActivity()), gw1Var15.Ga).i(fi6.M0(2131743750, null)).j();
+                    new m41(x21.a(gw1Var15.getParentActivity()), gw1Var15.Ga).i(hi6.M0(2131743750, null)).j();
                     break;
                 }
                 break;
@@ -230,134 +230,134 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
             case 26:
                 gw1 gw1Var16 = this.b;
                 if (gw1Var16.m1 != null && gw1Var16.getParentActivity() != null) {
-                    vy0 g = ms9.g(1, null, gw1Var16.m1.getContext(), false);
+                    vy0 g = ps9.g(1, null, gw1Var16.m1.getContext(), false);
                     Activity parentActivity = gw1Var16.getParentActivity();
                     ew1 ew1Var = gw1Var16.Ga;
-                    final e09 e09Var = new e09(parentActivity, (byte) 11);
+                    final j09 j09Var = new j09(parentActivity, (byte) 11);
                     LinearLayout k = zu2.k(parentActivity, 1);
                     TextView textView = new TextView(parentActivity);
-                    textView.setText(fi6.M0(2131744814, null));
+                    textView.setText(hi6.M0(2131744814, null));
                     textView.setTypeface(bm.o());
-                    int i6 = vxb.A6;
-                    xyb.X(textView, i6, ew1Var);
+                    int i6 = cyb.A6;
+                    ezb.X(textView, i6, ew1Var);
                     textView.setTextSize(1, 20.0f);
-                    dd6 dd6Var = new dd6(parentActivity, ew1Var);
-                    dd6Var.setText(bm.K2(fi6.N0("SponsoredMessageInfo2Description1"), ew1Var, null));
-                    xyb.G(dd6Var, vxb.Rc, ew1Var);
-                    xyb.X(dd6Var, i6, ew1Var);
-                    dd6Var.setTextSize(1, 14.0f);
-                    dd6Var.setLineSpacing(bm.M(2.0f), 1.0f);
-                    dd6Var.setOnLinkPressListener(new cd6() { // from class: iza
-                        @Override // cd6
+                    fd6 fd6Var = new fd6(parentActivity, ew1Var);
+                    fd6Var.setText(bm.K2(hi6.N0("SponsoredMessageInfo2Description1"), ew1Var, null));
+                    ezb.G(fd6Var, cyb.Rc, ew1Var);
+                    ezb.X(fd6Var, i6, ew1Var);
+                    fd6Var.setTextSize(1, 14.0f);
+                    fd6Var.setLineSpacing(bm.M(2.0f), 1.0f);
+                    fd6Var.setOnLinkPressListener(new ed6() { // from class: lza
+                        @Override // ed6
                         public final void a(ClickableSpan clickableSpan) {
                             byte b4 = b2;
-                            e09 e09Var2 = e09Var;
+                            j09 j09Var2 = j09Var;
                             switch (b4) {
                                 case 0:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                                 case 1:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                                 default:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                             }
                         }
                     });
-                    dd6 dd6Var2 = new dd6(parentActivity, null);
-                    dd6Var2.setText(bm.K2(fi6.N0("SponsoredMessageInfo2Description2"), ew1Var, null));
-                    xyb.X(dd6Var2, i6, ew1Var);
-                    dd6Var2.setTextSize(1, 14.0f);
-                    dd6Var2.setLineSpacing(bm.M(2.0f), 1.0f);
-                    dd6Var2.setOnLinkPressListener(new cd6() { // from class: iza
-                        @Override // cd6
+                    fd6 fd6Var2 = new fd6(parentActivity, null);
+                    fd6Var2.setText(bm.K2(hi6.N0("SponsoredMessageInfo2Description2"), ew1Var, null));
+                    ezb.X(fd6Var2, i6, ew1Var);
+                    fd6Var2.setTextSize(1, 14.0f);
+                    fd6Var2.setLineSpacing(bm.M(2.0f), 1.0f);
+                    fd6Var2.setOnLinkPressListener(new ed6() { // from class: lza
+                        @Override // ed6
                         public final void a(ClickableSpan clickableSpan) {
                             byte b4 = b3;
-                            e09 e09Var2 = e09Var;
+                            j09 j09Var2 = j09Var;
                             switch (b4) {
                                 case 0:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                                 case 1:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                                 default:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                             }
                         }
                     });
-                    dd6 dd6Var3 = new dd6(parentActivity, null);
-                    dd6Var3.setText(bm.K2(fi6.N0("SponsoredMessageInfo2Description3"), ew1Var, null));
-                    xyb.X(dd6Var3, i6, ew1Var);
-                    dd6Var3.setTextSize(1, 14.0f);
-                    dd6Var3.setLineSpacing(bm.M(2.0f), 1.0f);
-                    dd6Var3.setOnLinkPressListener(new cd6() { // from class: iza
-                        @Override // cd6
+                    fd6 fd6Var3 = new fd6(parentActivity, null);
+                    fd6Var3.setText(bm.K2(hi6.N0("SponsoredMessageInfo2Description3"), ew1Var, null));
+                    ezb.X(fd6Var3, i6, ew1Var);
+                    fd6Var3.setTextSize(1, 14.0f);
+                    fd6Var3.setLineSpacing(bm.M(2.0f), 1.0f);
+                    fd6Var3.setOnLinkPressListener(new ed6() { // from class: lza
+                        @Override // ed6
                         public final void a(ClickableSpan clickableSpan) {
                             byte b4 = b;
-                            e09 e09Var2 = e09Var;
+                            j09 j09Var2 = j09Var;
                             switch (b4) {
                                 case 0:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                                 case 1:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                                 default:
-                                    clickableSpan.onClick(e09Var2);
+                                    clickableSpan.onClick(j09Var2);
                                     break;
                             }
                         }
                     });
                     Paint paint = new Paint(1);
                     paint.setStyle(Paint.Style.STROKE);
-                    int i7 = vxb.xi;
-                    paint.setColor(vxb.u0(i7, ew1Var));
+                    int i7 = cyb.xi;
+                    paint.setColor(cyb.u0(i7, ew1Var));
                     paint.setStrokeWidth(bm.M(1.0f));
                     ny0 ny0Var = new ny0(parentActivity, paint);
                     ny0Var.setOnClickListener(new h6(parentActivity, (byte) 15));
                     ny0Var.setPadding(bm.M(12.0f), 0, bm.M(12.0f), 0);
-                    ny0Var.setText(fi6.M0(2131744815, null));
-                    xyb.X(ny0Var, i7, ew1Var);
-                    int i8 = vxb.b5;
-                    tv9 e = nxb.e(vxb.u0(i8, ew1Var), 4.0f);
-                    tyb M = xyb.M(i8);
-                    tyb e2 = xyb.e(i8);
+                    ny0Var.setText(hi6.M0(2131744815, null));
+                    ezb.X(ny0Var, i7, ew1Var);
+                    int i8 = cyb.b5;
+                    wv9 e = uxb.e(cyb.u0(i8, ew1Var), 4.0f);
+                    azb M = ezb.M(i8);
+                    azb e2 = ezb.e(i8);
                     ny0Var.setBackground(e);
-                    xyb.j(ny0Var, e, M, e2, ew1Var);
+                    ezb.j(ny0Var, e, M, e2, ew1Var);
                     ny0Var.setTextSize(1, 14.0f);
                     ny0Var.setGravity(16);
-                    dd6 dd6Var4 = new dd6(parentActivity, null);
-                    dd6Var4.setText(bm.K2(fi6.N0("SponsoredMessageInfo2Description4"), ew1Var, null));
-                    dd6Var4.setLineSpacing(bm.M(2.0f), 1.0f);
-                    xyb.X(dd6Var4, i6, ew1Var);
-                    dd6Var4.setTextSize(1, 14.0f);
+                    fd6 fd6Var4 = new fd6(parentActivity, null);
+                    fd6Var4.setText(bm.K2(hi6.N0("SponsoredMessageInfo2Description4"), ew1Var, null));
+                    fd6Var4.setLineSpacing(bm.M(2.0f), 1.0f);
+                    ezb.X(fd6Var4, i6, ew1Var);
+                    fd6Var4.setTextSize(1, 14.0f);
                     textView.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
                     k.addView(textView);
-                    dd6Var.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(dd6Var, x2f.t(-1, -2, 0, 0, 18, 0, 0));
-                    dd6Var2.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(dd6Var2, x2f.t(-1, -2, 0, 0, 24, 0, 0));
-                    dd6Var3.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(dd6Var3, x2f.t(-1, -2, 0, 0, 24, 0, 0));
-                    k.addView(ny0Var, x2f.t(-2, 34, 1, 22, 14, 22, 0));
-                    dd6Var4.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
-                    k.addView(dd6Var4, x2f.t(-1, -2, 0, 0, 14, 0, 0));
-                    ScrollView scrollView = new ScrollView(e09Var.getContext());
+                    fd6Var.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+                    k.addView(fd6Var, h3f.t(-1, -2, 0, 0, 18, 0, 0));
+                    fd6Var2.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+                    k.addView(fd6Var2, h3f.t(-1, -2, 0, 0, 24, 0, 0));
+                    fd6Var3.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+                    k.addView(fd6Var3, h3f.t(-1, -2, 0, 0, 24, 0, 0));
+                    k.addView(ny0Var, h3f.t(-2, 34, 1, 22, 14, 22, 0));
+                    fd6Var4.setPadding(bm.M(22.0f), 0, bm.M(22.0f), 0);
+                    k.addView(fd6Var4, h3f.t(-1, -2, 0, 0, 14, 0, 0));
+                    ScrollView scrollView = new ScrollView(j09Var.getContext());
                     scrollView.addView(k);
-                    e09Var.addView(scrollView, x2f.d(-1, -2.0f, 0, 0.0f, 12.0f, 0.0f, 22.0f));
-                    g.N = e09Var;
+                    j09Var.addView(scrollView, h3f.d(-1, -2.0f, 0, 0.0f, 12.0f, 0.0f, 22.0f));
+                    g.N = j09Var;
                     g.show();
                     break;
                 }
                 break;
             case 27:
                 gw1 gw1Var17 = this.b;
-                xa7 xa7Var3 = gw1Var17.H5;
-                if (xa7Var3 != null) {
-                    gw1Var17.k(xa7Var3.f1(), 0, true, 0, true, 0);
+                ab7 ab7Var3 = gw1Var17.H5;
+                if (ab7Var3 != null) {
+                    gw1Var17.k(ab7Var3.f1(), 0, true, 0, true, 0);
                     break;
                 }
                 break;
@@ -368,7 +368,7 @@ public final /* synthetic */ class um1 implements View.OnClickListener {
             default:
                 gw1 gw1Var19 = this.b;
                 gw1Var19.h6();
-                gw1Var19.N3.m(gw1Var19.l6, fi6.M0(2131752855, null), 18);
+                gw1Var19.N3.m(gw1Var19.l6, hi6.M0(2131752855, null), 18);
                 break;
         }
     }

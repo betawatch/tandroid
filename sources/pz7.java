@@ -1,115 +1,229 @@
 // default package
 
-import java.io.EOFException;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pz7 {
-    public short a;
-    public long b;
-    public short c;
-    public int d;
-    public int e;
-    public final int[] f = new int[ov7.d4];
-    public final p68 g = new p68(ov7.d4);
+public final class pz7 implements bb4 {
+    public db4 a;
+    public wmb b;
+    public boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v7, types: [int, short] */
-    /* JADX WARN: Type inference failed for: r2v9, types: [int, short] */
-    public final boolean a(yd3 yd3Var, boolean z) {
-        boolean z2;
-        boolean z3;
-        this.a = (short) 0;
-        this.b = 0L;
-        this.c = (short) 0;
-        this.d = 0;
-        this.e = 0;
-        p68 p68Var = this.g;
-        p68Var.K(27);
-        try {
-            z2 = yd3Var.f(p68Var.a, 0, 27, z);
-        } catch (EOFException e) {
-            if (!z) {
-                throw e;
+    /* JADX WARN: Removed duplicated region for block: B:60:0x017d A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
+    @Override // bb4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(cb4 cb4Var, e31 e31Var) {
+        byte b;
+        byte[] bArr;
+        this.a.getClass();
+        if (this.b == null) {
+            yd3 yd3Var = (yd3) cb4Var;
+            if (!g(yd3Var)) {
+                throw v68.a("Failed to determine bitstream type", null);
             }
-            z2 = false;
+            yd3Var.f = 0;
         }
-        if (z2 && p68Var.C() == 1332176723) {
-            if (p68Var.A() == 0) {
-                this.a = p68Var.A();
-                this.b = p68Var.p();
-                p68Var.r();
-                p68Var.r();
-                p68Var.r();
-                ?? A = p68Var.A();
-                this.c = A;
-                this.d = A + 27;
-                p68Var.K(A);
-                try {
-                    z3 = yd3Var.f(p68Var.a, 0, this.c, z);
-                } catch (EOFException e2) {
-                    if (!z) {
-                        throw e2;
-                    }
-                    z3 = false;
-                }
-                if (z3) {
-                    for (int i = 0; i < this.c; i++) {
-                        int A2 = p68Var.A();
-                        this.f[i] = A2;
-                        this.e += A2;
-                    }
-                    return true;
-                }
-            } else if (!z) {
-                throw s68.d("unsupported bit stream revision");
+        if (!this.c) {
+            dcc m0 = this.a.m0(0, 1);
+            this.a.C();
+            wmb wmbVar = this.b;
+            wmbVar.c = this.a;
+            wmbVar.b = m0;
+            wmbVar.d(true);
+            this.c = true;
+        }
+        wmb wmbVar2 = this.b;
+        rz7 rz7Var = wmbVar2.a;
+        s68 s68Var = rz7Var.b;
+        wmbVar2.b.getClass();
+        String str = nmc.a;
+        byte b2 = wmbVar2.h;
+        if (b2 != 0) {
+            if (b2 == 1) {
+                ((yd3) cb4Var).l((int) wmbVar2.f, false);
+                wmbVar2.h = (byte) 2;
+                return 0;
             }
+            if (b2 != 2) {
+                if (b2 == 3) {
+                    return -1;
+                }
+                prb.a();
+                return 0;
+            }
+            yd3 yd3Var2 = (yd3) cb4Var;
+            long g = wmbVar2.d.g(yd3Var2);
+            if (g >= 0) {
+                e31Var.a = g;
+                return 1;
+            }
+            if (g < -1) {
+                wmbVar2.a(-(g + 2));
+            }
+            if (!wmbVar2.l) {
+                x7a j = wmbVar2.d.j();
+                j.getClass();
+                wmbVar2.c.w0(j);
+                wmbVar2.b.d(j.h());
+                wmbVar2.l = true;
+            }
+            if (wmbVar2.k <= 0 && !rz7Var.b(yd3Var2)) {
+                wmbVar2.h = (byte) 3;
+                return -1;
+            }
+            wmbVar2.k = 0L;
+            long b3 = wmbVar2.b(s68Var);
+            if (b3 >= 0) {
+                long j2 = wmbVar2.g;
+                if (j2 + b3 >= wmbVar2.e) {
+                    wmbVar2.b.e(s68Var.c, s68Var);
+                    wmbVar2.b.a((j2 * 1000000) / wmbVar2.i, 1, s68Var.c, 0, null);
+                    wmbVar2.e = -1L;
+                }
+            }
+            wmbVar2.g += b3;
+            return 0;
+        }
+        while (true) {
+            yd3 yd3Var3 = (yd3) cb4Var;
+            if (!rz7Var.b(yd3Var3)) {
+                wmbVar2.h = (byte) 3;
+                return -1;
+            }
+            long j3 = yd3Var3.d;
+            long j4 = wmbVar2.f;
+            wmbVar2.k = j3 - j4;
+            if (wmbVar2.c(s68Var, j4, wmbVar2.j)) {
+                wmbVar2.f = ((yd3) cb4Var).d;
+            } else {
+                hs4 hs4Var = (hs4) wmbVar2.j.b;
+                wmbVar2.i = hs4Var.P;
+                if (!wmbVar2.m) {
+                    wmbVar2.b.g(hs4Var);
+                    wmbVar2.m = true;
+                }
+                c01 c01Var = (c01) wmbVar2.j.c;
+                if (c01Var != null) {
+                    wmbVar2.d = c01Var;
+                } else {
+                    long j5 = ((yd3) cb4Var).c;
+                    if (j5 != -1) {
+                        sz7 sz7Var = rz7Var.a;
+                        boolean z = (sz7Var.a & 4) != 0;
+                        long j6 = wmbVar2.f;
+                        long j7 = sz7Var.d + sz7Var.e;
+                        long j8 = sz7Var.b;
+                        b = 2;
+                        wmbVar2.d = new hf3(wmbVar2, j6, j5, j7, j8, z);
+                        wmbVar2.h = b;
+                        bArr = s68Var.a;
+                        if (bArr.length != 65025) {
+                            return 0;
+                        }
+                        s68Var.L(s68Var.c, Arrays.copyOf(bArr, Math.max(65025, s68Var.c)));
+                        return 0;
+                    }
+                    wmbVar2.d = new elf((byte) 26);
+                }
+                b = 2;
+                wmbVar2.h = b;
+                bArr = s68Var.a;
+                if (bArr.length != 65025) {
+                }
+            }
+        }
+    }
+
+    @Override // bb4
+    public final boolean c(cb4 cb4Var) {
+        try {
+            return g((yd3) cb4Var);
+        } catch (v68 unused) {
+            return false;
+        }
+    }
+
+    @Override // bb4
+    public final void d(long j, long j2) {
+        wmb wmbVar = this.b;
+        if (wmbVar != null) {
+            rz7 rz7Var = wmbVar.a;
+            sz7 sz7Var = rz7Var.a;
+            sz7Var.a = (short) 0;
+            sz7Var.b = 0L;
+            sz7Var.c = (short) 0;
+            sz7Var.d = 0;
+            sz7Var.e = 0;
+            rz7Var.b.K(0);
+            rz7Var.c = -1;
+            rz7Var.e = false;
+            if (j == 0) {
+                wmbVar.d(!wmbVar.l);
+                return;
+            }
+            if (wmbVar.h != 0) {
+                long j3 = (wmbVar.i * j2) / 1000000;
+                wmbVar.e = j3;
+                tz7 tz7Var = wmbVar.d;
+                String str = nmc.a;
+                tz7Var.T(j3);
+                wmbVar.h = (byte) 2;
+            }
+        }
+    }
+
+    @Override // bb4
+    public final List e() {
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
+    }
+
+    @Override // bb4
+    public final void f(db4 db4Var) {
+        this.a = db4Var;
+    }
+
+    public final boolean g(yd3 yd3Var) {
+        boolean z;
+        sz7 sz7Var = new sz7();
+        if (sz7Var.a(yd3Var, true) && (sz7Var.a & 2) == 2) {
+            int min = Math.min(sz7Var.e, 8);
+            s68 s68Var = new s68(min);
+            yd3Var.f(s68Var.a, 0, min, false);
+            s68Var.N(0);
+            if (s68Var.a() >= 5 && s68Var.A() == 127 && s68Var.C() == 1179402563) {
+                this.b = new co4();
+                return true;
+            }
+            s68Var.N(0);
+            try {
+                z = def.c(1, s68Var, true);
+            } catch (v68 unused) {
+                z = false;
+            }
+            if (z) {
+                this.b = new xyc();
+            } else {
+                s68Var.N(0);
+                if (p28.e(s68Var, p28.o)) {
+                    this.b = new p28();
+                }
+            }
+            return true;
         }
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0046, code lost:
-    
-        if (r10 == (-1)) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x004c, code lost:
-    
-        if (r9.d >= r10) goto L33;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0055, code lost:
-    
-        return false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
-    
-        if (r9.k(1) != (-1)) goto L35;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean b(yd3 yd3Var, long j) {
-        boolean z;
-        a7f.f(yd3Var.d == yd3Var.g());
-        p68 p68Var = this.g;
-        p68Var.K(4);
-        while (true) {
-            if (j != -1 && yd3Var.d + 4 >= j) {
-                break;
-            }
-            try {
-                z = yd3Var.f(p68Var.a, 0, 4, true);
-            } catch (EOFException unused) {
-                z = false;
-            }
-            if (!z) {
-                break;
-            }
-            p68Var.N(0);
-            if (p68Var.C() == 1332176723) {
-                yd3Var.f = 0;
-                return true;
-            }
-            yd3Var.l(1, false);
-        }
+    @Override // bb4
+    public final bb4 a() {
+        return this;
+    }
+
+    @Override // bb4
+    public final void release() {
     }
 }

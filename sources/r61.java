@@ -2,7 +2,7 @@
 
 import android.net.Uri;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class r61 extends ah0 {
     public final q61 a;
@@ -17,7 +17,7 @@ public final class r61 extends ah0 {
         super(false);
         q61 q61Var = new q61(bArr);
         this.a = q61Var;
-        a7f.f(bArr.length > 0);
+        k7f.f(bArr.length > 0);
     }
 
     @Override // ca3

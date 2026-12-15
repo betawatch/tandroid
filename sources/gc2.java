@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class gc2 implements dj5 {
+public final class gc2 implements fj5 {
     public final /* synthetic */ pc2 a;
 
     public gc2(pc2 pc2Var) {
         this.a = pc2Var;
     }
 
-    @Override // dj5
-    public final void a(ej5 ej5Var, long j) {
+    @Override // fj5
+    public final void a(gj5 gj5Var, long j) {
         pc2 pc2Var = this.a;
-        pc2Var.e0(pc2Var.getMessagesController().M0(Long.valueOf(j)), ej5Var);
+        pc2Var.e0(pc2Var.getMessagesController().M0(Long.valueOf(j)), gj5Var);
     }
 }

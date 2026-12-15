@@ -1,44 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ub9 {
-    public final xy4 a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public abstract class ub9 {
+    public static final String a;
 
-    public ub9(xy4 xy4Var, String str, Object[] objArr) {
-        this.a = xy4Var;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 13;
-        int i3 = 1;
-        while (true) {
-            int i4 = i3 + 1;
-            char charAt2 = str.charAt(i3);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i2);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i2;
-                i2 += 13;
-                i3 = i4;
-            }
-        }
+    static {
+        String str = nmc.a;
+        a = "0";
     }
 
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
+    public static ub9 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = em5.d;
+            k7f.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(em5.d, false) ? new em5(bundle.getBoolean(em5.e, false)) : new em5();
         }
-        return (i & 4) == 4 ? 3 : 2;
+        if (i == 1) {
+            String str3 = kf8.c;
+            k7f.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(kf8.c, -1.0f);
+            return f == -1.0f ? new kf8() : new kf8(f);
+        }
+        if (i == 2) {
+            String str4 = a5b.d;
+            k7f.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(a5b.d, 5);
+            float f2 = bundle.getFloat(a5b.e, -1.0f);
+            return f2 == -1.0f ? new a5b(i2) : new a5b(i2, f2);
+        }
+        if (i != 3) {
+            gi6.j(ps9.j(i, "Unknown RatingType: "));
+            return null;
+        }
+        String str5 = r1c.d;
+        k7f.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(r1c.d, false) ? new r1c(bundle.getBoolean(r1c.e, false)) : new r1c();
     }
+
+    public abstract boolean b();
+
+    public abstract Bundle c();
 }

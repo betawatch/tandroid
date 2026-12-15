@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class xte {
-    public static Exception a(i1 i1Var, String str, Exception exc) {
-        if (exc instanceof l43) {
-            return new l43(i1Var, str);
+public final class xte implements fz7 {
+    public static final xte a = new xte();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (exc instanceof sz4) {
-            return new sz4(i1Var, str);
-        }
-        throw new jv4();
+        throw null;
     }
 }

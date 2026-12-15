@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ln3 extends LinearLayout {
     public float a;
@@ -19,9 +19,9 @@ public final class ln3 extends LinearLayout {
     public fw2 c;
     public boolean d;
     public ValueAnimator e;
-    public final db9 f;
+    public final gb9 f;
     public final TextView h;
-    public final twb n;
+    public final axb n;
     public int r;
     public int s;
     public final int w;
@@ -29,26 +29,26 @@ public final class ln3 extends LinearLayout {
     public ln3(Context context) {
         super(context);
         this.r = -1;
-        this.w = wkc.t0;
+        this.w = dlc.t0;
         setGravity(17);
         setOrientation(1);
         setOnTouchListener(new y52((byte) 4));
-        db9 db9Var = new db9(context);
-        this.f = db9Var;
-        db9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(db9Var, x2f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        db9Var.setOnClickListener(new vh3(this, (byte) 3));
+        gb9 gb9Var = new gb9(context);
+        this.f = gb9Var;
+        gb9Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(gb9Var, h3f.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
+        gb9Var.setOnClickListener(new vh3(this, (byte) 3));
         TextView textView = new TextView(context);
         this.h = textView;
-        zu2.s(textView, vxb.g9, null, 1, 20.0f);
+        zu2.s(textView, cyb.g9, null, 1, 20.0f);
         textView.setGravity(17);
-        addView(textView, x2f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        twb twbVar = new twb(context);
-        this.n = twbVar;
-        twbVar.setFactory(new in3(context, (byte) 0));
-        twbVar.setInAnimation(context, R.anim.alpha_in);
-        twbVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(twbVar, x2f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        addView(textView, h3f.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
+        axb axbVar = new axb(context);
+        this.n = axbVar;
+        axbVar.setFactory(new in3(context, (byte) 0));
+        axbVar.setInAnimation(context, R.anim.alpha_in);
+        axbVar.setOutAnimation(context, R.anim.alpha_out);
+        addView(axbVar, h3f.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
     }
 
     public final void a(boolean z) {
@@ -58,7 +58,7 @@ public final class ln3 extends LinearLayout {
         }
         this.d = true;
         if (z) {
-            String M0 = fi6.M0(2131747875, null);
+            String M0 = hi6.M0(2131747875, null);
             if (bm.R1() && !bm.Q1()) {
                 M0 = M0.replace('\n', ' ');
             }
@@ -66,7 +66,7 @@ public final class ln3 extends LinearLayout {
         }
         ValueAnimator duration = ValueAnimator.ofFloat(this.a, 1.0f).setDuration(250L);
         this.e = duration;
-        duration.setInterpolator(bw3.d);
+        duration.setInterpolator(dw3.d);
         this.e.addUpdateListener(new jn3(this, (byte) 0));
         this.e.addListener(new kn3(this, (byte) 1));
         this.e.start();
@@ -138,9 +138,9 @@ public final class ln3 extends LinearLayout {
         if (getParent() instanceof bn0) {
             size2 -= ((bn0) getParent()).g3;
         }
-        ArrayList arrayList = ij7.s1(this.w).s;
+        ArrayList arrayList = lj7.s1(this.w).s;
         if (!arrayList.isEmpty()) {
-            size2 = zs8.C(50.0f, (arrayList.size() + (arrayList.size() * bm.M(72.0f))) - 1, size2);
+            size2 = ct8.C(50.0f, (arrayList.size() + (arrayList.size() * bm.M(72.0f))) - 1, size2);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
     }

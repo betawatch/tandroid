@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class db3 extends spb implements ew4 {
+public final class db3 extends zpb implements gw4 {
     public final /* synthetic */ byte a;
     public byte b;
     public /* synthetic */ boolean c;
@@ -35,16 +35,16 @@ public final class db3 extends spb implements ew4 {
         }
     }
 
-    @Override // ew4
+    @Override // gw4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         Boolean bool = (Boolean) obj;
         bool.booleanValue();
         qz2 qz2Var = (qz2) obj2;
         switch (b) {
         }
-        return ((db3) create(bool, qz2Var)).invokeSuspend(fjcVar);
+        return ((db3) create(bool, qz2Var)).invokeSuspend(mjcVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -61,7 +61,7 @@ public final class db3 extends spb implements ew4 {
     */
     public final Object invokeSuspend(Object obj) {
         Throwable th;
-        bab babVar;
+        eab eabVar;
         boolean z;
         boolean z2;
         Object obj2;
@@ -76,7 +76,7 @@ public final class db3 extends spb implements ew4 {
                 } catch (Throwable th2) {
                     th = th2;
                     if (z3 != 0) {
-                        ux5 c = jb3Var.c();
+                        wx5 c = jb3Var.c();
                         this.f = th;
                         this.c = z3;
                         this.b = (byte) 2;
@@ -90,7 +90,7 @@ public final class db3 extends spb implements ew4 {
                     }
                 }
                 if (z3 == 0) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     boolean z4 = this.c;
                     this.c = z4;
                     this.b = (byte) 1;
@@ -102,54 +102,54 @@ public final class db3 extends spb implements ew4 {
                 } else {
                     if (z3 != 1) {
                         if (z3 != 2) {
-                            irb.b("call to 'resume' before 'invoke' with coroutine");
+                            prb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         boolean z5 = this.c;
                         th = (Throwable) this.f;
-                        q8f.b(obj);
+                        a9f.b(obj);
                         z3 = z5;
                         i = ((Number) obj).intValue();
                         th = th;
-                        babVar = new yd9(i, th);
+                        eabVar = new be9(i, th);
                         z = z3;
-                        return new c68(babVar, Boolean.valueOf(z));
+                        return new f68(eabVar, Boolean.valueOf(z));
                     }
                     boolean z6 = this.c;
-                    q8f.b(obj);
+                    a9f.b(obj);
                     z3 = z6;
                 }
-                babVar = (bab) obj;
+                eabVar = (eab) obj;
                 z = z3;
-                return new c68(babVar, Boolean.valueOf(z));
+                return new f68(eabVar, Boolean.valueOf(z));
             default:
                 byte b3 = this.b;
                 if (b3 == 0) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     z2 = this.c;
                     this.c = z2;
                     this.b = (byte) 1;
-                    obj = ((ch4) jb3Var.j.getValue()).a(new sa3(3, (qz2) null), this);
+                    obj = ((eh4) jb3Var.j.getValue()).a(new sa3(3, (qz2) null), this);
                     if (obj == m03Var) {
                         return m03Var;
                     }
                 } else {
                     if (b3 != 1) {
                         if (b3 != 2) {
-                            irb.b("call to 'resume' before 'invoke' with coroutine");
+                            prb.b("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
                         obj2 = this.f;
-                        q8f.b(obj);
+                        a9f.b(obj);
                         i = ((Number) obj).intValue();
                         obj = obj2;
                         return new f93(obj == null ? obj.hashCode() : 0, i, obj);
                     }
                     z2 = this.c;
-                    q8f.b(obj);
+                    a9f.b(obj);
                 }
                 if (z2) {
-                    ux5 c2 = jb3Var.c();
+                    wx5 c2 = jb3Var.c();
                     this.f = obj;
                     this.b = (byte) 2;
                     Object b4 = c2.b(this);

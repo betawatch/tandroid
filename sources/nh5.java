@@ -1,85 +1,45 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.widget.TextView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class nh5 extends TextView {
-    public final Paint[] a;
-    public final /* synthetic */ pe5 b;
+public final class nh5 extends FrameLayout {
+    public final /* synthetic */ re5 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nh5(pe5 pe5Var, Context context) {
+    public nh5(re5 re5Var, Context context) {
         super(context);
-        this.b = pe5Var;
-        this.a = new Paint[pe5Var.k1.length];
-        int i = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i >= paintArr.length) {
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            i++;
-        }
+        this.a = re5Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        pe5 pe5Var = this.b;
-        int i2 = pe5Var.m1;
-        Paint[] paintArr = this.a;
-        paintArr[i2].setAlpha(ov7.d4);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[pe5Var.m1]);
-        float f = pe5Var.l1;
-        if (f > 0.0f && (i = pe5Var.m1 + 1) < paintArr.length) {
-            paintArr[i].setAlpha((int) (f * 255.0f));
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paintArr[pe5Var.m1 + 1]);
-        }
-        super.onDraw(canvas);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.y0();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0029  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        super.onSizeChanged(i, i2, i3, i4);
-        int i7 = 0;
-        while (true) {
-            Paint[] paintArr = this.a;
-            if (i7 >= paintArr.length) {
-                return;
-            }
-            int i8 = -9015575;
-            if (i7 == 0) {
-                i5 = -9015575;
-                i8 = -11033346;
-            } else if (i7 == 1) {
-                i8 = -8919716;
-                i5 = -11089922;
-            } else {
-                i5 = -1026983;
-                i6 = -1792170;
-                paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-                i7++;
-            }
-            i6 = 0;
-            paintArr[i7].setShader(i6 == 0 ? new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5, i6}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{i8, i5}, (float[]) null, Shader.TileMode.CLAMP));
-            i7++;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
+        re5 re5Var = this.a;
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) re5Var.i1.getLayoutParams();
+        if (z) {
+            int M = bm.M(80.0f);
+            marginLayoutParams.leftMargin = M;
+            marginLayoutParams.rightMargin = M;
+        } else {
+            int M2 = bm.M(16.0f);
+            marginLayoutParams.leftMargin = M2;
+            marginLayoutParams.rightMargin = M2;
         }
+        int E = ct8.E(200.0f, View.MeasureSpec.getSize(i), 2);
+        re5Var.h1.setPadding(E, 0, E, 0);
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(370.0f), TLObject.FLAG_30));
+        measureChildWithMargins(re5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), TLObject.FLAG_30), 0);
     }
 }

@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.TimerTask;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzgu extends TimerTask {
     final /* synthetic */ zzgz zza;
@@ -15,7 +15,7 @@ public final class zzgu extends TimerTask {
     public final void run() {
         try {
             int i = zzby.zza;
-            i5e.b(((zzcr) y2f.b(zzgw.zza).getValue()).zza(), new zzgv(this.zza, null));
+            s5e.b(((zzcr) i3f.b(zzgw.zza).getValue()).zza(), new zzgv(this.zza, null));
         } catch (Exception unused) {
         }
     }

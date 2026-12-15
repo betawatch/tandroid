@@ -1,21 +1,22 @@
 // default package
 
 import android.content.Context;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class a35 extends vda {
-    public final /* synthetic */ n35 q2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class a35 extends yda {
+    public final /* synthetic */ p35 q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a35(n35 n35Var, Context context, int i, f25 f25Var, long j, t25 t25Var) {
-        super(context, i, null, f25Var, j, t25Var, false, false);
-        this.q2 = n35Var;
+    public a35(p35 p35Var, Context context, int i, TL_stars.StarGift starGift, long j, v25 v25Var, boolean z, boolean z2) {
+        super(context, i, starGift, null, j, v25Var, z, z2);
+        this.q2 = p35Var;
     }
 
-    @Override // vda
+    @Override // yda
     public final m41 U0() {
-        n35 n35Var = this.q2;
-        return new m41(n35Var.c, n35Var.H0);
+        p35 p35Var = this.q2;
+        return new m41(p35Var.c, p35Var.H0);
     }
 }

@@ -1,104 +1,38 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class ccd {
+    public final gbd a;
+    public final dcd[] b;
+    public final double c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final jcd g;
+    public final boolean h;
+    public final boolean i;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public class ccd {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public edd a;
-    public final FrameLayout b;
-    public int c;
-    public final nh9 d = new nh9(0, false);
-
-    public ccd(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = jrc.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            ncd.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = lcd.e;
-        View.OnApplyWindowInsetsListener kcdVar = new kcd(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, kcdVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(kcdVar);
-        }
+    public ccd(gbd gbdVar, dcd[] dcdVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, jcd jcdVar, boolean z, boolean z2) {
+        this.g = jcdVar;
+        this.h = z;
+        this.i = z2;
+        this.a = gbdVar;
+        this.b = dcdVarArr;
+        this.c = d;
+        this.d = i;
+        this.e = i2;
+        this.f = i5;
     }
 
-    public static edd a(edd eddVar, View view, View view2) {
-        if (view == null || view2 == null || eddVar == null) {
-            return null;
-        }
-        RectF rectF = e;
-        if (!ysc.c(view, view2, rectF)) {
-            return null;
-        }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return eddVar;
-        }
-        return eddVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
-    }
-
-    public void b(pcd pcdVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((bcd) it.next()).Q();
+    public final boolean a() {
+        if (this.a.e()) {
+            for (dcd dcdVar : this.b) {
+                if (dcdVar.a.e()) {
                 }
             }
+            return true;
         }
-    }
-
-    public final void d(edd eddVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((pcd) it.next()).a.c();
-        }
-        if (z3e.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                bcd bcdVar = (bcd) it2.next();
-                edd a = a(eddVar, bcdVar.S(), this.b);
-                if (a != null) {
-                    bcdVar.p(a);
-                }
-            }
-        }
-    }
-
-    public jgc e(pcd pcdVar, jgc jgcVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((bcd) it.next()).x();
-            }
-        }
-        this.c++;
-        return jgcVar;
-    }
-
-    public void c(pcd pcdVar) {
+        return false;
     }
 }

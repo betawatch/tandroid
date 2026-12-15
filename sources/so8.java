@@ -1,69 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.util.SparseBooleanArray;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface so8 {
-    void A(int i, to8 to8Var, to8 to8Var2);
+public final class so8 {
+    public static final ho4 b;
+    public static final ho4 c;
+    public final w41 a;
 
-    void B(pz6 pz6Var);
+    static {
+        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
+        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
+            k7f.p(!false);
+            sparseBooleanArray.append(i, true);
+        }
+        k7f.p(!false);
+        b = new ho4(sparseBooleanArray);
+        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
+        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
+            k7f.p(!false);
+            sparseBooleanArray2.append(i2, true);
+        }
+        k7f.p(!false);
+        c = new ho4(sparseBooleanArray2);
+    }
 
-    void C(pz6 pz6Var);
+    public so8(to8 to8Var) {
+        w41 w41Var = new w41();
+        this.a = w41Var;
+        w41Var.c(to8Var.a);
+    }
 
-    void D(a2c a2cVar, int i);
+    public final void a(int i, boolean z) {
+        if (z) {
+            this.a.b(i);
+        }
+    }
 
-    void E(a94 a94Var);
+    public final to8 b() {
+        return new to8(this.a.f());
+    }
 
-    void F(a94 a94Var);
-
-    void G(fi9 fi9Var);
-
-    void H(int i, boolean z);
-
-    void J(fo8 fo8Var);
-
-    void K(qo8 qo8Var);
-
-    void L(hm7 hm7Var);
-
-    void M(int i, int i2);
-
-    void P(boolean z);
-
-    void b(iqc iqcVar);
-
-    void c(int i);
-
-    void d(ro8 ro8Var);
-
-    void e(int i);
-
-    void f(boolean z);
-
-    void g(int i);
-
-    void h(int i);
-
-    void j(boolean z);
-
-    void l(y00 y00Var);
-
-    void m(bcc bccVar);
-
-    void o(boolean z);
-
-    void onRenderedFirstFrame();
-
-    void p(int i, boolean z);
-
-    void q(float f);
-
-    void r(int i, hz6 hz6Var);
-
-    void t(int i);
-
-    void v(boolean z);
-
-    void x(i73 i73Var);
-
-    void z(ecc eccVar);
+    public so8() {
+        this.a = new w41();
+    }
 }

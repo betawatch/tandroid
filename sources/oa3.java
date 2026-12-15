@@ -3,9 +3,9 @@
 import java.io.File;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oa3 extends l56 implements ov4 {
+public final class oa3 extends n56 implements qv4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ jb3 c;
 
@@ -16,24 +16,24 @@ public final class oa3 extends l56 implements ov4 {
         this.c = jb3Var;
     }
 
-    @Override // ov4
+    @Override // qv4
     public final Object invoke() {
         switch (this.b) {
             case 0:
-                return ((ch4) this.c.j.getValue()).c;
+                return ((eh4) this.c.j.getValue()).c;
             default:
-                zg4 zg4Var = this.c.a;
-                File canonicalFile = ((File) zg4Var.c.invoke()).getCanonicalFile();
-                synchronized (zg4.e) {
+                bh4 bh4Var = this.c.a;
+                File canonicalFile = ((File) bh4Var.c.invoke()).getCanonicalFile();
+                synchronized (bh4.e) {
                     String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = zg4.d;
+                    LinkedHashSet linkedHashSet = bh4.d;
                     if (linkedHashSet.contains(absolutePath)) {
                         throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
                     }
                     absolutePath.getClass();
                     linkedHashSet.add(absolutePath);
                 }
-                return new ch4(canonicalFile, zg4Var.a, (ux5) zg4Var.b.invoke(canonicalFile), new yg4(canonicalFile, (byte) 0));
+                return new eh4(canonicalFile, bh4Var.a, (wx5) bh4Var.b.invoke(canonicalFile), new ah4(canonicalFile, (byte) 0));
         }
     }
 }

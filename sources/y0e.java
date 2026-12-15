@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.io.Serializable;
+
 /* loaded from: classes.dex */
-public final class y0e implements cz7 {
-    public static final y0e a = new y0e();
+public enum y0e {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(wsd.class, wsd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)));
-    }
+    public final Class a;
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    y0e(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

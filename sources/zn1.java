@@ -3,10 +3,10 @@
 import android.content.Context;
 import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class zn1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ int b;
     public final /* synthetic */ byte c;
     public final /* synthetic */ Object d;
@@ -39,18 +39,18 @@ public final /* synthetic */ class zn1 implements Runnable {
                 ((yd2) obj).invalidate();
                 break;
             default:
-                c1d c1dVar = (c1d) obj;
-                bm.f3(new szc((f1d) obj3, new b1d(((Context) obj2).getApplicationContext(), i, b2, c1dVar), c1dVar, (byte) 3));
+                l1d l1dVar = (l1d) obj;
+                bm.f3(new b0d((o1d) obj3, new k1d(((Context) obj2).getApplicationContext(), i, b2, l1dVar), l1dVar, (byte) 3));
                 break;
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ zn1(f1d f1dVar, Context context, int i, int i2, c1d c1dVar) {
-        this.d = f1dVar;
+    public /* synthetic */ zn1(o1d o1dVar, Context context, int i, int i2, l1d l1dVar) {
+        this.d = o1dVar;
         this.e = context;
         this.b = i;
         this.c = i2;
-        this.f = c1dVar;
+        this.f = l1dVar;
     }
 }

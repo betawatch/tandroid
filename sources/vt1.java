@@ -5,16 +5,16 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class vt1 extends mf0 {
-    public final zya H;
+    public final cza H;
     private Path I;
     public final float[] J;
 
     public vt1(Activity activity) {
         super(activity);
-        this.H = new zya();
+        this.H = new cza();
         this.I = new Path();
         this.J = new float[8];
     }
@@ -44,10 +44,10 @@ public final class vt1 extends mf0 {
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
             int o = hp2.o(-1, 82);
-            zya zyaVar = this.H;
-            zyaVar.h(o);
-            zyaVar.setBounds(0, 0, getWidth(), getHeight());
-            zyaVar.draw(canvas);
+            cza czaVar = this.H;
+            czaVar.h(o);
+            czaVar.setBounds(0, 0, getWidth(), getHeight());
+            czaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

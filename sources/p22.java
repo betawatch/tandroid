@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class p22 extends FrameLayout {
     public boolean E;
@@ -22,9 +22,9 @@ public abstract class p22 extends FrameLayout {
     public final o22 I;
     public CharSequence a;
     public int b;
-    public final rxb c;
+    public final yxb c;
     public final b32 d;
-    public ag9 e;
+    public dg9 e;
     public int f;
     public int h;
     public boolean n;
@@ -34,7 +34,7 @@ public abstract class p22 extends FrameLayout {
     public final RectF x;
     public View y;
 
-    public p22(b32 b32Var, rxb rxbVar, Context context) {
+    public p22(b32 b32Var, yxb yxbVar, Context context) {
         super(context);
         this.s = new ArrayList();
         this.w = new ArrayList();
@@ -42,7 +42,7 @@ public abstract class p22 extends FrameLayout {
         this.G = new o22(this, (byte) 0);
         this.H = new o22(this, (byte) 1);
         this.I = new o22(this, (byte) 2);
-        this.c = rxbVar;
+        this.c = yxbVar;
         this.d = b32Var;
     }
 
@@ -68,10 +68,10 @@ public abstract class p22 extends FrameLayout {
         return true;
     }
 
-    public final void a(ag9 ag9Var) {
+    public final void a(dg9 dg9Var) {
         b32 b32Var = this.d;
         if (b32Var.H4 != null) {
-            b32Var.e.b(ag9Var);
+            b32Var.e.b(dg9Var);
         }
     }
 
@@ -197,7 +197,7 @@ public abstract class p22 extends FrameLayout {
         return bm.M(4.0f);
     }
 
-    public ArrayList<zyb> getThemeDescriptions() {
+    public ArrayList<gzb> getThemeDescriptions() {
         return null;
     }
 
@@ -229,9 +229,9 @@ public abstract class p22 extends FrameLayout {
     }
 
     public void j(ArrayList arrayList) {
-        ag9 ag9Var = this.e;
-        if (ag9Var != null) {
-            arrayList.add(ag9Var);
+        dg9 dg9Var = this.e;
+        if (dg9Var != null) {
+            arrayList.add(dg9Var);
         }
     }
 
@@ -267,25 +267,25 @@ public abstract class p22 extends FrameLayout {
         return false;
     }
 
-    public void setBlur3Capture(ag9 ag9Var) {
+    public void setBlur3Capture(dg9 dg9Var) {
         b32 b32Var = this.d;
         if (b32Var.H4 != null) {
-            b32Var.e.b(ag9Var);
+            b32Var.e.b(dg9Var);
         }
-        this.e = ag9Var;
+        this.e = dg9Var;
     }
 
     public final void setHeaderBackIcon(int i) {
         this.b = i;
-        this.d.E(true);
+        this.d.F(true);
     }
 
     public final void setHeaderTitle(CharSequence charSequence) {
         this.a = charSequence;
-        this.d.E(true);
+        this.d.F(true);
     }
 
-    public boolean v(MotionEvent motionEvent) {
+    public boolean w(MotionEvent motionEvent) {
         return false;
     }
 
@@ -302,7 +302,7 @@ public abstract class p22 extends FrameLayout {
     public void D() {
     }
 
-    public void E(float f) {
+    public void F(float f) {
     }
 
     public void G() {
@@ -359,7 +359,7 @@ public abstract class p22 extends FrameLayout {
     public void t() {
     }
 
-    public void u() {
+    public void v() {
     }
 
     public void x() {

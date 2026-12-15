@@ -11,21 +11,21 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class mg2 implements v22 {
     public final /* synthetic */ b32 a;
     public final /* synthetic */ TL_stories.TL_premium_boostsStatus b;
-    public final /* synthetic */ rxb c;
+    public final /* synthetic */ yxb c;
     public final /* synthetic */ pv2 d;
     public final /* synthetic */ long e;
     public final /* synthetic */ mi1 f;
     public final /* synthetic */ ij1 h;
 
-    public mg2(b32 b32Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, rxb rxbVar, pv2 pv2Var, long j, mi1 mi1Var, ij1 ij1Var) {
+    public mg2(b32 b32Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, yxb yxbVar, pv2 pv2Var, long j, mi1 mi1Var, ij1 ij1Var) {
         this.a = b32Var;
         this.b = tL_premium_boostsStatus;
-        this.c = rxbVar;
+        this.c = yxbVar;
         this.d = pv2Var;
         this.e = j;
         this.f = mi1Var;
@@ -45,17 +45,17 @@ public final class mg2 implements v22 {
             if (selectedPhotos.isEmpty()) {
                 return;
             }
-            qu6 qu6Var = (qu6) selectedPhotos.values().iterator().next();
-            String str = qu6Var.h;
+            tu6 tu6Var = (tu6) selectedPhotos.values().iterator().next();
+            String str = tu6Var.h;
             if (str == null) {
-                str = qu6Var.I;
+                str = tu6Var.I;
             }
             if (str != null) {
-                File file = new File(uf4.A(4), Utilities.b.nextInt() + ".jpg");
+                File file = new File(wf4.A(4), Utilities.b.nextInt() + ".jpg");
                 Point e1 = bm.e1();
-                Bitmap H = pt5.H(str, null, (float) e1.x, (float) e1.y, true);
+                Bitmap H = rt5.H(str, null, (float) e1.x, (float) e1.y, true);
                 H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                lg2 lg2Var = new lg2(new q6d(file, file, ""), H, false, (byte) 0);
+                lg2 lg2Var = new lg2(new a7d(file, file, ""), H, false, (byte) 0);
                 lg2Var.X1 = this.b;
                 lg2Var.a.a = this.c;
                 lg2Var.r1 = this.d;
@@ -71,7 +71,7 @@ public final class mg2 implements v22 {
                 b32Var.dismiss();
             }
         } catch (Throwable th) {
-            zf4.g(th, true);
+            bg4.g(th, true);
         }
     }
 

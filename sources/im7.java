@@ -1,34 +1,11 @@
 // default package
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class im7 {
-    public final oq4 a;
-    public final s37 b;
-    public final HashMap c;
+public interface im7 {
+    hs4 a();
 
-    public im7(Context context, s37 s37Var) {
-        oq4 oq4Var = new oq4(context);
-        this.c = new HashMap();
-        this.a = oq4Var;
-        this.b = s37Var;
-    }
+    void b(qz6 qz6Var);
 
-    public final synchronized dfc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (dfc) this.c.get(str);
-        }
-        CctBackendFactory q = this.a.q(str);
-        if (q == null) {
-            return null;
-        }
-        s37 s37Var = this.b;
-        dfc create = q.create(new xa0((Context) s37Var.b, (zl2) s37Var.c, (zl2) s37Var.d, str));
-        this.c.put(str, create);
-        return create;
-    }
+    byte[] c();
 }

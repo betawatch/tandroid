@@ -6,7 +6,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class an extends TextView {
     public int a;
@@ -35,7 +35,7 @@ public class an extends TextView {
         Canvas canvas2;
         super.onDraw(canvas);
         float height = ((getGravity() & 16) == 0 || getLayout() == null) ? 0.0f : ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
-        float paddingRight = fi6.a0 ? getPaddingRight() : getPaddingLeft();
+        float paddingRight = hi6.a0 ? getPaddingRight() : getPaddingLeft();
         if (height == 0.0f && paddingRight == 0.0f) {
             canvas2 = canvas;
         } else {

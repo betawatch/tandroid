@@ -7,7 +7,7 @@ import android.text.style.ImageSpan;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ez1 implements TextWatcher {
     public boolean a;
@@ -58,7 +58,7 @@ public final class ez1 implements TextWatcher {
                 for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                     editable.removeSpan(imageSpan);
                 }
-                oy3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                qy3.m(editable, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                 this.a = false;
             }
         }
@@ -84,7 +84,7 @@ public final class ez1 implements TextWatcher {
                 chatActivityEnterView.c0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
                 NumberTextView numberTextView2 = chatActivityEnterView.c0;
                 if (i3 >= 0) {
-                    numberTextView2.setTextColor(chatActivityEnterView.I0(vxb.s6));
+                    numberTextView2.setTextColor(chatActivityEnterView.I0(cyb.s6));
                     z = true;
                     if (chatActivityEnterView.f4 != z) {
                         chatActivityEnterView.f4 = z;
@@ -103,7 +103,7 @@ public final class ez1 implements TextWatcher {
                     chatActivityEnterView.N(true);
                     chatActivityEnterView.j2(chatActivityEnterView.U <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
                 }
-                numberTextView2.setTextColor(chatActivityEnterView.I0(vxb.j7));
+                numberTextView2.setTextColor(chatActivityEnterView.I0(cyb.j7));
                 z = false;
                 if (chatActivityEnterView.f4 != z && (jy1Var = chatActivityEnterView.u2) != null) {
                     chatActivityEnterView.f4 = z;
@@ -114,7 +114,7 @@ public final class ez1 implements TextWatcher {
                     yy1Var.c();
                 }
                 chatActivityEnterView.J();
-                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !ij7.s1(chatActivityEnterView.R).N3() && !wkc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > ij7.s1(chatActivityEnterView.R).n4.p1.f() && chatActivityEnterView.e0 < ij7.s1(chatActivityEnterView.R).n4.q1.f()) {
+                if (chatActivityEnterView.P2 && !chatActivityEnterView.p0 && !lj7.s1(chatActivityEnterView.R).N3() && !dlc.h(chatActivityEnterView.R).p() && chatActivityEnterView.e0 > lj7.s1(chatActivityEnterView.R).n4.p1.f() && chatActivityEnterView.e0 < lj7.s1(chatActivityEnterView.R).n4.q1.f()) {
                     chatActivityEnterView.p0 = true;
                     if (this.e) {
                         chatActivityEnterView.e2();
@@ -147,13 +147,13 @@ public final class ez1 implements TextWatcher {
 
     @Override // android.text.TextWatcher
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        xp3 xp3Var;
+        zp3 zp3Var;
         if (this.d) {
             return;
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
         if (chatActivityEnterView.u3) {
-            if (chatActivityEnterView.l1 && (xp3Var = chatActivityEnterView.j1) != null && xp3Var.r()) {
+            if (chatActivityEnterView.l1 && (zp3Var = chatActivityEnterView.j1) != null && zp3Var.r()) {
                 return;
             }
             this.c = charSequence.toString();
@@ -167,7 +167,7 @@ public final class ez1 implements TextWatcher {
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
         tz1 tz1Var = chatActivityEnterView.V0;
-        boolean z = (tz1Var == null ? ij7.d1().getInt("selected_page", 0) : tz1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
+        boolean z = (tz1Var == null ? lj7.d1().getInt("selected_page", 0) : tz1Var.getCurrentPage()) != 0 && (chatActivityEnterView.y3 || chatActivityEnterView.z3);
         boolean isEmpty = TextUtils.isEmpty(charSequence);
         if (i2 != 0 ? isEmpty : !isEmpty) {
             if (z) {

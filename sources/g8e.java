@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class g8e {
-    public static int a(int i) {
-        if (i == 0) {
-            return 0;
+public final class g8e implements fz7 {
+    public static final g8e a = new g8e();
+
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 90) {
-            return 1;
-        }
-        if (i == 180) {
-            return 2;
-        }
-        if (i == 270) {
-            return 3;
-        }
-        ei6.j(ms9.j(i, "Invalid rotation: "));
-        return 0;
+        throw null;
     }
 }

@@ -17,48 +17,48 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class p91 extends FrameLayout implements nb4 {
-    public final /* synthetic */ byte a = 7;
+public final class p91 extends FrameLayout implements pb4 {
+    public final /* synthetic */ byte a = 6;
     public Object b;
     public Object c;
     public Object d;
 
-    public p91(rxb rxbVar, Context context, boolean z) {
+    public p91(yxb yxbVar, Context context, boolean z) {
         super(context);
         mf0 mf0Var = new mf0(context);
         this.b = mf0Var;
         mf0Var.setRoundRadius(bm.M(23.0f));
-        addView(mf0Var, x2f.d(46, 46.0f, 19, 21.0f, 6.0f, 0.0f, 6.0f));
+        addView(mf0Var, h3f.d(46, 46.0f, 19, 21.0f, 6.0f, 0.0f, 6.0f));
         if (z) {
-            addView(new wp2(context, rxbVar), x2f.b(22.66f, 22.66f, 83, 48.66f, 0.0f, 0.0f, 3.6599998f));
+            addView(new wp2(context, yxbVar), h3f.b(22.66f, 22.66f, 83, 48.66f, 0.0f, 0.0f, 3.6599998f));
         }
         TextView textView = new TextView(context);
         this.c = textView;
-        zs8.w(textView, 1, 16.0f);
-        xyb.X(textView, vxb.d5, rxbVar);
+        ct8.w(textView, 1, 16.0f);
+        ezb.X(textView, cyb.d5, yxbVar);
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        addView(textView, x2f.d(-1, -2.0f, 51, 80.0f, 7.0f, 0.0f, 0.0f));
+        addView(textView, h3f.d(-1, -2.0f, 51, 80.0f, 7.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 14.0f);
-        xyb.X(textView2, vxb.t6, rxbVar);
+        ezb.X(textView2, cyb.t6, yxbVar);
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
-        addView(textView2, x2f.d(-1, -2.0f, 51, 80.0f, 30.33f, 0.0f, 0.0f));
+        addView(textView2, h3f.d(-1, -2.0f, 51, 80.0f, 30.33f, 0.0f, 0.0f));
     }
 
     public final void a(TextView textView, boolean z) {
-        ob4 ob4Var = (ob4) this.c;
+        qb4 qb4Var = (qb4) this.c;
         CharSequence text = textView.getText();
         float measureText = (text != null ? textView.getPaint().measureText(text, 0, text.length()) : 0.0f) + bm.M(32.0f);
-        if (z && ob4Var.f > 0.0f) {
-            ob4Var.a(measureText);
+        if (z && qb4Var.f > 0.0f) {
+            qb4Var.a(measureText);
         } else {
-            ob4Var.c(measureText);
+            qb4Var.c(measureText);
             invalidate();
         }
     }
@@ -75,14 +75,14 @@ public final class p91 extends FrameLayout implements nb4 {
         switch (this.a) {
             case 3:
                 Paint paint = (Paint) this.b;
-                zi5 zi5Var = (zi5) this.c;
-                paint.setColor(zi5Var.getThemedColor(vxb.X5));
+                bj5 bj5Var = (bj5) this.c;
+                paint.setColor(bj5Var.getThemedColor(cyb.X5));
                 canvas.save();
                 canvas.translate(0.0f, -getTop());
                 RectF rectF = (RectF) this.d;
                 rectF.set(0.0f, 0.0f, getWidth(), getHeight());
                 rectF.offset(0.0f, getTop());
-                zi5Var.o0(canvas, rectF, paint);
+                bj5Var.o0(canvas, rectF, paint);
                 canvas.restore();
                 super.dispatchDraw(canvas);
                 break;
@@ -92,25 +92,25 @@ public final class p91 extends FrameLayout implements nb4 {
                 Paint paint2 = (Paint) this.b;
                 paint2.setColor(-1);
                 float width = getWidth() - (bm.O(5.0f) * 2.0f);
-                cv8 cv8Var = (cv8) this.c;
-                float O = (width - bm.O((cv8Var.b - 1) << 1)) / cv8Var.b;
+                fv8 fv8Var = (fv8) this.c;
+                float O = (width - bm.O((fv8Var.b - 1) << 1)) / fv8Var.b;
                 int i2 = 0;
                 float O2 = bm.O(5.0f);
-                while (i2 < cv8Var.b) {
+                while (i2 < fv8Var.b) {
                     rectF2.set(O2, bm.O(8.0f), O2 + O, bm.O(10.0f));
-                    paint2.setAlpha(i2 < cv8Var.b - 1 ? ov7.d4 : ov7.Q1);
+                    paint2.setAlpha(i2 < fv8Var.b - 1 ? rv7.d4 : rv7.Q1);
                     canvas.drawRoundRect(rectF2, bm.O(1.0f), bm.O(1.0f), paint2);
                     O2 += bm.O(2.0f) + O;
                     i2++;
                 }
                 break;
             case 11:
-                jbc jbcVar = (jbc) this.d;
-                io ioVar = jbcVar.f;
+                qbc qbcVar = (qbc) this.d;
+                io ioVar = qbcVar.f;
                 float i3 = ioVar.i();
                 int i4 = (i3 > 0.0f ? 1 : (i3 == 0.0f ? 0 : -1));
                 boolean z = i4 > 0;
-                float U1 = bm.U1(0.5f, 1.0f, i3) * jbcVar.M;
+                float U1 = bm.U1(0.5f, 1.0f, i3) * qbcVar.M;
                 float M = bm.M(10.0f);
                 float M2 = bm.M(8.33f);
                 float width2 = (getWidth() / 2.0f) + bm.M(12.0f);
@@ -124,7 +124,7 @@ public final class p91 extends FrameLayout implements nb4 {
                     f2 = width2;
                     f = M;
                     canvas2 = canvas;
-                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ov7.d4, 31);
+                    canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
                 } else {
                     f = M;
                     f2 = width2;
@@ -151,7 +151,7 @@ public final class p91 extends FrameLayout implements nb4 {
                     float f8 = max / f3;
                     rectF4.set(f2 - f8, f5 - f4, f2 + f8, f5 + f4);
                     rn rnVar = (rn) this.c;
-                    rnVar.setColor(vxb.p1(i3, rnVar.b.a(vxb.u0(jbcVar.G, rnVar.a), false)));
+                    rnVar.setColor(cyb.p1(i3, rnVar.b.a(cyb.u0(qbcVar.G, rnVar.a), false)));
                     canvas2.drawRoundRect(rectF4, f4, f4, rnVar);
                     ioVar.p(rectF4);
                     ioVar.C = (int) (i3 * 255.0f);
@@ -183,28 +183,28 @@ public final class p91 extends FrameLayout implements nb4 {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 2:
-                g75 g75Var = (g75) this.b;
-                g75 g75Var2 = (g75) this.c;
+                i75 i75Var = (i75) this.b;
+                i75 i75Var2 = (i75) this.c;
                 boolean drawChild = super.drawChild(canvas, view, j);
                 iq2 iq2Var = (iq2) this.d;
                 if (view == iq2Var.e) {
-                    int i = vxb.U6;
-                    g75Var.b(iq2Var.getThemedColor(i));
-                    g75Var.setBounds(0, 0, getWidth(), bm.m);
-                    g75Var.draw(canvas);
+                    int i = cyb.U6;
+                    i75Var.b(iq2Var.getThemedColor(i));
+                    i75Var.setBounds(0, 0, getWidth(), bm.m);
+                    i75Var.draw(canvas);
                     float S0 = bm.S0(bm.n);
                     if (S0 > 0.0f) {
-                        g75Var2.setAlpha((int) (S0 * 255.0f));
-                        g75Var2.b(iq2Var.getThemedColor(i));
-                        g75Var2.setBounds(0, getHeight() - bm.n, getWidth(), getHeight());
-                        g75Var2.draw(canvas);
+                        i75Var2.setAlpha((int) (S0 * 255.0f));
+                        i75Var2.b(iq2Var.getThemedColor(i));
+                        i75Var2.setBounds(0, getHeight() - bm.n, getWidth(), getHeight());
+                        i75Var2.draw(canvas);
                     }
                 }
                 return drawChild;
             case 7:
                 Paint paint = (Paint) this.b;
-                if (((a9b) this.d).e > 1) {
-                    paint.setColor(vxb.u0(vxb.X5, (rxb) this.c));
+                if (((d9b) this.d).e > 1) {
+                    paint.setColor(cyb.u0(cyb.X5, (yxb) this.c));
                     RectF rectF = bm.P;
                     rectF.set(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight());
                     rectF.inset(-bm.M(1.66f), -bm.M(1.66f));
@@ -212,13 +212,13 @@ public final class p91 extends FrameLayout implements nb4 {
                 }
                 return super.drawChild(canvas, view, j);
             case 9:
-                dib dibVar = ((fib) this.d).f;
-                if (view != dibVar) {
+                kib kibVar = ((mib) this.d).f;
+                if (view != kibVar) {
                     return super.drawChild(canvas, view, j);
                 }
                 canvas.save();
                 canvas.translate(((gn) this.b).e(false, view.getX()), ((gn) this.c).e(false, view.getY()));
-                dibVar.a(canvas);
+                kibVar.a(canvas);
                 canvas.restore();
                 return true;
             default:
@@ -230,7 +230,7 @@ public final class p91 extends FrameLayout implements nb4 {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 0:
-                float min = Math.min(((ob4) this.c).f, getWidth() - bm.M(24.0f));
+                float min = Math.min(((qb4) this.c).f, getWidth() - bm.M(24.0f));
                 float width = getWidth() / 2.0f;
                 float height = getHeight() / 2.0f;
                 RectF rectF = (RectF) this.d;
@@ -244,7 +244,7 @@ public final class p91 extends FrameLayout implements nb4 {
             case 10:
                 super.onDraw(canvas);
                 Paint paint = (Paint) this.b;
-                paint.setColor(vxb.v0(null, vxb.j7, false));
+                paint.setColor(cyb.v0(null, cyb.j7, false));
                 canvas.save();
                 float measuredWidth = getMeasuredWidth();
                 TextPaint textPaint = (TextPaint) this.c;
@@ -263,23 +263,23 @@ public final class p91 extends FrameLayout implements nb4 {
         }
     }
 
+    @Override // pb4
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
+        invalidate();
+    }
+
     @Override // android.view.View
     public final boolean verifyDrawable(Drawable drawable) {
         switch (this.a) {
             case 11:
-                return ((jbc) this.d).f == drawable || super.verifyDrawable(drawable);
+                return ((qbc) this.d).f == drawable || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
     }
 
-    @Override // nb4
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        invalidate();
-    }
-
-    @Override // nb4
-    public final void F(float f, int i) {
+    @Override // pb4
+    public final void E(float f, int i) {
     }
 
     public /* synthetic */ p91(Context context) {
@@ -287,9 +287,9 @@ public final class p91 extends FrameLayout implements nb4 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p91(cv8 cv8Var, Context context) {
+    public p91(fv8 fv8Var, Context context) {
         super(context);
-        this.c = cv8Var;
+        this.c = fv8Var;
         this.d = new RectF();
         this.b = new Paint(1);
     }
@@ -303,9 +303,9 @@ public final class p91 extends FrameLayout implements nb4 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p91(fib fibVar, Context context) {
+    public p91(mib mibVar, Context context) {
         super(context);
-        this.d = fibVar;
+        this.d = mibVar;
         f73 f73Var = f73.h;
         this.b = new gn(this, 0L, 350L, f73Var);
         this.c = new gn(this, 0L, 350L, f73Var);
@@ -315,85 +315,85 @@ public final class p91 extends FrameLayout implements nb4 {
     public p91(iq2 iq2Var, Context context) {
         super(context);
         this.d = iq2Var;
-        this.b = new g75(2);
-        this.c = new g75(8);
+        this.b = new i75(2);
+        this.c = new i75(8);
     }
 
-    public p91(ybb ybbVar, Context context) {
+    public p91(bcb bcbVar, Context context) {
         super(context);
         ImageView imageView = new ImageView(context);
         this.d = imageView;
-        xyb.s(imageView, vxb.xi, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, x2f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
+        ezb.s(imageView, cyb.xi, null, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, h3f.d(28, 28.0f, 0, 25.0f, 12.0f, 16.0f, 0.0f));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTypeface(bm.o());
-        xyb.X(textView, vxb.A6, ybbVar.H0);
+        ezb.X(textView, cyb.A6, bcbVar.H0);
         textView.setTextSize(1, 14.0f);
-        addView(textView, x2f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
+        addView(textView, h3f.d(-1, -2.0f, 0, 68.0f, 8.0f, 16.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.c = textView2;
-        xyb.X(textView2, vxb.s6, ybbVar.H0);
+        ezb.X(textView2, cyb.s6, bcbVar.H0);
         textView2.setTextSize(1, 14.0f);
-        addView(textView2, x2f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
+        addView(textView2, h3f.d(-1, -2.0f, 0, 68.0f, 28.0f, 16.0f, 8.0f));
     }
 
     public p91(y91 y91Var, Context context) {
         super(context);
-        rxb rxbVar;
-        this.c = new ob4(0, this, f73.h, 350L, 0.0f);
+        yxb yxbVar;
+        this.c = new qb4(0, this, f73.h, 350L, 0.0f);
         this.d = new RectF();
         setWillNotDraw(false);
         rm0 c = y91Var.getBaseSimpleGlass().c.c(this, null, false);
-        rxbVar = ((e) y91Var).resourceProvider;
-        c.q(g4e.l(rxbVar));
+        yxbVar = ((e) y91Var).resourceProvider;
+        c.q(q4e.l(yxbVar));
         c.r(bm.M(6.0f));
         c.s(bm.M(19.0f));
         this.b = c;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p91(xb6 xb6Var, Context context) {
+    public p91(zb6 zb6Var, Context context) {
         super(context);
-        this.d = xb6Var;
-        vb6 vb6Var = new vb6(this, context);
-        this.c = vb6Var;
-        LinearLayout i = ms9.i(context, 0);
-        addView(i, x2f.e(-2, -1, 1));
+        this.d = zb6Var;
+        xb6 xb6Var = new xb6(this, context);
+        this.c = xb6Var;
+        LinearLayout i = ps9.i(context, 0);
+        addView(i, h3f.e(-2, -1, 1));
         TextView textView = new TextView(context);
         this.b = textView;
         textView.setTextSize(1, 14.0f);
         textView.setTypeface(bm.o());
-        i.addView(vb6Var, x2f.o(-2, -1));
-        i.addView(textView, x2f.r(-2, -2, 16));
+        i.addView(xb6Var, h3f.o(-2, -1));
+        i.addView(textView, h3f.r(-2, -2, 16));
         setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
-        vb6Var.a(false);
+        xb6Var.a(false);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p91(zi5 zi5Var, Context context) {
+    public p91(bj5 bj5Var, Context context) {
         super(context);
-        this.c = zi5Var;
+        this.c = bj5Var;
         this.d = new RectF();
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p91(jbc jbcVar, Context context, rxb rxbVar) {
+    public p91(qbc qbcVar, Context context, yxb yxbVar) {
         super(context);
-        this.d = jbcVar;
+        this.d = qbcVar;
         Paint paint = new Paint(1);
         this.b = paint;
-        this.c = new rn(this, rxbVar);
+        this.c = new rn(this, yxbVar);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        jbcVar.f.setCallback(this);
+        qbcVar.f.setCallback(this);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p91(a9b a9bVar, Context context, rxb rxbVar) {
+    public p91(d9b d9bVar, Context context, yxb yxbVar) {
         super(context);
-        this.d = a9bVar;
-        this.c = rxbVar;
+        this.d = d9bVar;
+        this.c = yxbVar;
         this.b = new Paint(1);
     }
 }

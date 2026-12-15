@@ -1,33 +1,60 @@
 // default package
 
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ldb extends LinearLayout {
-    public TextView a;
-    public boolean b;
+public final class ldb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ndb c;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view;
-        int measuredHeight;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-        if (!this.b || (view = (View) getParent()) == null || getMeasuredHeight() >= (measuredHeight = ((view.getMeasuredHeight() - view.getPaddingBottom()) - view.getPaddingTop()) - bm.M(24.0f))) {
-            return;
-        }
-        setMeasuredDimension(getMeasuredWidth(), measuredHeight);
-    }
-
-    public void setAddOnClickListener(View.OnClickListener onClickListener) {
-        this.a.setOnClickListener(onClickListener);
-    }
-
-    public void setIsLast(boolean z) {
+    public /* synthetic */ ldb(ndb ndbVar, boolean z, byte b) {
+        this.a = b;
+        this.c = ndbVar;
         this.b = z;
-        requestLayout();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ndb ndbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    ndbVar.h.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    ndbVar.y.setVisibility(4);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        byte b = this.a;
+        ndb ndbVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (z) {
+                    ndbVar.h.setVisibility(0);
+                    break;
+                }
+                break;
+            default:
+                if (z) {
+                    ndbVar.y.setVisibility(0);
+                    break;
+                }
+                break;
+        }
     }
 }

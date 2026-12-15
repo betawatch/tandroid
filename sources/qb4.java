@@ -1,28 +1,126 @@
 // default package
 
-import java.util.Random;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.os.Build;
+import android.os.Looper;
+import android.util.Log;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class qb4 extends ThreadLocal {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class qb4 {
+    public final byte a;
+    public final pb4 b;
+    public Interpolator c;
+    public long d;
+    public byte e;
+    public float f;
+    public float g;
+    public boolean h;
+    public ValueAnimator i;
 
-    @Override // java.lang.ThreadLocal
-    public final Object initialValue() {
-        switch (this.a) {
-            case 0:
-                return new Random();
-            case 1:
-                mp5 mp5Var = new mp5();
-                mp5Var.a = new byte[TLObject.FLAG_12];
-                return mp5Var;
-            case 2:
-                return Long.valueOf(System.currentTimeMillis() - 1000);
-            case 3:
-                return Boolean.FALSE;
-            default:
-                return 0L;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qb4(int i, pb4 pb4Var, Interpolator interpolator, long j, float f) {
+        this.a = i;
+        this.b = pb4Var;
+        this.c = interpolator;
+        this.d = j;
+        this.f = f;
+    }
+
+    public final void a(float f) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            g95.i();
+            return;
         }
+        if (this.h) {
+            b();
+        }
+        float f2 = this.f;
+        byte b = this.a;
+        pb4 pb4Var = this.b;
+        if (f2 == f) {
+            pb4Var.E(f2, b);
+            return;
+        }
+        if (!this.h) {
+            this.h = true;
+        }
+        float f3 = f - f2;
+        long j = this.d;
+        if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+            j = 0;
+        }
+        byte b2 = 0;
+        if (j <= 0) {
+            d(f, 1.0f);
+            if (this.h) {
+                this.h = false;
+            }
+            pb4Var.E(f, b);
+            return;
+        }
+        this.g = f;
+        DecelerateInterpolator decelerateInterpolator = vo.a;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.i = ofFloat;
+        ofFloat.setDuration(j);
+        this.i.setInterpolator(this.c);
+        this.i.addUpdateListener(new nz1(this, f2, f3, (byte) 3));
+        this.i.addListener(new ob4(this, f2, f3, b2));
+        long j2 = this.e;
+        if (j2 != 0) {
+            this.i.setStartDelay(j2);
+        }
+        try {
+            this.i.start();
+        } catch (Throwable th) {
+            Log.e("tgx", "Cannot start animation", th);
+            c(f);
+        }
+    }
+
+    public final boolean b() {
+        if (this.h) {
+            if (Looper.myLooper() == Looper.getMainLooper()) {
+                if (this.h) {
+                    this.h = false;
+                }
+                ValueAnimator valueAnimator = this.i;
+                if (valueAnimator == null) {
+                    return true;
+                }
+                valueAnimator.cancel();
+                this.i = null;
+                return true;
+            }
+            g95.i();
+        }
+        return false;
+    }
+
+    public final void c(float f) {
+        boolean b = b();
+        if (d(f, 1.0f) || b) {
+            this.b.E(f, this.a);
+        }
+    }
+
+    public final boolean d(float f, float f2) {
+        if (this.f == f) {
+            return false;
+        }
+        this.f = f;
+        this.b.u(this.a, f, f2, this);
+        return true;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public qb4(int i, pb4 pb4Var, Interpolator interpolator, long j) {
+        this.a = i;
+        this.b = pb4Var;
+        this.c = interpolator;
+        this.d = j;
     }
 }

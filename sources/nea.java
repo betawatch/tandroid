@@ -1,39 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nea implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nga b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ boolean d;
+    public final /* synthetic */ qga b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ ArrayList d;
 
-    public /* synthetic */ nea(nga ngaVar, TLRPC.Message message, boolean z, byte b) {
+    public /* synthetic */ nea(qga qgaVar, long j, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = ngaVar;
-        this.c = message;
-        this.d = z;
+        this.b = qgaVar;
+        this.c = j;
+        this.d = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        boolean z = this.d;
-        TLRPC.Message message = this.c;
-        nga ngaVar = this.b;
+        ArrayList arrayList = this.d;
+        long j = this.c;
+        qga qgaVar = this.b;
         switch (b) {
             case 0:
-                ngaVar.c0(message.id);
-                ngaVar.h0(message.id, z);
+                qgaVar.getMessagesController().t3(arrayList, j);
                 break;
             case 1:
-                ngaVar.c0(message.id);
-                ngaVar.h0(message.id, z);
+                qgaVar.getMessagesController().t3(arrayList, j);
                 break;
             default:
-                ngaVar.f0(message, z);
+                qgaVar.getMessagesController().t3(arrayList, j);
                 break;
         }
     }

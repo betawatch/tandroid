@@ -1,22 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zzb extends p0c {
-    public final /* synthetic */ gw1 m2;
-    public final /* synthetic */ boolean n2;
+public final class zzb extends FrameLayout {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Rect b;
+    public final /* synthetic */ w0c c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzb(Object obj, gw1 gw1Var, boolean z) {
-        super(obj, null, true);
-        this.m2 = gw1Var;
-        this.n2 = z;
+    public zzb(w0c w0cVar, Context context, int i, Rect rect) {
+        super(context);
+        this.c = w0cVar;
+        this.a = i;
+        this.b = rect;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        ew1 ew1Var = this.m2.Ga;
-        ew1Var.r(ew1Var.f, ew1Var.g, false, Boolean.valueOf(this.n2), false);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        w0c w0cVar = this.c;
+        Drawable drawable = w0cVar.r;
+        Rect rect = this.b;
+        if (this.a == 0) {
+            drawable.setBounds(w0cVar.X.getLeft() - rect.left, 0, w0cVar.X.getRight() + rect.right, getMeasuredHeight());
+        } else {
+            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+        }
+        w0cVar.r.draw(canvas);
     }
 }

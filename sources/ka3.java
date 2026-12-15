@@ -2,18 +2,18 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ka3 extends rz2 {
-    public wha a;
+    public zha a;
     public /* synthetic */ Object b;
-    public final /* synthetic */ wha c;
+    public final /* synthetic */ zha c;
     public int d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ka3(wha whaVar, rz2 rz2Var) {
+    public ka3(zha zhaVar, rz2 rz2Var) {
         super(rz2Var);
-        this.c = whaVar;
+        this.c = zhaVar;
     }
 
     @Override // yg0

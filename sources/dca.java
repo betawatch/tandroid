@@ -1,30 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class dca extends ag9 implements egb {
-    public final /* synthetic */ uca g3;
-    public final /* synthetic */ uca h3;
+public final class dca implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ yca a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dca(uca ucaVar, Context context, s83 s83Var) {
-        super(context, s83Var);
-        this.h3 = ucaVar;
-        this.g3 = ucaVar;
+    public dca(yca ycaVar) {
+        this.a = ycaVar;
     }
 
-    @Override // egb
-    public final void b(int[] iArr) {
-        iArr[0] = bm.M(this.g3.e);
-        iArr[1] = getMeasuredHeight();
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        yca ycaVar = this.a;
+        ycaVar.d.abortAnimation();
+        ValueAnimator valueAnimator = ycaVar.N;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            ycaVar.N.cancel();
+            ycaVar.N = null;
+        }
+        ycaVar.M = false;
+        ycaVar.P.x = false;
+        return true;
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.h3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        yca ycaVar = this.a;
+        ycaVar.d.fling((int) ycaVar.e, 0, (int) (-f), 0, (int) ycaVar.f, (int) ycaVar.h, 0, 0);
+        ycaVar.invalidate();
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        yca ycaVar = this.a;
+        float f3 = ycaVar.e + f;
+        ycaVar.e = f3;
+        float f4 = ycaVar.f;
+        if (f3 < f4) {
+            ycaVar.e = f4;
+            f3 = f4;
+        }
+        float f5 = ycaVar.h;
+        if (f3 > f5) {
+            ycaVar.e = f5;
+        }
+        ycaVar.invalidate();
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        yca ycaVar = this.a;
+        ArrayList arrayList = ycaVar.H;
+        for (int i = 0; i < arrayList.size(); i++) {
+            eca ecaVar = (eca) arrayList.get(i);
+            if (((eca) arrayList.get(i)).a.Q0.contains(motionEvent.getX(), motionEvent.getY())) {
+                int i2 = ycaVar.L;
+                int i3 = ecaVar.b;
+                if (i2 != i3) {
+                    ycaVar.c(i3, true, false);
+                } else {
+                    ycaVar.O.k(false);
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

@@ -1,46 +1,52 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class ko9 extends View implements oxb {
-    public final rxb a;
-    public final Paint b;
-    public wl0 c;
+public final class ko9 extends fic {
+    public static final /* synthetic */ int b = 0;
 
-    public ko9(Context context, rxb rxbVar) {
-        super(context);
-        this.b = new Paint();
-        this.a = rxbVar;
-        updateColors();
+    static {
+        fic.h(new ko9());
     }
 
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.ol));
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        lo9 lo9Var = (lo9) view;
+        wl0 wl0Var = (wl0) gicVar.H;
+        sq9 sq9Var = (sq9) gicVar.I;
+        yo9 yo9Var = lo9Var.d;
+        boolean z2 = lo9Var.f != wl0Var;
+        lo9Var.f = wl0Var;
+        lo9Var.h = sq9Var;
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            lo9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
+            SpannableStringBuilder r = hv9.r(pageblockdetails.title, null, true);
+            if (!wl0Var.s) {
+                wl0Var.s = true;
+                wl0Var.r = r.length() == 0 || (hv9.q(0, r.length(), r) & 1) != 0;
+            }
+            yo9Var.setAutoBold(wl0Var.r);
+            if (z2 || !String.valueOf(yo9Var.getText()).equals(hv9.l(pageblockdetails.title))) {
+                yo9Var.setTextSilently(r);
+                yo9Var.f();
+            }
+        }
     }
 
-    public wl0 getRow() {
-        return this.c;
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new lo9(context, yxbVar);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, bm.M(6.0f), getMeasuredWidth(), bm.M(6.0f) + 1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(6.0f) + 1);
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        this.b.setColor(vxb.u0(vxb.ol, this.a));
+    @Override // fic
+    public final boolean f() {
+        return false;
     }
 }

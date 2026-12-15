@@ -1,199 +1,85 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.app.Activity;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class h58 implements n44 {
-    public final /* synthetic */ o58 a;
+public final class h58 extends gw1 {
+    public final /* synthetic */ qmc Yd;
+    public final /* synthetic */ r58 Zd;
 
-    public h58(o58 o58Var) {
-        this.a = o58Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h58(r58 r58Var, qmc qmcVar) {
+        super(null);
+        this.Zd = r58Var;
+        this.Yd = qmcVar;
     }
 
-    @Override // n44
-    public final boolean A() {
+    @Override // gw1
+    public final boolean U7() {
         return false;
     }
 
-    @Override // n44
+    @Override // gw1, r02
     public final long a() {
         return 0L;
     }
 
-    @Override // n44
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // n44
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // n44
-    public final int f() {
-        return 0;
-    }
-
-    @Override // n44
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // n44
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // n44
-    public final boolean l() {
-        kx3 editText = ((pvb) this.a.k0).getEditText();
-        if (editText == null || editText.length() == 0) {
-            return false;
-        }
-        editText.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // n44
-    public final void m(String str) {
-        pvb pvbVar;
-        kx3 editText;
-        ly3[] ly3VarArr;
-        e74 e74Var = this.a.k0;
-        if (!(e74Var instanceof pvb) || (editText = (pvbVar = (pvb) e74Var).getEditText()) == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = oy3.m(str, pvbVar.getFontMetricsInt(), false, null, 0);
-            if ((m instanceof Spanned) && (ly3VarArr = (ly3[]) ((Spanned) m).getSpans(0, m.length(), ly3.class)) != null) {
-                for (ly3 ly3Var : ly3VarArr) {
-                    ly3Var.b = 0.85f;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gw1, jj6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint;
+        TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint2;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            tL_mediaAreaGeoPoint2 = new TL_stories.TL_mediaAreaGeoPoint();
+            tL_mediaAreaGeoPoint2.geo = messageMedia.geo;
+        } else {
+            if (!(messageMedia instanceof TLRPC.TL_messageMediaVenue)) {
+                return;
+            }
+            TLRPC.TL_messageMediaVenue tL_messageMediaVenue = (TLRPC.TL_messageMediaVenue) messageMedia;
+            long j2 = tL_messageMediaVenue.query_id;
+            if (j2 == -1 || j2 == -2) {
+                TL_stories.TL_mediaAreaGeoPoint tL_mediaAreaGeoPoint3 = new TL_stories.TL_mediaAreaGeoPoint();
+                tL_mediaAreaGeoPoint3.geo = messageMedia.geo;
+                TL_stories.TL_geoPointAddress tL_geoPointAddress = tL_messageMediaVenue.geoAddress;
+                tL_mediaAreaGeoPoint3.address = tL_geoPointAddress;
+                if (tL_geoPointAddress != null) {
+                    tL_mediaAreaGeoPoint3.flags |= 1;
                 }
-            }
-            editText.setText(editText.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // n44
-    public final void n() {
-        o58 o58Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, o58Var.h1, o58Var.getContext());
-        String M0 = fi6.M0(2131752027, null);
-        de deVar = alertDialog$Builder.a;
-        deVar.S = M0;
-        deVar.U = fi6.M0(2131752028, null);
-        alertDialog$Builder.j(fi6.M0(2131752058, null), new rs6(this, (byte) 27));
-        alertDialog$Builder.g(fi6.M0(2131752564, null), null);
-        alertDialog$Builder.o();
-    }
-
-    @Override // n44
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // n44
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        bn bnVar;
-        kx3 editText = ((pvb) this.a.k0).getEditText();
-        if (editText == null) {
-            return;
-        }
-        int selectionEnd = editText.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            if (document != null) {
-                bnVar = new bn(document.id, 1.0f, editText.getPaint().getFontMetricsInt());
-                bnVar.document = document;
+                Utilities.e.b(new g28(messageMedia, tL_mediaAreaGeoPoint3, (byte) 2));
+                tL_mediaAreaGeoPoint = tL_mediaAreaGeoPoint3;
             } else {
-                bnVar = new bn(j, 1.0f, editText.getPaint().getFontMetricsInt());
+                TL_stories.TL_inputMediaAreaVenue tL_inputMediaAreaVenue = new TL_stories.TL_inputMediaAreaVenue();
+                tL_inputMediaAreaVenue.query_id = tL_messageMediaVenue.query_id;
+                tL_inputMediaAreaVenue.result_id = tL_messageMediaVenue.result_id;
+                tL_mediaAreaGeoPoint = tL_inputMediaAreaVenue;
             }
-            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
-            editText.setText(editText.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            editText.setSelection(length, length);
-        } catch (Exception e) {
-            zf4.g(e, true);
+            tL_mediaAreaGeoPoint2 = tL_mediaAreaGeoPoint;
         }
+        this.Yd.a(messageMedia, tL_mediaAreaGeoPoint2);
     }
 
-    @Override // n44
-    public final boolean z() {
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        return bm.X(this.Zd.getContext());
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final yxb getResourceProvider() {
+        return this.Zd.h1;
+    }
+
+    @Override // gw1, r02
+    public final TLRPC.User h() {
+        return dlc.h(this.currentAccount).f();
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
         return false;
-    }
-
-    @Override // n44
-    public final void g(dgc dgcVar) {
-    }
-
-    @Override // n44
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // n44
-    public final void j(int i) {
-    }
-
-    @Override // n44
-    public final void p() {
-    }
-
-    @Override // n44
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // n44
-    public final void r(int i) {
-    }
-
-    @Override // n44
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // n44
-    public final void t() {
-    }
-
-    @Override // n44
-    public final void v() {
-    }
-
-    @Override // n44
-    public final void y(long j) {
-    }
-
-    @Override // n44
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // n44
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // n44
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // n44
-    public final void x(View view, TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, int i) {
     }
 }

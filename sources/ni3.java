@@ -1,45 +1,41 @@
 // default package
 
 import android.app.Dialog;
-import android.view.View;
+import android.content.DialogInterface;
+import android.widget.ImageView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ni3 extends cye {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ bt4 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ni3 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ni3(oi3 oi3Var, ni3 ni3Var) {
-        this.b = oi3Var;
+    public /* synthetic */ ni3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // cye
-    public final View b(int i) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        bt4 bt4Var = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((oi3) bt4Var).w0;
+                pi3 pi3Var = (pi3) obj;
+                Dialog dialog = pi3Var.w0;
                 if (dialog != null) {
-                    return dialog.findViewById(i);
+                    pi3Var.onDismiss(dialog);
+                    break;
                 }
-                return null;
+                break;
             default:
-                throw new IllegalStateException("Fragment " + bt4Var + " does not have a view");
+                ImageView imageView = ((PhotoViewer) obj).E3;
+                if (imageView != null) {
+                    imageView.animate().alpha(0.0f).withEndAction(new i38(this, (byte) 25)).setDuration(150L).start();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // cye
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((oi3) this.b).A0;
-            default:
-                return false;
-        }
-    }
-
-    public ni3(bt4 bt4Var) {
-        this.b = bt4Var;
     }
 }

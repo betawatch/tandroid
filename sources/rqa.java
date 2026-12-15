@@ -1,22 +1,62 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class rqa extends qna {
-    public final /* synthetic */ e Q2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class rqa implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ KeyEvent.Callback c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rqa(Context context, String str, String str2, rxb rxbVar, e eVar) {
-        super(context, null, str, false, str2, false, rxbVar);
-        this.Q2 = eVar;
+    public /* synthetic */ rqa(KeyEvent.Callback callback, int i, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = i;
     }
 
-    @Override // qna
-    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        bm.g3(new i09(this.Q2, ro6Var, i, (byte) 11), 100L);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        int i = this.b;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                qsa qsaVar = (qsa) callback;
+                qsaVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
+                qsaVar.P(i);
+                break;
+            default:
+                emc emcVar = (emc) callback;
+                wc9 wc9Var = emcVar.j1;
+                wc9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                int childCount = wc9Var.getChildCount();
+                AnimatorSet animatorSet = new AnimatorSet();
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = wc9Var.getChildAt(i2);
+                    wc9Var.getClass();
+                    int T = RecyclerView.T(childAt);
+                    if (T >= i) {
+                        if (T == 1 && wc9Var.getAdapter() == emcVar.k1 && (childAt instanceof ub5)) {
+                            childAt = ((ub5) childAt).getTextView();
+                        }
+                        childAt.setAlpha(0.0f);
+                        int min = (int) ((Math.min(wc9Var.getMeasuredHeight(), Math.max(0, childAt.getTop())) / wc9Var.getMeasuredHeight()) * 100.0f);
+                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                        ofFloat.setStartDelay(min);
+                        ofFloat.setDuration(200L);
+                        animatorSet.playTogether(ofFloat);
+                    }
+                }
+                animatorSet.start();
+                break;
+        }
+        return true;
     }
 }

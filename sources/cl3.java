@@ -1,25 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class cl3 extends kj3 {
-    public final /* synthetic */ nm3 P0;
+public final /* synthetic */ class cl3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dl3 b;
+    public final /* synthetic */ View c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cl3(nm3 nm3Var, Context context, nm3 nm3Var2, int i, int i2) {
-        super(context, nm3Var2, i, i2);
-        this.P0 = nm3Var;
+    public /* synthetic */ cl3(dl3 dl3Var, View view, byte b) {
+        this.a = b;
+        this.b = dl3Var;
+        this.c = view;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        aVar = ((e) this.P0).actionBar;
-        return !aVar.C() && super.dispatchTouchEvent(motionEvent);
+    public final void a(boolean z) {
+        byte b = this.a;
+        View view = this.c;
+        dl3 dl3Var = this.b;
+        switch (b) {
+            case 0:
+                if (view instanceof kj3) {
+                    dl3Var.P0.F0.i((kj3) view, false);
+                    if (z) {
+                        bm.g3(new vc((byte) 28), 500L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (view instanceof kj3) {
+                    dl3Var.P0.F0.i((kj3) view, false);
+                    if (z) {
+                        bm.g3(new vc((byte) 28), 500L);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

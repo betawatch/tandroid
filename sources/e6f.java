@@ -1,18 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class e6f implements cz7 {
-    public static final e6f a = new e6f();
+public final class e6f extends the {
+    private static final e6f zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+        e6f e6fVar = new e6f();
+        zzb = e6fVar;
+        the.k(e6f.class, e6fVar);
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static e6f n() {
+        return zzb;
+    }
+
+    @Override // the
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new lqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", p6e.i});
+        }
+        if (i2 == 3) {
+            return new e6f();
+        }
+        if (i2 == 4) {
+            return new v4e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

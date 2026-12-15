@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class cse implements cz7 {
-    public static final cse a = new cse();
-    public static final pe4 b = new pe4("detectorOptions", o40.o(c4c.q(szd.class, new kyd(1))));
-    public static final pe4 c = new pe4("errorCodes", o40.o(c4c.q(szd.class, new kyd(2))));
-    public static final pe4 d = new pe4("totalInitializationMs", o40.o(c4c.q(szd.class, new kyd(3))));
-    public static final pe4 e = new pe4("loggingInitializationMs", o40.o(c4c.q(szd.class, new kyd(4))));
-    public static final pe4 f = new pe4("otherErrors", o40.o(c4c.q(szd.class, new kyd(5))));
+import android.os.IBinder;
+import android.os.IInterface;
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        hcf hcfVar = (hcf) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, hcfVar.a);
-        dz7Var.a(c, hcfVar.b);
-        dz7Var.a(d, null);
-        dz7Var.a(e, null);
-        dz7Var.a(f, null);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class cse implements IInterface {
+    public final IBinder a;
+
+    public cse(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

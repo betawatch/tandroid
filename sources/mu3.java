@@ -1,21 +1,15 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public interface mu3 {
-    public static final ktf u = new ktf(18);
+    void I(int i, z57 z57Var);
 
-    void a();
+    void N(int i, z57 z57Var, bm2 bm2Var);
 
-    gu3 c(ju3 ju3Var, fs4 fs4Var);
+    void a(int i, z57 z57Var, Exception exc);
 
-    lu3 e(ju3 ju3Var, fs4 fs4Var);
+    void n(int i, z57 z57Var, int i2);
 
-    void n(Looper looper, zo8 zo8Var);
-
-    int o(fs4 fs4Var);
-
-    void release();
+    void y(int i, z57 z57Var);
 }

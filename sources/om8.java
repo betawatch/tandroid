@@ -1,36 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class om8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qm8 b;
+import android.widget.TextView;
 
-    public /* synthetic */ om8(qm8 qm8Var, byte b) {
-        this.a = b;
-        this.b = qm8Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class om8 extends f96 {
+    public TextView N;
+    public TextView O;
+
+    @Override // f96
+    public final void b() {
+        TextView textView = this.N;
+        if (textView == null) {
+            return;
+        }
+        super.b();
+        ezb.X(textView, cyb.d5, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qm8 qm8Var = this.b;
-        switch (b) {
-            case 0:
-                qm8Var.d.a(false);
-                break;
-            default:
-                Runnable runnable = qm8Var.I;
-                qm8Var.I = null;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                Runnable runnable2 = qm8Var.J;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
-        }
+    @Override // f96
+    public void setSize(int i) {
     }
 }

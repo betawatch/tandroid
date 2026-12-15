@@ -1,38 +1,30 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class i84 extends c4 {
-    public static final Parcelable.Creator<i84> CREATOR = new tod((byte) 12);
-    public String a;
-    public String b;
+public final class i84 {
+    public final double a;
+    public double b;
+    public double c;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof i84) {
-            i84 i84Var = (i84) obj;
-            if (x5f.a(this.a, i84Var.a) && x5f.a(this.b, i84Var.b)) {
-                return true;
+    public i84(double d) {
+        this.a = d != 0.0d ? Math.exp((-0.6931471805599453d) / d) : 0.0d;
+    }
+
+    public final double a() {
+        double d = this.a;
+        if (d != 0.0d) {
+            double pow = 1.0d - Math.pow(d, this.c);
+            if (pow != 0.0d) {
+                return this.b / pow;
             }
         }
-        return false;
+        return this.b;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.l(parcel, 2, this.b);
-        c9f.s(parcel, r);
+    public final void b(double d, double d2) {
+        double pow = Math.pow(this.a, d);
+        this.b = (pow * this.b) + ((1.0d - pow) * d2);
+        this.c += d;
     }
 }

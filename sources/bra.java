@@ -3,94 +3,117 @@
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class bra extends zf9 {
+public final class bra extends cg9 {
     public final Context c;
-    public final /* synthetic */ nsa d;
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final /* synthetic */ qsa f;
 
-    public bra(nsa nsaVar, Context context) {
-        this.d = nsaVar;
+    public bra(qsa qsaVar, Context context) {
+        this.f = qsaVar;
         this.c = context;
+        E(false);
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        csa[] csaVarArr = this.d.w1;
-        return csaVarArr[5].a.size() != 0 || csaVarArr[5].g;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        return true;
     }
 
-    @Override // fg9
-    public final int b() {
-        csa[] csaVarArr = this.d.w1;
-        if (csaVarArr[5].a.size() != 0 || csaVarArr[5].g) {
-            return csaVarArr[5].a.size();
-        }
-        return 1;
-    }
-
-    @Override // fg9
-    public final long c(int i) {
-        return i;
-    }
-
-    @Override // fg9
-    public final int d(int i) {
-        csa[] csaVarArr = this.d.w1;
-        return (csaVarArr[5].a.size() != 0 || csaVarArr[5].g) ? 12 : 11;
-    }
-
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        if (bh9Var.f == 12) {
-            nsa nsaVar = this.d;
-            xa7 xa7Var = (xa7) nsaVar.w1[5].a.get(i);
-            TLRPC.Document F0 = xa7Var.F0();
-            if (F0 != null) {
-                View view = bh9Var.a;
-                if (view instanceof mz2) {
-                    mz2 mz2Var = (mz2) view;
-                    mz2Var.d(xa7Var.k.date, xa7Var, F0);
-                    if (nsaVar.F1) {
-                        mz2Var.c(nsaVar.c1[(xa7.B0(xa7Var.k) > nsaVar.m1 ? 1 : (xa7.B0(xa7Var.k) == nsaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(xa7Var.f1()) >= 0, !nsaVar.e1);
+    public final void E(boolean z) {
+        qsa qsaVar = this.f;
+        long j = qsaVar.m1;
+        e eVar = qsaVar.y1;
+        if (eVar != null) {
+            if (si3.y(j)) {
+                TLRPC.Chat M0 = lj7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                if (M0 == null || !bf2.V(M0)) {
+                    return;
+                }
+            } else if (lj7.s1(eVar.getCurrentAccount()).X1(Long.valueOf(j)) == null) {
+                return;
+            }
+            li7 L0 = lj7.s1(eVar.getCurrentAccount()).L0(j);
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            int i = 0;
+            if (L0 != null) {
+                ArrayList arrayList2 = L0.b;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    TLObject tLObject = (TLObject) arrayList2.get(i2);
+                    if ((tLObject instanceof TLRPC.Chat) && bf2.r0((TLRPC.Chat) tLObject)) {
+                        arrayList.add(tLObject);
                     } else {
-                        mz2Var.c(false, !nsaVar.e1);
+                        arrayList.add(tLObject);
                     }
                 }
             }
-        }
-    }
-
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        nsa nsaVar = this.d;
-        rxb rxbVar = nsaVar.I1;
-        Context context = this.c;
-        if (i == 11) {
-            wi H = nsa.H(5, nsaVar.m1, rxbVar, context);
-            H.setLayoutParams(new ng9(-1, -1));
-            return new kf9(H);
-        }
-        mz2 mz2Var = new mz2(rxbVar, context, true);
-        mz2Var.setCanPreviewGif(true);
-        return new kf9(mz2Var);
-    }
-
-    @Override // fg9
-    public final void y(bh9 bh9Var) {
-        View view = bh9Var.a;
-        if (view instanceof mz2) {
-            ImageReceiver photoImage = ((mz2) view).getPhotoImage();
-            if (this.d.n0[0].F == 5) {
-                photoImage.u0 = true;
-                photoImage.w0(false);
-            } else {
-                photoImage.u0 = false;
-                photoImage.x0();
+            if (!arrayList.isEmpty() && !dlc.h(eVar.getCurrentAccount()).p()) {
+                i = L0.c;
+            }
+            this.e = i;
+            if (z) {
+                f();
             }
         }
+    }
+
+    @Override // ig9
+    public final int b() {
+        return this.d.size();
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        g49 g49Var;
+        int i2 = eh9Var.f;
+        View view = eh9Var.a;
+        if (i2 == 17) {
+            if (!(view instanceof g49)) {
+                return;
+            } else {
+                g49Var = (g49) view;
+            }
+        } else if (i2 != 18) {
+            g49Var = null;
+        } else if (!(view instanceof nra)) {
+            return;
+        } else {
+            g49Var = ((nra) view).b;
+        }
+        g49 g49Var2 = g49Var;
+        if (g49Var2 != null) {
+            ArrayList arrayList = this.d;
+            g49Var2.z(arrayList.get(i), null, null, null, false, false);
+            g49Var2.M = i != arrayList.size() - 1;
+        }
+    }
+
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        qsa qsaVar = this.f;
+        if (i == 18) {
+            e eVar = qsaVar.y1;
+            view = new nra(eVar == null ? dlc.t0 : eVar.getCurrentAccount(), this.c, qsaVar.m1 > 0, qsaVar.I1, new zea(this, (byte) 9));
+        } else {
+            g49 g49Var = new g49(this.c, qsaVar.I1);
+            g49Var.F0 = true;
+            view = g49Var;
+        }
+        view.setLayoutParams(new qg9(-1, -2));
+        return new nf9(view);
     }
 }

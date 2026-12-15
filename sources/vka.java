@@ -1,52 +1,57 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class vka extends LinearLayout implements oxb {
-    public final rxb a;
-    public final dd6 b;
-    public final dd6 c;
-    public final o61 d;
-    public final o61 e;
-
-    public vka(Context context, rxb rxbVar) {
-        super(context);
-        this.a = rxbVar;
-        setOrientation(1);
-        int i = vxb.A6;
-        dd6 a = abf.a(context, 15.0f, i, true, rxbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, x2f.t(-1, -2, 55, 32, 20, 32, 0));
-        dd6 a2 = abf.a(context, 13.0f, i, false, rxbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, x2f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        o61 i2 = c4c.i(24, rxbVar, context, true);
-        this.d = i2;
-        o61 i3 = c4c.i(24, rxbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, x2f.q(0, 42, 1.0f, ov7.w1, 0, 0, 12, 0));
-        linearLayout.addView(i3, x2f.q(0, 42, 1.0f, ov7.w1, 0, 0, 0, 0));
-        addView(linearLayout, x2f.t(-1, -2, 55, 24, 18, 24, 16));
+public final class vka extends fic {
+    static {
+        fic.h(new vka());
     }
 
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.A6));
+    public static gic i(int i, int i2, int i3, int i4, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3) {
+        gic M = gic.M(vka.class);
+        M.d = i;
+        M.k = i4;
+        M.m = charSequence;
+        M.n = charSequence2;
+        M.o = charSequence3;
+        M.C = (i3 << 32) | (i2 & 4294967295L);
+        return M;
     }
 
-    @Override // oxb
-    public final void updateColors() {
-        int i = vxb.A6;
-        rxb rxbVar = this.a;
-        this.b.setTextColor(vxb.u0(i, rxbVar));
-        this.c.setTextColor(vxb.u0(i, rxbVar));
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        long j = gicVar.C;
+        int i = (int) j;
+        int i2 = (int) (j >>> 32);
+        wka wkaVar = (wka) view;
+        int i3 = gicVar.k;
+        CharSequence charSequence = gicVar.m;
+        CharSequence charSequence2 = gicVar.n;
+        CharSequence charSequence3 = gicVar.o;
+        TextView textView = wkaVar.e;
+        TextView textView2 = wkaVar.f;
+        wkaVar.n = (i == 0 && i2 == 0) ? false : true;
+        wkaVar.c.setVisibility(i3 != 0 ? 0 : 8);
+        textView.setTranslationX(i3 == 0 ? bm.M(2.0f) : 0.0f);
+        textView2.setTranslationX(i3 == 0 ? bm.M(2.0f) : 0.0f);
+        wkaVar.b.b(i, i2);
+        wkaVar.d.setImageResource(i3);
+        textView.setText(charSequence);
+        boolean isEmpty = TextUtils.isEmpty(charSequence2);
+        wkaVar.r = !isEmpty;
+        textView2.setVisibility(isEmpty ? 8 : 0);
+        textView2.setText(charSequence2);
+        wkaVar.setValue(charSequence3);
+        wkaVar.updateColors();
+    }
+
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new wka(context, yxbVar);
     }
 }

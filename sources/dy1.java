@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class dy1 extends ImageView {
     public final /* synthetic */ byte a;
@@ -69,7 +69,7 @@ public final class dy1 extends ImageView {
         switch (this.a) {
             case 1:
                 super.onLayout(z, i, i2, i3, i4);
-                post(new mx1(this.b, (byte) 25));
+                post(new nx1(this.b, (byte) 25));
                 break;
             default:
                 super.onLayout(z, i, i2, i3, i4);

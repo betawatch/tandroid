@@ -1,95 +1,26 @@
 // default package
 
-import java.io.IOException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mqe extends dyd {
-    private static volatile h8e zzbg;
-    private static final mqe zzbir;
-    private uzd zzbiq = g9e.c;
+public final class mqe extends c4 {
+    public static final Parcelable.Creator<mqe> CREATOR = new hee((byte) 17);
+    public final int a;
+    public final b5e b;
 
-    static {
-        mqe mqeVar = new mqe();
-        zzbir = mqeVar;
-        dyd.c(mqe.class, mqeVar);
+    public mqe(int i, b5e b5eVar) {
+        this.a = i;
+        this.b = b5eVar;
     }
 
-    public static mqe f() {
-        return zzbir;
-    }
-
-    public static mqe g(byte[] bArr) {
-        dyd dydVar = (dyd) zzbir.a(4);
-        try {
-            a9e a9eVar = a9e.c;
-            a9eVar.getClass();
-            a9eVar.a(dydVar.getClass()).c(dydVar, bArr, 0, bArr.length, new cqd());
-            a9eVar.a(dydVar.getClass()).b(dydVar);
-            if (dydVar.zzex != 0) {
-                throw new RuntimeException();
-            }
-            boolean z = true;
-            byte byteValue = ((Byte) dydVar.a(1)).byteValue();
-            if (byteValue != 1) {
-                if (byteValue == 0) {
-                    z = false;
-                } else {
-                    z = a9eVar.a(dydVar.getClass()).g(dydVar);
-                    dydVar.a(2);
-                }
-            }
-            if (z) {
-                return (mqe) dydVar;
-            }
-            throw new d0e(new ks2().getMessage());
-        } catch (IOException e) {
-            if (e.getCause() instanceof d0e) {
-                throw ((d0e) e.getCause());
-            }
-            throw new d0e(e.getMessage());
-        } catch (IndexOutOfBoundsException unused) {
-            throw d0e.a();
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [h8e, java.lang.Object] */
-    @Override // dyd
-    public final Object a(int i) {
-        h8e h8eVar;
-        switch (wqe.a[i - 1]) {
-            case 1:
-                return new mqe();
-            case 2:
-                return new jqe(zzbir);
-            case 3:
-                return new m9e(zzbir, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0002\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzbiq", lqe.class});
-            case 4:
-                return zzbir;
-            case 5:
-                h8e h8eVar2 = zzbg;
-                if (h8eVar2 != null) {
-                    return h8eVar2;
-                }
-                synchronized (mqe.class) {
-                    h8e h8eVar3 = zzbg;
-                    h8eVar = h8eVar3;
-                    if (h8eVar3 == null) {
-                        ?? cydVar = new cyd();
-                        zzbg = cydVar;
-                        h8eVar = cydVar;
-                    }
-                }
-                return h8eVar;
-            case 6:
-                return (byte) 1;
-            default:
-                oad.b();
-            case 7:
-                return null;
-        }
-    }
-
-    public final uzd e() {
-        return this.zzbiq;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.k(parcel, 3, this.b, i);
+        m9f.s(parcel, r);
     }
 }

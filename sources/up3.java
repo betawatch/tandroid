@@ -1,34 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class up3 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ qmc c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zp3 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ up3(qmc qmcVar, String str) {
-        this.c = qmcVar;
-        this.b = str;
+    public /* synthetic */ up3(zp3 zp3Var, String str, byte b) {
+        this.a = b;
+        this.b = zp3Var;
+        this.c = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qmc qmcVar = this.c;
-        String str = this.b;
+        String str = this.c;
+        zp3 zp3Var = this.b;
         switch (b) {
             case 0:
-                qmcVar.a(str);
+                zp3Var.D(str);
                 break;
             default:
-                bm.f3(new j09(qmcVar, s79.c(str, bm.M(240.0f), o74.c, 0.75f, null), (byte) 19));
+                zp3Var.L = str;
+                uo3 uo3Var = new uo3(xdc.A0(xdc.F0(str, null, null, false)), 0L, null, false);
+                uo3Var.e = str;
+                uo3Var.f = R.drawable.outline_ai_translate2;
+                zp3Var.c(uo3Var);
                 break;
         }
-    }
-
-    public /* synthetic */ up3(String str, qmc qmcVar) {
-        this.b = str;
-        this.c = qmcVar;
     }
 }

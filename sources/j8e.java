@@ -1,19 +1,15 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class j8e implements IInterface {
-    public final IBinder a;
+public final class j8e {
+    public final z7e a;
+    public final Integer b;
+    public final tif c;
 
-    public j8e(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    public /* synthetic */ j8e(zxd zxdVar) {
+        this.a = (z7e) zxdVar.b;
+        this.b = (Integer) zxdVar.c;
+        this.c = (tif) zxdVar.d;
     }
 }

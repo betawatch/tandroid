@@ -1,110 +1,147 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class vqb extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class vqb implements bt6 {
+    public final MediaCodec a;
+    public final zo6 b;
 
-    public vqb(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
-    }
-
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            bm.E2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null || !this.f) {
+    public vqb(MediaCodec mediaCodec, zo6 zo6Var) {
+        this.a = mediaCodec;
+        this.b = zo6Var;
+        if (Build.VERSION.SDK_INT < 35 || zo6Var == null) {
             return;
         }
-        canvas.drawColor(-16777216);
+        zo6Var.a(mediaCodec);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
+    @Override // bt6
+    public final void e(int i, b73 b73Var, long j, int i2) {
+        this.a.queueSecureInputBuffer(i, 0, b73Var.i, j, i2);
+    }
+
+    @Override // bt6
+    public final void flush() {
+        this.a.flush();
+    }
+
+    @Override // bt6
+    public final ByteBuffer getInputBuffer(int i) {
+        return this.a.getInputBuffer(i);
+    }
+
+    @Override // bt6
+    public final ByteBuffer getOutputBuffer(int i) {
+        return this.a.getOutputBuffer(i);
+    }
+
+    @Override // bt6
+    public final MediaFormat getOutputFormat() {
+        return this.a.getOutputFormat();
+    }
+
+    @Override // bt6
+    public final void j(int i, int i2, int i3, long j) {
+        this.a.queueInputBuffer(i, 0, i2, j, i3);
+    }
+
+    @Override // bt6
+    public final void k(int i) {
+        this.a.releaseOutputBuffer(i, false);
+    }
+
+    @Override // bt6
+    public final void l() {
+        this.a.detachOutputSurface();
+    }
+
+    @Override // bt6
+    public final void m(int i, long j) {
+        this.a.releaseOutputBuffer(i, j);
+    }
+
+    @Override // bt6
+    public final int n() {
+        return this.a.dequeueInputBuffer(0L);
+    }
+
+    @Override // bt6
+    public final int o(MediaCodec.BufferInfo bufferInfo) {
+        int dequeueOutputBuffer;
+        do {
+            dequeueOutputBuffer = this.a.dequeueOutputBuffer(bufferInfo, 0L);
+        } while (dequeueOutputBuffer == -3);
+        return dequeueOutputBuffer;
+    }
+
+    @Override // bt6
+    public final boolean p(v64 v64Var) {
+        return false;
+    }
+
+    @Override // bt6
+    public final void q(q1c q1cVar) {
+        q1cVar.run();
+    }
+
+    @Override // bt6
+    public final void r(int i) {
+        this.a.setVideoScalingMode(i);
+    }
+
+    @Override // bt6
+    public final void release() {
+        zo6 zo6Var = this.b;
+        MediaCodec mediaCodec = this.a;
+        try {
+            int i = Build.VERSION.SDK_INT;
+            if (i >= 30 && i < 33) {
+                mediaCodec.stop();
             }
+            if (i >= 35 && zo6Var != null) {
+                zo6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+        } catch (Throwable th) {
+            if (Build.VERSION.SDK_INT >= 35 && zo6Var != null) {
+                zo6Var.c(mediaCodec);
+            }
+            mediaCodec.release();
+            throw th;
         }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (!bm.I1(this.a)) {
-            this.d = size;
-            this.e = size2;
-        } else if (size < this.d || size2 < this.e) {
-            z = true;
-            this.f = z;
-            setMeasuredDimension(size, size2);
-            if (this.c == null) {
-                boolean z2 = this.f;
-                Rect rect = this.b;
-                boolean z3 = z2 || rect.isEmpty();
-                View view = this.c;
-                if (!z3) {
-                    size = rect.width();
-                }
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                if (!z3) {
-                    size2 = rect.height();
-                }
-                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                return;
-            }
-            return;
-        }
-        z = false;
-        this.f = z;
-        setMeasuredDimension(size, size2);
-        if (this.c == null) {
-        }
+    @Override // bt6
+    public final void s(Surface surface) {
+        this.a.setOutputSurface(surface);
+    }
+
+    @Override // bt6
+    public final void setParameters(Bundle bundle) {
+        this.a.setParameters(bundle);
+    }
+
+    @Override // bt6
+    public final void t(ArrayList arrayList) {
+        this.a.subscribeToVendorParameters(arrayList);
+    }
+
+    @Override // bt6
+    public final void u(st6 st6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new my(this, st6Var, (byte) 1), handler);
+    }
+
+    @Override // bt6
+    public final void v(ArrayList arrayList) {
+        this.a.unsubscribeFromVendorParameters(arrayList);
     }
 }

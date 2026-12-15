@@ -1,34 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y57 implements ew2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kq b;
-    public final /* synthetic */ zg6 c;
-    public final /* synthetic */ lz6 d;
+public interface y57 {
+    y57 a();
 
-    public /* synthetic */ y57(kq kqVar, zg6 zg6Var, lz6 lz6Var, byte b) {
-        this.a = b;
-        this.b = kqVar;
-        this.c = zg6Var;
-        this.d = lz6Var;
-    }
+    y57 b();
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        lz6 lz6Var = this.d;
-        zg6 zg6Var = this.c;
-        kq kqVar = this.b;
-        a67 a67Var = (a67) obj;
-        switch (b) {
-            case 0:
-                a67Var.u(kqVar.b, (w57) kqVar.c, zg6Var, lz6Var);
-                break;
-            default:
-                a67Var.s(kqVar.b, (w57) kqVar.c, zg6Var, lz6Var);
-                break;
-        }
-    }
+    y57 c(utf utfVar);
+
+    bi0 d(kz6 kz6Var);
 }

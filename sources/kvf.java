@@ -1,185 +1,54 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class kvf {
-    public static final char[] a;
+public final class kvf extends ovf {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    static {
-        char[] cArr = new char[80];
-        a = cArr;
-        Arrays.fill(cArr, ' ');
-    }
-
-    public static void a(StringBuilder sb, int i, String str, Object obj) {
-        if (obj instanceof List) {
-            Iterator it = ((List) obj).iterator();
-            while (it.hasNext()) {
-                a(sb, i, str, it.next());
-            }
-            return;
-        }
-        if (obj instanceof Map) {
-            Iterator it2 = ((Map) obj).entrySet().iterator();
-            while (it2.hasNext()) {
-                a(sb, i, str, (Map.Entry) it2.next());
-            }
-            return;
-        }
-        sb.append('\n');
-        b(i, sb);
-        if (!str.isEmpty()) {
-            StringBuilder sb2 = new StringBuilder();
-            sb2.append(Character.toLowerCase(str.charAt(0)));
-            for (int i2 = 1; i2 < str.length(); i2++) {
-                char charAt = str.charAt(i2);
-                if (Character.isUpperCase(charAt)) {
-                    sb2.append("_");
-                }
-                sb2.append(Character.toLowerCase(charAt));
-            }
-            str = sb2.toString();
-        }
-        sb.append(str);
-        if (obj instanceof String) {
-            sb.append(": \"");
-            sb.append(plf.a(new dtf(((String) obj).getBytes(kuf.a))));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof dtf) {
-            sb.append(": \"");
-            sb.append(plf.a((dtf) obj));
-            sb.append('\"');
-            return;
-        }
-        if (obj instanceof buf) {
-            sb.append(" {");
-            c((buf) obj, sb, i + 2);
-            sb.append("\n");
-            b(i, sb);
-            sb.append("}");
-            return;
-        }
-        if (!(obj instanceof Map.Entry)) {
-            sb.append(": ");
-            sb.append(obj);
-            return;
-        }
-        int i3 = i + 2;
-        sb.append(" {");
-        Map.Entry entry = (Map.Entry) obj;
-        a(sb, i3, "key", entry.getKey());
-        a(sb, i3, "value", entry.getValue());
-        sb.append("\n");
-        b(i, sb);
-        sb.append("}");
-    }
-
-    public static void b(int i, StringBuilder sb) {
-        while (i > 0) {
-            int i2 = 80;
-            if (i <= 80) {
-                i2 = i;
-            }
-            sb.append(a, 0, i2);
-            i -= i2;
-        }
-    }
-
-    public static void c(buf bufVar, StringBuilder sb, int i) {
-        int i2;
-        boolean equals;
-        Method method;
-        Method method2;
-        HashSet hashSet = new HashSet();
-        HashMap hashMap = new HashMap();
-        TreeMap treeMap = new TreeMap();
-        Method[] declaredMethods = bufVar.getClass().getDeclaredMethods();
-        int length = declaredMethods.length;
-        int i3 = 0;
-        while (true) {
-            i2 = 3;
-            if (i3 >= length) {
-                break;
-            }
-            Method method3 = declaredMethods[i3];
-            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith("set")) {
-                    hashSet.add(method3.getName());
-                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
-                    if (method3.getName().startsWith("has")) {
-                        hashMap.put(method3.getName(), method3);
-                    } else if (method3.getName().startsWith("get")) {
-                        treeMap.put(method3.getName(), method3);
-                    }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ovf
+    public final void b(long j, Object obj, Object obj2) {
+        ArrayList arrayList;
+        List list = (List) wwf.g(obj2, j);
+        int size = list.size();
+        List list2 = (List) wwf.g(obj, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof ivf ? new gvf(size) : ((list2 instanceof fwf) && (list2 instanceof tuf)) ? ((tuf) list2).zzg(size) : new ArrayList(size);
+            wwf.i(obj, j, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                wwf.i(obj, j, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof uwf) {
+                uwf uwfVar = (uwf) list2;
+                gvf gvfVar = new gvf(uwfVar.size() + size);
+                gvfVar.addAll(gvfVar.b.size(), uwfVar);
+                wwf.i(obj, j, gvfVar);
+                arrayList = gvfVar;
+            } else if ((list2 instanceof fwf) && (list2 instanceof tuf)) {
+                tuf tufVar = (tuf) list2;
+                if (!((btf) tufVar).a) {
+                    list2 = tufVar.zzg(list2.size() + size);
+                    wwf.i(obj, j, list2);
                 }
             }
-            i3++;
+            list2 = arrayList;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
-            String substring = ((String) entry.getKey()).substring(i2);
-            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
-                a(sb, i, substring.substring(0, substring.length() - 4), buf.c(method2, bufVar, new Object[0]));
-            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
-                a(sb, i, substring.substring(0, substring.length() - 3), buf.c(method, bufVar, new Object[0]));
-            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
-                Method method4 = (Method) entry.getValue();
-                Method method5 = (Method) hashMap.get("has".concat(substring));
-                if (method4 != null) {
-                    Object c = buf.c(method4, bufVar, new Object[0]);
-                    if (method5 != null) {
-                        if (!((Boolean) buf.c(method5, bufVar, new Object[0])).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Boolean) {
-                        if (!((Boolean) c).booleanValue()) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Integer) {
-                        if (((Integer) c).intValue() == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Float) {
-                        if (Float.floatToRawIntBits(((Float) c).floatValue()) == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else if (c instanceof Double) {
-                        if (Double.doubleToRawLongBits(((Double) c).doubleValue()) == 0) {
-                        }
-                        a(sb, i, substring, c);
-                    } else {
-                        if (c instanceof String) {
-                            equals = c.equals("");
-                        } else if (c instanceof dtf) {
-                            equals = c.equals(dtf.c);
-                        } else if (c instanceof psf) {
-                            if (c == ((buf) ((buf) ((psf) c)).h(6, null))) {
-                            }
-                            a(sb, i, substring, c);
-                        } else {
-                            if ((c instanceof Enum) && ((Enum) c).ordinal() == 0) {
-                            }
-                            a(sb, i, substring, c);
-                        }
-                        if (equals) {
-                        }
-                        a(sb, i, substring, c);
-                    }
-                }
-            }
-            i2 = 3;
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
+        if (size2 > 0) {
+            list = list2;
+        }
+        wwf.i(obj, j, list);
     }
 }

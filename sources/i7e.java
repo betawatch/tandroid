@@ -1,22 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class i7e {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            throw new NullPointerException("null key in entry: null=" + obj2);
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                uve.a(th, th2);
+            }
         }
-        if (obj2 != null) {
-            return;
-        }
-        throw new NullPointerException("null value in entry: " + obj + "=null");
-    }
-
-    public static void b(int i, String str) {
-        if (i >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " cannot be negative but was: " + i);
     }
 }

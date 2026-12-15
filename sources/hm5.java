@@ -1,153 +1,121 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public final class hm5 {
-    public final List a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final int k;
-    public final float l;
-    public final int m;
-    public final String n;
-    public final wha o;
+    public boolean a;
+    public float b;
+    public float c;
+    public int d;
+    public StaticLayout e;
+    public Bitmap f;
+    public int g;
+    public int h;
+    public int i;
+    public long j;
+    public float k;
+    public float l;
+    public final /* synthetic */ im5 m;
 
-    public hm5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, wha whaVar) {
-        this.a = list;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.g = i6;
-        this.h = i7;
-        this.i = i8;
-        this.j = i9;
-        this.k = i10;
-        this.l = f;
-        this.m = i11;
-        this.n = str;
-        this.o = whaVar;
+    public hm5(im5 im5Var) {
+        this.m = im5Var;
     }
 
-    public static hm5 a(p68 p68Var, boolean z, wha whaVar) {
-        boolean z2;
-        p40 h;
-        int i;
-        int i2 = 4;
-        try {
-            if (z) {
-                p68Var.O(4);
-            } else {
-                p68Var.O(21);
-            }
-            int A = p68Var.A() & 3;
-            int A2 = p68Var.A();
-            int i3 = p68Var.b;
-            int i4 = 0;
-            int i5 = 0;
-            int i6 = 0;
-            while (true) {
-                z2 = true;
-                if (i5 >= A2) {
-                    break;
-                }
-                p68Var.O(1);
-                int H = p68Var.H();
-                for (int i7 = 0; i7 < H; i7++) {
-                    int H2 = p68Var.H();
-                    i6 += H2 + 4;
-                    p68Var.O(H2);
-                }
-                i5++;
-            }
-            p68Var.N(i3);
-            byte[] bArr = new byte[i6];
-            wha whaVar2 = whaVar;
-            int i8 = -1;
-            int i9 = -1;
-            int i10 = -1;
-            int i11 = -1;
-            int i12 = -1;
-            int i13 = -1;
-            int i14 = -1;
-            int i15 = -1;
-            int i16 = -1;
-            int i17 = -1;
-            float f = 1.0f;
-            String str = null;
-            int i18 = 0;
-            int i19 = 0;
-            while (i18 < A2) {
-                int A3 = p68Var.A() & 63;
-                int H3 = p68Var.H();
-                int i20 = i4;
-                wha whaVar3 = whaVar2;
-                while (i20 < H3) {
-                    boolean z3 = z2;
-                    int H4 = p68Var.H();
-                    int i21 = A;
-                    System.arraycopy(jqd.a, i4, bArr, i19, i2);
-                    int i22 = i19 + 4;
-                    System.arraycopy(p68Var.a, p68Var.b, bArr, i22, H4);
-                    if (A3 == 32 && i20 == 0) {
-                        whaVar3 = jqd.j(i22, i22 + H4, bArr);
-                    } else {
-                        if (A3 == 33 && i20 == 0) {
-                            mq7 i23 = jqd.i(bArr, i22, i22 + H4, whaVar3);
-                            i8 = i23.a + 1;
-                            i9 = i23.g;
-                            int i24 = i23.h;
-                            i11 = i23.c + 8;
-                            i12 = i23.d + 8;
-                            int i25 = i23.k;
-                            i10 = i24;
-                            int i26 = i23.l;
-                            int i27 = i23.m;
-                            float f2 = i23.i;
-                            int i28 = i23.j;
-                            jq7 jq7Var = i23.b;
-                            if (jq7Var != null) {
-                                i = i28;
-                                str = dn2.a(jq7Var.a, jq7Var.c, jq7Var.d, jq7Var.f, jq7Var.b, jq7Var.e);
-                            } else {
-                                i = i28;
-                            }
-                            i17 = i;
-                            f = f2;
-                            i15 = i27;
-                            i14 = i26;
-                            i13 = i25;
-                        } else if (A3 == 39 && i20 == 0 && (h = jqd.h(i22, i22 + H4, bArr)) != null && whaVar3 != null) {
-                            i4 = 0;
-                            i16 = h.a == ((iq7) ((wu5) whaVar3.b).get(0)).b ? 4 : 5;
-                        }
-                        i4 = 0;
-                    }
-                    i19 = i22 + H4;
-                    p68Var.O(H4);
-                    i20++;
-                    z2 = z3;
-                    A = i21;
-                    i2 = 4;
-                }
-                i18++;
-                whaVar2 = whaVar3;
-                i2 = 4;
-            }
-            return new hm5(i6 == 0 ? Collections.EMPTY_LIST : Collections.singletonList(bArr), A + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str, whaVar2);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            throw s68.a("Error parsing".concat(z ? "L-HEVC config" : "HEVC config"), e);
+    public final void a(int i, boolean z) {
+        ArrayList arrayList;
+        im5 im5Var = this.m;
+        ArrayList arrayList2 = im5Var.g;
+        HashMap hashMap = im5Var.c;
+        RectF rectF = im5Var.d;
+        oed oedVar = Utilities.c;
+        this.j = Math.abs(oedVar.nextLong() % 2250) + 2250;
+        this.k = (Math.abs(oedVar.nextFloat()) * 0.45f) + 0.6f;
+        String str = rpd.a[Math.abs(((int) oedVar.nextLong()) % 49)];
+        if (str.length() > 7) {
+            this.k *= 0.6f;
+        } else if (str.length() > 5) {
+            this.k *= 0.75f;
         }
+        StaticLayout staticLayout = new StaticLayout(str, im5Var.a, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = staticLayout;
+        if (staticLayout.getLineCount() <= 0) {
+            this.i = 0;
+            this.h = 0;
+            this.g = 0;
+        } else {
+            this.g = (int) this.e.getLineLeft(0);
+            this.h = (int) this.e.getLineWidth(0);
+            this.i = this.e.getHeight();
+        }
+        Bitmap bitmap = (Bitmap) hashMap.get(str);
+        this.f = bitmap;
+        if (bitmap == null) {
+            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.f);
+            canvas.translate(-this.g, 0.0f);
+            this.e.draw(canvas);
+            hashMap.put(str, this.f);
+        }
+        float f = this.h / 4.0f;
+        float f2 = rectF.left + f;
+        float f3 = rectF.right - f;
+        if (i % 2 == 0) {
+            f3 = rectF.centerX() - (this.h / 2.0f);
+        } else {
+            f2 = rectF.centerX() + (this.h / 2.0f);
+        }
+        float f4 = f3 - f2;
+        float abs = Math.abs(((int) oedVar.nextLong()) % f4) + f2;
+        float abs2 = Math.abs(((int) oedVar.nextLong()) % rectF.height()) + rectF.top;
+        int i2 = 0;
+        float f5 = 0.0f;
+        while (i2 < 10) {
+            oed oedVar2 = Utilities.c;
+            float abs3 = Math.abs(((int) oedVar2.nextLong()) % f4) + f2;
+            float abs4 = Math.abs(((int) oedVar2.nextLong()) % rectF.height()) + rectF.top;
+            float f6 = 2.1474836E9f;
+            int i3 = 0;
+            while (i3 < arrayList2.size()) {
+                hm5 hm5Var = (hm5) arrayList2.get(i3);
+                if (hm5Var.a) {
+                    arrayList = arrayList2;
+                    float min = Math.min(Math.abs(((((this.k / im5Var.b) * hm5Var.h) * 1.1f) + hm5Var.b) - abs3), Math.abs(hm5Var.b - abs3));
+                    float f7 = hm5Var.c - abs4;
+                    float f8 = (f7 * f7) + (min * min);
+                    if (f8 < f6) {
+                        f6 = f8;
+                    }
+                } else {
+                    arrayList = arrayList2;
+                }
+                i3++;
+                arrayList2 = arrayList;
+            }
+            ArrayList arrayList3 = arrayList2;
+            if (f6 > f5) {
+                abs2 = abs4;
+                f5 = f6;
+                abs = abs3;
+            }
+            i2++;
+            arrayList2 = arrayList3;
+        }
+        this.b = abs;
+        this.c = abs2;
+        rectF.centerX();
+        rectF.centerY();
+        oed oedVar3 = Utilities.c;
+        this.d = (int) (((oedVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
+        this.l = z ? Math.abs((oedVar3.nextFloat() % 1.0f) * 0.9f) : 0.0f;
+        this.a = true;
     }
 }

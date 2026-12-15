@@ -1,17 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class uxc {
-    public final ArrayList a = new ArrayList();
-    public long b;
-    public float c;
+    public String a;
+    public boolean b;
+    public boolean c;
     public float d;
-    public String e;
-    public String f;
-    public int g;
-    public boolean h;
-    public String i;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public boolean m;
+    public float n;
+    public float o;
+    public int p;
+    public boolean q;
 }

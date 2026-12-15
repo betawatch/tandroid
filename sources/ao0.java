@@ -14,9 +14,9 @@ import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ao0 implements hy7, vd, pmc, nva, ova, u01, lwa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, aj9, cua, nf9, wsc, wm0, bk, vt5 {
+public final /* synthetic */ class ao0 implements ky7, vd, wmc, qva, rva, u01, owa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, dj9, fua, qf9, etc, wm0, bk, xt5 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ ao0(ge1 ge1Var, int i, q41 q41Var) {
@@ -43,12 +43,12 @@ public final /* synthetic */ class ao0 implements hy7, vd, pmc, nva, ova, u01, l
         }
     }
 
-    @Override // wsc
+    @Override // etc
     public final void a(View view, RectF rectF) {
         view.invalidate();
     }
 
-    @Override // ova
+    @Override // rva
     public final void b(Object obj, float f) {
         fy0 fy0Var = (fy0) obj;
         fy0Var.c = f;
@@ -58,19 +58,19 @@ public final /* synthetic */ class ao0 implements hy7, vd, pmc, nva, ova, u01, l
         fy0Var.H();
     }
 
-    @Override // hy7
+    @Override // ky7
     public final String c(int i) {
         return String.format("%02d", Integer.valueOf(i * 5));
     }
 
-    @Override // aj9
+    @Override // dj9
     public final void call() {
         throw null;
     }
 
-    @Override // cua
+    @Override // fua
     public final float d(RecyclerView recyclerView) {
-        return eua.j(recyclerView);
+        return hua.j(recyclerView);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
@@ -78,39 +78,39 @@ public final /* synthetic */ class ao0 implements hy7, vd, pmc, nva, ova, u01, l
         CallSessionFileRotatingLogSink.lambda$dispose$0(j);
     }
 
-    @Override // nva
+    @Override // qva
     public final float get(Object obj) {
         return ((fy0) obj).c;
     }
 
-    @Override // cua
+    @Override // fua
     public final RecyclerView h(View view) {
         return ((pk1) view).a;
     }
 
-    @Override // pmc
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+    @Override // wmc
+    public final Boolean i(gic gicVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
-    @Override // lwa
+    @Override // owa
     public final void k(int i) {
         if (i == 0) {
-            doa.z(3);
+            goa.z(3);
             return;
         }
         if (i == 1) {
-            doa.z(0);
+            goa.z(0);
         } else if (i == 2) {
-            doa.z(1);
+            goa.z(1);
         } else if (i == 3) {
-            doa.z(2);
+            goa.z(2);
         }
     }
 
     @Override // wm0
-    public final int m(rxb rxbVar, boolean z) {
+    public final int m(yxb yxbVar, boolean z) {
         return TLObject.FLAG_31;
     }
 
@@ -143,19 +143,19 @@ public final /* synthetic */ class ao0 implements hy7, vd, pmc, nva, ova, u01, l
         CallAudioDevice.lambda$createJavaModule$0(audioSamples);
     }
 
-    @Override // cua
+    @Override // fua
     public final /* synthetic */ void r(RecyclerView recyclerView) {
-        ms9.d(recyclerView);
+        ps9.d(recyclerView);
     }
 
-    @Override // vt5
+    @Override // xt5
     public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof ab9) {
-            ab9 ab9Var = (ab9) t;
-            ab9Var.L(0);
-            ab9Var.stop();
-            ab9Var.P(false, 0.0f);
+        if (t instanceof db9) {
+            db9 db9Var = (db9) t;
+            db9Var.L(0);
+            db9Var.stop();
+            db9Var.P(false, 0.0f);
         }
     }
 
@@ -171,15 +171,15 @@ public final /* synthetic */ class ao0 implements hy7, vd, pmc, nva, ova, u01, l
     public final void cancel() {
     }
 
-    @Override // lwa
+    @Override // owa
     public final void p() {
     }
 
-    @Override // vt5
+    @Override // xt5
     public final void q(ImageReceiver imageReceiver) {
     }
 
-    @Override // vt5
+    @Override // xt5
     public final void x(int i, Drawable drawable) {
     }
 }

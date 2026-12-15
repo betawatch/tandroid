@@ -30,7 +30,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ip1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,16 +38,16 @@ public final /* synthetic */ class ip1 implements Runnable {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ ip1(jmc jmcVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+    public /* synthetic */ ip1(qmc qmcVar, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
         this.a = (byte) 25;
-        this.b = jmcVar;
+        this.b = qmcVar;
         this.d = updates;
         this.c = tL_error;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:198:0x0462, code lost:
     
-        if (klc.z(r1.getMessagesController().X1(java.lang.Long.valueOf(r8))) != false) goto L176;
+        if (rlc.z(r1.getMessagesController().X1(java.lang.Long.valueOf(r8))) != false) goto L176;
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:172:0x03eb  */
@@ -72,7 +72,7 @@ public final /* synthetic */ class ip1 implements Runnable {
         int i2;
         int i3;
         int i4;
-        ro6 ro6Var;
+        to6 to6Var;
         ArrayList arrayList4;
         int size;
         int i5;
@@ -91,15 +91,15 @@ public final /* synthetic */ class ip1 implements Runnable {
                 return;
             case 1:
                 gw1 gw1Var = (gw1) this.b;
-                wl7 wl7Var = (wl7) this.c;
+                zl7 zl7Var = (zl7) this.c;
                 CountDownLatch countDownLatch = (CountDownLatch) this.d;
-                gw1Var.f = wl7Var.i0(gw1Var.h.user_id);
+                gw1Var.f = zl7Var.i0(gw1Var.h.user_id);
                 countDownLatch.countDown();
                 return;
             case 2:
                 ju1 ju1Var = (ju1) this.b;
                 TLObject tLObject = (TLObject) this.c;
-                xa7 xa7Var = (xa7) this.d;
+                ab7 ab7Var = (ab7) this.d;
                 ku1 ku1Var = ju1Var.c;
                 if (tLObject instanceof TLRPC.TL_photos_photo) {
                     TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
@@ -108,17 +108,17 @@ public final /* synthetic */ class ip1 implements Runnable {
                     pu1Var.R.getMessagesController().k4(tL_photos_photo.users, false);
                     TLRPC.User X1 = gw1Var2.getMessagesController().X1(Long.valueOf(gw1Var2.getUserConfig().n));
                     if ((tL_photos_photo.photo instanceof TLRPC.TL_photo) && X1 != null) {
-                        gi8.a(xa7Var.k.action.photo, X1, false);
+                        ji8.a(ab7Var.k.action.photo, X1, false);
                         gw1Var2.getUserConfig().v(X1);
                         gw1Var2.getUserConfig().u(true);
                         z = false;
-                        m41.b0(gw1Var2).V(Collections.singletonList(X1), bm.V2(fi6.M0(2131754204, null)), bm.Q2(fi6.M0(2131754205, null), -1, 0, new hp1(ju1Var, (byte) 8), null), null).j();
-                        xa7Var.q = z;
+                        m41.b0(gw1Var2).V(Collections.singletonList(X1), bm.V2(hi6.M0(2131754204, null)), bm.Q2(hi6.M0(2131754205, null), -1, 0, new hp1(ju1Var, (byte) 8), null), null).j();
+                        ab7Var.q = z;
                         return;
                     }
                 }
                 z = false;
-                xa7Var.q = z;
+                ab7Var.q = z;
                 return;
             case 3:
                 qv1 qv1Var = (qv1) this.b;
@@ -132,7 +132,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                     gw1Var3.getParentActivity().requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 4);
                     return;
                 }
-                xa7 messageObject = yd2Var == null ? null : yd2Var.getMessageObject();
+                ab7 messageObject = yd2Var == null ? null : yd2Var.getMessageObject();
                 if (messageObject == null || messageObject.k == null) {
                     return;
                 }
@@ -140,7 +140,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                 tL_message.out = messageObject.Q3();
                 tL_message.id = messageObject.f1();
                 tL_message.realId = messageObject.M1();
-                tL_message.dialog_id = xa7.B0(messageObject.k);
+                tL_message.dialog_id = ab7.B0(messageObject.k);
                 TLRPC.Message message = messageObject.k;
                 tL_message.peer_id = message.peer_id;
                 tL_message.from_id = message.from_id;
@@ -157,7 +157,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                 }
                 ArrayList arrayList5 = new ArrayList();
                 i = ((e) gw1Var3).currentAccount;
-                arrayList5.add(new xa7(i, tL_message, false, true));
+                arrayList5.add(new ab7(i, tL_message, false, true));
                 MediaController.d0(gw1Var3.getParentActivity(), gw1Var3.getAccountInstance(), arrayList5, new dv1(qv1Var, document, (byte) 0));
                 return;
             case 4:
@@ -188,26 +188,26 @@ public final /* synthetic */ class ip1 implements Runnable {
                     return;
                 } else {
                     chatActivityEnterView.n1();
-                    bm.g3(new uw1(chatActivityEnterView, b), 420L);
+                    bm.g3(new vw1(chatActivityEnterView, b), 420L);
                     return;
                 }
             case 7:
                 ry1 ry1Var = (ry1) this.b;
-                jva jvaVar = (jva) this.c;
-                wga wgaVar = (wga) this.d;
-                jvaVar.getViewTreeObserver().removeOnDrawListener(ry1Var);
-                wgaVar.a.setHideAvatar(true);
+                mva mvaVar = (mva) this.c;
+                zga zgaVar = (zga) this.d;
+                mvaVar.getViewTreeObserver().removeOnDrawListener(ry1Var);
+                zgaVar.a.setHideAvatar(true);
                 return;
             case 8:
-                nxc nxcVar = (nxc) this.b;
+                vxc vxcVar = (vxc) this.b;
                 FrameLayout frameLayout = (FrameLayout) this.c;
                 lz1 lz1Var = (lz1) this.d;
                 RectF rectF = new RectF();
-                rectF.set(nxcVar.Q1);
+                rectF.set(vxcVar.Q1);
                 if (rectF.isEmpty()) {
                     return;
                 }
-                nxcVar.getLocationInWindow(new int[2]);
+                vxcVar.getLocationInWindow(new int[2]);
                 frameLayout.getLocationInWindow(new int[2]);
                 int round = Math.round((rectF.left + r4[0]) - r5[0]);
                 int round2 = Math.round((rectF.top + r4[1]) - r5[1]);
@@ -236,9 +236,9 @@ public final /* synthetic */ class ip1 implements Runnable {
                         if (read <= 0) {
                             openInputStream.close();
                             fileOutputStream.close();
-                            qu6 qu6Var = new qu6(-1, file.getAbsolutePath(), 0, false, 0, 0);
+                            tu6 tu6Var = new tu6(-1, file.getAbsolutePath(), 0, false, 0, 0);
                             ArrayList arrayList6 = new ArrayList();
-                            arrayList6.add(qu6Var);
+                            arrayList6.add(tu6Var);
                             bm.f3(new ip1(d02Var, arrayList6, file, (byte) 10));
                             return;
                         }
@@ -263,21 +263,21 @@ public final /* synthetic */ class ip1 implements Runnable {
                 if (b32Var2 != null) {
                     b32Var2.a();
                 }
-                ov7.e().k(ov7.m1, 512);
+                rv7.e().k(rv7.m1, 512);
                 return;
             case 12:
                 String str6 = (String) this.b;
                 String[] strArr = (String[]) this.c;
-                jmc jmcVar = (jmc) this.d;
+                qmc qmcVar = (qmc) this.d;
                 if (TextUtils.equals(str6, strArr[0])) {
-                    b66 a = b66.a(str6, bm.M(26.0f), false);
+                    d66 a = d66.a(str6, bm.M(26.0f), false);
                     if (a == null) {
-                        a = b66.a(fi6.M0(2131753992, null), bm.M(26.0f), false);
+                        a = d66.a(hi6.M0(2131753992, null), bm.M(26.0f), false);
                         z2 = true;
                     } else {
                         z2 = false;
                     }
-                    bm.f3(new mg7((Object) jmcVar, (Object) (a != null ? a.a : null), z2, (byte) 12));
+                    bm.f3(new pg7((Object) qmcVar, (Object) (a != null ? a.a : null), z2, (byte) 12));
                     return;
                 }
                 return;
@@ -287,7 +287,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                 TLObject tLObject2 = (TLObject) this.d;
                 if (tL_error == null) {
                     fb2Var.y0.invitesCount = ((TLRPC.TL_messages_exportedChatInvites) tLObject2).count;
-                    fb2Var.getMessagesStorage().z1(fb2Var.y0.invitesCount, fb2Var.w0);
+                    fb2Var.getMessagesStorage().A1(fb2Var.y0.invitesCount, fb2Var.w0);
                     fb2Var.v0(false, false);
                     return;
                 }
@@ -303,7 +303,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                     bm.f3(new ip1(oc2Var, new ArrayList(), new ArrayList(), b2));
                     return;
                 }
-                String S0 = fi6.D0().S0(lowerCase, true, false);
+                String S0 = hi6.D0().S0(lowerCase, true, false);
                 if (lowerCase.equals(S0) || S0.length() == 0) {
                     S0 = null;
                 }
@@ -319,7 +319,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                 while (i12 < arrayList7.size()) {
                     TLRPC.Chat chat2 = (TLRPC.Chat) arrayList7.get(i12);
                     String lowerCase2 = chat2.title.toLowerCase();
-                    String S02 = fi6.D0().S0(lowerCase2, true, false);
+                    String S02 = hi6.D0().S0(lowerCase2, true, false);
                     if (lowerCase2.equals(S02)) {
                         S02 = str4;
                     }
@@ -329,7 +329,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                     while (true) {
                         if (i13 < i11) {
                             String str9 = strArr2[i13];
-                            if (lowerCase2.startsWith(str9) || ms9.s(str3, str9, lowerCase2) || (S02 != null && (S02.startsWith(str9) || ms9.s(str3, str9, S02)))) {
+                            if (lowerCase2.startsWith(str9) || ps9.s(str3, str9, lowerCase2) || (S02 != null && (S02.startsWith(str9) || ps9.s(str3, str9, S02)))) {
                                 arrayList = arrayList7;
                                 str = str3;
                                 c = 1;
@@ -398,7 +398,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                 boolean z4 = false;
                 for (int i16 = 0; i16 < arrayList12.size(); i16++) {
                     if (cd2Var.A.remove(arrayList12.get(i16))) {
-                        cd2Var.d((bh9) arrayList12.get(i16));
+                        cd2Var.d((eh9) arrayList12.get(i16));
                         z4 = true;
                     }
                 }
@@ -410,10 +410,10 @@ public final /* synthetic */ class ip1 implements Runnable {
             case 17:
                 cd2 cd2Var2 = (cd2) this.b;
                 View view = (View) this.c;
-                bh9 bh9Var = (bh9) this.d;
+                eh9 eh9Var = (eh9) this.d;
                 view.setVisibility(0);
-                if (cd2Var2.A.remove(bh9Var)) {
-                    cd2Var2.d(bh9Var);
+                if (cd2Var2.A.remove(eh9Var)) {
+                    cd2Var2.d(eh9Var);
                     cd2Var2.G();
                 }
                 cd2Var2.K.remove(view);
@@ -421,28 +421,28 @@ public final /* synthetic */ class ip1 implements Runnable {
             case 18:
                 tg2 tg2Var = (tg2) this.b;
                 TLObject tLObject3 = (TLObject) this.c;
-                uxb uxbVar = (uxb) this.d;
+                byb bybVar = (byb) this.d;
                 HashMap hashMap = tg2Var.s;
                 if (!(tLObject3 instanceof TLRPC.TL_wallPaper)) {
-                    uxbVar.f = true;
+                    bybVar.f = true;
                     return;
                 }
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject3;
-                String s = uf4.s(null, wallPaper.document);
+                String s = wf4.s(null, wallPaper.document);
                 if (hashMap.containsKey(s)) {
                     return;
                 }
-                hashMap.put(s, uxbVar);
-                uf4.H(uxbVar.F).Z(wallPaper.document, wallPaper, 1, 1);
+                hashMap.put(s, bybVar);
+                wf4.H(bybVar.F).Z(wallPaper.document, wallPaper, 1, 1);
                 return;
             case 19:
                 ji2 ji2Var = (ji2) this.b;
                 ArrayList arrayList13 = (ArrayList) this.c;
                 ArrayList arrayList14 = (ArrayList) this.d;
-                ro6 ro6Var2 = ji2Var.L;
-                ro6 ro6Var3 = ji2Var.M;
+                to6 to6Var2 = ji2Var.L;
+                to6 to6Var3 = ji2Var.M;
                 int i17 = ji2Var.e1;
-                ro6 ro6Var4 = ji2Var.K;
+                to6 to6Var4 = ji2Var.K;
                 int i18 = ji2Var.O;
                 ArrayList arrayList15 = ji2Var.F;
                 int i19 = 0;
@@ -470,7 +470,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                             ?? r10 = z3;
                             while (true) {
                                 if (r10 < tL_channels_channelParticipants.participants.size()) {
-                                    if (xa7.C1(tL_channels_channelParticipants.participants.get(r10).peer) == e) {
+                                    if (ab7.C1(tL_channels_channelParticipants.participants.get(r10).peer) == e) {
                                         tL_channels_channelParticipants.participants.remove((int) r10);
                                     } else {
                                         r10++;
@@ -483,10 +483,10 @@ public final /* synthetic */ class ip1 implements Runnable {
                             TLRPC.ChannelParticipantsFilter channelParticipantsFilter = tL_channels_getParticipants.filter;
                             if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsContacts) {
                                 arrayList4 = ji2Var.H;
-                                ro6Var = ro6Var3;
+                                to6Var = to6Var3;
                             } else if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsBots) {
                                 arrayList4 = ji2Var.G;
-                                ro6Var = ro6Var2;
+                                to6Var = to6Var2;
                             }
                             arrayList4.clear();
                             arrayList4.addAll(tL_channels_channelParticipants.participants);
@@ -501,7 +501,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                                     if (channelParticipant.user_id == j) {
                                         arrayList4.remove(channelParticipant);
                                     } else {
-                                        ro6Var.k(xa7.C1(channelParticipant.peer), channelParticipant);
+                                        to6Var.k(ab7.C1(channelParticipant.peer), channelParticipant);
                                     }
                                     i5++;
                                     arrayList14 = arrayList3;
@@ -514,8 +514,8 @@ public final /* synthetic */ class ip1 implements Runnable {
                                         while (i21 < size3) {
                                             TLObject tLObject4 = (TLObject) arrayList15.get(i21);
                                             if (tLObject4 instanceof TLRPC.ChannelParticipant) {
-                                                long C1 = xa7.C1(((TLRPC.ChannelParticipant) tLObject4).peer);
-                                                if (ro6Var3.f(C1) == null && ro6Var2.f(C1) == null) {
+                                                long C1 = ab7.C1(((TLRPC.ChannelParticipant) tLObject4).peer);
+                                                if (to6Var3.f(C1) == null && to6Var2.f(C1) == null) {
                                                     i6 = i3;
                                                     if (i6 == i4) {
                                                         if (C1 > 0) {
@@ -526,7 +526,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                                                     i6 = i3;
                                                 }
                                                 arrayList15.remove(i21);
-                                                ro6Var4.l(C1);
+                                                to6Var4.l(C1);
                                                 i21--;
                                                 size3--;
                                             } else {
@@ -552,16 +552,16 @@ public final /* synthetic */ class ip1 implements Runnable {
                                         try {
                                             Collections.sort(arrayList15, new wa((byte) 26));
                                         } catch (Exception e2) {
-                                            zf4.g(e2, true);
+                                            bg4.g(e2, true);
                                         }
                                     }
                                     i19 = size2;
                                 }
                             }
                         } else {
-                            ro6Var4.b();
+                            to6Var4.b();
                         }
-                        ro6Var = ro6Var4;
+                        to6Var = to6Var4;
                         arrayList4 = arrayList15;
                         arrayList4.clear();
                         arrayList4.addAll(tL_channels_channelParticipants.participants);
@@ -590,9 +590,9 @@ public final /* synthetic */ class ip1 implements Runnable {
                     ji2Var.D0(fi2Var != null ? fi2Var.d.d1 : 0);
                     ji2Var.Q = false;
                     ji2Var.R = true;
-                    fva fvaVar = ji2Var.f;
-                    if (fvaVar != null) {
-                        fvaVar.setVisibility((i18 != 0 || i19 > 5) ? 0 : 8);
+                    iva ivaVar = ji2Var.f;
+                    if (ivaVar != null) {
+                        ivaVar.setVisibility((i18 != 0 || i19 > 5) ? 0 : 8);
                     }
                 }
                 ji2Var.G0();
@@ -602,16 +602,16 @@ public final /* synthetic */ class ip1 implements Runnable {
                     cvVar.X1 = ji2Var.B1;
                     cvVar.Y1 = false;
                     fi2Var2.f();
-                    tcb tcbVar = ji2Var.b;
-                    if (tcbVar != null && ji2Var.a.d.d1 == 0 && ji2Var.R) {
-                        tcbVar.e(false, true);
+                    wcb wcbVar = ji2Var.b;
+                    if (wcbVar != null && ji2Var.a.d.d1 == 0 && ji2Var.R) {
+                        wcbVar.e(false, true);
                     }
                 }
                 ji2Var.resumeDelayedFragmentAnimation();
                 return;
             case 20:
                 li2 li2Var = (li2) this.b;
-                z0d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), (TL_wallet.walletTransaction) this.c, null, null, null, (ki2) this.d, li2Var.getResourcesProvider());
+                i1d.M0(li2Var.getContext(), li2Var.getCurrentAccount(), (TL_wallet.walletTransaction) this.c, null, null, null, (ki2) this.d, li2Var.getResourcesProvider());
                 return;
             case 21:
                 ni2 ni2Var = (ni2) this.b;
@@ -622,29 +622,29 @@ public final /* synthetic */ class ip1 implements Runnable {
                 tL_connectedBot.recipients = tL_businessBotRecipients;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    m41.b0(S).Q(R.raw.contact_check, 36, fi6.a0(null, null, 2131752759, klc.r(ni2Var.P1))).j();
+                    m41.b0(S).Q(R.raw.contact_check, 36, hi6.a0(null, null, 2131752759, rlc.r(ni2Var.P1))).j();
                     return;
                 }
                 return;
             case 22:
                 SpannableString spannableString = (SpannableString) this.b;
-                vt4 vt4Var = (vt4) this.c;
+                xt4 xt4Var = (xt4) this.c;
                 ch2 ch2Var = (ch2) this.d;
-                xm2.a(spannableString, 0, spannableString.length(), (w86) vt4Var.b);
+                xm2.a(spannableString, 0, spannableString.length(), (y86) xt4Var.b);
                 ch2Var.run();
                 return;
             case 23:
                 SpannableString spannableString2 = (SpannableString) this.b;
-                vt4 vt4Var2 = (vt4) this.c;
+                xt4 xt4Var2 = (xt4) this.c;
                 kr2 kr2Var = (kr2) this.d;
-                xm2.a(spannableString2, 0, spannableString2.length(), (w86) vt4Var2.b);
+                xm2.a(spannableString2, 0, spannableString2.length(), (y86) xt4Var2.b);
                 kr2Var.a(spannableString2);
                 return;
             case 24:
-                gmc.X(((a47) this.c).l, new kc2((s37) this.b, (kv2) this.d, (byte) 24));
+                nmc.X(((d47) this.c).l, new kc2((v37) this.b, (kv2) this.d, (byte) 24));
                 return;
             case 25:
-                ((jmc) this.b).a((TLRPC.Updates) this.d, (TLRPC.TL_error) this.c);
+                ((qmc) this.b).a((TLRPC.Updates) this.d, (TLRPC.TL_error) this.c);
                 return;
             case 26:
                 by2 by2Var = (by2) this.b;
@@ -771,10 +771,10 @@ public final /* synthetic */ class ip1 implements Runnable {
                             arrayList20.add(tL_user);
                         }
                     }
-                    by2Var3.getMessagesStorage().p2(arrayList20, true);
+                    by2Var3.getMessagesStorage().q2(arrayList20, true);
                 }
-                ov7 notificationCenter = by2Var3.getNotificationCenter();
-                int i27 = ij7.w5;
+                rv7 notificationCenter = by2Var3.getNotificationCenter();
+                int i27 = lj7.w5;
                 notificationCenter.k(2, 4);
                 return;
             default:
@@ -784,7 +784,7 @@ public final /* synthetic */ class ip1 implements Runnable {
                 o13 o13Var = (o13) ne1Var.f;
                 o13Var.getClass();
                 try {
-                    ((tl4) o13Var.d.d).H(str11, str12);
+                    ((vl4) o13Var.d.d).H(str11, str12);
                     return;
                 } catch (IllegalArgumentException e3) {
                     Context context = o13Var.a;

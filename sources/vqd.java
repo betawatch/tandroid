@@ -1,134 +1,122 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
+import android.os.Looper;
+import android.util.Log;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vqd implements et2, rne, sv3 {
-    public final /* synthetic */ byte a;
+public abstract class vqd {
+    public static ClassLoader a;
+    public static Thread b;
+    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
+    public static long d = 1;
 
-    public /* synthetic */ vqd(byte b) {
-        this.a = b;
-    }
-
-    public static boolean b(int i, byte[] bArr) {
-        int i2;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= i) {
-                break;
-            }
-            if (bArr[i3] >= 0) {
-                i3++;
-            } else {
-                while (i3 < i) {
-                    int i4 = i3 + 1;
-                    i2 = bArr[i3];
-                    if (i2 < 0) {
-                        if (i2 >= -32) {
-                            if (i2 >= -16) {
-                                if (i4 < i - 2) {
-                                    int i5 = i3 + 2;
-                                    int i6 = bArr[i4];
-                                    if (i6 <= -65) {
-                                        if ((((i6 + ov7.w1) + (i2 << 28)) >> 30) == 0) {
-                                            int i7 = i3 + 3;
-                                            if (bArr[i5] <= 65471) {
-                                                i3 += 4;
-                                                if (bArr[i7] > 65471) {
-                                                }
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
+    
+        if (r2 == null) goto L54;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static synchronized ClassLoader a() {
+        ClassLoader classLoader;
+        SecurityException e;
+        Thread thread;
+        ThreadGroup threadGroup;
+        synchronized (vqd.class) {
+            classLoader = a;
+            if (classLoader == null) {
+                Thread thread2 = b;
+                ClassLoader classLoader2 = null;
+                if (thread2 == null) {
+                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
+                    if (threadGroup2 == null) {
+                        thread2 = null;
+                    } else {
+                        synchronized (Void.class) {
+                            try {
+                                try {
+                                    int activeGroupCount = threadGroup2.activeGroupCount();
+                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
+                                    threadGroup2.enumerate(threadGroupArr);
+                                    int i = 0;
+                                    int i2 = 0;
+                                    while (true) {
+                                        if (i2 >= activeGroupCount) {
+                                            threadGroup = null;
+                                            break;
+                                        }
+                                        threadGroup = threadGroupArr[i2];
+                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
+                                            break;
+                                        }
+                                        i2++;
+                                    }
+                                    if (threadGroup == null) {
+                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
+                                    }
+                                    int activeCount = threadGroup.activeCount();
+                                    Thread[] threadArr = new Thread[activeCount];
+                                    threadGroup.enumerate(threadArr);
+                                    while (true) {
+                                        if (i >= activeCount) {
+                                            thread = null;
+                                            break;
+                                        }
+                                        thread = threadArr[i];
+                                        if ("GmsDynamite".equals(thread.getName())) {
+                                            break;
+                                        }
+                                        i++;
+                                    }
+                                    if (thread == null) {
+                                        try {
+                                            gkd gkdVar = new gkd(threadGroup, "GmsDynamite");
+                                            try {
+                                                gkdVar.setContextClassLoader(null);
+                                                gkdVar.start();
+                                                thread = gkdVar;
+                                            } catch (SecurityException e2) {
+                                                e = e2;
+                                                thread = gkdVar;
+                                                String message = e.getMessage();
+                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
+                                                sb.append("Failed to enumerate thread/threadgroup ");
+                                                sb.append(message);
+                                                Log.w("DynamiteLoaderV2CL", sb.toString());
+                                                thread2 = thread;
+                                                b = thread2;
                                             }
+                                        } catch (SecurityException e3) {
+                                            e = e3;
                                         }
                                     }
-                                    i2 = -1;
-                                    break;
+                                } catch (SecurityException e4) {
+                                    e = e4;
+                                    thread = null;
                                 }
-                                i2 = owf.a(bArr, i4, i);
-                                break;
+                            } finally {
                             }
-                            if (i4 < i - 1) {
-                                int i8 = i3 + 2;
-                                char c = bArr[i4];
-                                if (c <= 65471 && ((i2 != -32 || c >= 65440) && (i2 != -19 || c < 65440))) {
-                                    i3 += 3;
-                                    if (bArr[i8] > 65471) {
-                                    }
-                                }
-                                i2 = -1;
-                                break;
-                            }
-                            i2 = owf.a(bArr, i4, i);
-                            break;
                         }
-                        if (i4 < i) {
-                            if (i2 >= -62) {
-                                i3 += 2;
-                                if (bArr[i4] > 65471) {
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        }
-                        break;
+                        thread2 = thread;
                     }
-                    i3 = i4;
+                    b = thread2;
                 }
+                synchronized (thread2) {
+                    try {
+                        classLoader2 = b.getContextClassLoader();
+                    } catch (SecurityException e5) {
+                        String message2 = e5.getMessage();
+                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
+                        sb2.append("Failed to get thread context classloader ");
+                        sb2.append(message2);
+                        Log.w("DynamiteLoaderV2CL", sb2.toString());
+                    }
+                }
+                classLoader = classLoader2;
+                a = classLoader;
             }
         }
-        i2 = 0;
-        return i2 == 0;
-    }
-
-    @Override // et2
-    public final Object H(mo2 mo2Var) {
-        switch (this.a) {
-            case 0:
-                return new ym7();
-            default:
-                zk2 zk2Var = new zk2();
-                pw pwVar = new pw((byte) 15);
-                ReferenceQueue referenceQueue = zk2Var.a;
-                Set set = zk2Var.b;
-                set.add(new q2e(zk2Var, referenceQueue, set, pwVar));
-                Thread thread = new Thread(new b1e(referenceQueue, set, (byte) 16), "MlKitCleaner");
-                thread.setDaemon(true);
-                thread.start();
-                return zk2Var;
-        }
-    }
-
-    @Override // sv3
-    public final ae0 a(Context context, String str, rv3 rv3Var) {
-        ae0 ae0Var = new ae0();
-        ae0Var.a = rv3Var.b(context, str);
-        int i = 1;
-        int a = rv3Var.a(context, str, true);
-        ae0Var.b = a;
-        int i2 = ae0Var.a;
-        if (i2 == 0) {
-            i2 = 0;
-            if (a == 0) {
-                i = 0;
-                ae0Var.c = i;
-                return ae0Var;
-            }
-        }
-        if (a < i2) {
-            i = -1;
-        }
-        ae0Var.c = i;
-        return ae0Var;
-    }
-
-    @Override // rne
-    public final bqe zzb(Class cls) {
-        throw new IllegalStateException("This should never be called.");
-    }
-
-    @Override // rne
-    public final boolean zzc(Class cls) {
-        return false;
+        return classLoader;
     }
 }

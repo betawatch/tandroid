@@ -3,7 +3,7 @@
 import java.util.Collections;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ps2 {
     public String a = null;
@@ -21,16 +21,16 @@ public final class ps2 {
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(j99.a(cls));
+        hashSet.add(m99.a(cls));
         for (Class cls2 : clsArr) {
-            b7f.a(cls2, "Null interface");
-            this.b.add(j99.a(cls2));
+            l7f.a(cls2, "Null interface");
+            this.b.add(m99.a(cls2));
         }
     }
 
     public final void a(lh3 lh3Var) {
         if (this.b.contains(lh3Var.a)) {
-            ei6.j("Components are not allowed to depend on interfaces they themselves provide.");
+            gi6.j("Components are not allowed to depend on interfaces they themselves provide.");
         } else {
             this.c.add(lh3Var);
         }
@@ -38,7 +38,7 @@ public final class ps2 {
 
     public final qs2 b() {
         if (!(this.f != null)) {
-            irb.b("Missing required property: factory.");
+            prb.b("Missing required property: factory.");
             return null;
         }
         return new qs2(this.a, new HashSet(this.b), new HashSet(this.c), this.d, this.e ? 1 : 0, this.f, this.g);
@@ -49,21 +49,21 @@ public final class ps2 {
         if (this.d == 0) {
             this.d = i;
         } else {
-            irb.b("Instantiation type has already been set.");
+            prb.b("Instantiation type has already been set.");
         }
     }
 
-    public ps2(j99 j99Var, j99... j99VarArr) {
+    public ps2(m99 m99Var, m99... m99VarArr) {
         HashSet hashSet = new HashSet();
         this.b = hashSet;
         this.c = new HashSet();
         this.d = (byte) 0;
         this.e = false;
         this.g = new HashSet();
-        hashSet.add(j99Var);
-        for (j99 j99Var2 : j99VarArr) {
-            b7f.a(j99Var2, "Null interface");
+        hashSet.add(m99Var);
+        for (m99 m99Var2 : m99VarArr) {
+            l7f.a(m99Var2, "Null interface");
         }
-        Collections.addAll(this.b, j99VarArr);
+        Collections.addAll(this.b, m99VarArr);
     }
 }

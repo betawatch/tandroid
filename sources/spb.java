@@ -1,26 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.view.MenuItem;
+import java.lang.reflect.Method;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class spb extends rz2 implements ow4 {
-    private final int arity;
+public final class spb implements MenuItem.OnMenuItemClickListener {
+    public static final Class[] d = {MenuItem.class};
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public Object c;
 
-    public spb(int i, qz2 qz2Var) {
-        super(qz2Var);
-        this.arity = i;
+    public spb(s87 s87Var, MenuItem.OnMenuItemClickListener onMenuItemClickListener) {
+        this.c = s87Var;
+        this.b = onMenuItemClickListener;
     }
 
-    @Override // ow4
-    public int getArity() {
-        return this.arity;
-    }
-
-    @Override // yg0
-    public String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
+    @Override // android.view.MenuItem.OnMenuItemClickListener
+    public final boolean onMenuItemClick(MenuItem menuItem) {
+        switch (this.a) {
+            case 0:
+                Object obj = this.b;
+                Method method = (Method) this.c;
+                boolean z = false;
+                try {
+                    if (method.getReturnType() == Boolean.TYPE) {
+                        z = ((Boolean) method.invoke(obj, menuItem)).booleanValue();
+                    } else {
+                        method.invoke(obj, menuItem);
+                        z = true;
+                    }
+                } catch (Exception e) {
+                    prb.c(e);
+                }
+                return z;
+            default:
+                return ((MenuItem.OnMenuItemClickListener) this.b).onMenuItemClick(((s87) this.c).f(menuItem));
         }
-        oh9.a.getClass();
-        return ph9.a(this);
+    }
+
+    public /* synthetic */ spb() {
     }
 }

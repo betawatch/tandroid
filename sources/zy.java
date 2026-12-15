@@ -2,9 +2,9 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zy extends mdd {
+public final class zy extends vdd {
     public final /* synthetic */ byte J;
     public final /* synthetic */ Object K;
 
@@ -15,21 +15,21 @@ public final class zy extends mdd {
         this.K = obj;
     }
 
-    @Override // mdd
-    public final edd b(edd eddVar) {
+    @Override // vdd
+    public final ndd b(ndd nddVar) {
         byte b = this.J;
         Object obj = this.K;
         switch (b) {
             case 0:
-                if (eddVar == null || ((hz) obj).i(eddVar)) {
-                    return eddVar;
+                if (nddVar == null || ((hz) obj).i(nddVar)) {
+                    return nddVar;
                 }
                 int i = Build.VERSION.SDK_INT;
-                ucd tcdVar = i >= 34 ? new tcd(eddVar) : i >= 30 ? new scd(eddVar) : i >= 29 ? new rcd(eddVar) : new qcd(eddVar);
-                tcdVar.c(8, sw5.e);
-                return tcdVar.b();
+                ddd cddVar = i >= 34 ? new cdd(nddVar) : i >= 30 ? new bdd(nddVar) : i >= 29 ? new add(nddVar) : new zcd(nddVar);
+                cddVar.c(8, uw5.e);
+                return cddVar.b();
             default:
-                return ((gw1) obj).P6(eddVar);
+                return ((gw1) obj).P6(nddVar);
         }
     }
 }

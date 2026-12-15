@@ -1,34 +1,38 @@
 // default package
 
-import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.RtpCapabilities;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class dd8 implements NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class dd8 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ MediaStreamTrack.MediaType b;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ SdpObserver c;
+    public final /* synthetic */ SessionDescription d;
 
-    public /* synthetic */ dd8(MediaStreamTrack.MediaType mediaType, byte b) {
+    public /* synthetic */ dd8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
-        this.b = mediaType;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
-        RtpCapabilities lambda$getRtpSenderCapabilities$9;
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        MediaStreamTrack.MediaType mediaType = this.b;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
-                return lambda$getRtpReceiverCapabilities$8;
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
+                break;
             default:
-                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
-                return lambda$getRtpSenderCapabilities$9;
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
+                break;
         }
     }
 }

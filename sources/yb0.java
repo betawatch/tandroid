@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class yb0 {
     public final String a;
@@ -13,22 +13,22 @@ public final class yb0 {
     /* JADX WARN: Multi-variable type inference failed */
     public yb0(String str, String str2, String str3, String str4, int i, vj2 vj2Var) {
         if (str == null) {
-            oad.f("Null appIdentifier");
+            xad.f("Null appIdentifier");
             throw null;
         }
         this.a = str;
         if (str2 == null) {
-            oad.f("Null versionCode");
+            xad.f("Null versionCode");
             throw null;
         }
         this.b = str2;
         if (str3 == null) {
-            oad.f("Null versionName");
+            xad.f("Null versionName");
             throw null;
         }
         this.c = str3;
         if (str4 == null) {
-            oad.f("Null installUuid");
+            xad.f("Null installUuid");
             throw null;
         }
         this.d = str4;

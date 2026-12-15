@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.b;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class m6 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -67,7 +67,7 @@ public final class m6 implements Runnable {
             valueOf2 = valueOf;
         }
         if (actionBarLayout.I != null && valueOf != null && valueOf2 != null) {
-            int f2 = hp2.f(c4f.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
+            int f2 = hp2.f(m4f.a(actionBarLayout.L0 * 4.0f, 0.0f, 1.0f), valueOf.intValue(), valueOf2.intValue());
             l6 l6Var = actionBarLayout.H;
             if (l6Var != null && l6Var.sheetsStack != null) {
                 for (int i = 0; i < actionBarLayout.H.sheetsStack.size(); i++) {
@@ -81,7 +81,7 @@ public final class m6 implements Runnable {
         }
         float interpolation = z3 ? z2 ? actionBarLayout.N.getInterpolation(actionBarLayout.L0) : f73.h.getInterpolation(actionBarLayout.L0) : actionBarLayout.M.getInterpolation(actionBarLayout.L0);
         if (z2) {
-            float a = c4f.a(interpolation, 0.0f, 1.0f);
+            float a = m4f.a(interpolation, 0.0f, 1.0f);
             actionBarLayout.s.setAlpha(a);
             b bVar = actionBarLayout.s;
             if (z3) {
@@ -97,7 +97,7 @@ public final class m6 implements Runnable {
                     actionBarLayout.K.setScaleY(f5);
                 }
                 actionBarLayout.r.setAlpha((int) (46.0f * a));
-                vxb.p0.setAlpha((int) (a * 255.0f));
+                cyb.p0.setAlpha((int) (a * 255.0f));
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();
             } else {
@@ -105,7 +105,7 @@ public final class m6 implements Runnable {
             }
         } else {
             float f6 = 1.0f - interpolation;
-            float a2 = c4f.a(f6, 0.0f, 1.0f);
+            float a2 = m4f.a(f6, 0.0f, 1.0f);
             actionBarLayout.w.setAlpha(a2);
             b bVar2 = actionBarLayout.w;
             if (z3) {
@@ -114,7 +114,7 @@ public final class m6 implements Runnable {
                 actionBarLayout.w.setScaleY(f7);
                 actionBarLayout.r.setAlpha((int) (46.0f * a2));
                 if (actionBarLayout.K == null) {
-                    vxb.p0.setAlpha((int) (a2 * 255.0f));
+                    cyb.p0.setAlpha((int) (a2 * 255.0f));
                 }
                 actionBarLayout.s.invalidate();
                 actionBarLayout.invalidate();

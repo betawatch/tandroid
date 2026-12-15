@@ -1,34 +1,15 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ssd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gtd b;
-
-    public /* synthetic */ ssd(gtd gtdVar, byte b) {
-        this.a = b;
-        this.b = gtdVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        gtd gtdVar = this.b;
-        switch (b) {
-            case 0:
-                zk6 zk6Var = gtd.i;
-                Log.i(zk6Var.a, zk6Var.d("transfer with type = %d has timed out", Integer.valueOf(gtdVar.e)));
-                gtdVar.b(101);
-                break;
-            default:
-                uz8 uz8Var = new uz8(gtdVar, (byte) 29);
-                dja djaVar = gtdVar.f;
-                z6f.h(djaVar);
-                djaVar.a(uz8Var);
-                break;
-        }
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public abstract class ssd {
+    public static final j74 a = new j74("audio_recorder_noise_suppression", m40.a);
+    public static final j74 b = new j74("round_video_output_resolution", dy9.b);
+    public static final j74 c = new j74("round_video_camera_resolution", zx9.a);
+    public static final j74 d = new j74("round_video_frame_rate", ay9.b);
+    public static final tx5 e = new tx5();
+    public static final rn0 f = new rn0();
+    public static final j74 g = new j74("round_video_last_camera", yx9.a);
+    public static final j74 h = new j74("header_done_button_style", dva.a);
+    public static final j74 i = new j74("header_done_button_shape", cva.b);
 }

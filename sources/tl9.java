@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public enum tl9 {
-    b(2131745778, "BY_PRICE"),
-    c(2131749667, "BY_PRICE_DESC"),
-    d(2131745782, "BY_DATE"),
-    e(2131745780, "BY_NUMBER");
+public final class tl9 extends qm {
+    @Override // qm, android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
 
-    public final int a;
-
-    tl9(int i, String str) {
-        this.a = r2;
+    @Override // qm, android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
     }
 }

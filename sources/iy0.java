@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iy0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,10 +30,10 @@ public final /* synthetic */ class iy0 implements Runnable {
                 break;
             case 2:
                 try {
-                    vy0Var.E();
+                    vy0Var.F();
                     break;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 3:
@@ -46,8 +46,8 @@ public final /* synthetic */ class iy0 implements Runnable {
                 break;
             case 4:
                 vy0Var.dismiss();
-                ov7.f(wkc.t0).k(ov7.W2, new Object[0]);
-                bm.g3(new in6((byte) 18), 220L);
+                rv7.f(dlc.t0).k(rv7.W2, new Object[0]);
+                bm.g3(new kn6((byte) 18), 220L);
                 break;
             default:
                 vy0Var.b0 = true;

@@ -1,42 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gj9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hj9 b;
+import android.graphics.PointF;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-    public /* synthetic */ gj9(hj9 hj9Var, byte b) {
-        this.a = b;
-        this.b = hj9Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class gj9 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public double g;
+    public int h;
+    public int i;
+    public ByteBuffer j;
+
+    public final boolean a(PointF pointF, float f, float f2, float f3, int i) {
+        if ((i != -1 && i >= this.i) || this.j.position() == this.j.limit()) {
+            d();
+            return false;
+        }
+        if (i != -1) {
+            this.j.position(i * 20);
+        }
+        this.j.putFloat(pointF.x);
+        this.j.putFloat(pointF.y);
+        this.j.putFloat(f);
+        this.j.putFloat(f2);
+        this.j.putFloat(f3);
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hj9 hj9Var = this.b;
-        switch (b) {
-            case 0:
-                jj9 jj9Var = hj9Var.b.d;
-                if (jj9Var != null) {
-                    jj9Var.postRunnable(jj9Var.x);
-                    break;
-                }
-                break;
-            case 1:
-                jj9 jj9Var2 = hj9Var.b.d;
-                if (jj9Var2 != null) {
-                    jj9Var2.postRunnable(jj9Var2.x);
-                    break;
-                }
-                break;
-            default:
-                lj9 lj9Var = hj9Var.b;
-                jj9 jj9Var3 = lj9Var.d;
-                jj9Var3.getClass();
-                jj9Var3.postRunnable(new ij9(jj9Var3, (byte) 1));
-                lj9Var.d = null;
-                break;
+    public final void b(int i) {
+        int i2 = this.h + i;
+        if (i2 > this.i || this.j == null) {
+            d();
         }
+        this.h = i2;
+    }
+
+    public final void c() {
+        this.h = 0;
+        if (this.j != null) {
+            return;
+        }
+        this.i = 256;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((5 << 8) << 2);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
+    }
+
+    public final void d() {
+        if (this.j != null) {
+            this.j = null;
+        }
+        int max = Math.max(this.i << 1, 256);
+        this.i = max;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(max * 20);
+        this.j = allocateDirect;
+        allocateDirect.order(ByteOrder.nativeOrder());
+        this.j.position(0);
     }
 }

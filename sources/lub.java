@@ -1,41 +1,107 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class lub extends FrameLayout {
-    public TextView a;
-    public kub b;
-    public TLRPC.TL_help_termsOfService c;
-    public int d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class lub implements cy9, nv7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
+    public boolean d;
 
-    public final void a() {
-        kub kubVar = this.b;
-        int i = this.d;
-        e86 e86Var = (e86) kubVar;
-        e86Var.getClass();
-        wkc.h(i).a0 = null;
-        byte b = 0;
-        wkc.h(i).u(false);
-        LaunchActivity launchActivity = e86Var.a;
-        ArrayList arrayList = launchActivity.e0;
-        if (!arrayList.isEmpty()) {
-            ((e) o40.h(1, arrayList)).onResume();
-        }
-        launchActivity.B0.animate().alpha(0.0f).setDuration(150L).setInterpolator(bm.G).withEndAction(new d86(e86Var, b)).start();
-        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
-        tL_help_acceptTermsOfService.id = this.c.id;
-        ConnectionsManager.getInstance(this.d).sendRequest(tL_help_acceptTermsOfService, new eh2(b));
+    public lub(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        rv7.f(i).a(this, rv7.W1);
     }
 
-    public void setDelegate(kub kubVar) {
-        this.b = kubVar;
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        jub jubVar = (jub) this.c.get(Long.valueOf(j));
+        if (this.d || jubVar == null || jubVar.e) {
+            return;
+        }
+        e(jubVar);
+        jubVar.b = Math.max(jubVar.b, j2 + j3);
+        wf4.H(this.a).o(file.getAbsolutePath(), this.b, jubVar.b, 0L, null);
+    }
+
+    public final synchronized void b(long j, long j2, File file) {
+        jub jubVar = (jub) this.c.get(Long.valueOf(j));
+        if (this.d || jubVar == null || jubVar.e) {
+            return;
+        }
+        e(jubVar);
+        jubVar.b = Math.max(jubVar.b, j2);
+        jubVar.c = j2;
+        wf4.H(this.a).o(file.getAbsolutePath(), this.b, jubVar.b, j2, null);
+    }
+
+    public final synchronized void c(long j) {
+        jub jubVar = (jub) this.c.remove(Long.valueOf(j));
+        if (jubVar == null) {
+            return;
+        }
+        jubVar.e = true;
+        if (jubVar.d) {
+            wf4.H(this.a).b(jubVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
+        if (this.d) {
+            return;
+        }
+        this.d = true;
+        rv7.f(this.a).n(this, rv7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                jub jubVar = (jub) it.next();
+                if (jubVar.d && !jubVar.e) {
+                    wf4.H(this.a).b(jubVar.a.getAbsolutePath(), this.b);
+                }
+                it.remove();
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
+    
+        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
+        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
+        r0.h = (byte[]) r6[3];
+        r0.i = (byte[]) r6[4];
+        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
+     */
+    @Override // nv7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.d || i != rv7.W1 || objArr.length < 6) {
+            return;
+        }
+        String str = (String) objArr[0];
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            jub jubVar = (jub) it.next();
+            if (!jubVar.e && jubVar.a.getAbsolutePath().equals(str)) {
+                break;
+            }
+        }
+    }
+
+    public final void e(jub jubVar) {
+        if (jubVar.d) {
+            return;
+        }
+        jubVar.d = true;
+        wf4.H(this.a).i0(jubVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

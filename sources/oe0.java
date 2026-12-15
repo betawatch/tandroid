@@ -20,11 +20,11 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class oe0 {
     public static void a(gw1 gw1Var, int i, TLRPC.Chat chat, TLRPC.User user, TLRPC.TL_forumTopic tL_forumTopic, long j, int i2, int i3) {
-        dr5 parentLayout;
+        fr5 parentLayout;
         if ((chat == null && user == null) || (parentLayout = gw1Var.getParentLayout()) == null) {
             return;
         }
@@ -71,11 +71,11 @@ public abstract class oe0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static o8 b(e eVar, View view, long j, long j2, rxb rxbVar) {
+    public static o8 b(e eVar, View view, long j, long j2, yxb yxbVar) {
         long j3;
         int i;
         ArrayList arrayList;
-        dr5 dr5Var;
+        fr5 fr5Var;
         boolean z;
         int i2;
         boolean z2;
@@ -87,8 +87,8 @@ public abstract class oe0 {
         int i3;
         int i4;
         List list;
-        dr5 dr5Var2;
-        dr5 dr5Var3;
+        fr5 fr5Var2;
+        fr5 fr5Var3;
         long j4;
         int i5;
         int i6;
@@ -106,7 +106,7 @@ public abstract class oe0 {
         String str;
         ?? r8;
         int i7;
-        dr5 parentLayout = eVar.getParentLayout();
+        fr5 parentLayout = eVar.getParentLayout();
         Activity parentActivity = eVar.getParentActivity();
         View fragmentView = eVar.getFragmentView();
         if (parentLayout == null || parentActivity == null || fragmentView == null) {
@@ -118,7 +118,7 @@ public abstract class oe0 {
             j3 = 0;
             i = 2;
             arrayList = new ArrayList();
-            dr5 parentLayout2 = eVar.getParentLayout();
+            fr5 parentLayout2 = eVar.getParentLayout();
             if (parentLayout2 != null) {
                 List fragmentStack = parentLayout2.getFragmentStack();
                 List pulledDialogs = parentLayout2.getPulledDialogs();
@@ -132,21 +132,21 @@ public abstract class oe0 {
                             if (gw1Var.g4 != 0) {
                                 z2 = z7;
                                 list = fragmentStack;
-                                dr5Var2 = parentLayout;
+                                fr5Var2 = parentLayout;
                                 i5 = size;
                                 i8++;
                                 fragmentStack = list;
-                                parentLayout = dr5Var2;
+                                parentLayout = fr5Var2;
                                 size = i5;
                                 z7 = z2;
                             } else if (gw1Var.Y7()) {
                                 list = fragmentStack;
-                                dr5Var2 = parentLayout;
+                                fr5Var2 = parentLayout;
                                 z2 = z7;
                                 i5 = size;
                                 i8++;
                                 fragmentStack = list;
-                                parentLayout = dr5Var2;
+                                parentLayout = fr5Var2;
                                 size = i5;
                                 z7 = z2;
                             } else {
@@ -158,18 +158,18 @@ public abstract class oe0 {
                                 i4 = gw1Var.Xa;
                                 cls = cls4;
                                 list = fragmentStack;
-                                dr5Var3 = parentLayout;
+                                fr5Var3 = parentLayout;
                                 j4 = a;
-                                if (j4 != j || (j == 0 && klc.D(user2))) {
-                                    dr5Var2 = dr5Var3;
+                                if (j4 != j || (j == 0 && rlc.D(user2))) {
+                                    fr5Var2 = fr5Var3;
                                     i5 = size;
                                     i8++;
                                     fragmentStack = list;
-                                    parentLayout = dr5Var2;
+                                    parentLayout = fr5Var2;
                                     size = i5;
                                     z7 = z2;
                                 } else {
-                                    dr5Var2 = dr5Var3;
+                                    fr5Var2 = fr5Var3;
                                     i5 = size;
                                     while (true) {
                                         if (i6 < arrayList.size()) {
@@ -190,7 +190,7 @@ public abstract class oe0 {
                                     }
                                     i8++;
                                     fragmentStack = list;
-                                    parentLayout = dr5Var2;
+                                    parentLayout = fr5Var2;
                                     size = i5;
                                     z7 = z2;
                                 }
@@ -211,30 +211,30 @@ public abstract class oe0 {
                                 i3 = 0;
                                 i4 = 0;
                                 list = fragmentStack;
-                                dr5Var3 = parentLayout;
+                                fr5Var3 = parentLayout;
                                 j4 = a;
                                 if (j4 != j) {
                                 }
-                                dr5Var2 = dr5Var3;
+                                fr5Var2 = fr5Var3;
                                 i5 = size;
                                 i8++;
                                 fragmentStack = list;
-                                parentLayout = dr5Var2;
+                                parentLayout = fr5Var2;
                                 size = i5;
                                 z7 = z2;
                             }
                             list = fragmentStack;
-                            dr5Var2 = parentLayout;
+                            fr5Var2 = parentLayout;
                             i5 = size;
                             i8++;
                             fragmentStack = list;
-                            parentLayout = dr5Var2;
+                            parentLayout = fr5Var2;
                             size = i5;
                             z7 = z2;
                         }
                     }
                 }
-                dr5Var = parentLayout;
+                fr5Var = parentLayout;
                 z = z7;
                 if (pulledDialogs != null) {
                     for (int size2 = pulledDialogs.size() - 1; size2 >= 0; size2--) {
@@ -255,10 +255,10 @@ public abstract class oe0 {
                 if (arrayList2.size() > 0) {
                     return null;
                 }
-                ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, 0, rxbVar, parentActivity);
+                ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert4, 0, yxbVar, parentActivity);
                 Rect rect = new Rect();
                 eVar.getParentActivity().getResources().getDrawable(R.drawable.popup_fixed_alert4).mutate().getPadding(rect);
-                xyb.h(vxb.A8, rxbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
+                ezb.h(cyb.A8, yxbVar, actionBarPopupWindow$ActionBarPopupWindowLayout);
                 AtomicReference atomicReference = new AtomicReference();
                 int size3 = arrayList2.size();
                 boolean z8 = false;
@@ -281,17 +281,17 @@ public abstract class oe0 {
                         if (chat2.forum) {
                             M = bm.M(8.0f);
                             mf0Var.setRoundRadius(M);
-                            frameLayout.addView(mf0Var, x2f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                            frameLayout.addView(mf0Var, h3f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
                             TextView textView = new TextView(parentActivity);
                             AtomicReference atomicReference2 = atomicReference;
                             boolean z12 = z;
                             textView.setLines(z12 ? 1 : 0);
                             int i11 = i9;
                             textView.setTextSize(z12 ? 1 : 0, f);
-                            xyb.X(textView, vxb.y8, rxbVar);
+                            ezb.X(textView, cyb.y8, yxbVar);
                             textView.setEllipsize(TextUtils.TruncateAt.END);
-                            frameLayout.addView(textView, x2f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
-                            ad0 ad0Var = new ad0((rxb) null);
+                            frameLayout.addView(textView, h3f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                            ad0 ad0Var = new ad0((yxb) null);
                             ad0Var.p = 0.8f;
                             if (tL_forumTopic2 != null) {
                             }
@@ -301,12 +301,12 @@ public abstract class oe0 {
                             z6 = true;
                             tL_forumTopic = tL_forumTopic2;
                             z4 = true;
-                            frameLayout.setBackground(vxb.c0(vxb.u0(vxb.c6, rxbVar), i, -1));
-                            dr5 dr5Var4 = dr5Var;
+                            frameLayout.setBackground(cyb.c0(cyb.u0(cyb.c6, yxbVar), i, -1));
+                            fr5 fr5Var4 = fr5Var;
                             boolean z13 = z4;
                             atomicReference = atomicReference2;
-                            frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, dr5Var4, tL_forumTopic, eVar));
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, x2f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                            frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, fr5Var4, tL_forumTopic, eVar));
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, h3f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                             if (!z5) {
                             }
                             size3 = i10;
@@ -316,33 +316,33 @@ public abstract class oe0 {
                             i = 2;
                             arrayList2 = arrayList3;
                             z = z13 ? 1 : 0;
-                            dr5Var = dr5Var4;
+                            fr5Var = fr5Var4;
                         }
                     } else if (user3 == null) {
                         f = 16.0f;
                         mf0Var.setRoundRadius(0);
-                        frameLayout.addView(mf0Var, x2f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                        frameLayout.addView(mf0Var, h3f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
                         TextView textView2 = new TextView(parentActivity);
                         AtomicReference atomicReference22 = atomicReference;
                         boolean z122 = z;
                         textView2.setLines(z122 ? 1 : 0);
                         int i112 = i9;
                         textView2.setTextSize(z122 ? 1 : 0, f);
-                        xyb.X(textView2, vxb.y8, rxbVar);
+                        ezb.X(textView2, cyb.y8, yxbVar);
                         textView2.setEllipsize(TextUtils.TruncateAt.END);
-                        frameLayout.addView(textView2, x2f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
-                        ad0 ad0Var2 = new ad0((rxb) null);
+                        frameLayout.addView(textView2, h3f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                        ad0 ad0Var2 = new ad0((yxb) null);
                         ad0Var2.p = 0.8f;
                         if (tL_forumTopic2 != null) {
                             if (tL_forumTopic2.id == 1) {
-                                mf0Var.setImageDrawable(ms4.c(fragmentView.getContext(), 1.0f, vxb.u0(vxb.ld, rxbVar), false));
+                                mf0Var.setImageDrawable(os4.c(fragmentView.getContext(), 1.0f, cyb.u0(cyb.ld, yxbVar), false));
                                 cls2 = cls4;
                             } else if (tL_forumTopic2.icon_emoji_id != j3) {
                                 cls2 = cls4;
                                 mf0Var.setAnimatedEmojiDrawable(new qm(10, eVar.getCurrentAccount(), tL_forumTopic2.icon_emoji_id));
                             } else {
                                 cls2 = cls4;
-                                mf0Var.setImageDrawable(ms4.e(tL_forumTopic2));
+                                mf0Var.setImageDrawable(os4.e(tL_forumTopic2));
                             }
                             textView2.setText(tL_forumTopic2.title);
                         } else {
@@ -355,7 +355,7 @@ public abstract class oe0 {
                                     ad0Var2 = r8;
                                 }
                                 eVar.getCurrentAccount();
-                                mf0Var.n(qt5.a(1, chat2), "50_50", ad0Var2, chat2);
+                                mf0Var.n(st5.a(1, chat2), "50_50", ad0Var2, chat2);
                                 textView2.setText(chat2.title);
                             } else {
                                 if (user3 != null) {
@@ -365,29 +365,29 @@ public abstract class oe0 {
                                     }
                                     z3 = z9;
                                     cls3 = cls2;
-                                    if (ne0Var3.a == cls3 && klc.D(user3)) {
-                                        str = fi6.M0(2131745541, null);
+                                    if (ne0Var3.a == cls3 && rlc.D(user3)) {
+                                        str = hi6.M0(2131745541, null);
                                         ad0Var2.f(1);
                                         mf0Var.setImageDrawable(ad0Var2);
-                                    } else if (klc.B(user3)) {
-                                        str = fi6.M0(2131745906, null);
+                                    } else if (rlc.B(user3)) {
+                                        str = hi6.M0(2131745906, null);
                                         ad0Var2.f(12);
                                         mf0Var.setImageDrawable(ad0Var2);
                                     } else {
-                                        if (klc.z(user3)) {
-                                            str = fi6.M0(2131749049, null);
+                                        if (rlc.z(user3)) {
+                                            str = hi6.M0(2131749049, null);
                                             eVar.getCurrentAccount();
                                             ad0Var2.q(user3);
                                             tL_forumTopic = tL_forumTopic2;
                                             z4 = true;
-                                            mf0Var.n(qt5.l(eVar.getCurrentAccount(), 1, user3), "50_50", ad0Var2, user3);
+                                            mf0Var.n(st5.l(eVar.getCurrentAccount(), 1, user3), "50_50", ad0Var2, user3);
                                         } else {
                                             tL_forumTopic = tL_forumTopic2;
                                             z4 = true;
-                                            String r = klc.r(user3);
+                                            String r = rlc.r(user3);
                                             eVar.getCurrentAccount();
                                             ad0Var2.q(user3);
-                                            mf0Var.n(qt5.l(eVar.getCurrentAccount(), 1, user3), "50_50", drawable, user3);
+                                            mf0Var.n(st5.l(eVar.getCurrentAccount(), 1, user3), "50_50", drawable, user3);
                                             str = r;
                                         }
                                         textView2.setText(str);
@@ -406,22 +406,22 @@ public abstract class oe0 {
                                     z4 = true;
                                     mf0Var.setImageDrawable(parentActivity.getDrawable(R.drawable.msg_viewchats).mutate());
                                     mf0Var.u(bm.M(24.0f), bm.M(24.0f));
-                                    mf0Var.setColorFilter(new PorterDuffColorFilter(vxb.u0(vxb.z8, rxbVar), PorterDuff.Mode.MULTIPLY));
-                                    textView2.setText(fi6.M0(2131754286, null));
+                                    mf0Var.setColorFilter(new PorterDuffColorFilter(cyb.u0(cyb.z8, yxbVar), PorterDuff.Mode.MULTIPLY));
+                                    textView2.setText(hi6.M0(2131754286, null));
                                     z5 = true;
                                     z6 = z11;
                                 }
-                                frameLayout.setBackground(vxb.c0(vxb.u0(vxb.c6, rxbVar), i, -1));
-                                dr5 dr5Var42 = dr5Var;
+                                frameLayout.setBackground(cyb.c0(cyb.u0(cyb.c6, yxbVar), i, -1));
+                                fr5 fr5Var42 = fr5Var;
                                 boolean z132 = z4;
                                 atomicReference = atomicReference22;
-                                frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, dr5Var42, tL_forumTopic, eVar));
-                                actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, x2f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                                frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, fr5Var42, tL_forumTopic, eVar));
+                                actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, h3f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                                 if (!z5) {
                                     FrameLayout frameLayout2 = new FrameLayout(parentActivity);
-                                    xyb.h(vxb.B8, rxbVar, frameLayout2);
+                                    ezb.h(cyb.B8, yxbVar, frameLayout2);
                                     frameLayout2.setTag(R.id.fit_width_tag, Integer.valueOf(z132 ? 1 : 0));
-                                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout2, x2f.o(-1, 8));
+                                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout2, h3f.o(-1, 8));
                                 }
                                 size3 = i10;
                                 i9 = i112 + 1;
@@ -430,7 +430,7 @@ public abstract class oe0 {
                                 i = 2;
                                 arrayList2 = arrayList3;
                                 z = z132 ? 1 : 0;
-                                dr5Var = dr5Var42;
+                                fr5Var = fr5Var42;
                             }
                         }
                         z3 = z9;
@@ -439,12 +439,12 @@ public abstract class oe0 {
                         z6 = true;
                         tL_forumTopic = tL_forumTopic2;
                         z4 = true;
-                        frameLayout.setBackground(vxb.c0(vxb.u0(vxb.c6, rxbVar), i, -1));
-                        dr5 dr5Var422 = dr5Var;
+                        frameLayout.setBackground(cyb.c0(cyb.u0(cyb.c6, yxbVar), i, -1));
+                        fr5 fr5Var422 = fr5Var;
                         boolean z1322 = z4;
                         atomicReference = atomicReference22;
-                        frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, dr5Var422, tL_forumTopic, eVar));
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, x2f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                        frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, fr5Var422, tL_forumTopic, eVar));
+                        actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, h3f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                         if (!z5) {
                         }
                         size3 = i10;
@@ -454,23 +454,23 @@ public abstract class oe0 {
                         i = 2;
                         arrayList2 = arrayList3;
                         z = z1322 ? 1 : 0;
-                        dr5Var = dr5Var422;
+                        fr5Var = fr5Var422;
                     } else {
                         f = 16.0f;
                     }
                     M = bm.M(f);
                     mf0Var.setRoundRadius(M);
-                    frameLayout.addView(mf0Var, x2f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
+                    frameLayout.addView(mf0Var, h3f.i(32.0f, 32.0f, 8388627, 8.0f, 0.0f, 0.0f, 0.0f));
                     TextView textView22 = new TextView(parentActivity);
                     AtomicReference atomicReference222 = atomicReference;
                     boolean z1222 = z;
                     textView22.setLines(z1222 ? 1 : 0);
                     int i1122 = i9;
                     textView22.setTextSize(z1222 ? 1 : 0, f);
-                    xyb.X(textView22, vxb.y8, rxbVar);
+                    ezb.X(textView22, cyb.y8, yxbVar);
                     textView22.setEllipsize(TextUtils.TruncateAt.END);
-                    frameLayout.addView(textView22, x2f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
-                    ad0 ad0Var22 = new ad0((rxb) null);
+                    frameLayout.addView(textView22, h3f.i(-1.0f, -2.0f, 8388627, 52.0f, 0.0f, 8.0f, 0.0f));
+                    ad0 ad0Var22 = new ad0((yxb) null);
                     ad0Var22.p = 0.8f;
                     if (tL_forumTopic2 != null) {
                     }
@@ -480,12 +480,12 @@ public abstract class oe0 {
                     z6 = true;
                     tL_forumTopic = tL_forumTopic2;
                     z4 = true;
-                    frameLayout.setBackground(vxb.c0(vxb.u0(vxb.c6, rxbVar), i, -1));
-                    dr5 dr5Var4222 = dr5Var;
+                    frameLayout.setBackground(cyb.c0(cyb.u0(cyb.c6, yxbVar), i, -1));
+                    fr5 fr5Var4222 = fr5Var;
                     boolean z13222 = z4;
                     atomicReference = atomicReference222;
-                    frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, dr5Var4222, tL_forumTopic, eVar));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, x2f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
+                    frameLayout.setOnClickListener(new hi(atomicReference, ne0Var3, fr5Var4222, tL_forumTopic, eVar));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, h3f.q(-1, 44, 0.0f, 0, 0, !z3 ? 3 : 0, 0, !z10 ? 3 : 0));
                     if (!z5) {
                     }
                     size3 = i10;
@@ -495,7 +495,7 @@ public abstract class oe0 {
                     i = 2;
                     arrayList2 = arrayList3;
                     z = z13222 ? 1 : 0;
-                    dr5Var = dr5Var4222;
+                    fr5Var = fr5Var4222;
                 }
                 boolean z14 = z;
                 if (!z8) {
@@ -525,7 +525,7 @@ public abstract class oe0 {
             }
         } else {
             arrayList = new ArrayList();
-            dr5 parentLayout3 = eVar.getParentLayout();
+            fr5 parentLayout3 = eVar.getParentLayout();
             j3 = 0;
             if (parentLayout3 == null) {
                 i = 2;
@@ -548,27 +548,27 @@ public abstract class oe0 {
                     i = 2;
                     i7 = -1;
                 }
-                if (parentLayout3.getFragmentStack().size() <= 1 || !(parentLayout3.getFragmentStack().get(parentLayout3.getFragmentStack().size() - 2) instanceof s9c)) {
+                if (parentLayout3.getFragmentStack().size() <= 1 || !(parentLayout3.getFragmentStack().get(parentLayout3.getFragmentStack().size() - 2) instanceof z9c)) {
                     ne0 ne0Var5 = new ne0();
                     arrayList.add(ne0Var5);
                     ne0Var5.b = -1;
-                    ne0Var5.a = s9c.class;
-                    ne0Var5.c = ij7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                    ne0Var5.a = z9c.class;
+                    ne0Var5.c = lj7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
                 } else {
                     ne0 ne0Var6 = new ne0();
                     arrayList.add(ne0Var6);
                     ne0Var6.b = i7 + 1;
-                    ne0Var6.a = nm3.class;
+                    ne0Var6.a = om3.class;
                     ne0 ne0Var7 = new ne0();
                     arrayList.add(ne0Var7);
                     ne0Var7.b = -1;
-                    ne0Var7.a = s9c.class;
-                    ne0Var7.c = ij7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                    ne0Var7.a = z9c.class;
+                    ne0Var7.c = lj7.s1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
                 }
                 Collections.sort(arrayList, new wa((byte) 6));
             }
         }
-        dr5Var = parentLayout;
+        fr5Var = parentLayout;
         z = true;
         arrayList2 = arrayList;
         if (arrayList2.size() > 0) {

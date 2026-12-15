@@ -4,7 +4,7 @@ import android.view.View;
 import android.widget.PopupWindow;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z6 implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -75,15 +75,15 @@ public final /* synthetic */ class z6 implements PopupWindow.OnDismissListener {
                 i9Var.a = false;
                 break;
             case 5:
-                ((h56) obj).t1.d();
+                ((j56) obj).t1.d();
                 break;
             case 6:
-                ((o58) obj).j1.d();
+                ((r58) obj).j1.d();
                 break;
             default:
-                m5d m5dVar = (m5d) obj;
-                m5dVar.getViewTreeObserver().removeOnGlobalLayoutListener(m5dVar.I);
-                m5dVar.getViewTreeObserver().removeOnScrollChangedListener(m5dVar.J);
+                w5d w5dVar = (w5d) obj;
+                w5dVar.getViewTreeObserver().removeOnGlobalLayoutListener(w5dVar.I);
+                w5dVar.getViewTreeObserver().removeOnScrollChangedListener(w5dVar.J);
                 break;
         }
     }

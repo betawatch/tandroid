@@ -1,79 +1,77 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class tqc extends View implements lo4 {
-    public Paint a;
-    public Paint b;
-    public io c;
-    public boolean d;
-    public gn e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class tqc extends AsyncTask {
+    public int a = 0;
+    public final Paint b = new Paint(3);
+    public final /* synthetic */ wqc c;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
+    public tqc(wqc wqcVar) {
+        this.c = wqcVar;
+    }
+
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        wqc wqcVar = this.c;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = wqcVar.E.getFrameAtTime(wqcVar.I * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(wqcVar.J, wqcVar.K, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(wqcVar.J / frameAtTime.getWidth(), wqcVar.K / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                    int i = wqcVar.J;
+                    int i2 = wqcVar.K;
+                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
+                    frameAtTime.recycle();
+                    return createBitmap;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                bg4.g(e, true);
+                return bitmap;
+            }
         }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
+            return;
         }
-        sb.append(j2);
-        this.c.t(sb, z, true);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.d = z;
-        if (!z2) {
-            this.e.e(true, z ? 1.0f : 0.0f);
+        wqc wqcVar = this.c;
+        ArrayList arrayList = wqcVar.G;
+        uqc uqcVar = new uqc();
+        uqcVar.a = bitmap;
+        arrayList.add(uqcVar);
+        wqcVar.invalidate();
+        int i = this.a;
+        if (i < wqcVar.L) {
+            wqcVar.d(i + 1);
         }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        io ioVar = this.c;
-        super.onDraw(canvas);
-        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
-        float M = bm.M(12.66f) * e;
-        float c = ioVar.c() + M;
-        RectF rectF = bm.P;
-        rectF.set(((getWidth() - c) / 2.0f) - bm.M(8.0f), bm.M(18.0f), ((getWidth() + c) / 2.0f) + bm.M(8.0f), bm.M(40.0f));
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), this.a);
-        if (e > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + bm.M(10.66f), rectF.centerY(), bm.M(4.0f) * e, paint);
-        }
-        ioVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - bm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        ioVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // lo4
-    public void setInvert(float f) {
-        this.a.setColor(hp2.f(f, 1056964608, TLObject.FLAG_28));
-        this.c.u(hp2.f(f, -1, -16777216));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

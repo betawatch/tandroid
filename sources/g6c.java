@@ -1,14 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum g6c extends t6c {
+public enum g6c extends a7c {
     public g6c() {
-        super("Rawtext", 4);
+        super("DoctypeName", 52);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        t6c.d(d4cVar, ul1Var, this, t6c.y);
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        a4c a4cVar = k4cVar.m;
+        if (ul1Var.o()) {
+            a4cVar.e.append(ul1Var.e());
+            return;
+        }
+        char d = ul1Var.d();
+        if (d == 0) {
+            k4cVar.m(this);
+            a4cVar.e.append((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            v4c v4cVar = a7c.a;
+            if (d == '>') {
+                k4cVar.j();
+                k4cVar.c = v4cVar;
+                return;
+            } else if (d == 65535) {
+                k4cVar.l(this);
+                k4cVar.j();
+                k4cVar.c = v4cVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                a4cVar.e.append(d);
+                return;
+            }
+        }
+        k4cVar.c = a7c.r0;
     }
 }

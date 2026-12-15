@@ -9,7 +9,7 @@ import j$.util.Objects;
 import java.util.regex.Pattern;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class dp2 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -70,8 +70,8 @@ public final class dp2 implements TextWatcher {
                 break;
             default:
                 ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
-                ((qw6) this.c).run();
-                ((nl3) viewGroup).scrollTo(0, 0);
+                ((tw6) this.c).run();
+                ((ol3) viewGroup).scrollTo(0, 0);
                 break;
         }
     }
@@ -90,11 +90,11 @@ public final class dp2 implements TextWatcher {
         byte b = this.a;
     }
 
-    public dp2(ImageView imageView, qw6 qw6Var, nl3 nl3Var) {
+    public dp2(ImageView imageView, tw6 tw6Var, ol3 ol3Var) {
         this.a = (byte) 1;
         this.b = imageView;
-        this.c = qw6Var;
-        this.d = nl3Var;
+        this.c = tw6Var;
+        this.d = ol3Var;
     }
 
     private final void a(int i, int i2, int i3, CharSequence charSequence) {

@@ -4,18 +4,18 @@ import android.app.Activity;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ar1 extends j14 {
+public final class ar1 extends l14 {
     public final /* synthetic */ gw1 M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ar1(gw1 gw1Var, e eVar, Activity activity, rxb rxbVar, ArrayList arrayList) {
-        super(eVar, activity, rxbVar, arrayList);
+    public ar1(gw1 gw1Var, e eVar, Activity activity, yxb yxbVar, ArrayList arrayList) {
+        super(eVar, activity, yxbVar, arrayList);
         this.M1 = gw1Var;
     }
 
-    @Override // j14, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    @Override // l14, vy0, android.app.Dialog, android.content.DialogInterface, jh0
     public final void dismiss() {
         super.dismiss();
         this.M1.x6(false, true, 0.0f);

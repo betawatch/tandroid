@@ -1,42 +1,50 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class p74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+public enum p74 implements Parcelable {
+    b(9),
+    c(11),
+    d(18),
+    e(19),
+    f(20),
+    h(23),
+    n(27),
+    r(28),
+    s(29),
+    w(30),
+    x(35),
+    y(36);
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public static final Parcelable.Creator<p74> CREATOR = new nvf(7);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    p74(int i) {
+        this.a = i;
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
+    public static p74 a(int i) {
+        for (p74 p74Var : values()) {
+            if (i == p74Var.a) {
+                return p74Var;
+            }
         }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        z6f.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
+        Locale locale = Locale.US;
+        throw new o74(io4.n(i, "Error code ", " is not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

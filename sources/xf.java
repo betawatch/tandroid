@@ -8,7 +8,7 @@ import org.json.JSONObject;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xf implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class xf implements DialogInterface.OnDismissListen
                 }
                 break;
             case 1:
-                ((qmc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
+                ((xmc) obj3).a(Integer.valueOf(((vi) obj).getValue() + (((ti) obj2).getValue() * 60)));
                 break;
             case 2:
                 e eVar2 = (e) obj2;
@@ -84,22 +84,22 @@ public final /* synthetic */ class xf implements DialogInterface.OnDismissListen
                 ((ChatActivityEnterView) obj3).M0 = null;
                 break;
             case 6:
-                ho6 ho6Var = (ho6) obj3;
+                jo6 jo6Var = (jo6) obj3;
                 boolean[] zArr2 = (boolean[]) obj;
-                if (ho6Var.d0 == ((de) obj2)) {
-                    ho6Var.d0 = null;
+                if (jo6Var.d0 == ((de) obj2)) {
+                    jo6Var.d0 = null;
                 }
-                if (!zArr2[0] && ho6Var.o()) {
-                    ho6Var.t(false);
+                if (!zArr2[0] && jo6Var.o()) {
+                    jo6Var.t(false);
                     break;
                 }
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj2;
-                qmc qmcVar = (qmc) obj;
+                xmc xmcVar = (xmc) obj;
                 if (!((boolean[]) obj3)[0] && !zArr3[0]) {
                     zArr3[0] = true;
-                    qmcVar.a("USER_DECLINED");
+                    xmcVar.a("USER_DECLINED");
                     break;
                 }
                 break;

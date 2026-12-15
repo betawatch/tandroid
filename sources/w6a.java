@@ -1,84 +1,67 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
+import android.transition.Fade;
+import android.transition.TransitionValues;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class w6a extends FrameLayout {
-    public static final /* synthetic */ int E = 0;
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public final t2c d;
-    public boolean e;
-    public long f;
-    public long h;
-    public final ab9 n;
-    public final TextPaint r;
-    public StaticLayout s;
-    public float w;
-    public float x;
-    public final /* synthetic */ SecretMediaViewer y;
+public final class w6a extends Fade {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ SecretMediaViewer d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w6a(SecretMediaViewer secretMediaViewer, Activity activity) {
-        super(activity);
-        this.y = secretMediaViewer;
-        this.c = new RectF();
-        this.d = new t2c();
-        this.r = new TextPaint(1);
-        setWillNotDraw(false);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeWidth(bm.M(1.5f));
-        paint.setColor(-1644826);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint paint2 = new Paint(1);
-        this.a = paint2;
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setColor(-1644826);
-        paint2.setStrokeWidth(bm.M(2.0f));
-        new Paint(1).setColor(2130706432);
-        ab9 ab9Var = new ab9(R.raw.fire_on, bm.M(16.0f), bm.M(16.0f));
-        this.n = ab9Var;
-        ab9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        ab9Var.N(this);
-        ab9Var.start();
+    public w6a(SecretMediaViewer secretMediaViewer, boolean z, boolean z2, byte b) {
+        super(1);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                super(2);
+                break;
+            default:
+                this.d = secretMediaViewer;
+                this.b = z;
+                this.c = z2;
+                break;
+        }
     }
 
-    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
-        java.lang.NullPointerException
-        */
-    @Override // android.view.View
-    public final void onDraw(android.graphics.Canvas r15) {
-        /*
-            Method dump skipped, instructions count: 213
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: w6a.onDraw(android.graphics.Canvas):void");
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 0:
+                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+                if (this.b && !this.c && view == this.d.Y) {
+                    onAppear.addListener(new z09((Object) this, (byte) 13));
+                    ((ObjectAnimator) onAppear).addUpdateListener(new e29(this, (byte) 24));
+                }
+                return onAppear;
+            default:
+                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        float measuredWidth = getMeasuredWidth() - bm.M(35.0f);
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        float O = bm.O(10.5f);
-        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
-        setPivotX(measuredWidth);
-        setPivotY(measuredHeight);
+    @Override // android.transition.Fade, android.transition.Visibility
+    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
+        switch (this.a) {
+            case 1:
+                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+                if (!this.b && this.c && view == this.d.Y) {
+                    onDisappear.addListener(new z09((Object) this, (byte) 14));
+                    ((ObjectAnimator) onDisappear).addUpdateListener(new e29(this, (byte) 25));
+                }
+                return onDisappear;
+            default:
+                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
+        }
     }
 }

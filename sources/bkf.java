@@ -1,25 +1,199 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum bkf implements axd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class bkf extends luf {
+    private static final bkf zzb;
+    private int zzd;
+    private xlf zze;
+    private long zzf;
+    private int zzg;
+    private tuf zzh;
+    private tuf zzi;
+    private tuf zzj;
+    private tuf zzk;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    bkf(int i) {
-        this.a = i;
+    static {
+        bkf bkfVar = new bkf();
+        zzb = bkfVar;
+        luf.e(bkf.class, bkfVar);
     }
 
-    @Override // axd
-    public final int zza() {
-        return this.a;
+    public bkf() {
+        hwf hwfVar = hwf.d;
+        this.zzh = hwfVar;
+        this.zzi = hwfVar;
+        this.zzj = hwfVar;
+        this.zzk = hwfVar;
+    }
+
+    public static zjf l() {
+        return (zjf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(bkf bkfVar, xlf xlfVar) {
+        bkfVar.zze = xlfVar;
+        bkfVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void n(bkf bkfVar, long j) {
+        bkfVar.zzd |= 2;
+        bkfVar.zzf = j;
+    }
+
+    public static void o(bkf bkfVar, ArrayList arrayList) {
+        tuf tufVar = bkfVar.zzh;
+        if (!((btf) tufVar).a) {
+            tufVar = luf.b(tufVar);
+            bkfVar.zzh = tufVar;
+        }
+        Charset charset = uuf.a;
+        if (tufVar instanceof ArrayList) {
+            ((ArrayList) tufVar).ensureCapacity(arrayList.size() + tufVar.size());
+        }
+        int size = tufVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = io4.n(tufVar.size() - size, "Element at index ", " is null.");
+                int size3 = tufVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        xad.f(n);
+                        return;
+                    }
+                    tufVar.remove(size3);
+                }
+            } else {
+                tufVar.add(obj);
+            }
+        }
+    }
+
+    public static void p(bkf bkfVar, ArrayList arrayList) {
+        tuf tufVar = bkfVar.zzi;
+        if (!((btf) tufVar).a) {
+            tufVar = luf.b(tufVar);
+            bkfVar.zzi = tufVar;
+        }
+        Charset charset = uuf.a;
+        if (tufVar instanceof ArrayList) {
+            ((ArrayList) tufVar).ensureCapacity(arrayList.size() + tufVar.size());
+        }
+        int size = tufVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = io4.n(tufVar.size() - size, "Element at index ", " is null.");
+                int size3 = tufVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        xad.f(n);
+                        return;
+                    }
+                    tufVar.remove(size3);
+                }
+            } else {
+                tufVar.add(obj);
+            }
+        }
+    }
+
+    public static void q(bkf bkfVar, ArrayList arrayList) {
+        tuf tufVar = bkfVar.zzj;
+        if (!((btf) tufVar).a) {
+            tufVar = luf.b(tufVar);
+            bkfVar.zzj = tufVar;
+        }
+        Charset charset = uuf.a;
+        if (tufVar instanceof ArrayList) {
+            ((ArrayList) tufVar).ensureCapacity(arrayList.size() + tufVar.size());
+        }
+        int size = tufVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = io4.n(tufVar.size() - size, "Element at index ", " is null.");
+                int size3 = tufVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        xad.f(n);
+                        return;
+                    }
+                    tufVar.remove(size3);
+                }
+            } else {
+                tufVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(bkf bkfVar, ArrayList arrayList) {
+        tuf tufVar = bkfVar.zzk;
+        if (!((btf) tufVar).a) {
+            tufVar = luf.b(tufVar);
+            bkfVar.zzk = tufVar;
+        }
+        Charset charset = uuf.a;
+        if (tufVar instanceof ArrayList) {
+            ((ArrayList) tufVar).ensureCapacity(arrayList.size() + tufVar.size());
+        }
+        int size = tufVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = io4.n(tufVar.size() - size, "Element at index ", " is null.");
+                int size3 = tufVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        xad.f(n);
+                        return;
+                    }
+                    tufVar.remove(size3);
+                }
+            } else {
+                tufVar.add(obj);
+            }
+        }
+    }
+
+    @Override // luf
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new iwf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", yhf.y, "zzh", xjf.class, "zzi", ujf.class, "zzj", kkf.class, "zzk", fkf.class});
+        }
+        if (i2 == 3) {
+            return new bkf();
+        }
+        if (i2 == 4) {
+            return new zjf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

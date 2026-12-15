@@ -1,50 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public final class w45 {
+    public static final w45 c = new w45(false, Float.POSITIVE_INFINITY);
     public final float a;
-    public final int b;
-    public final float c;
-    public final int d;
-    public final float e;
-    public final int f;
-    public final float g;
-    public final float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final int l;
+    public final boolean b;
 
-    public w45(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
-        this.a = f;
-        this.b = i;
-        this.c = f2;
-        this.d = i2;
-        this.e = f3;
-        this.f = i3;
-        this.g = f4;
-        this.h = f5;
-        this.i = f6;
-        this.j = f7;
-        this.k = f8;
-        this.l = i4;
-    }
-
-    public final boolean a() {
-        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
-            return false;
+    public w45(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            gi6.j("distance must be >= 0");
+            throw null;
         }
-        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
-    }
-
-    public final boolean b() {
-        float f = this.g;
-        float f2 = this.i;
-        return f == f2 && this.h == f2;
-    }
-
-    public w45(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
-        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
+        this.a = f;
+        this.b = z;
     }
 }

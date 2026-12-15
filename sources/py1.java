@@ -4,7 +4,7 @@ import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class py1 implements bk {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -33,9 +33,9 @@ public final class py1 implements bk {
         }
         chatActivityEnterView.H5 = 0.0f;
         chatActivityEnterView.G5 = 0.0f;
-        db9 db9Var = chatActivityEnterView.h1;
-        if (db9Var != null) {
-            db9Var.setRotation(0.0f);
+        gb9 gb9Var = chatActivityEnterView.h1;
+        if (gb9Var != null) {
+            gb9Var.setRotation(0.0f);
             chatActivityEnterView.h1.setPivotX(r2.getWidth() / 2.0f);
             chatActivityEnterView.h1.setPivotY(r2.getHeight() / 2.0f);
             if (chatActivityEnterView.h1.getAnimatedDrawable() == chatActivityEnterView.D5) {

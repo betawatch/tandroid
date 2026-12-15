@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class uj0 implements u7a {
+public final class uj0 implements x7a {
     public final wj0 a;
     public final long b;
     public final long c;
@@ -19,23 +19,23 @@ public final class uj0 implements u7a {
         this.f = j5;
     }
 
-    @Override // u7a
+    @Override // x7a
     public final boolean d() {
         return true;
     }
 
-    @Override // u7a
+    @Override // x7a
     public final boolean e() {
         return false;
     }
 
-    @Override // u7a
-    public final t7a f(long j) {
-        w7a w7aVar = new w7a(j, vj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new t7a(w7aVar, w7aVar);
+    @Override // x7a
+    public final w7a f(long j) {
+        z7a z7aVar = new z7a(j, vj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new w7a(z7aVar, z7aVar);
     }
 
-    @Override // u7a
+    @Override // x7a
     public final long h() {
         return this.b;
     }

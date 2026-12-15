@@ -1,90 +1,110 @@
 // default package
 
 import android.content.Context;
-import android.content.DialogInterface;
-import android.os.Bundle;
-import android.util.Base64;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class z78 implements a53 {
-    public final /* synthetic */ bo6 a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class z78 extends FrameLayout implements vxb {
+    public boolean a;
+    public int b;
+    public final int c;
+    public final yxb d;
+    public final FrameLayout e;
+    public final mf0 f;
+    public final TextView h;
+    public final TextView n;
+    public final ImageView r;
+    public boolean s;
+    public String w;
 
-    public z78(bo6 bo6Var, Context context, int i) {
-        this.a = bo6Var;
-        this.b = context;
+    public z78(int i, yxb yxbVar, Context context) {
+        super(context);
         this.c = i;
+        this.d = yxbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        addView(frameLayout, h3f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        this.f = mf0Var;
+        mf0Var.setImageResource(R.drawable.msg2_permissions);
+        a();
+        frameLayout.addView(mf0Var, h3f.e(36, 36, 17));
+        TextView b = kbf.b(context, 15.0f, cyb.A6, true, null);
+        this.h = b;
+        b.setSingleLine();
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        b.setEllipsize(truncateAt);
+        addView(b, h3f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
+        int i2 = cyb.s6;
+        TextView b2 = kbf.b(context, 13.0f, i2, false, null);
+        this.n = b2;
+        b2.setSingleLine();
+        b2.setEllipsize(truncateAt);
+        addView(b2, h3f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.r = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_other);
+        ezb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
+        int i3 = cyb.c6;
+        wv9 c0 = cyb.c0(cyb.u0(i3, yxbVar), 1, -1);
+        azb M = ezb.M(i3);
+        imageView.setBackground(c0);
+        ezb.j(imageView, c0, null, M, yxbVar);
+        addView(imageView, h3f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
     }
 
-    @Override // a53
-    public final void M(Object obj) {
-        mz4 mz4Var = (mz4) obj;
-        boolean z = mz4Var instanceof su7;
-        bo6 bo6Var = this.a;
-        if (z) {
-            bo6Var.a(0L, null, "EMPTY");
-            return;
-        }
-        if (mz4Var instanceof jz4) {
-            bo6Var.a(0L, null, "CANCELLED");
-        } else if (mz4Var instanceof nz4) {
-            bo6Var.a(0L, null, "CANCELLED");
-        } else if (mz4Var != null) {
-            bo6Var.a(0L, null, mz4Var.getMessage());
-        }
+    public final void a() {
+        this.b = cyb.p1(0.3f, cyb.u0(cyb.A6, this.d));
+        this.a = true;
+        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // a53
-    public final void onResult(Object obj) {
-        final bo6 bo6Var = this.a;
-        x43 x43Var = ((pz4) obj).a;
-        TL_account.finishPasskeyLogin finishpasskeylogin = new TL_account.finishPasskeyLogin();
-        finishpasskeylogin.credential = new TL_account.inputPasskeyCredentialPublicKey();
-        try {
-            JSONObject jSONObject = new JSONObject(((Bundle) x43Var.a).getString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON"));
-            finishpasskeylogin.credential.id = jSONObject.getString("id");
-            finishpasskeylogin.credential.raw_id = jSONObject.getString("rawId");
-            JSONObject jSONObject2 = jSONObject.getJSONObject("response");
-            TL_account.inputPasskeyResponseLogin inputpasskeyresponselogin = new TL_account.inputPasskeyResponseLogin();
-            TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-            inputpasskeyresponselogin.client_data = tL_dataJSON;
-            tL_dataJSON.data = new String(Base64.decode(jSONObject2.getString("clientDataJSON"), 8));
-            inputpasskeyresponselogin.authenticator_data = Base64.decode(jSONObject2.getString("authenticatorData"), 8);
-            inputpasskeyresponselogin.signature = Base64.decode(jSONObject2.getString("signature"), 8);
-            String str = new String(Base64.decode(jSONObject2.getString("userHandle"), 8));
-            inputpasskeyresponselogin.user_handle = str;
-            int parseInt = Integer.parseInt(str.split(":")[0]);
-            final long parseLong = Long.parseLong(inputpasskeyresponselogin.user_handle.split(":")[1]);
-            finishpasskeylogin.credential.response = inputpasskeyresponselogin;
-            de deVar = new de(3, null, this.b);
-            deVar.r(500L);
-            int i = this.c;
-            if (parseInt != ConnectionsManager.getInstance(i).getCurrentDatacenterId()) {
-                int currentDatacenterId = ConnectionsManager.getInstance(i).getCurrentDatacenterId();
-                long currentAuthKeyId = ConnectionsManager.getInstance(i).getCurrentAuthKeyId();
-                ConnectionsManager.getInstance(i).setDefaultDatacenterId(parseInt);
-                finishpasskeylogin.flags |= 1;
-                finishpasskeylogin.from_dc_id = currentDatacenterId;
-                finishpasskeylogin.from_auth_key_id = currentAuthKeyId;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.s) {
+            Paint T0 = cyb.T0(this.d);
+            if (T0 == null) {
+                T0 = cyb.h0;
             }
-            final int sendRequestTyped = ConnectionsManager.getInstance(i).sendRequestTyped(finishpasskeylogin, new tc((byte) 0), new wz4(deVar, bo6Var, parseLong, (byte) 4), parseInt, 72);
-            final int i2 = this.c;
-            deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: y78
-                @Override // android.content.DialogInterface.OnCancelListener
-                public final void onCancel(DialogInterface dialogInterface) {
-                    ConnectionsManager.getInstance(i2).cancelRequest(sendRequestTyped, true);
-                    bo6Var.a(Long.valueOf(parseLong), null, "CANCELLED");
-                }
-            });
-        } catch (Exception e) {
-            zf4.g(e, true);
-            bo6Var.a(0L, null, e.getMessage());
+            canvas.drawRect(bm.M(hi6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - bm.M(hi6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), T0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // vxb
+    public final void updateColors() {
+        mf0 mf0Var;
+        int p1;
+        try {
+            if (!this.a || (mf0Var = this.f) == null || (p1 = cyb.p1(0.3f, cyb.u0(cyb.A6, this.d))) == this.b) {
+                return;
+            }
+            this.b = p1;
+            mf0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

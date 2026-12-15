@@ -1,26 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.method.LinkMovementMethod;
+import android.text.style.CharacterStyle;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class jjc extends ColorDrawable {
-    public final int a;
-    public final rxb b;
+public final class jjc extends LinkMovementMethod {
+    public final /* synthetic */ UndoView a;
 
-    public jjc(int i, rxb rxbVar) {
-        super(vxb.u0(i, rxbVar));
-        this.a = i;
-        this.b = rxbVar;
+    public jjc(UndoView undoView) {
+        this.a = undoView;
     }
 
-    @Override // android.graphics.drawable.ColorDrawable, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int u0 = vxb.u0(this.a, this.b);
-        if (getColor() != u0) {
-            setColor(u0);
+    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
+    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
+        CharacterStyle[] characterStyleArr;
+        try {
+            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
+                return false;
+            }
+            if (motionEvent.getAction() != 1) {
+                return super.onTouchEvent(textView, spannable, motionEvent);
+            }
+            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
+            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
+                this.a.b(characterStyleArr2[0]);
+            }
+            Selection.removeSelection(spannable);
+            return true;
+        } catch (Exception e) {
+            bg4.g(e, true);
+            return false;
         }
-        super.draw(canvas);
     }
 }

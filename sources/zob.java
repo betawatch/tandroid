@@ -1,24 +1,28 @@
 // default package
 
-import android.R;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class zob {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public final ImageView d;
-    public final ImageView e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public interface zob {
+    boolean a();
 
-    public zob(View view) {
-        this.a = (TextView) view.findViewById(R.id.text1);
-        this.b = (TextView) view.findViewById(R.id.text2);
-        this.c = (ImageView) view.findViewById(R.id.icon1);
-        this.d = (ImageView) view.findViewById(R.id.icon2);
-        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
-    }
+    void d(TextWatcher textWatcher);
+
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

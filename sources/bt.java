@@ -10,10 +10,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class bt extends e implements kv7 {
-    public ag9 a;
+public final class bt extends e implements nv7 {
+    public dg9 a;
     public at b;
     public boolean c;
     public TLRPC.GlobalPrivacySettings d;
@@ -35,17 +35,17 @@ public final class bt extends e implements kv7 {
         ArrayList arrayList2 = this.h;
         arrayList.addAll(arrayList2);
         arrayList2.clear();
-        arrayList2.add(new zs(0, 0, fi6.N0("ArchiveSettingUnmutedFolders")));
-        arrayList2.add(new zs(1, 1, fi6.N0("ArchiveSettingUnmutedFoldersCheck")));
-        arrayList2.add(new zs(2, 2, fi6.N0("ArchiveSettingUnmutedFoldersInfo")));
+        arrayList2.add(new zs(0, 0, hi6.N0("ArchiveSettingUnmutedFolders")));
+        arrayList2.add(new zs(1, 1, hi6.N0("ArchiveSettingUnmutedFoldersCheck")));
+        arrayList2.add(new zs(2, 2, hi6.N0("ArchiveSettingUnmutedFoldersInfo")));
         if (getMessagesController().T0().size() > 1) {
-            arrayList2.add(new zs(0, 3, fi6.N0("ArchiveSettingUnmutedChats")));
-            arrayList2.add(new zs(1, 4, fi6.N0("ArchiveSettingUnmutedChatsCheck")));
-            arrayList2.add(new zs(2, 5, fi6.N0("ArchiveSettingUnmutedChatsInfo")));
+            arrayList2.add(new zs(0, 3, hi6.N0("ArchiveSettingUnmutedChats")));
+            arrayList2.add(new zs(1, 4, hi6.N0("ArchiveSettingUnmutedChatsCheck")));
+            arrayList2.add(new zs(2, 5, hi6.N0("ArchiveSettingUnmutedChatsInfo")));
         }
-        arrayList2.add(new zs(0, 6, fi6.N0("NewChatsFromNonContacts")));
-        arrayList2.add(new zs(1, 7, fi6.N0("NewChatsFromNonContactsCheck")));
-        arrayList2.add(new zs(2, 8, fi6.N0("ArchiveAndMuteInfo")));
+        arrayList2.add(new zs(0, 6, hi6.N0("NewChatsFromNonContacts")));
+        arrayList2.add(new zs(1, 7, hi6.N0("NewChatsFromNonContactsCheck")));
+        arrayList2.add(new zs(2, 8, hi6.N0("ArchiveAndMuteInfo")));
         at atVar = this.b;
         if (atVar == null) {
             return;
@@ -63,28 +63,28 @@ public final class bt extends e implements kv7 {
         byte b = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(fi6.M0(2131754128, null));
+        this.simpleActionBar.setTitle(hi6.M0(2131754128, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, b));
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        ag9 ag9Var = new ag9(context, null);
-        this.a = ag9Var;
-        ag9Var.y1();
+        dg9 dg9Var = new dg9(context, null);
+        this.a = dg9Var;
+        dg9Var.y1();
         this.a.setLayoutManager(new ys((byte) 0, b, 0 == true ? 1 : 0));
         this.a.setVerticalScrollBarEnabled(false);
         this.a.setSectionsDrawBackground(true);
         this.a.setLayoutAnimation(null);
-        ag9 ag9Var2 = this.a;
+        dg9 dg9Var2 = this.a;
         at atVar = new at(this);
         this.b = atVar;
-        ag9Var2.setAdapter(atVar);
+        dg9Var2.setAdapter(atVar);
         ve3 ve3Var = new ve3();
         ve3Var.n(350L);
         ve3Var.o(f73.h);
         ve3Var.C = false;
         ve3Var.m = false;
         this.a.setItemAnimator(ve3Var);
-        frameLayout.addView(this.a, x2f.c(-1.0f, -1));
+        frameLayout.addView(this.a, h3f.c(-1.0f, -1));
         this.a.setOnItemClickListener(new u(this, (byte) 3));
         getContactsController().B();
         TLRPC.GlobalPrivacySettings globalPrivacySettings = getContactsController().Y;
@@ -96,10 +96,10 @@ public final class bt extends e implements kv7 {
         return this.fragmentView;
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i != ov7.m0) {
-            if (i == ov7.P2) {
+        if (i != rv7.m0) {
+            if (i == rv7.P2) {
                 a0(true);
                 return;
             }
@@ -120,11 +120,11 @@ public final class bt extends e implements kv7 {
                     if (T < arrayList.size()) {
                         byte b = ((zs) arrayList.get(T)).d;
                         if (b == 1) {
-                            ((tub) childAt).setChecked(this.d.keep_archived_unmuted);
+                            ((avb) childAt).setChecked(this.d.keep_archived_unmuted);
                         } else if (b == 4) {
-                            ((tub) childAt).setChecked(this.d.keep_archived_folders);
+                            ((avb) childAt).setChecked(this.d.keep_archived_folders);
                         } else if (b == 7) {
-                            ((tub) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
+                            ((avb) childAt).setChecked(this.d.archive_and_mute_new_noncontact_peers);
                         }
                     }
                 }
@@ -134,7 +134,7 @@ public final class bt extends e implements kv7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -145,13 +145,13 @@ public final class bt extends e implements kv7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, ov7.m0);
+        getNotificationCenter().b(this, rv7.m0);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ov7.m0);
+        getNotificationCenter().n(this, rv7.m0);
         super.onFragmentDestroy();
         if (this.c) {
             TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();

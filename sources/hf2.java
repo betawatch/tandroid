@@ -18,9 +18,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hf2 implements kv7 {
+public final class hf2 implements nv7 {
     public int E;
     public int F;
     public final ImageReceiver G;
@@ -60,11 +60,11 @@ public final class hf2 implements kv7 {
     public final int h0;
     public final long i0;
     public final long j0;
-    public final rxb k0;
-    public final uha l0;
+    public final yxb k0;
+    public final xha l0;
     public qm m0;
     public final Paint n;
-    public ls4 n0;
+    public ns4 n0;
     public int o0;
     public int p0;
     public float q0;
@@ -74,7 +74,7 @@ public final class hf2 implements kv7 {
     public StaticLayout x;
     public int y;
 
-    public hf2(int i, View view, long j, int i2, int i3, long j2, rxb rxbVar) {
+    public hf2(int i, View view, long j, int i2, int i3, long j2, yxb yxbVar) {
         Paint paint = new Paint(1);
         this.e = paint;
         TextPaint textPaint = new TextPaint(1);
@@ -96,9 +96,9 @@ public final class hf2 implements kv7 {
         this.g0 = i2;
         this.h0 = i3;
         this.i0 = j2;
-        this.Y = ij7.s1(i).v2(j);
-        this.k0 = rxbVar;
-        this.l0 = new uha(rxbVar);
+        this.Y = lj7.s1(i).v2(j);
+        this.k0 = yxbVar;
+        this.l0 = new xha(yxbVar);
         this.G = new ImageReceiver(view);
         paint.setStrokeWidth(bm.O(2.8f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -116,24 +116,24 @@ public final class hf2 implements kv7 {
         ArrayList W0;
         TLRPC.Dialog c;
         TLRPC.Dialog c2;
-        ij7 s1 = ij7.s1(k5.a(wkc.t0).a);
+        lj7 s1 = lj7.s1(k5.a(dlc.t0).a);
         SparseArray sparseArray = s1.w;
         iArr[0] = 0;
         iArr[1] = i;
         iArr[2] = i2;
         if (i2 != 0) {
-            ni7 ni7Var = (ni7) s1.L0.get(i2);
-            if (ni7Var == null) {
+            qi7 qi7Var = (qi7) s1.L0.get(i2);
+            if (qi7Var == null) {
                 return null;
             }
-            W0 = ni7Var.k;
+            W0 = qi7Var.k;
         } else {
             W0 = s1.W0(i);
         }
         for (int i3 = 0; i3 < W0.size(); i3++) {
             TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(i3);
             TLRPC.Chat M0 = s1.M0(Long.valueOf(-dialog.id));
-            if (M0 != null && dialog.id != j && dialog.unread_count > 0 && ri3.x(dialog) && !M0.megagroup && !s1.G2(dialog.id, false) && s1.E1(M0.restriction_reason) == null) {
+            if (M0 != null && dialog.id != j && dialog.unread_count > 0 && si3.x(dialog) && !M0.megagroup && !s1.G2(dialog.id, false) && s1.E1(M0.restriction_reason) == null) {
                 return dialog;
             }
         }
@@ -142,7 +142,7 @@ public final class hf2 implements kv7 {
         }
         if (i2 != 0) {
             for (int i4 = 0; i4 < s1.I0.size(); i4++) {
-                int i5 = ((ni7) s1.I0.get(i4)).a;
+                int i5 = ((qi7) s1.I0.get(i4)).a;
                 if (i2 != i5 && (c2 = c(j, i, i5, false, iArr)) != null) {
                     iArr[0] = 1;
                     return c2;
@@ -187,7 +187,7 @@ public final class hf2 implements kv7 {
         int i;
         int i2;
         float f5;
-        uha uhaVar;
+        xha xhaVar;
         float f6;
         float f7;
         float f8;
@@ -214,7 +214,7 @@ public final class hf2 implements kv7 {
         TLRPC.TL_forumTopic tL_forumTopic;
         int u02;
         Canvas canvas2 = canvas;
-        rxb rxbVar = this.k0;
+        yxb yxbVar = this.k0;
         u03 u03Var2 = this.d0;
         RectF rectF3 = u03Var2.f;
         if (this.b0 != es1Var) {
@@ -230,14 +230,14 @@ public final class hf2 implements kv7 {
             return;
         }
         float f18 = f < 0.2f ? 5.0f * f * f2 : f2;
-        uha uhaVar2 = this.l0;
-        uhaVar2.c(this.c, es1Var.getMeasuredHeight(), 0.0f, es1Var.getMeasuredHeight() - M);
+        xha xhaVar2 = this.l0;
+        xhaVar2.c(this.c, es1Var.getMeasuredHeight(), 0.0f, es1Var.getMeasuredHeight() - M);
         try {
-            if (this.n0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (u02 = vxb.u0(vxb.ld, rxbVar)) != this.o0) {
+            if (this.n0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (u02 = cyb.u0(cyb.ld, yxbVar)) != this.o0) {
                 this.o0 = u02;
                 this.n0.a(u02);
             }
-            if (this.m0 == null || (u0 = vxb.u0(vxb.Tc, rxbVar)) == this.p0) {
+            if (this.m0 == null || (u0 = cyb.u0(cyb.Tc, yxbVar)) == this.p0) {
                 f3 = 0.2f;
                 f4 = 8.0f;
             } else {
@@ -248,13 +248,13 @@ public final class hf2 implements kv7 {
                 } catch (Exception e) {
                     e = e;
                     f4 = 8.0f;
-                    zf4.g(e, true);
-                    int u03 = vxb.u0(vxb.g1(rxbVar) ? vxb.Ca : vxb.Tc, rxbVar);
+                    bg4.g(e, true);
+                    int u03 = cyb.u0(cyb.g1(yxbVar) ? cyb.Ca : cyb.Tc, yxbVar);
                     textPaint = this.f;
                     textPaint.setColor(u03);
                     paint = this.e;
                     paint.setColor(u03);
-                    this.h.setColor(vxb.u0(vxb.Ge, rxbVar));
+                    this.h.setColor(cyb.u0(cyb.Ge, yxbVar));
                     int alpha2 = textPaint.getAlpha();
                     alpha = paint.getAlpha();
                     this.q0 = f18;
@@ -264,7 +264,7 @@ public final class hf2 implements kv7 {
                     }
                     i2 = alpha;
                     f5 = M;
-                    uhaVar = uhaVar2;
+                    xhaVar = xhaVar2;
                     boolean z2 = this.N;
                     if (f == 1.0f) {
                     }
@@ -284,14 +284,14 @@ public final class hf2 implements kv7 {
                     f10 = f8;
                     float M3 = (this.L * (bm.M(56.0f) + f21)) + ((1.0f - this.L) * (-bm.M(f4)));
                     RectF rectF4 = bm.P;
-                    uha uhaVar3 = uhaVar;
+                    xha xhaVar3 = xhaVar;
                     rectF4.set(f6 - max, f21, f6 + max, M3);
                     if (this.L > 0.0f) {
                     }
                     f11 = 1.0f;
                     if (this.X) {
                     }
-                    float z3 = go4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
+                    float z3 = io4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
                     canvas2.save();
                     rectF4.inset(bm.M(1.0f), bm.M(1.0f));
                     canvas2.clipRect(rectF4);
@@ -321,7 +321,7 @@ public final class hf2 implements kv7 {
                         float f23 = (r4 - this.y) / 2.0f;
                         rectF5.set(f23, M5, this.c - f23, this.s.getHeight() + M5);
                         rectF5.inset(-bm.M(f4), -bm.M(4.0f));
-                        canvas2.drawRoundRect(rectF5, bm.M(15.0f), bm.M(15.0f), uhaVar.b(f18, 1));
+                        canvas2.drawRoundRect(rectF5, bm.M(15.0f), bm.M(15.0f), xhaVar.b(f18, 1));
                         canvas2.save();
                         canvas2.translate((this.c - this.y) / 2.0f, M5);
                         this.s.draw(canvas2);
@@ -340,7 +340,7 @@ public final class hf2 implements kv7 {
                         float f26 = f13;
                         imageReceiver.i0(f6 - f25, f24, f26, f26);
                         if (this.Y) {
-                            ((f96) ((lp2) imageReceiver.t()).b).i = f;
+                            ((h96) ((lp2) imageReceiver.t()).b).i = f;
                         }
                         if (this.L > 0.0f) {
                         }
@@ -354,13 +354,13 @@ public final class hf2 implements kv7 {
                     this.m0.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
                 } catch (Exception e2) {
                     e = e2;
-                    zf4.g(e, true);
-                    int u032 = vxb.u0(vxb.g1(rxbVar) ? vxb.Ca : vxb.Tc, rxbVar);
+                    bg4.g(e, true);
+                    int u032 = cyb.u0(cyb.g1(yxbVar) ? cyb.Ca : cyb.Tc, yxbVar);
                     textPaint = this.f;
                     textPaint.setColor(u032);
                     paint = this.e;
                     paint.setColor(u032);
-                    this.h.setColor(vxb.u0(vxb.Ge, rxbVar));
+                    this.h.setColor(cyb.u0(cyb.Ge, yxbVar));
                     int alpha22 = textPaint.getAlpha();
                     alpha = paint.getAlpha();
                     this.q0 = f18;
@@ -370,7 +370,7 @@ public final class hf2 implements kv7 {
                     }
                     i2 = alpha;
                     f5 = M;
-                    uhaVar = uhaVar2;
+                    xhaVar = xhaVar2;
                     boolean z22 = this.N;
                     if (f == 1.0f) {
                     }
@@ -390,14 +390,14 @@ public final class hf2 implements kv7 {
                     f10 = f8;
                     float M32 = (this.L * (bm.M(56.0f) + f212)) + ((1.0f - this.L) * (-bm.M(f4)));
                     RectF rectF42 = bm.P;
-                    uha uhaVar32 = uhaVar;
+                    xha xhaVar32 = xhaVar;
                     rectF42.set(f6 - max3, f212, f6 + max3, M32);
                     if (this.L > 0.0f) {
                     }
                     f11 = 1.0f;
                     if (this.X) {
                     }
-                    float z32 = go4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
+                    float z32 = io4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
                     canvas2.save();
                     rectF42.inset(bm.M(1.0f), bm.M(1.0f));
                     canvas2.clipRect(rectF42);
@@ -432,12 +432,12 @@ public final class hf2 implements kv7 {
             e = e3;
             f3 = 0.2f;
         }
-        int u0322 = vxb.u0(vxb.g1(rxbVar) ? vxb.Ca : vxb.Tc, rxbVar);
+        int u0322 = cyb.u0(cyb.g1(yxbVar) ? cyb.Ca : cyb.Tc, yxbVar);
         textPaint = this.f;
         textPaint.setColor(u0322);
         paint = this.e;
         paint.setColor(u0322);
-        this.h.setColor(vxb.u0(vxb.Ge, rxbVar));
+        this.h.setColor(cyb.u0(cyb.Ge, yxbVar));
         int alpha222 = textPaint.getAlpha();
         alpha = paint.getAlpha();
         this.q0 = f18;
@@ -446,9 +446,9 @@ public final class hf2 implements kv7 {
         if ((f >= 1.0f || this.R >= 1.0f) && (f >= 1.0f || this.R != 1.0f)) {
             i2 = alpha;
             f5 = M;
-            uhaVar = uhaVar2;
+            xhaVar = xhaVar2;
         } else {
-            uhaVar = uhaVar2;
+            xhaVar = xhaVar2;
             long currentTimeMillis = System.currentTimeMillis();
             i2 = alpha;
             f5 = M;
@@ -487,7 +487,7 @@ public final class hf2 implements kv7 {
             f10 = f8;
             float M322 = (this.L * (bm.M(56.0f) + f2122)) + ((1.0f - this.L) * (-bm.M(f4)));
             RectF rectF422 = bm.P;
-            uha uhaVar322 = uhaVar;
+            xha xhaVar322 = xhaVar;
             rectF422.set(f6 - max32, f2122, f6 + max32, M322);
             if (this.L > 0.0f || this.S) {
                 f11 = 1.0f;
@@ -528,19 +528,19 @@ public final class hf2 implements kv7 {
                 this.r.rQuadTo(width, 0.0f, width, f28);
                 this.r.rLineTo(0.0f, -(height - f29));
                 this.r.close();
-                uhaVar = uhaVar322;
-                canvas2.drawPath(this.r, uhaVar.b(this.q0, 1));
+                xhaVar = xhaVar322;
+                canvas2.drawPath(this.r, xhaVar.b(this.q0, 1));
             } else {
                 i3 = alpha222;
                 f12 = f2122;
                 u03Var = u03Var2;
                 rectF = rectF3;
                 f13 = f2022;
-                uhaVar = uhaVar322;
+                xhaVar = xhaVar322;
                 float f35 = this.d;
-                canvas2.drawRoundRect(rectF422, f35, f35, uhaVar.b(this.q0 * f11, 1));
+                canvas2.drawRoundRect(rectF422, f35, f35, xhaVar.b(this.q0 * f11, 1));
             }
-            float z322 = go4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
+            float z322 = io4.z(1.0f, f, bm.M(f4), f12 + bm.M(24.0f)) - (bm.M(36.0f) * this.L);
             canvas2.save();
             rectF422.inset(bm.M(1.0f), bm.M(1.0f));
             canvas2.clipRect(rectF422);
@@ -627,7 +627,7 @@ public final class hf2 implements kv7 {
             float f232 = (r4 - this.y) / 2.0f;
             rectF52.set(f232, M52, this.c - f232, this.s.getHeight() + M52);
             rectF52.inset(-bm.M(f4), -bm.M(4.0f));
-            canvas2.drawRoundRect(rectF52, bm.M(15.0f), bm.M(15.0f), uhaVar.b(f18, 1));
+            canvas2.drawRoundRect(rectF52, bm.M(15.0f), bm.M(15.0f), xhaVar.b(f18, 1));
             canvas2.save();
             canvas2.translate((this.c - this.y) / 2.0f, M52);
             this.s.draw(canvas2);
@@ -645,15 +645,15 @@ public final class hf2 implements kv7 {
             imageReceiver.q0((int) f252);
             float f262 = f13;
             imageReceiver.i0(f6 - f252, f242, f262, f262);
-            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof lp2) && (((lp2) imageReceiver.t()).b instanceof f96)) {
-                ((f96) ((lp2) imageReceiver.t()).b).i = f;
+            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof lp2) && (((lp2) imageReceiver.t()).b instanceof h96)) {
+                ((h96) ((lp2) imageReceiver.t()).b).i = f;
             }
             if (this.L > 0.0f || !this.c0) {
                 imageReceiver.h(canvas2, null);
             } else {
                 float f44 = imageReceiver.L0;
                 float f45 = imageReceiver.M0;
-                canvas2.saveLayerAlpha(f44, f45, imageReceiver.N0 + f44, imageReceiver.O0 + f45, ov7.d4, 31);
+                canvas2.saveLayerAlpha(f44, f45, imageReceiver.N0 + f44, imageReceiver.O0 + f45, rv7.d4, 31);
                 imageReceiver.h(canvas2, null);
                 float f46 = this.L;
                 u03 u03Var3 = u03Var;
@@ -684,7 +684,7 @@ public final class hf2 implements kv7 {
                             f17 = 14.0f;
                         } else {
                             f17 = 14.0f;
-                            z = go4.z(1.0f, f49, i8, i7 * f49);
+                            z = io4.z(1.0f, f49, i8, i7 * f49);
                         }
                         u03Var3.e(z);
                         float f50 = u03Var3.A;
@@ -708,7 +708,7 @@ public final class hf2 implements kv7 {
                 u03Var3.e(u03Var3.r);
                 canvas2.scale(f52, f52, (u03Var3.r / 2.0f) + u03Var3.z + bm.M(12.0f) + f6, (f242 - bm.M(f16)) + bm.M(f17));
                 canvas2.translate(f6 + bm.M(12.0f), f242 - bm.M(f16));
-                u03Var3.d = uhaVar.b(f18, 1);
+                u03Var3.d = xhaVar.b(f18, 1);
                 u03Var3.a(canvas2);
                 canvas2.restore();
             }
@@ -719,14 +719,14 @@ public final class hf2 implements kv7 {
     }
 
     public final void b(Canvas canvas, int i, int i2) {
-        int i3 = vxb.Gl;
-        rxb rxbVar = this.k0;
-        int u0 = vxb.u0(i3, rxbVar);
+        int i3 = cyb.Gl;
+        yxb yxbVar = this.k0;
+        int u0 = cyb.u0(i3, yxbVar);
         TextPaint textPaint = this.h;
         textPaint.setColor(u0);
-        Paint c = rxbVar != null ? rxbVar.c("paintChatComposeBackground") : null;
+        Paint c = yxbVar != null ? yxbVar.c("paintChatComposeBackground") : null;
         if (c == null) {
-            c = vxb.U0("paintChatComposeBackground");
+            c = cyb.U0("paintChatComposeBackground");
         }
         int alpha = c.getAlpha();
         int alpha2 = textPaint.getAlpha();
@@ -992,10 +992,10 @@ public final class hf2 implements kv7 {
         this.K.start();
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.Dialog dialog;
-        if (this.a0 == 0 || (dialog = (TLRPC.Dialog) ij7.s1(this.f0).T.f(this.a0)) == null) {
+        if (this.a0 == 0 || (dialog = (TLRPC.Dialog) lj7.s1(this.f0).T.f(this.a0)) == null) {
             return;
         }
         int i3 = dialog.unread_count;
@@ -1027,15 +1027,15 @@ public final class hf2 implements kv7 {
         this.b = iArr[2];
         this.S = false;
         int i3 = this.f0;
-        TLRPC.Chat M0 = ij7.s1(i3).M0(Long.valueOf(-c.id));
+        TLRPC.Chat M0 = lj7.s1(i3).M0(Long.valueOf(-c.id));
         this.H = M0;
         if (M0 == null) {
-            this.H = ij7.s1(i3).M0(Long.valueOf(c.id));
+            this.H = lj7.s1(i3).M0(Long.valueOf(c.id));
         }
-        ad0 ad0Var = new ad0((rxb) null);
+        ad0 ad0Var = new ad0((yxb) null);
         ad0Var.p(this.H);
-        this.G.d0(qt5.a(1, this.H), "50_50", ad0Var, null, wkc.h(0).f(), 0);
-        ij7.s1(i3).r0(c.id, 0, null);
+        this.G.d0(st5.a(1, this.H), "50_50", ad0Var, null, dlc.h(0).f(), 0);
+        lj7.s1(i3).r0(c.id, 0, null);
         int i4 = c.unread_count;
         this.d0.c(i4, false);
         this.c0 = i4 > 0;
@@ -1053,12 +1053,12 @@ public final class hf2 implements kv7 {
         this.b = iArr[2];
         this.S = false;
         this.H = chat;
-        ad0 ad0Var = new ad0((rxb) null);
+        ad0 ad0Var = new ad0((yxb) null);
         ad0Var.p(this.H);
-        this.G.d0(qt5.a(1, this.H), "50_50", ad0Var, null, wkc.h(0).f(), 0);
+        this.G.d0(st5.a(1, this.H), "50_50", ad0Var, null, dlc.h(0).f(), 0);
         int i = this.f0;
-        ij7.s1(i).r0(-chat.id, 0, null);
-        TLRPC.Dialog S0 = ij7.s1(i).S0(-chat.id);
+        lj7.s1(i).r0(-chat.id, 0, null);
+        TLRPC.Dialog S0 = lj7.s1(i).S0(-chat.id);
         int i2 = S0 == null ? 0 : S0.unread_count;
         this.d0.c(i2, false);
         this.c0 = i2 > 0;
@@ -1082,7 +1082,7 @@ public final class hf2 implements kv7 {
         imageReceiver.f();
         long j = -this.j0;
         int i = this.f0;
-        ArrayList l = ij7.s1(i).j4.l(j);
+        ArrayList l = lj7.s1(i).j4.l(j);
         if (l == null || l.size() <= 1) {
             tL_forumTopic = null;
         } else {
@@ -1102,7 +1102,7 @@ public final class hf2 implements kv7 {
         this.S = false;
         this.I = tL_forumTopic;
         int i3 = tL_forumTopic.id;
-        rxb rxbVar = this.k0;
+        yxb yxbVar = this.k0;
         if (i3 == 1) {
             es1 es1Var3 = this.b0;
             if (es1Var3 != null && (qmVar2 = this.m0) != null) {
@@ -1110,10 +1110,10 @@ public final class hf2 implements kv7 {
             }
             this.m0 = null;
             Context context = this.U.getContext();
-            int i4 = vxb.ld;
-            ls4 c = ms4.c(context, 1.0f, vxb.u0(i4, rxbVar), true);
+            int i4 = cyb.ld;
+            ns4 c = os4.c(context, 1.0f, cyb.u0(i4, yxbVar), true);
             this.n0 = c != null ? c : null;
-            this.o0 = vxb.u0(i4, rxbVar);
+            this.o0 = cyb.u0(i4, yxbVar);
             imageReceiver.g0(c);
         } else if (tL_forumTopic.icon_emoji_id != 0) {
             qm qmVar3 = this.m0;
@@ -1124,7 +1124,7 @@ public final class hf2 implements kv7 {
                 }
                 qm qmVar5 = new qm(22, i, tL_forumTopic.icon_emoji_id);
                 this.m0 = qmVar5;
-                int u0 = vxb.u0(vxb.Tc, rxbVar);
+                int u0 = cyb.u0(cyb.Tc, yxbVar);
                 this.p0 = u0;
                 qmVar5.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
             }
@@ -1139,7 +1139,7 @@ public final class hf2 implements kv7 {
                 qmVar.o(es1Var4);
             }
             this.m0 = null;
-            imageReceiver.g0(ms4.e(tL_forumTopic));
+            imageReceiver.g0(os4.e(tL_forumTopic));
         }
         int i5 = tL_forumTopic.unread_count;
         this.d0.c(i5, false);

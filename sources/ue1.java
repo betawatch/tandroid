@@ -6,18 +6,18 @@ import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ue1 implements xo {
     public final CastDevice a;
-    public final axf b;
+    public final kxf b;
     public final Bundle c;
     public final String d = UUID.randomUUID().toString();
 
-    public /* synthetic */ ue1(s37 s37Var) {
-        this.a = (CastDevice) s37Var.b;
-        this.b = (axf) s37Var.c;
-        this.c = (Bundle) s37Var.d;
+    public /* synthetic */ ue1(v37 v37Var) {
+        this.a = (CastDevice) v37Var.b;
+        this.b = (kxf) v37Var.c;
+        this.c = (Bundle) v37Var.d;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
@@ -35,7 +35,7 @@ public final class ue1 implements xo {
             return false;
         }
         ue1 ue1Var = (ue1) obj;
-        if (x5f.a(this.a, ue1Var.a)) {
+        if (h6f.a(this.a, ue1Var.a)) {
             Bundle bundle = ue1Var.c;
             Bundle bundle2 = this.c;
             if (bundle2 != null && bundle != null) {
@@ -43,11 +43,11 @@ public final class ue1 implements xo {
                     Set<String> keySet = bundle2.keySet();
                     if (keySet.containsAll(bundle.keySet())) {
                         for (String str : keySet) {
-                            if (!x5f.a(bundle2.get(str), bundle.get(str))) {
+                            if (!h6f.a(bundle2.get(str), bundle.get(str))) {
                                 break;
                             }
                         }
-                        if (x5f.a(this.d, ue1Var.d)) {
+                        if (h6f.a(this.d, ue1Var.d)) {
                             return true;
                         }
                     }

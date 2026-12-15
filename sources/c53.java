@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class c53 extends c4 {
     public static final Parcelable.Creator<c53> CREATOR = new p41((byte) 13);
@@ -28,27 +28,27 @@ public final class c53 extends c4 {
         this.d = str2;
         this.e = str3;
         this.f = str4;
-        boolean z = (ymb.h(str3) || ymb.h(str4)) ? false : true;
-        boolean z2 = !ymb.h(str) && str3.length() == 0 && str4.length() == 0;
+        boolean z = (fnb.h(str3) || fnb.h(str4)) ? false : true;
+        boolean z2 = !fnb.h(str) && str3.length() == 0 && str4.length() == 0;
         if (z || z2) {
             return;
         }
         StringBuilder sb = new StringBuilder(String.valueOf(str4).length() + String.valueOf(str).length() + 31 + String.valueOf(str3).length() + 19 + 69);
-        a37.u(sb, "Either type: ", str, ", or requestType: ", str3);
-        ei6.j(a37.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
+        d37.u(sb, "Either type: ", str, ", or requestType: ", str3);
+        gi6.j(d37.o(" and protocolType: ", str4, " must be specified, but at least one contains an invalid blank value.", sb));
         throw null;
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.b(parcel, 2, this.b);
-        c9f.b(parcel, 3, this.c);
-        c9f.l(parcel, 4, this.d);
-        c9f.l(parcel, 5, this.e);
-        c9f.l(parcel, 6, this.f);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.b(parcel, 2, this.b);
+        m9f.b(parcel, 3, this.c);
+        m9f.l(parcel, 4, this.d);
+        m9f.l(parcel, 5, this.e);
+        m9f.l(parcel, 6, this.f);
+        m9f.s(parcel, r);
     }
 }

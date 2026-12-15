@@ -4,35 +4,35 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class s12 extends ol8 {
-    public final /* synthetic */ qu6 a;
+public final class s12 extends rl8 {
+    public final /* synthetic */ tu6 a;
     public final /* synthetic */ b32 b;
 
-    public s12(b32 b32Var, qu6 qu6Var) {
+    public s12(b32 b32Var, tu6 tu6Var) {
         this.b = b32Var;
-        this.a = qu6Var;
+        this.a = tu6Var;
     }
 
-    @Override // ol8, ul8
-    public final void L(int i, qoc qocVar, final boolean z, final int i2, int i3, final boolean z2) {
+    @Override // rl8, xl8
+    public final void L(int i, xoc xocVar, final boolean z, final int i2, int i3, final boolean z2) {
         b32 b32Var = this.b;
         b32Var.u4 = true;
         if (b32Var.d3 == null) {
             return;
         }
-        final qu6 qu6Var = this.a;
-        qu6Var.s = qocVar;
-        dk.X(b32Var.N2, 0L, b32Var.f0() + 1, new qmc() { // from class: r12
-            @Override // qmc
+        final tu6 tu6Var = this.a;
+        tu6Var.s = xocVar;
+        dk.X(b32Var.N2, 0L, b32Var.f0() + 1, new xmc() { // from class: r12
+            @Override // xmc
             public final void a(Object obj) {
                 ArrayList arrayList = ChatAttachAlertPhotoLayout.Z1;
                 arrayList.clear();
                 HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                 hashMap.clear();
                 arrayList.add(0);
-                hashMap.put(0, qu6Var);
+                hashMap.put(0, tu6Var);
                 s12.this.b.d3.C1(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
             }
         });

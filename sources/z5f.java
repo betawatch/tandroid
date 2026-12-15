@@ -1,30 +1,37 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class z5f {
-    public final p5f a;
-    public final Integer b;
+public enum z5f implements qzd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    public /* synthetic */ z5f(jgc jgcVar) {
-        this.a = (p5f) jgcVar.b;
-        this.b = (Integer) jgcVar.c;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    z5f(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof z5f)) {
-            return false;
-        }
-        z5f z5fVar = (z5f) obj;
-        return x5f.a(this.a, z5fVar.a) && x5f.a(this.b, z5fVar.b) && x5f.a(null, null) && x5f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+    @Override // qzd
+    public final int zza() {
+        return this.a;
     }
 }

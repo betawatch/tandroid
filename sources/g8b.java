@@ -1,29 +1,27 @@
 // default package
 
+import android.content.Context;
 import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class g8b extends ClickableSpan {
     public final /* synthetic */ vy0[] a;
-    public final /* synthetic */ long b;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    public g8b(vy0[] vy0VarArr, long j) {
+    public g8b(vy0[] vy0VarArr, Context context, boolean z) {
         this.a = vy0VarArr;
-        this.b = j;
+        this.b = context;
+        this.c = z;
     }
 
     @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
         this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(gw1.da(this.b));
-        }
+        v11.u(this.b, hi6.M0(this.c ? 2131744487 : 2131744484, null));
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle

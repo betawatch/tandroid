@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mf3 extends k84 {
+public final class mf3 extends m84 {
     public static final mf3 d;
     public k03 c;
 
     static {
-        int i = ttb.c;
-        int i2 = ttb.d;
-        long j = ttb.e;
-        String str = ttb.a;
+        int i = aub.c;
+        int i2 = aub.d;
+        long j = aub.e;
+        String str = aub.a;
         mf3 mf3Var = new mf3();
         mf3Var.c = new k03(i, j, str, i2);
         d = mf3Var;

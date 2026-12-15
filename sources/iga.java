@@ -1,88 +1,22 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class iga {
-    public String e;
-    public String f;
-    public String g;
-    public long h;
-    public long i;
-    public int j;
-    public double k;
-    public long l;
-    public long m;
-    public final /* synthetic */ nga o;
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final ArrayList d = new ArrayList();
-    public int n = ConnectionsManager.DEFAULT_DATACENTER_ID;
+public final class iga implements RequestDelegate {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ jga b;
 
-    public iga(nga ngaVar) {
-        this.o = ngaVar;
+    public iga(jga jgaVar, Runnable runnable) {
+        this.b = jgaVar;
+        this.a = runnable;
     }
 
-    public final void a(String str, long j, float f) {
-        this.b.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.c;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            this.i = ((Long) ((Map.Entry) it.next()).getValue()).longValue() + this.i;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.i;
-        if (j2 != this.m) {
-            if (elapsedRealtime != this.l) {
-                double d = (j2 - r0) / ((elapsedRealtime - r2) / 1000.0d);
-                double d2 = this.k;
-                if (d2 == 0.0d) {
-                    this.k = d;
-                } else {
-                    d = (d * 0.01d) + (0.99d * d2);
-                    this.k = d;
-                }
-                this.n = (int) (((this.h - j2) * 1000) / d);
-                this.m = j2;
-                this.l = elapsedRealtime;
-            }
-        }
-        int i = (int) ((j2 / this.h) * 100.0f);
-        if (this.j != i) {
-            this.j = i;
-            this.o.getNotificationCenter().k(ov7.y1, this.e);
-        }
-    }
-
-    public final void b() {
-        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
-        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
-        tL_stickers_createStickerSet.title = this.f;
-        tL_stickers_createStickerSet.short_name = this.e;
-        String str = this.g;
-        if (str != null) {
-            tL_stickers_createStickerSet.software = str;
-            tL_stickers_createStickerSet.flags |= 8;
-        }
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((gga) arrayList.get(i)).f;
-            if (tL_inputStickerSetItem != null) {
-                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
-            }
-        }
-        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new hga(this, tL_stickers_createStickerSet));
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new eq9((Object) this, (Object) tLObject, (Object) this.a, (byte) 19));
     }
 }

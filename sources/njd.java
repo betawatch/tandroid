@@ -1,162 +1,99 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class njd extends red implements List, RandomAccess, j$.util.List {
-    public static final kjd n = new kjd(pjd.w, 0);
+public final class njd {
+    public kh6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile ly g;
+    public volatile ly h;
+    public final Semaphore i;
+    public final Set j;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
+    public njd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
     }
 
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                kjd listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        ly lyVar = this.g;
+        Executor executor = this.f;
+        if (lyVar.b == 1) {
+            lyVar.b = 2;
+            executor.execute(lyVar.a);
+            return;
+        }
+        int F = ct8.F(lyVar.b);
+        if (F == 1) {
+            prb.b("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            prb.b("We should never reach this state");
+        } else {
+            prb.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
+
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
             }
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
+        ly lyVar = this.h;
+        ly lyVar2 = this.g;
+        if (lyVar != null) {
+            lyVar2.getClass();
+            this.g = null;
+            return false;
         }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
+        lyVar2.getClass();
+        ly lyVar3 = this.g;
+        lyVar3.c.set(true);
+        boolean cancel = lyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
         }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
+        this.g = null;
+        return cancel;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
+    public final void c() {
+        b();
+        this.g = new ly(this);
+        a();
     }
 
-    @Override // red
-    public int l(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public njd subList(int i, int i2) {
-        tef.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? pjd.w : new mjd(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final kjd listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? n : new kjd(this, i);
-        }
-        tu3.g(tef.c(i, size, "index"));
-        return null;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
     }
 }

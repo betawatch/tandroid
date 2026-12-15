@@ -1,70 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class j4f {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
-        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
+public final class j4f extends the {
+    private static final j4f zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private b1f zzg;
+    private n1f zzh;
+
+    static {
+        j4f j4fVar = new j4f();
+        zzb = j4fVar;
+        the.k(j4f.class, j4fVar);
     }
 
-    public static int b(Context context) {
-        return hp2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
+    public static /* synthetic */ void n(j4f j4fVar, vwe vweVar) {
+        j4fVar.zzf = vweVar;
+        j4fVar.zze = 2;
     }
 
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
-            return typedValue.getFloat();
+    public static /* synthetic */ void o(j4f j4fVar, vxe vxeVar) {
+        j4fVar.zzf = vxeVar;
+        j4fVar.zze = 3;
+    }
+
+    public static /* synthetic */ void p(j4f j4fVar, lze lzeVar) {
+        lzeVar.getClass();
+        j4fVar.zzf = lzeVar;
+        j4fVar.zze = 7;
+    }
+
+    public static /* synthetic */ void q(j4f j4fVar, b1f b1fVar) {
+        b1fVar.getClass();
+        j4fVar.zzg = b1fVar;
+        j4fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(j4f j4fVar, p5f p5fVar) {
+        j4fVar.zzf = p5fVar;
+        j4fVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(j4f j4fVar, e6f e6fVar) {
+        j4fVar.zzf = e6fVar;
+        j4fVar.zze = 4;
+    }
+
+    public static b4f t() {
+        return (b4f) zzb.f();
+    }
+
+    @Override // the
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return 0.5f;
-    }
-
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = u1e.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+        if (i2 == 2) {
+            return new lqe(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", vwe.class, vxe.class, e6f.class, l0f.class, "zzh", lze.class, p5f.class});
         }
-        obtainStyledAttributes.recycle();
-        return a;
-    }
-
-    public static int e(Context context) {
-        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
-    }
-
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
+        if (i2 == 3) {
+            return new j4f();
         }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        if (progressBar.isIndeterminate()) {
-            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
+        if (i2 == 4) {
+            return new b4f(zzb);
         }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

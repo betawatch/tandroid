@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class pcf {
-    public static long a(p68 p68Var, int i, int i2) {
-        p68Var.N(i);
-        if (p68Var.a() < 5) {
-            return -9223372036854775807L;
+public final class pcf implements fdf {
+    public final ArrayList a;
+
+    public pcf(Context context, xbf xbfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        xbfVar.getClass();
+        arrayList.add(new jef(context, xbfVar));
+    }
+
+    @Override // fdf
+    public final void a(oy oyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((fdf) obj).a(oyVar);
         }
-        int m = p68Var.m();
-        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || p68Var.A() < 7 || p68Var.a() < 7 || (p68Var.A() & 16) != 16) {
-            return -9223372036854775807L;
-        }
-        p68Var.k(0, 6, new byte[6]);
-        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
     }
 }

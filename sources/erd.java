@@ -1,70 +1,80 @@
 // default package
 
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class erd extends wsd {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ double s;
-    public final /* synthetic */ ri9 t;
+public final class erd extends c4 {
+    public static final Parcelable.Creator<erd> CREATOR = new nvf(13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ erd(ri9 ri9Var, double d, byte b) {
-        super(ri9Var, false);
-        this.r = b;
-        this.t = ri9Var;
-        this.s = d;
+    public erd() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
     }
 
-    @Override // wsd
-    public final void n() {
-        byte b = this.r;
-        double d = this.s;
-        ri9 ri9Var = this.t;
-        switch (b) {
-            case 0:
-                iod iodVar = ri9Var.c;
-                pod o = o();
-                iodVar.getClass();
-                if (Double.isInfinite(d) || Double.isNaN(d)) {
-                    throw new IllegalArgumentException("Volume cannot be " + d);
-                }
-                JSONObject jSONObject = new JSONObject();
-                long l = iodVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
-                    jSONObject.put("mediaSessionId", iodVar.p());
-                    JSONObject jSONObject2 = new JSONObject();
-                    jSONObject2.put("level", d);
-                    jSONObject.put("volume", jSONObject2);
-                } catch (JSONException unused) {
-                }
-                iodVar.n(l, jSONObject.toString());
-                iodVar.n.a(l, o);
-                return;
-            default:
-                iod iodVar2 = ri9Var.c;
-                pod o2 = o();
-                if (iodVar2.f == null) {
-                    throw new wnd();
-                }
-                JSONObject jSONObject3 = new JSONObject();
-                long l2 = iodVar2.l();
-                try {
-                    jSONObject3.put("requestId", l2);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
-                    jSONObject3.put("playbackRate", d);
-                    z6f.i(iodVar2.f, "mediaStatus should not be null");
-                    jSONObject3.put("mediaSessionId", iodVar2.f.b);
-                } catch (JSONException unused2) {
-                }
-                iodVar2.n(l2, jSONObject3.toString());
-                iodVar2.u.a(l2, o2);
-                return;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            ct8.A("{ completionToken: '", str, "' } ", sb);
         }
+        String str2 = this.d;
+        if (str2 != null) {
+            ct8.A("{ accountName: '", str2, "' } ", sb);
+        }
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
+            }
+            sb.append("] } ");
+        }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        int i2 = this.a;
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m9f.l(parcel, 3, this.c);
+        m9f.l(parcel, 4, this.d);
+        m9f.c(parcel, 5, this.e);
+        m9f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        m9f.s(parcel, r);
+    }
+
+    public erd(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

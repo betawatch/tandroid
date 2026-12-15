@@ -1,20 +1,32 @@
 // default package
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pz9 extends ViewOutlineProvider {
-    public final /* synthetic */ zz9 a;
+public final /* synthetic */ class pz9 implements vd, vz7 {
+    public final /* synthetic */ c0a a;
 
-    public pz9(zz9 zz9Var) {
-        this.a = zz9Var;
+    public /* synthetic */ pz9(c0a c0aVar) {
+        this.a = c0aVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * bm.M(12.0f));
+    @Override // vd
+    public final void o(de deVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
+        }
+        this.a.dismiss();
+        rv7.e().k(rv7.w2, new Object[0]);
+    }
+
+    @Override // vz7
+    public final ndd r1(View view, ndd nddVar) {
+        uw5 g = nddVar.a.g(647);
+        c0a c0aVar = this.a;
+        c0aVar.R = g;
+        c0aVar.f.requestLayout();
+        return ndd.b;
     }
 }

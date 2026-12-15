@@ -10,9 +10,9 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class RadialProgressView extends View implements oxb {
+public class RadialProgressView extends View implements vxb {
     public float E;
     public float F;
     public int G;
@@ -20,7 +20,7 @@ public class RadialProgressView extends View implements oxb {
     public boolean I;
     public float J;
     public boolean K;
-    public final rxb L;
+    public final yxb L;
     public int M;
     public int N;
     public long a;
@@ -37,15 +37,15 @@ public class RadialProgressView extends View implements oxb {
     public final Paint x;
     public int y;
 
-    public RadialProgressView(Context context, rxb rxbVar) {
+    public RadialProgressView(Context context, yxb yxbVar) {
         super(context);
         this.f = new RectF();
         this.K = true;
-        int i = vxb.b6;
+        int i = cyb.b6;
         this.M = i;
-        this.L = rxbVar;
+        this.L = yxbVar;
         this.y = bm.M(40.0f);
-        this.r = vxb.u0(i, rxbVar);
+        this.r = cyb.u0(i, yxbVar);
         this.s = new DecelerateInterpolator();
         this.w = new AccelerateInterpolator();
         Paint paint = new Paint(1);
@@ -74,7 +74,7 @@ public class RadialProgressView extends View implements oxb {
         b(j);
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.M));
     }
@@ -221,7 +221,7 @@ public class RadialProgressView extends View implements oxb {
 
     public void setProgressColorKey(int i) {
         this.M = i;
-        setProgressColor(vxb.u0(i, this.L));
+        setProgressColor(cyb.u0(i, this.L));
         this.N = this.r;
     }
 
@@ -238,13 +238,13 @@ public class RadialProgressView extends View implements oxb {
         this.h = z;
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         Paint paint = this.x;
         if (paint != null) {
             try {
                 if (this.r == this.N) {
-                    int u0 = vxb.u0(this.M, this.L);
+                    int u0 = cyb.u0(this.M, this.L);
                     this.N = u0;
                     if (u0 != this.r) {
                         int alpha = paint.getAlpha();
@@ -257,7 +257,7 @@ public class RadialProgressView extends View implements oxb {
                     }
                 }
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
     }

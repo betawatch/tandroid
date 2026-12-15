@@ -1,76 +1,162 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.net.Uri;
+import android.os.Build;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class et3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ it3 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class et3 extends ImageView {
+    public int a;
+    public FrameLayout b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public nk2 f;
+    public ekb h;
+    public dt3 n;
+    public dib r;
+    public bt3 s;
+    public Uri w;
+    public boolean x;
+    public boolean y;
 
-    public /* synthetic */ et3(it3 it3Var, byte b) {
-        this.a = b;
-        this.b = it3Var;
+    public final void a() {
+        ekb ekbVar = this.h;
+        int i = Build.VERSION.SDK_INT;
+        if ((i <= 28 || o21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
+            Activity X = bm.X(getContext());
+            if (X != null) {
+                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, rv7.x1);
+                return;
+            }
+            return;
+        }
+        if (this.c || this.r == null) {
+            return;
+        }
+        if (this.w != null) {
+            if (i >= 30) {
+                getContext().getContentResolver().delete(this.w, null);
+                this.w = null;
+            } else if (i < 29) {
+                try {
+                    new File(this.w.toString()).delete();
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                }
+                this.w = null;
+            }
+        }
+        this.c = true;
+        dt3 dt3Var = this.n;
+        if (dt3Var != null) {
+            dt3Var.a();
+            this.n = null;
+        }
+        bt3 bt3Var = this.s;
+        if (bt3Var != null) {
+            bt3Var.a(true);
+            this.s = null;
+        }
+        if (ekbVar != null) {
+            this.e = true;
+            ekbVar.a(new ys3(this, (byte) 0));
+        }
+        d();
+        if (ekbVar == null) {
+            b();
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        it3 it3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                try {
-                    it3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
-                    SQLiteCursor queryFinalized = it3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
-                    while (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        int intValue = queryFinalized.intValue(1);
-                        if (byteBufferValue != null) {
-                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, wkc.h(it3Var.currentAccount).n);
-                                xa7 xa7Var = new xa7(it3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(xa7Var);
-                                if (intValue == 0) {
-                                    arrayList.add(xa7Var);
-                                } else {
-                                    arrayList2.add(xa7Var);
-                                }
-                            }
-                            byteBufferValue.reuse();
-                        }
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                }
-                it3Var.getFileLoader().m(arrayList);
-                it3Var.getFileLoader().m(arrayList2);
-                bm.f3(new g33(it3Var, arrayList, arrayList2, (byte) 11));
-                break;
-            case 1:
-                it3Var.getNotificationCenter().a(it3Var, ov7.b2);
-                it3Var.getNotificationCenter().a(it3Var, ov7.a2);
-                it3Var.getNotificationCenter().a(it3Var, ov7.Z1);
-                it3Var.getNotificationCenter().a(it3Var, ov7.Y1);
-                it3Var.getNotificationCenter().a(it3Var, ov7.T1);
-                it3Var.getNotificationCenter().a(it3Var, ov7.U1);
-                it3Var.s(false);
-                break;
-            default:
-                try {
-                    it3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
-                    break;
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
+    public final void b() {
+        dib dibVar;
+        if (!this.e || (dibVar = this.r) == null) {
+            return;
+        }
+        byte b = 0;
+        this.e = false;
+        byte b2 = 1;
+        if (dibVar.D()) {
+            this.d = true;
+            dt3 dt3Var = new dt3(getContext());
+            this.n = dt3Var;
+            dt3Var.setOnCancelListener(new ys3(this, (byte) 1));
+            this.b.addView(this.n);
+            File t0 = bm.t0(false);
+            this.s = new bt3(this.a, this.r, t0, new zs3(this, t0, b), new at3(this, (byte) 0), new ys3(this, (byte) 2));
+        } else {
+            this.d = false;
+            File r0 = bm.r0("png", false);
+            if (r0 == null) {
+                this.n.b(R.raw.error, 3500, hi6.N0("UnknownError"));
+                this.c = false;
+                d();
+                return;
+            }
+            Utilities.i.b(new zs3(this, r0, b2));
+        }
+        d();
+    }
+
+    public final void c(String str) {
+        dt3 dt3Var = this.n;
+        if (dt3Var != null) {
+            dt3Var.a();
+            this.n = null;
+        }
+        dt3 dt3Var2 = new dt3(getContext());
+        this.n = dt3Var2;
+        dt3Var2.b(R.raw.error, 3500, str);
+        this.b.addView(this.n);
+    }
+
+    public final void d() {
+        boolean z = this.x;
+        boolean z2 = this.c;
+        boolean z3 = false;
+        if (z != (z2 && !this.d)) {
+            boolean z4 = z2 && !this.d;
+            this.x = z4;
+            if (z4) {
+                bm.P3(this, this.f);
+            } else {
+                bm.O3(this, R.drawable.media_download);
+            }
+        }
+        if (this.y != (this.c && this.d)) {
+            clearAnimation();
+            ViewPropertyAnimator animate = animate();
+            if (this.c && this.d) {
+                z3 = true;
+            }
+            this.y = z3;
+            animate.alpha(z3 ? 0.4f : 1.0f).start();
+        }
+    }
+
+    public void setEntry(dib dibVar) {
+        this.w = null;
+        this.r = dibVar;
+        bt3 bt3Var = this.s;
+        if (bt3Var != null) {
+            bt3Var.a(true);
+            this.s = null;
+        }
+        dt3 dt3Var = this.n;
+        if (dt3Var != null) {
+            dt3Var.a();
+            this.n = null;
+        }
+        if (dibVar == null) {
+            this.c = false;
+            d();
         }
     }
 }

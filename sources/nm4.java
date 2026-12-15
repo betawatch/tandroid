@@ -1,89 +1,35 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nm4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ om4 b;
+public final class nm4 {
+    public final String a;
+    public final String b;
 
-    public /* synthetic */ nm4(om4 om4Var, byte b) {
-        this.a = b;
-        this.b = om4Var;
+    public nm4(String str, String str2) {
+        this.a = str;
+        this.b = str2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        rb0 y;
-        rb0 j;
-        int i;
-        byte b = this.a;
-        om4 om4Var = this.b;
-        switch (b) {
-            case 0:
-                om4Var.c();
-                return;
-            case 1:
-                om4Var.c();
-                return;
-            default:
-                synchronized (om4.l) {
-                    gm4 gm4Var = om4Var.a;
-                    gm4Var.a();
-                    r37 d = r37.d(gm4Var.a);
-                    try {
-                        y = om4Var.c.y();
-                    } finally {
-                        if (d != null) {
-                            d.O();
-                        }
-                    }
-                }
-                try {
-                    int i2 = y.b;
-                    if (!(i2 == 5)) {
-                        if (!(i2 == 3)) {
-                            if (om4Var.d.a(y)) {
-                                j = om4Var.d(y);
-                                om4Var.g(j);
-                                om4Var.b(y, j);
-                                if (j.b == 4) {
-                                    om4Var.m(j.a);
-                                }
-                                i = j.b;
-                                if (i != 5) {
-                                    om4Var.k(new qm4());
-                                    return;
-                                } else if (i == 2 || i == 1) {
-                                    om4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
-                                    return;
-                                } else {
-                                    om4Var.l(j);
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                    }
-                    j = om4Var.j(y);
-                    om4Var.g(j);
-                    om4Var.b(y, j);
-                    if (j.b == 4) {
-                    }
-                    i = j.b;
-                    if (i != 5) {
-                    }
-                } catch (qm4 e) {
-                    om4Var.k(e);
-                    return;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof nm4)) {
+            return false;
+        }
+        nm4 nm4Var = (nm4) obj;
+        return dy5.a(this.a, nm4Var.a) && dy5.a(this.b, nm4Var.b);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.b;
+        return hashCode + (str2 != null ? str2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
     }
 }

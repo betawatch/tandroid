@@ -8,11 +8,11 @@ import android.os.Bundle;
 import android.util.Log;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class k93 {
     public final SharedPreferences a;
-    public final gm4 b;
+    public final im4 b;
     public final Object c;
     public TaskCompletionSource d;
     public boolean e;
@@ -25,7 +25,7 @@ public final class k93 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public k93(gm4 gm4Var) {
+    public k93(im4 im4Var) {
         Boolean bool;
         Boolean bool2;
         PackageManager packageManager;
@@ -37,9 +37,9 @@ public final class k93 {
         this.e = false;
         this.f = false;
         this.h = new TaskCompletionSource();
-        gm4Var.a();
-        Context context = gm4Var.a;
-        this.b = gm4Var;
+        im4Var.a();
+        Context context = im4Var.a;
+        this.b = im4Var;
         SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.crashlytics", 0);
         this.a = sharedPreferences;
         if (sharedPreferences.contains("firebase_crashlytics_collection_enabled")) {

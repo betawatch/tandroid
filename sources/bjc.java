@@ -1,21 +1,74 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bjc implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
+public final class bjc extends TextView {
+    public boolean a;
+    public final gn b;
+    public nk2 c;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                int i = UndoView.j0;
-                break;
+    public bjc(Activity activity) {
+        super(activity);
+        this.b = new gn(this, 0L, 350L, f73.h);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        this.a = z;
+        boolean z3 = true;
+        if (!z2) {
+            this.b.f(z, true);
         }
-        return true;
+        if (!isPressed() && !z) {
+            z3 = false;
+        }
+        super.setPressed(z3);
+        invalidate();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(this.a);
+        if (d <= 0.0f) {
+            super.onDraw(canvas);
+            return;
+        }
+        if (d < 1.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
+            float f = 1.0f - (0.2f * d);
+            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+            canvas2.translate(0.0f, bm.M(-12.0f) * d);
+            super.onDraw(canvas2);
+            canvas2.restore();
+        } else {
+            canvas2 = canvas;
+        }
+        if (this.c == null) {
+            nk2 nk2Var = new nk2(bm.M(16.0f), bm.M(2.0f), getCurrentTextColor());
+            this.c = nk2Var;
+            nk2Var.setCallback(this);
+        }
+        this.c.b(getCurrentTextColor());
+        float f2 = 1.0f - d;
+        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (bm.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * bm.M(12.0f))));
+        this.c.setAlpha((int) (d * 255.0f));
+        this.c.draw(canvas2);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z || this.a);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

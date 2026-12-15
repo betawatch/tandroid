@@ -11,47 +11,47 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ii2 extends zf9 {
+public final class ii2 extends cg9 {
     public final /* synthetic */ ji2 E;
     public final Context c;
-    public final m4a h;
+    public final p4a h;
     public hi2 n;
     public boolean s;
     public int w;
     public int x;
     public int y;
     public ArrayList d = new ArrayList();
-    public ro6 e = new ro6();
+    public to6 e = new to6();
     public ArrayList f = new ArrayList();
     public int r = 0;
 
     public ii2(ji2 ji2Var, Context context) {
         this.E = ji2Var;
         this.c = context;
-        m4a m4aVar = new m4a(true);
-        this.h = m4aVar;
-        m4aVar.a = new gi2(this);
+        p4a p4aVar = new p4a(true);
+        this.h = p4aVar;
+        p4aVar.a = new gi2(this);
     }
 
-    @Override // fg9
-    public final void A(bh9 bh9Var) {
-        View view = bh9Var.a;
-        if (view instanceof cq6) {
-            ((cq6) view).a();
+    @Override // ig9
+    public final void A(eh9 eh9Var) {
+        View view = eh9Var.a;
+        if (view instanceof eq6) {
+            ((eq6) view).a();
         }
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        return bh9Var.f != 1;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        return eh9Var.f != 1;
     }
 
     public final TLObject E(int i) {
-        m4a m4aVar = this.h;
-        ArrayList arrayList = m4aVar.e;
-        ArrayList arrayList2 = m4aVar.g;
+        p4a p4aVar = this.h;
+        ArrayList arrayList = p4aVar.e;
+        ArrayList arrayList2 = p4aVar.g;
         int size = arrayList2.size();
         if (size != 0) {
             int i2 = size + 1;
@@ -90,38 +90,38 @@ public final class ii2 extends zf9 {
         this.e.b();
         this.f.clear();
         this.h.f(null, null);
-        m4a m4aVar = this.h;
+        p4a p4aVar = this.h;
         ji2 ji2Var = this.E;
         byte b = 0;
-        m4aVar.g(null, ji2Var.O != 0, false, true, false, bf2.T(ji2Var.n) ? this.E.N : 0L, false, this.E.O, 0);
+        p4aVar.g(null, ji2Var.O != 0, false, true, false, bf2.T(ji2Var.n) ? this.E.N : 0L, false, this.E.O, 0);
         f();
         if (TextUtils.isEmpty(str)) {
             return;
         }
         this.s = true;
         this.E.b.e(true, true);
-        qr3 qr3Var = Utilities.g;
+        sr3 sr3Var = Utilities.g;
         hi2 hi2Var = new hi2(this, str, b);
         this.n = hi2Var;
-        qr3Var.c(hi2Var, 300L);
+        sr3Var.c(hi2Var, 300L);
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int b() {
         return this.r;
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int d(int i) {
         return (i == this.y || i == this.w || i == this.x) ? 1 : 0;
     }
 
-    @Override // fg9
+    @Override // ig9
     public final void f() {
         cv cvVar;
         this.r = 0;
-        m4a m4aVar = this.h;
-        int size = m4aVar.g.size();
+        p4a p4aVar = this.h;
+        int size = p4aVar.g.size();
         if (size != 0) {
             this.w = 0;
             this.r = size + 1 + this.r;
@@ -136,7 +136,7 @@ public final class ii2 extends zf9 {
         } else {
             this.x = -1;
         }
-        int size3 = m4aVar.e.size();
+        int size3 = p4aVar.e.size();
         if (size3 != 0) {
             int i2 = this.r;
             this.y = i2;
@@ -146,7 +146,7 @@ public final class ii2 extends zf9 {
         }
         ji2 ji2Var = this.E;
         if (ji2Var.o1 && (cvVar = ji2Var.c) != null) {
-            fg9 adapter = cvVar.getAdapter();
+            ig9 adapter = cvVar.getAdapter();
             ii2 ii2Var = ji2Var.e;
             if (adapter != ii2Var) {
                 cv cvVar2 = ji2Var.c;
@@ -170,18 +170,18 @@ public final class ii2 extends zf9 {
     /* JADX WARN: Removed duplicated region for block: B:81:0x0165 A[ADDED_TO_REGION] */
     /* JADX WARN: Removed duplicated region for block: B:84:0x0172  */
     /* JADX WARN: Removed duplicated region for block: B:88:0x0112  */
-    /* JADX WARN: Type inference failed for: r14v2, types: [android.view.View, cq6] */
+    /* JADX WARN: Type inference failed for: r14v2, types: [android.view.View, eq6] */
     /* JADX WARN: Type inference failed for: r15v10 */
     /* JADX WARN: Type inference failed for: r15v4 */
     /* JADX WARN: Type inference failed for: r15v5 */
     /* JADX WARN: Type inference failed for: r15v6, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r15v7, types: [android.text.SpannableStringBuilder] */
     /* JADX WARN: Type inference failed for: r15v9 */
-    @Override // fg9
+    @Override // ig9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         String str;
         TLObject tLObject;
         int size;
@@ -197,19 +197,19 @@ public final class ii2 extends zf9 {
         int B12;
         int size3;
         int i3;
-        int i4 = bh9Var.f;
-        View view = bh9Var.a;
+        int i4 = eh9Var.f;
+        View view = eh9Var.a;
         ji2 ji2Var = this.E;
         if (i4 != 0) {
             if (i4 == 1) {
-                sb5 sb5Var = (sb5) view;
+                ub5 ub5Var = (ub5) view;
                 if (i != this.w) {
                     if (i == this.y) {
-                        sb5Var.setText(fi6.M0(2131749273, null));
+                        ub5Var.setText(hi6.M0(2131749273, null));
                         return;
                     } else {
                         if (i == this.x) {
-                            sb5Var.setText(fi6.M0(2131751739, null));
+                            ub5Var.setText(hi6.M0(2131751739, null));
                             return;
                         }
                         return;
@@ -217,17 +217,17 @@ public final class ii2 extends zf9 {
                 }
                 int i5 = ji2Var.O;
                 if (i5 == 0) {
-                    sb5Var.setText(fi6.M0(2131752419, null));
+                    ub5Var.setText(hi6.M0(2131752419, null));
                     return;
                 }
                 if (i5 == 3) {
-                    sb5Var.setText(fi6.M0(2131752268, null));
+                    ub5Var.setText(hi6.M0(2131752268, null));
                     return;
                 } else if (ji2Var.s) {
-                    sb5Var.setText(fi6.M0(2131752249, null));
+                    ub5Var.setText(hi6.M0(2131752249, null));
                     return;
                 } else {
-                    sb5Var.setText(fi6.M0(2131752343, null));
+                    ub5Var.setText(hi6.M0(2131752343, null));
                     return;
                 }
             }
@@ -238,12 +238,12 @@ public final class ii2 extends zf9 {
         TLObject tLObject2 = E;
         if (!z3) {
             if (E instanceof TLRPC.ChannelParticipant) {
-                long C1 = xa7.C1(((TLRPC.ChannelParticipant) E).peer);
+                long C1 = ab7.C1(((TLRPC.ChannelParticipant) E).peer);
                 if (C1 >= 0) {
                     TLRPC.User X1 = ji2Var.getMessagesController().X1(Long.valueOf(C1));
                     tLObject2 = X1;
                     if (X1 != null) {
-                        str = klc.p(X1);
+                        str = rlc.p(X1);
                         tLObject = X1;
                     }
                 } else {
@@ -254,12 +254,12 @@ public final class ii2 extends zf9 {
                         tLObject = M0;
                     }
                 }
-                m4a m4aVar = this.h;
-                size = m4aVar.g.size();
+                p4a p4aVar = this.h;
+                size = p4aVar.g.size();
                 if (size != 0) {
                     int i6 = size + 1;
                     if (i6 > i) {
-                        str2 = m4aVar.n;
+                        str2 = p4aVar.n;
                         z = true;
                         if (!z && (size3 = this.d.size()) != 0) {
                             i3 = size3 + 1;
@@ -270,8 +270,8 @@ public final class ii2 extends zf9 {
                                         i2 = i;
                                         z2 = true;
                                         r15 = 0;
-                                        if (!z2 && str != null && (size2 = m4aVar.e.size()) != 0 && size2 + 1 > i2) {
-                                            str3 = m4aVar.c;
+                                        if (!z2 && str != null && (size2 = p4aVar.e.size()) != 0 && size2 + 1 > i2) {
+                                            str3 = p4aVar.c;
                                             if (str3.startsWith("@")) {
                                                 str3 = str3.substring(1);
                                             }
@@ -287,11 +287,11 @@ public final class ii2 extends zf9 {
                                                     } else {
                                                         B12++;
                                                     }
-                                                    spannableStringBuilder.setSpan(new cs4(vxb.k6, null), B12, length + B12, 33);
+                                                    spannableStringBuilder.setSpan(new es4(cyb.k6, null), B12, length + B12, 33);
                                                 }
                                                 charSequence = spannableStringBuilder;
                                             } catch (Exception e) {
-                                                zf4.g(e, true);
+                                                bg4.g(e, true);
                                                 charSequence = str;
                                             }
                                         }
@@ -299,10 +299,10 @@ public final class ii2 extends zf9 {
                                             r15 = new SpannableStringBuilder(str);
                                             B1 = bm.B1(str, str2);
                                             if (B1 != -1) {
-                                                r15.setSpan(new cs4(vxb.k6, null), B1, str2.length() + B1, 33);
+                                                r15.setSpan(new es4(cyb.k6, null), B1, str2.length() + B1, 33);
                                             }
                                         }
-                                        ?? r14 = (cq6) view;
+                                        ?? r14 = (eq6) view;
                                         r14.setTag(Integer.valueOf(i2));
                                         r14.c(tLObject, r15, charSequence, false);
                                     }
@@ -312,7 +312,7 @@ public final class ii2 extends zf9 {
                                 r15 = charSequence;
                                 charSequence = null;
                                 if (!z2) {
-                                    str3 = m4aVar.c;
+                                    str3 = p4aVar.c;
                                     if (str3.startsWith("@")) {
                                     }
                                     SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
@@ -329,7 +329,7 @@ public final class ii2 extends zf9 {
                                     if (B1 != -1) {
                                     }
                                 }
-                                ?? r142 = (cq6) view;
+                                ?? r142 = (eq6) view;
                                 r142.setTag(Integer.valueOf(i2));
                                 r142.c(tLObject, r15, charSequence, false);
                             }
@@ -343,7 +343,7 @@ public final class ii2 extends zf9 {
                         }
                         if (str2 != null) {
                         }
-                        ?? r1422 = (cq6) view;
+                        ?? r1422 = (eq6) view;
                         r1422.setTag(Integer.valueOf(i2));
                         r1422.c(tLObject, r15, charSequence, false);
                     }
@@ -364,7 +364,7 @@ public final class ii2 extends zf9 {
                 }
                 if (str2 != null) {
                 }
-                ?? r14222 = (cq6) view;
+                ?? r14222 = (eq6) view;
                 r14222.setTag(Integer.valueOf(i2));
                 r14222.c(tLObject, r15, charSequence, false);
             }
@@ -376,8 +376,8 @@ public final class ii2 extends zf9 {
         }
         str = null;
         tLObject = tLObject2;
-        m4a m4aVar2 = this.h;
-        size = m4aVar2.g.size();
+        p4a p4aVar2 = this.h;
+        size = p4aVar2.g.size();
         if (size != 0) {
         }
         str2 = null;
@@ -392,26 +392,26 @@ public final class ii2 extends zf9 {
         }
         if (str2 != null) {
         }
-        ?? r142222 = (cq6) view;
+        ?? r142222 = (eq6) view;
         r142222.setTag(Integer.valueOf(i2));
         r142222.c(tLObject, r15, charSequence, false);
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
         View view;
-        rxb rxbVar;
+        yxb yxbVar;
         ji2 ji2Var = this.E;
         if (i != 0) {
-            rxbVar = ((e) ji2Var).resourceProvider;
-            view = new sb5(26, rxbVar, this.c);
+            yxbVar = ((e) ji2Var).resourceProvider;
+            view = new ub5(26, yxbVar, this.c);
             view.setBackground(null);
         } else {
-            cq6 cq6Var = new cq6(this.c, 2, 2, ji2Var.e1 == 0, null);
-            cq6Var.H = true;
-            cq6Var.setDelegate(new gi2(this));
-            view = cq6Var;
+            eq6 eq6Var = new eq6(this.c, 2, 2, ji2Var.e1 == 0, null);
+            eq6Var.H = true;
+            eq6Var.setDelegate(new gi2(this));
+            view = eq6Var;
         }
-        return new kf9(view);
+        return new nf9(view);
     }
 }

@@ -1,92 +1,42 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class yqf extends zjf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class yqf extends luf {
+    private static final puf zzb = new rld();
+    private static final yqf zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzi;
+    private long zzk;
+    private ouf zzh = muf.d;
+    private tuf zzj = hwf.d;
 
     static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 6));
-            }
-            try {
-                c = unsafe.objectFieldOffset(brf.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(brf.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(brf.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(zqf.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(zqf.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                irb.c(e2);
-            } catch (RuntimeException e3) {
-                throw e3;
-            }
-        } catch (PrivilegedActionException e4) {
-            gfc.h("Could not initialize intrinsics", e4.getCause());
+        yqf yqfVar = new yqf();
+        zzd = yqfVar;
+        luf.e(yqf.class, yqfVar);
+    }
+
+    @Override // luf
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    @Override // zjf
-    public final vqf a(brf brfVar) {
-        vqf vqfVar;
-        vqf vqfVar2 = vqf.d;
-        do {
-            vqfVar = brfVar.b;
-            if (vqfVar2 == vqfVar) {
-                break;
-            }
-        } while (!e(brfVar, vqfVar, vqfVar2));
-        return vqfVar;
-    }
-
-    @Override // zjf
-    public final zqf b(brf brfVar) {
-        zqf zqfVar;
-        zqf zqfVar2 = zqf.c;
-        do {
-            zqfVar = brfVar.c;
-            if (zqfVar2 == zqfVar) {
-                break;
-            }
-        } while (!g(brfVar, zqfVar, zqfVar2));
-        return zqfVar;
-    }
-
-    @Override // zjf
-    public final void c(zqf zqfVar, zqf zqfVar2) {
-        a.putObject(zqfVar, f, zqfVar2);
-    }
-
-    @Override // zjf
-    public final void d(zqf zqfVar, Thread thread) {
-        a.putObject(zqfVar, e, thread);
-    }
-
-    @Override // zjf
-    public final boolean e(brf brfVar, vqf vqfVar, vqf vqfVar2) {
-        return alf.a(a, brfVar, b, vqfVar, vqfVar2);
-    }
-
-    @Override // zjf
-    public final boolean f(brf brfVar, Object obj, Object obj2) {
-        return alf.a(a, brfVar, d, obj, obj2);
-    }
-
-    @Override // zjf
-    public final boolean g(brf brfVar, zqf zqfVar, zqf zqfVar2) {
-        return alf.a(a, brfVar, c, zqfVar, zqfVar2);
+        if (i2 == 2) {
+            return new iwf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", ule.x, "zzg", bm2.r, "zzh", hn7.y, "zzi", hn7.n, "zzj", mqf.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new yqf();
+        }
+        if (i2 == 4) {
+            return new lof(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class r9e {
-    public static final Object a(Object obj) {
-        return obj instanceof js2 ? q8f.a(((js2) obj).a) : obj;
+public final class r9e implements fz7 {
+    public static final r9e a = new r9e();
+    public static final re4 b = new re4("identifyLanguageConfidenceThreshold", o40.o(j4c.o(bod.class, new umd(1))));
+    public static final re4 c = new re4("identifyAllLanguagesConfidenceThreshold", o40.o(j4c.o(bod.class, new umd(2))));
+    public static final re4 d = new re4("confidenceThreshold", o40.o(j4c.o(bod.class, new umd(3))));
+
+    @Override // l64
+    public final void a(Object obj, Object obj2) {
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, null);
+        gz7Var.a(c, null);
+        gz7Var.a(d, ((cwe) obj).a);
     }
 }

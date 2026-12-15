@@ -1,21 +1,110 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qt8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
+public final class qt8 extends LinearLayout {
+    public int a;
+    public final TextView b;
+    public final fd6 c;
+    public LinearLayout d;
+    public final h38 e;
+    public final ViewGroup f;
+    public boolean h;
+    public final /* synthetic */ rt8 n;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View, android.view.ViewGroup, android.widget.LinearLayout, qt8] */
+    /* JADX WARN: Type inference failed for: r15v10, types: [zu8] */
+    /* JADX WARN: Type inference failed for: r15v9, types: [ft8] */
+    /* JADX WARN: Type inference failed for: r3v5, types: [iqc] */
+    public qt8(rt8 rt8Var, Context context, int i) {
+        super(context);
+        vh0 vh0Var;
+        this.n = rt8Var;
+        byte b = 1;
+        setOrientation(1);
+        nu8 nu8Var = (nu8) rt8Var.j1.get(i);
+        byte b2 = nu8Var.a;
+        byte b3 = 0;
+        if (b2 == 0) {
+            vh0 qs3Var = new qs3(context, rt8Var.H0);
+            qs3Var.b.setOnScrollListener(new kt8(rt8Var, b));
+            vh0Var = qs3Var;
+        } else if (b2 == 14 || b2 == 28) {
+            vh0 jc4Var = new jc4(b2 == 28 ? 1 : 0, rt8Var.H0, context);
+            jc4Var.b.setOnScrollListener(new kt8(rt8Var, b3));
+            vh0Var = jc4Var;
+        } else {
+            vh0Var = b2 == 5 ? new lt8(context, rt8Var.a) : b2 == 10 ? new ft8(context, rt8Var.H0) : new iqc(context, rt8Var.s1, rt8Var.a, nu8Var.a, rt8Var.H0);
+        }
+        this.f = vh0Var;
+        addView(vh0Var);
+        this.e = vh0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setGravity(1);
+        int i2 = cyb.d5;
+        zu2.s(textView, i2, rt8Var.H0, 1, 20.0f);
+        addView(textView, h3f.d(-1, -2.0f, 0, 21.0f, 20.0f, 21.0f, 0.0f));
+        fd6 fd6Var = new fd6(context, null);
+        this.c = fd6Var;
+        fd6Var.setGravity(1);
+        fd6Var.setTextSize(1, 15.0f);
+        ezb.X(fd6Var, i2, rt8Var.H0);
+        if (!rt8Var.u1) {
+            fd6Var.setLines(2);
+        }
+        addView(fd6Var, h3f.t(-1, -2, 1, 21, 10, 21, 16));
+        setImportantForAccessibility(2);
+        setClipChildren(false);
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.f) {
+            return super.drawChild(canvas, view, j);
+        }
+        if (view instanceof vh0) {
+            setTranslationY(0.0f);
+            return super.drawChild(canvas, view, j);
+        }
+        setTranslationY(this.n.B1);
+        canvas.save();
+        canvas.clipRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        ViewGroup viewGroup = this.f;
+        boolean z = viewGroup instanceof vh0;
+        rt8 rt8Var = this.n;
+        if (z) {
+            ((vh0) viewGroup).setTopOffset(rt8Var.B1);
+        }
+        viewGroup.getLayoutParams().height = rt8Var.p1;
+        fd6 fd6Var = this.c;
+        fd6Var.setVisibility(0);
+        ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = 0;
+        super.onMeasure(i, i2);
+        if (this.h) {
+            viewGroup.getLayoutParams().height = getMeasuredHeight() - bm.M(16.0f);
+            ((ViewGroup.MarginLayoutParams) viewGroup.getLayoutParams()).bottomMargin = bm.M(16.0f);
+            textView.setVisibility(8);
+            fd6Var.setVisibility(8);
+            super.onMeasure(i, i2);
+        }
     }
 }

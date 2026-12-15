@@ -1,48 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class xia {
-    public static final xia a = new xia();
-    public static final ul4 b;
+    public static final wia Companion = new wia();
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
 
-    static {
-        f36 f36Var = new f36();
-        f36Var.a(wia.class, d90.a);
-        f36Var.a(cja.class, e90.a);
-        f36Var.a(o93.class, b90.a);
-        f36Var.a(rs.class, a90.a);
-        f36Var.a(sk.class, z80.a);
-        f36Var.a(dx8.class, c90.a);
-        f36Var.d = true;
-        b = new ul4((Object) f36Var, (byte) 12);
+    public /* synthetic */ xia(int i, String str, String str2, int i2, long j) {
+        if (15 != (i & 15)) {
+            f7f.a(i, 15, via.a.d());
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = i2;
+        this.d = j;
     }
 
-    public static rs a(gm4 gm4Var) {
-        gm4Var.a();
-        Context context = gm4Var.a;
-        context.getClass();
-        String packageName = context.getPackageName();
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-        String valueOf = Build.VERSION.SDK_INT >= 28 ? String.valueOf(packageInfo.getLongVersionCode()) : String.valueOf(packageInfo.versionCode);
-        gm4Var.a();
-        String str = gm4Var.c.b;
-        str.getClass();
-        Build.MODEL.getClass();
-        Build.VERSION.RELEASE.getClass();
-        packageName.getClass();
-        String str2 = packageInfo.versionName;
-        if (str2 == null) {
-            str2 = valueOf;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        Build.MANUFACTURER.getClass();
-        gm4Var.a();
-        dx8 g = t4.g(context);
-        gm4Var.a();
-        return new rs(str, new sk(packageName, str2, valueOf, g, t4.d(context)));
+        if (!(obj instanceof xia)) {
+            return false;
+        }
+        xia xiaVar = (xia) obj;
+        return dy5.a(this.a, xiaVar.a) && dy5.a(this.b, xiaVar.b) && this.c == xiaVar.c && this.d == xiaVar.d;
+    }
+
+    public final int hashCode() {
+        int h = (zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return h + ((int) (j ^ (j >>> 32)));
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
+    }
+
+    public xia(String str, String str2, int i, long j) {
+        str2.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
     }
 }

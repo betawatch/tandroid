@@ -1,32 +1,226 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class x28 implements sk2 {
-    public final Class a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Region;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public x28(Class cls) {
-        cls.getClass();
-        this.a = cls;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public class x28 extends FrameLayout implements vxb {
+    public static final sva J;
+    public static final sva K;
+    public static final sva L;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final yxb H;
+    public float I;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final mza e;
+    public float f;
+    public final mza h;
+    public float n;
+    public final mza r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
+
+    static {
+        sva svaVar = new sva(new ps7((byte) 10), new ps7((byte) 11));
+        svaVar.c = 100.0f;
+        J = svaVar;
+        sva svaVar2 = new sva(new ps7((byte) 12), new ps7((byte) 13));
+        svaVar2.c = 100.0f;
+        K = svaVar2;
+        sva svaVar3 = new sva(new ps7((byte) 14), new ps7((byte) 15));
+        svaVar3.c = 100.0f;
+        L = svaVar3;
     }
 
-    @Override // sk2
-    public final Class a() {
-        return this.a;
+    public x28(Context context, yxb yxbVar) {
+        super(context);
+        this.a = new RectF();
+        this.b = "";
+        Paint paint = new Paint(1);
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new mza(this, J);
+        this.h = new mza(this, K);
+        this.r = new mza(this, L);
+        float max = Math.max(2, bm.M(0.5f));
+        this.w = max;
+        this.x = bm.M(1.6667f);
+        this.H = yxbVar;
+        setWillNotDraw(false);
+        textPaint.setTextSize(bm.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, bm.M(6.0f), 0, 0);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof x28) {
-            return by5.a(this.a, ((x28) obj).a);
+    public static void d(mza mzaVar, float f) {
+        float f2 = f * 100.0f;
+        nza nzaVar = mzaVar.m;
+        if (nzaVar == null || f2 != ((float) nzaVar.i)) {
+            mzaVar.d();
+            nza nzaVar2 = new nza(f2);
+            nzaVar2.b(500.0f);
+            nzaVar2.a(1.0f);
+            nzaVar2.i = f2;
+            mzaVar.m = nzaVar2;
+            mzaVar.h();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
     }
 
-    public final String toString() {
-        return this.a + " (Kotlin reflection is not available)";
+    public final void a(float f) {
+        d(this.r, f);
+    }
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.B6));
+        hashSet.add(Integer.valueOf(cyb.C6));
+        hashSet.add(Integer.valueOf(cyb.k7));
+        hashSet.add(Integer.valueOf(cyb.e6));
+        hashSet.add(Integer.valueOf(cyb.f6));
+    }
+
+    public final void b(float f, float f2, boolean z) {
+        if (z) {
+            d(this.e, f);
+            d(this.h, f2);
+            return;
+        }
+        this.f = f;
+        this.n = f2;
+        if (!this.E) {
+            float f3 = this.x;
+            float f4 = this.w;
+            this.c.setStrokeWidth(((f3 - f4) * f) + f4);
+        }
+        f();
+    }
+
+    public final void c(boolean z, boolean z2) {
+        b(z ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, true);
+    }
+
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
+    }
+
+    public final void f() {
+        int i = cyb.B6;
+        yxb yxbVar = this.H;
+        int f = hp2.f((!this.E || this.G) ? this.n : 0.0f, cyb.u0(i, yxbVar), cyb.u0(cyb.C6, yxbVar));
+        int i2 = cyb.k7;
+        this.d.setColor(hp2.f(this.s, f, cyb.u0(i2, yxbVar)));
+        setColor(hp2.f(this.s, hp2.f((!this.E || this.G) ? this.f : 0.0f, cyb.u0(cyb.e6, yxbVar), cyb.u0(cyb.f6, yxbVar)), cyb.u0(i2, yxbVar)));
+    }
+
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        int i = cyb.B6;
+        yxb yxbVar = this.H;
+        int f2 = hp2.f((!this.E || this.G) ? this.n : 0.0f, cyb.u0(i, yxbVar), cyb.u0(cyb.C6, yxbVar));
+        int i2 = cyb.k7;
+        int f3 = hp2.f(this.s, f2, cyb.u0(i2, yxbVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f3);
+        int f4 = hp2.f(this.s, hp2.f((!this.E || this.G) ? this.f : 0.0f, cyb.u0(cyb.e6, yxbVar), cyb.u0(cyb.f6, yxbVar)), cyb.u0(i2, yxbVar));
+        Paint paint = this.c;
+        paint.setColor(f4);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - bm.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        boolean z = (editTextBoldCursor != null && editTextBoldCursor.length() == 0 && TextUtils.isEmpty(this.y.getHint())) || this.E || this.F;
+        if (z) {
+            float f5 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f5;
+            f = f5 * this.I;
+        } else {
+            f = 0.0f;
+        }
+        float f6 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float z2 = z ? io4.z(1.0f, this.n, 0.25f, 0.75f) : 0.75f;
+        float measureText = textPaint.measureText(this.b) * z2;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(bm.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - bm.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.restore();
+        float M = bm.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float f7 = (measureText / 2.0f) + M;
+        canvas.drawLine(((((M + measureText) + bm.M(10.0f)) - f7) * (z ? this.n : 1.0f)) + f7, paddingTop2, ((getWidth() - strokeWidth) - getPaddingRight()) - bm.M(6.0f), paddingTop2, paint);
+        float M2 = f7 + bm.M(4.0f);
+        canvas.drawLine(M, paddingTop2, ((M - M2) * (z ? this.n : 1.0f)) + M2, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(z2, z2, bm.M(18.0f) + getPaddingLeft(), f6);
+        canvas.drawText(this.b, bm.M(14.0f) + getPaddingLeft() + f, f6, textPaint);
+        canvas.restore();
+    }
+
+    public void setForceForceUseCenter(boolean z) {
+        this.E = z;
+        this.G = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter(boolean z) {
+        this.E = z;
+        invalidate();
+    }
+
+    public void setForceUseCenter2(boolean z) {
+        this.F = z;
+    }
+
+    public void setLeftPadding(float f) {
+        this.I = f;
+        invalidate();
+    }
+
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
+    }
+
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
     }
 }

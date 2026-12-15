@@ -1,181 +1,64 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.IOException;
-import java.io.RandomAccessFile;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.Components.RLottieNative;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class za9 extends ep6 {
+    public final byte[] c;
+    public final int d;
+    public final int e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public class za9 extends ab9 {
-    public volatile RLottieNative V0;
-    public boolean W0;
-    public boolean X0;
-    public volatile boolean Y0;
-    public boolean Z0;
-    public final int a1;
-    public int b1;
-
-    public za9(String str, int i, int i2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public za9(int i, int i2, int[] iArr) {
         super(i, i2);
-        String y2;
-        this.a1 = -1;
-        this.K = (byte) 1;
-        if ("🎲".equals(str)) {
-            y2 = bm.y2(null, R.raw.diceloop);
-            this.a1 = 60;
-        } else {
-            y2 = "🎯".equals(str) ? bm.y2(null, R.raw.dartloop) : null;
+        int i3 = i * i2;
+        if (iArr.length < i3) {
+            gi6.j("Pixel array length is less than width * height");
+            throw null;
         }
-        getPaint().setFlags(2);
-        if (TextUtils.isEmpty(y2)) {
-            return;
+        byte[] bArr = new byte[i3];
+        for (int i4 = 0; i4 < i3; i4++) {
+            int i5 = iArr[i4];
+            bArr[i4] = (byte) (((((i5 >> 16) & rv7.d4) + ((i5 >> 7) & 510)) + (i5 & rv7.d4)) / 4);
         }
-        this.n0 = RLottieNative.b(y2, this.e, null, null);
+        this.c = bArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // ab9
-    public void d() {
-        byte b = this.K;
-        if (b != 1) {
-            if (b == 2) {
-                int i = this.b0 + 1;
-                if (i < this.b1) {
-                    this.b0 = i;
-                    return;
-                } else {
-                    this.O = true;
-                    this.N++;
-                    return;
-                }
-            }
-            return;
+    @Override // ep6
+    public final byte[] a() {
+        byte[] bArr = this.c;
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.d;
+        if (i == i3 && i2 == this.e) {
+            return bArr;
         }
-        int i2 = this.b0 + 1;
-        int i3 = this.a1;
-        if (i3 == -1) {
-            i3 = this.e[0];
+        int i4 = i * i2;
+        byte[] bArr2 = new byte[i4];
+        if (i == i3) {
+            System.arraycopy(bArr, 0, bArr2, 0, i4);
+            return bArr2;
         }
-        if (i2 < i3) {
-            this.b0 = i2;
-            return;
+        int i5 = 0;
+        for (int i6 = 0; i6 < i2; i6++) {
+            System.arraycopy(bArr, i5, bArr2, i6 * i, i);
+            i5 += i3;
         }
-        this.b0 = 0;
-        this.O = false;
-        if (this.V0 != null) {
-            this.K = (byte) 2;
-        }
-        if (this.E) {
-            this.y = null;
-            this.E = false;
-        }
+        return bArr2;
     }
 
-    @Override // ab9
-    public int e() {
-        if (this.m0) {
-            return 3;
+    @Override // ep6
+    public final byte[] b(int i, byte[] bArr) {
+        if (i < 0 || i >= this.b) {
+            gi6.j(ps9.j(i, "Requested row is outside the image: "));
+            return null;
         }
-        return (this.n0 == null || (this.K == 2 && this.V0 == null)) ? 2 : 1;
-    }
-
-    @Override // ab9
-    public void l() {
-        if (this.W) {
-            i();
-            if (this.Q == null && this.n0 != null) {
-                z(true);
-            }
+        int i2 = this.a;
+        if (bArr == null || bArr.length < i2) {
+            bArr = new byte[i2];
         }
-        if (this.n0 == null && this.V0 == null && this.C0 == null) {
-            A();
-            return;
-        }
-        this.U = true;
-        if (!r()) {
-            stop();
-        }
-        if (this.l0) {
-            E();
-        }
-    }
-
-    @Override // ab9
-    public final boolean s() {
-        return this.Z0;
-    }
-
-    @Override // ab9
-    public final boolean v() {
-        return false;
-    }
-
-    @Override // ab9
-    public int x(Bitmap bitmap, boolean z) {
-        RLottieNative rLottieNative;
-        byte b = this.K;
-        if (b == 1) {
-            rLottieNative = this.n0;
-        } else if (b == 2) {
-            rLottieNative = this.V0;
-            if (this.Y0) {
-                this.b0 = this.b1 - 1;
-            }
-        } else {
-            rLottieNative = this.n0;
-        }
-        return rLottieNative.c(this.b0, bitmap, z) < 0 ? 2 : 1;
-    }
-
-    @Override // ab9
-    public void y(boolean z) {
-        this.l0 = false;
-        this.m0 = true;
-        i();
-        g();
-        if (this.Z0 || this.W0) {
-            this.X0 = true;
-            return;
-        }
-        if (this.Q != null || this.y0) {
-            this.W = true;
-            return;
-        }
-        z(z);
-        ol0 ol0Var = this.C0;
-        if (ol0Var != null) {
-            RandomAccessFile randomAccessFile = ol0Var.s;
-            if (randomAccessFile != null) {
-                try {
-                    randomAccessFile.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                ol0Var.s = null;
-            }
-            ol0Var.r = true;
-            this.C0 = null;
-        }
-        A();
-    }
-
-    @Override // ab9
-    public final void z(boolean z) {
-        RLottieNative rLottieNative = this.n0;
-        RLottieNative rLottieNative2 = this.V0;
-        this.n0 = null;
-        this.V0 = null;
-        if (rLottieNative == null && rLottieNative2 == null) {
-            return;
-        }
-        j09 j09Var = new j09(rLottieNative, rLottieNative2, (byte) 24);
-        if (z) {
-            sr3.a(j09Var);
-        } else {
-            Utilities.e.b(j09Var);
-        }
+        System.arraycopy(this.c, i * this.d, bArr, 0, i2);
+        return bArr;
     }
 }

@@ -1,24 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class okb extends AnimatorListenerAdapter {
+public final /* synthetic */ class okb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ nlb c;
+    public final /* synthetic */ ulb b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public okb(nlb nlbVar, int i, int i2) {
-        this.c = nlbVar;
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ okb(ulb ulbVar, byte b) {
+        this.a = b;
+        this.b = ulbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.c.M(this.a, this.b);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ulb ulbVar = this.b;
+        switch (b) {
+            case 0:
+                ulbVar.j0(false);
+                ulbVar.f2 = null;
+                break;
+            default:
+                ulbVar.T();
+                break;
+        }
     }
 }

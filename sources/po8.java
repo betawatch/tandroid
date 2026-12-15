@@ -1,48 +1,15 @@
 // default package
 
-import android.util.SparseBooleanArray;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class po8 {
-    public static final fo4 b;
-    public static final fo4 c;
-    public final w41 a;
+    public final oo8 a = new oo8();
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            a7f.p(!false);
-            sparseBooleanArray.append(i, true);
+    public final void a() {
+        try {
+            ((po8) Class.forName("androidx.media3.effect.SingleInputVideoGraph$Factory").getConstructor(oo8.class).newInstance(this.a)).a();
+        } catch (Exception e) {
+            jja.l(e);
         }
-        a7f.p(!false);
-        b = new fo4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            a7f.p(!false);
-            sparseBooleanArray2.append(i2, true);
-        }
-        a7f.p(!false);
-        c = new fo4(sparseBooleanArray2);
-    }
-
-    public po8(qo8 qo8Var) {
-        w41 w41Var = new w41();
-        this.a = w41Var;
-        w41Var.c(qo8Var.a);
-    }
-
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
-        }
-    }
-
-    public final qo8 b() {
-        return new qo8(this.a.f());
-    }
-
-    public po8() {
-        this.a = new w41();
     }
 }

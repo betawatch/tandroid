@@ -1,22 +1,34 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class sgd extends qef {
-    public final WeakReference a;
+public final class sgd extends ghd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
 
-    public sgd(tgd tgdVar) {
-        this.a = new WeakReference(tgdVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sgd(tgd tgdVar, tgd tgdVar2) {
+        super(tgdVar2);
+        this.c = tgdVar;
     }
 
-    @Override // qef
+    @Override // ghd
     public final void a() {
-        tgd tgdVar = (tgd) this.a.get();
-        if (tgdVar == null) {
-            return;
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((tgd) obj).J0(1);
+                break;
+            default:
+                ((ph0) obj).a(new mv2(16, null, null));
+                break;
         }
-        tgdVar.j();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sgd(wgd wgdVar, fhd fhdVar, ph0 ph0Var) {
+        super(fhdVar);
+        this.c = ph0Var;
     }
 }

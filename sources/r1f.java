@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class r1f extends jhe {
-    private static final r1f zzb;
-    private int zzd;
-    private int zze;
+public final class r1f implements fz7 {
+    public static final r1f a = new r1f();
 
     static {
-        r1f r1fVar = new r1f();
-        zzb = r1fVar;
-        jhe.k(r1f.class, r1fVar);
+        j4c.y(j4c.p(xxd.class, new svd(1)));
     }
 
-    @Override // jhe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new bqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", f6e.g});
-        }
-        if (i2 == 3) {
-            return new r1f();
-        }
-        if (i2 == 4) {
-            return new l4e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
         throw null;
     }

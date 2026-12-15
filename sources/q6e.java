@@ -1,17 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class q6e {
-    public static final boolean a(char c, char c2, boolean z) {
-        if (c == c2) {
-            return true;
-        }
-        if (!z) {
-            return false;
-        }
-        char upperCase = Character.toUpperCase(c);
-        char upperCase2 = Character.toUpperCase(c2);
-        return upperCase == upperCase2 || Character.toLowerCase(upperCase) == Character.toLowerCase(upperCase2);
+public final class q6e extends c4 {
+    public static final Parcelable.Creator<q6e> CREATOR = new i5e((byte) 3);
+    public final int a;
+    public final iod b;
+
+    public q6e(int i, iod iodVar) {
+        this.a = i;
+        this.b = iodVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.k(parcel, 3, this.b, i);
+        m9f.s(parcel, r);
     }
 }

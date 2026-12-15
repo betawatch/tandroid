@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class mj extends jo {
     public final /* synthetic */ byte s;
@@ -44,7 +44,7 @@ public final class mj extends jo {
     public final void invalidate() {
         switch (this.s) {
             case 3:
-                if (!yo5.b(this)) {
+                if (!ap5.b(this)) {
                     super.invalidate();
                     break;
                 }
@@ -97,7 +97,7 @@ public final class mj extends jo {
     public final void invalidate(int i, int i2, int i3, int i4) {
         switch (this.s) {
             case 3:
-                if (!yo5.b(this)) {
+                if (!ap5.b(this)) {
                     super.invalidate(i, i2, i3, i4);
                     break;
                 }

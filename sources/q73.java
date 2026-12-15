@@ -9,7 +9,7 @@ import android.widget.Filterable;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class q73 extends BaseAdapter implements Filterable {
     public boolean a;
@@ -79,8 +79,8 @@ public abstract class q73 extends BaseAdapter implements Filterable {
         }
         this.c.moveToPosition(i);
         if (view == null) {
-            apb apbVar = (apb) this;
-            view = apbVar.s.inflate(apbVar.r, viewGroup, false);
+            hpb hpbVar = (hpb) this;
+            view = hpbVar.s.inflate(hpbVar.r, viewGroup, false);
         }
         a(view, this.c);
         return view;
@@ -120,18 +120,18 @@ public abstract class q73 extends BaseAdapter implements Filterable {
     @Override // android.widget.Adapter
     public View getView(int i, View view, ViewGroup viewGroup) {
         if (!this.a) {
-            irb.b("this should only be called when the cursor is valid");
+            prb.b("this should only be called when the cursor is valid");
             return null;
         }
         if (!this.c.moveToPosition(i)) {
-            irb.b(ms9.j(i, "couldn't move cursor to position "));
+            prb.b(ps9.j(i, "couldn't move cursor to position "));
             return null;
         }
         if (view == null) {
-            apb apbVar = (apb) this;
-            view = apbVar.s.inflate(apbVar.n, viewGroup, false);
-            view.setTag(new zob(view));
-            ((ImageView) view.findViewById(R.id.edit_query)).setImageResource(apbVar.F);
+            hpb hpbVar = (hpb) this;
+            view = hpbVar.s.inflate(hpbVar.n, viewGroup, false);
+            view.setTag(new gpb(view));
+            ((ImageView) view.findViewById(R.id.edit_query)).setImageResource(hpbVar.F);
         }
         a(view, this.c);
         return view;

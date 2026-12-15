@@ -1,75 +1,25 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class mfc extends rg9 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class mfc implements lfc {
+    public final Set a;
+    public final cc0 b;
+    public final pfc c;
 
-    public mfc(ko0 ko0Var, int i) {
-        this.c = ko0Var;
-        this.b = i;
-    }
-
-    @Override // rg9
-    public final void a(RecyclerView recyclerView, int i) {
-        s3d s3dVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (s3dVar = ((z0d) ((ko0) this.c).c).o0) != null) {
-                    s3dVar.a();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // rg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                pfc pfcVar = (pfc) obj;
-                dgc dgcVar = pfcVar.j1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > bm.M(96.0f)) {
-                    View findFocus = dgcVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = dgcVar;
-                    }
-                    bm.w1(findFocus);
-                }
-                if (i2 != 0 && dgcVar.c()) {
-                    pfcVar.k1 = dgcVar.getContentTopOffset();
-                    pfcVar.b.invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i3 = this.b;
-                z0d z0dVar = (z0d) ((ko0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new gzc(z0dVar, (byte) 9));
-                    break;
-                } else {
-                    z0dVar.J0();
-                    break;
-                }
-        }
-    }
-
-    public mfc(pfc pfcVar) {
+    public mfc(Set set, cc0 cc0Var, pfc pfcVar) {
+        this.a = set;
+        this.b = cc0Var;
         this.c = pfcVar;
+    }
+
+    public final ofc a(String str, n64 n64Var, edc edcVar) {
+        Set set = this.a;
+        if (set.contains(n64Var)) {
+            return new ofc(this.b, str, n64Var, edcVar, this.c);
+        }
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", n64Var, set));
     }
 }

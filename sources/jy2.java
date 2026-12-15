@@ -11,7 +11,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class jy2 extends ah0 {
     public final ContentResolver a;
@@ -180,7 +180,7 @@ public final class jy2 extends ah0 {
                 }
             }
             FileInputStream fileInputStream = this.d;
-            String str = gmc.a;
+            String str = nmc.a;
             int read = fileInputStream.read(bArr, i, i2);
             if (read != -1) {
                 long j2 = this.e;

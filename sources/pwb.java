@@ -1,58 +1,22 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Rect;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pwb extends MetricAffectingSpan {
-    public final int a;
-    public final owb b;
+public interface pwb {
+    Layout a();
 
-    public pwb(owb owbVar, int i) {
-        this.b = owbVar;
-        if (i > 0) {
-            this.a = i;
-        }
-    }
+    Rect c();
 
-    public final void a(TextPaint textPaint) {
-        owb owbVar = this.b;
-        if (z3e.a(owbVar.a, 49152)) {
-            float textSize = textPaint.getTextSize();
-            textPaint.setTextSize(0.75f * textSize);
-            if (z3e.a(owbVar.a, 32768)) {
-                textPaint.baselineShift -= (int) (textSize * 0.35f);
-            } else if (z3e.a(owbVar.a, TLObject.FLAG_14)) {
-                textPaint.baselineShift += (int) (textSize * 0.12f);
-            }
-        }
-    }
+    CharSequence getPrefix();
 
-    public final boolean b() {
-        return (this.b.a & 256) > 0;
-    }
+    int getRow();
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
+    CharSequence getText();
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        int i = this.a;
-        if (i != 0) {
-            textPaint.setTextSize(i);
-        }
-        a(textPaint);
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        this.b.a(textPaint);
-    }
+    int getX();
+
+    int getY();
 }

@@ -1,21 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.AbstractMap;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface zvf {
-    void a(Object obj);
+public final class zvf extends vmf {
+    public final /* synthetic */ lwf h;
 
-    boolean b(buf bufVar, buf bufVar2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zvf(lwf lwfVar) {
+        super((byte) 2);
+        this.h = lwfVar;
+    }
 
-    void c(Object obj, Object obj2);
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        lwf lwfVar = this.h;
+        phf.a(i, lwfVar.r ? 1 : 0);
+        Object[] objArr = lwfVar.n;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
 
-    int d(buf bufVar);
-
-    int e(buf bufVar);
-
-    boolean f(Object obj);
-
-    void g(Object obj, hle hleVar);
-
-    buf zzc();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
+    }
 }

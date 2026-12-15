@@ -1,130 +1,82 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class gra extends FrameLayout {
-    public h27 E;
-    public int F;
-    public e09 G;
-    public ty9 H;
-    public boolean I;
-    public int J;
-    public boolean K;
-    public float L;
-    public boolean M;
-    public final Paint N;
-    public rxb O;
-    public Drawable P;
-    public long a;
-    public boolean b;
-    public ObjectAnimator c;
-    public ve3 d;
-    public tg9 e;
-    public tg9 f;
-    public qpa h;
-    public fra n;
-    public rpa r;
-    public aqa s;
-    public cqa w;
-    public opa x;
-    public zpa y;
+public final /* synthetic */ class gra implements o4a, dq6 {
+    public final /* synthetic */ ira a;
 
-    public gra(Context context) {
-        super(context);
-        this.N = new Paint();
+    public /* synthetic */ gra(ira iraVar) {
+        this.a = iraVar;
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setDrawPageBackground(boolean z) {
-        if (this.M != z) {
-            this.M = z;
-            invalidate();
+    @Override // o4a
+    public final to6 S0() {
+        return null;
+    }
+
+    @Override // o4a
+    public final boolean T1(int i) {
+        return true;
+    }
+
+    @Override // dq6
+    public final boolean d(eq6 eq6Var, boolean z) {
+        int intValue = ((Integer) eq6Var.getTag()).intValue();
+        ira iraVar = this.a;
+        TLObject E = iraVar.E(intValue);
+        if (!(E instanceof TLRPC.ChannelParticipant)) {
+            return false;
         }
+        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
+        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
+        tL_chatChannelParticipant.channelParticipant = channelParticipant;
+        tL_chatChannelParticipant.user_id = ab7.C1(channelParticipant.peer);
+        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
+        tL_chatChannelParticipant.date = channelParticipant.date;
+        return iraVar.s.G1.g(tL_chatChannelParticipant, true, !z, eq6Var);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setWallpaper(Drawable drawable) {
-        Drawable drawable2 = this.P;
-        if (drawable2 != drawable) {
-            if (drawable2 != null) {
-                drawable2.setCallback(null);
-            }
-            this.P = drawable;
-            if (drawable != null) {
-                drawable.setCallback(this);
-            }
-            invalidate();
-        }
-    }
-
-    public final void c(Canvas canvas) {
-        int min = Math.min(0, this.h.getTop());
-        int max = Math.max(getHeight(), this.h.getBottom());
-        int M = bm.M(2.0f);
-        if (this.P != null) {
-            canvas.save();
-            int i = -M;
-            canvas.clipRect(i, min, getWidth() + M, max);
-            this.P.setBounds(i, min, getWidth() + M, max);
-            this.P.draw(canvas);
-            canvas.restore();
+    @Override // o4a
+    public final void s(int i) {
+        ira iraVar = this.a;
+        iraVar.f();
+        if (i != 1) {
             return;
         }
-        if (this.M) {
-            int u0 = vxb.u0(vxb.U6, this.O);
-            Paint paint = this.N;
-            paint.setColor(u0);
-            canvas.drawRect(-M, min, getWidth() + M, max, paint);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        c(canvas);
-        super.dispatchDraw(canvas);
-        e09 e09Var = this.G;
-        if (e09Var == null || e09Var.getVisibility() != 0) {
+        int i2 = iraVar.r - 1;
+        iraVar.r = i2;
+        if (i2 != 0) {
             return;
         }
-        hf9 fastScroll = this.h.getFastScroll();
-        if (fastScroll != null) {
-            float M = bm.M(36.0f) + fastScroll.getScrollBarY();
-            if (this.F == 9) {
-                M += bm.M(64.0f);
+        int i3 = 0;
+        while (true) {
+            qsa qsaVar = iraVar.s;
+            kra[] kraVarArr = qsaVar.n0;
+            if (i3 >= kraVarArr.length) {
+                return;
             }
-            int i = this.F;
-            if (i == 8 || nsa.x0(i)) {
-                M += bm.M(42.0f);
+            kra kraVar = kraVarArr[i3];
+            if (kraVar.F == 7) {
+                if (iraVar.h == 0) {
+                    kraVar.w.e(false, true);
+                } else {
+                    qsaVar.j(kraVar.h, 0, null);
+                }
             }
-            float measuredWidth = (getMeasuredWidth() - this.G.getMeasuredWidth()) - bm.M(16.0f);
-            this.G.setPivotX(r2.getMeasuredWidth());
-            this.G.setPivotY(0.0f);
-            this.G.setTranslationX(measuredWidth);
-            this.G.setTranslationY(M);
-        }
-        if (fastScroll.getProgress() > 0.85f) {
-            nsa.q1(this, null, false);
+            i3++;
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.n) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
+    @Override // o4a
+    public final to6 u1() {
+        return null;
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.P || super.verifyDrawable(drawable);
+    @Override // o4a
+    public final void l2(ArrayList arrayList) {
     }
 }

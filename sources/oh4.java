@@ -1,67 +1,27 @@
 // default package
 
-import android.os.Environment;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.FilesMigrationService;
-import org.telegram.messenger.a;
+import java.io.FileOutputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oh4 extends Thread {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
+public final class oh4 extends rz2 {
+    public FileOutputStream a;
+    public FileOutputStream b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ ph4 d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oh4(mva mvaVar) {
-        super("ExoPlayer:SimpleDecoder");
-        this.b = mvaVar;
+    public oh4(ph4 ph4Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = ph4Var;
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
-                File externalStorageDirectory = Environment.getExternalStorageDirectory();
-                if (!TextUtils.isEmpty(doa.d0)) {
-                    ArrayList f1 = bm.f1();
-                    int size = f1.size();
-                    int i = 0;
-                    while (true) {
-                        if (i < size) {
-                            File file = (File) f1.get(i);
-                            if (file.getAbsolutePath().startsWith(doa.d0)) {
-                                externalStorageDirectory = file;
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
-                File file3 = new File(externalStorageDirectory, "Telegram");
-                filesMigrationService.a = FilesMigrationService.b(file3);
-                long currentTimeMillis = System.currentTimeMillis();
-                if (file3.canRead() && file3.canWrite()) {
-                    filesMigrationService.c(file3, file2);
-                }
-                zf4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
-                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
-                bm.f3(new ty3((Object) this, (byte) 22));
-                break;
-            default:
-                do {
-                    try {
-                    } catch (InterruptedException e) {
-                        gja.l(e);
-                    }
-                } while (((mva) this.b).j());
-        }
-    }
-
-    public oh4(FilesMigrationService filesMigrationService) {
-        this.b = filesMigrationService;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.b(null, this);
     }
 }

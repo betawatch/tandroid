@@ -1,27 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class x8a extends faa {
-    public final /* synthetic */ View R;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
-    public final /* synthetic */ y8a T;
+public final class x8a extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ maa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x8a(y8a y8aVar, Context context, x9a x9aVar, View view, r9a r9aVar, rxb rxbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(y8aVar.e, context, x9aVar, view, r9aVar, rxbVar);
-        this.T = y8aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public /* synthetic */ x8a(maa maaVar, byte b) {
+        this.c = b;
+        this.d = maaVar;
     }
 
-    @Override // faa, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    @Override // yp
+    public final int i(int i) {
+        int i2;
+        byte b = this.c;
+        maa maaVar = this.d;
+        switch (b) {
+            case 0:
+                return (maaVar.x0.indexOfKey(i) >= 0 || maaVar.A0.indexOfKey(i) >= 0 || i == maaVar.f || i == maaVar.E || i == maaVar.n || i == maaVar.h || i == maaVar.w || i == maaVar.a || i == maaVar.y) ? maaVar.s0.J : ((i < maaVar.F || i >= maaVar.G) && !maaVar.R) ? 5 : 8;
+            default:
+                v9a v9aVar = maaVar.r0;
+                int d = v9aVar.d(i);
+                if (d == 6) {
+                    return maaVar.s0.J;
+                }
+                if (d == 5) {
+                    return 8;
+                }
+                maa maaVar2 = v9aVar.s;
+                if (maaVar2.a0 == 14) {
+                    ArrayList arrayList = maaVar2.D1;
+                    if (arrayList != null && i >= (i2 = v9aVar.c) && i - i2 < arrayList.size()) {
+                        return 8;
+                    }
+                } else {
+                    if (i > v9aVar.c && (i - r0) - 1 < maaVar2.E1.size()) {
+                        return 8;
+                    }
+                }
+                return 5;
+        }
     }
 }

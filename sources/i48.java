@@ -1,34 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i48 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o58 b;
+public final class i48 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public /* synthetic */ i48(o58 o58Var, byte b) {
-        this.a = b;
-        this.b = o58Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        o58 o58Var = this.b;
-        switch (b) {
-            case 0:
-                o58Var.U1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                o58Var.U1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                o58Var.C1 = floatValue;
-                o58Var.A1.setTransitionProgress(floatValue);
-                break;
-        }
+    public i48(RandomAccessFile randomAccessFile) {
+        randomAccessFile.readUnsignedShort();
+        this.a = randomAccessFile.readUnsignedShort();
+        randomAccessFile.readUnsignedShort();
+        this.b = randomAccessFile.readUnsignedShort();
+        this.c = randomAccessFile.readUnsignedShort();
+        this.d = randomAccessFile.readUnsignedShort();
     }
 }

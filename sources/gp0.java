@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gp0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,16 +23,16 @@ public final /* synthetic */ class gp0 implements Runnable {
         long j = this.c;
         switch (b) {
             case 0:
-                m41.b0(gw1Var).I(R.raw.stars_topup, fi6.M0(2131744652, null), bm.V2(fi6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
+                m41.b0(gw1Var).I(R.raw.stars_topup, hi6.M0(2131744652, null), bm.V2(hi6.H(',', "StarsGiveawaySentPopupInfo", (int) j))).k(true);
                 break;
             case 1:
                 gw1Var.getMessagesController().e3(0, j, true);
                 break;
             case 2:
                 gw1Var.e6.put(j, 0);
-                kbc kbcVar = gw1Var.g2;
-                if (kbcVar != null) {
-                    kbcVar.setAllTopicsHidden(false);
+                rbc rbcVar = gw1Var.g2;
+                if (rbcVar != null) {
+                    rbcVar.setAllTopicsHidden(false);
                 }
                 if (j == gw1Var.s4) {
                     gw1Var.D0.J(false);
@@ -41,7 +41,7 @@ public final /* synthetic */ class gp0 implements Runnable {
                 break;
             case 3:
                 gw1 gw1Var2 = this.b;
-                e41 v = m41.v(gw1Var2.getParentActivity(), gw1Var2, null, 1, this.c, 1, gw1Var2.getThemedColor(vxb.oj), gw1Var2.getThemedColor(vxb.qj), 5000, true, null);
+                e41 v = m41.v(gw1Var2.getParentActivity(), gw1Var2, null, 1, this.c, 1, gw1Var2.getThemedColor(cyb.oj), gw1Var2.getThemedColor(cyb.qj), 5000, true, null);
                 v.k = true;
                 v.k(true);
                 break;
@@ -55,7 +55,7 @@ public final /* synthetic */ class gp0 implements Runnable {
                 gw1Var.d9(j);
                 break;
             default:
-                gw1Var.presentFragment(new ProfileActivity(a37.k(j, "user_id"), null));
+                gw1Var.presentFragment(new ProfileActivity(d37.k(j, "user_id"), null));
                 break;
         }
     }

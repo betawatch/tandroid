@@ -2,10 +2,10 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hh1 extends i8f {
-    public xa7 a;
+public final class hh1 extends s8f {
+    public ab7 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -16,12 +16,12 @@ public final class hh1 extends i8f {
         this.f = ih1Var;
     }
 
-    @Override // i8f
+    @Override // s8f
     public final void a() {
-        xa7 xa7Var = this.a;
+        ab7 ab7Var = this.a;
         ih1 ih1Var = this.f;
-        if (xa7Var != null) {
-            int indexOf = ih1Var.q0.indexOf(xa7Var) + ih1Var.F.f;
+        if (ab7Var != null) {
+            int indexOf = ih1Var.q0.indexOf(ab7Var) + ih1Var.F.f;
             if (indexOf >= 0) {
                 ih1Var.y.h1(indexOf, this.e, false);
             }
@@ -34,13 +34,13 @@ public final class hh1 extends i8f {
         bm.f3(new ct0(this, (byte) 27));
     }
 
-    @Override // i8f
+    @Override // s8f
     public final void c() {
         ih1 ih1Var = this.f;
         ih1Var.L0 = ih1Var.getNotificationCenter().p(ih1.S0, ih1Var.L0, true);
     }
 
-    @Override // i8f
+    @Override // s8f
     public final void d(View view) {
         if (view instanceof yd2) {
             this.f.h.add((yd2) view);

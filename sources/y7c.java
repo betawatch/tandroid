@@ -1,363 +1,123 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.InsetDrawable;
-import android.os.Bundle;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y7c extends e {
-    public gw1 E;
-    public int F;
-    public qo G;
-    public long a;
-    public long b;
-    public long c;
-    public sub d;
-    public EditTextBoldCursor e;
-    public x7c f;
-    public mf0[] h;
-    public String n;
-    public boolean r;
-    public lp2 s;
-    public uj9 w;
-    public TLRPC.TL_forumTopic x;
-    public js4 y;
+public final class y7c extends LinearLayout implements vxb {
+    public final yxb a;
+    public final mf0 b;
+    public final fd6 c;
+    public final fd6 d;
+    public int e;
+    public int f;
 
-    public static y7c g0(long j, long j2) {
-        Bundle k = a37.k(j, "chat_id");
-        k.putLong("topic_id", j2);
-        y7c y7cVar = new y7c(k);
-        y7cVar.h = new mf0[2];
-        y7cVar.n = "";
-        y7cVar.G = new qo((int[]) null);
-        return y7cVar;
+    public y7c(Context context, yxb yxbVar) {
+        super(context);
+        this.e = 90;
+        this.a = yxbVar;
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.getImageReceiver().N(1);
+        mf0Var.getImageReceiver().M(1);
+        mf0Var.setOnClickListener(new mra(this, (byte) 25));
+        addView(mf0Var, h3f.t(90, 90, 17, 0, 9, 0, 9));
+        fd6 fd6Var = new fd6(context, null);
+        this.c = fd6Var;
+        fd6Var.setTextSize(1, 20.0f);
+        fd6Var.setGravity(17);
+        fd6Var.setTypeface(bm.o());
+        fd6Var.setTextAlignment(4);
+        addView(fd6Var, h3f.t(-1, -2, 17, 48, 0, 48, 10));
+        fd6 fd6Var2 = new fd6(context, null);
+        this.d = fd6Var2;
+        fd6Var2.setTextSize(1, 14.0f);
+        fd6Var2.setGravity(17);
+        fd6Var2.setTextAlignment(4);
+        addView(fd6Var2, h3f.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        mf0[] mf0VarArr = this.h;
-        TLRPC.TL_forumTopic tL_forumTopic = this.x;
-        a aVar = this.actionBar;
-        if (tL_forumTopic != null) {
-            aVar.setTitle(fi6.M0(2131751175, null));
-        } else {
-            aVar.setTitle(fi6.M0(2131747962, null));
-        }
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setActionBarMenuOnItemClick(new u7c(this));
-        TLRPC.TL_forumTopic tL_forumTopic2 = this.x;
-        a aVar2 = this.actionBar;
-        final byte b = 1;
-        if (tL_forumTopic2 == null) {
-            aVar2.x().d(1, fi6.M0(2131751712, null));
-        } else {
-            aVar2.x().a(2, R.drawable.ic_ab_done);
-        }
-        a aVar3 = this.actionBar;
-        int i = vxb.U6;
-        xyb.h(i, getResourceProvider(), aVar3);
-        final byte b2 = 0;
-        this.actionBar.setCastShadows(false);
-        v7c v7cVar = new v7c(context, null);
-        this.fragmentView = v7cVar;
-        xyb.h(i, getResourceProvider(), v7cVar);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        v7cVar.addView(linearLayout);
-        tl5 tl5Var = new tl5(context);
-        TLRPC.TL_forumTopic tL_forumTopic3 = this.x;
-        if (tL_forumTopic3 == null || tL_forumTopic3.id != 1) {
-            tl5Var.setText(fi6.M0(2131751660, null));
-        } else {
-            tl5Var.setText(fi6.M0(2131751708, null));
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        this.e = editTextBoldCursor;
-        editTextBoldCursor.setHintText(fi6.M0(2131751072, null));
-        xyb.A(this.e, vxb.Ge, getResourceProvider());
-        xyb.X(this.e, vxb.Fe, getResourceProvider());
-        this.e.setPadding(bm.M(0.0f), this.e.getPaddingTop(), bm.M(0.0f), this.e.getPaddingBottom());
-        this.e.setBackground(null);
-        this.e.setSingleLine(true);
-        EditTextBoldCursor editTextBoldCursor2 = this.e;
-        editTextBoldCursor2.setInputType(editTextBoldCursor2.getInputType() | TLObject.FLAG_14);
-        frameLayout.addView(this.e, x2f.d(-1, -1.0f, 0, 51.0f, 4.0f, 21.0f, 4.0f));
-        this.e.addTextChangedListener(new nm6(this, (byte) 21));
-        w7c w7cVar = new w7c(context, b2);
-        w7cVar.setOnClickListener(new View.OnClickListener(this) { // from class: s7c
-            public final /* synthetic */ y7c b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                y7c y7cVar = this.b;
-                switch (b3) {
-                    case 0:
-                        if (y7cVar.b == 0 && y7cVar.x == null) {
-                            js4 js4Var = y7cVar.y;
-                            int i2 = js4Var.e + 1;
-                            js4Var.e = i2;
-                            int[] iArr = js4.k;
-                            if (i2 > 5) {
-                                js4Var.e = 0;
-                                i2 = 0;
-                            }
-                            int[] iArr2 = js4Var.h;
-                            int i3 = iArr[i2];
-                            js4Var.i = i3;
-                            js4Var.h = (int[]) js4.l.get(i3);
-                            if (vxb.I.o()) {
-                                js4Var.h = new int[]{hp2.f(0.2f, js4Var.h[0], -1), hp2.f(0.2f, js4Var.h[1], -1)};
-                            }
-                            js4Var.invalidateSelf();
-                            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                            ofFloat.addUpdateListener(new fl(js4Var, iArr2, (byte) 18));
-                            ofFloat.setDuration(200L);
-                            ofFloat.start();
-                            y7cVar.F = iArr[js4Var.e];
-                            break;
-                        }
-                        break;
-                    default:
-                        y7cVar.d.setChecked(!r7.d.h);
-                        break;
-                }
-            }
-        });
-        for (int i2 = 0; i2 < 2; i2++) {
-            mf0 mf0Var = new mf0(context);
-            mf0VarArr[i2] = mf0Var;
-            w7cVar.addView(mf0Var, x2f.e(28, 28, 17));
-        }
-        frameLayout.addView(w7cVar, x2f.d(40, 40.0f, 16, 10.0f, 0.0f, 0.0f, 0.0f));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        linearLayout2.addView(tl5Var);
-        linearLayout2.addView(frameLayout);
-        int M = bm.M(16.0f);
-        int i3 = vxb.X5;
-        Drawable a0 = vxb.a0(M, getThemedColor(i3));
-        tyb M2 = xyb.M(i3);
-        rxb resourceProvider = getResourceProvider();
-        linearLayout2.setBackground(a0);
-        xyb.j(linearLayout2, a0, M2, null, resourceProvider);
-        linearLayout.addView(linearLayout2, x2f.t(-1, -2, 48, 9, 1, 9, 0));
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setClipChildren(false);
-        TLRPC.TL_forumTopic tL_forumTopic4 = this.x;
-        if (tL_forumTopic4 == null || tL_forumTopic4.id != 1) {
-            x7c x7cVar = new x7c(this, this, getParentActivity());
-            this.f = x7cVar;
-            x7cVar.setAnimationsEnabled(this.fragmentBeginToShow);
-            this.f.setClipChildren(false);
-            frameLayout2.addView(this.f, x2f.d(-1, -1.0f, 0, 12.0f, 12.0f, 12.0f, 12.0f));
-            lp2 d = ms4.d(this.F, "");
-            this.y = (js4) d.a;
-            this.w = new uj9(context);
-            lp2 lp2Var = new lp2(d, this.w, 0, 0);
-            lp2Var.x = true;
-            this.f.setForumIconDrawable(lp2Var);
-            this.s = lp2Var;
-            uj9 uj9Var = this.w;
-            mf0 mf0Var2 = mf0VarArr[0];
-            ArrayList arrayList = uj9Var.n;
-            if (!arrayList.contains(mf0Var2)) {
-                arrayList.add(mf0Var2);
-            }
-            uj9 uj9Var2 = this.w;
-            mf0 mf0Var3 = mf0VarArr[1];
-            ArrayList arrayList2 = uj9Var2.n;
-            if (!arrayList2.contains(mf0Var3)) {
-                arrayList2.add(mf0Var3);
-            }
-            mf0VarArr[0].setImageDrawable(this.s);
-            bm.W3(mf0VarArr[0], true, 1.0f, true, false);
-            bm.W3(mf0VarArr[1], false, 1.0f, true, false);
-            this.y.d.add(mf0VarArr[0]);
-            this.y.d.add(mf0VarArr[1]);
-        } else {
-            ImageView k = go4.k(context, R.drawable.msg_filled_general);
-            xyb.s(k, vxb.ld, getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            w7cVar.addView(k, x2f.e(22, 22, 17));
-            frameLayout2.addView(new View(context), x2f.c(8.0f, -1));
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            InsetDrawable a02 = vxb.a0(bm.M(16.0f), getThemedColor(i3));
-            tyb M3 = xyb.M(i3);
-            rxb resourceProvider2 = getResourceProvider();
-            frameLayout3.setBackground(a02);
-            xyb.j(frameLayout3, a02, M3, null, resourceProvider2);
-            sub subVar = new sub(context);
-            this.d = subVar;
-            subVar.getCheckBox().setDrawIconType(0);
-            this.d.d(fi6.M0(2131751174, null), !this.x.hidden, false, false);
-            sub subVar2 = this.d;
-            int themedColor = getThemedColor(i3);
-            int i4 = vxb.c6;
-            xyb.R(subVar2, vxb.W(themedColor, getThemedColor(i4), 16, 16), xyb.M(i3), xyb.M(i4), getResourceProvider());
-            this.d.setOnClickListener(new View.OnClickListener(this) { // from class: s7c
-                public final /* synthetic */ y7c b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    byte b3 = b;
-                    y7c y7cVar = this.b;
-                    switch (b3) {
-                        case 0:
-                            if (y7cVar.b == 0 && y7cVar.x == null) {
-                                js4 js4Var = y7cVar.y;
-                                int i22 = js4Var.e + 1;
-                                js4Var.e = i22;
-                                int[] iArr = js4.k;
-                                if (i22 > 5) {
-                                    js4Var.e = 0;
-                                    i22 = 0;
-                                }
-                                int[] iArr2 = js4Var.h;
-                                int i32 = iArr[i22];
-                                js4Var.i = i32;
-                                js4Var.h = (int[]) js4.l.get(i32);
-                                if (vxb.I.o()) {
-                                    js4Var.h = new int[]{hp2.f(0.2f, js4Var.h[0], -1), hp2.f(0.2f, js4Var.h[1], -1)};
-                                }
-                                js4Var.invalidateSelf();
-                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                                ofFloat.addUpdateListener(new fl(js4Var, iArr2, (byte) 18));
-                                ofFloat.setDuration(200L);
-                                ofFloat.start();
-                                y7cVar.F = iArr[js4Var.e];
-                                break;
-                            }
-                            break;
-                        default:
-                            y7cVar.d.setChecked(!r7.d.h);
-                            break;
-                    }
-                }
-            });
-            frameLayout3.addView(this.d, x2f.e(-1, 50, ov7.D1));
-            frameLayout2.addView(frameLayout3, x2f.d(-1, 56.0f, 48, 9.0f, 8.0f, 9.0f, 0.0f));
-            fvb fvbVar = new fvb(context);
-            fvbVar.setText(fi6.M0(2131751173, null));
-            frameLayout2.addView(fvbVar, x2f.d(-1, -2.0f, 48, 0.0f, 58.0f, 0.0f, 0.0f));
-        }
-        linearLayout.addView(frameLayout2, x2f.c(-1.0f, -1));
-        TLRPC.TL_forumTopic tL_forumTopic5 = this.x;
-        if (tL_forumTopic5 != null) {
-            this.e.setText(tL_forumTopic5.title);
-            h0(Long.valueOf(this.x.icon_emoji_id), true);
-        } else {
-            h0(0L, true);
-        }
-        return this.fragmentView;
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        fd6 fd6Var = this.c;
+        fd6Var.setText(charSequence);
+        fd6Var.setVisibility(0);
+        fd6 fd6Var2 = this.d;
+        fd6Var2.setText(charSequence2);
+        fd6Var2.setMaxWidth(um5.a(charSequence2, fd6Var2.getPaint()));
+        fd6Var2.requestLayout();
+        updateColors();
     }
 
-    public final void h0(Long l, boolean z) {
-        mf0[] mf0VarArr = this.h;
-        if (this.f == null || this.w == null) {
-            return;
-        }
-        long longValue = l == null ? 0L : l.longValue();
-        this.f.setSelected(Long.valueOf(longValue));
-        if (this.b != longValue) {
-            byte b = 0;
-            if (!z && longValue != 0 && !getUserConfig().p()) {
-                TLRPC.Document e = qm.e(this.currentAccount, l.longValue());
-                if (e != null) {
-                    m41.b0(this).r(e, bm.V2(fi6.M0(2131743422, null)), fi6.M0(2131746677, null), new t7c(this, b)).j();
-                    return;
-                }
-                return;
-            }
-            this.b = longValue;
-            if (longValue != 0) {
-                qm qmVar = new qm(10, this.currentAccount, longValue);
-                qmVar.setColorFilter(vxb.p3);
-                mf0VarArr[1].setAnimatedEmojiDrawable(qmVar);
-                mf0VarArr[1].setImageDrawable(null);
-            } else {
-                f96 f96Var = new f96(1, null);
-                f96Var.a(this.n);
-                this.w.b(f96Var, false);
-                mf0VarArr[1].setImageDrawable(this.s);
-                mf0VarArr[1].setAnimatedEmojiDrawable(null);
-            }
-            mf0 mf0Var = mf0VarArr[0];
-            mf0 mf0Var2 = mf0VarArr[1];
-            mf0VarArr[0] = mf0Var2;
-            mf0VarArr[1] = mf0Var;
-            bm.W3(mf0Var2, true, 0.5f, true, true);
-            bm.W3(mf0VarArr[1], false, 0.5f, true, true);
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.A6));
+        hashSet.add(Integer.valueOf(cyb.Rc));
+        hashSet.add(Integer.valueOf(cyb.v6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            db9 db9Var = new db9(i, bm.M(90.0f), bm.M(90.0f));
+            mf0 mf0Var = this.b;
+            mf0Var.setImageDrawable(db9Var);
+            mf0Var.getImageReceiver().M(2);
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.a = -this.arguments.getLong("chat_id");
-        long j = this.arguments.getLong("topic_id", 0L);
-        this.c = j;
-        if (j != 0) {
-            TLRPC.TL_forumTopic f = getMessagesController().j4.f(-this.a, this.c);
-            this.x = f;
-            if (f == null) {
-                return false;
-            }
-            this.F = f.icon_color;
-        } else {
-            this.F = js4.k[Math.abs(Utilities.b.nextInt() % 6)];
-        }
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.e.requestFocus();
-        bm.H3(this.e);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z && this.r) {
-            removeSelfFromStack();
-        }
-        this.G.e();
-        x7c x7cVar = this.f;
-        if (x7cVar != null) {
-            x7cVar.setAnimationsEnabled(this.fragmentBeginToShow);
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        super.onTransitionAnimationStart(z, z2);
-        if (z) {
-            this.G.d();
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            mf0 mf0Var = this.b;
+            mf0Var.c();
+            this.f = i;
+            mf0Var.setImageResource(i);
         }
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        fd6 fd6Var = this.d;
+        fd6Var.setText(charSequence);
+        fd6Var.setMaxWidth(um5.a(charSequence, fd6Var.getPaint()));
+        fd6Var.requestLayout();
+        updateColors();
+    }
+
+    @Override // vxb
+    public final void updateColors() {
+        int i = cyb.A6;
+        yxb yxbVar = this.a;
+        int u0 = cyb.u0(i, yxbVar);
+        fd6 fd6Var = this.c;
+        fd6Var.setTextColor(u0);
+        int i2 = cyb.Rc;
+        fd6Var.setLinkTextColor(cyb.u0(i2, yxbVar));
+        if (fd6Var.getVisibility() != 0) {
+            i = cyb.v6;
+        }
+        int u02 = cyb.u0(i, yxbVar);
+        fd6 fd6Var2 = this.d;
+        fd6Var2.setTextColor(u02);
+        fd6Var2.setLinkTextColor(cyb.u0(i2, yxbVar));
+        int i3 = this.e;
+        this.b.setLayoutParams(h3f.t(i3, i3, 17, 0, fd6Var.getVisibility() == 0 ? 0 : 9, 0, 9));
     }
 }

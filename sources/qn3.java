@@ -5,18 +5,18 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class qn3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ bh9 b;
+    public final /* synthetic */ eh9 b;
     public final /* synthetic */ View c;
     public final /* synthetic */ ViewPropertyAnimator d;
-    public final /* synthetic */ mk3 e;
+    public final /* synthetic */ nk3 e;
 
-    public qn3(mk3 mk3Var, bh9 bh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = mk3Var;
-        this.b = bh9Var;
+    public qn3(nk3 nk3Var, eh9 eh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = nk3Var;
+        this.b = eh9Var;
         this.d = viewPropertyAnimator;
         this.c = view;
     }
@@ -36,25 +36,25 @@ public final class qn3 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        bh9 bh9Var = this.b;
-        mk3 mk3Var = this.e;
+        eh9 eh9Var = this.b;
+        nk3 nk3Var = this.e;
         ViewPropertyAnimator viewPropertyAnimator = this.d;
         switch (b) {
             case 0:
                 viewPropertyAnimator.setListener(null);
                 this.c.setAlpha(1.0f);
-                mk3Var.d(bh9Var);
-                mk3Var.x.remove(bh9Var);
-                mk3Var.A();
+                nk3Var.d(eh9Var);
+                nk3Var.x.remove(eh9Var);
+                nk3Var.A();
                 break;
             default:
                 viewPropertyAnimator.setListener(null);
-                mk3Var.u(bh9Var);
-                mk3Var.v.remove(bh9Var);
-                mk3Var.A();
-                View view = bh9Var.a;
-                if (view instanceof ji3) {
-                    ((ji3) view).setMoving(false);
+                nk3Var.u(eh9Var);
+                nk3Var.v.remove(eh9Var);
+                nk3Var.A();
+                View view = eh9Var.a;
+                if (view instanceof ki3) {
+                    ((ki3) view).setMoving(false);
                     break;
                 }
                 break;
@@ -70,9 +70,9 @@ public final class qn3 extends AnimatorListenerAdapter {
         }
     }
 
-    public qn3(mk3 mk3Var, bh9 bh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = mk3Var;
-        this.b = bh9Var;
+    public qn3(nk3 nk3Var, eh9 eh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = nk3Var;
+        this.b = eh9Var;
         this.c = view;
         this.d = viewPropertyAnimator;
     }

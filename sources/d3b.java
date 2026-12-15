@@ -1,99 +1,218 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
 import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class d3b extends FrameLayout {
-    public final mf0 a;
-    public final i3b b;
-    public final jo c;
-    public TL_stars.starGiftAttributeBackdrop d;
-    public TL_stars.starGiftAttributePattern e;
-    public float f;
+    public final RectF a;
+    public final Paint b;
+    private final Path c;
+    public final /* synthetic */ s4b d;
 
-    public d3b(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public d3b(s4b s4bVar, Context context) {
         super(context);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(13.0f));
-        addView(mf0Var, x2f.d(26, 26.0f, 49, 0.0f, 11.33f, 0.0f, 0.0f));
-        i3b i3bVar = new i3b(context);
-        this.b = i3bVar;
-        i3bVar.e = bm.M(18.0f);
-        i3bVar.a.setStrokeWidth(bm.M(3.0f));
-        addView(i3bVar, x2f.d(48, 48.0f, 49, 0.0f, 0.66f, 0.0f, 0.0f));
-        jo joVar = new jo(context, false, false, false);
-        this.c = joVar;
-        joVar.setTypeface(bm.o());
-        joVar.setGravity(17);
-        joVar.setTextSize(bm.M(12.0f));
-        joVar.setTextColor(-1);
-        addView(joVar, x2f.d(-1, 14.0f, 48, 0.0f, 39.0f, 0.0f, 0.0f));
-        c(false, 0.0f);
-        h9f.a(this);
+        this.d = s4bVar;
+        this.a = new RectF();
+        this.b = new Paint(1);
+        this.c = new Path();
+        setWillNotDraw(false);
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    public final void a(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.d = stargiftattributebackdrop;
-        this.e = null;
-        mf0 mf0Var = this.a;
-        mf0Var.setScaleX(1.0f);
-        mf0Var.setScaleY(1.0f);
-        if (stargiftattributebackdrop == null) {
-            mf0Var.setAlpha(1.0f);
-            mf0Var.setImageDrawable(vxb.H(bm.M(26.0f), vxb.p1(0.25f, -1)));
-            return;
-        }
-        mf0Var.setAlpha(1.0f);
-        OvalShape ovalShape = new OvalShape();
-        ovalShape.resize(bm.M(26.0f), bm.M(26.0f));
-        ShapeDrawable shapeDrawable = new ShapeDrawable(ovalShape);
-        shapeDrawable.setIntrinsicWidth(bm.M(26.0f));
-        shapeDrawable.setIntrinsicHeight(bm.M(26.0f));
-        shapeDrawable.getPaint().setShader(new RadialGradient(bm.M(13.0f), bm.M(13.0f), bm.M(13.0f), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        mf0Var.setImageDrawable(shapeDrawable);
+    public final float a() {
+        s4b s4bVar = this.d;
+        return (s4bVar.W2.a(3) * s4bVar.x2.getMeasuredHeight()) + (s4bVar.W2.a(2) * s4bVar.v2.getMeasuredHeight()) + (s4bVar.W2.a(1) * s4bVar.m2.getMeasuredHeight()) + (s4bVar.W2.a(0) * s4bVar.X1.getMeasuredHeight()) + s4bVar.W1.getRealHeight() + 0.0f;
     }
 
-    public final void b(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.d = null;
-        this.e = stargiftattributepattern;
-        mf0 mf0Var = this.a;
-        if (stargiftattributepattern == null) {
-            mf0Var.setAlpha(0.25f);
-            mf0Var.setScaleX(0.75f);
-            mf0Var.setScaleY(0.75f);
-            mf0Var.setTranslationY(0.0f);
-            mf0Var.setAnimatedEmojiDrawable(null);
-            mf0Var.setImageResource(R.drawable.mini_roll);
-            return;
+    public final float b() {
+        t3b t3bVar;
+        float max = Math.max(0.0f, getHeight() - a());
+        s4b s4bVar = this.d;
+        dg9 dg9Var = s4bVar.j1;
+        int childCount = dg9Var.getChildCount() - 1;
+        while (true) {
+            if (childCount < 0) {
+                break;
+            }
+            View childAt = dg9Var.getChildAt(childCount);
+            dg9Var.getClass();
+            int T = RecyclerView.T(childAt);
+            if (T >= 0) {
+                if (T == 2) {
+                    max = childAt.getHeight() + childAt.getTranslationY() + childAt.getTop();
+                    break;
+                }
+                if (T == 1) {
+                    max = childAt.getY();
+                    break;
+                }
+                if (T == 0) {
+                    max = childAt.getY() - s4bVar.W1.getRealHeight();
+                    break;
+                }
+            }
+            childCount--;
         }
-        mf0Var.setAlpha(1.0f);
-        mf0Var.setScaleX(0.95f);
-        mf0Var.setScaleY(0.95f);
-        mf0Var.setTranslationY(bm.M(2.0f));
-        qm l = qm.l(wkc.t0, 9, stargiftattributepattern.document);
-        l.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        mf0Var.setAnimatedEmojiDrawable(l);
+        float a = (s4bVar.W2.a(4) * s4bVar.K()) + max;
+        Float f = s4bVar.V2;
+        return (f == null || (t3bVar = s4bVar.W2) == null || t3bVar.c >= 1.0f) ? a : bm.U1(f.floatValue(), a, s4bVar.W2.c);
     }
 
-    public final void c(boolean z, float f) {
-        this.f = f;
-        i3b i3bVar = this.b;
-        i3bVar.d = f;
-        if (!z) {
-            i3bVar.b.e(true, f);
+    public final void c() {
+        float b = b();
+        s4b s4bVar = this.d;
+        b3b b3bVar = s4bVar.V1;
+        b3bVar.setTranslationY(b - b3bVar.getHeight());
+        float l = Utilities.l(bm.A1(b - b3bVar.getHeight(), 0.0f, bm.M(32.0f)));
+        b3bVar.setAlpha(s4bVar.W2.a(0) * l);
+        b3bVar.setScaleX(bm.U1(0.5f, 1.0f, l));
+        b3bVar.setScaleY(bm.U1(0.5f, 1.0f, l));
+        o4b o4bVar = s4bVar.W1;
+        o4bVar.setTranslationY(b);
+        s4bVar.X1.setTranslationY(o4bVar.getRealHeight() + b);
+        s4bVar.m2.setTranslationY(o4bVar.getRealHeight() + b);
+        s4bVar.v2.setTranslationY(o4bVar.getRealHeight() + b);
+        s4bVar.x2.setTranslationY(o4bVar.getRealHeight() + b);
+        FrameLayout frameLayout = s4bVar.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - bm.n);
         }
-        i3bVar.invalidate();
-        this.c.c(Math.round(f * 100.0f) + "%", z, true);
+        bm.U3(s4bVar.i2, s4bVar.j1.canScrollVertically(1));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        s4b s4bVar = this.d;
+        sz0 sz0Var = s4bVar.k1;
+        FrameLayout frameLayout = s4bVar.f2;
+        s4bVar.M0(canvas, this);
+        canvas.save();
+        float b = b();
+        o4b o4bVar = s4bVar.W1;
+        float M = bm.M((o4bVar == null || !o4bVar.P) ? 12.0f : 20.0f);
+        RectF rectF = this.a;
+        rectF.set(s4bVar.s0, b, getWidth() - s4bVar.s0, getHeight() + M);
+        int u0 = cyb.u0(cyb.b5, s4bVar.H0);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.drawPath(this.c, paint);
+        super.dispatchDraw(canvas);
+        if (getPaddingBottom() > 0 && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
+            paint.setAlpha((int) (frameLayout.getAlpha() * 255.0f));
+            canvas.drawRect(s4bVar.s0, getHeight() - getPaddingBottom(), getWidth() - s4bVar.s0, getHeight(), paint);
+            paint.setAlpha(rv7.d4);
+        }
+        c();
+        canvas.restore();
+        if (sz0Var != null && sz0Var.getVisibility() == 0 && sz0Var.getAlpha() > 0.0f) {
+            if (sz0Var.getAlpha() < 1.0f) {
+                canvas.saveLayerAlpha(sz0Var.getX(), sz0Var.getY(), sz0Var.getMeasuredWidth() + sz0Var.getX(), sz0Var.getMeasuredHeight() + sz0Var.getY(), (int) (sz0Var.getAlpha() * 255.0f), 31);
+            } else {
+                canvas.save();
+                canvas.clipRect(sz0Var.getX(), sz0Var.getY(), sz0Var.getX() + sz0Var.getMeasuredWidth(), sz0Var.getY() + sz0Var.getMeasuredHeight());
+            }
+            canvas.translate(sz0Var.getX(), sz0Var.getY());
+            sz0Var.draw(canvas);
+            canvas.restore();
+        }
+        s4bVar.L0(canvas, this);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() < b()) {
+            s4b s4bVar = this.d;
+            if (s4bVar.b.isAttachedToWindow()) {
+                s4bVar.dismiss();
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        s4b s4bVar = this.d;
+        if (view == s4bVar.k1) {
+            return false;
+        }
+        if (view == s4bVar.V1) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipPath(this.c);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        s4b s4bVar = this.d;
+        FrameLayout frameLayout = s4bVar.h2;
+        wy0 wy0Var = s4bVar.O2;
+        if (wy0Var != null) {
+            wy0Var.H(s4bVar.W1.getFinalHeight(), s4bVar.l1() + ((s4bVar.W2.d(1) && frameLayout.getVisibility() == 0) ? frameLayout.getMeasuredHeight() : 0));
+        }
+        s4bVar.L1();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        s4b s4bVar = this.d;
+        FrameLayout frameLayout = s4bVar.h2;
+        int K = s4bVar.K();
+        int i3 = 0;
+        setPadding(0, 0, 0, K);
+        o4b o4bVar = s4bVar.W1;
+        o4bVar.N.setPadding(0, 0, 0, K);
+        int size = View.MeasureSpec.getSize(i2);
+        s4bVar.m1 = size;
+        int size2 = View.MeasureSpec.getSize(i);
+        for (int i4 = 0; i4 < getChildCount(); i4++) {
+            View childAt = getChildAt(i4);
+            if (childAt instanceof um5) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_30));
+            } else if (childAt == s4bVar.j1) {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec(size - K, TLObject.FLAG_30));
+            } else {
+                childAt.measure(i, View.MeasureSpec.makeMeasureSpec((childAt.getLayoutParams() == null || childAt.getLayoutParams().height != -1) ? 9999 : size, TLObject.FLAG_31));
+            }
+        }
+        setMeasuredDimension(size2, size);
+        wy0 wy0Var = s4bVar.O2;
+        if (wy0Var != null) {
+            int finalHeight = o4bVar.getFinalHeight();
+            int l1 = s4bVar.l1();
+            if (s4bVar.W2.d(1) && frameLayout.getVisibility() == 0) {
+                i3 = frameLayout.getMeasuredHeight();
+            }
+            wy0Var.H(finalHeight, l1 + i3);
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        FrameLayout frameLayout = this.d.E;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY((getTranslationY() - a()) - bm.n);
+        }
     }
 }

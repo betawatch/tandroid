@@ -2,94 +2,122 @@
 
 import android.util.SparseArray;
 import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gx7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mx7 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ px7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ gx7(mx7 mx7Var, int i, byte b) {
+    public /* synthetic */ gx7(px7 px7Var, long j, int i, byte b) {
         this.a = b;
-        this.b = mx7Var;
-        this.c = i;
+        this.b = px7Var;
+        this.c = j;
+        this.d = i;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00ce  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x010e  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
+        boolean z;
+        int i;
+        boolean z2;
         byte b = this.a;
-        int i = this.c;
-        mx7 mx7Var = this.b;
+        int i2 = this.d;
+        long j = this.c;
+        px7 px7Var = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                mx7Var.getClass();
-                ov7.e().k(ov7.L4, Integer.valueOf(mx7Var.currentAccount));
-                mx7Var.getNotificationCenter().k(ov7.f2, Integer.valueOf(i));
-                break;
-            case 1:
-                ov7.e().k(ov7.L4, Integer.valueOf(mx7Var.currentAccount));
-                mx7Var.getNotificationCenter().k(ov7.f2, Integer.valueOf(i));
-                break;
-            case 2:
-                ov7.e().k(ov7.L4, Integer.valueOf(mx7Var.currentAccount));
-                mx7Var.getNotificationCenter().k(ov7.f2, Integer.valueOf(i));
-                break;
-            case 3:
-                ov7.e().k(ov7.L4, Integer.valueOf(mx7Var.currentAccount));
-                mx7Var.getNotificationCenter().k(ov7.f2, Integer.valueOf(i));
-                break;
-            case 4:
-                if (mx7Var.J == 0) {
-                    mx7Var.w.clear();
-                    ov7.e().k(ov7.i4, new Object[0]);
-                }
-                ov7.e().k(ov7.L4, Integer.valueOf(mx7Var.currentAccount));
-                mx7Var.getNotificationCenter().k(ov7.f2, Integer.valueOf(i));
-                break;
-            case 5:
-                ro6 ro6Var = mx7Var.c;
-                ArrayList arrayList = mx7Var.a;
-                int i2 = 0;
-                boolean z = false;
-                while (i2 < arrayList.size()) {
-                    xa7 xa7Var = (xa7) arrayList.get(i2);
-                    if (xa7Var.J && Math.abs(xa7Var.f1()) == i) {
-                        arrayList.remove(i2);
-                        SparseArray sparseArray = (SparseArray) ro6Var.f(xa7.B0(xa7Var.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(xa7Var.f1());
-                            if (sparseArray.size() <= 0) {
-                                ro6Var.l(xa7.B0(xa7Var.k));
-                            }
-                        }
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(Integer.valueOf(xa7Var.f1()));
-                        mx7Var.getMessagesStorage().F(arrayList2, xa7.B0(xa7Var.k));
-                        i2--;
+                to6 to6Var = px7Var.c;
+                ArrayList arrayList = px7Var.a;
+                to6 to6Var2 = px7Var.F;
+                ox7 ox7Var = (ox7) to6Var2.f(j);
+                if (ox7Var != null) {
+                    HashMap hashMap = ox7Var.c;
+                    hashMap.remove(Integer.valueOf(i2));
+                    if (hashMap.isEmpty()) {
+                        to6Var2.l(j);
+                        px7Var.E.remove(ox7Var);
+                        zl7 messagesStorage = px7Var.getMessagesStorage();
+                        messagesStorage.a.b(new bl7(messagesStorage, j, b2));
                         z = true;
+                        i = 0;
+                        while (i < arrayList.size()) {
+                            ab7 ab7Var = (ab7) arrayList.get(i);
+                            if (ab7Var != null && ab7Var.N && ab7Var.f1() == i2) {
+                                arrayList.remove(i);
+                                i--;
+                                SparseArray sparseArray = (SparseArray) to6Var.f(ab7.B0(ab7Var.k));
+                                if (sparseArray != null) {
+                                    sparseArray.remove(ab7Var.f1());
+                                    if (sparseArray.size() <= 0) {
+                                        to6Var.l(ab7.B0(ab7Var.k));
+                                    }
+                                }
+                                z = true;
+                            }
+                            i++;
+                        }
+                        if (!z) {
+                            px7Var.Z(false);
+                            break;
+                        }
+                    } else {
+                        zl7 messagesStorage2 = px7Var.getMessagesStorage();
+                        messagesStorage2.a.b(new fl7(messagesStorage2, ox7Var, (byte) 2));
                     }
-                    i2++;
                 }
-                if (z) {
-                    mx7Var.Z(false);
-                    break;
+                z = false;
+                i = 0;
+                while (i < arrayList.size()) {
                 }
-                break;
-            case 6:
-                mx7Var.getClass();
-                ro6 ro6Var2 = new ro6();
-                ro6Var2.k(0L, o3f.a(Integer.valueOf(i)));
-                mx7Var.M(ro6Var2, false);
-                break;
-            case 7:
-                if (o21.a) {
-                    zf4.b("set last online from other device = " + i);
+                if (!z) {
                 }
-                mx7Var.M = i;
                 break;
             default:
-                mx7Var.h(i);
+                to6 to6Var3 = px7Var.c;
+                ArrayList arrayList2 = px7Var.a;
+                to6 to6Var4 = px7Var.F;
+                ox7 ox7Var2 = (ox7) to6Var4.f(j);
+                if (ox7Var2 != null) {
+                    to6Var4.l(j);
+                    px7Var.E.remove(ox7Var2);
+                    zl7 messagesStorage3 = px7Var.getMessagesStorage();
+                    messagesStorage3.a.b(new bl7(messagesStorage3, j, b2));
+                    z2 = true;
+                } else {
+                    z2 = false;
+                }
+                int i3 = 0;
+                while (i3 < arrayList2.size()) {
+                    ab7 ab7Var2 = (ab7) arrayList2.get(i3);
+                    if (ab7Var2 != null && ab7Var2.N && ab7Var2.f1() <= i2) {
+                        arrayList2.remove(i3);
+                        i3--;
+                        SparseArray sparseArray2 = (SparseArray) to6Var3.f(ab7.B0(ab7Var2.k));
+                        if (sparseArray2 != null) {
+                            sparseArray2.remove(ab7Var2.f1());
+                            if (sparseArray2.size() <= 0) {
+                                to6Var3.l(ab7.B0(ab7Var2.k));
+                            }
+                        }
+                        z2 = true;
+                    }
+                    i3++;
+                }
+                if (z2) {
+                    px7Var.Z(false);
+                    px7Var.d0();
+                    break;
+                }
                 break;
         }
     }

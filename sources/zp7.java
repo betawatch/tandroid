@@ -1,147 +1,296 @@
 // default package
 
-import android.os.Looper;
-import java.util.Map;
+import android.content.Intent;
+import android.view.KeyEvent;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MusicPlayerService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class zp7 {
-    public static final Object k = new Object();
-    public final Object a = new Object();
-    public final i1a b = new i1a();
-    public int c = 0;
-    public boolean d;
-    public volatile Object e;
-    public volatile Object f;
-    public int g;
-    public boolean h;
-    public boolean i;
-    public final bx3 j;
+public final class zp7 extends h37 {
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ Object h;
 
-    public zp7() {
-        Object obj = k;
-        this.f = obj;
-        this.j = new bx3(this, (byte) 23);
-        this.e = obj;
-        this.g = -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zp7(Object obj, byte b) {
+        super((byte) 1);
+        this.g = b;
+        this.h = obj;
     }
 
-    public static void a(String str) {
-        ws.a().getClass();
-        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
-            return;
-        }
-        irb.b(go4.x("Cannot invoke ", str, " on a background thread"));
-    }
-
-    public final void b(ig6 ig6Var) {
-        if (ig6Var.b) {
-            if (!ig6Var.e()) {
-                ig6Var.a(false);
-                return;
-            }
-            int i = ig6Var.c;
-            int i2 = this.g;
-            if (i >= i2) {
-                return;
-            }
-            ig6Var.c = i2;
-            ig6Var.a.A2(this.e);
+    @Override // h37
+    public final void G(long j) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null) {
+                    MediaController.y().f0(ab7Var, (j / 1000) / ((float) ab7Var.M0()));
+                    boolean z = MusicPlayerService.s;
+                    ((MusicPlayerService) obj).f(j);
+                    break;
+                }
+                break;
+            default:
+                awf.v.b("onSeekTo %d", Long.valueOf(j));
+                ui9 ui9Var = ((awf) obj).n;
+                if (ui9Var != null) {
+                    ui9Var.q(new v27(j));
+                    break;
+                }
+                break;
         }
     }
 
-    public final void c(ig6 ig6Var) {
-        if (this.h) {
-            this.i = true;
-            return;
+    @Override // h37
+    public final void M(int i) {
+        switch (this.g) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
+                goa.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
+                MusicPlayerService.g();
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null) {
+                    musicPlayerService.a(ab7Var, false);
+                    break;
+                }
+                break;
+            default:
+                super.M(i);
+                break;
         }
-        this.h = true;
-        do {
-            this.i = false;
-            if (ig6Var != null) {
-                b(ig6Var);
-                ig6Var = null;
-            } else {
-                i1a i1aVar = this.b;
-                g1a g1aVar = new g1a(i1aVar);
-                i1aVar.c.put(g1aVar, Boolean.FALSE);
-                while (g1aVar.hasNext()) {
-                    b((ig6) ((Map.Entry) g1aVar.next()).getValue());
-                    if (this.i) {
+    }
+
+    @Override // h37
+    public final void P(int i) {
+        switch (this.g) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) this.h;
+                if (i == 1 || i == 2) {
+                    if (!goa.J0) {
+                        MediaController.y().j0(2);
+                    }
+                } else if (goa.J0) {
+                    MediaController.y().j0(0);
+                }
+                v37 v37Var = MusicPlayerService.w;
+                if (v37Var != null) {
+                    v37Var.r0(goa.J0 ? 1 : 0);
+                }
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null) {
+                    musicPlayerService.a(ab7Var, false);
+                    break;
+                }
+                break;
+            default:
+                super.P(i);
+                break;
+        }
+    }
+
+    @Override // h37
+    public final void S() {
+        switch (this.g) {
+            case 0:
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null && ab7Var.K3()) {
+                    MediaController.y().S(false);
+                    break;
+                }
+                break;
+            default:
+                awf.v.b("onSkipToNext", new Object[0]);
+                ui9 ui9Var = ((awf) this.h).n;
+                if (ui9Var != null) {
+                    j7f.e("Must be called from the main thread.");
+                    if (!ui9Var.w()) {
+                        ui9.t();
+                        break;
+                    } else {
+                        ui9.x(new qld(ui9Var, (byte) 2));
                         break;
                     }
                 }
-            }
-        } while (this.i);
-        this.h = false;
+                break;
+        }
     }
 
-    public final void d(v96 v96Var, fz7 fz7Var) {
-        Object obj;
-        a("observe");
-        if (v96Var.m().b != m96.a) {
-            hg6 hg6Var = new hg6(this, v96Var, fz7Var);
-            i1a i1aVar = this.b;
-            f1a h = i1aVar.h(fz7Var);
-            if (h != null) {
-                obj = h.b;
-            } else {
-                f1a f1aVar = new f1a(fz7Var, hg6Var);
-                i1aVar.d++;
-                f1a f1aVar2 = i1aVar.b;
-                if (f1aVar2 == null) {
-                    i1aVar.a = f1aVar;
-                    i1aVar.b = f1aVar;
-                } else {
-                    f1aVar2.c = f1aVar;
-                    f1aVar.d = f1aVar2;
-                    i1aVar.b = f1aVar;
+    @Override // h37
+    public final void V() {
+        switch (this.g) {
+            case 0:
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null && ab7Var.K3()) {
+                    MediaController.y().T();
+                    break;
                 }
-                obj = null;
-            }
-            ig6 ig6Var = (ig6) obj;
-            if (ig6Var == null) {
-                v96Var.m().a(hg6Var);
-            } else {
-                if (ig6Var.d(v96Var)) {
-                    return;
+                break;
+            default:
+                awf.v.b("onSkipToPrevious", new Object[0]);
+                ui9 ui9Var = ((awf) this.h).n;
+                if (ui9Var != null) {
+                    j7f.e("Must be called from the main thread.");
+                    if (!ui9Var.w()) {
+                        ui9.t();
+                        break;
+                    } else {
+                        ui9.x(new qld(ui9Var, (byte) 1));
+                        break;
+                    }
                 }
-                ei6.j("Cannot add the same observer with different lifecycles");
-            }
+                break;
         }
     }
 
-    public final void g(Object obj) {
-        boolean z;
-        synchronized (this.a) {
-            z = this.f == k;
-            this.f = obj;
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    @Override // h37
+    public final void f(String str) {
+        byte b = this.g;
+        Object obj = this.h;
+        switch (b) {
+            case 0:
+                MusicPlayerService musicPlayerService = (MusicPlayerService) obj;
+                if ("org.telegram.android.musicplayer.repeat".equals(str)) {
+                    goa.D((goa.O0 + 1) % 3);
+                    MusicPlayerService.g();
+                    p30 p30Var = p30.O2;
+                    if (p30Var != null) {
+                        p30Var.S0();
+                    }
+                } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
+                    if (goa.J0) {
+                        MediaController.y().j0(0);
+                    } else {
+                        MediaController.y().j0(2);
+                    }
+                    v37 v37Var = MusicPlayerService.w;
+                    if (v37Var != null) {
+                        v37Var.r0(goa.J0 ? 1 : 0);
+                    }
+                    p30 p30Var2 = p30.O2;
+                    if (p30Var2 != null) {
+                        p30Var2.S0();
+                    }
+                }
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null) {
+                    boolean z = MusicPlayerService.s;
+                    musicPlayerService.a(ab7Var, false);
+                    break;
+                }
+                break;
+            default:
+                awf awfVar = (awf) obj;
+                awf.v.b("onCustomAction with action = %s", str);
+                switch (str.hashCode()) {
+                    case -1699820260:
+                        if (str.equals(MediaIntentReceiver.ACTION_REWIND)) {
+                            long j = -awfVar.e.c;
+                            ui9 ui9Var = awfVar.n;
+                            if (ui9Var != null) {
+                                long min = Math.min(ui9Var.g(), Math.max(0L, ui9Var.a() + j));
+                                ui9 ui9Var2 = awfVar.n;
+                                if (ui9Var2 != null) {
+                                    ui9Var2.q(new v27(min));
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    case -668151673:
+                        if (str.equals(MediaIntentReceiver.ACTION_STOP_CASTING)) {
+                            gja gjaVar = awfVar.d;
+                            if (gjaVar != null) {
+                                gjaVar.b(true);
+                                break;
+                            }
+                        }
+                        break;
+                    case -124479363:
+                        if (str.equals(MediaIntentReceiver.ACTION_DISCONNECT)) {
+                            gja gjaVar2 = awfVar.d;
+                            if (gjaVar2 != null) {
+                                gjaVar2.b(false);
+                                break;
+                            }
+                        }
+                        break;
+                    case 1362116196:
+                        if (str.equals(MediaIntentReceiver.ACTION_FORWARD)) {
+                            long j2 = awfVar.e.c;
+                            ui9 ui9Var3 = awfVar.n;
+                            if (ui9Var3 != null) {
+                                long min2 = Math.min(ui9Var3.g(), Math.max(0L, ui9Var3.a() + j2));
+                                ui9 ui9Var4 = awfVar.n;
+                                if (ui9Var4 != null) {
+                                    ui9Var4.q(new v27(min2));
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                }
+                Intent intent = new Intent(str);
+                intent.setComponent(awfVar.g);
+                awfVar.a.sendBroadcast(intent);
+                break;
         }
-        if (z) {
-            ws.a().b(this.j);
+    }
+
+    @Override // h37
+    public final boolean i(Intent intent) {
+        ui9 ui9Var;
+        switch (this.g) {
+            case 1:
+                awf.v.b("onMediaButtonEvent", new Object[0]);
+                KeyEvent keyEvent = (KeyEvent) intent.getParcelableExtra("android.intent.extra.KEY_EVENT");
+                if (keyEvent == null) {
+                    return true;
+                }
+                if ((keyEvent.getKeyCode() != 127 && keyEvent.getKeyCode() != 126) || (ui9Var = ((awf) this.h).n) == null) {
+                    return true;
+                }
+                ui9Var.r();
+                return true;
+            default:
+                return super.i(intent);
         }
     }
 
-    public void h(fz7 fz7Var) {
-        a("removeObserver");
-        ig6 ig6Var = (ig6) this.b.i(fz7Var);
-        if (ig6Var == null) {
-            return;
+    @Override // h37
+    public final void k() {
+        switch (this.g) {
+            case 0:
+                MediaController.y().P(MediaController.y().v0, true);
+                break;
+            default:
+                awf.v.b("onPause", new Object[0]);
+                ui9 ui9Var = ((awf) this.h).n;
+                if (ui9Var != null) {
+                    ui9Var.r();
+                    break;
+                }
+                break;
         }
-        ig6Var.c();
-        ig6Var.a(false);
     }
 
-    public final void i(Object obj) {
-        a("setValue");
-        this.g++;
-        this.e = obj;
-        c(null);
-    }
-
-    public void e() {
-    }
-
-    public void f() {
+    @Override // h37
+    public final void n() {
+        switch (this.g) {
+            case 0:
+                MediaController.y().Q(MediaController.y().v0);
+                break;
+            default:
+                awf.v.b("onPlay", new Object[0]);
+                ui9 ui9Var = ((awf) this.h).n;
+                if (ui9Var != null) {
+                    ui9Var.r();
+                    break;
+                }
+                break;
+        }
     }
 }

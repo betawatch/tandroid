@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class z32 extends p22 {
     public cv J;
@@ -51,7 +51,7 @@ public final class z32 extends p22 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(fi6.M0(2131745297, null));
+        setHeaderTitle(hi6.M0(2131745297, null));
         this.L.g1(0, 0);
     }
 
@@ -68,10 +68,10 @@ public final class z32 extends p22 {
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
         View childAt = cvVar.getChildAt(0);
-        kf9 kf9Var = (kf9) cvVar.I(childAt);
+        nf9 nf9Var = (nf9) cvVar.I(childAt);
         int top = childAt.getTop();
         int M = bm.M(7.0f);
-        if (top < bm.M(7.0f) || kf9Var == null || kf9Var.b() != 0) {
+        if (top < bm.M(7.0f) || nf9Var == null || nf9Var.b() != 0) {
             top = M;
         }
         cvVar.setTopGlowOffset(top);

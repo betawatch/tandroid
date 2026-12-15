@@ -1,16 +1,29 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class dg6 {
-    public int a;
-    public boolean b;
-    public long c;
-    public int d;
-    public boolean e;
-    public TLRPC.TL_textWithEntities f;
-    public long g;
-    public int h;
+public final class dg6 extends fic {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        fic.h(new dg6());
+    }
+
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        ((eg6) view).set((gg6) gicVar.H);
+    }
+
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new eg6(context);
+    }
+
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.H == gicVar2.H;
+    }
 }

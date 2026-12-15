@@ -1,35 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class ete {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+public final class ete implements fz7 {
+    public static final ete a = new ete();
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
+    static {
+        j4c.y(j4c.q(c0e.class, new uyd(1)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
-            return true;
-        }
-        Boolean bool2 = b;
-        if (bool2 == null) {
-            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-            b = bool2;
-        }
-        if (bool2.booleanValue()) {
-            return !u6f.a() || Build.VERSION.SDK_INT >= 30;
-        }
-        return false;
+        throw null;
     }
 }

@@ -1,18 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class m97 {
-    public final ew4 a;
-    public final gs2 b;
-    public final bab c;
-    public final d03 d;
+    public final z57 a;
+    public final c07 b;
 
-    public m97(ew4 ew4Var, gs2 gs2Var, bab babVar, d03 d03Var) {
-        d03Var.getClass();
-        this.a = ew4Var;
-        this.b = gs2Var;
-        this.c = babVar;
-        this.d = d03Var;
+    public m97(z57 z57Var, c07 c07Var) {
+        this.a = z57Var;
+        this.b = c07Var;
     }
 }

@@ -1,118 +1,17 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vpe extends j7e implements RandomAccess {
-    public static final Object[] d;
-    public static final vpe e;
-    public Object[] b;
-    public int c;
-
-    static {
-        Object[] objArr = new Object[0];
-        d = objArr;
-        e = new vpe(objArr, 0, false);
-    }
-
-    public vpe(Object[] objArr, int i, boolean z) {
-        super(z);
-        this.b = objArr;
-        this.c = i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        int i2;
-        h();
-        if (i < 0 || i > (i2 = this.c)) {
-            tu3.g(o40.i(i, this.c, "Index:", ", Size:"));
-            return;
+public abstract class vpe {
+    public static final oz2 a(d03 d03Var) {
+        if (d03Var.get(zl5.c) == null) {
+            d03Var = d03Var.plus(new t16());
         }
-        int i3 = i + 1;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i2 < length) {
-            System.arraycopy(objArr, i, objArr, i3, i2 - i);
-        } else {
-            Object[] objArr2 = new Object[Math.max(((length * 3) / 2) + 1, 10)];
-            System.arraycopy(this.b, 0, objArr2, 0, i);
-            System.arraycopy(this.b, i, objArr2, i3, this.c - i);
-            this.b = objArr2;
-        }
-        this.b[i] = obj;
-        this.c++;
-        ((AbstractList) this).modCount++;
+        return new oz2(d03Var);
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        i(i);
-        return this.b[i];
-    }
-
-    public final void i(int i) {
-        if (i < 0 || i >= this.c) {
-            tu3.g(o40.i(i, this.c, "Index:", ", Size:"));
-        }
-    }
-
-    @Override // j7e, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj = objArr[i];
-        if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
-        }
-        this.c--;
-        ((AbstractList) this).modCount++;
-        return obj;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        i(i);
-        Object[] objArr = this.b;
-        Object obj2 = objArr[i];
-        objArr[i] = obj;
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c;
-    }
-
-    @Override // hie
-    public final /* bridge */ /* synthetic */ hie zzd(int i) {
-        if (i >= this.c) {
-            return new vpe(i == 0 ? d : Arrays.copyOf(this.b, i), this.c, true);
-        }
-        fd8.h();
-        return null;
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        h();
-        int i = this.c;
-        Object[] objArr = this.b;
-        int length = objArr.length;
-        if (i == length) {
-            objArr = Arrays.copyOf(this.b, Math.max(((length * 3) / 2) + 1, 10));
-            this.b = objArr;
-        }
-        int i2 = this.c;
-        this.c = i2 + 1;
-        objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
-        return true;
+    public static final Object b(gw4 gw4Var, qz2 qz2Var) {
+        g3a g3aVar = new g3a(qz2Var, qz2Var.getContext());
+        return ldf.a(g3aVar, g3aVar, gw4Var);
     }
 }

@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseArray;
 import android.util.StateSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class un extends Drawable.ConstantState {
     public boolean A;
@@ -20,8 +20,8 @@ public final class un extends Drawable.ConstantState {
     public boolean F;
     public boolean G;
     public int[][] H;
-    public ro6 I;
-    public xxa J;
+    public to6 I;
+    public aya J;
     public final xn a;
     public Resources b;
     public int c;
@@ -60,7 +60,7 @@ public final class un extends Drawable.ConstantState {
         int i = unVar != null ? unVar.c : 0;
         int i2 = xn.K;
         i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
-        i = i == 0 ? ov7.p2 : i;
+        i = i == 0 ? rv7.p2 : i;
         this.c = i;
         if (unVar != null) {
             this.d = unVar.d;
@@ -131,8 +131,8 @@ public final class un extends Drawable.ConstantState {
             this.J = unVar.J;
         } else {
             this.H = new int[this.g.length][];
-            this.I = new ro6();
-            this.J = new xxa();
+            this.I = new to6();
+            this.J = new aya();
         }
     }
 
@@ -261,11 +261,11 @@ public final class un extends Drawable.ConstantState {
         if (i < 0) {
             return 0;
         }
-        xxa xxaVar = this.J;
+        aya ayaVar = this.J;
         int i2 = 0;
-        xxaVar.getClass();
-        int a = mt3.a(xxaVar.c, i, xxaVar.a);
-        if (a >= 0 && (r3 = xxaVar.b[a]) != osd.a) {
+        ayaVar.getClass();
+        int a = ot3.a(ayaVar.c, i, ayaVar.a);
+        if (a >= 0 && (r3 = ayaVar.b[a]) != ysd.a) {
             i2 = r3;
         }
         return i2.intValue();

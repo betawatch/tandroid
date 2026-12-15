@@ -1,74 +1,34 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ghc implements RequestDelegate {
+public final /* synthetic */ class ghc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mhc b;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    public /* synthetic */ ghc(mhc mhcVar, byte b) {
+    public /* synthetic */ ghc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = mhcVar;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
         byte b = this.a;
-        final byte b2 = 0;
-        final byte b3 = 1;
-        final mhc mhcVar = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                bm.f3(new Runnable() { // from class: jhc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        mhc mhcVar2 = mhcVar;
-                        switch (b4) {
-                            case 0:
-                                mhcVar2.k0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                mhcVar2.l0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                bm.f3(new ihc(mhcVar, tL_error, b3));
-                break;
-            case 2:
-                bm.f3(new ihc(mhcVar, tL_error, b2));
-                break;
-            case 3:
-                bm.f3(new ihc(mhcVar, tL_error, (byte) 3));
+                twoStepVerificationActivity.E0();
                 break;
             default:
-                mhcVar.getClass();
-                bm.f3(new Runnable() { // from class: jhc
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        mhc mhcVar2 = mhcVar;
-                        switch (b4) {
-                            case 0:
-                                mhcVar2.k0(tLObject2, tL_error2);
-                                break;
-                            default:
-                                mhcVar2.l0(tLObject2, tL_error2);
-                                break;
-                        }
-                    }
-                });
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.R >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    bm.H3(twoStepVerificationActivity.r);
+                    break;
+                }
                 break;
         }
     }

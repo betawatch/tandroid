@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class f0e implements cz7 {
-    public static final f0e a = new f0e();
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class f0e extends q2f {
+    public final /* synthetic */ TaskCompletionSource b;
+
+    public f0e(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // w7f
+    public final void t(nle nleVar) {
+        dbf.a(nleVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override // w7f
+    public final void zze() {
     }
 }

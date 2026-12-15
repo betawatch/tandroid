@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class zif {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = jjf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ei6.j(ms9.j(i2, "negative size: "));
-                    return;
-                }
-                a = jjf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class zif extends luf {
+    private static final zif zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+
+    static {
+        zif zifVar = new zif();
+        zzb = zifVar;
+        luf.e(zif.class, zifVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : jjf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static wif l() {
+        return (wif) zzb.j();
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return jjf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static /* synthetic */ void m(zif zifVar, String str) {
+        str.getClass();
+        zifVar.zzd |= 1;
+        zifVar.zze = str;
+    }
+
+    public static /* synthetic */ void n(zif zifVar, String str) {
+        str.getClass();
+        zifVar.zzd |= 2;
+        zifVar.zzf = str;
+    }
+
+    @Override // luf
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return jjf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new iwf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
         }
-        ei6.j(ms9.j(i2, "negative size: "));
-        return null;
+        if (i2 == 3) {
+            return new zif();
+        }
+        if (i2 == 4) {
+            return new wif(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

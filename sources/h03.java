@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class h03 {
     public static final Collection a;
@@ -14,7 +14,7 @@ public abstract class h03 {
         try {
             Iterator it = Arrays.asList(new yk()).iterator();
             it.getClass();
-            a = hha.a(new bw2(new iha(it, (byte) 1)));
+            a = kha.a(new bw2(new lha(it, (byte) 1)));
         } catch (Throwable th) {
             throw new ServiceConfigurationError(th.getMessage(), th);
         }

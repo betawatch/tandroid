@@ -1,41 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum z5c extends t6c {
+public enum z5c extends a7c {
     public z5c() {
-        super("DoctypeName", 52);
+        super("Comment", 46);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        t3c t3cVar = d4cVar.m;
-        if (ul1Var.o()) {
-            t3cVar.e.append(ul1Var.e());
-            return;
-        }
-        char d = ul1Var.d();
-        if (d == 0) {
-            d4cVar.m(this);
-            t3cVar.e.append((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            o4c o4cVar = t6c.a;
-            if (d == '>') {
-                d4cVar.j();
-                d4cVar.c = o4cVar;
-                return;
-            } else if (d == 65535) {
-                d4cVar.l(this);
-                d4cVar.j();
-                d4cVar.c = o4cVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                t3cVar.e.append(d);
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        z3c z3cVar = k4cVar.n;
+        char i = ul1Var.i();
+        if (i == 0) {
+            k4cVar.m(this);
+            ul1Var.a();
+            z3cVar.e.append((char) 65533);
+        } else if (i == '-') {
+            k4cVar.a(a7c.l0);
+        } else {
+            if (i != 65535) {
+                z3cVar.e.append(ul1Var.g('-', 0));
                 return;
             }
+            k4cVar.l(this);
+            k4cVar.i();
+            k4cVar.c = a7c.a;
         }
-        d4cVar.c = t6c.r0;
     }
 }

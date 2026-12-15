@@ -6,15 +6,15 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class kk implements za4 {
+public final class kk implements bb4 {
     public static final int[] s = {13, 14, 16, 18, 20, 21, 27, 32, 6, 7, 6, 6, 1, 1, 1, 1};
     public static final int[] t = {18, 24, 33, 37, 41, 47, 51, 59, 61, 6, 1, 1, 1, 1, 1, 1};
     public static final byte[] u;
     public static final byte[] v;
     public final int b;
-    public final mr3 c;
+    public final or3 c;
     public boolean d;
     public long e;
     public int f;
@@ -22,10 +22,10 @@ public final class kk implements za4 {
     public long h;
     public int j;
     public long k;
-    public bb4 l;
-    public wbc m;
-    public wbc n;
-    public u7a o;
+    public db4 l;
+    public dcc m;
+    public dcc n;
+    public x7a o;
     public boolean p;
     public long q;
     public boolean r;
@@ -33,7 +33,7 @@ public final class kk implements za4 {
     public int i = -1;
 
     static {
-        String str = gmc.a;
+        String str = nmc.a;
         Charset charset = StandardCharsets.UTF_8;
         u = "#!AMR\n".getBytes(charset);
         v = "#!AMR-WB\n".getBytes(charset);
@@ -41,22 +41,22 @@ public final class kk implements za4 {
 
     public kk(int i) {
         this.b = i;
-        mr3 mr3Var = new mr3();
-        this.c = mr3Var;
-        this.n = mr3Var;
+        or3 or3Var = new or3();
+        this.c = or3Var;
+        this.n = or3Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:23:0x0113  */
     /* JADX WARN: Removed duplicated region for block: B:45:0x0185  */
     /* JADX WARN: Removed duplicated region for block: B:49:0x00e5  */
-    @Override // za4
+    @Override // bb4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(ab4 ab4Var, e31 e31Var) {
+    public final int b(cb4 cb4Var, e31 e31Var) {
         long j;
         int g;
-        u7a u7aVar;
+        x7a x7aVar;
         int i;
         int i2;
         int f;
@@ -65,9 +65,9 @@ public final class kk implements za4 {
         String str;
         String str2;
         this.m.getClass();
-        String str3 = gmc.a;
-        if (((yd3) ab4Var).d == 0 && !h((yd3) ab4Var)) {
-            throw s68.a("Could not find AMR header.", null);
+        String str3 = nmc.a;
+        if (((yd3) cb4Var).d == 0 && !h((yd3) cb4Var)) {
+            throw v68.a("Could not find AMR header.", null);
         }
         if (!this.r) {
             this.r = true;
@@ -82,48 +82,48 @@ public final class kk implements za4 {
                 str = "audio/amr";
                 str2 = "audio/3gpp";
             }
-            wbc wbcVar = this.m;
-            es4 es4Var = new es4();
-            es4Var.r = qm7.n(str);
-            es4Var.s = qm7.n(str2);
-            es4Var.t = i3;
-            es4Var.M = 1;
-            es4Var.O = i4;
-            c4c.v(es4Var, wbcVar);
+            dcc dccVar = this.m;
+            gs4 gs4Var = new gs4();
+            gs4Var.r = tm7.n(str);
+            gs4Var.s = tm7.n(str2);
+            gs4Var.t = i3;
+            gs4Var.M = 1;
+            gs4Var.O = i4;
+            j4c.v(gs4Var, dccVar);
         }
         if (this.g == 0) {
             try {
-                g = g((yd3) ab4Var);
+                g = g((yd3) cb4Var);
                 this.f = g;
                 this.g = g;
                 int i5 = this.i;
                 if (i5 == -1) {
-                    this.h = ((yd3) ab4Var).d;
+                    this.h = ((yd3) cb4Var).d;
                     this.i = g;
                     i5 = g;
                 }
                 if (i5 == g) {
                     this.j++;
                 }
-                u7aVar = this.o;
+                x7aVar = this.o;
             } catch (EOFException unused) {
                 j = 0;
             }
-            if (u7aVar instanceof sv5) {
-                sv5 sv5Var = (sv5) u7aVar;
+            if (x7aVar instanceof uv5) {
+                uv5 uv5Var = (uv5) x7aVar;
                 long j2 = this.k + this.e + 20000;
                 j = 0;
-                long j3 = ((yd3) ab4Var).d + g;
-                qd qdVar = sv5Var.b;
+                long j3 = ((yd3) cb4Var).d + g;
+                qd qdVar = uv5Var.b;
                 int i6 = qdVar.b;
                 if (i6 == 0 || j2 - qdVar.g0(i6 - 1) >= 100000) {
-                    sv5Var.i(j2, j3);
+                    uv5Var.i(j2, j3);
                 }
                 if (this.p && Math.abs(this.q - j2) < 20000) {
                     this.p = false;
                     this.n = this.m;
                 }
-                f = this.n.f(ab4Var, this.g, true);
+                f = this.n.f(cb4Var, this.g, true);
                 if (f != -1) {
                     int i7 = this.g - f;
                     this.g = i7;
@@ -132,11 +132,11 @@ public final class kk implements za4 {
                         this.e += 20000;
                     }
                     i = 0;
-                    long j4 = ((yd3) ab4Var).c;
+                    long j4 = ((yd3) cb4Var).c;
                     if (this.o == null) {
                         int i8 = this.b;
                         if ((i8 & 4) != 0) {
-                            this.o = new sv5(-9223372036854775807L, new long[]{this.h}, new long[]{j});
+                            this.o = new uv5(-9223372036854775807L, new long[]{this.h}, new long[]{j});
                         } else if ((i8 & 1) == 0 || !((i2 = this.i) == -1 || i2 == this.f)) {
                             this.o = new zd0(-9223372036854775807L);
                         } else if (this.j >= 20 || i == -1) {
@@ -144,24 +144,24 @@ public final class kk implements za4 {
                             this.o = zv2Var;
                             this.m.d(zv2Var.f);
                         }
-                        u7a u7aVar2 = this.o;
-                        if (u7aVar2 != null) {
-                            this.l.w0(u7aVar2);
+                        x7a x7aVar2 = this.o;
+                        if (x7aVar2 != null) {
+                            this.l.w0(x7aVar2);
                         }
                     }
                     if (i == -1) {
-                        u7a u7aVar3 = this.o;
-                        if (u7aVar3 instanceof sv5) {
+                        x7a x7aVar3 = this.o;
+                        if (x7aVar3 instanceof uv5) {
                             long j5 = this.k + this.e;
-                            ((sv5) u7aVar3).c = j5;
-                            this.l.w0(u7aVar3);
+                            ((uv5) x7aVar3).c = j5;
+                            this.l.w0(x7aVar3);
                             this.m.d(j5);
                         }
                     }
                     return i;
                 }
                 i = -1;
-                long j42 = ((yd3) ab4Var).c;
+                long j42 = ((yd3) cb4Var).c;
                 if (this.o == null) {
                 }
                 if (i == -1) {
@@ -170,11 +170,11 @@ public final class kk implements za4 {
             }
         }
         j = 0;
-        f = this.n.f(ab4Var, this.g, true);
+        f = this.n.f(cb4Var, this.g, true);
         if (f != -1) {
         }
         i = -1;
-        long j422 = ((yd3) ab4Var).c;
+        long j422 = ((yd3) cb4Var).c;
         if (this.o == null) {
         }
         if (i == -1) {
@@ -182,30 +182,30 @@ public final class kk implements za4 {
         return i;
     }
 
-    @Override // za4
-    public final boolean c(ab4 ab4Var) {
-        return h((yd3) ab4Var);
+    @Override // bb4
+    public final boolean c(cb4 cb4Var) {
+        return h((yd3) cb4Var);
     }
 
-    @Override // za4
+    @Override // bb4
     public final void d(long j, long j2) {
         this.e = 0L;
         this.f = 0;
         this.g = 0;
         this.q = j2;
-        u7a u7aVar = this.o;
-        if (!(u7aVar instanceof sv5)) {
-            if (j == 0 || !(u7aVar instanceof zv2)) {
+        x7a x7aVar = this.o;
+        if (!(x7aVar instanceof uv5)) {
+            if (j == 0 || !(x7aVar instanceof zv2)) {
                 this.k = 0L;
                 return;
             } else {
-                this.k = ((Math.max(0L, j - ((zv2) u7aVar).b) << 3) * 1000000) / r7.e;
+                this.k = ((Math.max(0L, j - ((zv2) x7aVar).b) << 3) * 1000000) / r7.e;
                 return;
             }
         }
-        sv5 sv5Var = (sv5) u7aVar;
-        qd qdVar = sv5Var.b;
-        long g0 = qdVar.b == 0 ? -9223372036854775807L : qdVar.g0(gmc.c(sv5Var.a, j));
+        uv5 uv5Var = (uv5) x7aVar;
+        qd qdVar = uv5Var.b;
+        long g0 = qdVar.b == 0 ? -9223372036854775807L : qdVar.g0(nmc.c(uv5Var.a, j));
         this.k = g0;
         if (Math.abs(this.q - g0) < 20000) {
             return;
@@ -214,19 +214,19 @@ public final class kk implements za4 {
         this.n = this.c;
     }
 
-    @Override // za4
+    @Override // bb4
     public final List e() {
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
-    @Override // za4
-    public final void f(bb4 bb4Var) {
-        this.l = bb4Var;
-        wbc m0 = bb4Var.m0(0, 1);
+    @Override // bb4
+    public final void f(db4 db4Var) {
+        this.l = db4Var;
+        dcc m0 = db4Var.m0(0, 1);
         this.m = m0;
         this.n = m0;
-        bb4Var.C();
+        db4Var.C();
     }
 
     public final int g(yd3 yd3Var) {
@@ -236,7 +236,7 @@ public final class kk implements za4 {
         yd3Var.f(bArr, 0, 1, false);
         byte b = bArr[0];
         if ((b & 131) > 0) {
-            throw s68.a("Invalid padding bits for frame header " + ((int) b), null);
+            throw v68.a("Invalid padding bits for frame header " + ((int) b), null);
         }
         int i = (b >> 3) & 15;
         if (i >= 0 && i <= 15 && (!(z = this.d) ? !(i < 12 || i > 14) : !(i < 10 || i > 13))) {
@@ -246,7 +246,7 @@ public final class kk implements za4 {
         sb.append(this.d ? "WB" : "NB");
         sb.append(" frame type ");
         sb.append(i);
-        throw s68.a(sb.toString(), null);
+        throw v68.a(sb.toString(), null);
     }
 
     public final boolean h(yd3 yd3Var) {
@@ -271,12 +271,12 @@ public final class kk implements za4 {
         return true;
     }
 
-    @Override // za4
-    public final za4 a() {
+    @Override // bb4
+    public final bb4 a() {
         return this;
     }
 
-    @Override // za4
+    @Override // bb4
     public final void release() {
     }
 }

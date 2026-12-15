@@ -4,19 +4,19 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class fga implements RequestDelegate {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ gga b;
+    public final /* synthetic */ String a;
+    public final /* synthetic */ hga b;
 
-    public fga(gga ggaVar, Runnable runnable) {
-        this.b = ggaVar;
-        this.a = runnable;
+    public fga(hga hgaVar, String str) {
+        this.b = hgaVar;
+        this.a = str;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        bm.f3(new aq9((Object) this, (Object) tLObject, (Object) this.a, (byte) 19));
+        bm.f3(new ty9((Object) this, (Object) this.a, (byte) 20));
     }
 }

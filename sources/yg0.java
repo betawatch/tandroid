@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class yg0 implements qz2, n03, Serializable {
     private final qz2 completion;
@@ -56,20 +56,20 @@ public abstract class yg0 implements qz2, n03, Serializable {
             i = -1;
         }
         int i2 = i >= 0 ? bc3Var.l()[i] : -1;
-        kn7 kn7Var = eqd.b;
-        kn7 kn7Var2 = eqd.a;
-        if (kn7Var == null) {
+        nn7 nn7Var = oqd.b;
+        nn7 nn7Var2 = oqd.a;
+        if (nn7Var == null) {
             try {
-                kn7 kn7Var3 = new kn7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
-                eqd.b = kn7Var3;
-                kn7Var = kn7Var3;
+                nn7 nn7Var3 = new nn7(Class.class.getDeclaredMethod("getModule", null), getClass().getClassLoader().loadClass("java.lang.Module").getDeclaredMethod("getDescriptor", null), getClass().getClassLoader().loadClass("java.lang.module.ModuleDescriptor").getDeclaredMethod("name", null));
+                oqd.b = nn7Var3;
+                nn7Var = nn7Var3;
             } catch (Exception unused2) {
-                eqd.b = kn7Var2;
-                kn7Var = kn7Var2;
+                oqd.b = nn7Var2;
+                nn7Var = nn7Var2;
             }
         }
-        if (kn7Var != kn7Var2 && (method = kn7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = kn7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-            Method method3 = kn7Var.c;
+        if (nn7Var != nn7Var2 && (method = nn7Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = nn7Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
+            Method method3 = nn7Var.c;
             Object invoke3 = method3 != null ? method3.invoke(invoke2, null) : null;
             if (invoke3 instanceof String) {
                 str2 = (String) invoke3;
@@ -84,8 +84,8 @@ public abstract class yg0 implements qz2, n03, Serializable {
     }
 
     public Object invokeSuspend(Object obj) {
-        q8f.b(obj);
-        return fjc.a;
+        a9f.b(obj);
+        return mjc.a;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -101,7 +101,7 @@ public abstract class yg0 implements qz2, n03, Serializable {
                     return;
                 }
             } catch (Throwable th) {
-                obj = new xm9(th);
+                obj = new an9(th);
             }
             yg0Var.releaseIntercepted();
             if (!(qz2Var instanceof yg0)) {

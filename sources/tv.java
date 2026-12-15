@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class tv extends View implements xvb, ax {
-    public final ep5 a;
+public final class tv extends View implements ewb, ax {
+    public final gp5 a;
     public final ay b;
     public yw c;
     public TL_iv.pageBlockKicker d;
     public int e;
     public int f;
 
-    public tv(Activity activity, ep5 ep5Var, ay ayVar) {
+    public tv(Activity activity, gp5 gp5Var, ay ayVar) {
         super(activity);
-        this.a = ep5Var;
+        this.a = gp5Var;
         this.b = ayVar;
     }
 
@@ -32,7 +32,7 @@ public final class tv extends View implements xvb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return zs8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
+        return ct8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
     }
 
     @Override // ax
@@ -41,7 +41,7 @@ public final class tv extends View implements xvb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return zs8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
+        return ct8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
     }
 
     @Override // ax
@@ -50,14 +50,14 @@ public final class tv extends View implements xvb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return zs8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
+        return ct8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return zs8.a(this);
+        return ct8.a(this);
     }
 
-    @Override // xvb
+    @Override // ewb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -114,8 +114,8 @@ public final class tv extends View implements xvb, ax {
         tv tvVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        ep5 ep5Var = this.a;
-        ep5Var.getClass();
+        gp5 gp5Var = this.a;
+        gp5Var.getClass();
         this.e = bm.M(18.0f);
         TL_iv.pageBlockKicker pageblockkicker = this.d;
         if (pageblockkicker != null) {
@@ -127,16 +127,16 @@ public final class tv extends View implements xvb, ax {
                 i3 = 0;
             }
             TL_iv.RichText richText = this.d.text;
-            ep5 ep5Var2 = this.a;
-            int h = zs8.h(ep5Var2, 36.0f, size);
+            gp5 gp5Var2 = this.a;
+            int h = ct8.h(gp5Var2, 36.0f, size);
             int i4 = this.f;
             TL_iv.pageBlockKicker pageblockkicker2 = this.d;
             ay ayVar = this.b;
             tvVar = this;
-            yw n = o.n(ep5Var2, tvVar, null, richText, h, i4, pageblockkicker2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : hab.a(), 0, this.b);
+            yw n = o.n(gp5Var2, tvVar, null, richText, h, i4, pageblockkicker2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : kab.a(), 0, this.b);
             tvVar.c = n;
             if (n != null) {
-                ep5Var.getClass();
+                gp5Var.getClass();
                 i3 += tvVar.c.d.getHeight() + bm.M(16.0f);
                 yw ywVar = tvVar.c;
                 ywVar.s = tvVar.e;

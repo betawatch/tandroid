@@ -10,7 +10,7 @@ import android.graphics.Shader;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class wo2 extends View {
     public final Paint a;
@@ -36,7 +36,7 @@ public final class wo2 extends View {
 
     public final void b(float f) {
         float M = bm.M(6.0f);
-        float a = c4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        float a = m4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
         this.c = a;
         fp2 fp2Var = this.d;
         fp2Var.z0(hp2.o(fp2Var.l1, (int) (a * 255.0f)), 1);
@@ -63,7 +63,7 @@ public final class wo2 extends View {
         path2.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
         path3 = fp2Var.k1;
         canvas.clipPath(path3);
-        o38.G1(canvas, rectF, bm.M(6.0f));
+        s38.G1(canvas, rectF, bm.M(6.0f));
         canvas.restore();
         rectF.set(M, f, getWidth() - M, f2);
         canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
@@ -72,7 +72,7 @@ public final class wo2 extends View {
         float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
         float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
         canvas.drawCircle(max, height, M2, paint);
-        o38.H1(max, height, strokeWidth, hp2.o(fp2Var.l1, (int) (this.c * 255.0f)), canvas);
+        s38.H1(max, height, strokeWidth, hp2.o(fp2Var.l1, (int) (this.c * 255.0f)), canvas);
     }
 
     @Override // android.view.View

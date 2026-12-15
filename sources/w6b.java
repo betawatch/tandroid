@@ -1,52 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w6b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y6b b;
+import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ w6b(y6b y6bVar, byte b) {
-        this.a = b;
-        this.b = y6bVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class w6b {
+    public final long a;
+    public final int b;
+
+    public w6b(long j, int i) {
+        this.a = j;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        y6b y6bVar = this.b;
-        switch (b) {
-            case 0:
-                y6bVar.b();
-                break;
-            case 1:
-                y6bVar.a();
-                break;
-            default:
-                e41 e41Var = y6bVar.d;
-                a7b a7bVar = y6bVar.q;
-                w6b w6bVar = y6bVar.p;
-                xa7 xa7Var = y6bVar.b;
-                if (!y6bVar.l) {
-                    y6bVar.l = true;
-                    xa7Var.f((int) y6bVar.k, y6bVar.c(), true);
-                    long j = a7bVar.g;
-                    int i = a7bVar.a;
-                    a7bVar.g = j + y6bVar.k;
-                    ov7.f(i).k(ov7.B3, new Object[0]);
-                    y6bVar.k = 0L;
-                    ov7.f(i).k(ov7.q1, Long.valueOf(xa7.B0(xa7Var.k)), Integer.valueOf(xa7Var.f1()), xa7Var.k.reactions);
-                }
-                if (!y6bVar.m) {
-                    y6bVar.m = true;
-                    y6bVar.f.b = 5000L;
-                    bm.r(w6bVar);
-                    bm.g3(w6bVar, 5000L);
-                    e41Var.k(true);
-                    e41Var.w = w6bVar;
-                }
-                y6bVar.e.b.setText(y6bVar.d());
-                break;
+    public static w6b a(int i, long j) {
+        return new w6b(j, i);
+    }
+
+    public static w6b b(ab7 ab7Var) {
+        if (ab7Var == null) {
+            return null;
         }
+        TLRPC.Message message = ab7Var.k;
+        return (message == null || !(message.isThreadMessage || ab7Var.m3()) || ab7Var.k.fwd_from == null) ? new w6b(ab7.B0(ab7Var.k), ab7Var.f1()) : new w6b(ab7Var.a1(), ab7Var.k.fwd_from.saved_from_msg_id);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof w6b) {
+            w6b w6bVar = (w6b) obj;
+            if (w6bVar.a == this.a && w6bVar.b == this.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

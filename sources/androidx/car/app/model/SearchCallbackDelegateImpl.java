@@ -5,17 +5,17 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.ISearchCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class SearchCallbackDelegateImpl implements n4a {
+public class SearchCallbackDelegateImpl implements q4a {
     private final ISearchCallback mStubCallback;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
     static class SearchCallbackStub extends ISearchCallback.Stub {
-        private final k5a mCallback;
+        private final n5a mCallback;
 
-        public SearchCallbackStub(k5a k5aVar) {
+        public SearchCallbackStub(n5a n5aVar) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -39,31 +39,31 @@ public class SearchCallbackDelegateImpl implements n4a {
         }
     }
 
-    private SearchCallbackDelegateImpl(k5a k5aVar) {
-        this.mStubCallback = new SearchCallbackStub(k5aVar);
+    private SearchCallbackDelegateImpl(n5a n5aVar) {
+        this.mStubCallback = new SearchCallbackStub(n5aVar);
     }
 
-    public static n4a create(k5a k5aVar) {
-        return new SearchCallbackDelegateImpl(k5aVar);
+    public static q4a create(n5a n5aVar) {
+        return new SearchCallbackDelegateImpl(n5aVar);
     }
 
-    public void sendSearchSubmitted(String str, h08 h08Var) {
+    public void sendSearchSubmitted(String str, k08 k08Var) {
         try {
             ISearchCallback iSearchCallback = this.mStubCallback;
             Objects.requireNonNull(iSearchCallback);
             iSearchCallback.onSearchSubmitted(str, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            irb.c(e);
+            prb.c(e);
         }
     }
 
-    public void sendSearchTextChanged(String str, h08 h08Var) {
+    public void sendSearchTextChanged(String str, k08 k08Var) {
         try {
             ISearchCallback iSearchCallback = this.mStubCallback;
             Objects.requireNonNull(iSearchCallback);
             iSearchCallback.onSearchTextChanged(str, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            irb.c(e);
+            prb.c(e);
         }
     }
 

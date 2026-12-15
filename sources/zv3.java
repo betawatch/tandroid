@@ -1,40 +1,39 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zv3 extends f2 {
-    public static final /* synthetic */ vl4 n;
-    public static final /* synthetic */ vl4 r;
+public final class zv3 implements SurfaceTexture.OnFrameAvailableListener, Runnable {
+    public static final int[] h = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
+    public final Handler a;
+    public final int[] b = new int[1];
+    public EGLDisplay c;
+    public EGLContext d;
+    public EGLSurface e;
+    public SurfaceTexture f;
 
-    static {
-        pb4 pb4Var = new pb4(zv3.class, "ESDescriptorBox.java");
-        pb4Var.e(pb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        pb4Var.e(pb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = pb4Var.e(pb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = pb4Var.e(pb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    public zv3(Handler handler) {
+        this.a = handler;
     }
 
-    public final boolean equals(Object obj) {
-        ds1.s(pb4.c(n, this, this, obj));
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || zv3.class != obj.getClass()) {
-            return false;
-        }
-        ByteBuffer byteBuffer = this.e;
-        ByteBuffer byteBuffer2 = ((zv3) obj).e;
-        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        this.a.post(this);
     }
 
-    public final int hashCode() {
-        ds1.s(pb4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
+    @Override // java.lang.Runnable
+    public final void run() {
+        SurfaceTexture surfaceTexture = this.f;
+        if (surfaceTexture != null) {
+            try {
+                surfaceTexture.updateTexImage();
+            } catch (RuntimeException unused) {
+            }
         }
-        return 0;
     }
 }

@@ -1,46 +1,39 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qv7 {
-    public final Bundle a;
-    public IconCompat b;
-    public final pi9[] c;
-    public final boolean d;
-    public final boolean e;
-    public final byte f;
-    public final int g;
-    public final CharSequence h;
-    public final PendingIntent i;
+public final class qv7 implements nv7 {
+    public final rv7 a;
+    public final WeakReference b;
+    public final int c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qv7(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, pi9[] pi9VarArr, boolean z, int i, boolean z2) {
-        this.e = true;
-        this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
-        }
-        this.h = bw7.c(charSequence);
-        this.i = pendingIntent;
-        this.a = bundle;
-        this.c = pi9VarArr;
-        this.d = z;
-        this.f = i;
-        this.e = z2;
+    public qv7(rv7 rv7Var, nv7 nv7Var) {
+        this.a = rv7Var;
+        this.b = new WeakReference(nv7Var);
+        this.c = System.identityHashCode(nv7Var);
     }
 
-    public final IconCompat a() {
-        int i;
-        IconCompat iconCompat = this.b;
-        if (iconCompat != null || (i = this.g) == 0) {
-            return iconCompat;
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        nv7 nv7Var = (nv7) this.b.get();
+        if (nv7Var != null) {
+            nv7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
-        IconCompat e = IconCompat.e(null, "", i);
-        this.b = e;
-        return e;
+    }
+
+    public final boolean equals(Object obj) {
+        nv7 nv7Var;
+        if (this != obj) {
+            return (obj instanceof qv7) && (nv7Var = (nv7) this.b.get()) != null && nv7Var == ((qv7) obj).b.get();
+        }
+        return true;
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

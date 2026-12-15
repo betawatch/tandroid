@@ -1,32 +1,15 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public final class ky6 {
-    public final boolean a;
-    public final String b;
-    public final String c;
+    public String a;
+    public long b;
+    public boolean c;
+    public float d = 0.0f;
+    public float e = 1.0f;
 
-    public ky6(String str, String str2, boolean z) {
-        this.a = z;
-        this.b = str;
-        this.c = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ky6.class != obj.getClass()) {
-            return false;
-        }
-        ky6 ky6Var = (ky6) obj;
-        return this.a == ky6Var.a && Objects.equals(this.b, ky6Var.b) && Objects.equals(this.c, ky6Var.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), this.b, this.c);
+    public final String toString() {
+        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
     }
 }

@@ -1,22 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class nn4 {
-    public byte a;
-    public byte b;
-    public byte c;
-    public byte d;
-    public byte e;
-    public byte f;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
     public float g;
     public float h;
-    public short i;
-    public float j;
-    public float k;
-    public final /* synthetic */ on4 l;
+    public float i;
+    public int j;
+    public final /* synthetic */ on4 k;
 
     public nn4(on4 on4Var) {
-        this.l = on4Var;
+        this.k = on4Var;
     }
 }

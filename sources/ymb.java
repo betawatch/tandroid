@@ -1,152 +1,49 @@
 // default package
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class ymb extends gnb {
-    public static final int e(int i, CharSequence charSequence, String str, boolean z) {
-        String str2;
-        boolean z2;
-        boolean regionMatches;
-        charSequence.getClass();
-        str.getClass();
-        if (!z && (charSequence instanceof String)) {
-            return ((String) charSequence).indexOf(str, i);
+public final class ymb implements kh3 {
+    @Override // kh3
+    public final void a(uub uubVar, uub uubVar2, int i) {
+        xmb xmbVar = new xmb();
+        rp6 rp6Var = (rp6) uubVar.f;
+        while (rp6Var != null && rp6Var != uubVar2) {
+            rp6 rp6Var2 = (rp6) rp6Var.f;
+            xmbVar.b(rp6Var);
+            rp6Var = rp6Var2;
         }
-        int length = charSequence.length();
-        if (i < 0) {
-            i = 0;
+        xmbVar.g();
+        rp6 rp6Var3 = (rp6) uubVar.f;
+        xmbVar.f = rp6Var3;
+        if (rp6Var3 != null) {
+            rp6Var3.e = xmbVar;
         }
-        int length2 = charSequence.length();
-        if (length > length2) {
-            length = length2;
-        }
-        px5 px5Var = new px5(i, length, 1);
-        boolean z3 = charSequence instanceof String;
-        int i2 = px5Var.c;
-        int i3 = px5Var.b;
-        if (z3) {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            int i4 = i;
-            while (true) {
-                String str3 = (String) charSequence;
-                int length3 = str.length();
-                if (z) {
-                    str2 = str;
-                    z2 = z;
-                    regionMatches = str2.regionMatches(z2, 0, str3, i4, length3);
-                } else {
-                    regionMatches = str.regionMatches(0, str3, i4, length3);
-                    str2 = str;
-                    z2 = z;
-                }
-                if (regionMatches) {
-                    return i4;
-                }
-                if (i4 == i3) {
-                    return -1;
-                }
-                i4 += i2;
-                str = str2;
-                z = z2;
-            }
-        } else {
-            if ((i2 <= 0 || i > i3) && (i2 >= 0 || i3 > i)) {
-                return -1;
-            }
-            while (true) {
-                int length4 = str.length();
-                if (i >= 0 && str.length() - length4 >= 0 && i <= charSequence.length() - length4) {
-                    for (int i5 = 0; i5 < length4; i5++) {
-                        if (q6e.a(str.charAt(i5), charSequence.charAt(i + i5), z)) {
-                        }
-                    }
-                    return i;
-                }
-                if (i == i3) {
-                    return -1;
-                }
-                i += i2;
-            }
+        xmbVar.e = uubVar;
+        uubVar.f = xmbVar;
+        rp6 rp6Var4 = (rp6) uubVar.b;
+        xmbVar.b = rp6Var4;
+        if (((rp6) xmbVar.f) == null) {
+            rp6Var4.d = xmbVar;
         }
     }
 
-    public static /* synthetic */ int f(int i, int i2, CharSequence charSequence, String str) {
-        if ((i2 & 2) != 0) {
-            i = 0;
-        }
-        return e(i, charSequence, str, false);
+    @Override // kh3
+    public final char b() {
+        return '~';
     }
 
-    public static int g(CharSequence charSequence, char c, int i, int i2) {
-        if ((i2 & 2) != 0) {
-            i = 0;
-        }
-        charSequence.getClass();
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(c, i);
-        }
-        char[] cArr = {c};
-        if (charSequence instanceof String) {
-            return ((String) charSequence).indexOf(cArr[0], i);
-        }
-        if (i < 0) {
-            i = 0;
-        }
-        int length = charSequence.length() - 1;
-        if (i > length) {
-            return -1;
-        }
-        while (!q6e.a(cArr[0], charSequence.charAt(i), false)) {
-            if (i == length) {
-                return -1;
-            }
-            i++;
-        }
-        return i;
+    @Override // kh3
+    public final int c() {
+        return 2;
     }
 
-    public static boolean h(CharSequence charSequence) {
-        charSequence.getClass();
-        for (int i = 0; i < charSequence.length(); i++) {
-            char charAt = charSequence.charAt(i);
-            if (!Character.isWhitespace(charAt) && !Character.isSpaceChar(charAt)) {
-                return false;
-            }
-        }
-        return true;
+    @Override // kh3
+    public final int d(jh3 jh3Var, jh3 jh3Var2) {
+        return (jh3Var.g < 2 || jh3Var2.g < 2) ? 0 : 2;
     }
 
-    public static String i(int i, String str) {
-        CharSequence charSequence;
-        str.getClass();
-        if (i < 0) {
-            ei6.j(go4.n(i, "Desired length ", " is less than zero."));
-            return null;
-        }
-        if (i <= str.length()) {
-            charSequence = str.subSequence(0, str.length());
-        } else {
-            StringBuilder sb = new StringBuilder(i);
-            sb.append((CharSequence) str);
-            int length = i - str.length();
-            int i2 = 1;
-            if (1 <= length) {
-                while (true) {
-                    sb.append(' ');
-                    if (i2 == length) {
-                        break;
-                    }
-                    i2++;
-                }
-            }
-            charSequence = sb;
-        }
-        return charSequence.toString();
-    }
-
-    public static String j(String str, String str2, String str3) {
-        int f = f(0, 6, str, str2);
-        return f == -1 ? str3 : str.substring(str2.length() + f, str.length());
+    @Override // kh3
+    public final char e() {
+        return '~';
     }
 }

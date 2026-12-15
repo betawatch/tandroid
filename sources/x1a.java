@@ -1,55 +1,15 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class x1a extends h2 {
-    public static final /* synthetic */ vl4 f;
-    public static final /* synthetic */ vl4 h;
-    public static final /* synthetic */ vl4 n;
-    public List e;
+public interface x1a {
+    int a();
 
-    static {
-        pb4 pb4Var = new pb4(x1a.class, "SampleToChunkBox.java");
-        f = pb4Var.e(pb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
-        h = pb4Var.e(pb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
-        n = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
-        pb4Var.e(pb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
-    }
+    void b();
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        int a = d6e.a(w0f.g(byteBuffer));
-        this.e = new ArrayList(a);
-        for (int i = 0; i < a; i++) {
-            this.e.add(new w1a(w0f.g(byteBuffer), w0f.g(byteBuffer), w0f.g(byteBuffer)));
-        }
-    }
+    boolean j();
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        byteBuffer.putInt(this.e.size());
-        for (w1a w1aVar : this.e) {
-            byteBuffer.putInt((int) w1aVar.a);
-            byteBuffer.putInt((int) w1aVar.b);
-            byteBuffer.putInt((int) w1aVar.c);
-        }
-    }
+    int o(long j);
 
-    @Override // z1
-    public final long getContentSize() {
-        return (this.e.size() * 12) + 8;
-    }
-
-    public final String toString() {
-        wha b = pb4.b(n, this, this);
-        yk9.a().getClass();
-        yk9.b(b);
-        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
-    }
+    int t(qq4 qq4Var, nc3 nc3Var, int i);
 }

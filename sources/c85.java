@@ -1,26 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c85 implements jmc {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c85 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jmc b;
+    public final /* synthetic */ qmc b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ c85(jmc jmcVar, byte b) {
+    public /* synthetic */ c85(qmc qmcVar, Exception exc, byte b) {
         this.a = b;
-        this.b = jmcVar;
+        this.b = qmcVar;
+        this.c = exc;
     }
 
-    @Override // jmc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jmc jmcVar = this.b;
+        Exception exc = this.c;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                jmcVar.a((w85) obj, (String) obj2);
+                qmcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 1:
+                qmcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                qmcVar.a(null, exc.getMessage());
                 break;
             default:
-                jmcVar.a((Long) obj, (Boolean) obj2);
+                qmcVar.a(null, exc.getMessage());
                 break;
         }
     }

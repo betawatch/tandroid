@@ -1,54 +1,204 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hud extends mud {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ mud e;
-
-    public hud(mud mudVar, int i, int i2) {
-        this.e = mudVar;
-        this.c = i;
-        this.d = i2;
+public abstract class hud {
+    public static final void a(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                a(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                a(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            wsd wsdVar = wsd.c;
+            sb.append(nhf.a(new wsd(((String) obj).getBytes(wyd.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof wsd) {
+            sb.append(": \"");
+            sb.append(nhf.a((wsd) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof nyd) {
+            sb.append(" {");
+            b((nyd) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
+        } else {
+            if (!(obj instanceof Map.Entry)) {
+                sb.append(": ");
+                sb.append(obj.toString());
+                return;
+            }
+            sb.append(" {");
+            Map.Entry entry = (Map.Entry) obj;
+            int i4 = i + 2;
+            a(sb, i4, "key", entry.getKey());
+            a(sb, i4, "value", entry.getValue());
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
+        }
+        sb.append("}");
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        uff.a(i, this.d);
-        return this.e.get(i + this.c);
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e5, code lost:
+    
+        if (((java.lang.Float) r7).floatValue() == 0.0f) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f7, code lost:
+    
+        if (((java.lang.Double) r7).doubleValue() == 0.0d) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01c6, code lost:
+    
+        if (((java.lang.Boolean) r7).booleanValue() == false) goto L112;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x022a, code lost:
+    
+        r9 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L112;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void b(nyd nydVar, StringBuilder sb, int i) {
+        Object b;
+        String c;
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : nydVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
+                }
+            }
+        }
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            Object obj = "";
+            String replaceFirst = str.replaceFirst("get", "");
+            boolean z = true;
+            if (replaceFirst.endsWith("List") && !replaceFirst.endsWith("OrBuilderList") && !replaceFirst.equals("List")) {
+                String valueOf = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String l = zu2.l(4, 1, replaceFirst);
+                String concat = l.length() != 0 ? valueOf.concat(l) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    c = c(concat);
+                    b = nyd.b(method2, nydVar, new Object[0]);
+                    a(sb, i, c, b);
+                }
+            }
+            if (replaceFirst.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !replaceFirst.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String l2 = zu2.l(3, 1, replaceFirst);
+                String concat2 = l2.length() != 0 ? valueOf2.concat(l2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    a(sb, i, c(concat2), nyd.b(method3, nydVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(replaceFirst.length() != 0 ? "set".concat(replaceFirst) : new String("set"))) != null) {
+                if (replaceFirst.endsWith("Bytes")) {
+                    String l3 = zu2.l(5, 0, replaceFirst);
+                    if (!hashMap.containsKey(l3.length() != 0 ? "get".concat(l3) : new String("get"))) {
+                    }
+                }
+                String valueOf3 = String.valueOf(replaceFirst.substring(0, 1).toLowerCase());
+                String substring = replaceFirst.substring(1);
+                String concat3 = substring.length() != 0 ? valueOf3.concat(substring) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(replaceFirst.length() != 0 ? "get".concat(replaceFirst) : new String("get"));
+                Method method5 = (Method) hashMap.get(replaceFirst.length() != 0 ? "has".concat(replaceFirst) : new String("has"));
+                if (method4 != null) {
+                    b = nyd.b(method4, nydVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(b instanceof Boolean)) {
+                            if (!(b instanceof Integer)) {
+                                if (!(b instanceof Float)) {
+                                    if (!(b instanceof Double)) {
+                                        if (!(b instanceof String)) {
+                                            if (b instanceof wsd) {
+                                                obj = wsd.c;
+                                            } else {
+                                                equals = !(b instanceof apd) ? false : false;
+                                            }
+                                        }
+                                        equals = b.equals(obj);
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) nyd.b(method5, nydVar, new Object[0])).booleanValue();
+                    }
+                    if (z) {
+                        c = c(concat3);
+                        a(sb, i, c, b);
+                    }
+                }
+            }
+        }
+        ude udeVar = nydVar.zzjp;
+        if (udeVar != null) {
+            for (int i2 = 0; i2 < udeVar.a; i2++) {
+                a(sb, i, String.valueOf(udeVar.b[i2] >>> 3), udeVar.c[i2]);
+            }
+        }
     }
 
-    @Override // vtd
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // vtd
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // vtd
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // vtd
-    public final Object[] m() {
-        return this.e.m();
-    }
-
-    @Override // mud, java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final mud subList(int i, int i2) {
-        uff.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public static final String c(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
+            }
+            sb.append(Character.toLowerCase(charAt));
+        }
+        return sb.toString();
     }
 }

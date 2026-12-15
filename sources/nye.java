@@ -1,35 +1,43 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import java.util.Locale;
+import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public abstract class nye {
-    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
-        float f = i;
-        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (!future.isDone()) {
+            prb.b(qaf.a("Future was expected to be done: %s", future));
+            return null;
+        }
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
     }
 
-    public static boolean b(String str, String str2) {
-        if (TextUtils.isEmpty(str2)) {
-            return true;
-        }
-        if (str != null) {
-            Locale locale = Locale.ROOT;
-            String lowerCase = str.toLowerCase(locale);
-            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
-            if (trim.isEmpty()) {
-                return true;
-            }
-            for (int i = 0; i < lowerCase.length(); i++) {
-                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
-                    return true;
-                }
-            }
-        }
-        return false;
+    public static lu5 b(RuntimeException runtimeException) {
+        lu5 lu5Var = new lu5();
+        lu5Var.m(runtimeException);
+        return lu5Var;
+    }
+
+    public static mu5 c(Object obj) {
+        return obj == null ? mu5.b : new mu5(obj);
     }
 }

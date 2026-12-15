@@ -4,16 +4,16 @@ import java.util.Comparator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ex2 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ij7 b;
+    public final /* synthetic */ lj7 b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ ex2(ij7 ij7Var, int i, byte b) {
+    public /* synthetic */ ex2(lj7 lj7Var, int i, byte b) {
         this.a = b;
-        this.b = ij7Var;
+        this.b = lj7Var;
         this.c = i;
     }
 
@@ -57,11 +57,11 @@ public final /* synthetic */ class ex2 implements Comparator {
         int i6;
         byte b = this.a;
         int i7 = this.c;
-        ij7 ij7Var = this.b;
+        lj7 lj7Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.User X1 = ij7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
-                TLRPC.User X12 = ij7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
+                TLRPC.User X1 = lj7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
+                TLRPC.User X12 = lj7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
                 if (X1 != null) {
                     if (X1.self) {
                         i = i7 + 50000;
@@ -124,8 +124,8 @@ public final /* synthetic */ class ex2 implements Comparator {
                 }
                 break;
             case 1:
-                TLRPC.User X13 = ij7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
-                TLRPC.User X14 = ij7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
+                TLRPC.User X13 = lj7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id));
+                TLRPC.User X14 = lj7Var.X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id));
                 if (X13 != null) {
                     if (X13.self) {
                         i3 = i7 + 50000;
@@ -190,8 +190,8 @@ public final /* synthetic */ class ex2 implements Comparator {
             default:
                 TLObject tLObject = (TLObject) obj;
                 TLObject tLObject2 = (TLObject) obj2;
-                TLRPC.User X15 = tLObject2 instanceof TLRPC.TL_contact ? ij7Var.X1(Long.valueOf(((TLRPC.TL_contact) tLObject2).user_id)) : null;
-                TLRPC.User X16 = tLObject instanceof TLRPC.TL_contact ? ij7Var.X1(Long.valueOf(((TLRPC.TL_contact) tLObject).user_id)) : null;
+                TLRPC.User X15 = tLObject2 instanceof TLRPC.TL_contact ? lj7Var.X1(Long.valueOf(((TLRPC.TL_contact) tLObject2).user_id)) : null;
+                TLRPC.User X16 = tLObject instanceof TLRPC.TL_contact ? lj7Var.X1(Long.valueOf(((TLRPC.TL_contact) tLObject).user_id)) : null;
                 if (X15 != null) {
                     if (X15.self) {
                         i5 = i7 + 50000;

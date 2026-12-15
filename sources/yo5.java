@@ -1,64 +1,113 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class yo5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class yo5 {
+    public final /* synthetic */ byte a;
+    public int b;
+    public String c;
 
-    public static void a() {
-        jz2 jz2Var = pt5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) jz2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            jz2Var.c = null;
+    public yo5(String str, byte b) {
+        this.a = b;
+        switch (b) {
+            case 4:
+                this.c = str;
+                this.b = 0;
+                return;
+            default:
+                String[] split = str.split(" +", 3);
+                if (split.length < 2) {
+                    id8.h();
+                    throw null;
+                }
+                String str2 = split[0];
+                this.b = Integer.parseInt(split[1]);
+                if (split.length == 3) {
+                    String str3 = split[2];
+                }
+                this.c = str;
+                return;
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    public static yo5 c(String str) {
+        ConcurrentHashMap concurrentHashMap = l6d.a;
+        Point point = bm.q;
+        int min = Math.min(1440, Math.min(point.x, point.y));
+        if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+            return new yo5("r-default_pattern", min);
         }
-        return b;
+        StringBuilder sb = new StringBuilder("s-");
+        StringBuilder sb2 = new StringBuilder(str.length());
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && ((charAt < '0' || charAt > '9') && charAt != '-' && charAt != '_'))) {
+                charAt = '.';
+            }
+            sb2.append(charAt);
+        }
+        sb.append(sb2.toString());
+        return new yo5(sb.toString(), min);
     }
 
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(doa.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
+    public final String a() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append("_w");
+        return ps9.k(sb, this.b, "_v1.pgm.gz");
     }
 
-    public static boolean d() {
-        return b || e || g;
+    public final int b() {
+        String str = this.c;
+        int i = this.b;
+        this.b = i + 1;
+        char charAt = str.charAt(i);
+        if (charAt < 55296) {
+            return charAt;
+        }
+        int i2 = charAt & 8191;
+        int i3 = 13;
+        while (true) {
+            int i4 = this.b;
+            this.b = i4 + 1;
+            char charAt2 = str.charAt(i4);
+            if (charAt2 < 55296) {
+                return i2 | (charAt2 << i3);
+            }
+            i2 |= (charAt2 & 8191) << i3;
+            i3 += 13;
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return this.b + ": " + this.c;
+            case 2:
+                return this.c;
+            default:
+                return super.toString();
+        }
+    }
+
+    public yo5(int i, String str, Object[] objArr) {
+        this.a = (byte) 1;
+        this.c = String.format(str, objArr);
+        this.b = i;
+    }
+
+    public yo5(int i, String str) {
+        this.a = (byte) 0;
+        this.b = i;
+        this.c = str;
+    }
+
+    public yo5(String str, int i) {
+        this.a = (byte) 3;
+        this.c = str;
+        this.b = i;
     }
 }

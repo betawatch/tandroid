@@ -1,23 +1,34 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y24 extends a54 {
-    public final /* synthetic */ m54 I;
+public final class y24 extends yp {
+    public final /* synthetic */ o54 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y24(m54 m54Var, Context context) {
-        super(m54Var, context, 0);
-        this.I = m54Var;
+    public y24(o54 o54Var) {
+        this.c = o54Var;
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (f != getTranslationY()) {
-            super.setTranslationY(f);
-            this.I.y0.invalidate();
+    @Override // yp
+    public final int i(int i) {
+        o54 o54Var = this.c;
+        j54 j54Var = o54Var.A0;
+        ig9 adapter = o54Var.E0.getAdapter();
+        g54 g54Var = o54Var.z0;
+        if (adapter != g54Var) {
+            if (i == j54Var.y || !(j54Var.r.get(i) == null || (j54Var.r.get(i) instanceof TLRPC.Document))) {
+                return g54Var.d;
+            }
+            return 1;
         }
+        if (i == 0) {
+            return g54Var.d;
+        }
+        if (i == g54Var.s || !(g54Var.h.get(i) == null || (g54Var.h.get(i) instanceof TLRPC.Document))) {
+            return g54Var.d;
+        }
+        return 1;
     }
 }

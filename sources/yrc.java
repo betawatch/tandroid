@@ -1,32 +1,67 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class yrc extends ViewOutlineProvider {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class yrc extends zl5 {
+    public static yrc H;
+    public static final bm2 I = new bm2(29);
+    public final Application G;
 
-    public yrc(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = z;
-        this.b = i;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public yrc(Application application) {
+        super((byte) 29);
+        this.G = application;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int height = view.getHeight();
-        boolean z = this.a;
-        int i = this.b;
-        outline.setRoundRect(-(z ? 0 : i), -(this.c ? 0 : i), width + (this.d ? 0 : i), height + (this.e ? 0 : i), i);
+    @Override // zl5, zrc
+    public final wrc e(Class cls, x43 x43Var) {
+        x43Var.getClass();
+        if (this.G != null) {
+            return g(cls);
+        }
+        Application application = (Application) x43Var.b(I);
+        if (application != null) {
+            return i(cls, application);
+        }
+        if (!cm.class.isAssignableFrom(cls)) {
+            return d2f.a(cls);
+        }
+        gi6.j("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override // zl5
+    public final wrc g(Class cls) {
+        Application application = this.G;
+        if (application != null) {
+            return i(cls, application);
+        }
+        nfc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final wrc i(Class cls, Application application) {
+        if (!cm.class.isAssignableFrom(cls)) {
+            return d2f.a(cls);
+        }
+        try {
+            wrc wrcVar = (wrc) cls.getConstructor(Application.class).newInstance(application);
+            wrcVar.getClass();
+            return wrcVar;
+        } catch (IllegalAccessException e) {
+            gy9.d("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            gy9.d("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            gy9.d("Cannot create an instance of ", cls, e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            gy9.d("Cannot create an instance of ", cls, e4);
+            return null;
+        }
     }
 }

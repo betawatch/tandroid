@@ -7,10 +7,10 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r62 implements Runnable {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ int b;
     public final /* synthetic */ byte c;
     public final /* synthetic */ Object d;
@@ -19,8 +19,8 @@ public final /* synthetic */ class r62 implements Runnable {
     public final /* synthetic */ Object h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ r62(zs5 zs5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = zs5Var;
+    public /* synthetic */ r62(bt5 bt5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = bt5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -31,7 +31,7 @@ public final /* synthetic */ class r62 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         byte b;
-        fg4 F;
+        hg4 F;
         byte b2 = this.a;
         Object obj = this.h;
         Object obj2 = this.f;
@@ -79,21 +79,21 @@ public final /* synthetic */ class r62 implements Runnable {
                 }
                 break;
             default:
-                zs5 zs5Var = (zs5) obj4;
+                bt5 bt5Var = (bt5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                zs5Var.getClass();
+                bt5Var.getClass();
                 int i = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = uf4.F(obj)) != null)) {
-                    xa7 xa7Var = obj instanceof xa7 ? (xa7) obj : null;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = wf4.F(obj)) != null)) {
+                    ab7 ab7Var = obj instanceof ab7 ? (ab7) obj : null;
                     long j = F.a;
-                    if (f9f.d(j >= 0 ? 1 : bf2.V(ij7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, xa7Var, i)) {
+                    if (p9f.d(j >= 0 ? 1 : bf2.V(lj7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, ab7Var, i)) {
                         bm.e(file.toString());
                     }
                 }
-                ov7.f(i).k(ov7.a2, str, file);
-                pt5 pt5Var = zs5Var.b;
-                pt5Var.s.b(new sx2(pt5Var, str, this.c, file, (byte) 1));
+                rv7.f(i).k(rv7.a2, str, file);
+                rt5 rt5Var = bt5Var.b;
+                rt5Var.s.b(new sx2(rt5Var, str, this.c, file, (byte) 1));
                 break;
         }
     }

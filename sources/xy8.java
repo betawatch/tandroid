@@ -1,35 +1,52 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xy8 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zy8 b;
+public final class xy8 implements q7, i80 {
+    public final /* synthetic */ ProfileActivity a;
 
-    public /* synthetic */ xy8(zy8 zy8Var, byte b) {
-        this.a = b;
-        this.b = zy8Var;
+    public /* synthetic */ xy8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        byte b2 = 1;
-        zy8 zy8Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
-                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
-                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
-                zy8Var.c.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new xy8(zy8Var, b2));
-                break;
-            default:
-                zy8Var.c.getMessagesController().a3(true);
-                break;
+    @Override // q7
+    public final void B() {
+        RectF rectF = ProfileActivity.s7;
+        j3a.d(new fr8(this.a, (byte) 5));
+    }
+
+    @Override // i80
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override // i80
+    public final void v(int i, int i2) {
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
         }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        undoView.k(a, i2, X1, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.v2.ttl_period), null, null);
+    }
+
+    @Override // i80
+    public final void w() {
+        this.a.presentFragment(new f80());
+        dismiss();
+    }
+
+    @Override // q7
+    public final void m() {
     }
 }

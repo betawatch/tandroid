@@ -1,63 +1,300 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class udc extends yhc {
-    static {
-        yhc.h(new udc());
+public final class udc extends FrameLayout {
+    public final ImageView a;
+    public final ny0 b;
+    public final qyb c;
+    public final TextView d;
+    public final sdc e;
+    public final View f;
+    public final View h;
+    public final /* synthetic */ xdc n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public udc(xdc xdcVar, Context context) {
+        super(context);
+        this.n = xdcVar;
+        View view = new View(context);
+        this.f = view;
+        int i = cyb.b5;
+        yxb yxbVar = xdcVar.H0;
+        String str = xdcVar.p1;
+        ezb.h(i, yxbVar, view);
+        addView(view, h3f.d(-1, 44.0f, 55, 0.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.ic_ab_back);
+        int i2 = cyb.d5;
+        yxb yxbVar2 = xdcVar.H0;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        ezb.s(imageView, i2, yxbVar2, mode);
+        int i3 = cyb.c6;
+        final byte b = 1;
+        wv9 c0 = cyb.c0(cyb.u0(i3, xdcVar.H0), 1, -1);
+        azb M = ezb.M(i3);
+        yxb yxbVar3 = xdcVar.H0;
+        imageView.setBackground(c0);
+        ezb.j(imageView, c0, null, M, yxbVar3);
+        imageView.setAlpha(0.0f);
+        final byte b2 = 0;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: rdc
+            public final /* synthetic */ udc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                String str2;
+                byte b3 = b2;
+                udc udcVar = this.b;
+                switch (b3) {
+                    case 0:
+                        udcVar.n.dismiss();
+                        break;
+                    default:
+                        sdc sdcVar = udcVar.e;
+                        tdc tdcVar = new tdc(udcVar.getContext(), null);
+                        Drawable mutate = udcVar.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
+                        int i4 = cyb.A8;
+                        xdc xdcVar2 = udcVar.n;
+                        ezb.x(udcVar, mutate, i4, xdcVar2.H0, PorterDuff.Mode.MULTIPLY);
+                        tdcVar.setBackground(mutate);
+                        Runnable[] runnableArr = new Runnable[1];
+                        List list = hfc.O;
+                        ArrayList arrayList = new ArrayList(hi6.D0().N.values());
+                        int i5 = 0;
+                        while (i5 < arrayList.size()) {
+                            ei6 ei6Var = (ei6) arrayList.get(i5);
+                            if (ei6Var == null || (((str2 = ei6Var.c) != null && str2.endsWith("_raw")) || !"remote".equals(ei6Var.d))) {
+                                arrayList.remove(i5);
+                                i5--;
+                            }
+                            i5++;
+                        }
+                        Collections.sort(arrayList, new x56(hi6.D0().B, (byte) 1));
+                        boolean z = true;
+                        int i6 = 0;
+                        while (i6 < arrayList.size()) {
+                            ei6 ei6Var2 = (ei6) arrayList.get(i6);
+                            if (!ei6Var2.f.equals(xdcVar2.p1) && "remote".equals(ei6Var2.d)) {
+                                TextUtils.equals(xdcVar2.q1, ei6Var2.f);
+                                c8 c8Var = new c8(2, xdcVar2.H0, udcVar.getContext(), z, i6 == arrayList.size() - 1);
+                                c8Var.setText(xdc.A0(xdc.F0(ei6Var2.f, null, null, false)));
+                                c8Var.setChecked(TextUtils.equals(xdcVar2.q1, ei6Var2.f));
+                                c8Var.setOnClickListener(new tx4(udcVar, runnableArr, ei6Var2, (byte) 25));
+                                tdcVar.addView(c8Var);
+                                z = false;
+                            }
+                            i6++;
+                        }
+                        o8 o8Var = new o8(tdcVar, -2, -2);
+                        runnableArr[0] = new tp1(o8Var, (byte) 1);
+                        o8Var.e = true;
+                        o8Var.c = (short) 220;
+                        o8Var.setOutsideTouchable(true);
+                        o8Var.setClippingEnabled(true);
+                        o8Var.setAnimationStyle(R.style.PopupContextAnimation);
+                        o8Var.setFocusable(true);
+                        int[] iArr = new int[2];
+                        sdcVar.getLocationInWindow(iArr);
+                        Point point = bm.q;
+                        tdcVar.measure(View.MeasureSpec.makeMeasureSpec(point.x, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
+                        int measuredHeight = tdcVar.getMeasuredHeight();
+                        int i7 = iArr[1];
+                        o8Var.showAtLocation(xdcVar2.b, 51, iArr[0] - bm.M(8.0f), ((float) i7) > (((float) point.y) * 0.9f) - ((float) measuredHeight) ? bm.M(8.0f) + (i7 - measuredHeight) : (sdcVar.getMeasuredHeight() + i7) - bm.M(8.0f));
+                        break;
+                }
+            }
+        });
+        addView(imageView, h3f.d(54, 54.0f, 48, 1.0f, 1.0f, 1.0f, 1.0f));
+        ny0 ny0Var = new ny0((byte) 8, context, this);
+        this.b = ny0Var;
+        ezb.X(ny0Var, i2, xdcVar.H0);
+        ny0Var.setTextSize(1, 20.0f);
+        ny0Var.setTypeface(bm.o());
+        ny0Var.setText(hi6.M0(2131753752, null));
+        ny0Var.setPivotX(0.0f);
+        ny0Var.setPivotY(0.0f);
+        addView(ny0Var, h3f.d(-1, -2.0f, 55, 22.0f, 20.0f, 22.0f, 0.0f));
+        qyb qybVar = new qyb((byte) 20, context, this);
+        this.c = qybVar;
+        if (hi6.a0) {
+            qybVar.setGravity(5);
+        }
+        qybVar.setPivotX(0.0f);
+        qybVar.setPivotY(0.0f);
+        if (!TextUtils.isEmpty(str) && !"und".equals(str)) {
+            TextView textView = new TextView(context);
+            this.d = textView;
+            textView.setLines(1);
+            ezb.X(textView, cyb.yj, xdcVar.H0);
+            textView.setTextSize(1, 14.0f);
+            textView.setText(xdc.A0(xdc.F0(str, null, null, false)));
+            textView.setPadding(0, bm.M(2.0f), 0, bm.M(2.0f));
+        }
+        ImageView k = io4.k(context, R.drawable.search_arrow);
+        int i4 = cyb.yj;
+        ezb.s(k, i4, xdcVar.H0, mode);
+        if (hi6.a0) {
+            k.setScaleX(-1.0f);
+        }
+        sdc sdcVar = new sdc(this, context);
+        this.e = sdcVar;
+        if (hi6.a0) {
+            sdcVar.setGravity(5);
+        }
+        sdcVar.b(0.25f, 350L, f73.h);
+        ezb.U(sdcVar, i4, xdcVar.H0);
+        sdcVar.setTextSize(bm.M(14.0f));
+        sdcVar.setText(xdc.A0(xdc.F0(xdcVar.q1, null, null, false)));
+        sdcVar.setPadding(bm.M(4.0f), bm.M(2.0f), bm.M(4.0f), bm.M(2.0f));
+        sdcVar.setOnClickListener(new View.OnClickListener(this) { // from class: rdc
+            public final /* synthetic */ udc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view2) {
+                String str2;
+                byte b3 = b;
+                udc udcVar = this.b;
+                switch (b3) {
+                    case 0:
+                        udcVar.n.dismiss();
+                        break;
+                    default:
+                        sdc sdcVar2 = udcVar.e;
+                        tdc tdcVar = new tdc(udcVar.getContext(), null);
+                        Drawable mutate = udcVar.getContext().getDrawable(R.drawable.popup_fixed_alert).mutate();
+                        int i42 = cyb.A8;
+                        xdc xdcVar2 = udcVar.n;
+                        ezb.x(udcVar, mutate, i42, xdcVar2.H0, PorterDuff.Mode.MULTIPLY);
+                        tdcVar.setBackground(mutate);
+                        Runnable[] runnableArr = new Runnable[1];
+                        List list = hfc.O;
+                        ArrayList arrayList = new ArrayList(hi6.D0().N.values());
+                        int i5 = 0;
+                        while (i5 < arrayList.size()) {
+                            ei6 ei6Var = (ei6) arrayList.get(i5);
+                            if (ei6Var == null || (((str2 = ei6Var.c) != null && str2.endsWith("_raw")) || !"remote".equals(ei6Var.d))) {
+                                arrayList.remove(i5);
+                                i5--;
+                            }
+                            i5++;
+                        }
+                        Collections.sort(arrayList, new x56(hi6.D0().B, (byte) 1));
+                        boolean z = true;
+                        int i6 = 0;
+                        while (i6 < arrayList.size()) {
+                            ei6 ei6Var2 = (ei6) arrayList.get(i6);
+                            if (!ei6Var2.f.equals(xdcVar2.p1) && "remote".equals(ei6Var2.d)) {
+                                TextUtils.equals(xdcVar2.q1, ei6Var2.f);
+                                c8 c8Var = new c8(2, xdcVar2.H0, udcVar.getContext(), z, i6 == arrayList.size() - 1);
+                                c8Var.setText(xdc.A0(xdc.F0(ei6Var2.f, null, null, false)));
+                                c8Var.setChecked(TextUtils.equals(xdcVar2.q1, ei6Var2.f));
+                                c8Var.setOnClickListener(new tx4(udcVar, runnableArr, ei6Var2, (byte) 25));
+                                tdcVar.addView(c8Var);
+                                z = false;
+                            }
+                            i6++;
+                        }
+                        o8 o8Var = new o8(tdcVar, -2, -2);
+                        runnableArr[0] = new tp1(o8Var, (byte) 1);
+                        o8Var.e = true;
+                        o8Var.c = (short) 220;
+                        o8Var.setOutsideTouchable(true);
+                        o8Var.setClippingEnabled(true);
+                        o8Var.setAnimationStyle(R.style.PopupContextAnimation);
+                        o8Var.setFocusable(true);
+                        int[] iArr = new int[2];
+                        sdcVar2.getLocationInWindow(iArr);
+                        Point point = bm.q;
+                        tdcVar.measure(View.MeasureSpec.makeMeasureSpec(point.x, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(point.y, TLObject.FLAG_31));
+                        int measuredHeight = tdcVar.getMeasuredHeight();
+                        int i7 = iArr[1];
+                        o8Var.showAtLocation(xdcVar2.b, 51, iArr[0] - bm.M(8.0f), ((float) i7) > (((float) point.y) * 0.9f) - ((float) measuredHeight) ? bm.M(8.0f) + (i7 - measuredHeight) : (sdcVar2.getMeasuredHeight() + i7) - bm.M(8.0f));
+                        break;
+                }
+            }
+        });
+        boolean z = hi6.a0;
+        TextView textView2 = this.d;
+        if (z) {
+            qybVar.addView(sdcVar, h3f.t(-2, -2, 16, 0, 0, textView2 != null ? 3 : 0, 0));
+            if (this.d != null) {
+                qybVar.addView(k, h3f.t(-2, -2, 16, 0, 1, 0, 0));
+                qybVar.addView(this.d, h3f.t(-2, -2, 16, 4, 0, 0, 0));
+            }
+        } else {
+            if (textView2 != null) {
+                qybVar.addView(textView2, h3f.t(-2, -2, 16, 0, 0, 4, 0));
+                qybVar.addView(k, h3f.t(-2, -2, 16, 0, 1, 0, 0));
+            }
+            qybVar.addView(sdcVar, h3f.t(-2, -2, 16, this.d != null ? 3 : 0, 0, 0, 0));
+        }
+        addView(qybVar, h3f.d(-1, -2.0f, 55, 22.0f, 43.0f, 22.0f, 0.0f));
+        View view2 = new View(context);
+        this.h = view2;
+        ezb.h(cyb.P5, xdcVar.H0, view2);
+        view2.setAlpha(0.0f);
+        addView(view2, h3f.d(-1, bm.h1() / bm.O(1.0f), 55, 0.0f, 56.0f, 0.0f, 0.0f));
     }
 
-    public static zhc i(int i, String str, String str2, String str3, sdc sdcVar) {
-        return j(i, str, str2, str3, sdcVar, false, null, null);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(78.0f), TLObject.FLAG_30));
     }
 
-    public static zhc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
-        zhc M = zhc.M(udc.class);
-        M.d = i;
-        M.m = str;
-        M.n = str2;
-        M.o = str3;
-        M.E = onClickListener;
-        M.e = z;
-        M.F = onClickListener2;
-        M.H = b0Var;
-        return M;
-    }
-
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        vdc vdcVar = (vdc) view;
-        CharSequence charSequence = zhcVar.m;
-        CharSequence charSequence2 = zhcVar.n;
-        CharSequence charSequence3 = zhcVar.o;
-        View.OnClickListener onClickListener = zhcVar.E;
-        boolean z2 = zhcVar.e;
-        View.OnClickListener onClickListener2 = zhcVar.F;
-        Object obj = zhcVar.H;
-        vdcVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
-    }
-
-    @Override // yhc
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        return TextUtils.equals(zhcVar.m, zhcVar2.m) && TextUtils.equals(zhcVar.n, zhcVar2.n) && TextUtils.equals(zhcVar.o, zhcVar2.o) && zhcVar.F == zhcVar2.F;
-    }
-
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new vdc(context, rxbVar);
-    }
-
-    @Override // yhc
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.d == zhcVar2.d;
-    }
-
-    @Override // yhc
-    public final boolean f() {
-        return false;
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        super.setTranslationY(f);
+        float a = m4f.a((f - bm.m) / bm.M(64.0f), 0.0f, 1.0f);
+        if (!this.n.E0()) {
+            a = 1.0f;
+        }
+        float interpolation = f73.g.getInterpolation(a);
+        float U1 = bm.U1(0.85f, 1.0f, interpolation);
+        ny0 ny0Var = this.b;
+        ny0Var.setScaleX(U1);
+        ny0Var.setScaleY(bm.U1(0.85f, 1.0f, interpolation));
+        ny0Var.setTranslationY(bm.U1(bm.O(-12.0f), 0.0f, interpolation));
+        boolean z = hi6.a0;
+        qyb qybVar = this.c;
+        if (!z) {
+            ny0Var.setTranslationX(bm.U1(bm.O(50.0f), 0.0f, interpolation));
+            qybVar.setTranslationX(bm.U1(bm.O(50.0f), 0.0f, interpolation));
+        }
+        qybVar.setTranslationY(bm.U1(bm.O(-22.0f), 0.0f, interpolation));
+        float U12 = bm.U1(0.0f, bm.O(-25.0f), interpolation);
+        ImageView imageView = this.a;
+        imageView.setTranslationX(U12);
+        float f2 = 1.0f - interpolation;
+        imageView.setAlpha(f2);
+        float U13 = bm.U1(0.0f, bm.O(22.0f), interpolation);
+        View view = this.h;
+        view.setTranslationY(U13);
+        view.setAlpha(f2);
     }
 }

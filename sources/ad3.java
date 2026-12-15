@@ -5,7 +5,7 @@ import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.os.Build;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ad3 {
     public final Context a;
@@ -15,11 +15,11 @@ public final class ad3 {
         this.a = context == null ? null : context.getApplicationContext();
     }
 
-    public final s10 a(y00 y00Var, fs4 fs4Var) {
+    public final s10 a(y00 y00Var, hs4 hs4Var) {
         Boolean bool;
         boolean booleanValue;
-        fs4Var.getClass();
-        int i = fs4Var.P;
+        hs4Var.getClass();
+        int i = hs4Var.P;
         y00Var.getClass();
         int i2 = Build.VERSION.SDK_INT;
         if (i2 < 29 || i == -1) {
@@ -40,15 +40,15 @@ public final class ad3 {
             }
             booleanValue = bool.booleanValue();
         }
-        String str = fs4Var.t;
+        String str = hs4Var.t;
         str.getClass();
-        int c = qm7.c(str, fs4Var.l);
-        if (c == 0 || i2 < gmc.s(c)) {
+        int c = tm7.c(str, hs4Var.l);
+        if (c == 0 || i2 < nmc.s(c)) {
             return s10.d;
         }
-        int i3 = fs4Var.O;
+        int i3 = hs4Var.O;
         if (i3 == -1) {
-            i3 = gmc.t(fs4Var.N);
+            i3 = nmc.t(hs4Var.N);
         }
         if (i3 == 0) {
             return s10.d;

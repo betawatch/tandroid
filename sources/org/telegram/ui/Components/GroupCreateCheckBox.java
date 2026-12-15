@@ -5,9 +5,9 @@ import android.graphics.Typeface;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class GroupCreateCheckBox extends View implements oxb {
+public class GroupCreateCheckBox extends View implements vxb {
     public float a;
 
     public float getProgress() {
@@ -45,13 +45,13 @@ public class GroupCreateCheckBox extends View implements oxb {
         invalidate();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
-        vxb.t0(0);
+        cyb.t0(0);
         throw null;
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

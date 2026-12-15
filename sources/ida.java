@@ -1,154 +1,264 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.ViewGroup;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicLongFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class ida extends View {
-    public final /* synthetic */ byte a = 0;
-    public final Paint b;
-    public final Object c;
-    public final Object d;
-    public final Object e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public class ida {
+    public static final /* synthetic */ AtomicLongFieldUpdater b;
+    public static final /* synthetic */ AtomicLongFieldUpdater c;
+    public static final /* synthetic */ AtomicIntegerFieldUpdater d;
+    public static final /* synthetic */ long e;
+    public static final /* synthetic */ long f;
+    public static final /* synthetic */ long g;
+    private volatile /* synthetic */ int _availablePermits$volatile;
+    public final ic1 a;
+    private volatile /* synthetic */ long deqIdx$volatile;
+    private volatile /* synthetic */ long enqIdx$volatile;
+    private volatile /* synthetic */ Object head$volatile;
+    private volatile /* synthetic */ Object tail$volatile;
 
-    public ida(Activity activity, rxb rxbVar) {
-        super(activity);
-        this.c = new on0(380L, this, f73.h);
-        this.b = new Paint(1);
-        this.d = rxbVar;
-        xhc xhcVar = new xhc(true);
-        this.e = xhcVar;
-        xhcVar.setCallback(this);
-        xhcVar.b(-1);
-        xhcVar.i = true;
+    static {
+        Unsafe unsafe = cy.a;
+        f = unsafe.objectFieldOffset(ida.class.getDeclaredField("head$volatile"));
+        b = AtomicLongFieldUpdater.newUpdater(ida.class, "deqIdx$volatile");
+        g = unsafe.objectFieldOffset(ida.class.getDeclaredField("tail$volatile"));
+        c = AtomicLongFieldUpdater.newUpdater(ida.class, "enqIdx$volatile");
+        d = AtomicIntegerFieldUpdater.newUpdater(ida.class, "_availablePermits$volatile");
+        e = unsafe.objectFieldOffset(ida.class.getDeclaredField("_availablePermits$volatile"));
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                super.onAttachedToWindow();
-                ((xhc) this.e).d();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
+    public ida() {
+        kda kdaVar = new kda(0L, null, 2);
+        this.head$volatile = kdaVar;
+        this.tail$volatile = kdaVar;
+        this._availablePermits$volatile = 1;
+        this.a = new ic1((Object) this, (byte) 2);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                super.onDetachedFromWindow();
-                ((xhc) this.e).e();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.e;
-        switch (b) {
-            case 0:
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                super.onDraw(canvas);
-                int u0 = vxb.u0(vxb.Je, (rxb) obj);
-                Paint paint = this.b;
-                paint.setColor(u0);
-                canvas.drawCircle(width, height, bm.M(19.0f), paint);
-                float f = ((on0) obj2).e;
-                float f2 = 1.0f - f;
-                if (f2 > 0.0f) {
-                    yt3.b(canvas, (xhc) obj3, f2 * 1.35f);
-                    invalidate();
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0093, code lost:
+    
+        if (r5.f() == false) goto L59;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0095, code lost:
+    
+        r5.e();
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(iq7 iq7Var) {
+        Object b2;
+        mjc mjcVar;
+        long j;
+        gda gdaVar;
+        long j2;
+        long j3;
+        jc1 jc1Var = iq7Var.a;
+        jq7 jq7Var = iq7Var.b;
+        while (true) {
+            int andDecrement = d.getAndDecrement(this);
+            if (andDecrement <= 1) {
+                byte b3 = 0;
+                mjc mjcVar2 = mjc.a;
+                if (andDecrement > 0) {
+                    jq7.h.set(jq7Var, null);
+                    jc1Var.B(mjcVar2, jc1Var.c, new ic1(new a2(jq7Var, iq7Var), b3));
+                    return;
                 }
-                if (f > 0.0f) {
-                    float M = bm.M(6.666f) * f;
-                    float M2 = bm.M(2.666f) * f;
-                    canvas.drawRoundRect(width - M, height - M, width + M, height + M, M2, M2, vxb.j0(-1));
-                    break;
+                Unsafe unsafe = cy.a;
+                long j4 = g;
+                kda kdaVar = (kda) unsafe.getObjectVolatile(this, j4);
+                long andIncrement = c.getAndIncrement(this);
+                gda gdaVar2 = gda.a;
+                long j5 = andIncrement / jda.f;
+                while (true) {
+                    b2 = pg3.b(kdaVar, j5, gdaVar2);
+                    if (v9f.b(b2)) {
+                        mjcVar = mjcVar2;
+                        break;
+                    }
+                    f8a a = v9f.a(b2);
+                    while (true) {
+                        f8a f8aVar = (f8a) cy.a.getObjectVolatile(this, j4);
+                        mjcVar = mjcVar2;
+                        j = j4;
+                        if (f8aVar.d >= a.d) {
+                            break;
+                        }
+                        if (!a.j()) {
+                            break;
+                        }
+                        gdaVar = gdaVar2;
+                        while (true) {
+                            Unsafe unsafe2 = cy.a;
+                            j2 = j5;
+                            if (!unsafe2.compareAndSwapObject(this, g, f8aVar, a)) {
+                                j3 = j;
+                                if (unsafe2.getObjectVolatile(this, j3) != f8aVar) {
+                                    break;
+                                }
+                                j = j3;
+                                j5 = j2;
+                            } else if (f8aVar.f()) {
+                                f8aVar.e();
+                            }
+                        }
+                        j4 = j3;
+                        gdaVar2 = gdaVar;
+                        j5 = j2;
+                        mjcVar2 = mjcVar;
+                    }
+                    mjcVar2 = mjcVar;
+                    j4 = j;
                 }
-                break;
-            default:
-                b0d b0dVar = (b0d) obj3;
-                int T0 = b0dVar.T0();
-                Paint paint2 = this.b;
-                paint2.setColor(T0);
-                ViewGroup viewGroup = b0dVar.S1;
-                int[] iArr = (int[]) obj2;
-                viewGroup.getLocationInWindow(iArr);
-                int[] iArr2 = (int[]) obj;
-                getLocationInWindow(iArr2);
-                float f3 = iArr[0] - iArr2[0];
-                View view = ((vsc) viewGroup).getViewPages()[0];
-                if (view != null) {
-                    i2 = view.getPaddingLeft();
-                    i = view.getPaddingRight();
-                } else {
-                    i = 0;
-                    i2 = 0;
-                }
-                canvas.save();
-                canvas.clipRect(i2 + f3, 0.0f, (f3 + viewGroup.getWidth()) - i, getHeight());
-                for (View view2 : ((vsc) viewGroup).getViewPages()) {
-                    if (view2 != null && view2.getVisibility() == 0) {
-                        canvas.save();
-                        canvas.translate(view2.getLeft() + (iArr[0] - iArr2[0]), view2.getTop() + (iArr[1] - iArr2[1]));
-                        canvas.concat(view2.getMatrix());
-                        canvas.drawRect(view2.getPaddingLeft(), 0.0f, view2.getWidth() - view2.getPaddingRight(), bm.M(100.0f) + view2.getHeight(), paint2);
-                        canvas.restore();
+                kda kdaVar2 = (kda) v9f.a(b2);
+                AtomicReferenceArray atomicReferenceArray = kdaVar2.g;
+                int i = (int) (andIncrement % jda.f);
+                while (!atomicReferenceArray.compareAndSet(i, null, iq7Var)) {
+                    if (atomicReferenceArray.get(i) != null) {
+                        yk9 yk9Var = jda.b;
+                        yk9 yk9Var2 = jda.c;
+                        while (!atomicReferenceArray.compareAndSet(i, yk9Var, yk9Var2)) {
+                            mjc mjcVar3 = mjcVar;
+                            if (atomicReferenceArray.get(i) == yk9Var) {
+                                mjcVar = mjcVar3;
+                            }
+                        }
+                        jq7.h.set(jq7Var, null);
+                        jc1Var.B(mjcVar, jc1Var.c, new ic1((Object) new a2(jq7Var, iq7Var), (byte) 0));
+                        return;
                     }
                 }
-                canvas.restore();
-                break;
+                iq7Var.a(kdaVar2, i);
+                return;
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                super.onSizeChanged(i, i2, i3, i4);
-                yt3.d((xhc) this.e, i / 2.0f, i2 / 2.0f, 17);
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0073, code lost:
+    
+        if (r5.f() == false) goto L77;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0075, code lost:
+    
+        r5.e();
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b() {
+        Object b2;
+        boolean z;
+        boolean z2;
+        long j;
+        long j2;
+        ida idaVar = this;
+        do {
+            int andIncrement = d.getAndIncrement(idaVar);
+            boolean z3 = true;
+            if (andIncrement >= 1) {
+                while (true) {
+                    Unsafe unsafe = cy.a;
+                    long j3 = e;
+                    int intVolatile = unsafe.getIntVolatile(idaVar, j3);
+                    if (intVolatile <= 1 || unsafe.compareAndSwapInt(idaVar, j3, intVolatile, 1)) {
+                        break;
+                    } else {
+                        idaVar = this;
+                    }
+                }
+                throw new IllegalStateException("The number of released permits cannot be greater than 1".toString());
+            }
+            if (andIncrement >= 0) {
+                return;
+            }
+            Unsafe unsafe2 = cy.a;
+            long j4 = f;
+            kda kdaVar = (kda) unsafe2.getObjectVolatile(idaVar, j4);
+            long andIncrement2 = b.getAndIncrement(idaVar);
+            long j5 = andIncrement2 / jda.f;
+            hda hdaVar = hda.a;
+            while (true) {
+                b2 = pg3.b(kdaVar, j5, hdaVar);
+                if (v9f.b(b2)) {
+                    z = z3;
+                    break;
+                }
+                f8a a = v9f.a(b2);
+                while (true) {
+                    f8a f8aVar = (f8a) cy.a.getObjectVolatile(idaVar, j4);
+                    z = z3;
+                    j = j4;
+                    if (f8aVar.d >= a.d) {
+                        break;
+                    }
+                    if (!a.j()) {
+                        break;
+                    }
+                    while (true) {
+                        Unsafe unsafe3 = cy.a;
+                        if (!unsafe3.compareAndSwapObject(idaVar, f, f8aVar, a)) {
+                            j2 = j;
+                            if (unsafe3.getObjectVolatile(idaVar, j2) != f8aVar) {
+                                break;
+                            } else {
+                                j = j2;
+                            }
+                        } else if (f8aVar.f()) {
+                            f8aVar.e();
+                        }
+                    }
+                    j4 = j2;
+                    z3 = z;
+                }
+                z3 = z;
+                j4 = j;
+            }
+            kda kdaVar2 = (kda) v9f.a(b2);
+            AtomicReferenceArray atomicReferenceArray = kdaVar2.g;
+            kdaVar2.b();
+            boolean z4 = false;
+            if (kdaVar2.d <= j5) {
+                int i = (int) (andIncrement2 % jda.f);
+                Object andSet = atomicReferenceArray.getAndSet(i, jda.b);
+                if (andSet == null) {
+                    int i2 = jda.a;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        if (atomicReferenceArray.get(i) != jda.c) {
+                        }
+                    }
+                    yk9 yk9Var = jda.b;
+                    yk9 yk9Var2 = jda.d;
+                    while (true) {
+                        if (!atomicReferenceArray.compareAndSet(i, yk9Var, yk9Var2)) {
+                            if (atomicReferenceArray.get(i) != yk9Var) {
+                                break;
+                            }
+                        } else {
+                            z4 = z;
+                            break;
+                        }
+                    }
+                    z2 = !z4;
+                } else if (andSet != jda.e) {
+                    if (!(andSet instanceof hc1)) {
+                        g95.j(andSet, "unexpected: ");
+                        return;
+                    }
+                    hc1 hc1Var = (hc1) andSet;
+                    yk9 b3 = hc1Var.b(mjc.a, idaVar.a);
+                    if (b3 != null) {
+                        hc1Var.e(b3);
+                    }
+                }
+                z2 = z;
                 break;
-            default:
-                super.onSizeChanged(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return super.verifyDrawable(drawable) || (drawable == ((xhc) this.e) && !((on0) this.c).f);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ida(b0d b0dVar, Context context) {
-        super(context);
-        this.e = b0dVar;
-        this.b = new Paint(1);
-        this.c = new int[2];
-        this.d = new int[2];
+            }
+            z2 = false;
+        } while (!z2);
     }
 }

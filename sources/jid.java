@@ -1,29 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jid extends c4 {
-    public static final Parcelable.Creator<jid> CREATOR = new igd((byte) 12);
-    public final int a;
-    public final mv2 b;
-    public final uid c;
+public final class jid implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public jid(int i, mv2 mv2Var, uid uidVar) {
-        this.a = i;
-        this.b = mv2Var;
-        this.c = uidVar;
+    public /* synthetic */ jid(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        c9f.k(parcel, 2, this.b, i);
-        c9f.k(parcel, 3, this.c, i);
-        c9f.s(parcel, r);
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+            default:
+                if (intent != null) {
+                    ((v96) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
+        }
     }
 }

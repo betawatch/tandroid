@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class es0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,8 +28,8 @@ public final /* synthetic */ class es0 implements Runnable {
                 b32Var.hide();
                 break;
             case 1:
-                jx3 jx3Var = b32Var.h1 ? b32Var.Y1 : b32Var.N1;
-                b32Var.Z0(jx3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(jx3Var.getText().toString().trim()));
+                lx3 lx3Var = b32Var.h1 ? b32Var.Y1 : b32Var.N1;
+                b32Var.Z0(lx3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(lx3Var.getText().toString().trim()));
                 break;
             case 2:
                 b32Var.s1(false);
@@ -86,7 +86,7 @@ public final /* synthetic */ class es0 implements Runnable {
                 b32Var.M0();
                 b32Var.p1(b32Var.H1);
                 b32Var.T0(b32Var.h1, false);
-                b32Var.E(true);
+                b32Var.F(true);
                 b32Var.V();
                 b32Var.Y3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 b32Var.q1(b32Var.H1, 0);

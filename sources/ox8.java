@@ -1,112 +1,93 @@
 // default package
 
-import android.text.TextUtils;
 import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ox8 {
     public final String a;
-    public final JSONObject b;
+    public final long b;
     public final String c;
     public final String d;
-    public final String e;
+    public final ArrayList e;
     public final String f;
-    public final String g;
-    public final ArrayList h;
-    public final ArrayList i;
+    public final xld g;
 
-    public ox8(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject;
-        String optString = jSONObject.optString("productId");
-        this.c = optString;
-        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.d = optString2;
-        if (TextUtils.isEmpty(optString)) {
-            ei6.j("Product id cannot be empty.");
-            throw null;
-        }
-        if (TextUtils.isEmpty(optString2)) {
-            ei6.j("Product type cannot be empty.");
-            throw null;
-        }
-        this.e = jSONObject.optString("title");
-        jSONObject.optString("name");
-        jSONObject.optString("description");
-        jSONObject.optString("packageDisplayName");
-        jSONObject.optString("iconUrl");
-        this.f = jSONObject.optString("skuDetailsToken");
-        this.g = jSONObject.optString("serializedDocid");
-        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+    public ox8(JSONObject jSONObject) {
+        this.a = jSONObject.optString("formattedPrice");
+        this.b = jSONObject.optLong("priceAmountMicros");
+        this.c = jSONObject.optString("priceCurrencyCode");
+        String optString = jSONObject.optString("offerIdToken");
+        xld xldVar = null;
+        this.d = true == optString.isEmpty() ? null : optString;
+        jSONObject.optString("offerId").getClass();
+        jSONObject.optString("purchaseOptionId").getClass();
+        jSONObject.optInt("offerType");
+        JSONArray optJSONArray = jSONObject.optJSONArray("offerTags");
+        this.e = new ArrayList();
         if (optJSONArray != null) {
-            ArrayList arrayList = new ArrayList();
             for (int i = 0; i < optJSONArray.length(); i++) {
-                arrayList.add(new nx8(optJSONArray.getJSONObject(i)));
+                this.e.add(optJSONArray.getString(i));
             }
-            this.h = arrayList;
-        } else {
-            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
         }
-        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
-        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
-        ArrayList arrayList2 = new ArrayList();
+        if (jSONObject.has("fullPriceMicros")) {
+            jSONObject.optLong("fullPriceMicros");
+        }
+        JSONObject optJSONObject = jSONObject.optJSONObject("discountDisplayInfo");
+        if (optJSONObject != null) {
+            if (optJSONObject.has("percentageDiscount")) {
+                optJSONObject.optInt("percentageDiscount");
+            }
+            JSONObject optJSONObject2 = optJSONObject.optJSONObject("discountAmount");
+            if (optJSONObject2 != null) {
+                optJSONObject2.optString("formattedDiscountAmount");
+                optJSONObject2.optLong("discountAmountMicros");
+                optJSONObject2.optString("discountAmountCurrencyCode");
+            }
+        }
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("validTimeWindow");
+        if (optJSONObject3 != null) {
+            if (optJSONObject3.has("startTimeMillis")) {
+                optJSONObject3.optLong("startTimeMillis");
+            }
+            if (optJSONObject3.has("endTimeMillis")) {
+                optJSONObject3.optLong("endTimeMillis");
+            }
+        }
+        JSONObject optJSONObject4 = jSONObject.optJSONObject("limitedQuantityInfo");
+        if (optJSONObject4 != null) {
+            optJSONObject4.getInt("maximumQuantity");
+            optJSONObject4.getInt("remainingQuantity");
+        }
+        this.f = jSONObject.optString("serializedDocid");
+        JSONObject optJSONObject5 = jSONObject.optJSONObject("preorderDetails");
+        if (optJSONObject5 != null) {
+            optJSONObject5.getLong("preorderReleaseTimeMillis");
+            optJSONObject5.getLong("preorderPresaleEndTimeMillis");
+        }
+        JSONObject optJSONObject6 = jSONObject.optJSONObject("rentalDetails");
+        if (optJSONObject6 != null) {
+            optJSONObject6.getString("rentalPeriod");
+            optJSONObject6.optString("rentalExpirationPeriod").getClass();
+        }
+        JSONObject optJSONObject7 = jSONObject.optJSONObject("autoPayDetails");
+        if (optJSONObject7 != null) {
+            xldVar = new xld();
+            optJSONObject7.getString(TeXSymbolParser.TYPE_ATTR);
+        }
+        this.g = xldVar;
+        JSONArray optJSONArray2 = jSONObject.optJSONArray("pricingPhases");
         if (optJSONArray2 != null) {
+            ArrayList arrayList = new ArrayList();
             for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
-                arrayList2.add(new lx8(optJSONArray2.getJSONObject(i2)));
+                JSONObject optJSONObject8 = optJSONArray2.optJSONObject(i2);
+                if (optJSONObject8 != null) {
+                    arrayList.add(new px8(optJSONObject8));
+                }
             }
-            this.i = arrayList2;
-            return;
         }
-        if (optJSONObject == null) {
-            this.i = null;
-        } else {
-            arrayList2.add(new lx8(optJSONObject));
-            this.i = arrayList2;
-        }
-    }
-
-    public final lx8 a() {
-        ArrayList arrayList = this.i;
-        if (arrayList == null || arrayList.isEmpty()) {
-            return null;
-        }
-        return (lx8) arrayList.get(0);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ox8) {
-            return TextUtils.equals(this.a, ((ox8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        String obj = this.b.toString();
-        String valueOf = String.valueOf(this.h);
-        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
-        a37.u(sb, this.a, "', parsedJson=", obj, ", productId='");
-        sb.append(this.c);
-        sb.append("', productType='");
-        sb.append(this.d);
-        sb.append("', title='");
-        sb.append(this.e);
-        sb.append("', productDetailsToken='");
-        sb.append(this.f);
-        sb.append("', subscriptionOfferDetails=");
-        sb.append(valueOf);
-        sb.append("}");
-        return sb.toString();
     }
 }

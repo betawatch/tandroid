@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class nrc {
-    public static final qd d = new qd(20, (byte) 11);
-    public int a;
-    public l99 b;
-    public l99 c;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.view.View;
 
-    public static nrc a() {
-        nrc nrcVar = (nrc) d.U();
-        return nrcVar == null ? new nrc() : nrcVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class nrc {
+    public static View.AccessibilityDelegate a(View view) {
+        return view.getAccessibilityDelegate();
+    }
+
+    public static void b(View view, Context context, int[] iArr, AttributeSet attributeSet, TypedArray typedArray, int i, int i2) {
+        view.saveAttributeDataForStyleable(context, iArr, attributeSet, typedArray, i, i2);
     }
 }

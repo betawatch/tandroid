@@ -1,21 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class ixa {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public int j;
-    public final /* synthetic */ jxa k;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ixa implements im7 {
+    public final float a;
+    public final short b;
 
-    public ixa(jxa jxaVar) {
-        this.k = jxaVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ixa(float f, int i) {
+        this.a = f;
+        this.b = i;
+    }
+
+    @Override // im7
+    public final hs4 a() {
+        return null;
+    }
+
+    @Override // im7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ixa.class != obj.getClass()) {
+            return false;
+        }
+        ixa ixaVar = (ixa) obj;
+        return this.a == ixaVar.a && this.b == ixaVar.b;
+    }
+
+    public final int hashCode() {
+        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
+    }
+
+    public final String toString() {
+        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
+    }
+
+    @Override // im7
+    public final void b(qz6 qz6Var) {
     }
 }

@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class b50 extends Exception {
-    public final fs4 a;
+    public final hs4 a;
 
-    public b50(Exception exc, fs4 fs4Var) {
+    public b50(Exception exc, hs4 hs4Var) {
         super(exc);
-        this.a = fs4Var;
+        this.a = hs4Var;
     }
 
-    public b50(String str, fs4 fs4Var) {
+    public b50(String str, hs4 hs4Var) {
         super(str);
-        this.a = fs4Var;
+        this.a = hs4Var;
     }
 }

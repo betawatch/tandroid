@@ -1,86 +1,89 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class xr3 extends ptb {
-    public int c;
+public final class xr3 extends zr3 implements n03, qz2 {
+    public static final /* synthetic */ long n = cy.a.objectFieldOffset(xr3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
+    private volatile /* synthetic */ Object _reusableCancellableContinuation$volatile;
+    public final g03 d;
+    public final rz2 e;
+    public Object f;
+    public final Object h;
 
-    public xr3(int i) {
-        super(0L, false);
-        this.c = i;
+    public xr3(g03 g03Var, rz2 rz2Var) {
+        super(-1);
+        this.d = g03Var;
+        this.e = rz2Var;
+        this.f = vhc.a;
+        this.h = etd.b(rz2Var.getContext());
     }
 
-    public abstract qz2 d();
-
-    public Throwable f(Object obj) {
-        js2 js2Var = obj instanceof js2 ? (js2) obj : null;
-        if (js2Var != null) {
-            return js2Var.a;
-        }
-        return null;
+    @Override // n03
+    public final n03 getCallerFrame() {
+        return this.e;
     }
 
-    public final void h(Throwable th) {
-        gpe.a(d().getContext(), new p03("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
+    @Override // qz2
+    public final d03 getContext() {
+        return this.e.getContext();
     }
 
-    public abstract Object i();
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            qz2 d = d();
-            d.getClass();
-            vr3 vr3Var = (vr3) d;
-            rz2 rz2Var = vr3Var.e;
-            Object obj = vr3Var.h;
-            d03 context = rz2Var.getContext();
-            Object c = usd.c(context, obj);
-            p16 p16Var = null;
-            wic c2 = c != usd.a ? toe.c(rz2Var, context, c) : null;
-            try {
-                d03 context2 = rz2Var.getContext();
-                Object i = i();
-                Throwable f = f(i);
-                if (f == null) {
-                    int i2 = this.c;
-                    boolean z = true;
-                    if (i2 != 1 && i2 != 2) {
-                        z = false;
-                    }
-                    if (z) {
-                        p16Var = (p16) context2.get(xl5.c);
-                    }
-                }
-                if (p16Var != null && !p16Var.isActive()) {
-                    CancellationException cancellationException = p16Var.getCancellationException();
-                    c(cancellationException);
-                    rz2Var.resumeWith(q8f.a(cancellationException));
-                } else if (f != null) {
-                    rz2Var.resumeWith(new xm9(f));
-                } else {
-                    rz2Var.resumeWith(g(i));
-                }
-                if (c2 == null || c2.S()) {
-                    usd.a(context, c);
-                }
-            } catch (Throwable th) {
-                if (c2 == null || c2.S()) {
-                    usd.a(context, c);
-                }
-                throw th;
-            }
-        } catch (Throwable th2) {
-            h(th2);
-        }
-    }
-
-    public void c(CancellationException cancellationException) {
-    }
-
-    public Object g(Object obj) {
+    @Override // zr3
+    public final Object i() {
+        Object obj = this.f;
+        this.f = vhc.a;
         return obj;
+    }
+
+    @Override // qz2
+    public final void resumeWith(Object obj) {
+        Throwable a = cn9.a(obj);
+        Object js2Var = a == null ? obj : new js2(a, false);
+        rz2 rz2Var = this.e;
+        d03 context = rz2Var.getContext();
+        g03 g03Var = this.d;
+        if (g03Var.d(context)) {
+            this.f = js2Var;
+            this.c = 0;
+            g03Var.c(rz2Var.getContext(), this);
+            return;
+        }
+        x74 a2 = k1c.a();
+        if (a2.c >= 4294967296L) {
+            this.f = js2Var;
+            this.c = 0;
+            kt ktVar = a2.e;
+            if (ktVar == null) {
+                ktVar = new kt();
+                a2.e = ktVar;
+            }
+            ktVar.addLast(this);
+            return;
+        }
+        a2.g(true);
+        try {
+            d03 context2 = rz2Var.getContext();
+            Object c = etd.c(context2, this.h);
+            try {
+                rz2Var.resumeWith(obj);
+                while (a2.i()) {
+                }
+            } finally {
+                etd.a(context2, c);
+            }
+        } finally {
+            try {
+            } finally {
+            }
+        }
+    }
+
+    public final String toString() {
+        return "DispatchedContinuation[" + this.d + ", " + gc3.d(this.e) + ']';
+    }
+
+    @Override // zr3
+    public final qz2 d() {
+        return this;
     }
 }

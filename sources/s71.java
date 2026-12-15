@@ -6,7 +6,7 @@ import android.util.SparseArray;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s71 implements Runnable {
     public final /* synthetic */ byte a;
@@ -66,7 +66,7 @@ public final /* synthetic */ class s71 implements Runnable {
                         l81Var.getMessagesStorage().m0(arrayList, arrayList4, false);
                     } catch (Exception e2) {
                         e = e2;
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                         if (!arrayList2.isEmpty()) {
                         }
                         i2 = i;
@@ -81,7 +81,7 @@ public final /* synthetic */ class s71 implements Runnable {
                     try {
                         l81Var.getMessagesStorage().R(TextUtils.join(",", arrayList2), arrayList5);
                     } catch (Exception e3) {
-                        zf4.g(e3, true);
+                        bg4.g(e3, true);
                     }
                 }
                 i2 = i;

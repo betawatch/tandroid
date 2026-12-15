@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class mo3 {
     public static final String[] D = {"crownGradient", "pavilionGradient", "lightSweep", "crownSweep", "rightCrownSweep", "leftCrownSweep", "pavilionSweep", "rightPavilionSweep", "leftPavilionSweep"};
@@ -51,7 +51,7 @@ public final class mo3 {
         try {
             String[] strArr = {"diamond", "sparkle", "copy"};
             for (int i2 = 0; i2 < 3; i2++) {
-                this.a[i2] = lte.a(context, j(context, i2 == 2 ? "fullscreenVertex" : strArr[i2] + "Vertex"), j(context, strArr[i2] + "Fragment"));
+                this.a[i2] = vte.a(context, j(context, i2 == 2 ? "fullscreenVertex" : strArr[i2] + "Vertex"), j(context, strArr[i2] + "Fragment"));
             }
             float[] a = a(context, "frames");
             this.m = a;
@@ -105,7 +105,7 @@ public final class mo3 {
             this.w = Math.min(i, iArr3[0]);
         } catch (Exception e) {
             b();
-            tu3.f("Cannot load Swift diamond", e);
+            vu3.f("Cannot load Swift diamond", e);
             throw null;
         }
     }
@@ -149,7 +149,7 @@ public final class mo3 {
 
     public static float i(float f) {
         float max = Math.max(0.0f, Math.min(1.0f, f));
-        return c4c.z(max, 2.0f, 3.0f, max * max);
+        return j4c.z(max, 2.0f, 3.0f, max * max);
     }
 
     public static String j(Context context, String str) {
@@ -197,7 +197,7 @@ public final class mo3 {
             }
             float[] fArr2 = this.m;
             float f9 = fArr2[(i5 * 42) + i7];
-            fArr[i7] = go4.z(fArr2[((1 + i5) * 42) + i7], f9, f8, f9);
+            fArr[i7] = io4.z(fArr2[((1 + i5) * 42) + i7], f9, f8, f9);
             i7++;
         }
         float f10 = i;
@@ -230,7 +230,7 @@ public final class mo3 {
             int i13 = i6;
             int i14 = i9;
             if (GLES20.glCheckFramebufferStatus(i14) != 36053) {
-                irb.b("Incomplete diamond framebuffer");
+                prb.b("Incomplete diamond framebuffer");
                 return;
             }
             GLES20.glBindFramebuffer(i14, iArr[1]);
@@ -241,7 +241,7 @@ public final class mo3 {
             i4 = i13;
             GLES20.glFramebufferTexture2D(i14, 36064, 3553, iArr3[i13], i4);
             if (GLES20.glCheckFramebufferStatus(i14) != 36053) {
-                irb.b("Incomplete diamond framebuffer");
+                prb.b("Incomplete diamond framebuffer");
                 return;
             }
         }

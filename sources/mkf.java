@@ -1,33 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class mkf {
-    public static final t2e a;
-    public static final t2e b;
-    public static Context c;
+public final class mkf extends c4 implements dn9 {
+    public static final Parcelable.Creator<mkf> CREATOR = new sff(12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
 
-    static {
-        new t2e(c2f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u007f¢fú§p\u0085xb±"), (byte) 0);
-        new t2e(c2f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014QÕÛ\u0004÷XçB\u0086<"), (byte) 1);
-        new t2e(c2f.U("0\u0082\u0005È0\u0082\u0003° \u0003\u0002\u0001\u0002\u0002\u0014\u0010\u008ae\bsù/\u008eQí"), (byte) 2);
-        new t2e(c2f.U("0\u0082\u0006\u00040\u0082\u0003ì \u0003\u0002\u0001\u0002\u0002\u0014\u0003£²\u00ad×árÊkì"), (byte) 3);
-        a = new t2e(c2f.U("0\u0082\u0004C0\u0082\u0003+ \u0003\u0002\u0001\u0002\u0002\t\u0000Âà\u0087FdJ0\u008d0"), (byte) 4);
-        b = new t2e(c2f.U("0\u0082\u0004¨0\u0082\u0003\u0090 \u0003\u0002\u0001\u0002\u0002\t\u0000Õ\u0085¸l}ÓNõ0"), (byte) 5);
+    @Override // dn9
+    public final Status a() {
+        return this.a;
     }
 
-    public static synchronized void a(Context context) {
-        synchronized (mkf.class) {
-            if (c != null) {
-                Log.w("GoogleCertificates", "GoogleCertificates has been initialized already");
-            } else {
-                if (context != null) {
-                    c = context.getApplicationContext();
-                }
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.k(parcel, 1, this.a, i);
+        m9f.p(parcel, 2, this.b);
+        m9f.m(parcel, 3, this.c);
+        m9f.s(parcel, r);
     }
 }

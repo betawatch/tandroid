@@ -1,152 +1,78 @@
 // default package
 
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.LruCache;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qlc implements pf9, rf9 {
-    public final /* synthetic */ rlc a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qlc {
+    public final int a;
+    public final LruCache b = new LruCache(100);
+    public final HashMap c = new HashMap();
 
-    public /* synthetic */ qlc(rlc rlcVar) {
-        this.a = rlcVar;
+    public qlc(int i) {
+        this.a = i;
     }
 
-    @Override // pf9
-    public final void g(float f, float f2, int i, View view) {
-        long j;
-        rlc rlcVar = this.a;
-        ms0 ms0Var = rlcVar.U1;
-        uo7 uo7Var = rlcVar.Q1;
-        HashSet hashSet = rlcVar.X1;
-        if (view instanceof pub) {
-            ic5 ic5Var = rlcVar.n2;
-            if (ic5Var != null) {
-                ic5Var.run();
-                rlcVar.dismiss();
-                return;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final k2c a(String str, String str2, xmc xmcVar) {
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
+        if (TextUtils.isEmpty(str2)) {
+            LruCache lruCache = this.b;
+            plc plcVar = (plc) lruCache.get(str);
+            if (plcVar != null) {
+                long j = plcVar.a;
+                if (System.currentTimeMillis() - plcVar.b < 3600000) {
+                    xmcVar.a(Long.valueOf(j));
+                    bg4.b("resolve username from cache " + str + " " + j);
+                    return null;
+                }
+                lruCache.remove(str);
             }
+        }
+        HashMap hashMap = this.c;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList != null) {
+            arrayList.add(xmcVar);
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(xmcVar);
+        hashMap.put(str, arrayList2);
+        Typeface typeface = bm.a;
+        try {
+            Double.parseDouble(str);
+            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
+            tL_contacts_resolvePhone.phone = str;
+            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
+        } catch (NumberFormatException unused) {
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername2.username = str;
+            if (!TextUtils.isEmpty(str2)) {
+                tL_contacts_resolveUsername2.flags |= 1;
+                tL_contacts_resolveUsername2.referer = str2;
+            }
+            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
+        }
+        return new k2c((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new t2b(this, str, (byte) 20)), (byte) 3);
+    }
+
+    public final void b(TLRPC.User user, TLRPC.User user2) {
+        String str;
+        if (user == null || user2 == null || (str = user.username) == null || TextUtils.equals(str, user2.username)) {
             return;
         }
-        if (view instanceof zba) {
-            zba zbaVar = (zba) view;
-            TLRPC.User user = zbaVar.getUser();
-            TLRPC.Chat chat = zbaVar.getChat();
-            if (user != null) {
-                j = user.id;
-            } else if (chat == null) {
-                return;
-            } else {
-                j = -chat.id;
-            }
-            boolean z = false;
-            byte b = 1;
-            if (hashSet.isEmpty()) {
-                hashSet.add(Long.valueOf(j));
-                jmc jmcVar = rlcVar.p2;
-                if (jmcVar != null) {
-                    yi2 yi2Var = rlcVar.T1;
-                    if (yi2Var != null && yi2Var.a.q) {
-                        z = true;
-                    }
-                    jmcVar.a(Boolean.valueOf(z), hashSet);
-                    rlcVar.p2 = null;
-                }
-                rlcVar.dismiss();
-                return;
-            }
-            boolean z2 = !hashSet.isEmpty();
-            if (hashSet.contains(Long.valueOf(j))) {
-                hashSet.remove(Long.valueOf(j));
-            } else {
-                hashSet.add(Long.valueOf(j));
-                rlcVar.d2.put(Long.valueOf(j), user);
-            }
-            if (hashSet.size() == rlcVar.W0() + 1) {
-                hashSet.remove(Long.valueOf(j));
-                rlcVar.Y0();
-                return;
-            }
-            boolean isEmpty = hashSet.isEmpty();
-            boolean z3 = !isEmpty;
-            if (z2 != z3) {
-                ms0Var.setVisibility(0);
-                ms0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? bm.M(12.0f) : 0.0f).setInterpolator(f73.h).setDuration(320L).withEndAction(isEmpty ? new llc(rlcVar, b) : null).start();
-                iba ibaVar = rlcVar.f2;
-                boolean z4 = !z3;
-                if (ibaVar.E != z4) {
-                    ibaVar.E = z4;
-                    bm.e0(ibaVar.f, new gba(z4));
-                }
-            }
-            rlcVar.T0();
-            uo7Var.b(true, hashSet, new llc(rlcVar, (byte) 2), null);
-            rlcVar.b1(true, true);
-            rlcVar.U0();
+        String str2 = user.username;
+        LruCache lruCache = this.b;
+        lruCache.remove(str2);
+        String str3 = user2.username;
+        if (str3 != null) {
+            lruCache.put(str3, new plc(user2.id));
         }
-    }
-
-    @Override // pf9
-    public final boolean z(View view) {
-        return false;
-    }
-
-    public /* synthetic */ qlc(rlc rlcVar, r83 r83Var, int i) {
-        this.a = rlcVar;
-    }
-
-    @Override // rf9
-    public final void e() {
-    }
-
-    @Override // rf9
-    public final void h(float f) {
-    }
-
-    @Override // pf9
-    public final void l(View view, float f, float f2) {
-    }
-
-    @Override // rf9
-    public final boolean g(float f, float f2, int i, View view) {
-        rlc rlcVar = this.a;
-        ms0 ms0Var = rlcVar.U1;
-        HashSet hashSet = rlcVar.X1;
-        if (!(view instanceof zba)) {
-            return false;
-        }
-        zba zbaVar = (zba) view;
-        TLRPC.User user = zbaVar.getUser();
-        long j = user != null ? user.id : -zbaVar.getChat().id;
-        boolean z = !hashSet.isEmpty();
-        if (hashSet.contains(Long.valueOf(j))) {
-            hashSet.remove(Long.valueOf(j));
-        } else {
-            hashSet.add(Long.valueOf(j));
-            rlcVar.d2.put(Long.valueOf(j), user);
-        }
-        if (hashSet.size() == rlcVar.W0() + 1) {
-            hashSet.remove(Long.valueOf(j));
-            rlcVar.Y0();
-            return true;
-        }
-        boolean isEmpty = hashSet.isEmpty();
-        boolean z2 = !isEmpty;
-        if (z != z2) {
-            ms0Var.setVisibility(0);
-            ms0Var.animate().alpha(!isEmpty ? 1.0f : 0.0f).translationY(isEmpty ? bm.M(12.0f) : 0.0f).setInterpolator(f73.h).setDuration(320L).withEndAction(isEmpty ? new llc(rlcVar, (byte) 6) : null).start();
-            iba ibaVar = rlcVar.f2;
-            boolean z3 = !z2;
-            if (ibaVar.E != z3) {
-                ibaVar.E = z3;
-                bm.e0(ibaVar.f, new gba(z3));
-            }
-        }
-        rlcVar.T0();
-        rlcVar.Q1.b(true, hashSet, new llc(rlcVar, (byte) 8), null);
-        rlcVar.b1(true, true);
-        rlcVar.U0();
-        return true;
     }
 }

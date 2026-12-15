@@ -1,21 +1,22 @@
 // default package
 
 import android.content.Context;
+import org.telegram.ui.Components.ClippingImageView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class cqa extends tcb {
-    public final /* synthetic */ nsa L;
+public final class cqa extends ClippingImageView {
+    public final /* synthetic */ tpa S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cqa(nsa nsaVar, Context context, aqa aqaVar, rxb rxbVar) {
-        super(context, aqaVar, 1, rxbVar);
-        this.L = nsaVar;
+    public cqa(Context context, tpa tpaVar) {
+        super(context);
+        this.S = tpaVar;
     }
 
-    @Override // tcb
-    public final void a() {
-        invalidate();
-        this.L.O0();
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.S.invalidate();
     }
 }

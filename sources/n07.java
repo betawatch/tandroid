@@ -1,146 +1,59 @@
 // default package
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class n07 extends e27 {
+public final class n07 extends MediaRouter2$RouteCallback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dq b;
+    public final /* synthetic */ p07 b;
 
-    public /* synthetic */ n07(dq dqVar, byte b) {
+    public /* synthetic */ n07(p07 p07Var, byte b) {
         this.a = b;
-        this.b = dqVar;
+        this.b = p07Var;
     }
 
-    @Override // e27
-    public final void d(j27 j27Var) {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
             case 0:
-                ((q07) dqVar).f();
-                break;
-            case 2:
-                ((m17) dqVar).e();
-                break;
-            case 3:
-                ((x17) dqVar).n();
-                break;
-        }
-    }
-
-    @Override // e27
-    public final void e(j27 j27Var) {
-        pd3 b;
-        z17 z17Var;
-        byte b2 = this.a;
-        dq dqVar = this.b;
-        switch (b2) {
-            case 0:
-                ((q07) dqVar).f();
-                break;
-            case 1:
-                ((c17) dqVar).q(true);
-                break;
-            case 2:
-                ((m17) dqVar).e();
+                this.b.q();
                 break;
             default:
-                x17 x17Var = (x17) dqVar;
-                if (j27Var == x17Var.r && j27.a() != null) {
-                    i27 i27Var = j27Var.a;
-                    l27.b();
-                    for (j27 j27Var2 : DesugarCollections.unmodifiableList(i27Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(x17Var.r.v).contains(j27Var2) && (b = x17Var.r.b(j27Var2)) != null && (z17Var = (z17) b.b) != null && z17Var.d && !x17Var.w.contains(j27Var2)) {
-                            x17Var.o();
-                            x17Var.l();
-                            break;
-                        }
-                    }
-                }
-                x17Var.n();
+                super.onRoutesAdded(list);
                 break;
         }
     }
 
-    @Override // e27
-    public final void f(j27 j27Var) {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
             case 0:
-                ((q07) dqVar).f();
+                this.b.q();
                 break;
-            case 2:
-                ((m17) dqVar).e();
-                break;
-            case 3:
-                ((x17) dqVar).n();
+            default:
+                super.onRoutesChanged(list);
                 break;
         }
     }
 
-    @Override // e27
-    public final void g(j27 j27Var) {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
             case 0:
-                ((q07) dqVar).dismiss();
+                this.b.q();
                 break;
-            case 2:
-                ((m17) dqVar).dismiss();
-                break;
-            case 3:
-                x17 x17Var = (x17) dqVar;
-                x17Var.r = j27Var;
-                x17Var.o();
-                x17Var.l();
+            default:
+                super.onRoutesRemoved(list);
                 break;
         }
     }
 
-    @Override // e27
-    public final void i() {
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
             case 1:
-                ((c17) dqVar).q(false);
+                this.b.q();
                 break;
-            case 3:
-                ((x17) dqVar).n();
-                break;
-        }
-    }
-
-    @Override // e27
-    public final void k(j27 j27Var) {
-        p17 p17Var;
-        byte b = this.a;
-        dq dqVar = this.b;
-        switch (b) {
-            case 1:
-                c17 c17Var = (c17) dqVar;
-                SeekBar seekBar = (SeekBar) c17Var.i0.get(j27Var);
-                int i = j27Var.p;
-                short s = c17.G0;
-                if (seekBar != null && c17Var.d0 != j27Var) {
-                    seekBar.setProgress(i);
-                    break;
-                }
-                break;
-            case 3:
-                int i2 = x17.k0;
-                x17 x17Var = (x17) dqVar;
-                if (x17Var.N != j27Var && (p17Var = (p17) x17Var.M.get(j27Var.c)) != null) {
-                    int i3 = p17Var.v.p;
-                    p17Var.u(i3 == 0);
-                    p17Var.x.setProgress(i3);
-                    break;
-                }
+            default:
+                super.onRoutesUpdated(list);
                 break;
         }
     }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bg2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,17 +29,17 @@ public final /* synthetic */ class bg2 implements Runnable {
                     cg2Var.n1 = 1.0f;
                     cg2Var.setWillNotDraw(false);
                     dg2Var.b = cg2Var;
-                    int M = bm.M(4.0f) + (fi6.a0 ? (byte) 0 : b3);
+                    int M = bm.M(4.0f) + (hi6.a0 ? (byte) 0 : b3);
                     int M2 = bm.M(4.0f);
                     int M3 = bm.M(4.0f);
-                    if (!fi6.a0) {
+                    if (!hi6.a0) {
                         b3 = 0;
                     }
                     cg2Var.setPadding(M, M2, M3 + b3, bm.M(b2));
                     dg2Var.b.setDelegate(new pv2(dg2Var));
                     dg2Var.b.setClipChildren(false);
                     dg2Var.b.setClipToPadding(false);
-                    dg2Var.addView(dg2Var.b, x2f.e(-2, b2 + 70, 5));
+                    dg2Var.addView(dg2Var.b, h3f.e(-2, b2 + 70, 5));
                 }
                 dg2Var.c(false);
                 if (!dg2Var.b.isEnabled()) {

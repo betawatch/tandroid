@@ -1,51 +1,50 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y4a extends FrameLayout implements oxb {
-    private final Path a;
-    public rm0 b;
+public final class y4a {
+    public static ArrayList d;
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public y4a(Activity activity) {
-        super(activity);
-        this.a = new Path();
+    public y4a(String str, String str2, String str3) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public static y4a a() {
+        ArrayList b = b();
+        return b.isEmpty() ? new y4a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (y4a) b.get(Utilities.j(goa.l0, b.size() - 1, 0));
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.rewind();
-        this.a.addRoundRect(bm.M(9.0f), bm.M(9.0f), i - bm.M(9.0f), i2 - bm.M(9.0f), bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
-    }
-
-    public void setBlurredBackground(rm0 rm0Var) {
-        this.b = rm0Var;
-        setBackground(rm0Var);
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
+    public static ArrayList b() {
+        if (d == null) {
+            d = new ArrayList();
+            int i = 1;
+            while (true) {
+                String c = c(hi6.N0("SearchEngine" + i + "Name"));
+                if (c == null) {
+                    break;
+                }
+                String c2 = c(hi6.N0("SearchEngine" + i + "SearchURL"));
+                String c3 = c(hi6.N0("SearchEngine" + i + "AutocompleteURL"));
+                c(hi6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
+                d.add(new y4a(c, c2, c3));
+                i++;
+            }
         }
+        return d;
     }
 
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
+    public static String c(String str) {
+        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
+            return null;
+        }
+        return str;
     }
 }

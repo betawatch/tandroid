@@ -1,12 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class m9e {
-    public final dyd a;
-    public final n9e b;
+public final class m9e implements fz7 {
+    public static final m9e a = new m9e();
 
-    public m9e(dyd dydVar, String str, Object[] objArr) {
-        this.a = dydVar;
-        this.b = new n9e(dydVar.getClass(), str, objArr);
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,303 +1,286 @@
 // default package
 
-import android.graphics.Canvas;
-import android.media.AudioDeviceInfo;
-import android.media.AudioManager;
-import android.opengl.EGL14;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.text.SpannableString;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.zip.Inflater;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
-import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qxc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qxc implements tob {
+    public static final k73 e;
+    public final s68 a = new s68();
+    public final s68 b = new s68();
+    public final pxc c;
+    public Inflater d;
 
-    public /* synthetic */ qxc(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        wu5 wu5Var = yu5.b;
+        e = new k73(-9223372036854775807L, -9223372036854775807L, ii9.e);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        PowerManager.WakeLock wakeLock;
+    public qxc(List list) {
         int i;
-        int i2;
-        switch (this.a) {
-            case 0:
-                wxc wxcVar = (wxc) this.b;
-                nxc nxcVar = (nxc) this.c;
-                if (wxcVar.c == 0 && wxcVar.L == nxcVar && nxcVar.Q) {
-                    nxcVar.Q = false;
-                    nxcVar.e0 = -1;
-                    nxcVar.invalidate();
-                    return;
-                }
-                return;
-            case 1:
-                wxc wxcVar2 = (wxc) this.b;
-                n7 n7Var = (n7) this.c;
-                if (wxcVar2.Y == n7Var) {
-                    bm.H3(n7Var);
-                    return;
-                }
-                return;
-            case 2:
-                wxc wxcVar3 = (wxc) this.b;
-                String str = (String) this.c;
-                wxcVar3.k0 = false;
-                if (wxcVar3.c == 0) {
-                    nxc nxcVar2 = wxcVar3.L;
-                    if (nxcVar2 != null) {
-                        nxcVar2.setBusy(false);
-                        return;
+        pxc pxcVar = new pxc();
+        this.c = pxcVar;
+        String trim = new String((byte[]) list.get(0), StandardCharsets.UTF_8).trim();
+        String str = nmc.a;
+        for (String str2 : trim.split("\\r?\\n", -1)) {
+            if (str2.startsWith("palette: ")) {
+                String[] split = str2.substring(9).split(",", -1);
+                pxcVar.f = new int[split.length];
+                for (int i2 = 0; i2 < split.length; i2++) {
+                    int[] iArr = pxcVar.f;
+                    try {
+                        i = Integer.parseInt(split[i2].trim(), 16);
+                    } catch (RuntimeException e2) {
+                        jqd.g("VobsubParser", "Parsing color failed", e2);
+                        i = 0;
                     }
-                    return;
+                    iArr[i2] = i;
                 }
-                if (str == null || str.trim().isEmpty()) {
-                    zf4.b("VoiceLive: field: style failed");
-                    nxc nxcVar3 = wxcVar3.L;
-                    if (nxcVar3 != null) {
-                        nxcVar3.setBusy(false);
-                        return;
-                    }
-                    return;
-                }
-                wxcVar3.g0 = str.trim();
-                wxcVar3.h0 = wxcVar3.b().size();
-                nxc nxcVar4 = wxcVar3.L;
-                if (nxcVar4 != null) {
-                    nxcVar4.setRevertShown(true);
-                    wxcVar3.L.setRebuildNext(true);
-                }
-                wxcVar3.p();
-                nxc nxcVar5 = wxcVar3.L;
-                if (nxcVar5 != null) {
-                    nxcVar5.setRebuildNext(false);
-                    wxcVar3.L.setBusy(false);
-                    return;
-                }
-                return;
-            case 3:
-                ((AudioManager) this.b).setCommunicationDevice((AudioDeviceInfo) this.c);
-                return;
-            case 4:
-                ((VoipAudioManager) this.b).lambda$isBluetoothAndSpeakerOnAsync$4((jmc) this.c);
-                return;
-            case 5:
-                uyc uycVar = (uyc) this.b;
-                AtomicBoolean atomicBoolean = (AtomicBoolean) this.c;
-                jgc jgcVar = (jgc) uycVar.c;
-                if (atomicBoolean.get()) {
-                    new Thread(new qxc(jgcVar, atomicBoolean, (byte) 6), "ExoPlayer:WakeLockManager").start();
-                    return;
-                }
-                return;
-            case 6:
-                jgc jgcVar2 = (jgc) this.b;
-                AtomicBoolean atomicBoolean2 = (AtomicBoolean) this.c;
-                synchronized (jgcVar2) {
-                    if (atomicBoolean2.get() && (wakeLock = (PowerManager.WakeLock) jgcVar2.c) != null) {
-                        wakeLock.release();
+            } else if (str2.startsWith("size: ")) {
+                String[] split2 = str2.substring(6).trim().split("x", -1);
+                if (split2.length != 2) {
+                    jqd.f("VobsubParser", "Ignoring malformed IDX size line: '" + str2 + "'");
+                } else {
+                    try {
+                        pxcVar.g = Integer.parseInt(split2[0]);
+                        pxcVar.h = Integer.parseInt(split2[1]);
+                        pxcVar.d = true;
+                    } catch (RuntimeException e3) {
+                        jqd.g("VobsubParser", "Parsing IDX failed", e3);
                     }
                 }
-                return;
-            case 7:
-                jmc jmcVar = (jmc) this.b;
-                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) this.c;
-                jmcVar.a(wallettransaction.comment, Boolean.valueOf(wallettransaction.comment_encrypted));
-                return;
-            case 8:
-                TextView[] textViewArr = (TextView[]) this.b;
-                SpannableString[] spannableStringArr = (SpannableString[]) this.c;
-                if (textViewArr[0] != null) {
-                    if (spannableStringArr[0] == null) {
-                        SpannableString spannableString = new SpannableString(fi6.M0(2131748497, null));
-                        spannableStringArr[0] = spannableString;
-                        spannableString.setSpan(new oh6(bm.M(150.0f), textViewArr[0]), 0, spannableStringArr[0].length(), 33);
-                    }
-                    textViewArr[0].setText(spannableStringArr[0]);
-                    return;
-                }
-                return;
-            case 9:
-                ((jm5) this.b).a(((TL_wallet.walletTransaction[]) this.c)[0]);
-                return;
-            case 10:
-                ur7[] ur7VarArr = (ur7[]) this.b;
-                ur7VarArr[0].setOnDismissListener(new vi8((TLRPC.User) this.c, (byte) 17));
-                ur7VarArr[0].dismiss();
-                return;
-            case 11:
-                ((ny0) this.b).a((Canvas) this.c);
-                return;
-            case 12:
-                ((i1d) this.b).e((Canvas) this.c);
-                return;
-            case 13:
-                ((i1d) this.b).f((Canvas) this.c);
-                return;
-            case 14:
-                ((ViewGroup) this.c).removeView(((t1d) this.b).h);
-                return;
-            case 15:
-                v1d v1dVar = (v1d) this.b;
-                x1d x1dVar = (x1d) this.c;
-                v1dVar.getClass();
-                try {
-                    EGLDisplay eGLDisplay = v1dVar.i;
-                    if (eGLDisplay != EGL14.EGL_NO_DISPLAY) {
-                        EGLSurface eGLSurface = v1dVar.k;
-                        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, v1dVar.j);
-                        EGLSurface eGLSurface2 = x1dVar.h;
-                        if (eGLSurface2 != EGL14.EGL_NO_SURFACE) {
-                            EGL14.eglDestroySurface(v1dVar.i, eGLSurface2);
-                        }
-                        x1dVar.h = EGL14.EGL_NO_SURFACE;
-                        if (v1dVar.f.length == 0) {
-                            v1dVar.b();
-                        }
-                    }
-                    return;
-                } finally {
-                    x1dVar.b.release();
-                }
-            case 16:
-                ((qmc) this.b).a((TL_wallet.walletTransaction) this.c);
-                return;
-            case 17:
-                e3d e3dVar = (e3d) this.b;
-                TLRPC.UserFull userFull = (TLRPC.UserFull) this.c;
-                if (e3dVar.b1 || userFull == null) {
-                    return;
-                }
-                e3dVar.D1 = SystemClock.elapsedRealtime();
-                TL_wallet.card cardVar = userFull.wallet_card;
-                if (cardVar == null) {
-                    cardVar = new TL_wallet.card();
-                }
-                e3dVar.d(cardVar);
-                return;
-            case 18:
-                h3d h3dVar = (h3d) this.b;
-                e eVar = (e) this.c;
-                if (eVar instanceof z0d) {
-                    h3dVar.getClass();
-                    if (m41.a(eVar)) {
-                        m41.b0(eVar).I(R.raw.contact_check, fi6.M0(2131742641, null), fi6.M0(2131742640, null)).j();
-                    }
-                }
-                h3dVar.finishFragment();
-                return;
-            case 19:
-                n3d n3dVar = (n3d) this.b;
-                n95 n95Var = (n95) this.c;
-                n3dVar.getClass();
-                n95Var.C();
-                n3dVar.a.h3.O(true);
-                return;
-            case 20:
-                n3d n3dVar2 = (n3d) this.b;
-                c cVar = (c) this.c;
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, n3dVar2.getResourceProvider(), n3dVar2.getParentActivity());
-                alertDialog$Builder.a.S = fi6.M0(2131742684, null);
-                alertDialog$Builder.a.U = fi6.M0(2131742686, null);
-                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
-                alertDialog$Builder.j(fi6.M0(2131742689, null), new u0a(n3dVar2, cVar, (byte) 29));
-                alertDialog$Builder.c(-1);
-                alertDialog$Builder.o();
-                return;
-            case 21:
-                de[] deVarArr = (de[]) this.b;
-                Runnable runnable = (Runnable) this.c;
-                deVarArr[0].dismiss();
-                runnable.run();
-                return;
-            case 22:
-                ((ViewGroup) this.c).removeView(((v4d) this.b).h);
-                return;
-            case 23:
-                n6d n6dVar = (n6d) this.b;
-                int[] iArr = (int[]) this.c;
-                int i3 = iArr[0] - 1;
-                iArr[0] = i3;
-                if (i3 == 0) {
-                    n6dVar.a.F0(true);
-                    return;
-                }
-                return;
-            case 24:
-                s6d s6dVar = (s6d) this.b;
-                String str2 = (String) this.c;
-                s6dVar.d.clear();
-                s6dVar.e.clear();
-                s6dVar.f = true;
-                s6dVar.F(str2, "", true);
-                s6dVar.h = str2;
-                s6dVar.f();
-                s6dVar.E = null;
-                return;
-            case 25:
-                s6d s6dVar2 = (s6d) this.b;
-                TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) ((TLObject) this.c);
-                WallpapersListActivity wallpapersListActivity = s6dVar2.F;
-                i = ((e) wallpapersListActivity).currentAccount;
-                ij7.s1(i).k4(tL_contacts_resolvedPeer.users, false);
-                i2 = ((e) wallpapersListActivity).currentAccount;
-                ij7.s1(i2).d4(tL_contacts_resolvedPeer.chats, false);
-                wallpapersListActivity.getMessagesStorage().p1(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, true, true);
-                String str3 = s6dVar2.y;
-                s6dVar2.y = null;
-                s6dVar2.F(str3, "", false);
-                return;
-            case 26:
-                int[] iArr2 = (int[]) this.b;
-                ConnectionsManager connectionsManager = (ConnectionsManager) this.c;
-                int i4 = iArr2[0];
-                if (i4 != 0) {
-                    connectionsManager.cancelRequest(i4, true);
-                    iArr2[0] = 0;
-                    return;
-                }
-                return;
-            case 27:
-                ((tu) this.b).g0.a((Integer) this.c);
-                return;
-            case 28:
-                c8 c8Var = (c8) this.b;
-                c8Var.setEnabled(((j8d) this.c).b() != null);
-                c8Var.animate().alpha(c8Var.isEnabled() ? 1.0f : 0.5f);
-                return;
-            default:
-                a8d a8dVar = (a8d) this.b;
-                String str4 = (String) this.c;
-                ij7 messagesController = a8dVar.getMessagesController();
-                messagesController.getClass();
-                TL_account.toggleWebBrowserSettingsException togglewebbrowsersettingsexception = new TL_account.toggleWebBrowserSettingsException();
-                togglewebbrowsersettingsexception.url = str4;
-                togglewebbrowsersettingsexception.delete = true;
-                messagesController.getConnectionsManager().sendRequestTyped(togglewebbrowsersettingsexception, new oe7(messagesController, (byte) 2));
-                a8dVar.a.h3.O(true);
-                return;
+            }
         }
+    }
+
+    @Override // tob
+    public final /* synthetic */ job j(int i, int i2, byte[] bArr) {
+        return ps9.c(this, bArr, i2);
+    }
+
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Failed to find 'out' block for switch in B:76:0x00b7. Please report as an issue. */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0269  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x027c  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0282  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0276  */
+    @Override // tob
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var) {
+        k73 k73Var;
+        boolean z;
+        long j;
+        boolean z2;
+        boolean z3;
+        h73 h73Var;
+        long j2;
+        long j3;
+        ii9 ii9Var;
+        Rect rect;
+        s68 s68Var = this.a;
+        s68Var.L(i + i2, bArr);
+        s68Var.N(i);
+        Inflater inflater = this.d;
+        if (inflater == null) {
+            inflater = new Inflater();
+            this.d = inflater;
+        }
+        s68 s68Var2 = this.b;
+        if (nmc.R(s68Var, s68Var2, inflater)) {
+            s68Var.L(s68Var2.c, s68Var2.a);
+        }
+        pxc pxcVar = this.c;
+        long j4 = -9223372036854775807L;
+        pxcVar.b = -9223372036854775807L;
+        pxcVar.c = -9223372036854775807L;
+        boolean z4 = false;
+        pxcVar.e = false;
+        pxcVar.i = null;
+        pxcVar.j = -1;
+        pxcVar.k = -1;
+        int a = s68Var.a();
+        if (a < 2 || s68Var.H() != a) {
+            k73Var = e;
+        } else {
+            if (pxcVar.f == null) {
+                jqd.f("VobsubParser", "Skipping SPU (no palette)");
+            } else if (pxcVar.d) {
+                int i3 = s68Var.b - 2;
+                s68Var.N(s68Var.H() + i3);
+                while (true) {
+                    if (s68Var.a() < 4) {
+                        j = j4;
+                        z2 = z4;
+                        z = z2;
+                    } else {
+                        int i4 = s68Var.b;
+                        int H = s68Var.H() * 10000;
+                        int H2 = s68Var.H() + i3;
+                        z = (H2 == i4 || H2 >= s68Var.c) ? z4 : true;
+                        int i5 = z ? H2 : s68Var.c;
+                        j = j4;
+                        boolean z5 = true;
+                        while (s68Var.b < i5 && z5) {
+                            long j5 = H;
+                            int[] iArr = pxcVar.a;
+                            boolean z6 = z4;
+                            int A = s68Var.A();
+                            if (A != 255) {
+                                switch (A) {
+                                    case 0:
+                                        z3 = true;
+                                        break;
+                                    case 1:
+                                        pxcVar.b = j5;
+                                        z3 = true;
+                                        break;
+                                    case 2:
+                                        pxcVar.c = j5;
+                                        z3 = true;
+                                        break;
+                                    case 3:
+                                        if (s68Var.a() >= 2) {
+                                            int A2 = s68Var.A();
+                                            int A3 = s68Var.A();
+                                            iArr[3] = pxc.a(pxcVar.f, A2 >> 4);
+                                            iArr[2] = pxc.a(pxcVar.f, A2 & 15);
+                                            iArr[1] = pxc.a(pxcVar.f, A3 >> 4);
+                                            iArr[z6 ? 1 : 0] = pxc.a(pxcVar.f, A3 & 15);
+                                            pxcVar.e = true;
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            jqd.f("VobsubParser", "Incomplete color command");
+                                            break;
+                                        }
+                                    case 4:
+                                        if (s68Var.a() >= 2) {
+                                            if (!pxcVar.e) {
+                                                jqd.f("VobsubParser", "Ignoring alpha command before color command");
+                                                break;
+                                            } else {
+                                                int A4 = s68Var.A();
+                                                int A5 = s68Var.A();
+                                                iArr[3] = pxc.c(iArr[3], A4 >> 4);
+                                                iArr[2] = pxc.c(iArr[2], A4 & 15);
+                                                iArr[1] = pxc.c(iArr[1], A5 >> 4);
+                                                iArr[z6 ? 1 : 0] = pxc.c(iArr[z6 ? 1 : 0], A5 & 15);
+                                                z3 = true;
+                                                break;
+                                            }
+                                        } else {
+                                            jqd.f("VobsubParser", "Incomplete alpha command");
+                                            break;
+                                        }
+                                    case 5:
+                                        if (s68Var.a() >= 6) {
+                                            int A6 = s68Var.A();
+                                            int A7 = s68Var.A();
+                                            int i6 = (A6 << 4) | (A7 >> 4);
+                                            int A8 = ((A7 & 15) << 8) | s68Var.A();
+                                            int A9 = s68Var.A();
+                                            int A10 = s68Var.A();
+                                            pxcVar.i = new Rect(i6, (A9 << 4) | (A10 >> 4), A8 + 1, (((A10 & 15) << 8) | s68Var.A()) + 1);
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            jqd.f("VobsubParser", "Incomplete area command");
+                                            break;
+                                        }
+                                    case 6:
+                                        if (s68Var.a() >= 4) {
+                                            pxcVar.j = s68Var.H();
+                                            pxcVar.k = s68Var.H();
+                                            z3 = true;
+                                            break;
+                                        } else {
+                                            jqd.f("VobsubParser", "Incomplete offsets command");
+                                            break;
+                                        }
+                                    default:
+                                        ct8.q(A, "Unrecognized command: ", "VobsubParser");
+                                        break;
+                                }
+                                z4 = z6 ? 1 : 0;
+                                z5 = z3;
+                            }
+                            z3 = z6 ? 1 : 0;
+                            z4 = z6 ? 1 : 0;
+                            z5 = z3;
+                        }
+                        z2 = z4;
+                        if (z) {
+                            s68Var.N(H2);
+                        }
+                    }
+                    if (z) {
+                        j4 = j;
+                        z4 = z2;
+                    } else {
+                        if (pxcVar.f != null || !pxcVar.d || !pxcVar.e || (rect = pxcVar.i) == null || pxcVar.j == -1 || pxcVar.k == -1 || rect.width() < 2 || pxcVar.i.height() < 2) {
+                            h73Var = null;
+                        } else {
+                            Rect rect2 = pxcVar.i;
+                            int[] iArr2 = new int[rect2.height() * rect2.width()];
+                            nf1 nf1Var = new nf1();
+                            s68Var.N(pxcVar.j);
+                            nf1Var.k(s68Var);
+                            pxcVar.b(nf1Var, true, rect2, iArr2);
+                            s68Var.N(pxcVar.k);
+                            nf1Var.k(s68Var);
+                            pxcVar.b(nf1Var, z2, rect2, iArr2);
+                            h73Var = new h73(null, null, null, Bitmap.createBitmap(iArr2, rect2.width(), rect2.height(), Bitmap.Config.ARGB_8888), rect2.top / pxcVar.h, 0, 0, rect2.left / pxcVar.g, 0, TLObject.FLAG_31, -3.4028235E38f, rect2.width() / pxcVar.g, rect2.height() / pxcVar.h, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
+                        }
+                        j2 = pxcVar.c;
+                        if (j2 == j) {
+                            long j6 = pxcVar.b;
+                            if (j6 != j && j2 > j6) {
+                                j2 -= j6;
+                            }
+                            j3 = j2;
+                        } else {
+                            j3 = j;
+                        }
+                        if (h73Var == null) {
+                            ii9Var = yu5.u(h73Var);
+                        } else {
+                            wu5 wu5Var = yu5.b;
+                            ii9Var = ii9.e;
+                        }
+                        k73Var = new k73(pxcVar.b, j3, ii9Var);
+                    }
+                }
+            } else {
+                jqd.f("VobsubParser", "Skipping SPU (no plane)");
+            }
+            j = -9223372036854775807L;
+            z2 = false;
+            if (pxcVar.f != null) {
+            }
+            h73Var = null;
+            j2 = pxcVar.c;
+            if (j2 == j) {
+            }
+            if (h73Var == null) {
+            }
+            k73Var = new k73(pxcVar.b, j3, ii9Var);
+        }
+        ew2Var.accept(k73Var);
+    }
+
+    @Override // tob
+    public final int p() {
+        return 2;
+    }
+
+    @Override // tob
+    public final void reset() {
     }
 }

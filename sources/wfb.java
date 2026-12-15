@@ -1,53 +1,106 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wfb implements qmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xfb b;
+public final class wfb extends ufb {
+    public final ArrayList C;
 
-    public /* synthetic */ wfb(xfb xfbVar, byte b) {
-        this.a = b;
-        this.b = xfbVar;
+    public wfb(int i, ArrayList arrayList) {
+        super(i, 0L, 3, -1, null);
+        this.C = new ArrayList();
+        F(arrayList);
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xfb xfbVar = this.b;
-        switch (b) {
-            case 0:
-                whb whbVar = xfbVar.c;
-                whbVar.c0 = (TLRPC.Document) obj;
-                TLRPC.TL_inputFileStoryDocument tL_inputFileStoryDocument = new TLRPC.TL_inputFileStoryDocument();
-                TLRPC.Document document = whbVar.c0;
-                int i = ij7.w5;
-                TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
-                tL_inputDocument.id = document.id;
-                tL_inputDocument.access_hash = document.access_hash;
-                tL_inputDocument.file_reference = document.file_reference;
-                tL_inputFileStoryDocument.doc = tL_inputDocument;
-                xfbVar.c(tL_inputFileStoryDocument);
+    public final void F(ArrayList arrayList) {
+        int i;
+        ArrayList arrayList2 = this.i;
+        arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int size = arrayList.size();
+            i = this.c;
+            if (i2 >= size) {
                 break;
-            default:
-                qoc qocVar = (qoc) obj;
-                xfbVar.G = qocVar;
-                xfbVar.F.r0 = qocVar;
-                xfbVar.E = qocVar.r / 1000;
-                if (!qocVar.b()) {
-                    if (new File(xfbVar.F.r0.o).renameTo(new File(xfbVar.e))) {
-                        uf4.H(xfbVar.N.a).j0(false, 33554432, xfbVar.e, false);
-                        break;
-                    }
-                } else {
-                    MediaController.y().e0(xfbVar.F, false, false, false);
-                    break;
-                }
-                break;
+            }
+            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
+            if (storyItem != null) {
+                storyItem.messageId = arrayList2.size();
+                ab7 ab7Var = new ab7(i, storyItem);
+                ab7Var.r0(false);
+                ArrayList arrayList3 = new ArrayList();
+                arrayList3.add(Integer.valueOf(arrayList2.size()));
+                this.C.add(arrayList3);
+                arrayList2.add(ab7Var);
+                i3++;
+            }
+            i2++;
         }
+        if (i3 > 0) {
+            rv7.f(i).k(rv7.C5, this);
+        }
+    }
+
+    @Override // ufb
+    public final ab7 f(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return (ab7) arrayList.get(i);
+        }
+        return null;
+    }
+
+    @Override // ufb
+    public final int g() {
+        return this.i.size();
+    }
+
+    @Override // ufb
+    public final ArrayList h() {
+        return new ArrayList(this.C);
+    }
+
+    @Override // ufb
+    public final int i() {
+        return this.i.size();
+    }
+
+    @Override // ufb
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // ufb
+    public final boolean l() {
+        return false;
+    }
+
+    @Override // ufb
+    public final boolean q(int i, List list, boolean z) {
+        return false;
+    }
+
+    @Override // ufb
+    public final boolean r(int i) {
+        return false;
+    }
+
+    @Override // ufb
+    public final void j() {
+    }
+
+    @Override // ufb
+    public final void s() {
+    }
+
+    @Override // ufb
+    public final void x() {
     }
 }

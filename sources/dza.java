@@ -1,76 +1,51 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dza extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ eza c;
-    public final /* synthetic */ xl0 d;
+public final /* synthetic */ class dza implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fza b;
+    public final /* synthetic */ int c;
 
-    public dza(xl0 xl0Var, View view, ArrayList arrayList, eza ezaVar) {
-        this.d = xl0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = ezaVar;
+    public /* synthetic */ dza(fza fzaVar, int i, byte b) {
+        this.a = b;
+        this.b = fzaVar;
+        this.c = i;
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        View view = this.a;
-        int scrollY = view.getScrollY() + y;
-        int paddingLeft = x - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        xl0 xl0Var = this.d;
-        int i = paddingLeft - xl0Var.b;
-        int i2 = paddingTop - xl0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((zya) obj).getBounds().contains(i, i2)) {
-                xl0Var.a = true;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        xl0 xl0Var = this.d;
-        if (xl0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            xl0Var.a = false;
-            int x = (int) motionEvent.getX();
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int paddingLeft = x - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = paddingLeft - xl0Var.b;
-            int i2 = paddingTop - xl0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                zya zyaVar = (zya) obj;
-                if (zyaVar.getBounds().contains(i, i2)) {
-                    this.c.e(zyaVar, i, i2);
-                    return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        fza fzaVar = this.b;
+        switch (b) {
+            case 0:
+                int i2 = fzaVar.k;
+                eza[] ezaVarArr = fzaVar.c;
+                if (ezaVarArr[i] == null) {
+                    ezaVarArr[i] = new eza(i2);
                 }
-            }
+                Bitmap bitmap = fzaVar.e;
+                if (bitmap == null) {
+                    fzaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
+                    fzaVar.f = new Canvas(fzaVar.e);
+                } else {
+                    bitmap.eraseColor(0);
+                }
+                fzaVar.a(fzaVar.f);
+                Utilities.copyBitmaps(fzaVar.e, (Bitmap) ezaVarArr[i].b);
+                bm.f3(new dza(fzaVar, i, (byte) 1));
+                break;
+            default:
+                fzaVar.d = i;
+                fzaVar.g.setShader((BitmapShader) fzaVar.c[i].c);
+                fzaVar.j = false;
+                break;
         }
-        return false;
     }
 }

@@ -1,26 +1,51 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class aj6 implements InputFilter {
+public final class aj6 extends ug9 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ nj6 b;
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        switch (this.a) {
+    public /* synthetic */ aj6(nj6 nj6Var, byte b) {
+        this.a = b;
+        this.b = nj6Var;
+    }
+
+    @Override // ug9
+    public final void a(RecyclerView recyclerView, int i) {
+        byte b = this.a;
+        nj6 nj6Var = this.b;
+        switch (b) {
             case 0:
-                if (charSequence != null) {
-                    String charSequence2 = charSequence.toString();
-                    if (charSequence2.contains("\n")) {
-                        return charSequence2.replaceAll("\n", "");
-                    }
+                if (i == 1 && nj6Var.u0 && nj6Var.v0) {
+                    bm.w1(nj6Var.getParentActivity().getCurrentFocus());
+                    break;
                 }
-                return null;
+                break;
             default:
-                return String.valueOf(charSequence).replaceAll("[^\\d_\\p{L}\\x{200c}\\x{00b7}\\x{0d80}-\\x{0dff}]", "");
+                boolean z = i != 0;
+                nj6Var.N = z;
+                if (!z && nj6Var.I != null) {
+                    nj6Var.I = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // ug9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                nj6 nj6Var = this.b;
+                nj6Var.O0(false);
+                if (nj6Var.I != null) {
+                    nj6Var.K += i2;
+                    break;
+                }
+                break;
         }
     }
 }

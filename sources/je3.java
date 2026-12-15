@@ -2,12 +2,12 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class je3 implements gs8 {
+public final /* synthetic */ class je3 implements js8 {
     public final /* synthetic */ byte a;
 
-    @Override // gs8
+    @Override // js8
     public final boolean apply(Object obj) {
         switch (this.a) {
             case 0:
@@ -21,8 +21,8 @@ public final /* synthetic */ class je3 implements gs8 {
                 }
                 break;
             default:
-                xx5 xx5Var = (xx5) obj;
-                if (xx5Var.b.equals("com.apple.iTunes") && xx5Var.c.equals("iTunSMPB")) {
+                zx5 zx5Var = (zx5) obj;
+                if (zx5Var.b.equals("com.apple.iTunes") && zx5Var.c.equals("iTunSMPB")) {
                     break;
                 }
                 break;

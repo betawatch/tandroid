@@ -1,1352 +1,1262 @@
 // default package
 
-import android.text.Layout;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Messenger;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.os.WorkSource;
 import android.text.TextUtils;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.ArrayDeque;
+import android.util.Log;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.tgnet.TLObject;
-import org.xmlpull.v1.XmlPullParser;
-import org.xmlpull.v1.XmlPullParserException;
-import org.xmlpull.v1.XmlPullParserFactory;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qgc implements mob {
-    public static final Pattern b = Pattern.compile("^([0-9][0-9]+):([0-9][0-9]):([0-9][0-9])(?:(\\.[0-9]+)|:([0-9][0-9])(?:\\.([0-9]+))?)?$");
-    public static final Pattern c = Pattern.compile("^([0-9]+(?:\\.[0-9]+)?)(h|m|s|ms|f|t)$");
-    public static final Pattern d = Pattern.compile("^(([0-9]*.)?[0-9]+)(px|em|%)$");
-    public static final Pattern e = Pattern.compile("^([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern f = Pattern.compile("^([-+]?\\d+\\.?\\d*?)% ([-+]?\\d+\\.?\\d*?)%$");
-    public static final Pattern h = Pattern.compile("^([-+]?\\d+\\.?\\d*?)px ([-+]?\\d+\\.?\\d*?)px$");
-    public static final Pattern n = Pattern.compile("^(\\d+) (\\d+)$");
-    public static final pgc r = new pgc(30.0f, 1, 1);
-    public final XmlPullParserFactory a;
+public final class qgc implements h7a, ar3, tob, pb4, ri9, zod, OnCompleteListener, vyd, qkd, Continuation {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
 
-    public qgc() {
-        try {
-            XmlPullParserFactory newInstance = XmlPullParserFactory.newInstance();
-            this.a = newInstance;
-            newInstance.setNamespaceAware(true);
-        } catch (XmlPullParserException e2) {
-            gfc.h("Couldn't create XmlPullParserFactory instance", e2);
-            throw null;
-        }
-    }
-
-    public static sgc a(sgc sgcVar) {
-        return sgcVar == null ? new sgc() : sgcVar;
-    }
-
-    public static boolean b(String str) {
-        return str.equals("tt") || str.equals("head") || str.equals("body") || str.equals("div") || str.equals("p") || str.equals("span") || str.equals("br") || str.equals("style") || str.equals("styling") || str.equals("layout") || str.equals("region") || str.equals("metadata") || str.equals("image") || str.equals("data") || str.equals("information");
-    }
-
-    public static int c(XmlPullParser xmlPullParser) {
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "cellResolution");
-        if (attributeValue == null) {
-            return 15;
-        }
-        Matcher matcher = n.matcher(attributeValue);
-        if (!matcher.matches()) {
-            zpd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            int parseInt2 = Integer.parseInt(group2);
-            a7f.b(parseInt, parseInt2, "Invalid cell resolution %s %s", (parseInt == 0 || parseInt2 == 0) ? false : true);
-            return parseInt2;
-        } catch (NumberFormatException unused) {
-            zpd.f("TtmlParser", "Ignoring malformed cell resolution: ".concat(attributeValue));
-            return 15;
-        }
-    }
-
-    public static void d(String str, sgc sgcVar) {
-        Matcher matcher;
-        String group;
-        String str2 = gmc.a;
-        String[] split = str.split("\\s+", -1);
-        int length = split.length;
-        Pattern pattern = d;
-        if (length == 1) {
-            matcher = pattern.matcher(str);
-        } else {
-            if (split.length != 2) {
-                throw new eob(ms9.k(new StringBuilder("Invalid number of entries for fontSize: "), split.length, "."));
-            }
-            matcher = pattern.matcher(split[1]);
-            zpd.f("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
-        }
-        if (!matcher.matches()) {
-            throw new eob(go4.x("Invalid expression for fontSize: '", str, "'."));
-        }
-        group = matcher.group(3);
-        group.getClass();
-        switch (group) {
-            case "%":
-                sgcVar.j = 3;
+    public qgc(byte b) {
+        this.a = b;
+        switch (b) {
+            case 5:
+                this.b = new s68();
+                this.c = new mad();
                 break;
-            case "em":
-                sgcVar.j = 2;
-                break;
-            case "px":
-                sgcVar.j = 1;
-                break;
+            case 6:
             default:
-                throw new eob(go4.x("Invalid unit for fontSize: '", group, "'."));
+                this.b = new pt(0);
+                this.c = new to6();
+                break;
+            case 7:
+                this.b = DesugarCollections.synchronizedMap(new WeakHashMap());
+                this.c = DesugarCollections.synchronizedMap(new WeakHashMap());
+                break;
         }
-        String group2 = matcher.group(1);
-        group2.getClass();
-        sgcVar.k = Float.parseFloat(group2);
     }
 
-    public static pgc e(XmlPullParser xmlPullParser) {
-        float f2;
-        String attributeValue = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRate");
-        int parseInt = attributeValue != null ? Integer.parseInt(attributeValue) : 30;
-        String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
-        if (attributeValue2 != null) {
-            String str = gmc.a;
-            a7f.e("frameRateMultiplier doesn't have 2 parts", attributeValue2.split(" ", -1).length == 2);
-            f2 = Integer.parseInt(r2[0]) / Integer.parseInt(r2[1]);
-        } else {
-            f2 = 1.0f;
-        }
-        pgc pgcVar = r;
-        int i = pgcVar.b;
-        String attributeValue3 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "subFrameRate");
-        if (attributeValue3 != null) {
-            i = Integer.parseInt(attributeValue3);
-        }
-        int i2 = pgcVar.c;
-        String attributeValue4 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "tickRate");
-        if (attributeValue4 != null) {
-            i2 = Integer.parseInt(attributeValue4);
-        }
-        return new pgc(parseInt * f2, i, i2);
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0234  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x01e7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void f(XmlPullParser xmlPullParser, HashMap hashMap, int i, l99 l99Var, HashMap hashMap2, HashMap hashMap3) {
-        String a;
-        float f2;
-        float f3;
-        float f4;
-        float f5;
-        float f6;
-        float f7;
-        int i2;
-        float f8;
-        int i3;
-        String a2;
-        int i4;
-        rgc rgcVar;
-        char c2;
-        String a3;
-        sgc sgcVar;
-        float parseFloat;
-        float parseFloat2;
-        String a4;
-        sgc sgcVar2;
-        String a5;
-        sgc sgcVar3;
-        String[] split;
-        do {
-            xmlPullParser.next();
-            if (ief.c(xmlPullParser, "style")) {
-                String a6 = ief.a(xmlPullParser, "style");
-                sgc h2 = h(xmlPullParser, new sgc());
-                if (a6 != null) {
-                    String trim = a6.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str = gmc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    for (String str2 : split) {
-                        h2.a((sgc) hashMap.get(str2));
-                    }
-                }
-                String str3 = h2.l;
-                if (str3 != null) {
-                    hashMap.put(str3, h2);
-                }
-            } else if (ief.c(xmlPullParser, "region")) {
-                String a7 = ief.a(xmlPullParser, "id");
-                if (a7 != null) {
-                    String a8 = ief.a(xmlPullParser, "origin");
-                    if (a8 == null && (a5 = ief.a(xmlPullParser, "style")) != null && (sgcVar3 = (sgc) hashMap.get(a5)) != null) {
-                        a8 = sgcVar3.t;
-                    }
-                    int i5 = 2;
-                    Pattern pattern = h;
-                    Pattern pattern2 = f;
-                    if (a8 != null) {
-                        Matcher matcher = pattern2.matcher(a8);
-                        Matcher matcher2 = pattern.matcher(a8);
-                        if (matcher.matches()) {
-                            try {
-                                String group = matcher.group(1);
-                                group.getClass();
-                                f4 = Float.parseFloat(group) / 100.0f;
-                                String group2 = matcher.group(2);
-                                group2.getClass();
-                                f3 = Float.parseFloat(group2) / 100.0f;
-                                f2 = 100.0f;
-                            } catch (NumberFormatException unused) {
-                                zpd.f("TtmlParser", "Ignoring region with malformed origin: ".concat(a8));
-                            }
-                        } else if (!matcher2.matches()) {
-                            zpd.f("TtmlParser", "Ignoring region with unsupported origin: ".concat(a8));
-                        } else if (l99Var == null) {
-                            zpd.f("TtmlParser", "Ignoring region with missing tts:extent: ".concat(a8));
-                        } else {
-                            try {
-                                String group3 = matcher2.group(1);
-                                group3.getClass();
-                                int parseInt = Integer.parseInt(group3);
-                                String group4 = matcher2.group(2);
-                                group4.getClass();
-                                f2 = 100.0f;
-                                float f9 = parseInt / l99Var.b;
-                                float parseInt2 = Integer.parseInt(group4) / l99Var.c;
-                                f4 = f9;
-                                f3 = parseInt2;
-                            } catch (NumberFormatException unused2) {
-                                zpd.f("TtmlParser", "Ignoring region with malformed origin: ".concat(a8));
-                            }
-                        }
-                    } else {
-                        f2 = 100.0f;
-                        f3 = 0.0f;
-                        f4 = 0.0f;
-                    }
-                    String a9 = ief.a(xmlPullParser, "extent");
-                    if (a9 == null && (a4 = ief.a(xmlPullParser, "style")) != null && (sgcVar2 = (sgc) hashMap.get(a4)) != null) {
-                        a9 = sgcVar2.u;
-                    }
-                    if (a9 != null) {
-                        Matcher matcher3 = pattern2.matcher(a9);
-                        Matcher matcher4 = pattern.matcher(a9);
-                        f5 = 1.0f;
-                        if (matcher3.matches()) {
-                            try {
-                                String group5 = matcher3.group(1);
-                                group5.getClass();
-                                parseFloat = Float.parseFloat(group5) / f2;
-                                String group6 = matcher3.group(2);
-                                group6.getClass();
-                                parseFloat2 = Float.parseFloat(group6) / f2;
-                            } catch (NumberFormatException unused3) {
-                                ds1.t("Ignoring region with malformed extent: ", a8, "TtmlParser");
-                            }
-                        } else if (!matcher4.matches()) {
-                            ds1.t("Ignoring region with unsupported extent: ", a8, "TtmlParser");
-                        } else if (l99Var == null) {
-                            ds1.t("Ignoring region with missing tts:extent: ", a8, "TtmlParser");
-                        } else {
-                            String group7 = matcher4.group(1);
-                            group7.getClass();
-                            int parseInt3 = Integer.parseInt(group7);
-                            String group8 = matcher4.group(2);
-                            group8.getClass();
-                            float f10 = parseInt3 / l99Var.b;
-                            parseFloat2 = Integer.parseInt(group8) / l99Var.c;
-                            parseFloat = f10;
-                        }
-                        f6 = parseFloat;
-                        f7 = parseFloat2;
-                    } else {
-                        f5 = 1.0f;
-                        f6 = 1.0f;
-                        f7 = 1.0f;
-                    }
-                    String a10 = ief.a(xmlPullParser, "displayAlign");
-                    if (a10 == null && (a3 = ief.a(xmlPullParser, "style")) != null && (sgcVar = (sgc) hashMap.get(a3)) != null) {
-                        a10 = sgcVar.v;
-                    }
-                    if (a10 != null) {
-                        String c3 = f2e.c(a10);
-                        c3.getClass();
-                        if (c3.equals("center")) {
-                            i2 = i;
-                            f8 = f3 + (f7 / 2.0f);
-                            i3 = 1;
-                        } else if (c3.equals("after")) {
-                            i2 = i;
-                            f8 = f3 + f7;
-                            i3 = 2;
-                        }
-                        float f11 = f5 / i2;
-                        a2 = ief.a(xmlPullParser, "writingMode");
-                        if (a2 != null) {
-                            String c4 = f2e.c(a2);
-                            c4.getClass();
-                            switch (c4.hashCode()) {
-                                case 3694:
-                                    if (c4.equals("tb")) {
-                                        c2 = 0;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case 3553396:
-                                    if (c4.equals("tblr")) {
-                                        c2 = 1;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                case 3553576:
-                                    if (c4.equals("tbrl")) {
-                                        c2 = 2;
-                                        break;
-                                    }
-                                    c2 = 65535;
-                                    break;
-                                default:
-                                    c2 = 65535;
-                                    break;
-                            }
-                            switch (c2) {
-                                case 0:
-                                case 1:
-                                    i4 = i5;
-                                    break;
-                                case 2:
-                                    i4 = 1;
-                                    break;
-                            }
-                            rgcVar = new rgc(a7, f4, f8, 0, i3, f6, f7, 1, f11, i4);
-                            if (rgcVar != null) {
-                                hashMap2.put(rgcVar.a, rgcVar);
-                            }
-                        }
-                        i5 = TLObject.FLAG_31;
-                        i4 = i5;
-                        rgcVar = new rgc(a7, f4, f8, 0, i3, f6, f7, 1, f11, i4);
-                        if (rgcVar != null) {
-                        }
-                    }
-                    i2 = i;
-                    f8 = f3;
-                    i3 = 0;
-                    float f112 = f5 / i2;
-                    a2 = ief.a(xmlPullParser, "writingMode");
-                    if (a2 != null) {
-                    }
-                    i5 = TLObject.FLAG_31;
-                    i4 = i5;
-                    rgcVar = new rgc(a7, f4, f8, 0, i3, f6, f7, 1, f112, i4);
-                    if (rgcVar != null) {
-                    }
-                }
-                rgcVar = null;
-                if (rgcVar != null) {
-                }
-            } else if (ief.c(xmlPullParser, "metadata")) {
-                do {
-                    xmlPullParser.next();
-                    if (ief.c(xmlPullParser, "image") && (a = ief.a(xmlPullParser, "id")) != null) {
-                        hashMap3.put(a, xmlPullParser.nextText());
-                    }
-                } while (!ief.b(xmlPullParser, "metadata"));
-            }
-        } while (!ief.b(xmlPullParser, "head"));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static ogc g(XmlPullParser xmlPullParser, ogc ogcVar, HashMap hashMap, pgc pgcVar) {
-        long j;
-        char c2;
-        String[] split;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        String[] strArr = null;
-        sgc h2 = h(xmlPullParser, null);
-        String str = null;
-        String str2 = "";
-        long j2 = -9223372036854775807L;
-        long j3 = -9223372036854775807L;
-        long j4 = -9223372036854775807L;
-        for (int i = 0; i < attributeCount; i++) {
-            String attributeName = xmlPullParser.getAttributeName(i);
-            String attributeValue = xmlPullParser.getAttributeValue(i);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -934795532:
-                    if (attributeName.equals("region")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 99841:
-                    if (attributeName.equals("dur")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 100571:
-                    if (attributeName.equals("end")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 93616297:
-                    if (attributeName.equals("begin")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109780401:
-                    if (attributeName.equals("style")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1292595405:
-                    if (attributeName.equals("backgroundImage")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
-            }
-            switch (c2) {
-                case 0:
-                    if (hashMap.containsKey(attributeValue)) {
-                        str2 = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 1:
-                    j4 = j(attributeValue, pgcVar);
-                    break;
-                case 2:
-                    j3 = j(attributeValue, pgcVar);
-                    break;
-                case 3:
-                    j2 = j(attributeValue, pgcVar);
-                    break;
-                case 4:
-                    String trim = attributeValue.trim();
-                    if (trim.isEmpty()) {
-                        split = new String[0];
-                    } else {
-                        String str3 = gmc.a;
-                        split = trim.split("\\s+", -1);
-                    }
-                    if (split.length > 0) {
-                        strArr = split;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 5:
-                    if (attributeValue.startsWith("#")) {
-                        str = attributeValue.substring(1);
-                        break;
-                    } else {
-                        break;
-                    }
-            }
-        }
-        if (ogcVar != null) {
-            long j5 = ogcVar.d;
-            if (j5 != -9223372036854775807L) {
-                j2 = j2 != -9223372036854775807L ? j2 + j5 : j5;
-                if (j3 != -9223372036854775807L) {
-                    j3 += j5;
-                }
-            }
-        }
-        if (j3 == -9223372036854775807L) {
-            if (j4 != -9223372036854775807L) {
-                j3 = j2 + j4;
-            } else if (ogcVar != null) {
-                long j6 = ogcVar.e;
-                if (j6 != -9223372036854775807L) {
-                    j = j6;
-                    return new ogc(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, ogcVar);
-                }
-            }
-        }
-        j = j3;
-        return new ogc(xmlPullParser.getName(), null, j2, j, h2, strArr, str2, str, ogcVar);
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:100:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x02b3  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x0211  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x0240  */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v3 */
-    /* JADX WARN: Type inference failed for: r9v4 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v6 */
-    /* JADX WARN: Type inference failed for: r9v7 */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0051 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r11v15 */
+    /* JADX WARN: Type inference failed for: r11v16, types: [int] */
+    /* JADX WARN: Type inference failed for: r11v18 */
+    /* JADX WARN: Type inference failed for: r11v2 */
+    /* JADX WARN: Type inference failed for: r11v3 */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static sgc h(XmlPullParser xmlPullParser, sgc sgcVar) {
-        char c2;
-        ?? r9;
+    private final void n(Object obj, Object obj2) {
         boolean z;
-        char c3;
-        cvb cvbVar;
-        int i;
-        fka d2;
-        int i2;
-        int hashCode;
-        int i3;
-        int i4;
-        char c4;
-        int attributeCount = xmlPullParser.getAttributeCount();
-        sgc sgcVar2 = sgcVar;
-        for (int i5 = 0; i5 < attributeCount; i5++) {
-            String attributeValue = xmlPullParser.getAttributeValue(i5);
-            String attributeName = xmlPullParser.getAttributeName(i5);
-            attributeName.getClass();
-            switch (attributeName.hashCode()) {
-                case -1550943582:
-                    if (attributeName.equals("fontStyle")) {
-                        c2 = 0;
-                        break;
-                    }
-                    c2 = 65535;
+        lva lvaVar;
+        w1e w1eVar;
+        lva lvaVar2;
+        xb4 xb4Var;
+        oy oyVar = (oy) this.b;
+        LocationRequest locationRequest = (LocationRequest) this.c;
+        i3e i3eVar = (i3e) obj;
+        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+        i3eVar.getClass();
+        qe6 j = oyVar.j();
+        oe6 oe6Var = j.b;
+        oe6Var.getClass();
+        n2f n2fVar = i3eVar.B;
+        xb4[] xb4VarArr = n2fVar == null ? null : n2fVar.b;
+        if (xb4VarArr != null) {
+            int length = xb4VarArr.length;
+            ?? r11 = 0;
+            while (true) {
+                if (r11 >= length) {
+                    xb4Var = null;
                     break;
-                case -1289044182:
-                    if (attributeName.equals("extent")) {
-                        c2 = 1;
-                        break;
-                    }
-                    c2 = 65535;
+                }
+                xb4Var = xb4VarArr[r11];
+                if ("location_updates_with_callback".equals(xb4Var.a)) {
                     break;
-                case -1224696685:
-                    if (attributeName.equals("fontFamily")) {
-                        c2 = 2;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1065511464:
-                    if (attributeName.equals("textAlign")) {
-                        c2 = 3;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -1008619738:
-                    if (attributeName.equals("origin")) {
-                        c2 = 4;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -879295043:
-                    if (attributeName.equals("textDecoration")) {
-                        c2 = 5;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case -734428249:
-                    if (attributeName.equals("fontWeight")) {
-                        c2 = 6;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 3355:
-                    if (attributeName.equals("id")) {
-                        c2 = 7;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 3511770:
-                    if (attributeName.equals("ruby")) {
-                        c2 = '\b';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 94842723:
-                    if (attributeName.equals("color")) {
-                        c2 = '\t';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 109403361:
-                    if (attributeName.equals("shear")) {
-                        c2 = '\n';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 110138194:
-                    if (attributeName.equals("textCombine")) {
-                        c2 = 11;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 365601008:
-                    if (attributeName.equals("fontSize")) {
-                        c2 = '\f';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 921125321:
-                    if (attributeName.equals("textEmphasis")) {
-                        c2 = '\r';
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1115953443:
-                    if (attributeName.equals("rubyPosition")) {
-                        c2 = 14;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1287124693:
-                    if (attributeName.equals("backgroundColor")) {
-                        c2 = 15;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1587328867:
-                    if (attributeName.equals("displayAlign")) {
-                        c2 = 16;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                case 1754920356:
-                    if (attributeName.equals("multiRowAlign")) {
-                        c2 = 17;
-                        break;
-                    }
-                    c2 = 65535;
-                    break;
-                default:
-                    c2 = 65535;
-                    break;
+                } else {
+                    r11++;
+                }
             }
-            Layout.Alignment alignment = null;
-            switch (c2) {
-                case 0:
-                    sgcVar2 = a(sgcVar2);
-                    sgcVar2.i = "italic".equalsIgnoreCase(attributeValue) ? 1 : 0;
-                    break;
-                case 1:
-                    sgcVar2 = a(sgcVar2);
-                    sgcVar2.u = attributeValue;
-                    break;
-                case 2:
-                    sgcVar2 = a(sgcVar2);
-                    sgcVar2.a = attributeValue;
-                    break;
-                case 3:
-                    sgcVar2 = a(sgcVar2);
-                    String c5 = f2e.c(attributeValue);
-                    c5.getClass();
-                    switch (c5.hashCode()) {
-                        case -1364013995:
-                            if (c5.equals("center")) {
-                                r9 = false;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 100571:
-                            if (c5.equals("end")) {
-                                r9 = true;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 3317767:
-                            if (c5.equals("left")) {
-                                r9 = 2;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 108511772:
-                            if (c5.equals("right")) {
-                                r9 = 3;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        case 109757538:
-                            if (c5.equals("start")) {
-                                r9 = 4;
-                                break;
-                            }
-                            r9 = -1;
-                            break;
-                        default:
-                            r9 = -1;
-                            break;
-                    }
-                    switch (r9) {
-                        case 0:
-                            alignment = Layout.Alignment.ALIGN_CENTER;
-                            break;
-                        case 1:
-                        case 3:
-                            alignment = Layout.Alignment.ALIGN_OPPOSITE;
-                            break;
-                        case 2:
-                        case 4:
-                            alignment = Layout.Alignment.ALIGN_NORMAL;
-                            break;
-                    }
-                    sgcVar2.o = alignment;
-                    break;
-                case 4:
-                    sgcVar2 = a(sgcVar2);
-                    sgcVar2.t = attributeValue;
-                    break;
-                case 5:
-                    String c6 = f2e.c(attributeValue);
-                    c6.getClass();
-                    switch (c6.hashCode()) {
-                        case -1461280213:
-                            if (c6.equals("nounderline")) {
-                                z = false;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case -1026963764:
-                            if (c6.equals("underline")) {
-                                z = true;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 913457136:
-                            if (c6.equals("nolinethrough")) {
-                                z = 2;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        case 1679736913:
-                            if (c6.equals("linethrough")) {
-                                z = 3;
-                                break;
-                            }
-                            z = -1;
-                            break;
-                        default:
-                            z = -1;
-                            break;
-                    }
-                    switch (z) {
-                        case false:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.g = 0;
-                            break;
-                        case true:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.g = 1;
-                            break;
-                        case true:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.f = 0;
-                            break;
-                        case true:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.f = 1;
-                            break;
-                    }
-                case 6:
-                    sgcVar2 = a(sgcVar2);
-                    sgcVar2.h = "bold".equalsIgnoreCase(attributeValue) ? 1 : 0;
-                    break;
-                case 7:
-                    if ("style".equals(xmlPullParser.getName())) {
-                        sgcVar2 = a(sgcVar2);
-                        sgcVar2.l = attributeValue;
-                        break;
-                    } else {
-                        break;
-                    }
-                case '\b':
-                    String c7 = f2e.c(attributeValue);
-                    c7.getClass();
-                    switch (c7.hashCode()) {
-                        case -618561360:
-                            if (c7.equals("baseContainer")) {
-                                c3 = 0;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case -410956671:
-                            if (c7.equals("container")) {
-                                c3 = 1;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case -250518009:
-                            if (c7.equals("delimiter")) {
-                                c3 = 2;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case -136074796:
-                            if (c7.equals("textContainer")) {
-                                c3 = 3;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3016401:
-                            if (c7.equals("base")) {
-                                c3 = 4;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        case 3556653:
-                            if (c7.equals("text")) {
-                                c3 = 5;
-                                break;
-                            }
-                            c3 = 65535;
-                            break;
-                        default:
-                            c3 = 65535;
-                            break;
-                    }
-                    switch (c3) {
-                        case 0:
-                        case 4:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.m = 2;
-                            break;
-                        case 1:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.m = 1;
-                            break;
-                        case 2:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.m = 4;
-                            break;
-                        case 3:
-                        case 5:
-                            sgcVar2 = a(sgcVar2);
-                            sgcVar2.m = 3;
-                            break;
-                    }
-                case '\t':
-                    sgcVar2 = a(sgcVar2);
+            if (xb4Var != null && xb4Var.b() >= 1) {
+                z = true;
+                lvaVar = i3eVar.G;
+                synchronized (lvaVar) {
                     try {
-                        sgcVar2.b = oo2.a(attributeValue, false);
-                        sgcVar2.c = true;
-                        break;
-                    } catch (IllegalArgumentException unused) {
-                        ds1.t("Failed parsing color value: ", attributeValue, "TtmlParser");
-                        break;
-                    }
-                case '\n':
-                    sgc a = a(sgcVar2);
-                    Matcher matcher = e.matcher(attributeValue);
-                    float f2 = Float.MAX_VALUE;
-                    if (matcher.matches()) {
                         try {
-                            String group = matcher.group(1);
-                            group.getClass();
-                            f2 = Math.min(100.0f, Math.max(-100.0f, Float.parseFloat(group)));
-                        } catch (NumberFormatException e2) {
-                            zpd.g("TtmlParser", "Failed to parse shear: " + attributeValue, e2);
-                        }
-                    } else {
-                        ds1.t("Invalid value for shear: ", attributeValue, "TtmlParser");
-                    }
-                    a.s = f2;
-                    sgcVar2 = a;
-                    break;
-                case 11:
-                    String c8 = f2e.c(attributeValue);
-                    c8.getClass();
-                    if (c8.equals("all")) {
-                        sgcVar2 = a(sgcVar2);
-                        sgcVar2.q = 1;
-                        break;
-                    } else if (c8.equals("none")) {
-                        sgcVar2 = a(sgcVar2);
-                        sgcVar2.q = 0;
-                        break;
-                    } else {
-                        break;
-                    }
-                case '\f':
-                    try {
-                        sgcVar2 = a(sgcVar2);
-                        d(attributeValue, sgcVar2);
-                        break;
-                    } catch (eob unused2) {
-                        ds1.t("Failed parsing fontSize value: ", attributeValue, "TtmlParser");
-                        break;
-                    }
-                case '\r':
-                    sgcVar2 = a(sgcVar2);
-                    Pattern pattern = cvb.d;
-                    if (attributeValue != null) {
-                        String c9 = f2e.c(attributeValue.trim());
-                        if (!c9.isEmpty()) {
-                            String[] split = TextUtils.split(c9, cvb.d);
-                            int length = split.length;
-                            iv5 p = length != 0 ? length != 1 ? iv5.p(split.length, (Object[]) split.clone()) : new cwa(split[0]) : mi9.s;
-                            String str = (String) b1f.a(p9f.d(cvb.h, p), "outside");
-                            int hashCode2 = str.hashCode();
-                            if (hashCode2 == -1392885889) {
-                                str.equals("before");
-                            } else if (hashCode2 != -1106037339) {
-                                if (hashCode2 == 92734940 && str.equals("after")) {
-                                    i = 2;
-                                    d2 = p9f.d(cvb.e, p);
-                                    if (d2.isEmpty()) {
-                                        fka d3 = p9f.d(cvb.g, p);
-                                        fka d4 = p9f.d(cvb.f, p);
-                                        if (d3.isEmpty() && d4.isEmpty()) {
-                                            cvbVar = new cvb(-1, 0, i);
-                                        } else {
-                                            String str2 = (String) b1f.a(d3, "filled");
-                                            int hashCode3 = str2.hashCode();
-                                            if (hashCode3 == -1274499742) {
-                                                str2.equals("filled");
-                                            } else if (hashCode3 == 3417674 && str2.equals("open")) {
-                                                i2 = 2;
-                                                String str3 = (String) b1f.a(d4, "circle");
-                                                hashCode = str3.hashCode();
-                                                if (hashCode != -1360216880) {
-                                                    str3.equals("circle");
-                                                } else if (hashCode != -905816648) {
-                                                    if (hashCode == 99657 && str3.equals("dot")) {
-                                                        i3 = 2;
-                                                        cvbVar = new cvb(i3, i2, i);
-                                                    }
-                                                } else if (str3.equals("sesame")) {
-                                                    i3 = 3;
-                                                    cvbVar = new cvb(i3, i2, i);
-                                                }
-                                                i3 = 1;
-                                                cvbVar = new cvb(i3, i2, i);
-                                            }
-                                            i2 = 1;
-                                            String str32 = (String) b1f.a(d4, "circle");
-                                            hashCode = str32.hashCode();
-                                            if (hashCode != -1360216880) {
-                                            }
-                                            i3 = 1;
-                                            cvbVar = new cvb(i3, i2, i);
-                                        }
-                                    } else {
-                                        String str4 = (String) new x06(d2).next();
-                                        int hashCode4 = str4.hashCode();
-                                        if (hashCode4 == 3005871) {
-                                            str4.equals(CallAudioDevice.NAME_AUTO);
-                                        } else if (hashCode4 == 3387192 && str4.equals("none")) {
-                                            i4 = 0;
-                                            cvbVar = new cvb(i4, 0, i);
-                                        }
-                                        i4 = -1;
-                                        cvbVar = new cvb(i4, 0, i);
-                                    }
-                                    sgcVar2.r = cvbVar;
-                                    break;
+                            w1e w1eVar2 = (w1e) i3eVar.G.get(oe6Var);
+                            if (w1eVar2 == null || z) {
+                                w1eVar = new w1e(oyVar);
+                                i3eVar.G.put(oe6Var, w1eVar);
+                            } else {
+                                w1eVar2.U(j);
+                                w1eVar = w1eVar2;
+                                w1eVar2 = null;
+                            }
+                            int identityHashCode = System.identityHashCode(oe6Var.a);
+                            String str = oe6Var.b;
+                            StringBuilder sb = new StringBuilder(str.length() + 1 + String.valueOf(identityHashCode).length());
+                            sb.append(str);
+                            sb.append("@");
+                            sb.append(identityHashCode);
+                            String sb2 = sb.toString();
+                            if (z) {
+                                pif pifVar = (pif) i3eVar.k();
+                                if (w1eVar2 == null) {
+                                    w1eVar2 = null;
                                 }
-                            } else if (str.equals("outside")) {
-                                i = -2;
-                                d2 = p9f.d(cvb.e, p);
-                                if (d2.isEmpty()) {
+                                tzd tzdVar = new tzd(null, taskCompletionSource);
+                                Parcel R = pifVar.R();
+                                int i = iwd.a;
+                                R.writeInt(1);
+                                int r = m9f.r(R, 20293);
+                                m9f.q(R, 1, 4);
+                                R.writeInt(2);
+                                m9f.f(R, 2, w1eVar2);
+                                m9f.f(R, 3, w1eVar);
+                                m9f.l(R, 6, sb2);
+                                m9f.s(R, r);
+                                R.writeInt(1);
+                                locationRequest.writeToParcel(R, 0);
+                                iwd.c(R, tzdVar);
+                                pifVar.V(R, 88);
+                                lvaVar2 = lvaVar;
+                            } else {
+                                pif pifVar2 = (pif) i3eVar.k();
+                                int i2 = locationRequest.a;
+                                lvaVar2 = lvaVar;
+                                long j2 = locationRequest.b;
+                                long j3 = locationRequest.c;
+                                long j4 = locationRequest.d;
+                                long j5 = locationRequest.e;
+                                int i3 = locationRequest.f;
+                                float f = locationRequest.h;
+                                boolean z2 = locationRequest.n;
+                                long j6 = locationRequest.r;
+                                int i4 = locationRequest.s;
+                                int i5 = locationRequest.w;
+                                String str2 = locationRequest.x;
+                                boolean z3 = locationRequest.y;
+                                WorkSource workSource = locationRequest.E;
+                                t2e t2eVar = locationRequest.F;
+                                String str3 = Build.VERSION.SDK_INT < 30 ? null : str2;
+                                if (j3 == -1) {
+                                    j3 = j2;
+                                } else if (i2 != 105) {
+                                    j3 = Math.min(j3, j2);
                                 }
-                                sgcVar2.r = cvbVar;
+                                b4e b4eVar = new b4e(new LocationRequest(i2, j2, j3, Math.max(j4, j2), Long.MAX_VALUE, j5, i3, f, z2, j6 == -1 ? j2 : j6, i4, i5, str3, z3, new WorkSource(workSource), t2eVar), null, false, false, null, false, false, null, Long.MAX_VALUE);
+                                o0e o0eVar = new o0e(taskCompletionSource, w1eVar);
+                                int i6 = w1e.c;
+                                IInterface queryLocalInterface = w1eVar.queryLocalInterface("com.google.android.gms.location.ILocationCallback");
+                                IInterface anfVar = queryLocalInterface instanceof rqf ? (rqf) queryLocalInterface : new anf(w1eVar, "com.google.android.gms.location.ILocationCallback", (byte) 5);
+                                IInterface queryLocalInterface2 = o0eVar.queryLocalInterface("com.google.android.gms.location.internal.IFusedLocationProviderCallback");
+                                IInterface mxeVar = queryLocalInterface2 instanceof w7f ? (w7f) queryLocalInterface2 : new mxe(o0eVar, "com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 5);
+                                Parcel R2 = pifVar2.R();
+                                int i7 = iwd.a;
+                                R2.writeInt(1);
+                                int r2 = m9f.r(R2, 20293);
+                                m9f.q(R2, 1, 4);
+                                R2.writeInt(1);
+                                m9f.k(R2, 2, b4eVar, 0);
+                                m9f.f(R2, 5, anfVar.asBinder());
+                                m9f.f(R2, 6, mxeVar.asBinder());
+                                m9f.l(R2, 8, sb2);
+                                m9f.s(R2, r2);
+                                pifVar2.V(R2, 59);
                             }
-                            i = 1;
-                            d2 = p9f.d(cvb.e, p);
-                            if (d2.isEmpty()) {
-                            }
-                            sgcVar2.r = cvbVar;
+                            return;
+                        } catch (Throwable th) {
+                            th = th;
+                            throw th;
                         }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        r11 = lvaVar;
+                        throw th;
                     }
-                    cvbVar = null;
-                    sgcVar2.r = cvbVar;
-                    break;
-                case 14:
-                    String c10 = f2e.c(attributeValue);
-                    c10.getClass();
-                    if (c10.equals("before")) {
-                        sgcVar2 = a(sgcVar2);
-                        sgcVar2.n = 1;
-                        break;
-                    } else if (c10.equals("after")) {
-                        sgcVar2 = a(sgcVar2);
-                        sgcVar2.n = 2;
-                        break;
-                    } else {
-                        break;
-                    }
-                case 15:
-                    sgcVar2 = a(sgcVar2);
-                    try {
-                        sgcVar2.d = oo2.a(attributeValue, false);
-                        sgcVar2.e = true;
-                        break;
-                    } catch (IllegalArgumentException unused3) {
-                        ds1.t("Failed parsing background value: ", attributeValue, "TtmlParser");
-                        break;
-                    }
-                case 16:
-                    sgcVar2 = a(sgcVar2);
-                    sgcVar2.v = attributeValue;
-                    break;
-                case 17:
-                    sgcVar2 = a(sgcVar2);
-                    String c11 = f2e.c(attributeValue);
-                    c11.getClass();
-                    switch (c11.hashCode()) {
-                        case -1364013995:
-                            if (c11.equals("center")) {
-                                c4 = 0;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 100571:
-                            if (c11.equals("end")) {
-                                c4 = 1;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 3317767:
-                            if (c11.equals("left")) {
-                                c4 = 2;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 108511772:
-                            if (c11.equals("right")) {
-                                c4 = 3;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        case 109757538:
-                            if (c11.equals("start")) {
-                                c4 = 4;
-                                break;
-                            }
-                            c4 = 65535;
-                            break;
-                        default:
-                            c4 = 65535;
-                            break;
-                    }
-                    switch (c4) {
-                        case 0:
-                            alignment = Layout.Alignment.ALIGN_CENTER;
-                            break;
-                        case 1:
-                        case 3:
-                            alignment = Layout.Alignment.ALIGN_OPPOSITE;
-                            break;
-                        case 2:
-                        case 4:
-                            alignment = Layout.Alignment.ALIGN_NORMAL;
-                            break;
-                    }
-                    sgcVar2.p = alignment;
-                    break;
+                }
             }
         }
-        return sgcVar2;
+        z = false;
+        lvaVar = i3eVar.G;
+        synchronized (lvaVar) {
+        }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x00a9, code lost:
-    
-        if (r13.equals("ms") == false) goto L36;
-     */
-    /* JADX WARN: Failed to find 'out' block for switch in B:23:0x00d5. Please report as an issue. */
+    public final void A(Status status, boolean z) {
+        HashMap hashMap;
+        HashMap hashMap2;
+        Map map = (Map) this.b;
+        synchronized (map) {
+            hashMap = new HashMap(map);
+        }
+        Map map2 = (Map) this.c;
+        synchronized (map2) {
+            hashMap2 = new HashMap(map2);
+        }
+        for (Map.Entry entry : hashMap.entrySet()) {
+            if (z || ((Boolean) entry.getValue()).booleanValue()) {
+                ((BasePendingResult) entry.getKey()).e(status);
+            }
+        }
+        for (Map.Entry entry2 : hashMap2.entrySet()) {
+            if (z || ((Boolean) entry2.getValue()).booleanValue()) {
+                ((TaskCompletionSource) entry2.getKey()).trySetException(new bp(status));
+            }
+        }
+    }
+
+    public final void B(vwe vweVar) {
+        try {
+            J(vweVar, (b1f) this.b);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void C(vwe vweVar, int i, long j) {
+        try {
+            q0f q0fVar = (q0f) ((b1f) this.b).g();
+            q0fVar.b();
+            b1f.p((b1f) q0fVar.b, i);
+            b1f b1fVar = (b1f) q0fVar.a();
+            this.b = b1fVar;
+            if (j != 0) {
+                q0f q0fVar2 = (q0f) b1fVar.g();
+                q0fVar2.b();
+                b1f.r((b1f) q0fVar2.b, j);
+                b1fVar = (b1f) q0fVar2.a();
+            }
+            J(vweVar, b1fVar);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void D(vwe vweVar, long j, boolean z) {
+        try {
+            jwe jweVar = (jwe) vweVar.g();
+            v2f v2fVar = (v2f) vweVar.o().g();
+            v2fVar.b();
+            v3f.n((v3f) v2fVar.b, z);
+            jweVar.b();
+            vwe.r((vwe) jweVar.b, (v3f) v2fVar.a());
+            vwe vweVar2 = (vwe) jweVar.a();
+            b1f b1fVar = (b1f) this.b;
+            if (j != 0) {
+                q0f q0fVar = (q0f) b1fVar.g();
+                q0fVar.b();
+                b1f.r((b1f) q0fVar.b, j);
+                b1fVar = (b1f) q0fVar.a();
+            }
+            J(vweVar2, b1fVar);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x002f  */
+    @Override // pb4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static long j(String str, pgc pgcVar) {
-        double d2;
-        double d3;
-        Matcher matcher = b.matcher(str);
-        char c2 = 4;
-        if (matcher.matches()) {
-            String group = matcher.group(1);
-            group.getClass();
-            double parseLong = Long.parseLong(group) * 3600;
-            matcher.group(2).getClass();
-            double parseLong2 = parseLong + (Long.parseLong(r13) * 60);
-            matcher.group(3).getClass();
-            double parseLong3 = parseLong2 + Long.parseLong(r13);
-            String group2 = matcher.group(4);
-            return (long) ((parseLong3 + (group2 != null ? Double.parseDouble(group2) : 0.0d) + (matcher.group(5) != null ? Long.parseLong(r13) / pgcVar.a : 0.0d) + (matcher.group(6) != null ? (Long.parseLong(r13) / pgcVar.b) / pgcVar.a : 0.0d)) * 1000000.0d);
+    public final void E(float f, int i) {
+        boolean z;
+        vdd vddVar = (vdd) this.c;
+        boolean z2 = true;
+        if ((vddVar.c() == 0.0f && vddVar.s == 2) || vddVar.s == 3) {
+            vddVar.s = (byte) 1;
+            z = true;
+        } else {
+            z = false;
         }
-        Matcher matcher2 = c.matcher(str);
-        if (!matcher2.matches()) {
-            throw new eob(o40.j("Malformed time expression: ", str));
+        if (f == 1.0f) {
+            int i2 = vddVar.x;
+            int i3 = vddVar.w;
+            if (i2 != i3) {
+                vddVar.x = i3;
+                if (z2) {
+                    ((Runnable) this.b).run();
+                }
+                vddVar.a();
+            }
         }
-        String group3 = matcher2.group(1);
-        group3.getClass();
-        double parseDouble = Double.parseDouble(group3);
-        String group4 = matcher2.group(2);
-        group4.getClass();
-        switch (group4.hashCode()) {
-            case ov7.m1 /* 102 */:
-                if (group4.equals("f")) {
-                    c2 = 0;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case ov7.o1 /* 104 */:
-                if (group4.equals("h")) {
-                    c2 = 1;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case ov7.t1 /* 109 */:
-                if (group4.equals("m")) {
-                    c2 = 2;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case ov7.A1 /* 116 */:
-                if (group4.equals("t")) {
-                    c2 = 3;
-                    break;
-                }
-                c2 = 65535;
-                break;
-            case 3494:
-                break;
+        z2 = z;
+        if (z2) {
+        }
+        vddVar.a();
+    }
+
+    public final void F(vwe vweVar, int i, long j, boolean z) {
+        try {
+            q0f q0fVar = (q0f) ((b1f) this.b).g();
+            q0fVar.b();
+            b1f.p((b1f) q0fVar.b, i);
+            this.b = (b1f) q0fVar.a();
+            jwe jweVar = (jwe) vweVar.g();
+            v2f v2fVar = (v2f) vweVar.o().g();
+            v2fVar.b();
+            v3f.n((v3f) v2fVar.b, z);
+            jweVar.b();
+            vwe.r((vwe) jweVar.b, (v3f) v2fVar.a());
+            vwe vweVar2 = (vwe) jweVar.a();
+            b1f b1fVar = (b1f) this.b;
+            if (j != 0) {
+                q0f q0fVar2 = (q0f) b1fVar.g();
+                q0fVar2.b();
+                b1f.r((b1f) q0fVar2.b, j);
+                b1fVar = (b1f) q0fVar2.a();
+            }
+            J(vweVar2, b1fVar);
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void G(lze lzeVar) {
+        try {
+            b4f t = j4f.t();
+            t.c((b1f) this.b);
+            t.b();
+            j4f.p((j4f) t.b, lzeVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void H(p5f p5fVar) {
+        try {
+            w41 w41Var = (w41) this.c;
+            b4f t = j4f.t();
+            t.c((b1f) this.b);
+            t.b();
+            j4f.r((j4f) t.b, p5fVar);
+            w41Var.r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void I(e6f e6fVar) {
+        if (e6fVar == null) {
+            return;
+        }
+        try {
+            b4f t = j4f.t();
+            t.c((b1f) this.b);
+            t.b();
+            j4f.s((j4f) t.b, e6fVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void J(vwe vweVar, b1f b1fVar) {
+        if (vweVar == null) {
+            return;
+        }
+        try {
+            b4f t = j4f.t();
+            t.c(b1fVar);
+            t.b();
+            j4f.n((j4f) t.b, vweVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    public final void K(vxe vxeVar, b1f b1fVar) {
+        try {
+            b4f t = j4f.t();
+            t.c(b1fVar);
+            t.b();
+            j4f.o((j4f) t.b, vxeVar);
+            ((w41) this.c).r((j4f) t.a());
+        } catch (Throwable th) {
+            owd.i("BillingLogger", "Unable to log.", th);
+        }
+    }
+
+    @Override // ar3
+    public final void a(String str, String str2) {
+        fyc fycVar = (fyc) this.c;
+        br3 br3Var = (br3) this.b;
+        if (br3Var != null && br3Var == fycVar.H) {
+            if (!str.isEmpty()) {
+                fycVar.y(br3Var, str);
+            }
+            bg4.b("VoiceLive: field: sent voice's last words in".concat(str2 != null ? " error=".concat(str2) : ""));
+            fycVar.i(false);
+            return;
+        }
+        if (!fycVar.N) {
+            if (br3Var == fycVar.f) {
+                fycVar.a(str, str2);
+                return;
+            }
+            return;
+        }
+        if (br3Var == fycVar.Y) {
+            fycVar.Y = null;
+            if (!str.isEmpty()) {
+                fycVar.y(br3Var, str);
+            }
+            fycVar.f();
+            bg4.b("VoiceLive: field: final words in (" + fycVar.P.size() + " words)");
+            fycVar.r();
+            return;
+        }
+        if (br3Var != fycVar.f) {
+            return;
+        }
+        bg4.b("VoiceLive: field: recogniser ended by itself error=" + str2);
+        if (!str.isEmpty()) {
+            fycVar.y(br3Var, str);
+        }
+        fycVar.f = null;
+        if (bef.a == fycVar) {
+            bef.a = null;
+        }
+        fycVar.d = null;
+        fycVar.e = null;
+        fycVar.f();
+        fycVar.r();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ri9
+    public final void accept(Object obj, Object obj2) {
+        Object[] objArr = 0;
+        switch (this.a) {
+            case 9:
+                pid pidVar = new pid((pe4) this.b, (TaskCompletionSource) obj2, objArr == true ? 1 : 0);
+                gid gidVar = (gid) ((fjd) obj).k();
+                fp fpVar = (fp) this.c;
+                Parcel c = gidVar.c();
+                uhd.c(c, pidVar);
+                uhd.b(c, fpVar);
+                gidVar.d(c, 1);
+                return;
+            case 12:
+                n(obj, obj2);
+                return;
             default:
-                c2 = 65535;
-                break;
-        }
-        switch (c2) {
-            case 0:
-                d2 = pgcVar.a;
-                parseDouble /= d2;
-                break;
-            case 1:
-                d3 = 3600.0d;
-                parseDouble *= d3;
-                break;
-            case 2:
-                d3 = 60.0d;
-                parseDouble *= d3;
-                break;
-            case 3:
-                d2 = pgcVar.c;
-                parseDouble /= d2;
-                break;
-            case 4:
-                d2 = 1000.0d;
-                parseDouble /= d2;
-                break;
-        }
-        return (long) (parseDouble * 1000000.0d);
-    }
-
-    public static l99 k(XmlPullParser xmlPullParser) {
-        String a = ief.a(xmlPullParser, "extent");
-        if (a == null) {
-            return null;
-        }
-        Matcher matcher = h.matcher(a);
-        if (!matcher.matches()) {
-            zpd.f("TtmlParser", "Ignoring non-pixel tts extent: ".concat(a));
-            return null;
-        }
-        try {
-            String group = matcher.group(1);
-            group.getClass();
-            int parseInt = Integer.parseInt(group);
-            String group2 = matcher.group(2);
-            group2.getClass();
-            return new l99(parseInt, Integer.parseInt(group2), (byte) 7);
-        } catch (NumberFormatException unused) {
-            zpd.f("TtmlParser", "Ignoring malformed tts extent: ".concat(a));
-            return null;
+                sud sudVar = (sud) this.b;
+                String str = (String) this.c;
+                bxf bxfVar = (bxf) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                j7f.j("Not connected to device", sudVar.G == 2);
+                qmd qmdVar = (qmd) bxfVar.k();
+                Parcel R = qmdVar.R();
+                R.writeString(str);
+                qmdVar.W(R, 5);
+                synchronized (sudVar.t) {
+                    if (sudVar.q != null) {
+                        taskCompletionSource.setException(z1e.a(new Status(2001, null, null, null)));
+                        return;
+                    } else {
+                        sudVar.q = taskCompletionSource;
+                        return;
+                    }
+                }
         }
     }
 
-    @Override // mob
-    public final cob i(int i, int i2, byte[] bArr) {
-        cob cobVar;
-        cob cobVar2 = null;
+    @Override // h7a
+    public final void b(s68 s68Var) {
+        rgc rgcVar = (rgc) this.c;
+        SparseArray sparseArray = rgcVar.h;
+        nf1 nf1Var = (nf1) this.b;
+        if (s68Var.A() != 0 || (s68Var.A() & 128) == 0) {
+            return;
+        }
+        s68Var.O(6);
+        int a = s68Var.a() / 4;
+        for (int i = 0; i < a; i++) {
+            s68Var.k(0, 4, nf1Var.b);
+            nf1Var.l(0);
+            int f = nf1Var.f(16);
+            nf1Var.n(3);
+            if (f == 0) {
+                nf1Var.n(13);
+            } else {
+                int f2 = nf1Var.f(13);
+                if (sparseArray.get(f2) == null) {
+                    sparseArray.put(f2, new i7a(new jcc(rgcVar, f2)));
+                    rgcVar.n++;
+                }
+            }
+        }
+        if (rgcVar.a != 2) {
+            sparseArray.remove(0);
+        }
+    }
+
+    @Override // ar3
+    public final void d(String[] strArr, float[] fArr, int i) {
+        br3 br3Var = (br3) this.b;
+        fyc fycVar = (fyc) this.c;
+        if (br3Var == fycVar.f) {
+            String[] g = zp3.g(strArr, fArr, i);
+            fycVar.M = g;
+            iyc iycVar = fycVar.h;
+            if (iycVar != null) {
+                iycVar.setDetected(g);
+            }
+            vxc vxcVar = fycVar.O;
+            if (vxcVar != null) {
+                vxcVar.setDetected(fycVar.M);
+            }
+        }
+    }
+
+    @Override // ar3
+    public final void e(float f) {
+        br3 br3Var = (br3) this.b;
+        fyc fycVar = (fyc) this.c;
+        if (br3Var == fycVar.f) {
+            fycVar.e(f);
+        }
+    }
+
+    @Override // qkd
+    public final void f(Bitmap bitmap) {
+        eza ezaVar = (eza) this.b;
+        ezaVar.b = bitmap;
+        skf skfVar = (skf) this.c;
+        skfVar.l = ezaVar;
+        skfVar.b();
+    }
+
+    @Override // zod
+    public final void g(String str, long j, int i, kod kodVar, long j2, long j3) {
+        ((sod) this.c).g = null;
+        zod zodVar = (zod) this.b;
+        if (zodVar != null) {
+            zodVar.g(str, j, i, kodVar, j2, j3);
+        }
+    }
+
+    @Override // ar3
+    public final void h(String str) {
+        ((fyc) this.c).q((br3) this.b, str, -1);
+    }
+
+    @Override // zod
+    public final void i(String str, long j, long j2, long j3) {
+        zod zodVar = (zod) this.b;
+        if (zodVar != null) {
+            zodVar.i(str, j, j2, j3);
+        }
+    }
+
+    @Override // tob
+    public final /* synthetic */ job j(int i, int i2, byte[] bArr) {
+        return ps9.c(this, bArr, i2);
+    }
+
+    @Override // ar3
+    public final void k(int i, String str) {
+        ((fyc) this.c).q((br3) this.b, str, i);
+    }
+
+    @Override // ar3
+    public final void l(String str) {
+        br3 br3Var = (br3) this.b;
+        fyc fycVar = (fyc) this.c;
+        if (br3Var == fycVar.f) {
+            fycVar.l(str);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:203:0x037e, code lost:
+    
+        r1.addAll(r12);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:223:0x0110, code lost:
+    
+        if (")".equals(mad.b(r11, r6)) == false) goto L58;
+     */
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v12 */
+    /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v16 */
+    /* JADX WARN: Type inference failed for: r0v27 */
+    /* JADX WARN: Type inference failed for: r0v28 */
+    /* JADX WARN: Type inference failed for: r0v29, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v30 */
+    /* JADX WARN: Type inference failed for: r0v47 */
+    /* JADX WARN: Type inference failed for: r14v11, types: [java.util.regex.Matcher] */
+    /* JADX WARN: Type inference failed for: r4v32, types: [java.util.regex.Matcher] */
+    /* JADX WARN: Type inference failed for: r9v0 */
+    /* JADX WARN: Type inference failed for: r9v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r9v3 */
+    @Override // tob
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void m(byte[] bArr, int i, int i2, sob sobVar, ew2 ew2Var) {
+        oad oadVar;
+        String str;
+        ?? r0;
+        String sb;
+        int i3;
+        char c;
+        qgc qgcVar = this;
+        s68 s68Var = (s68) qgcVar.b;
+        s68Var.L(i + i2, bArr);
+        s68Var.N(i);
+        ArrayList arrayList = new ArrayList();
         try {
-            XmlPullParser newPullParser = this.a.newPullParser();
-            HashMap hashMap = new HashMap();
-            HashMap hashMap2 = new HashMap();
-            HashMap hashMap3 = new HashMap();
-            hashMap2.put("", new rgc("", -3.4028235E38f, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, TLObject.FLAG_31, -3.4028235E38f, TLObject.FLAG_31));
-            newPullParser.setInput(new ByteArrayInputStream(bArr, i, i2), null);
-            ArrayDeque arrayDeque = new ArrayDeque();
-            int eventType = newPullParser.getEventType();
-            pgc pgcVar = r;
-            int i3 = 15;
-            int i4 = 0;
-            mo2 mo2Var = null;
-            l99 l99Var = null;
-            while (eventType != 1) {
-                ogc ogcVar = (ogc) arrayDeque.peek();
-                if (i4 == 0) {
-                    String name = newPullParser.getName();
-                    cobVar = cobVar2;
-                    if (eventType == 2) {
-                        try {
-                            if ("tt".equals(name)) {
-                                pgcVar = e(newPullParser);
-                                i3 = c(newPullParser);
-                                l99Var = k(newPullParser);
+            vad.d(s68Var);
+            while (!TextUtils.isEmpty(s68Var.n(StandardCharsets.UTF_8))) {
+            }
+            ArrayList arrayList2 = new ArrayList();
+            while (true) {
+                boolean z = false;
+                int i4 = -1;
+                int i5 = 0;
+                char c2 = 65535;
+                while (true) {
+                    ?? r9 = 1;
+                    if (c2 == 65535) {
+                        i5 = s68Var.b;
+                        String n = s68Var.n(StandardCharsets.UTF_8);
+                        c2 = n == null ? (char) 0 : "STYLE".equals(n) ? (char) 2 : n.startsWith("NOTE") ? (char) 1 : (char) 3;
+                    } else {
+                        s68Var.N(i5);
+                        if (c2 == 0) {
+                            o3f.b(new bn9(arrayList2), sobVar, ew2Var);
+                            return;
+                        }
+                        if (c2 == 1) {
+                            while (!TextUtils.isEmpty(s68Var.n(StandardCharsets.UTF_8))) {
                             }
-                            pgc pgcVar2 = pgcVar;
-                            int i5 = i3;
-                            l99 l99Var2 = l99Var;
-                            if (b(name)) {
-                                if ("head".equals(name)) {
-                                    f(newPullParser, hashMap, i5, l99Var2, hashMap2, hashMap3);
-                                } else {
-                                    try {
-                                        ogc g = g(newPullParser, ogcVar, hashMap2, pgcVar2);
-                                        arrayDeque.push(g);
-                                        if (ogcVar != null) {
-                                            ArrayList arrayList = ogcVar.m;
-                                            if (arrayList == null) {
-                                                arrayList = new ArrayList();
-                                                ogcVar.m = arrayList;
+                        } else {
+                            String str2 = null;
+                            if (c2 == 2) {
+                                if (!arrayList2.isEmpty()) {
+                                    gi6.j("A style block was found after the first cue.");
+                                    return;
+                                }
+                                s68Var.n(StandardCharsets.UTF_8);
+                                mad madVar = (mad) qgcVar.c;
+                                s68 s68Var2 = madVar.a;
+                                StringBuilder sb2 = madVar.b;
+                                sb2.setLength(0);
+                                int i6 = s68Var.b;
+                                while (!TextUtils.isEmpty(s68Var.n(StandardCharsets.UTF_8))) {
+                                }
+                                s68Var2.L(s68Var.b, s68Var.a);
+                                s68Var2.N(i6);
+                                ArrayList arrayList3 = new ArrayList();
+                                while (true) {
+                                    mad.c(s68Var2);
+                                    if (s68Var2.a() >= 5 && "::cue".equals(s68Var2.y(5, StandardCharsets.UTF_8))) {
+                                        int i7 = s68Var2.b;
+                                        String b = mad.b(s68Var2, sb2);
+                                        if (b != null) {
+                                            if ("{".equals(b)) {
+                                                s68Var2.N(i7);
+                                                str = "";
+                                            } else if ("(".equals(b)) {
+                                                int i8 = s68Var2.b;
+                                                int i9 = s68Var2.c;
+                                                boolean z2 = z ? 1 : 0;
+                                                while (i8 < i9 && z2 == 0) {
+                                                    int i10 = i8 + 1;
+                                                    z2 = ((char) s68Var2.a[i8]) == ')' ? r9 : z ? 1 : 0;
+                                                    i8 = i10;
+                                                }
+                                                str = s68Var2.y((i8 - 1) - s68Var2.b, StandardCharsets.UTF_8).trim();
+                                            } else {
+                                                str = str2;
                                             }
-                                            arrayList.add(g);
+                                            if (str == null && "{".equals(mad.b(s68Var2, sb2))) {
+                                                nad nadVar = new nad();
+                                                nadVar.a = "";
+                                                nadVar.b = "";
+                                                nadVar.c = Collections.EMPTY_SET;
+                                                nadVar.d = "";
+                                                nadVar.e = str2;
+                                                nadVar.g = z;
+                                                nadVar.i = z;
+                                                nadVar.j = i4;
+                                                nadVar.k = i4;
+                                                nadVar.l = i4;
+                                                nadVar.m = i4;
+                                                nadVar.n = i4;
+                                                nadVar.p = i4;
+                                                nadVar.q = z;
+                                                if (!str.isEmpty()) {
+                                                    int indexOf = str.indexOf(91);
+                                                    if (indexOf != i4) {
+                                                        ?? matcher = mad.c.matcher(str.substring(indexOf));
+                                                        if (matcher.matches()) {
+                                                            String group = matcher.group(r9);
+                                                            group.getClass();
+                                                            nadVar.d = group;
+                                                        }
+                                                        str = str.substring(z ? 1 : 0, indexOf);
+                                                    }
+                                                    String str3 = nmc.a;
+                                                    String[] split = str.split("\\.", i4);
+                                                    String str4 = split[z ? 1 : 0];
+                                                    int indexOf2 = str4.indexOf(35);
+                                                    if (indexOf2 != i4) {
+                                                        nadVar.b = str4.substring(z ? 1 : 0, indexOf2);
+                                                        nadVar.a = str4.substring(indexOf2 + 1);
+                                                    } else {
+                                                        nadVar.b = str4;
+                                                    }
+                                                    if (split.length > r9) {
+                                                        int length = split.length;
+                                                        k7f.f(length <= split.length ? r9 : z ? 1 : 0);
+                                                        nadVar.c = new HashSet(Arrays.asList((String[]) Arrays.copyOfRange(split, (int) r9, length)));
+                                                    }
+                                                }
+                                                boolean z3 = z ? 1 : 0;
+                                                String str5 = str2;
+                                                boolean z4 = r9;
+                                                while (z3 == 0) {
+                                                    int i11 = s68Var2.b;
+                                                    str5 = mad.b(s68Var2, sb2);
+                                                    boolean z5 = (str5 == null || "}".equals(str5)) ? z4 : z;
+                                                    if (z5 == 0) {
+                                                        s68Var2.N(i11);
+                                                        mad.c(s68Var2);
+                                                        String a = mad.a(s68Var2, sb2);
+                                                        if (!a.isEmpty() && ":".equals(mad.b(s68Var2, sb2))) {
+                                                            mad.c(s68Var2);
+                                                            StringBuilder sb3 = new StringBuilder();
+                                                            boolean z6 = false;
+                                                            while (true) {
+                                                                if (z6) {
+                                                                    sb = sb3.toString();
+                                                                } else {
+                                                                    int i12 = s68Var2.b;
+                                                                    String b2 = mad.b(s68Var2, sb2);
+                                                                    if (b2 == null) {
+                                                                        sb = null;
+                                                                    } else if ("}".equals(b2) || ";".equals(b2)) {
+                                                                        s68Var2.N(i12);
+                                                                        z6 = true;
+                                                                    } else {
+                                                                        sb3.append(b2);
+                                                                    }
+                                                                }
+                                                            }
+                                                            if (sb != null && !sb.isEmpty()) {
+                                                                int i13 = s68Var2.b;
+                                                                String b3 = mad.b(s68Var2, sb2);
+                                                                if (!";".equals(b3)) {
+                                                                    if ("}".equals(b3)) {
+                                                                        s68Var2.N(i13);
+                                                                    }
+                                                                }
+                                                                if ("color".equals(a)) {
+                                                                    i3 = 1;
+                                                                    nadVar.f = oo2.a(sb, true);
+                                                                    nadVar.g = true;
+                                                                } else {
+                                                                    i3 = 1;
+                                                                    if ("background-color".equals(a)) {
+                                                                        nadVar.h = oo2.a(sb, true);
+                                                                        nadVar.i = true;
+                                                                    } else {
+                                                                        if ("ruby-position".equals(a)) {
+                                                                            if ("over".equals(sb)) {
+                                                                                nadVar.p = 1;
+                                                                            } else if ("under".equals(sb)) {
+                                                                                nadVar.p = 2;
+                                                                            }
+                                                                        } else if ("text-combine-upright".equals(a)) {
+                                                                            nadVar.q = "all".equals(sb) || sb.startsWith("digits");
+                                                                        } else if ("text-decoration".equals(a)) {
+                                                                            if ("underline".equals(sb)) {
+                                                                                i3 = 1;
+                                                                                nadVar.k = 1;
+                                                                            }
+                                                                        } else if ("font-family".equals(a)) {
+                                                                            nadVar.e = p2e.c(sb);
+                                                                        } else if (!"font-weight".equals(a)) {
+                                                                            i3 = 1;
+                                                                            if ("font-style".equals(a)) {
+                                                                                if ("italic".equals(sb)) {
+                                                                                    nadVar.m = 1;
+                                                                                }
+                                                                            } else if ("font-size".equals(a)) {
+                                                                                ?? matcher2 = mad.d.matcher(p2e.c(sb));
+                                                                                if (matcher2.matches()) {
+                                                                                    String group2 = matcher2.group(2);
+                                                                                    group2.getClass();
+                                                                                    switch (group2.hashCode()) {
+                                                                                        case 37:
+                                                                                            if (group2.equals("%")) {
+                                                                                                c = 0;
+                                                                                                break;
+                                                                                            }
+                                                                                            break;
+                                                                                        case 3240:
+                                                                                            if (group2.equals("em")) {
+                                                                                                c = 1;
+                                                                                                break;
+                                                                                            }
+                                                                                            break;
+                                                                                        case 3592:
+                                                                                            if (group2.equals("px")) {
+                                                                                                c = 2;
+                                                                                                break;
+                                                                                            }
+                                                                                            break;
+                                                                                    }
+                                                                                    c = 65535;
+                                                                                    switch (c) {
+                                                                                        case 0:
+                                                                                            r0 = 1;
+                                                                                            nadVar.n = 3;
+                                                                                            break;
+                                                                                        case 1:
+                                                                                            r0 = 1;
+                                                                                            nadVar.n = 2;
+                                                                                            break;
+                                                                                        case 2:
+                                                                                            r0 = 1;
+                                                                                            nadVar.n = 1;
+                                                                                            break;
+                                                                                        default:
+                                                                                            prb.a();
+                                                                                            return;
+                                                                                    }
+                                                                                    String group3 = matcher2.group(r0);
+                                                                                    group3.getClass();
+                                                                                    nadVar.o = Float.parseFloat(group3);
+                                                                                } else {
+                                                                                    jqd.f("WebvttCssParser", "Invalid font-size: '" + sb + "'.");
+                                                                                }
+                                                                            }
+                                                                        } else if ("bold".equals(sb)) {
+                                                                            i3 = 1;
+                                                                            nadVar.l = 1;
+                                                                        }
+                                                                        z4 = r0;
+                                                                        z3 = z5;
+                                                                        z = false;
+                                                                    }
+                                                                }
+                                                                r0 = i3;
+                                                                z4 = r0;
+                                                                z3 = z5;
+                                                                z = false;
+                                                            }
+                                                            r0 = 1;
+                                                            z4 = r0;
+                                                            z3 = z5;
+                                                            z = false;
+                                                        }
+                                                    }
+                                                    r0 = z4;
+                                                    z4 = r0;
+                                                    z3 = z5;
+                                                    z = false;
+                                                }
+                                                boolean z7 = z4;
+                                                if ("}".equals(str5)) {
+                                                    arrayList3.add(nadVar);
+                                                }
+                                                r9 = z7;
+                                                z = false;
+                                                i4 = -1;
+                                                str2 = null;
+                                            }
                                         }
-                                    } catch (eob e2) {
-                                        zpd.g("TtmlParser", "Suppressing parser error", e2);
+                                    }
+                                    str = str2;
+                                    if (str == null) {
                                     }
                                 }
-                                l99Var = l99Var2;
-                                i3 = i5;
-                                pgcVar = pgcVar2;
-                            } else {
-                                zpd.e("TtmlParser", "Ignoring unsupported tag: " + newPullParser.getName());
+                            } else if (c2 == 3) {
+                                Pattern pattern = tad.a;
+                                Charset charset = StandardCharsets.UTF_8;
+                                String n2 = s68Var.n(charset);
+                                if (n2 == null) {
+                                    oadVar = null;
+                                } else {
+                                    Pattern pattern2 = tad.a;
+                                    Matcher matcher3 = pattern2.matcher(n2);
+                                    if (matcher3.matches()) {
+                                        oadVar = tad.d(null, matcher3, s68Var, arrayList);
+                                    } else {
+                                        oadVar = null;
+                                        String n3 = s68Var.n(charset);
+                                        if (n3 != null) {
+                                            Matcher matcher4 = pattern2.matcher(n3);
+                                            if (matcher4.matches()) {
+                                                oadVar = tad.d(n2.trim(), matcher4, s68Var, arrayList);
+                                            }
+                                        }
+                                    }
+                                }
+                                if (oadVar != null) {
+                                    arrayList2.add(oadVar);
+                                }
                             }
-                            i4++;
-                            l99Var = l99Var2;
-                            i3 = i5;
-                            pgcVar = pgcVar2;
-                        } catch (IOException e3) {
-                            e = e3;
-                            tu3.f("Unexpected error when reading input.", e);
-                            return cobVar;
-                        } catch (XmlPullParserException e4) {
-                            e = e4;
-                            tu3.f("Unable to decode source", e);
-                            return cobVar;
+                            qgcVar = this;
                         }
-                    } else if (eventType == 4) {
-                        ogcVar.getClass();
-                        ogc a = ogc.a(newPullParser.getText());
-                        ArrayList arrayList2 = ogcVar.m;
-                        if (arrayList2 == null) {
-                            arrayList2 = new ArrayList();
-                            ogcVar.m = arrayList2;
-                        }
-                        arrayList2.add(a);
-                    } else if (eventType == 3) {
-                        if (newPullParser.getName().equals("tt")) {
-                            ogc ogcVar2 = (ogc) arrayDeque.peek();
-                            ogcVar2.getClass();
-                            mo2Var = new mo2(ogcVar2, hashMap, hashMap2, hashMap3);
-                        }
-                        arrayDeque.pop();
-                    }
-                } else {
-                    cobVar = cobVar2;
-                    if (eventType == 2) {
-                        i4++;
-                    } else if (eventType == 3) {
-                        i4--;
                     }
                 }
-                newPullParser.next();
-                eventType = newPullParser.getEventType();
-                cobVar2 = cobVar;
             }
-            cobVar = cobVar2;
-            mo2Var.getClass();
-            return mo2Var;
-        } catch (IOException e5) {
-            e = e5;
-            cobVar = cobVar2;
-        } catch (XmlPullParserException e6) {
-            e = e6;
-            cobVar = cobVar2;
+        } catch (v68 e) {
+            throw new IllegalArgumentException(e);
         }
     }
 
-    @Override // mob
-    public final void l(byte[] bArr, int i, int i2, lob lobVar, ew2 ew2Var) {
-        e3f.b(i(i, i2, bArr), lobVar, ew2Var);
+    public final void o(eh9 eh9Var, o99 o99Var) {
+        pt ptVar = (pt) this.b;
+        vrc vrcVar = (vrc) ptVar.get(eh9Var);
+        if (vrcVar == null) {
+            vrcVar = vrc.a();
+            ptVar.put(eh9Var, vrcVar);
+        }
+        vrcVar.c = o99Var;
+        vrcVar.a |= 8;
     }
 
-    @Override // mob
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        boolean z;
+        ze1 ze1Var;
+        isd isdVar = (isd) this.b;
+        ze1 ze1Var2 = (ze1) this.c;
+        o27 o27Var = isdVar.b;
+        bl6 bl6Var = isd.i;
+        if (task.isSuccessful()) {
+            Bundle bundle = (Bundle) task.getResult();
+            boolean z2 = bundle != null && bundle.containsKey("com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED");
+            bl6Var.b("The module-to-client output switcher flag %s", true != z2 ? "not existed" : "existed");
+            if (z2) {
+                z = bundle.getBoolean("com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED");
+                Log.i(bl6Var.a, bl6Var.d("Set up output switcher flags: %b (from module), %b (from CastOptions)", Boolean.valueOf(z), Boolean.valueOf(ze1Var2.y)));
+                boolean z3 = !z && ze1Var2.y;
+                if (o27Var != null || (ze1Var = isdVar.c) == null) {
+                }
+                boolean z4 = ze1Var.w;
+                boolean z5 = ze1Var.s;
+                p27 p27Var = new p27();
+                if (Build.VERSION.SDK_INT >= 30) {
+                    p27Var.b = z3;
+                    p27Var.d = z4;
+                    p27Var.c = z5;
+                }
+                o27.i(new q27(p27Var));
+                Log.i(bl6Var.a, bl6Var.d("media transfer = %b, session transfer = %b, transfer to local = %b, in-app output switcher = %b", Boolean.valueOf(isdVar.f), Boolean.valueOf(z3), Boolean.valueOf(z4), Boolean.valueOf(z5)));
+                if (z4) {
+                    qtd qtdVar = isdVar.e;
+                    j7f.h(qtdVar);
+                    prd prdVar = new prd(qtdVar);
+                    o27.b();
+                    o27.c().f = prdVar;
+                    ykf.a(ahf.c0);
+                    return;
+                }
+                return;
+            }
+        }
+        z = true;
+        Log.i(bl6Var.a, bl6Var.d("Set up output switcher flags: %b (from module), %b (from CastOptions)", Boolean.valueOf(z), Boolean.valueOf(ze1Var2.y)));
+        if (z) {
+        }
+        if (o27Var != null) {
+        }
+    }
+
+    @Override // tob
     public final int p() {
         return 1;
     }
 
-    @Override // mob
+    public final void q(kc3 kc3Var) {
+        synchronized (kc3Var) {
+        }
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new eqc(this, kc3Var, (byte) 1));
+        }
+    }
+
+    public final boolean r() {
+        i1d i1dVar = (i1d) this.c;
+        return i1dVar.R0 > 0.0f || i1dVar.v0();
+    }
+
+    public final o99 s(eh9 eh9Var, int i) {
+        vrc vrcVar;
+        o99 o99Var;
+        pt ptVar = (pt) this.b;
+        int d = ptVar.d(eh9Var);
+        if (d >= 0 && (vrcVar = (vrc) ptVar.i(d)) != null) {
+            int i2 = vrcVar.a;
+            if ((i2 & i) != 0) {
+                int i3 = i2 & (~i);
+                vrcVar.a = i3;
+                if (i == 4) {
+                    o99Var = vrcVar.b;
+                } else if (i == 8) {
+                    o99Var = vrcVar.c;
+                } else {
+                    gi6.j("Must provide flag PRE or POST");
+                }
+                if ((i3 & 12) == 0) {
+                    ptVar.g(d);
+                    vrcVar.a = 0;
+                    vrcVar.b = null;
+                    vrcVar.c = null;
+                    vrc.d.q0(vrcVar);
+                }
+                return o99Var;
+            }
+        }
+        return null;
+    }
+
+    public final void t(eh9 eh9Var) {
+        vrc vrcVar = (vrc) ((pt) this.b).get(eh9Var);
+        if (vrcVar == null) {
+            return;
+        }
+        vrcVar.a &= -2;
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        sy9 sy9Var = (sy9) this.b;
+        Bundle bundle = (Bundle) this.c;
+        if (!task.isSuccessful()) {
+            return task;
+        }
+        Bundle bundle2 = (Bundle) task.getResult();
+        return (bundle2 == null || !bundle2.containsKey("google.messenger")) ? task : sy9Var.d(bundle).onSuccessTask(mr3.d, xld.a);
+    }
+
+    @Override // pb4
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
+        vdd vddVar = (vdd) this.c;
+        vddVar.c.a(f);
+        vddVar.d.a(f);
+        vddVar.b.a(f);
+        ((Runnable) this.b).run();
+    }
+
+    public final void v(eh9 eh9Var) {
+        pt ptVar = (pt) this.b;
+        to6 to6Var = (to6) this.c;
+        int m = to6Var.m() - 1;
+        while (true) {
+            if (m < 0) {
+                break;
+            }
+            if (eh9Var == to6Var.n(m)) {
+                Object[] objArr = to6Var.c;
+                Object obj = objArr[m];
+                Object obj2 = kqd.a;
+                if (obj != obj2) {
+                    objArr[m] = obj2;
+                    to6Var.a = true;
+                }
+            } else {
+                m--;
+            }
+        }
+        vrc vrcVar = (vrc) ptVar.get(eh9Var);
+        if (vrcVar != null) {
+            ptVar.remove(eh9Var);
+            vrcVar.a = 0;
+            vrcVar.b = null;
+            vrcVar.c = null;
+            vrc.d.q0(vrcVar);
+        }
+    }
+
+    public final void w(Object obj) {
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new ifb((Object) this, obj, SystemClock.elapsedRealtime(), (byte) 14));
+        }
+    }
+
+    public final void x(qqc qqcVar) {
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new hlc(this, qqcVar, (byte) 15));
+        }
+    }
+
+    public final int y(Context context, y55 y55Var) {
+        j7f.h(context);
+        j7f.h(y55Var);
+        int i = 0;
+        if (!y55Var.v()) {
+            return 0;
+        }
+        int i2 = y55Var.i();
+        int z = z(i2);
+        if (z != -1) {
+            return z;
+        }
+        SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+        synchronized (sparseIntArray) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= sparseIntArray.size()) {
+                    i = -1;
+                    break;
+                }
+                int keyAt = sparseIntArray.keyAt(i3);
+                if (keyAt > i2 && sparseIntArray.get(keyAt) == 0) {
+                    break;
+                }
+                i3++;
+            }
+            if (i == -1) {
+                i = ((e65) this.c).c(context, i2);
+            }
+            sparseIntArray.put(i2, i);
+        }
+        return i;
+    }
+
+    public final int z(int i) {
+        int i2;
+        SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+        synchronized (sparseIntArray) {
+            i2 = sparseIntArray.get(i, -1);
+        }
+        return i2;
+    }
+
+    @Override // tob
     public final void reset() {
+    }
+
+    public /* synthetic */ qgc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    @Override // h7a
+    public final void c(c3c c3cVar, db4 db4Var, tgc tgcVar) {
+    }
+
+    public /* synthetic */ qgc(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public qgc(Context context) {
+        this.a = (byte) 23;
+        this.c = new AtomicLong(-1L);
+        this.b = new pe4(context, pe4.o, new nub("mlkit:vision"), b65.c);
+    }
+
+    public qgc(Context context, b1f b1fVar) {
+        this.a = (byte) 15;
+        w41 w41Var = new w41((byte) 12);
+        try {
+            pfc.b(context);
+            w41Var.c = pfc.a().c(c71.e).a("PLAY_BILLING_LIBRARY", new n64("proto"), new rld());
+        } catch (Throwable unused) {
+            w41Var.b = true;
+        }
+        this.c = w41Var;
+        this.b = b1fVar;
+    }
+
+    public qgc(IBinder iBinder) {
+        this.a = (byte) 22;
+        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
+        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
+            this.b = new Messenger(iBinder);
+            this.c = null;
+        } else if (Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
+            this.c = new z2e(iBinder);
+            this.b = null;
+        } else {
+            Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
+            throw new RemoteException();
+        }
+    }
+
+    public qgc(zxd zxdVar) {
+        this.a = (byte) 20;
+        this.c = new f8f();
+        this.b = zxdVar;
+        yhf.M3();
+    }
+
+    public qgc(e65 e65Var) {
+        this.a = (byte) 8;
+        this.b = new SparseIntArray();
+        j7f.h(e65Var);
+        this.c = e65Var;
+    }
+
+    public /* synthetic */ qgc(byte b, boolean z) {
+        this.a = b;
+    }
+
+    public qgc(Handler handler, fqc fqcVar) {
+        this.a = (byte) 1;
+        if (fqcVar != null) {
+            handler.getClass();
+        } else {
+            handler = null;
+        }
+        this.b = handler;
+        this.c = fqcVar;
+    }
+
+    public qgc(fyc fycVar) {
+        this.a = (byte) 3;
+        this.c = fycVar;
+    }
+
+    public qgc(rgc rgcVar) {
+        this.a = (byte) 0;
+        this.c = rgcVar;
+        this.b = new nf1(4, new byte[4]);
     }
 }

@@ -1,11 +1,14 @@
 // default package
 
-import android.content.Context;
+import dalvik.system.DelegateLastClassLoader;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface rv3 {
-    int a(Context context, String str, boolean z);
+public abstract /* synthetic */ class rv3 {
+    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
+    }
 
-    int b(Context context, String str);
+    public static /* synthetic */ void b() {
+    }
 }

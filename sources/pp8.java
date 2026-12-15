@@ -1,97 +1,45 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pp8 extends View {
-    public final Drawable a;
-    public final on0 b;
-    public final byte c;
-    public qp8 d;
+public final class pp8 {
+    public final double a;
+    public final double b;
+    public final double c;
+    public boolean d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pp8(Context context, int i) {
-        super(context);
-        this.b = new on0(380L, this, f73.h);
-        this.c = i;
-        Drawable e = o40.e(context, R.drawable.outline_poll_attach_24);
-        this.a = e;
-        xyb.x(this, e, vxb.i7, null, PorterDuff.Mode.SRC_IN);
+    public pp8(double d, double d2, double d3, int i) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
+        this.d = true;
     }
 
-    public final void a(qp8 qp8Var, boolean z) {
-        qp8 qp8Var2;
-        qp8 qp8Var3;
-        this.b.a(qp8Var != null, z);
-        if (isAttachedToWindow() && (qp8Var3 = this.d) != null) {
-            qp8Var3.b();
-        }
-        this.d = qp8Var;
-        if (!isAttachedToWindow() || (qp8Var2 = this.d) == null) {
-            return;
-        }
-        qp8Var2.a(this);
+    public final float a(pp8 pp8Var) {
+        return (float) Math.sqrt(Math.pow(this.c - pp8Var.c, 2.0d) + Math.pow(this.b - pp8Var.b, 2.0d) + Math.pow(this.a - pp8Var.a, 2.0d));
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        qp8 qp8Var = this.d;
-        if (qp8Var != null) {
-            qp8Var.a(this);
-        }
+    public final pp8 b(pp8 pp8Var) {
+        return new pp8((this.a + pp8Var.a) * 0.5d, (this.b + pp8Var.b) * 0.5d, (this.c + pp8Var.c) * 0.5d);
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        qp8 qp8Var = this.d;
-        if (qp8Var != null) {
-            qp8Var.b();
+    public final boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
         }
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof pp8)) {
+            return false;
+        }
+        pp8 pp8Var = (pp8) obj;
+        return this.a == pp8Var.a && this.b == pp8Var.b && this.c == pp8Var.c;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        float f = this.b.e;
-        if (f < 1.0f) {
-            canvas.save();
-            float f2 = 1.0f - f;
-            canvas.scale(f2, f2, width, height);
-            this.a.draw(canvas);
-            canvas.restore();
-        }
-        if (f > 0.0f) {
-            float f3 = this.c;
-            int M = bm.M(f3);
-            int width2 = (getWidth() - M) / 2;
-            int height2 = (getHeight() - M) / 2;
-            canvas.save();
-            canvas.translate(width2, height2);
-            canvas.scale(f, f, bm.M(f3) / 2.0f, bm.M(f3) / 2.0f);
-            qp8 qp8Var = this.d;
-            if (qp8Var != null) {
-                qp8Var.c(canvas, bm.M(f3), bm.M(f3));
-            }
-            canvas.restore();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = bm.M(24.0f);
-        int i5 = (i - M) / 2;
-        int i6 = (i2 - M) / 2;
-        this.a.setBounds(i5, i6, i5 + M, M + i6);
+    public pp8(double d, double d2, double d3) {
+        this.a = d;
+        this.b = d2;
+        this.c = d3;
     }
 }

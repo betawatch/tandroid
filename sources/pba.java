@@ -1,25 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pba extends ReplacementSpan {
-    public final byte a;
+public final /* synthetic */ class pba implements xmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rba b;
+    public final /* synthetic */ boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pba(int i) {
-        this.a = i;
+    public /* synthetic */ pba(rba rbaVar, boolean z, byte b) {
+        this.a = b;
+        this.b = rbaVar;
+        this.c = z;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.a);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    @Override // xmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = this.c;
+        rba rbaVar = this.b;
+        switch (b) {
+            case 0:
+                List list = (List) obj;
+                ArrayList arrayList = rbaVar.X1;
+                if (z) {
+                    rbaVar.Y1.addAll(list);
+                }
+                if (rbaVar.i2 == 1) {
+                    arrayList.clear();
+                    arrayList.addAll(list);
+                    rbaVar.d1(true, true);
+                    rbaVar.Z0(true);
+                    break;
+                }
+                break;
+            default:
+                rbaVar.U0(z, (Pair) obj);
+                break;
+        }
     }
 }

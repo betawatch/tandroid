@@ -1,80 +1,87 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class dba extends FrameLayout {
-    public final int a;
-    public final ad0 b;
-    public final mf0 c;
-    public final TextView d;
-    public ViewPropertyAnimator e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dba implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ c8 b;
+    public final /* synthetic */ c8 c;
+    public final /* synthetic */ c8 d;
+    public final /* synthetic */ c8 e;
+    public final /* synthetic */ c8 f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ c8 n;
+    public final /* synthetic */ c8 r;
+    public final /* synthetic */ Object s;
 
-    public dba(Activity activity, int i) {
-        super(activity);
-        this.a = i;
-        this.b = new ad0((rxb) null);
-        mf0 mf0Var = new mf0(activity);
-        this.c = mf0Var;
-        mf0Var.setRoundRadius(bm.M(15.0f));
-        addView(mf0Var, x2f.d(30, 30.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setTextSize(1, 14.0f);
-        textView.setTextColor(-1);
-        textView.setTypeface(bm.o());
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, x2f.d(-1, -2.0f, 51, 53.0f, 11.33f, 12.0f, 0.0f));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 12.0f);
-        textView2.setTextColor(vxb.p1(0.85f, -1));
-        addView(textView2, x2f.d(-1, -2.0f, 51, 53.0f, 29.33f, 12.0f, 0.0f));
-        textView2.setText(bm.I2(fi6.M0(2131748525, null), false, bm.M(2.6666667f), bm.M(0.33f), 1.0f, R.drawable.msg_mini_forumarrow));
-        set(null);
+    public /* synthetic */ dba(c8 c8Var, u6b u6bVar, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.b = c8Var;
+        this.s = u6bVar;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 
-    public final void a(boolean z, boolean z2) {
-        ViewPropertyAnimator viewPropertyAnimator = this.e;
-        if (viewPropertyAnimator != null) {
-            viewPropertyAnimator.cancel();
-            this.e = null;
-        }
-        if (!z2) {
-            setVisibility(z ? 0 : 8);
-            setAlpha(z ? 1.0f : 0.0f);
-        } else {
-            setVisibility(0);
-            ViewPropertyAnimator duration = animate().alpha(z ? 1.0f : 0.0f).setInterpolator(f73.h).withEndAction(new ec8((byte) 11, (Object) this, z)).setDuration(320L);
-            this.e = duration;
-            duration.start();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        c8 c8Var = this.r;
+        c8 c8Var2 = this.n;
+        boolean z = this.h;
+        c8 c8Var3 = this.f;
+        c8 c8Var4 = this.e;
+        c8 c8Var5 = this.d;
+        c8 c8Var6 = this.c;
+        Object obj = this.s;
+        c8 c8Var7 = this.b;
+        switch (b) {
+            case 0:
+                u6b u6bVar = ((eba) obj).c.P1;
+                c8Var7.k(hi6.M0(u6bVar.e ? 2131750146 : 2131750147, null), u6bVar.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                c8Var6.setChecked(TLObject.hasFlag(u6bVar.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(u6bVar.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(u6bVar.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(u6bVar.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(u6bVar.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(u6bVar.g, 512));
+                    break;
+                }
+                break;
+            default:
+                u6b u6bVar2 = (u6b) obj;
+                if (c8Var7 != null) {
+                    c8Var7.k(hi6.M0(u6bVar2.e ? 2131750146 : 2131750147, null), u6bVar2.e ? R.drawable.menu_sort_value : R.drawable.menu_sort_date, null);
+                }
+                c8Var6.setChecked(TLObject.hasFlag(u6bVar2.g, 1));
+                c8Var5.setChecked(TLObject.hasFlag(u6bVar2.g, 2));
+                c8Var4.setChecked(TLObject.hasFlag(u6bVar2.g, 4));
+                c8Var3.setChecked(TLObject.hasFlag(u6bVar2.g, 8));
+                if (z) {
+                    c8Var2.setChecked(TLObject.hasFlag(u6bVar2.g, 256));
+                    c8Var.setChecked(TLObject.hasFlag(u6bVar2.g, 512));
+                    break;
+                }
+                break;
         }
     }
 
-    public void set(TLRPC.InputPeer inputPeer) {
-        int i = this.a;
-        long e = inputPeer == null ? wkc.h(i).e() : ri3.m(inputPeer);
-        TextView textView = this.d;
-        mf0 mf0Var = this.c;
-        ad0 ad0Var = this.b;
-        if (e >= 0) {
-            TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(e));
-            ad0Var.q(X1);
-            mf0Var.g(X1, ad0Var);
-            textView.setText(klc.r(X1));
-            return;
-        }
-        TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-e));
-        ad0Var.p(M0);
-        mf0Var.g(M0, ad0Var);
-        textView.setText(M0 == null ? "" : M0.title);
+    public /* synthetic */ dba(eba ebaVar, c8 c8Var, c8 c8Var2, c8 c8Var3, c8 c8Var4, c8 c8Var5, boolean z, c8 c8Var6, c8 c8Var7) {
+        this.s = ebaVar;
+        this.b = c8Var;
+        this.c = c8Var2;
+        this.d = c8Var3;
+        this.e = c8Var4;
+        this.f = c8Var5;
+        this.h = z;
+        this.n = c8Var6;
+        this.r = c8Var7;
     }
 }

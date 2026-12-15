@@ -3,9 +3,9 @@
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.l;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ny1 implements te9, bk {
+public final class ny1 implements we9, bk {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public /* synthetic */ ny1(ChatActivityEnterView chatActivityEnterView) {
@@ -16,9 +16,9 @@ public final class ny1 implements te9, bk {
     public final void H(int i, int i2, boolean z) {
         ChatActivityEnterView chatActivityEnterView = this.a;
         chatActivityEnterView.E1(z, i, i2, 0L, true);
-        yc7 yc7Var = chatActivityEnterView.M0;
-        if (yc7Var != null) {
-            yc7Var.g();
+        bd7 bd7Var = chatActivityEnterView.M0;
+        if (bd7Var != null) {
+            bd7Var.g();
             chatActivityEnterView.M0 = null;
         }
     }
@@ -33,10 +33,10 @@ public final class ny1 implements te9, bk {
         if (z) {
             return;
         }
-        fyc fycVar = chatActivityEnterView.S1;
-        if (fycVar != null) {
-            ue9 ue9Var = chatActivityEnterView.i1;
-            fycVar.c(Math.round(Math.max(1.0f, (ue9Var.w - ue9Var.s) * ue9Var.r)));
+        oyc oycVar = chatActivityEnterView.S1;
+        if (oycVar != null) {
+            xe9 xe9Var = chatActivityEnterView.i1;
+            oycVar.c(Math.round(Math.max(1.0f, (xe9Var.w - xe9Var.s) * xe9Var.r)));
         }
         bm.r(vcVar);
         bm.g3(vcVar, 300L);

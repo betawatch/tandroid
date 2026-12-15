@@ -1,22 +1,16 @@
 // default package
 
+import android.media.MediaDescription;
 import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ry6 extends IOException {
-    public final ia3 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
+public abstract class ry6 {
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
+    }
 
-    public ry6(ia3 ia3Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = ia3Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

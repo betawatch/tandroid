@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class nc1 {
     public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
@@ -21,7 +21,7 @@ public final class nc1 {
     public final ArrayList b = new ArrayList();
     public int c;
     public boolean d;
-    public final tv9 e;
+    public final wv9 e;
     public final View f;
     public final Paint g;
     public Runnable h;
@@ -50,9 +50,9 @@ public final class nc1 {
         Paint paint3 = new Paint(1);
         paint3.setFilterBitmap(true);
         paint3.setColor(-1);
-        tv9 tv9Var = new tv9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{vxb.v0(null, vxb.c6, false) & 436207615}), null, new mc1(this, paint3));
-        this.e = tv9Var;
-        tv9Var.setCallback(view);
+        wv9 wv9Var = new wv9(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{cyb.v0(null, cyb.c6, false) & 436207615}), null, new mc1(this, paint3));
+        this.e = wv9Var;
+        wv9Var.setCallback(view);
     }
 
     public final void a(RectF rectF) {
@@ -72,16 +72,16 @@ public final class nc1 {
         int action = motionEvent.getAction();
         View view = this.f;
         p1 p1Var = this.k;
-        tv9 tv9Var = this.e;
+        wv9 wv9Var = this.e;
         if (action == 0) {
             for (int i = 0; i < this.c; i++) {
                 float f = x;
                 float f2 = y;
                 if (((RectF) this.b.get(i)).contains(f, f2)) {
                     this.d = true;
-                    if (tv9Var != null) {
-                        tv9Var.setHotspot(f, f2);
-                        tv9Var.setState(p);
+                    if (wv9Var != null) {
+                        wv9Var.setHotspot(f, f2);
+                        wv9Var.setState(p);
                     }
                     bm.r(p1Var);
                     if (this.l) {
@@ -97,15 +97,15 @@ public final class nc1 {
                     runnable.run();
                 }
                 view.playSoundEffect(0);
-                if (tv9Var != null) {
-                    tv9Var.setState(StateSet.NOTHING);
+                if (wv9Var != null) {
+                    wv9Var.setState(StateSet.NOTHING);
                 }
                 this.d = false;
                 view.invalidate();
             }
             bm.r(p1Var);
-        } else if (motionEvent.getAction() == 2 && this.d && tv9Var != null) {
-            tv9Var.setHotspot(x, y);
+        } else if (motionEvent.getAction() == 2 && this.d && wv9Var != null) {
+            wv9Var.setHotspot(x, y);
         }
         return this.d;
     }
@@ -113,13 +113,13 @@ public final class nc1 {
     public final void c(Canvas canvas, Paint paint) {
         int i = this.c;
         CornerPathEffect cornerPathEffect = this.m;
-        tv9 tv9Var = this.e;
+        wv9 wv9Var = this.e;
         int i2 = 0;
         ArrayList arrayList = this.b;
         if (i <= 1) {
             if (i == 1) {
-                if (tv9Var != null) {
-                    tv9Var.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
+                if (wv9Var != null) {
+                    wv9Var.setBounds((int) ((RectF) arrayList.get(0)).left, (int) ((RectF) arrayList.get(0)).top, (int) ((RectF) arrayList.get(0)).right, (int) ((RectF) arrayList.get(0)).bottom);
                 }
                 if (!this.n) {
                     paint.setPathEffect(cornerPathEffect);
@@ -175,8 +175,8 @@ public final class nc1 {
                     i6 = (int) ((RectF) arrayList.get(i2)).top;
                 }
                 this.a.addRect((RectF) arrayList.get(i2), Path.Direction.CCW);
-                if (tv9Var != null) {
-                    tv9Var.setBounds(i5, i6, i4, i3);
+                if (wv9Var != null) {
+                    wv9Var.setBounds(i5, i6, i4, i3);
                 }
                 i2 = i8;
             }

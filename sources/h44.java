@@ -1,27 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class h44 extends pjc {
-    public h44(Context context, int i, jmc jmcVar, omc omcVar, rxb rxbVar) {
-        super(context, i, -1, false, jmcVar, omcVar, null, rxbVar, -1, 0);
-        this.z2 = true;
-        setOverScrollMode(2);
+public final class h44 {
+    public final TLRPC.StickerSetCovered a;
+    public final TLRPC.TL_messages_stickerSet b;
+    public final TLRPC.StickerSet c;
+    public final ArrayList d;
+    public final TLRPC.Document e;
+
+    public h44(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
+        TLRPC.Document document = null;
+        this.a = null;
+        this.b = tL_messages_stickerSet;
+        this.c = tL_messages_stickerSet.set;
+        this.d = arrayList;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            document = (TLRPC.Document) arrayList.get(0);
+        }
+        this.e = document;
     }
 
-    public final void S1(View view) {
-        if (view != null) {
-            float M = bm.M(92.0f);
-            float width = getWidth() - M;
-            float x = view.getX();
-            float width2 = view.getWidth() + x;
-            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
-            if (i != 0) {
-                bm.K(this, new ml7((Object) this, (Object) view, i, (byte) 28));
-            }
-        }
+    public h44(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
+        this.a = stickerSetCovered;
+        this.b = null;
+        this.c = stickerSetCovered.set;
+        this.d = arrayList;
+        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
     }
 }

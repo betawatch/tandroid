@@ -1,28 +1,37 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gib implements View.OnClickListener {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gib implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lib b;
+    public final /* synthetic */ mib b;
 
-    public /* synthetic */ gib(lib libVar, byte b) {
+    public /* synthetic */ gib(mib mibVar, byte b) {
         this.a = b;
-        this.b = libVar;
+        this.b = mibVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        lib libVar = this.b;
+        mib mibVar = this.b;
         switch (b) {
             case 0:
-                libVar.U0();
+                mibVar.b();
+                break;
+            case 1:
+                bm.f3(new gib(mibVar, (byte) 0));
+                break;
+            case 2:
+                mibVar.dismiss();
                 break;
             default:
-                libVar.X0();
+                hp9 hp9Var = mibVar.I;
+                if (hp9Var != null) {
+                    hp9Var.a(null);
+                    mibVar.I = null;
+                }
+                mibVar.dismiss();
                 break;
         }
     }

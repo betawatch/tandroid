@@ -5,9 +5,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yq1 implements rf9 {
+public final class yq1 implements uf9 {
     public final /* synthetic */ gw1 a;
 
     public yq1(gw1 gw1Var) {
@@ -16,7 +16,7 @@ public final class yq1 implements rf9 {
 
     /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
     /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
-    @Override // rf9
+    @Override // uf9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -34,14 +34,14 @@ public final class yq1 implements rf9 {
                 gw1Var.R4 = true;
                 if (view instanceof lm1) {
                     lm1 lm1Var = (lm1) view;
-                    xa7 messageObject = lm1Var.getMessageObject();
+                    ab7 messageObject = lm1Var.getMessageObject();
                     if (messageObject != null) {
                         if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && lm1Var.getMessageObject().D != 21 && !lm1Var.getMessageObject().Z4() && lm1Var.getMessageObject().D != 30) {
                             z2 = false;
                             aVar = ((e) gw1Var).actionBar;
                             if (!aVar.C() || (gw1Var.Y7() && !z2)) {
                                 view2 = view;
-                                gw1Var.Oa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).D2(f) : false);
+                                gw1Var.Oa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).E2(f) : false);
                                 z3 = true;
                             } else {
                                 z3 = gw1Var.X5(view, false, true, f, f2, true, true, false);
@@ -63,7 +63,7 @@ public final class yq1 implements rf9 {
                 if (aVar.C()) {
                 }
                 view2 = view;
-                gw1Var.Oa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).D2(f) : false);
+                gw1Var.Oa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).E2(f) : false);
                 z3 = true;
                 if (view2 instanceof yd2) {
                 }
@@ -73,11 +73,11 @@ public final class yq1 implements rf9 {
         return false;
     }
 
-    @Override // rf9
+    @Override // uf9
     public final void e() {
     }
 
-    @Override // rf9
+    @Override // uf9
     public final void h(float f) {
     }
 }

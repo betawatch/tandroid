@@ -1,57 +1,6 @@
 // default package
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hnb extends AsyncTask {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ ne1 b;
-    public final /* synthetic */ pd3 c;
-    public final /* synthetic */ fv8 d;
-
-    public hnb(fv8 fv8Var, String str, ne1 ne1Var, pd3 pd3Var) {
-        this.d = fv8Var;
-        this.a = str;
-        this.b = ne1Var;
-        this.c = pd3Var;
-    }
-
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        fv8 fv8Var = this.d;
-        try {
-            ym9 c = knb.c(iaf.a(this.b), new vk9(this.a, (byte) 0));
-            Object obj = fv8Var.b;
-            return new inb(c, null);
-        } catch (lnb e) {
-            Object obj2 = fv8Var.b;
-            return new inb(null, e);
-        }
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        inb inbVar = (inb) obj;
-        Object obj2 = this.d.b;
-        ym9 ym9Var = inbVar.a;
-        pd3 pd3Var = this.c;
-        if (ym9Var != null) {
-            p pVar = (p) pd3Var.b;
-            if (pVar.R0) {
-                return;
-            }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) ym9Var.c, (String) ym9Var.b);
-            bm.f3(new e38(pd3Var, (byte) 11));
-            return;
-        }
-        lnb lnbVar = inbVar.b;
-        if (lnbVar != null) {
-            pd3Var.I(lnbVar);
-        } else {
-            pd3Var.I(new RuntimeException("Somehow got neither a token response or an error response"));
-        }
-    }
+public abstract class hnb extends gnb {
 }

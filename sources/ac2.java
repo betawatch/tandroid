@@ -21,9 +21,9 @@ import java.util.HashSet;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ac2 extends FrameLayout implements oxb {
+public final class ac2 extends FrameLayout implements vxb {
     public float E;
     public boolean F;
     public float G;
@@ -38,12 +38,12 @@ public final class ac2 extends FrameLayout implements oxb {
     public int P;
     public float Q;
     public boolean R;
-    public kdd a;
+    public tdd a;
     public final wb b;
     public final FrameLayout c;
     public final kd d;
     public boolean e;
-    public qp3 f;
+    public sp3 f;
     public q11 h;
     public q11 n;
     public rm0 r;
@@ -58,14 +58,14 @@ public final class ac2 extends FrameLayout implements oxb {
         this.w = new Path();
         this.K = new Rect();
         this.L = new RectF();
-        this.P = ov7.d4;
+        this.P = rv7.d4;
         this.Q = 1.0f;
         FrameLayout frameLayout = new FrameLayout(context);
         this.c = frameLayout;
-        addView(frameLayout, x2f.e(-1, -2, 80));
+        addView(frameLayout, h3f.e(-1, -2, 80));
         kd kdVar = new kd((byte) 13, context, (Object) this);
         this.d = kdVar;
-        addView(kdVar, x2f.e(-1, -2, 80));
+        addView(kdVar, h3f.e(-1, -2, 80));
         this.b = new wb((byte) 8, context, this);
     }
 
@@ -101,17 +101,17 @@ public final class ac2 extends FrameLayout implements oxb {
     }
 
     public final void c() {
-        edd eddVar = ((mdd) this.a).r;
-        int i = eddVar != null ? eddVar.a.f(2).d : 0;
-        float c = ((mdd) this.a).c();
+        ndd nddVar = ((vdd) this.a).r;
+        int i = nddVar != null ? nddVar.a.f(2).d : 0;
+        float c = ((vdd) this.a).c();
         kd kdVar = this.d;
         int childCount = kdVar.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             KeyEvent.Callback childAt = kdVar.getChildAt(i2);
-            if (childAt instanceof mv5) {
-                mv5 mv5Var = (mv5) childAt;
-                mv5Var.a(i);
-                mv5Var.b(c);
+            if (childAt instanceof ov5) {
+                ov5 ov5Var = (ov5) childAt;
+                ov5Var.a(i);
+                ov5Var.b(c);
             }
         }
     }
@@ -119,10 +119,10 @@ public final class ac2 extends FrameLayout implements oxb {
     public final void d() {
         int i;
         WindowInsets rootWindowInsets;
-        this.y = ((mdd) this.a).d();
-        this.E = ((mdd) this.a).c();
+        this.y = ((vdd) this.a).d();
+        this.E = ((vdd) this.a).c();
         int i2 = 0;
-        this.F = ((mdd) this.a).s != 1;
+        this.F = ((vdd) this.a).s != 1;
         kd kdVar = this.d;
         boolean z = kdVar.getVisibility() == 0;
         boolean z2 = this.F;
@@ -131,7 +131,7 @@ public final class ac2 extends FrameLayout implements oxb {
         }
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) kdVar.getLayoutParams();
         int i3 = layoutParams.height;
-        int i4 = ((mdd) this.a).x;
+        int i4 = ((vdd) this.a).x;
         if (i3 != i4) {
             layoutParams.height = i4;
             requestLayout();
@@ -181,7 +181,7 @@ public final class ac2 extends FrameLayout implements oxb {
         int i2;
         int f10;
         float c;
-        this.s.setBounds(0, getMeasuredHeight() - ((int) this.E), getMeasuredWidth(), a37.e(58.0f, getMeasuredHeight() - ((int) this.E), getMeasuredHeight()));
+        this.s.setBounds(0, getMeasuredHeight() - ((int) this.E), getMeasuredWidth(), d37.e(58.0f, getMeasuredHeight() - ((int) this.E), getMeasuredHeight()));
         int measuredHeight = getMeasuredHeight() - this.x;
         int round = Math.round(this.G);
         int measuredWidth = getMeasuredWidth() - Math.round(this.H);
@@ -194,82 +194,82 @@ public final class ac2 extends FrameLayout implements oxb {
         if (this.e) {
             this.r.draw(canvas);
         }
-        qp3 qp3Var = this.f;
-        if (qp3Var == null || !this.e) {
+        sp3 sp3Var = this.f;
+        if (sp3Var == null || !this.e) {
             f = 0.45f;
             f2 = 0.3f;
             f3 = 1000.0f;
             f4 = 22.0f;
         } else {
             Rect rect2 = this.r.T.m;
-            xp3 xp3Var = qp3Var.b;
-            rxb rxbVar = xp3Var.n;
-            RectF rectF = xp3Var.y;
-            int[] iArr3 = xp3Var.E;
-            RectF rectF2 = xp3Var.a0;
+            zp3 zp3Var = sp3Var.b;
+            yxb yxbVar = zp3Var.n;
+            RectF rectF = zp3Var.y;
+            int[] iArr3 = zp3Var.E;
+            RectF rectF2 = zp3Var.a0;
             f = 0.45f;
-            bq3 bq3Var = xp3Var.x;
+            dq3 dq3Var = zp3Var.x;
             f2 = 0.3f;
-            d dVar = xp3Var.f;
+            d dVar = zp3Var.f;
             f3 = 1000.0f;
-            mq3 mq3Var = xp3Var.w;
+            oq3 oq3Var = zp3Var.w;
             f4 = 22.0f;
-            if (mq3Var != null && (mq3Var.T || mq3Var.W.c > 0.0f || mq3Var.y0 || mq3Var.C0.c > 0.0f)) {
-                mq3Var.invalidate();
+            if (oq3Var != null && (oq3Var.T || oq3Var.W.c > 0.0f || oq3Var.y0 || oq3Var.C0.c > 0.0f)) {
+                oq3Var.invalidate();
             }
-            if (xp3Var.Z != null) {
-                boolean z = xp3Var.r == 4;
-                nq3 nq3Var = xp3Var.a;
-                boolean z2 = nq3Var != null && nq3Var.d;
-                boolean z3 = SystemClock.uptimeMillis() < xp3Var.X;
+            if (zp3Var.Z != null) {
+                boolean z = zp3Var.r == 4;
+                pq3 pq3Var = zp3Var.a;
+                boolean z2 = pq3Var != null && pq3Var.d;
+                boolean z3 = SystemClock.uptimeMillis() < zp3Var.X;
                 long uptimeMillis = SystemClock.uptimeMillis();
                 boolean z4 = z;
-                long j = xp3Var.b;
-                if (j <= 0 || uptimeMillis < j || xp3Var.Y || z4) {
-                    d = xp3Var.Z.d(xp3Var.Y || z4 || z3 || z2 || j > 0);
+                long j = zp3Var.b;
+                if (j <= 0 || uptimeMillis < j || zp3Var.Y || z4) {
+                    d = zp3Var.Z.d(zp3Var.Y || z4 || z3 || z2 || j > 0);
                 } else {
                     float min = Math.min(1.0f, (uptimeMillis - j) / 580.0f);
                     if (min >= 1.0f) {
-                        xp3Var.b = 0L;
-                        xp3Var.Z.e(true, 0.0f);
+                        zp3Var.b = 0L;
+                        zp3Var.Z.e(true, 0.0f);
                         d = 0.0f;
                     } else {
-                        xp3Var.Z.e(true, 1.0f);
-                        d = 1.0f - xp3.J0.getInterpolation(min);
+                        zp3Var.Z.e(true, 1.0f);
+                        d = 1.0f - zp3.J0.getInterpolation(min);
                     }
                 }
                 if (d <= 0.0f) {
-                    xp3Var.d = false;
-                    xp3Var.I(0.0f, 0.0f);
+                    zp3Var.d = false;
+                    zp3Var.I(0.0f, 0.0f);
                     dVar.c(0.0f, 0);
                 } else {
                     long uptimeMillis2 = SystemClock.uptimeMillis();
-                    float min2 = xp3Var.S == 0 ? 0.016f : Math.min(0.05f, (uptimeMillis2 - r11) / 1000.0f);
-                    xp3Var.S = uptimeMillis2;
-                    float f11 = z4 ? 0.55f : xp3Var.Q;
-                    float f12 = xp3Var.R;
-                    float z5 = go4.z(1.0f, (float) Math.exp((-min2) / (f11 > f12 ? 0.12f : 0.4f)), f11 - f12, f12);
-                    xp3Var.R = z5;
-                    if (xp3Var.Y && !z4) {
-                        float f13 = xp3Var.Q;
-                        if (f13 > 0.3f && f13 > (z5 * 1.5f) + 0.08f && uptimeMillis2 - xp3Var.T > 1000) {
-                            xp3Var.T = uptimeMillis2;
-                            xp3Var.U = (float) (((Math.random() * 3.141592653589793d) * 2.0d) - 3.141592653589793d);
+                    float min2 = zp3Var.S == 0 ? 0.016f : Math.min(0.05f, (uptimeMillis2 - r11) / 1000.0f);
+                    zp3Var.S = uptimeMillis2;
+                    float f11 = z4 ? 0.55f : zp3Var.Q;
+                    float f12 = zp3Var.R;
+                    float z5 = io4.z(1.0f, (float) Math.exp((-min2) / (f11 > f12 ? 0.12f : 0.4f)), f11 - f12, f12);
+                    zp3Var.R = z5;
+                    if (zp3Var.Y && !z4) {
+                        float f13 = zp3Var.Q;
+                        if (f13 > 0.3f && f13 > (z5 * 1.5f) + 0.08f && uptimeMillis2 - zp3Var.T > 1000) {
+                            zp3Var.T = uptimeMillis2;
+                            zp3Var.U = (float) (((Math.random() * 3.141592653589793d) * 2.0d) - 3.141592653589793d);
                         }
                     }
-                    float f14 = (uptimeMillis2 - xp3Var.T) / 1200.0f;
+                    float f14 = (uptimeMillis2 - zp3Var.T) / 1200.0f;
                     float interpolation = (f14 < 0.0f || f14 >= 1.0f || z4) ? -1.0f : f73.g.getInterpolation(f14);
-                    float f15 = xp3Var.U;
-                    bq3Var.C = interpolation;
-                    int[] iArr4 = bq3Var.B;
-                    bq3Var.D = f15;
-                    xp3Var.c = (f14 < 0.0f || f14 >= 1.0f) ? 0.0f : (float) Math.sin(f14 * 3.141592653589793d);
+                    float f15 = zp3Var.U;
+                    dq3Var.C = interpolation;
+                    int[] iArr4 = dq3Var.B;
+                    dq3Var.D = f15;
+                    zp3Var.c = (f14 < 0.0f || f14 >= 1.0f) ? 0.0f : (float) Math.sin(f14 * 3.141592653589793d);
                     rectF2.set(rect2);
                     if (z4) {
-                        er3 er3Var = xp3Var.F;
-                        float uptimeMillis3 = (SystemClock.uptimeMillis() - xp3Var.W) / 1000.0f;
-                        Matrix matrix = er3Var.l;
-                        if (er3Var.k == null) {
+                        gr3 gr3Var = zp3Var.F;
+                        float uptimeMillis3 = (SystemClock.uptimeMillis() - zp3Var.W) / 1000.0f;
+                        Matrix matrix = gr3Var.l;
+                        if (gr3Var.k == null) {
                             f5 = 0.7f;
                             iArr = iArr3;
                         } else {
@@ -279,60 +279,60 @@ public final class ac2 extends FrameLayout implements oxb {
                             matrix.reset();
                             matrix.setRotate(sin);
                             matrix.postTranslate(bm.M(46.0f) * uptimeMillis3, bm.M(10.0f) * ((float) Math.sin(uptimeMillis3 * 0.7f)));
-                            er3Var.k.setLocalMatrix(matrix);
+                            gr3Var.k.setLocalMatrix(matrix);
                         }
                         iArr2 = iArr4;
                     } else {
                         iArr = iArr3;
                         f5 = 0.7f;
                         if (z2) {
-                            float g = xp3Var.a.g();
-                            xp3Var.d = true;
+                            float g = zp3Var.a.g();
+                            zp3Var.d = true;
                             iArr2 = iArr4;
                             f6 = g;
                         } else {
                             iArr2 = iArr4;
-                            if (xp3Var.d) {
+                            if (zp3Var.d) {
                                 f6 = 1.0f;
                             }
                         }
-                        float e = d * xp3Var.e.e(false, !xp3Var.Y ? 1.0f : (z4 || z2 || xp3Var.d) ? 0.85f : f5);
+                        float e = d * zp3Var.e.e(false, !zp3Var.Y ? 1.0f : (z4 || z2 || zp3Var.d) ? 0.85f : f5);
                         int[] iArr5 = iArr;
-                        xp3Var.x.b(Math.min(bm.M(22.0f), rectF2.height() / 2.0f), e, f6, xp3Var.R, canvas, rectF2);
-                        xp3Var.I(e, xp3Var.c);
+                        zp3Var.x.b(Math.min(bm.M(22.0f), rectF2.height() / 2.0f), e, f6, zp3Var.R, canvas, rectF2);
+                        zp3Var.I(e, zp3Var.c);
                         by1Var = dVar.a.R0;
-                        if (by1Var == null && by1Var.getVisibility() == 0 && by1Var.getAlpha() > 0.01f && xp3Var.p(rectF)) {
+                        if (by1Var == null && by1Var.getVisibility() == 0 && by1Var.getAlpha() > 0.01f && zp3Var.p(rectF)) {
                             by1Var.getLocationInWindow(iArr5);
-                            int a = bq3Var.a((by1Var.getWidth() / 2.0f) + iArr5[0], (by1Var.getHeight() / 2.0f) + iArr5[1], rectF);
-                            if (bq3.c(vxb.u0(vxb.X5, rxbVar))) {
+                            int a = dq3Var.a((by1Var.getWidth() / 2.0f) + iArr5[0], (by1Var.getHeight() / 2.0f) + iArr5[1], rectF);
+                            if (dq3.c(cyb.u0(cyb.X5, yxbVar))) {
                                 f10 = hp2.f(0.4f, a, -1);
                                 c = 1.0f;
                             } else {
                                 f10 = hp2.f(0.5f, a, iArr2[4]);
-                                c = cq3.c(11);
+                                c = eq3.c(11);
                             }
                             dVar.c(e * c, f10);
                         } else {
                             dVar.c(0.0f, 0);
                         }
-                        Matrix matrix2 = xp3Var.A0;
+                        Matrix matrix2 = zp3Var.A0;
                         az1Var = dVar.a.F0;
                         if (az1Var != null) {
-                            if (xp3Var.r == 1) {
-                                boolean c2 = bq3.c(vxb.u0(vxb.X5, rxbVar));
-                                if (xp3Var.x0 == null || xp3Var.y0 != c2 || xp3Var.z0 != bq3.V) {
-                                    xp3Var.y0 = c2;
-                                    xp3Var.z0 = bq3.V;
-                                    int i4 = vxb.Ge;
-                                    int u0 = vxb.u0(i4, rxbVar);
+                            if (zp3Var.r == 1) {
+                                boolean c2 = dq3.c(cyb.u0(cyb.X5, yxbVar));
+                                if (zp3Var.x0 == null || zp3Var.y0 != c2 || zp3Var.z0 != dq3.V) {
+                                    zp3Var.y0 = c2;
+                                    zp3Var.z0 = dq3.V;
+                                    int i4 = cyb.Ge;
+                                    int u0 = cyb.u0(i4, yxbVar);
                                     if (c2) {
-                                        u0 = bq3.d(u0);
+                                        u0 = dq3.d(u0);
                                     }
                                     int i5 = u0 | (-16777216);
                                     if (c2) {
-                                        f7 = bq3.e(-7359233);
-                                        i2 = bq3.e(-7411982);
-                                        f8 = bq3.e(-4940545);
+                                        f7 = dq3.e(-7359233);
+                                        i2 = dq3.e(-7411982);
+                                        f8 = dq3.e(-4940545);
                                         f9 = 0.92f;
                                         i = -16777216;
                                     } else {
@@ -344,9 +344,9 @@ public final class ac2 extends FrameLayout implements oxb {
                                         i2 = f16;
                                     }
                                     if (c2) {
-                                        xp3Var.x0 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{hp2.f(f9, i5, f7), hp2.f(f9, i5, i2), hp2.f(f9, i5, f8), hp2.f(f9, i5, f7)}, (float[]) null, Shader.TileMode.MIRROR);
+                                        zp3Var.x0 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, new int[]{hp2.f(f9, i5, f7), hp2.f(f9, i5, i2), hp2.f(f9, i5, f8), hp2.f(f9, i5, f7)}, (float[]) null, Shader.TileMode.MIRROR);
                                     } else {
-                                        int u02 = vxb.u0(i4, rxbVar);
+                                        int u02 = cyb.u0(i4, yxbVar);
                                         int alpha = Color.alpha(u02);
                                         int[] iArr6 = new int[4];
                                         iArr6[0] = f7;
@@ -356,36 +356,36 @@ public final class ac2 extends FrameLayout implements oxb {
                                         for (int i6 = 0; i6 < 4; i6++) {
                                             iArr6[i6] = hp2.o(hp2.f(0.12f, u02 | i, iArr6[i6]), alpha);
                                         }
-                                        xp3Var.x0 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, iArr6, (float[]) null, Shader.TileMode.MIRROR);
+                                        zp3Var.x0 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, iArr6, (float[]) null, Shader.TileMode.MIRROR);
                                     }
                                 }
                                 float M = bm.M(160.0f);
                                 matrix2.setScale(M, 1.0f);
                                 matrix2.postTranslate(((SystemClock.uptimeMillis() % 6000) / 6000.0f) * 2.0f * M, 0.0f);
-                                xp3Var.x0.setLocalMatrix(matrix2);
-                                az1Var.m1 = xp3Var.x0;
+                                zp3Var.x0.setLocalMatrix(matrix2);
+                                az1Var.m1 = zp3Var.x0;
                                 az1Var.invalidate();
                             } else if (az1Var.m1 != null) {
                                 az1Var.m1 = null;
                                 az1Var.invalidate();
                             }
                         }
-                        xp3Var.b0.postInvalidateOnAnimation();
+                        zp3Var.b0.postInvalidateOnAnimation();
                     }
                     f6 = -1.0f;
-                    float e2 = d * xp3Var.e.e(false, !xp3Var.Y ? 1.0f : (z4 || z2 || xp3Var.d) ? 0.85f : f5);
+                    float e2 = d * zp3Var.e.e(false, !zp3Var.Y ? 1.0f : (z4 || z2 || zp3Var.d) ? 0.85f : f5);
                     int[] iArr52 = iArr;
-                    xp3Var.x.b(Math.min(bm.M(22.0f), rectF2.height() / 2.0f), e2, f6, xp3Var.R, canvas, rectF2);
-                    xp3Var.I(e2, xp3Var.c);
+                    zp3Var.x.b(Math.min(bm.M(22.0f), rectF2.height() / 2.0f), e2, f6, zp3Var.R, canvas, rectF2);
+                    zp3Var.I(e2, zp3Var.c);
                     by1Var = dVar.a.R0;
                     if (by1Var == null) {
                     }
                     dVar.c(0.0f, 0);
-                    Matrix matrix22 = xp3Var.A0;
+                    Matrix matrix22 = zp3Var.A0;
                     az1Var = dVar.a.F0;
                     if (az1Var != null) {
                     }
-                    xp3Var.b0.postInvalidateOnAnimation();
+                    zp3Var.b0.postInvalidateOnAnimation();
                 }
             }
         }
@@ -400,12 +400,12 @@ public final class ac2 extends FrameLayout implements oxb {
                 long uptimeMillis4 = SystemClock.uptimeMillis();
                 if (recordCircle.e0 > 0.003f && uptimeMillis4 - recordCircle.f0 <= 100) {
                     float f17 = recordCircle.n.t;
-                    dyc dycVar = chatActivityEnterView.M6;
+                    myc mycVar = chatActivityEnterView.M6;
                     float max = Math.max(0.0f, Math.min(1.0f, f17));
-                    float min3 = Math.min(0.1f, Math.max(0.0f, (uptimeMillis4 - dycVar.d) / f3));
-                    dycVar.d = uptimeMillis4;
-                    float f18 = dycVar.c;
-                    dycVar.c = go4.z(1.0f, (float) Math.exp((-min3) / (max > f18 ? 0.04f : 0.18f)), max - f18, f18);
+                    float min3 = Math.min(0.1f, Math.max(0.0f, (uptimeMillis4 - mycVar.d) / f3));
+                    mycVar.d = uptimeMillis4;
+                    float f18 = mycVar.c;
+                    mycVar.c = io4.z(1.0f, (float) Math.exp((-min3) / (max > f18 ? 0.04f : 0.18f)), max - f18, f18);
                     rectF3.set(rect3);
                     chatActivityEnterView.M6.a(canvas, rectF3, Math.min(bm.M(f4), rectF3.height() / 2.0f), recordCircle.e0, uptimeMillis4, chatActivityEnterView.k5);
                     ac2Var.postInvalidateOnAnimation();
@@ -418,14 +418,14 @@ public final class ac2 extends FrameLayout implements oxb {
             ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) q11Var2.b;
             ac2 ac2Var2 = (ac2) q11Var2.c;
             RectF rectF4 = chatActivityEnterView2.L6;
-            nq3 nq3Var2 = chatActivityEnterView2.y6;
-            if (nq3Var2 != null && nq3Var2.d && chatActivityEnterView2.K6 != null && bq3.c(chatActivityEnterView2.I0(vxb.X5))) {
-                float g2 = nq3Var2.g();
+            pq3 pq3Var2 = chatActivityEnterView2.y6;
+            if (pq3Var2 != null && pq3Var2.d && chatActivityEnterView2.K6 != null && dq3.c(chatActivityEnterView2.I0(cyb.X5))) {
+                float g2 = pq3Var2.g();
                 if (g2 >= 0.0f) {
                     float min4 = Math.min(1.0f, (1.0f - g2) / f2) * Math.min(1.0f, g2 / 0.15f);
-                    bq3 bq3Var2 = chatActivityEnterView2.K6;
-                    if (!bq3Var2.h) {
-                        bq3Var2.h = true;
+                    dq3 dq3Var2 = chatActivityEnterView2.K6;
+                    if (!dq3Var2.h) {
+                        dq3Var2.h = true;
                     }
                     if (min4 > 0.001f) {
                         rectF4.set(rect4);
@@ -580,11 +580,11 @@ public final class ac2 extends FrameLayout implements oxb {
         rm0Var2.o();
     }
 
-    public void setWindowInsetsProvider(kdd kddVar) {
-        this.a = kddVar;
+    public void setWindowInsetsProvider(tdd tddVar) {
+        this.a = tddVar;
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         rm0 rm0Var = this.r;
         if (rm0Var != null) {
@@ -597,7 +597,7 @@ public final class ac2 extends FrameLayout implements oxb {
         invalidate();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ap4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uxb b;
+public final class ap4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final so f;
 
-    public /* synthetic */ ap4(uxb uxbVar, byte b) {
-        this.a = b;
-        this.b = uxbVar;
+    public ap4(String str, float f, float f2, so soVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = soVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uxb uxbVar = this.b;
-        switch (b) {
-            case 0:
-                ov7.e().k(ov7.y4, uxbVar, Boolean.TRUE, null, -1);
-                break;
-            default:
-                uxbVar.r();
-                break;
-        }
+    public ap4(String str) {
+        this.a = str;
+    }
+
+    public ap4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

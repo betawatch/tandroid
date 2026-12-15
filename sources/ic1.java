@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ic1 implements gw4 {
+public final /* synthetic */ class ic1 implements iw4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ ic1(gq7 gq7Var, fq7 fq7Var) {
+    public /* synthetic */ ic1(jq7 jq7Var, iq7 iq7Var) {
         this.a = (byte) 1;
-        this.b = gq7Var;
+        this.b = jq7Var;
     }
 
-    @Override // gw4
+    @Override // iw4
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         Object obj4 = this.b;
         switch (b) {
             case 0:
                 ((a2) obj4).invoke((Throwable) obj);
                 break;
             case 1:
-                gq7 gq7Var = (gq7) obj4;
-                gq7.h.set(gq7Var, null);
-                gq7Var.f(null);
+                jq7 jq7Var = (jq7) obj4;
+                jq7.h.set(jq7Var, null);
+                jq7Var.f(null);
                 break;
             default:
-                ((fda) obj4).b();
+                ((ida) obj4).b();
                 break;
         }
-        return fjcVar;
+        return mjcVar;
     }
 
     public /* synthetic */ ic1(Object obj, byte b) {

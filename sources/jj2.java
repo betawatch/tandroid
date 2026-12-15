@@ -16,9 +16,9 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListener {
+public final class jj2 implements e93, g55, re2, my9, cb4, db4, OnFailureListener {
     public final /* synthetic */ byte a;
     public long b;
     public Object c;
@@ -53,12 +53,12 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
     @Override // e93
     public final long A0(long j, long j2) {
         ck2 ck2Var = (ck2) this.c;
-        return gmc.f(ck2Var.e, j + this.b, true);
+        return nmc.f(ck2Var.e, j + this.b, true);
     }
 
-    @Override // bb4
+    @Override // db4
     public final void C() {
-        ((bb4) this.c).C();
+        ((db4) this.c).C();
     }
 
     @Override // e93
@@ -77,8 +77,8 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
     }
 
     @Override // e93
-    public final mb9 V(long j) {
-        return new mb9(((ck2) this.c).c[(int) j], r6.b[r7], null);
+    public final pb9 V(long j) {
+        return new pb9(((ck2) this.c).c[(int) j], r6.b[r7], null);
     }
 
     @Override // e93
@@ -97,7 +97,7 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         }
     }
 
-    @Override // ab4
+    @Override // cb4
     public final void b(int i, int i2, byte[] bArr) {
         ((yd3) this.c).f(bArr, i, i2, false);
     }
@@ -107,22 +107,22 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         return ((ck2) this.c).e[(int) j] - this.b;
     }
 
-    @Override // ab4
+    @Override // cb4
     public final boolean d(byte[] bArr, int i, int i2, boolean z) {
         return ((yd3) this.c).d(bArr, 0, i2, z);
     }
 
-    @Override // e55
+    @Override // g55
     public final long e() {
         return this.b;
     }
 
-    @Override // ab4
+    @Override // cb4
     public final boolean f(byte[] bArr, int i, int i2, boolean z) {
         return ((yd3) this.c).f(bArr, i, i2, z);
     }
 
-    @Override // ab4
+    @Override // cb4
     public final long g() {
         return ((yd3) this.c).g() - this.b;
     }
@@ -132,22 +132,22 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         return ((ck2) this.c).a;
     }
 
-    @Override // ab4
+    @Override // cb4
     public final long getLength() {
         return ((yd3) this.c).c - this.b;
     }
 
-    @Override // ab4
+    @Override // cb4
     public final long getPosition() {
         return ((yd3) this.c).d - this.b;
     }
 
-    @Override // ab4
+    @Override // cb4
     public final void h(int i) {
         ((yd3) this.c).a(i, false);
     }
 
-    @Override // ab4
+    @Override // cb4
     public final void i() {
         ((yd3) this.c).f = 0;
     }
@@ -161,11 +161,11 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
     public final void j() {
         Bundle bundle = new Bundle();
         bundle.putLong("dialog_id", this.b);
-        y9c y9cVar = new y9c(bundle);
-        y9cVar.d = new ArrayList();
+        fac facVar = new fac(bundle);
+        facVar.d = new ArrayList();
         ProfileActivity profileActivity = (ProfileActivity) this.c;
-        y9cVar.e = profileActivity.n5;
-        profileActivity.presentFragment(y9cVar);
+        facVar.e = profileActivity.n5;
+        profileActivity.presentFragment(facVar);
     }
 
     @Override // re2
@@ -185,28 +185,28 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         long j = this.b;
         if (j != 0) {
-            Bundle k = a37.k(j, "dialog_id");
+            Bundle k = d37.k(j, "dialog_id");
             k.putLong("topic_id", profileActivity.g1);
-            profileActivity.presentFragment(new b49(k, profileActivity.A0));
+            profileActivity.presentFragment(new e49(k, profileActivity.A0));
         }
     }
 
-    @Override // e55
+    @Override // g55
     public final void m(int i, int i2, float f, float f2, Matrix matrix) {
         matrix.set((Matrix) this.c);
     }
 
-    @Override // bb4
-    public final wbc m0(int i, int i2) {
-        return ((bb4) this.c).m0(i, i2);
+    @Override // db4
+    public final dcc m0(int i, int i2) {
+        return ((db4) this.c).m0(i, i2);
     }
 
-    @Override // jy9
+    @Override // my9
     public final void n(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        ((ww9) this.c).q(true, byteBuffer, bufferInfo, -this.b);
+        ((zw9) this.c).q(true, byteBuffer, bufferInfo, -this.b);
     }
 
-    @Override // ab4
+    @Override // cb4
     public final void o(int i) {
         ((yd3) this.c).l(i, false);
     }
@@ -217,19 +217,19 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
             case 10:
                 int statusCode = exc instanceof bp ? ((bp) exc).getStatusCode() : 13;
                 long j = this.b;
-                Iterator it = ((ri9) ((ym9) this.c).d).c.d.iterator();
+                Iterator it = ((ui9) ((bn9) this.c).d).c.d.iterator();
                 while (it.hasNext()) {
-                    ((epd) it.next()).b(j, statusCode, null);
+                    ((opd) it.next()).b(j, statusCode, null);
                 }
                 break;
             case 11:
-                ((gdf) this.c).b.set(this.b);
+                ((qdf) this.c).b.set(this.b);
                 break;
             case 12:
-                ((gdf) this.c).b.set(this.b);
+                ((qdf) this.c).b.set(this.b);
                 break;
             default:
-                ((AtomicLong) ((bza) this.c).c).set(this.b);
+                ((AtomicLong) ((qgc) this.c).c).set(this.b);
                 break;
         }
     }
@@ -239,21 +239,21 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         int i;
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         i = ((e) profileActivity).currentAccount;
-        SharedPreferences sharedPreferences = ij7.s1(i).Z3;
+        SharedPreferences sharedPreferences = lj7.s1(i).Z3;
         StringBuilder sb = new StringBuilder("sound_enabled_");
         long j = this.b;
-        sb.append(mx7.p(j, profileActivity.g1, false));
+        sb.append(px7.p(j, profileActivity.g1, false));
         boolean z = sharedPreferences.getBoolean(sb.toString(), true);
         boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + mx7.p(j, profileActivity.g1, false), z2).apply();
+        sharedPreferences.edit().putBoolean("sound_enabled_" + px7.p(j, profileActivity.g1, false), z2).apply();
         if (m41.a(profileActivity)) {
             m41.S(z ? 1 : 0, profileActivity.A0, profileActivity).j();
         }
     }
 
-    @Override // jy9
+    @Override // my9
     public final void q(MediaFormat mediaFormat) {
-        ((ww9) this.c).n(mediaFormat, true);
+        ((zw9) this.c).n(mediaFormat, true);
     }
 
     public final int r(int i) {
@@ -273,7 +273,7 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         return ((yd3) this.c).read(bArr, i, i2);
     }
 
-    @Override // ab4
+    @Override // cb4
     public final void readFully(byte[] bArr, int i, int i2) {
         ((yd3) this.c).d(bArr, i, i2, false);
     }
@@ -318,12 +318,12 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         }
     }
 
-    public final void u(qq7 qq7Var) {
+    public final void u(tq7 tq7Var) {
         this.b++;
-        Thread thread = new Thread(qq7Var);
+        Thread thread = new Thread(tq7Var);
         thread.setDaemon(true);
         thread.setName("NanoHttpd Request Processor (#" + this.b + ")");
-        ((List) this.c).add(qq7Var);
+        ((List) this.c).add(tq7Var);
         thread.start();
     }
 
@@ -356,9 +356,9 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
         }
     }
 
-    @Override // bb4
-    public final void w0(u7a u7aVar) {
-        ((bb4) this.c).w0(new y9b(this, u7aVar, u7aVar));
+    @Override // db4
+    public final void w0(x7a x7aVar) {
+        ((db4) this.c).w0(new bab(this, x7aVar, x7aVar));
     }
 
     public final boolean x(int i) {
@@ -409,7 +409,7 @@ public final class jj2 implements e93, e55, re2, jy9, ab4, bb4, OnFailureListene
     public jj2(yd3 yd3Var, long j) {
         this.a = (byte) 8;
         this.c = yd3Var;
-        a7f.f(yd3Var.d >= j);
+        k7f.f(yd3Var.d >= j);
         this.b = j;
     }
 

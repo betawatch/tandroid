@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ope implements cz7 {
-    public static final ope a = new ope();
-
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
-    }
-
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class ope {
+    public static xme a(int i) {
+        if (i == 0) {
+            return xme.b;
         }
-        throw null;
+        if (i == 1) {
+            return xme.c;
+        }
+        if (i == 2) {
+            return xme.d;
+        }
+        if (i == 3) {
+            return xme.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return xme.f;
     }
 }

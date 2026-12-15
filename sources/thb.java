@@ -1,47 +1,44 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class thb implements uhb, a6d {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class thb extends fic {
+    public static final /* synthetic */ int c = 0;
+    public it2 b;
 
-    public /* synthetic */ thb(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    static {
+        fic.h(new thb());
     }
 
-    @Override // a6d
-    public final InputStream a() {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 3:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-            case 4:
-                if (file.exists()) {
-                    break;
-                }
-                break;
-        }
-        return new FileInputStream(file);
+    @Override // fic
+    public final void a(dg9 dg9Var, View view, gic gicVar) {
+        ((tsa) view).l(gicVar != null && gicVar.h, false);
     }
 
-    @Override // uhb
-    public final Bitmap g(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        tsa tsaVar = (tsa) view;
+        tsaVar.k(gicVar.w, (ab7) gicVar.H, false);
+        tsaVar.i(gicVar.e, false);
+        tsaVar.l(gicVar.h, false);
+    }
+
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        if (this.b == null) {
+            this.b = new it2(context, yxbVar);
         }
-        return BitmapFactory.decodeFile(file.getPath(), options);
+        tsa tsaVar = new tsa(context, this.b, i);
+        tsaVar.x0 = true;
+        tsaVar.e0 = true;
+        return tsaVar;
+    }
+
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.r == gicVar2.r && gicVar.e == gicVar2.e && gicVar.C == gicVar2.C;
     }
 }

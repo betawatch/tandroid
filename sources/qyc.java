@@ -1,39 +1,48 @@
 // default package
 
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.List;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class qyc {
-    public static final su5 a = new su5(new int[]{0, 2, 1}, 3);
-    public static final su5 b = new su5(new int[]{0, 2, 1, 3, 4}, 5);
-    public static final su5 c = new su5(new int[]{0, 2, 1, 5, 3, 4}, 6);
-    public static final su5 d = su5.c(2, 1, 6, 5, 3, 4);
-    public static final su5 e = su5.c(2, 1, 7, 5, 6, 3, 4);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qyc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ syc b;
 
-    public static hm7 a(List list) {
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            String str = (String) list.get(i);
-            String str2 = gmc.a;
-            String[] split = str.split("=", 2);
-            if (split.length != 2) {
-                zpd.f("VorbisUtil", "Failed to parse Vorbis comment: ".concat(str));
-            } else if (split[0].equals("METADATA_BLOCK_PICTURE")) {
-                try {
-                    arrayList.add(hm8.d(new p68(Base64.decode(split[1], 0))));
-                } catch (RuntimeException e2) {
-                    zpd.g("VorbisUtil", "Failed to parse vorbis picture", e2);
+    public /* synthetic */ qyc(syc sycVar, byte b) {
+        this.a = b;
+        this.b = sycVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        byte b2 = 2;
+        syc sycVar = this.b;
+        switch (b) {
+            case 0:
+                sycVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sycVar.k.invalidate();
+                if (sycVar.n > 1.0f && sycVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(bm.M(12.0f), 0);
+                    sycVar.r = ofInt;
+                    ofInt.addUpdateListener(new qyc(sycVar, b2));
+                    sycVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    sycVar.r.start();
+                    break;
                 }
-            } else {
-                arrayList.add(new nyc(split[0], split[1]));
-            }
+                break;
+            case 1:
+                sycVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                sycVar.k.invalidate();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (sycVar.i <= sycVar.o / 2) {
+                    intValue = -intValue;
+                }
+                sycVar.p = intValue;
+                sycVar.k.invalidate();
+                break;
         }
-        if (arrayList.isEmpty()) {
-            return null;
-        }
-        return new hm7(arrayList);
     }
 }

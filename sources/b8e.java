@@ -1,31 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class b8e extends c4 {
-    public static final Parcelable.Creator<b8e> CREATOR = new y4e((byte) 11);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
+public final class b8e implements fz7 {
+    public static final b8e a = new b8e();
 
-    public b8e(int i, boolean z, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        c9f.s(parcel, r);
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

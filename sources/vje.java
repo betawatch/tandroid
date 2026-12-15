@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vje implements cz7 {
+public final class vje implements fz7 {
     public static final vje a = new vje();
-    public static final pe4 b = new pe4("maxMs", o40.o(c4c.q(szd.class, new kyd(1))));
-    public static final pe4 c = new pe4("minMs", o40.o(c4c.q(szd.class, new kyd(2))));
-    public static final pe4 d = new pe4("avgMs", o40.o(c4c.q(szd.class, new kyd(3))));
-    public static final pe4 e = new pe4("firstQuartileMs", o40.o(c4c.q(szd.class, new kyd(4))));
-    public static final pe4 f = new pe4("medianMs", o40.o(c4c.q(szd.class, new kyd(5))));
-    public static final pe4 g = new pe4("thirdQuartileMs", o40.o(c4c.q(szd.class, new kyd(6))));
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        z4f z4fVar = (z4f) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, z4fVar.a);
-        dz7Var.a(c, z4fVar.b);
-        dz7Var.a(d, z4fVar.c);
-        dz7Var.a(e, z4fVar.d);
-        dz7Var.a(f, z4fVar.e);
-        dz7Var.a(g, z4fVar.f);
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

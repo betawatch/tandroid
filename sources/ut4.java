@@ -1,114 +1,85 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ut4 implements LayoutInflater.Factory2 {
-    public final fu4 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ut4 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public RadialGradient g;
+    public final int i;
+    public int j;
+    public int k;
+    public int l;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
+    public final int m = cyb.Gh;
+    public final int n = cyb.Hh;
+    public final int o = cyb.Ih;
+    public final int p = cyb.Jh;
+    public final int q = cyb.Rh;
+    public final int r = cyb.Sh;
+    public final int s = cyb.Th;
 
-    public ut4(fu4 fu4Var) {
-        this.a = fu4Var;
+    public ut4(int i) {
+        this.i = i;
+        a();
     }
 
-    @Override // android.view.LayoutInflater.Factory2
-    public final View onCreateView(View view, String str, Context context, AttributeSet attributeSet) {
-        boolean z;
-        su4 g;
-        boolean equals = ft4.class.getName().equals(str);
-        fu4 fu4Var = this.a;
-        if (equals) {
-            return new ft4(context, attributeSet, fu4Var);
+    public final void a() {
+        int i = this.i;
+        if (i == 0) {
+            int v0 = cyb.v0(null, this.m, false);
+            this.j = v0;
+            int v02 = cyb.v0(null, this.n, false);
+            this.k = v02;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v0, v02}, (float[]) null, Shader.TileMode.CLAMP);
+            return;
         }
-        if ("fragment".equals(str)) {
-            String attributeValue = attributeSet.getAttributeValue(null, "class");
-            TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, ta9.a);
-            if (attributeValue == null) {
-                attributeValue = obtainStyledAttributes.getString(0);
-            }
-            int resourceId = obtainStyledAttributes.getResourceId(1, -1);
-            String string = obtainStyledAttributes.getString(2);
-            obtainStyledAttributes.recycle();
-            if (attributeValue != null) {
-                try {
-                    z = bt4.class.isAssignableFrom(zt4.b(context.getClassLoader(), attributeValue));
-                } catch (ClassNotFoundException unused) {
-                    z = false;
-                }
-                if (z) {
-                    int id = view != null ? view.getId() : 0;
-                    if (id == -1 && resourceId == -1 && string == null) {
-                        throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Must specify unique android:id, android:tag, or have a parent with an id for " + attributeValue);
-                    }
-                    bt4 C = resourceId != -1 ? fu4Var.C(resourceId) : null;
-                    if (C == null && string != null) {
-                        C = fu4Var.D(string);
-                    }
-                    if (C == null && id != -1) {
-                        C = fu4Var.C(id);
-                    }
-                    if (C == null) {
-                        zt4 H = fu4Var.H();
-                        context.getClassLoader();
-                        C = H.a(attributeValue);
-                        C.E = true;
-                        C.O = resourceId != 0 ? resourceId : id;
-                        C.P = id;
-                        C.Q = string;
-                        C.F = true;
-                        C.K = fu4Var;
-                        dt4 dt4Var = fu4Var.w;
-                        C.L = dt4Var;
-                        Context context2 = dt4Var.b;
-                        C.V = true;
-                        if ((dt4Var == null ? null : dt4Var.a) != null) {
-                            C.V = true;
-                        }
-                        g = fu4Var.a(C);
-                        if (fu4.K(2)) {
-                            Log.v("FragmentManager", "Fragment " + C + " has been inflated via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    } else {
-                        if (C.F) {
-                            throw new IllegalArgumentException(attributeSet.getPositionDescription() + ": Duplicate id 0x" + Integer.toHexString(resourceId) + ", tag " + string + ", or parent id 0x" + Integer.toHexString(id) + " with another fragment for " + attributeValue);
-                        }
-                        C.F = true;
-                        C.K = fu4Var;
-                        dt4 dt4Var2 = fu4Var.w;
-                        C.L = dt4Var2;
-                        Context context3 = dt4Var2.b;
-                        C.V = true;
-                        if ((dt4Var2 == null ? null : dt4Var2.a) != null) {
-                            C.V = true;
-                        }
-                        g = fu4Var.g(C);
-                        if (fu4.K(2)) {
-                            Log.v("FragmentManager", "Retained Fragment " + C + " has been re-attached via the <fragment> tag: id=0x" + Integer.toHexString(resourceId));
-                        }
-                    }
-                    ViewGroup viewGroup = (ViewGroup) view;
-                    tu4 tu4Var = uu4.a;
-                    uu4.b(new ku4(C, "Attempting to use <fragment> tag to add fragment " + C + " to container " + viewGroup));
-                    uu4.a(C).getClass();
-                    C.W = viewGroup;
-                    g.j();
-                    g.i();
-                    irb.b(go4.x("Fragment ", attributeValue, " did not create a view."));
-                    return null;
-                }
-            }
+        if (i == 1) {
+            int v03 = cyb.v0(null, this.o, false);
+            this.j = v03;
+            int v04 = cyb.v0(null, this.p, false);
+            this.k = v04;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v03, v04}, (float[]) null, Shader.TileMode.CLAMP);
+            return;
         }
-        return null;
+        if (i == 3) {
+            int v05 = cyb.v0(null, this.q, false);
+            this.j = v05;
+            int v06 = cyb.v0(null, this.s, false);
+            this.l = v06;
+            int v07 = cyb.v0(null, this.r, false);
+            this.k = v07;
+            this.g = new RadialGradient(200.0f, 200.0f, 200.0f, new int[]{v05, v06, v07}, new float[]{0.0f, 0.6f, 1.0f}, Shader.TileMode.CLAMP);
+        }
     }
 
-    @Override // android.view.LayoutInflater.Factory
-    public final View onCreateView(String str, Context context, AttributeSet attributeSet) {
-        return onCreateView(null, str, context, attributeSet);
+    public final void b(Paint paint) {
+        int i = this.i;
+        if (i != 0 && i != 1 && i != 3) {
+            paint.setShader(null);
+            paint.setColor(cyb.v0(null, cyb.Kh, false));
+        } else {
+            if (ye6.e(512)) {
+                paint.setShader(this.g);
+                return;
+            }
+            paint.setShader(null);
+            int i2 = this.j;
+            int i3 = this.k;
+            if (i == 3) {
+                paint.setColor(hp2.f(0.5f, hp2.f(0.5f, i2, i3), this.l));
+            } else {
+                paint.setColor(hp2.f(0.5f, i2, i3));
+            }
+        }
     }
 }

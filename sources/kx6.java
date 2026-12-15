@@ -1,32 +1,33 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kx6 implements qmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ my6 b;
-    public final /* synthetic */ TLRPC.StickerSet c;
+public final /* synthetic */ class kx6 implements Runnable {
+    public final /* synthetic */ py6 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ byte c;
 
-    public /* synthetic */ kx6(my6 my6Var, TLRPC.StickerSet stickerSet, byte b) {
-        this.a = b;
-        this.b = my6Var;
-        this.c = stickerSet;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ kx6(py6 py6Var, long j, int i) {
+        this.a = py6Var;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        TLRPC.StickerSet stickerSet = this.c;
-        my6 my6Var = this.b;
-        switch (b) {
-            case 0:
-                my6Var.h1(stickerSet.id, false);
-                break;
-            default:
-                my6Var.i1(stickerSet.id, false);
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        py6 py6Var = this.a;
+        long j = this.b;
+        byte b = this.c;
+        try {
+            SQLiteDatabase sQLiteDatabase = py6Var.getMessagesStorage().b;
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
     }
 }

@@ -1,37 +1,45 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pb7 implements of9 {
-    public final /* synthetic */ sb7 a;
+public final class pb7 extends c8 {
+    public final /* synthetic */ byte b0;
 
-    public pb7(sb7 sb7Var) {
-        this.a = sb7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pb7(Context context, int i, boolean z, boolean z2, yxb yxbVar, byte b) {
+        super(i, yxbVar, context, z, z2);
+        this.b0 = b;
     }
 
-    @Override // of9
-    public final void c(int i, View view) {
-        sb7 sb7Var = this.a;
-        if (sb7Var.a != 1 || sb7Var.r.f.size() <= 1) {
-            return;
+    @Override // c8
+    public final void m() {
+        switch (this.b0) {
+            case 0:
+                setBackground(null);
+                break;
+            default:
+                setBackground(null);
+                break;
         }
-        int f1 = ((xa7) sb7Var.r.f.get(i)).f1();
-        boolean z = sb7Var.r.g.get(f1, false);
-        boolean z2 = !z;
-        if (sb7Var.r.g.size() == 1 && z) {
-            return;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.b0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
         }
-        za7 za7Var = sb7Var.r;
-        if (z) {
-            za7Var.g.delete(f1);
-        } else {
-            za7Var.g.put(f1, z2);
-        }
-        if (view instanceof yd2) {
-            ((yd2) view).p3(z2, z2, true);
-        }
-        sb7Var.l(true);
+        return super.onTouchEvent(motionEvent);
     }
 }

@@ -1,73 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class zna {
+    public final yna[] a;
+    public final String b;
+    public final String[] c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class zna extends FrameLayout {
-    public final mf0 a;
-    public final rna b;
-    public final TextView c;
-    public long d;
-    public long e;
-    public final int f;
-    public final rxb h;
-
-    public zna(Context context, rxb rxbVar) {
-        super(context);
-        this.f = wkc.t0;
-        this.h = rxbVar;
-        setWillNotDraw(false);
-        mf0 mf0Var = new mf0(context);
-        this.a = mf0Var;
-        mf0Var.setRoundRadius(bm.M(28.0f));
-        addView(mf0Var, x2f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        xyb.X(textView, vxb.d5, rxbVar);
-        textView.setTextSize(1, 12.0f);
-        textView.setMaxLines(2);
-        textView.setGravity(49);
-        textView.setLines(2);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, x2f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
-        this.b = new rna(this, rxbVar, (byte) 1);
-        int i = vxb.c6;
-        Drawable V = vxb.V(vxb.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
-        tyb M = xyb.M(i);
-        setBackground(V);
-        xyb.j(this, V, null, M, null);
-    }
-
-    public long getCurrentDialog() {
-        return this.d;
-    }
-
-    public long getCurrentTopic() {
-        return this.e;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(103.0f), TLObject.FLAG_30));
-    }
-
-    public void setAsNewBotForumTopic(boolean z) {
-        this.c.setText(fi6.M0(z ? 2131745069 : 2131745068, null));
-        mf0 mf0Var = this.a;
-        mf0Var.setAnimatedEmojiDrawable(null);
-        js4 js4Var = new js4(js4.k[0]);
-        f96 f96Var = new f96(1, null);
-        f96Var.a("");
-        f96Var.i = 1.8f;
-        lp2 lp2Var = new lp2(js4Var, f96Var, 0, 0);
-        lp2Var.x = true;
-        mf0Var.setImageDrawable(lp2Var);
+    public zna(yna[] ynaVarArr, String str, String[] strArr) {
+        this.a = ynaVarArr;
+        this.b = str;
+        this.c = strArr;
     }
 }

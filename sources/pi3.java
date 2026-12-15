@@ -1,373 +1,313 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.ViewGroup;
+import android.view.Window;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class pi3 extends rg0 {
-    public boolean E;
-    public int F;
-    public boolean G;
-    public int H;
-    public TLRPC.RecentMeUrl e;
-    public ImageReceiver f;
-    public ad0 h;
-    public int n;
-    public StaticLayout r;
-    public int s;
-    public int w;
-    public int x;
-    public StaticLayout y;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public class pi3 extends dt4 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
+    public Handler l0;
+    public boolean u0;
+    public Dialog w0;
+    public boolean x0;
+    public boolean y0;
+    public boolean z0;
+    public final p1 m0 = new p1(this, 22);
+    public final mi3 n0 = new mi3(this);
+    public final ni3 o0 = new ni3(this, 0);
+    public int p0 = 0;
+    public int q0 = 0;
+    public boolean r0 = true;
+    public boolean s0 = true;
+    public int t0 = -1;
+    public final pv2 v0 = new pv2(this);
+    public boolean A0 = false;
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.I();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.K();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.G) {
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), vxb.r0);
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.r != null) {
-            canvas2.save();
-            canvas2.translate(this.n, bm.M(13.0f));
-            this.r.draw(canvas2);
-            canvas2.restore();
-        }
-        if (this.y != null) {
-            canvas2.save();
-            canvas2.translate(this.x, this.w);
-            try {
-                this.y.draw(canvas2);
-            } catch (Exception e) {
-                zf4.g(e, true);
+    @Override // dt4
+    public final void B() {
+        this.V = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            this.x0 = true;
+            dialog.setOnDismissListener(null);
+            this.w0.dismiss();
+            if (!this.y0) {
+                onDismiss(this.w0);
             }
-            canvas2.restore();
+            this.w0 = null;
+            this.A0 = false;
         }
-        if (this.E) {
-            rg0.r(this.s, bm.M(16.5f), vxb.c1);
-            rg0.r(this.s, bm.M(16.5f), vxb.g1);
-            vxb.c1.draw(canvas2);
-            vxb.g1.draw(canvas2);
-        }
-        this.f.h(canvas2, null);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(29:3|(3:5|(1:7)(1:119)|8)(2:120|(4:122|(1:124)(1:134)|(3:126|(2:128|(1:130)(1:131))|132)|133)(28:135|(3:137|(1:139)(1:141)|140)(2:142|(6:144|(1:146)(1:155)|147|(1:149)(1:154)|150|(1:152)(1:153))(2:156|(3:158|(1:160)(1:162)|161)(1:163)))|10|(1:12)|13|(1:15)(1:118)|16|17|(2:19|(1:21))|22|23|24|25|26|27|28|29|30|31|(3:33|(1:35)(1:103)|36)(3:104|(1:106)(1:108)|107)|37|38|39|40|41|42|43|(4:45|(4:49|(1:51)|52|(2:54|(1:56)))|57|(1:69)(2:63|(2:65|66)(1:68)))(3:(4:75|(2:77|(1:79))|80|(1:82))|83|(1:94)(2:89|(2:91|92)(1:93)))))|9|10|(0)|13|(0)(0)|16|17|(0)|22|23|24|25|26|27|28|29|30|31|(0)(0)|37|38|39|40|41|42|43|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:101:0x02da, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x02db, code lost:
-    
-        r2 = r16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x024d, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x0255, code lost:
-    
-        zf4.g(r0, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x024f, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:114:0x0250, code lost:
-    
-        r7 = r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:116:0x0252, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:117:0x0253, code lost:
-    
-        r7 = r13;
-        r6 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x02d8, code lost:
-    
-        r0 = e;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x02dd, code lost:
-    
-        zf4.g(r0, true);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x0281  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x01f1  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x01d9  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x01e4  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0206  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x026a  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x02e6  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0359  */
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // dt4
+    public final void C() {
+        this.V = true;
+        if (!this.z0 && !this.y0) {
+            this.y0 = true;
+        }
+        this.f0.h(this.v0);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0042 A[Catch: all -> 0x0067, TryCatch #0 {all -> 0x0067, blocks: (B:10:0x0017, B:12:0x0023, B:17:0x002c, B:19:0x0032, B:20:0x003a, B:22:0x0042, B:23:0x0049, B:25:0x0037, B:26:0x0061), top: B:9:0x0017 }] */
+    @Override // dt4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        String str;
-        String str2;
-        int measuredWidth;
-        int M;
-        int measuredWidth2;
-        boolean z2;
+    public final LayoutInflater D(Bundle bundle) {
+        Context n;
+        LayoutInflater D = super.D(bundle);
+        boolean z = this.s0;
+        if (z && !this.u0) {
+            if (z && !this.A0) {
+                try {
+                    this.u0 = true;
+                    Dialog P = P();
+                    this.w0 = P;
+                    if (this.s0) {
+                        int i = this.p0;
+                        if (i != 1 && i != 2) {
+                            if (i == 3) {
+                                Window window = P.getWindow();
+                                if (window != null) {
+                                    window.addFlags(24);
+                                }
+                            }
+                            n = n();
+                            if (n instanceof Activity) {
+                                this.w0.setOwnerActivity((Activity) n);
+                            }
+                            this.w0.setCancelable(this.r0);
+                            this.w0.setOnCancelListener(this.n0);
+                            this.w0.setOnDismissListener(this.o0);
+                            this.A0 = true;
+                        }
+                        P.requestWindowFeature(1);
+                        n = n();
+                        if (n instanceof Activity) {
+                        }
+                        this.w0.setCancelable(this.r0);
+                        this.w0.setOnCancelListener(this.n0);
+                        this.w0.setOnDismissListener(this.o0);
+                        this.A0 = true;
+                    } else {
+                        this.w0 = null;
+                    }
+                } finally {
+                    this.u0 = false;
+                }
+            }
+            if (hu4.K(2)) {
+                Log.d("FragmentManager", "get layout inflater for DialogFragment " + this + " from dialog context");
+            }
+            Dialog dialog = this.w0;
+            if (dialog != null) {
+                return D.cloneInContext(dialog.getContext());
+            }
+        } else if (hu4.K(2)) {
+            String str = "getting layout inflater for DialogFragment " + this;
+            if (!this.s0) {
+                Log.d("FragmentManager", "mShowsDialog = false: ".concat(str));
+                return D;
+            }
+            Log.d("FragmentManager", "mCreatingDialog = true: ".concat(str));
+        }
+        return D;
+    }
+
+    @Override // dt4
+    public final void G(Bundle bundle) {
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            Bundle onSaveInstanceState = dialog.onSaveInstanceState();
+            onSaveInstanceState.putBoolean("android:dialogShowing", false);
+            bundle.putBundle("android:savedDialogState", onSaveInstanceState);
+        }
+        int i = this.p0;
+        if (i != 0) {
+            bundle.putInt("android:style", i);
+        }
+        int i2 = this.q0;
+        if (i2 != 0) {
+            bundle.putInt("android:theme", i2);
+        }
+        boolean z = this.r0;
         if (!z) {
+            bundle.putBoolean("android:cancelable", z);
+        }
+        boolean z2 = this.s0;
+        if (!z2) {
+            bundle.putBoolean("android:showsDialog", z2);
+        }
+        int i3 = this.t0;
+        if (i3 != -1) {
+            bundle.putInt("android:backStackId", i3);
+        }
+    }
+
+    @Override // dt4
+    public final void H() {
+        this.V = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            this.x0 = false;
+            dialog.show();
+            View decorView = this.w0.getWindow().getDecorView();
+            decorView.getClass();
+            decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+            decorView.setTag(R.id.view_tree_view_model_store_owner, this);
+            decorView.setTag(R.id.view_tree_saved_state_registry_owner, this);
+        }
+    }
+
+    @Override // dt4
+    public void I() {
+        this.V = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.hide();
+        }
+    }
+
+    @Override // dt4
+    public final void J(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
+        Bundle bundle2;
+        super.J(layoutInflater, viewGroup, bundle);
+        if (this.w0 == null || bundle == null || (bundle2 = bundle.getBundle("android:savedDialogState")) == null) {
             return;
         }
-        int i5 = this.H;
-        ImageReceiver imageReceiver = this.f;
-        ad0 ad0Var = this.h;
-        TextPaint textPaint = vxb.y0[0];
-        TextPaint textPaint2 = vxb.C0[0];
-        this.E = false;
-        TLRPC.RecentMeUrl recentMeUrl = this.e;
-        if (recentMeUrl instanceof TLRPC.TL_recentMeUrlChat) {
-            TLRPC.Chat M0 = ij7.s1(i5).M0(Long.valueOf(this.e.chat_id));
-            this.E = M0.verified;
-            if (fi6.a0) {
-                getMeasuredWidth();
-                bm.M(bm.C);
-                this.n = bm.M(14.0f);
-            } else {
-                this.n = bm.M(bm.C + 4);
+        this.w0.onRestoreInstanceState(bundle2);
+    }
+
+    public final void O(boolean z) {
+        if (this.y0) {
+            return;
+        }
+        this.y0 = true;
+        this.z0 = false;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setOnDismissListener(null);
+            this.w0.dismiss();
+            if (!z) {
+                if (Looper.myLooper() == this.l0.getLooper()) {
+                    onDismiss(this.w0);
+                } else {
+                    this.l0.post(this.m0);
+                }
             }
-            str2 = M0.title;
-            ad0Var.p(M0);
-            imageReceiver.U(M0, ad0Var, this.e);
+        }
+        this.x0 = true;
+        if (this.t0 < 0) {
+            te0 te0Var = new te0(p());
+            te0Var.o = true;
+            te0Var.h(this);
+            te0Var.e(true, true);
+            return;
+        }
+        hu4 p = p();
+        int i = this.t0;
+        if (i < 0) {
+            gi6.j(ps9.j(i, "Bad id: "));
         } else {
-            if (!(recentMeUrl instanceof TLRPC.TL_recentMeUrlUser)) {
-                if (recentMeUrl instanceof TLRPC.TL_recentMeUrlStickerSet) {
-                    if (fi6.a0) {
-                        this.n = bm.M(14.0f);
-                    } else {
-                        this.n = bm.M(bm.C);
-                    }
-                    String str3 = this.e.set.set.title;
-                    ad0Var.j(5L, str3, null, null);
-                    str = null;
-                    imageReceiver.d0(qt5.b(this.e.set.cover), null, ad0Var, null, this.e, 0);
-                    str2 = str3;
-                } else {
-                    str = null;
-                    if (recentMeUrl instanceof TLRPC.TL_recentMeUrlChatInvite) {
-                        if (fi6.a0) {
-                            this.n = bm.M(14.0f);
-                        } else {
-                            this.n = bm.M(bm.C);
-                        }
-                        TLRPC.ChatInvite chatInvite = this.e.chat_invite;
-                        TLRPC.Chat chat = chatInvite.chat;
-                        if (chat != null) {
-                            ad0Var.p(chat);
-                            TLRPC.RecentMeUrl recentMeUrl2 = this.e;
-                            TLRPC.Chat chat2 = recentMeUrl2.chat_invite.chat;
-                            str2 = chat2.title;
-                            this.E = chat2.verified;
-                            imageReceiver.U(chat2, ad0Var, recentMeUrl2);
-                        } else {
-                            String str4 = chatInvite.title;
-                            ad0Var.j(5L, str4, null, null);
-                            imageReceiver.d0(qt5.i(uf4.x(this.e.chat_invite.photo.sizes, 50, false, null, false), this.e.chat_invite.photo), "50_50", ad0Var, null, this.e, 0);
-                            str2 = str4;
-                        }
-                        if (fi6.a0) {
-                            getMeasuredWidth();
-                            bm.M(bm.C);
-                            this.n = bm.M(14.0f);
-                        } else {
-                            this.n = bm.M(bm.C + 4);
-                        }
-                    } else if (recentMeUrl instanceof TLRPC.TL_recentMeUrlUnknown) {
-                        if (fi6.a0) {
-                            this.n = bm.M(14.0f);
-                        } else {
-                            this.n = bm.M(bm.C);
-                        }
-                        imageReceiver.d0(null, null, ad0Var, null, this.e, 0);
-                        str2 = "Url";
-                    } else {
-                        imageReceiver.d0(null, null, ad0Var, null, recentMeUrl, 0);
-                        str2 = "";
-                    }
-                }
-                String str5 = ij7.s1(i5).P2 + "/" + this.e.url;
-                if (TextUtils.isEmpty(str2)) {
-                    str2 = fi6.M0(2131749049, str);
-                }
-                if (fi6.a0) {
-                    measuredWidth = getMeasuredWidth() - this.n;
-                    M = bm.M(14.0f);
-                } else {
-                    measuredWidth = getMeasuredWidth() - this.n;
-                    M = bm.M(bm.C);
-                }
-                int i6 = measuredWidth - M;
-                if (this.E) {
-                    int intrinsicWidth = vxb.c1.getIntrinsicWidth() + bm.M(6.0f);
-                    i6 -= intrinsicWidth;
-                    if (fi6.a0) {
-                        this.n += intrinsicWidth;
-                    }
-                }
-                int max = Math.max(bm.M(12.0f), i6);
-                CharSequence ellipsize = TextUtils.ellipsize(str2.replace('\n', ' '), textPaint, max - bm.M(12.0f), TextUtils.TruncateAt.END);
-                TextPaint textPaint3 = textPaint2;
-                int i7 = max;
-                this.r = new StaticLayout(ellipsize, textPaint, max, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                int measuredWidth3 = getMeasuredWidth();
-                byte b = bm.C;
-                int M2 = measuredWidth3 - bm.M(b + 16);
-                if (fi6.a0) {
-                    this.x = bm.M(16.0f);
-                    measuredWidth2 = getMeasuredWidth() - bm.M(bm.R1() ? 65.0f : 61.0f);
-                } else {
-                    this.x = bm.M(b);
-                    measuredWidth2 = bm.M(bm.R1() ? 13.0f : 9.0f);
-                }
-                imageReceiver.i0(measuredWidth2, this.F, bm.M(52.0f), bm.M(52.0f));
-                int max2 = Math.max(bm.M(12.0f), M2);
-                int i8 = max2;
-                this.y = new StaticLayout(TextUtils.ellipsize(str5, textPaint3, max2 - bm.M(12.0f), TextUtils.TruncateAt.END), textPaint3, max2, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                z2 = fi6.a0;
-                StaticLayout staticLayout = this.r;
-                if (z2) {
-                    if (staticLayout != null && staticLayout.getLineCount() > 0) {
-                        float lineRight = this.r.getLineRight(0);
-                        if (lineRight == i7) {
-                            double ceil = Math.ceil(this.r.getLineWidth(0));
-                            double d = i7;
-                            if (ceil < d) {
-                                this.n = (int) (this.n - (d - ceil));
-                            }
-                        }
-                        if (this.E) {
-                            this.s = (int) (this.n + lineRight + bm.M(6.0f));
-                        }
-                    }
-                    StaticLayout staticLayout2 = this.y;
-                    if (staticLayout2 == null || staticLayout2.getLineCount() <= 0 || this.y.getLineRight(0) != i8) {
-                        return;
-                    }
-                    double ceil2 = Math.ceil(this.y.getLineWidth(0));
-                    double d2 = i8;
-                    if (ceil2 < d2) {
-                        this.x = (int) (this.x - (d2 - ceil2));
-                        return;
-                    }
-                    return;
-                }
-                if (staticLayout != null && staticLayout.getLineCount() > 0) {
-                    float lineLeft = this.r.getLineLeft(0);
-                    double ceil3 = Math.ceil(this.r.getLineWidth(0));
-                    if (this.E) {
-                        this.s = (int) ((((i7 - ceil3) + this.n) - bm.M(6.0f)) - vxb.c1.getIntrinsicWidth());
-                    }
-                    if (lineLeft == 0.0f) {
-                        double d3 = i7;
-                        if (ceil3 < d3) {
-                            this.n = (int) ((d3 - ceil3) + this.n);
-                        }
-                    }
-                }
-                StaticLayout staticLayout3 = this.y;
-                if (staticLayout3 == null || staticLayout3.getLineCount() <= 0 || this.y.getLineLeft(0) != 0.0f) {
-                    return;
-                }
-                double ceil4 = Math.ceil(this.y.getLineWidth(0));
-                double d4 = i8;
-                if (ceil4 < d4) {
-                    this.x = (int) ((d4 - ceil4) + this.x);
-                    return;
-                }
-                return;
-            }
-            TLRPC.User X1 = ij7.s1(i5).X1(Long.valueOf(this.e.user_id));
-            if (fi6.a0) {
-                this.n = bm.M(14.0f);
+            p.y(new fu4(p, i), true);
+            this.t0 = -1;
+        }
+    }
+
+    public Dialog P() {
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "onCreateDialog called for DialogFragment " + this);
+        }
+        return new ct2(K(), this.q0);
+    }
+
+    @Override // dt4
+    public final mye h() {
+        return new oi3(this, new oi3(this));
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        if (this.x0) {
+            return;
+        }
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "onDismiss called for DialogFragment " + this);
+        }
+        O(true);
+    }
+
+    @Override // dt4
+    public final void w() {
+        this.V = true;
+    }
+
+    @Override // dt4
+    public final void y(Context context) {
+        Object obj;
+        super.y(context);
+        cq7 cq7Var = this.f0;
+        cq7Var.getClass();
+        cq7.a("observeForever");
+        pv2 pv2Var = this.v0;
+        ig6 ig6Var = new ig6(cq7Var, pv2Var);
+        l1a l1aVar = cq7Var.b;
+        i1a h = l1aVar.h(pv2Var);
+        if (h != null) {
+            obj = h.b;
+        } else {
+            i1a i1aVar = new i1a(pv2Var, ig6Var);
+            l1aVar.d++;
+            i1a i1aVar2 = l1aVar.b;
+            if (i1aVar2 == null) {
+                l1aVar.a = i1aVar;
+                l1aVar.b = i1aVar;
             } else {
-                this.n = bm.M(bm.C);
+                i1aVar2.c = i1aVar;
+                i1aVar.d = i1aVar2;
+                l1aVar.b = i1aVar;
             }
-            if (X1 != null) {
-                if (X1.bot) {
-                    if (fi6.a0) {
-                        getMeasuredWidth();
-                        bm.M(bm.C);
-                        this.n = bm.M(14.0f);
-                    } else {
-                        this.n = bm.M(bm.C + 4);
-                    }
-                }
-                this.E = X1.verified;
-            }
-            str2 = klc.r(X1);
-            ad0Var.q(X1);
-            imageReceiver.U(X1, ad0Var, this.e);
+            obj = null;
         }
-        str = null;
-        String str52 = ij7.s1(i5).P2 + "/" + this.e.url;
-        if (TextUtils.isEmpty(str2)) {
+        kg6 kg6Var = (kg6) obj;
+        if (kg6Var instanceof jg6) {
+            gi6.j("Cannot add the same observer with different lifecycles");
+            return;
         }
-        if (fi6.a0) {
+        if (kg6Var == null) {
+            ig6Var.a(true);
         }
-        int i62 = measuredWidth - M;
-        if (this.E) {
+        if (this.z0) {
+            return;
         }
-        int max3 = Math.max(bm.M(12.0f), i62);
-        CharSequence ellipsize2 = TextUtils.ellipsize(str2.replace('\n', ' '), textPaint, max3 - bm.M(12.0f), TextUtils.TruncateAt.END);
-        TextPaint textPaint32 = textPaint2;
-        int i72 = max3;
-        this.r = new StaticLayout(ellipsize2, textPaint, max3, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        int measuredWidth32 = getMeasuredWidth();
-        byte b2 = bm.C;
-        int M22 = measuredWidth32 - bm.M(b2 + 16);
-        if (fi6.a0) {
-        }
-        imageReceiver.i0(measuredWidth2, this.F, bm.M(52.0f), bm.M(52.0f));
-        int max22 = Math.max(bm.M(12.0f), M22);
-        int i82 = max22;
-        this.y = new StaticLayout(TextUtils.ellipsize(str52, textPaint32, max22 - bm.M(12.0f), TextUtils.TruncateAt.END), textPaint32, max22, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        z2 = fi6.a0;
-        StaticLayout staticLayout4 = this.r;
-        if (z2) {
+        this.y0 = false;
+    }
+
+    @Override // dt4
+    public void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0 = new Handler();
+        this.s0 = this.P == 0;
+        if (bundle != null) {
+            this.p0 = bundle.getInt("android:style", 0);
+            this.q0 = bundle.getInt("android:theme", 0);
+            this.r0 = bundle.getBoolean("android:cancelable", true);
+            this.s0 = bundle.getBoolean("android:showsDialog", this.s0);
+            this.t0 = bundle.getInt("android:backStackId", -1);
         }
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(72.0f));
-    }
-
-    public void setDialogSelected(boolean z) {
-        if (this.G != z) {
-            invalidate();
-        }
-        this.G = z;
-    }
-
-    public void setRecentMeUrl(TLRPC.RecentMeUrl recentMeUrl) {
-        this.e = recentMeUrl;
-        requestLayout();
+    public void onCancel(DialogInterface dialogInterface) {
     }
 }

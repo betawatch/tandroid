@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class mc1 extends Drawable {
     public final /* synthetic */ byte a;
@@ -52,7 +52,7 @@ public final class mc1 extends Drawable {
                 if (chatActivityEnterView.V0 != null) {
                     paint.setAlpha(Math.round(chatActivityEnterView.r4 * 102.0f));
                     float width = chatActivityEnterView.getWidth();
-                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + vxb.c3.getIntrinsicHeight();
+                    float y = (chatActivityEnterView.V0.getY() - chatActivityEnterView.getHeight()) + cyb.c3.getIntrinsicHeight();
                     az1 az1Var = chatActivityEnterView.F0;
                     canvas.drawRect(0.0f, 0.0f, width, y + (az1Var == null ? 0.0f : az1Var.getOffsetY()), paint);
                     break;
@@ -81,8 +81,8 @@ public final class mc1 extends Drawable {
                 }
                 break;
             case 3:
-                mub mubVar = (mub) obj2;
-                mubVar.c(getBounds().centerX() - (mubVar.c / 2.0f), getBounds().centerY(), 1.0f, vxb.u0(vxb.A6, (rxb) obj), canvas);
+                tub tubVar = (tub) obj2;
+                tubVar.c(getBounds().centerX() - (tubVar.c / 2.0f), getBounds().centerY(), 1.0f, cyb.u0(cyb.A6, (yxb) obj), canvas);
                 break;
             default:
                 ImageReceiver imageReceiver = (ImageReceiver) obj2;
@@ -146,7 +146,7 @@ public final class mc1 extends Drawable {
     public final void onBoundsChange(Rect rect) {
         switch (this.a) {
             case 4:
-                ((ImageReceiver) this.b).i0(bm.M(2.0f) + rect.left, bm.M(2.0f) + rect.top, zs8.C(2.0f, rect.left, rect.right - bm.M(2.0f)), zs8.C(2.0f, rect.top, rect.bottom - bm.M(2.0f)));
+                ((ImageReceiver) this.b).i0(bm.M(2.0f) + rect.left, bm.M(2.0f) + rect.top, ct8.C(2.0f, rect.left, rect.right - bm.M(2.0f)), ct8.C(2.0f, rect.top, rect.bottom - bm.M(2.0f)));
                 break;
             default:
                 super.onBoundsChange(rect);

@@ -6,9 +6,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ut1 extends sva {
+public final class ut1 extends vva {
     public final /* synthetic */ byte O0;
     public final Object P0;
 
@@ -19,14 +19,14 @@ public final class ut1 extends sva {
         this.P0 = atomicReference;
     }
 
-    @Override // sva
+    @Override // vva
     public final boolean k(CharSequence charSequence) {
-        sva svaVar;
+        vva vvaVar;
         switch (this.O0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.P0;
-                if (atomicReference != null && (svaVar = (sva) atomicReference.get()) != null) {
-                    svaVar.k(charSequence);
+                if (atomicReference != null && (vvaVar = (vva) atomicReference.get()) != null) {
+                    vvaVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -34,12 +34,12 @@ public final class ut1 extends sva {
         }
     }
 
-    @Override // sva, android.view.View
+    @Override // vva, android.view.View
     public final void onAttachedToWindow() {
         switch (this.O0) {
             case 2:
                 super.onAttachedToWindow();
-                ((sc8) this.P0).s.a();
+                ((vc8) this.P0).s.a();
                 break;
             default:
                 super.onAttachedToWindow();
@@ -47,12 +47,12 @@ public final class ut1 extends sva {
         }
     }
 
-    @Override // sva, android.view.View
+    @Override // vva, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.O0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((sc8) this.P0).s.b();
+                ((vc8) this.P0).s.b();
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -60,7 +60,7 @@ public final class ut1 extends sva {
         }
     }
 
-    @Override // sva, android.view.View
+    @Override // vva, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.O0) {
             case 3:
@@ -77,7 +77,7 @@ public final class ut1 extends sva {
         }
     }
 
-    @Override // sva, android.view.View
+    @Override // vva, android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         switch (this.O0) {
             case 3:
@@ -109,13 +109,13 @@ public final class ut1 extends sva {
         }
     }
 
-    @Override // sva
+    @Override // vva
     public final void setTextColor(int i) {
         switch (this.O0) {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.P0;
                 profileActivity.X5 = i;
-                super.setTextColor(hp2.f(profileActivity.U5, i, profileActivity.j2(vxb.A6)));
+                super.setTextColor(hp2.f(profileActivity.U5, i, profileActivity.j2(cyb.A6)));
                 break;
             default:
                 super.setTextColor(i);
@@ -125,7 +125,7 @@ public final class ut1 extends sva {
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        sva svaVar;
+        vva vvaVar;
         byte b = this.O0;
         Object obj = this.P0;
         switch (b) {
@@ -144,8 +144,8 @@ public final class ut1 extends sva {
                 break;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (svaVar = (sva) atomicReference.get()) != null) {
-                    svaVar.setTranslationY(f);
+                if (atomicReference != null && (vvaVar = (vva) atomicReference.get()) != null) {
+                    vvaVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 break;

@@ -9,25 +9,25 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yd1 extends pvb {
+public final class yd1 extends wvb {
     public final ArrayList D0;
-    public ihb E0;
+    public phb E0;
     public boolean F0;
     public boolean G0;
     public boolean H0;
     public int I0;
     public wd1 J0;
     public vd1 K0;
-    public qmc L0;
-    public qmc M0;
+    public xmc L0;
+    public xmc M0;
     public final p1 N0;
     public xd1 O0;
     public float P0;
 
-    public yd1(Context context, PointF pointF, int i, cqb cqbVar) {
-        super(context, pointF, i, "", cqbVar, 3);
+    public yd1(Context context, PointF pointF, int i, jqb jqbVar) {
+        super(context, pointF, i, "", jqbVar, 3);
         this.D0 = new ArrayList();
         this.N0 = new p1(this, (byte) 15);
         this.P0 = -1.0f;
@@ -36,12 +36,12 @@ public final class yd1 extends pvb {
         getEditText().addTextChangedListener(new d7(this, (byte) 4));
     }
 
-    public static void v(kx3 kx3Var, int i) {
+    public static void v(mx3 mx3Var, int i) {
         if (i != 3) {
-            kx3Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+            mx3Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
         } else {
-            float textSize = kx3Var.getTextSize();
-            kx3Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, TLObject.FLAG_31);
+            float textSize = mx3Var.getTextSize();
+            mx3Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, TLObject.FLAG_31);
         }
     }
 
@@ -49,11 +49,11 @@ public final class yd1 extends pvb {
         return (this.I0 - getEditText().getPaddingLeft()) - getEditText().getPaddingRight();
     }
 
-    public ArrayList<ihb> getSegments() {
+    public ArrayList<phb> getSegments() {
         return this.D0;
     }
 
-    @Override // pvb
+    @Override // wvb
     public float getSelectionWidth() {
         float f = this.P0;
         return f >= 0.0f ? f : super.getSelectionWidth();
@@ -73,33 +73,33 @@ public final class yd1 extends pvb {
         super.onDetachedFromWindow();
     }
 
-    @Override // pvb
+    @Override // wvb
     public final void q() {
         if (!this.G0) {
             this.G0 = true;
             getEditText().setSpokenWords(null);
-            qmc qmcVar = this.L0;
-            if (qmcVar != null) {
-                qmcVar.a(Boolean.TRUE);
+            xmc xmcVar = this.L0;
+            if (xmcVar != null) {
+                xmcVar.a(Boolean.TRUE);
             }
         }
         super.q();
     }
 
-    @Override // pvb
+    @Override // wvb
     public final void r() {
         super.r();
         if (this.G0) {
             this.G0 = false;
-            qmc qmcVar = this.L0;
-            if (qmcVar != null) {
-                qmcVar.a(Boolean.FALSE);
+            xmc xmcVar = this.L0;
+            if (xmcVar != null) {
+                xmcVar.a(Boolean.FALSE);
             }
             z();
         }
     }
 
-    @Override // pvb
+    @Override // wvb
     public final void s() {
         super.s();
         if (getEditText() != null) {
@@ -107,7 +107,7 @@ public final class yd1 extends pvb {
         }
     }
 
-    @Override // pvb
+    @Override // wvb
     public void setBaseFontSize(int i) {
         super.setBaseFontSize(i);
         v(getEditText(), getType());
@@ -121,18 +121,18 @@ public final class yd1 extends pvb {
         t();
     }
 
-    @Override // pvb
+    @Override // wvb
     public void setMaxWidth(int i) {
         this.I0 = i;
         super.setMaxWidth(i);
     }
 
-    public void setOnEditing(qmc qmcVar) {
-        this.L0 = qmcVar;
+    public void setOnEditing(xmc xmcVar) {
+        this.L0 = xmcVar;
     }
 
-    public void setOnSeek(qmc qmcVar) {
-        this.M0 = qmcVar;
+    public void setOnSeek(xmc xmcVar) {
+        this.M0 = xmcVar;
     }
 
     public void setPendingProvider(vd1 vd1Var) {
@@ -147,14 +147,14 @@ public final class yd1 extends pvb {
         this.O0 = xd1Var;
     }
 
-    public void setSegments(ArrayList<ihb> arrayList) {
-        ArrayList<ihb> arrayList2 = this.D0;
+    public void setSegments(ArrayList<phb> arrayList) {
+        ArrayList<phb> arrayList2 = this.D0;
         if (arrayList != arrayList2) {
             arrayList2.clear();
             arrayList2.addAll(arrayList);
         }
-        ihb ihbVar = this.E0;
-        if (ihbVar != null && !arrayList2.contains(ihbVar) && !this.G0) {
+        phb phbVar = this.E0;
+        if (phbVar != null && !arrayList2.contains(phbVar) && !this.G0) {
             this.E0 = null;
         }
         z();
@@ -168,9 +168,9 @@ public final class yd1 extends pvb {
         m();
     }
 
-    @Override // pvb
+    @Override // wvb
     public final void t() {
-        kx3 editText = getEditText();
+        mx3 editText = getEditText();
         if (editText == null) {
             return;
         }
@@ -183,40 +183,40 @@ public final class yd1 extends pvb {
     }
 
     public final void u(long j, long j2, String str, int[] iArr) {
-        ihb ihbVar = new ihb();
-        ihbVar.a = j;
-        ihbVar.b = j2;
-        ihbVar.c = str;
-        ihbVar.d = iArr;
-        ihbVar.e = true;
-        this.D0.add(ihbVar);
+        phb phbVar = new phb();
+        phbVar.a = j;
+        phbVar.b = j2;
+        phbVar.c = str;
+        phbVar.d = iArr;
+        phbVar.e = true;
+        this.D0.add(phbVar);
     }
 
-    public final ihb w(int i) {
+    public final phb w(int i) {
         int i2;
-        ihb ihbVar = this.E0;
+        phb phbVar = this.E0;
         ArrayList arrayList = this.D0;
-        int indexOf = ihbVar == null ? -1 : arrayList.indexOf(ihbVar);
+        int indexOf = phbVar == null ? -1 : arrayList.indexOf(phbVar);
         if (indexOf < 0 || (i2 = indexOf + i) < 0 || i2 >= arrayList.size()) {
             return null;
         }
-        ihb ihbVar2 = (ihb) arrayList.get(i2);
+        phb phbVar2 = (phb) arrayList.get(i2);
         xd1 xd1Var = this.O0;
         if (xd1Var != null) {
-            long T = ((td1) ((rjd) xd1Var).a).a.T();
-            long K = ((td1) ((rjd) this.O0).a).a.K();
-            if (ihbVar2.b <= T) {
+            long T = ((td1) ((akd) xd1Var).a).a.T();
+            long K = ((td1) ((akd) this.O0).a).a.K();
+            if (phbVar2.b <= T) {
                 return null;
             }
-            if (K > T && ihbVar2.a >= K) {
+            if (K > T && phbVar2.a >= K) {
                 return null;
             }
         }
-        return ihbVar2;
+        return phbVar2;
     }
 
     public final CharSequence x(int i) {
-        ihb w = this.G0 ? w(i) : null;
+        phb w = this.G0 ? w(i) : null;
         if (w == null) {
             return null;
         }
@@ -234,25 +234,25 @@ public final class yd1 extends pvb {
         if (arrayList2.isEmpty() || i3 <= 0 || i2 <= 0) {
             return;
         }
-        kx3 kx3Var = new kx3(yd1Var.getContext());
-        kx3Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        mx3 mx3Var = new mx3(yd1Var.getContext());
+        mx3Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
         int i4 = 0;
-        kx3Var.setBackgroundColor(0);
-        kx3Var.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
+        mx3Var.setBackgroundColor(0);
+        mx3Var.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
         Typeface b = yd1Var.getTypeface() != null ? yd1Var.getTypeface().b() : null;
         if (b != null) {
-            kx3Var.setTypeface(b);
+            mx3Var.setTypeface(b);
         }
-        kx3Var.setTextSize(0, yd1Var.getTextSize());
-        kx3Var.setBreakStrategy(0);
+        mx3Var.setTextSize(0, yd1Var.getTextSize());
+        mx3Var.setBreakStrategy(0);
         if (yd1Var.getType() != 3) {
-            kx3Var.setFrameColor(-16777216);
+            mx3Var.setFrameColor(-16777216);
         }
-        kx3Var.setHorizontallyScrolling(false);
-        kx3Var.setMaxLines(3);
+        mx3Var.setHorizontallyScrolling(false);
+        mx3Var.setMaxLines(3);
         int i5 = yd1Var.I0;
         if (i5 > 0) {
-            kx3Var.setMaxWidth(i5);
+            mx3Var.setMaxWidth(i5);
         }
         float f4 = 2.0f;
         float width = (yd1Var.getWidth() / 2.0f) + yd1Var.getX();
@@ -260,53 +260,53 @@ public final class yd1 extends pvb {
         float scaleX = yd1Var.getScaleX();
         int i6 = 0;
         while (i6 < arrayList2.size()) {
-            ihb ihbVar = (ihb) arrayList2.get(i6);
-            CharSequence charSequence = ihbVar.c;
+            phb phbVar = (phb) arrayList2.get(i6);
+            CharSequence charSequence = phbVar.c;
             String charSequence2 = charSequence == null ? "" : charSequence.toString();
             if (charSequence2.trim().isEmpty()) {
                 f = width;
             } else {
                 f = width;
-                if (ihbVar.b > ihbVar.a) {
-                    kx3Var.setText(charSequence2);
+                if (phbVar.b > phbVar.a) {
+                    mx3Var.setText(charSequence2);
                     int i7 = yd1Var.I0;
-                    kx3Var.measure(i7 > 0 ? View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31) : i4, i4);
-                    int measuredWidth = kx3Var.getMeasuredWidth() + 1;
-                    int measuredHeight = kx3Var.getMeasuredHeight();
+                    mx3Var.measure(i7 > 0 ? View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31) : i4, i4);
+                    int measuredWidth = mx3Var.getMeasuredWidth() + 1;
+                    int measuredHeight = mx3Var.getMeasuredHeight();
                     if (measuredWidth > 0 && measuredHeight > 0) {
-                        ooc oocVar = new ooc();
-                        oocVar.a = (byte) 11;
+                        voc vocVar = new voc();
+                        vocVar.a = (byte) 11;
                         f2 = f4;
                         f3 = height;
-                        oocVar.V = ihbVar.a;
-                        oocVar.W = ihbVar.b;
-                        int[] iArr = ihbVar.d;
-                        oocVar.X = iArr == null ? null : (int[]) iArr.clone();
-                        oocVar.j = charSequence2;
-                        oocVar.b = (byte) yd1Var.getType();
-                        oocVar.l = yd1Var.getSwatch().a;
-                        oocVar.m = yd1Var.getTextSize();
-                        oocVar.n = yd1Var.getTypeface();
-                        oocVar.p = yd1Var.getAlign();
-                        oocVar.q = measuredWidth;
-                        oocVar.r = measuredHeight;
+                        vocVar.V = phbVar.a;
+                        vocVar.W = phbVar.b;
+                        int[] iArr = phbVar.d;
+                        vocVar.X = iArr == null ? null : (int[]) iArr.clone();
+                        vocVar.j = charSequence2;
+                        vocVar.b = (byte) yd1Var.getType();
+                        vocVar.l = yd1Var.getSwatch().a;
+                        vocVar.m = yd1Var.getTextSize();
+                        vocVar.n = yd1Var.getTypeface();
+                        vocVar.p = yd1Var.getAlign();
+                        vocVar.q = measuredWidth;
+                        vocVar.r = measuredHeight;
                         float f5 = measuredWidth;
                         float f6 = f5 * scaleX;
                         float f7 = i3;
-                        oocVar.f = f6 / f7;
+                        vocVar.f = f6 / f7;
                         float f8 = measuredHeight;
                         float f9 = f8 * scaleX;
                         float f10 = i2;
-                        oocVar.g = f9 / f10;
-                        oocVar.c = (f - (f6 / f2)) / f7;
-                        oocVar.d = (f3 - (f9 / f2)) / f10;
-                        oocVar.e = (float) ((-yd1Var.getRotation()) * 0.017453292519943295d);
-                        oocVar.y = f / f7;
-                        oocVar.z = f3 / f10;
-                        oocVar.w = f5 / f7;
-                        oocVar.x = f8 / f10;
-                        oocVar.v = scaleX;
-                        arrayList.add(oocVar);
+                        vocVar.g = f9 / f10;
+                        vocVar.c = (f - (f6 / f2)) / f7;
+                        vocVar.d = (f3 - (f9 / f2)) / f10;
+                        vocVar.e = (float) ((-yd1Var.getRotation()) * 0.017453292519943295d);
+                        vocVar.y = f / f7;
+                        vocVar.z = f3 / f10;
+                        vocVar.w = f5 / f7;
+                        vocVar.x = f8 / f10;
+                        vocVar.v = scaleX;
+                        arrayList.add(vocVar);
                         i6++;
                         yd1Var = this;
                         i3 = i;
@@ -331,7 +331,7 @@ public final class yd1 extends pvb {
 
     public final void z() {
         wd1 wd1Var;
-        ihb ihbVar;
+        phb phbVar;
         CharSequence charSequence;
         boolean z;
         if (this.G0 || (wd1Var = this.J0) == null || this.s) {
@@ -342,11 +342,11 @@ public final class yd1 extends pvb {
         while (true) {
             ArrayList arrayList = this.D0;
             if (i >= arrayList.size()) {
-                ihbVar = null;
+                phbVar = null;
                 break;
             }
-            ihbVar = (ihb) arrayList.get(i);
-            if (j >= ihbVar.a && j < ihbVar.b) {
+            phbVar = (phb) arrayList.get(i);
+            if (j >= phbVar.a && j < phbVar.b) {
                 break;
             } else {
                 i++;
@@ -354,10 +354,10 @@ public final class yd1 extends pvb {
         }
         vd1 vd1Var = this.K0;
         if (vd1Var != null) {
-            if (ihbVar == null) {
-                lhb lhbVar = (lhb) ((mh0) vd1Var).b;
-                if (lhbVar.o && !lhbVar.h && !lhbVar.e(lhb.a(j))) {
-                    lhbVar.f();
+            if (phbVar == null) {
+                shb shbVar = (shb) ((mh0) vd1Var).b;
+                if (shbVar.x && !shbVar.h && !shbVar.i(shb.b(j))) {
+                    shbVar.j();
                     z = true;
                     setLoading(z);
                 }
@@ -365,16 +365,16 @@ public final class yd1 extends pvb {
             z = false;
             setLoading(z);
         }
-        if (ihbVar == null || (charSequence = ihbVar.c) == null) {
+        if (phbVar == null || (charSequence = phbVar.c) == null) {
             charSequence = "";
         }
-        if (ihbVar != this.E0 || !TextUtils.equals(charSequence, getText())) {
-            this.E0 = ihbVar;
+        if (phbVar != this.E0 || !TextUtils.equals(charSequence, getText())) {
+            this.E0 = phbVar;
             this.H0 = true;
             setText(charSequence);
             this.H0 = false;
         }
-        getEditText().setSpokenWords(ihbVar != null ? ihbVar.d : null);
+        getEditText().setSpokenWords(phbVar != null ? phbVar.d : null);
         getEditText().B(j);
     }
 }

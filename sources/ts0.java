@@ -18,21 +18,21 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class ts0 extends FrameLayout implements oxb, kv7 {
+public abstract class ts0 extends FrameLayout implements vxb, nv7 {
     public static LongSparseArray F;
     public static LongSparseArray G;
     public int E;
     public final e a;
     public final int b;
-    public final rxb c;
+    public final yxb c;
     public final long d;
-    public final lfb e;
+    public final ofb e;
     public final ArrayList f;
     public final ArrayList h;
     public final ds0 n;
-    public final usc r;
+    public final ctc r;
     public Boolean s;
     public int w;
     public float x;
@@ -44,14 +44,14 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         this.h = new ArrayList();
         this.s = null;
         this.w = bm.q.y;
-        this.E = Utilities.j(doa.q1, 6, 2);
+        this.E = Utilities.j(goa.q1, 6, 2);
         this.a = eVar;
         int currentAccount = eVar.getCurrentAccount();
         this.b = currentAccount;
-        rxb resourceProvider = eVar.getResourceProvider();
+        yxb resourceProvider = eVar.getResourceProvider();
         this.c = resourceProvider;
         this.d = j;
-        setBackgroundColor(vxb.s(vxb.u0(vxb.X5, resourceProvider), vxb.p1(0.04f, vxb.u0(vxb.A6, resourceProvider))));
+        setBackgroundColor(cyb.s(cyb.u0(cyb.X5, resourceProvider), cyb.p1(0.04f, cyb.u0(cyb.A6, resourceProvider))));
         LongSparseArray longSparseArray = G;
         if (longSparseArray == null) {
             longSparseArray = new LongSparseArray();
@@ -65,24 +65,24 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             longSparseArray3.put(j2, longSparseArray4);
             longSparseArray2 = longSparseArray4;
         }
-        lfb lfbVar = (lfb) longSparseArray2.get(j);
-        if (lfbVar == null) {
-            lfb lfbVar2 = new lfb(currentAccount, j, "", null);
-            longSparseArray2.put(j, lfbVar2);
-            lfbVar = lfbVar2;
+        ofb ofbVar = (ofb) longSparseArray2.get(j);
+        if (ofbVar == null) {
+            ofb ofbVar2 = new ofb(currentAccount, j, "", null);
+            longSparseArray2.put(j, ofbVar2);
+            ofbVar = ofbVar2;
         }
-        this.e = lfbVar;
-        hpa hpaVar = (hpa) this;
-        ds0 ds0Var = new ds0(hpaVar, context);
+        this.e = ofbVar;
+        kpa kpaVar = (kpa) this;
+        ds0 ds0Var = new ds0(kpaVar, context);
         this.n = ds0Var;
         ds0Var.setAllowDisallowInterceptTouch(true);
-        ds0Var.setAdapter(new ko0((byte) 1, context, hpaVar));
-        addView(ds0Var, x2f.e(-1, -1, ov7.D1));
-        usc l = ds0Var.l(9, true);
+        ds0Var.setAdapter(new ko0((byte) 1, context, kpaVar));
+        addView(ds0Var, h3f.e(-1, -1, rv7.D1));
+        ctc l = ds0Var.l(9, true);
         this.r = l;
         l.r = 12;
-        l.setPreTabClick(new mh0(hpaVar, (byte) 10));
-        addView(l, x2f.e(-1, 42, 48));
+        l.setPreTabClick(new mh0(kpaVar, (byte) 10));
+        addView(l, h3f.e(-1, 42, 48));
         i(false);
     }
 
@@ -95,16 +95,16 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         b32Var.X0(1, false);
         b32Var.c2 = true;
         b32Var.b2 = false;
-        b32Var.v2.setText(fi6.M0(2131752080, null));
+        b32Var.v2.setText(hi6.M0(2131752080, null));
         b32Var.p1.getClass();
         ChatAttachAlertPhotoLayout.E0();
-        b32Var.d3 = new s37((Object) this, (Object) b32Var, (Object) str, (byte) 10);
+        b32Var.d3 = new v37((Object) this, (Object) b32Var, (Object) str, (byte) 10);
         b32Var.v0();
         b32Var.show();
     }
 
     public final void b(String str) {
-        lfb lfbVar;
+        ofb ofbVar;
         TLRPC.MessageMedia messageMedia;
         if (TextUtils.isEmpty(str)) {
             return;
@@ -115,26 +115,26 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         while (true) {
             ArrayList arrayList = this.f;
             if (i >= arrayList.size()) {
-                lfbVar = null;
+                ofbVar = null;
                 break;
             }
-            lfbVar = (lfb) arrayList.get(i);
-            if (lfbVar != null && TextUtils.equals(lfbVar.E, str)) {
+            ofbVar = (ofb) arrayList.get(i);
+            if (ofbVar != null && TextUtils.equals(ofbVar.E, str)) {
                 break;
             } else {
                 i++;
             }
         }
-        if (lfbVar != null) {
-            ArrayList arrayList2 = lfbVar.i;
+        if (ofbVar != null) {
+            ArrayList arrayList2 = ofbVar.i;
             TL_bots.deletePreviewMedia deletepreviewmedia = new TL_bots.deletePreviewMedia();
             int i2 = this.b;
-            deletepreviewmedia.bot = ij7.s1(i2).o1(this.d);
+            deletepreviewmedia.bot = lj7.s1(i2).o1(this.d);
             deletepreviewmedia.lang_code = str;
             for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                TL_stories.StoryItem storyItem = ((xa7) arrayList2.get(i3)).l;
+                TL_stories.StoryItem storyItem = ((ab7) arrayList2.get(i3)).l;
                 if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                    deletepreviewmedia.media.add(ij7.o5(messageMedia));
+                    deletepreviewmedia.media.add(lj7.o5(messageMedia));
                 }
             }
             ConnectionsManager.getInstance(i2).sendRequest(deletepreviewmedia, null);
@@ -143,30 +143,30 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         this.r.f(-1, 0);
     }
 
-    public abstract boolean c(xa7 xa7Var);
+    public abstract boolean c(ab7 ab7Var);
 
     public final boolean d() {
-        lfb lfbVar;
+        ofb ofbVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof ps0) || (lfbVar = ((ps0) currentView).a) == null) {
+        if (!(currentView instanceof ps0) || (ofbVar = ((ps0) currentView).a) == null) {
             return true;
         }
-        ArrayList arrayList = lfbVar.i;
+        ArrayList arrayList = ofbVar.i;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((xa7) arrayList.get(i))) {
+            if (!c((ab7) arrayList.get(i))) {
                 return false;
             }
         }
         return true;
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ov7.C5;
+        int i3 = rv7.C5;
         ds0 ds0Var = this.n;
         int i4 = 0;
         if (i != i3) {
-            if (i == ov7.A5) {
+            if (i == rv7.A5) {
                 i(true);
                 View[] viewPages = ds0Var.getViewPages();
                 int length = viewPages.length;
@@ -182,8 +182,8 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             return;
         }
         Object obj = objArr[0];
-        lfb lfbVar = this.e;
-        if (obj == lfbVar) {
+        ofb ofbVar = this.e;
+        if (obj == ofbVar) {
             i(true);
             View[] viewPages2 = ds0Var.getViewPages();
             int length2 = viewPages2.length;
@@ -191,7 +191,7 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
                 View view2 = viewPages2[i4];
                 if (view2 instanceof ps0) {
                     ps0 ps0Var = (ps0) view2;
-                    if (ps0Var.a == lfbVar) {
+                    if (ps0Var.a == ofbVar) {
                         ps0Var.w.f();
                     }
                 }
@@ -211,23 +211,23 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         }
     }
 
-    public abstract boolean e(xa7 xa7Var);
+    public abstract boolean e(ab7 ab7Var);
 
     public final void f() {
-        lfb lfbVar;
+        ofb ofbVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof ps0) || (lfbVar = ((ps0) currentView).a) == null) {
+        if (!(currentView instanceof ps0) || (ofbVar = ((ps0) currentView).a) == null) {
             return;
         }
-        ArrayList arrayList = lfbVar.i;
+        ArrayList arrayList = ofbVar.i;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (!c((xa7) arrayList.get(i))) {
-                e((xa7) arrayList.get(i));
+            if (!c((ab7) arrayList.get(i))) {
+                e((ab7) arrayList.get(i));
             }
         }
     }
 
-    public abstract boolean g(xa7 xa7Var);
+    public abstract boolean g(ab7 ab7Var);
 
     public String getBotPreviewsSubtitle() {
         int i;
@@ -236,18 +236,18 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         StringBuilder sb = new StringBuilder();
         View currentView = this.n.getCurrentView();
         if (currentView instanceof ps0) {
-            lfb lfbVar = ((ps0) currentView).a;
-            if (lfbVar != null) {
-                ArrayList arrayList = lfbVar.i;
+            ofb ofbVar = ((ps0) currentView).a;
+            if (ofbVar != null) {
+                ArrayList arrayList = ofbVar.i;
                 i = 0;
                 i2 = 0;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    xa7 xa7Var = (xa7) arrayList.get(i3);
-                    TL_stories.StoryItem storyItem = xa7Var.l;
+                    ab7 ab7Var = (ab7) arrayList.get(i3);
+                    TL_stories.StoryItem storyItem = ab7Var.l;
                     if (storyItem != null && (messageMedia = storyItem.media) != null) {
-                        if (xa7.M4(messageMedia.document)) {
+                        if (ab7.M4(messageMedia.document)) {
                             i2++;
-                        } else if (xa7Var.l.media.photo != null) {
+                        } else if (ab7Var.l.media.photo != null) {
                             i++;
                         }
                     }
@@ -257,16 +257,16 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
                 i2 = 0;
             }
             if (i == 0 && i2 == 0) {
-                return fi6.M0(2131752992, null);
+                return hi6.M0(2131752992, null);
             }
             if (i > 0) {
-                sb.append(fi6.G(i, "Images", new Object[0]));
+                sb.append(hi6.G(i, "Images", new Object[0]));
             }
             if (i2 > 0) {
                 if (sb.length() > 0) {
                     sb.append(", ");
                 }
-                sb.append(fi6.G(i2, "Videos", new Object[0]));
+                sb.append(hi6.G(i2, "Videos", new Object[0]));
             }
         }
         return sb.toString();
@@ -274,28 +274,28 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
 
     public String getCurrentLang() {
         View view;
-        lfb lfbVar;
+        ofb ofbVar;
         ds0 ds0Var = this.n;
         View[] viewPages = ds0Var.getViewPages();
         if (Math.abs(ds0Var.getCurrentPosition() - ds0Var.getPositionAnimated()) >= 0.5f || (view = viewPages[1]) == null) {
             view = viewPages[0];
         }
-        if (!(view instanceof ps0) || (lfbVar = ((ps0) view).a) == null) {
+        if (!(view instanceof ps0) || (ofbVar = ((ps0) view).a) == null) {
             return null;
         }
-        return lfbVar.E;
+        return ofbVar.E;
     }
 
-    public lfb getCurrentList() {
-        lfb lfbVar;
+    public ofb getCurrentList() {
+        ofb ofbVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof ps0) || (lfbVar = ((ps0) currentView).a) == null) {
+        if (!(currentView instanceof ps0) || (ofbVar = ((ps0) currentView).a) == null) {
             return null;
         }
-        return lfbVar;
+        return ofbVar;
     }
 
-    public ag9 getCurrentListView() {
+    public dg9 getCurrentListView() {
         View currentView = this.n.getCurrentView();
         if (currentView instanceof ps0) {
             return ((ps0) currentView).f;
@@ -304,12 +304,12 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
     }
 
     public int getItemsCount() {
-        lfb lfbVar;
+        ofb ofbVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof ps0) || (lfbVar = ((ps0) currentView).a) == null) {
+        if (!(currentView instanceof ps0) || (ofbVar = ((ps0) currentView).a) == null) {
             return 0;
         }
-        return lfbVar.i.size();
+        return ofbVar.i.size();
     }
 
     public int getStartedTrackingX() {
@@ -317,22 +317,22 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
     }
 
     public final void h() {
-        lfb lfbVar;
+        ofb ofbVar;
         View currentView = this.n.getCurrentView();
-        if (!(currentView instanceof ps0) || (lfbVar = ((ps0) currentView).a) == null) {
+        if (!(currentView instanceof ps0) || (ofbVar = ((ps0) currentView).a) == null) {
             return;
         }
-        ArrayList arrayList = lfbVar.i;
+        ArrayList arrayList = ofbVar.i;
         for (int i = 0; i < arrayList.size(); i++) {
-            if (c((xa7) arrayList.get(i))) {
-                g((xa7) arrayList.get(i));
+            if (c((ab7) arrayList.get(i))) {
+                g((ab7) arrayList.get(i));
             }
         }
     }
 
     public final void i(boolean z) {
-        lfb lfbVar;
-        whb whbVar;
+        ofb ofbVar;
+        dib dibVar;
         ArrayList arrayList = new ArrayList(this.e.G);
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
@@ -345,7 +345,7 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
                 arrayList.add(str);
             }
         }
-        yfb O1 = ij7.s1(this.b).O1();
+        bgb O1 = lj7.s1(this.b).O1();
         long j = this.d;
         ArrayList E = O1.E(j);
         if (E != null) {
@@ -354,9 +354,9 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             while (i2 < size2) {
                 Object obj2 = E.get(i2);
                 i2++;
-                xfb xfbVar = (xfb) obj2;
-                if (xfbVar != null && (whbVar = xfbVar.c) != null && whbVar.J0 == j && !TextUtils.isEmpty(whbVar.K0) && !arrayList.contains(whbVar.K0)) {
-                    arrayList.add(whbVar.K0);
+                agb agbVar = (agb) obj2;
+                if (agbVar != null && (dibVar = agbVar.c) != null && dibVar.J0 == j && !TextUtils.isEmpty(dibVar.K0) && !arrayList.contains(dibVar.K0)) {
+                    arrayList.add(dibVar.K0);
                 }
             }
         }
@@ -372,34 +372,34 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             int i4 = 0;
             while (true) {
                 if (i4 >= arrayList4.size()) {
-                    lfbVar = null;
+                    ofbVar = null;
                     break;
                 } else {
-                    if (TextUtils.equals(((lfb) arrayList4.get(i4)).E, str2)) {
-                        lfbVar = (lfb) arrayList4.get(i4);
+                    if (TextUtils.equals(((ofb) arrayList4.get(i4)).E, str2)) {
+                        ofbVar = (ofb) arrayList4.get(i4);
                         break;
                     }
                     i4++;
                 }
             }
-            if (lfbVar == null) {
-                lfb lfbVar2 = new lfb(this.b, this.d, str2, null);
-                lfbVar2.H(null);
-                lfbVar = lfbVar2;
+            if (ofbVar == null) {
+                ofb ofbVar2 = new ofb(this.b, this.d, str2, null);
+                ofbVar2.H(null);
+                ofbVar = ofbVar2;
             }
-            arrayList3.add(lfbVar);
+            arrayList3.add(ofbVar);
         }
         ds0 ds0Var = this.n;
         ds0Var.m(true);
-        SpannableString spannableString = new SpannableString("+ ".concat(fi6.M0(2131746353, null)));
+        SpannableString spannableString = new SpannableString("+ ".concat(hi6.M0(2131746353, null)));
         ip2 ip2Var = new ip2(R.drawable.msg_filled_plus, 0);
         ip2Var.I = 0.9f;
         ip2Var.J = 0.9f;
         ip2Var.H = 0.85f;
         spannableString.setSpan(ip2Var, 0, 1, 33);
-        usc uscVar = this.r;
-        uscVar.a(-1, spannableString);
-        uscVar.b();
+        ctc ctcVar = this.r;
+        ctcVar.a(-1, spannableString);
+        ctcVar.b();
         boolean z2 = arrayList3.size() + 1 > 1;
         Boolean bool = this.s;
         if (bool == null || bool.booleanValue() != z2) {
@@ -410,7 +410,7 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             this.s = Boolean.valueOf(z2);
             if (!z) {
                 this.x = z2 ? 1.0f : 0.0f;
-                uscVar.setTranslationY(bm.M(z2 ? 0.0f : -42.0f));
+                ctcVar.setTranslationY(bm.M(z2 ? 0.0f : -42.0f));
                 ds0Var.setTranslationY(bm.M(z2 ? 42.0f : 0.0f));
                 return;
             }
@@ -431,9 +431,9 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             hs0 hs0Var = ps0Var.f;
             for (int i = 0; i < hs0Var.getChildCount(); i++) {
                 View childAt = hs0Var.getChildAt(i);
-                if (childAt instanceof qsa) {
-                    qsa qsaVar = (qsa) childAt;
-                    qsaVar.i(ps0Var.a0.c(qsaVar.getMessageObject()), true);
+                if (childAt instanceof tsa) {
+                    tsa tsaVar = (tsa) childAt;
+                    tsaVar.i(ps0Var.a0.c(tsaVar.getMessageObject()), true);
                 }
             }
         }
@@ -457,8 +457,8 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
             longSparseArray2 = longSparseArray4;
         }
         longSparseArray2.put(this.d, this);
-        ov7.f(i).b(this, ov7.C5);
-        ov7.f(i).b(this, ov7.A5);
+        rv7.f(i).b(this, rv7.C5);
+        rv7.f(i).b(this, rv7.A5);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -474,8 +474,8 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         if (longSparseArray2 != null) {
             longSparseArray2.remove(this.d);
         }
-        ov7.f(i).n(this, ov7.C5);
-        ov7.f(i).n(this, ov7.A5);
+        rv7.f(i).n(this, rv7.C5);
+        rv7.f(i).n(this, rv7.A5);
     }
 
     public void setVisibleHeight(int i) {
@@ -490,18 +490,18 @@ public abstract class ts0 extends FrameLayout implements oxb, kv7 {
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
-        rxb rxbVar = this.c;
+        yxb yxbVar = this.c;
         try {
-            setBackgroundColor(vxb.s(vxb.u0(vxb.X5, rxbVar), vxb.p1(0.04f, vxb.u0(vxb.A6, rxbVar))));
+            setBackgroundColor(cyb.s(cyb.u0(cyb.X5, yxbVar), cyb.p1(0.04f, cyb.u0(cyb.A6, yxbVar))));
             invalidate();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

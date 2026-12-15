@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pe2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -54,14 +54,14 @@ public final /* synthetic */ class pe2 implements Runnable {
                 break;
             case 4:
                 ni2 ni2Var = (ni2) obj;
-                kjc kjcVar = ni2Var.V1;
-                if (kjcVar != null) {
-                    kjcVar.O(true);
+                rjc rjcVar = ni2Var.V1;
+                if (rjcVar != null) {
+                    rjcVar.O(true);
                 }
                 ni2Var.T0(true);
                 break;
             case 5:
-                wi2 wi2Var = (wi2) ((ui9) obj).a;
+                wi2 wi2Var = (wi2) ((xi9) obj).a;
                 wi2Var.c.h3.O(true);
                 wi2Var.h0();
                 break;
@@ -115,8 +115,8 @@ public final /* synthetic */ class pe2 implements Runnable {
                 yt2Var.getClass();
                 sb.append(yt2Var.a);
                 sb.append("_");
-                String k = ms9.k(sb, yt2Var.b ? 1 : 0, ".png");
-                HashMap hashMap = oy3.a;
+                String k = ps9.k(sb, yt2Var.b ? 1 : 0, ".png");
+                HashMap hashMap = qy3.a;
                 try {
                     int i2 = bm.p > 1.0f ? 1 : 2;
                     try {
@@ -129,7 +129,7 @@ public final /* synthetic */ class pe2 implements Runnable {
                             open.close();
                         } catch (Throwable th) {
                             th = th;
-                            zf4.g(th, true);
+                            bg4.g(th, true);
                             bitmap2 = bitmap;
                             if (bitmap2 != null) {
                             }
@@ -143,14 +143,14 @@ public final /* synthetic */ class pe2 implements Runnable {
                     bitmap2 = bitmap;
                 } catch (Throwable th3) {
                     if (o21.a) {
-                        zf4.e("Error loading emoji", th3);
+                        bg4.e("Error loading emoji", th3);
                     }
                 }
                 if (bitmap2 != null) {
                     yt2.e.put(yt2Var.c, bitmap2);
-                    cp3 cp3Var = oy3.l;
-                    bm.r(cp3Var);
-                    bm.f3(cp3Var);
+                    fp3 fp3Var = qy3.l;
+                    bm.r(fp3Var);
+                    bm.f3(fp3Var);
                 }
                 yt2.f.remove(Integer.valueOf(yt2Var.c));
             case 17:
@@ -191,13 +191,13 @@ public final /* synthetic */ class pe2 implements Runnable {
                     break;
                 }
             case 22:
-                ((i53) obj).e().M(new lz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                ((i53) obj).e().M(new nz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
                 break;
             case 23:
                 l63 l63Var = (l63) obj;
-                d74 d74Var = l63Var.b.J;
-                if (d74Var != null) {
-                    d74Var.b();
+                f74 f74Var = l63Var.b.J;
+                if (f74Var != null) {
+                    f74Var.b();
                 }
                 l63Var.b.k();
                 break;
@@ -209,11 +209,11 @@ public final /* synthetic */ class pe2 implements Runnable {
                 if (!(eVar2 instanceof gw1)) {
                     e Q = LaunchActivity.Q();
                     if (Q != null) {
-                        Q.showDialog(new ot8(eVar2, 11, false));
+                        Q.showDialog(new rt8(eVar2, 11, false));
                         break;
                     }
                 } else {
-                    eVar2.showDialog(new ot8(eVar2, 11, false));
+                    eVar2.showDialog(new rt8(eVar2, 11, false));
                     break;
                 }
                 break;
@@ -234,9 +234,9 @@ public final /* synthetic */ class pe2 implements Runnable {
             case 28:
                 rd3 rd3Var = (rd3) obj;
                 if (!rd3Var.c) {
-                    gu3 gu3Var = rd3Var.b;
-                    if (gu3Var != null) {
-                        gu3Var.c(rd3Var.a);
+                    iu3 iu3Var = rd3Var.b;
+                    if (iu3Var != null) {
+                        iu3Var.c(rd3Var.a);
                     }
                     rd3Var.d.y.remove(rd3Var);
                     rd3Var.c = true;

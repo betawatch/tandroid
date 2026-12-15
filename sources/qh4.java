@@ -1,165 +1,67 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public class qh4 extends lb6 {
-    public final SparseArray I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public final ag9 N;
-    public boolean O;
-    public boolean P;
-    public final boolean Q;
-    public boolean R;
-    public int S;
-    public final boolean T;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qh4 extends Thread {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ Object b;
 
-    public qh4(int i, int i2, ag9 ag9Var) {
-        super(1, false);
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = ag9Var;
-        this.M = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qh4(pva pvaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = pvaVar;
     }
 
-    @Override // mg9
-    public final void O(View view) {
-        if (this.T) {
-            ag9 ag9Var = this.N;
-            View H = ag9Var.H(view);
-            if ((H == null ? null : ag9Var.V(H)).b() == A() - 1) {
-                ((ViewGroup.MarginLayoutParams) ((ng9) view.getLayoutParams())).height = Math.max(this.J, 0);
-            }
-        }
-        super.O(view);
-    }
-
-    @Override // mg9
-    public final void P() {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // mg9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // mg9
-    public final void V(RecyclerView recyclerView) {
-        this.I.clear();
-        o1();
-    }
-
-    @Override // mg9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // mg9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        o1();
-    }
-
-    @Override // mg9
-    public final void Y() {
-        o1();
-    }
-
-    @Override // mg9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        o1();
-        o1();
-    }
-
-    @Override // mg9
-    public final void c0(yj2 yj2Var, yg9 yg9Var, int i, int i2) {
-        int i3 = this.K;
-        this.L = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.K = size;
-        if (i3 != size) {
-            o1();
-        }
-        super.c0(yj2Var, yg9Var, i, i2);
-    }
-
-    @Override // lb6, mg9
-    public final boolean e() {
-        return this.Q;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void o1() {
-        ag9 ag9Var;
-        fg9 adapter;
-        if (this.K <= 0 || (adapter = (ag9Var = this.N).getAdapter()) == null) {
-            return;
-        }
-        int b = adapter.b() - 1;
-        int i = 0;
-        int i2 = 0;
-        for (int i3 = this.O; i3 < b; i3++) {
-            int d = adapter.d(i3);
-            SparseArray sparseArray = this.I;
-            bh9 bh9Var = (bh9) sparseArray.get(d, null);
-            if (bh9Var == null) {
-                bh9Var = adapter.a(ag9Var, d);
-                View view = bh9Var.a;
-                sparseArray.put(d, bh9Var);
-                if (view.getLayoutParams() == null) {
-                    view.setLayoutParams(n());
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(goa.d0)) {
+                    ArrayList f1 = bm.f1();
+                    int size = f1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) f1.get(i);
+                            if (file.getAbsolutePath().startsWith(goa.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
                 }
-            }
-            View view2 = bh9Var.a;
-            if (this.P) {
-                adapter.t(bh9Var, i3);
-            }
-            ng9 ng9Var = (ng9) view2.getLayoutParams();
-            view2.measure(mg9.s(d(), this.L, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) ng9Var).leftMargin + ((ViewGroup.MarginLayoutParams) ng9Var).rightMargin, ((ViewGroup.MarginLayoutParams) ng9Var).width), mg9.s(this.Q, this.K, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) ng9Var).topMargin + ((ViewGroup.MarginLayoutParams) ng9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) ng9Var).height));
-            i += view2.getMeasuredHeight();
-            if (i3 == 0) {
-                i2 = view2.getMeasuredHeight();
-            }
-            boolean z = this.R;
-            int i4 = this.K;
-            if (!z) {
-                if (i >= i4) {
-                    break;
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
                 }
-            } else {
-                if (i >= i4 + i2) {
-                    break;
-                }
-            }
-        }
-        boolean z2 = this.R;
-        int i5 = this.S;
-        int i6 = this.K - i;
-        if (z2) {
-            this.J = Math.max(i5, ((i6 - this.M) - ag9Var.getPaddingBottom()) + i2);
-        } else {
-            this.J = Math.max(i5, (i6 - this.M) - ag9Var.getPaddingBottom());
+                bg4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                bm.f3(new vy3((Object) this, (byte) 22));
+                break;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        jja.l(e);
+                    }
+                } while (((pva) this.b).j());
         }
     }
 
-    public qh4(int i, ag9 ag9Var) {
-        this.I = new SparseArray();
-        this.J = -1;
-        this.P = true;
-        this.Q = true;
-        this.T = true;
-        this.N = ag9Var;
-        this.M = i;
+    public qh4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

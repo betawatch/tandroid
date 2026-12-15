@@ -1,47 +1,23 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class a59 extends ts4 {
-    public final s1a b;
-    public final mr3 c;
-    public final AtomicBoolean d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class a59 {
+    public Paint a;
+    public Paint b;
+    public float c;
+    public int d;
+    public int e;
+    public float f;
 
-    public a59(s1a s1aVar) {
-        super(s1aVar);
-        this.b = s1aVar;
-        this.c = new mr3();
-        this.d = new AtomicBoolean(false);
-    }
-
-    @Override // ts4, wbc
-    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
-        h().a(j, i, i2, i3, vbcVar);
-    }
-
-    @Override // ts4, wbc
-    public final void b(p68 p68Var, int i, int i2) {
-        h().b(p68Var, i, i2);
-    }
-
-    @Override // ts4, wbc
-    public final int c(u93 u93Var, int i, boolean z) {
-        return h().c(u93Var, i, z);
-    }
-
-    @Override // ts4, wbc
-    public final void e(int i, p68 p68Var) {
-        h().e(i, p68Var);
-    }
-
-    @Override // ts4, wbc
-    public final int f(u93 u93Var, int i, boolean z) {
-        return h().f(u93Var, i, z);
-    }
-
-    public final wbc h() {
-        return this.d.get() ? this.c : this.b;
+    public final void a(float f) {
+        this.c = f;
+        if (f < 0.0f) {
+            this.c = 0.0f;
+        } else if (f > 1.0f) {
+            this.c = 1.0f;
+        }
     }
 }

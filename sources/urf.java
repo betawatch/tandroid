@@ -1,36 +1,6 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class urf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
-
-    public /* synthetic */ urf(mo2 mo2Var) {
-        this.a = (Boolean) mo2Var.b;
-        this.b = (Boolean) mo2Var.c;
-        this.c = (Boolean) mo2Var.d;
-        this.d = (Boolean) mo2Var.e;
-        this.e = (Boolean) mo2Var.f;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof urf)) {
-            return false;
-        }
-        urf urfVar = (urf) obj;
-        return x5f.a(this.a, urfVar.a) && x5f.a(this.b, urfVar.b) && x5f.a(this.c, urfVar.c) && x5f.a(this.d, urfVar.d) && x5f.a(this.e, urfVar.e);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
-    }
+public abstract class urf {
 }

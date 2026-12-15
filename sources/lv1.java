@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class lv1 implements wi7 {
+public final class lv1 implements zi7 {
     public final /* synthetic */ lr1 a;
     public final /* synthetic */ gw1 b;
     public final /* synthetic */ qv1 c;
@@ -13,13 +13,13 @@ public final class lv1 implements wi7 {
         this.b = gw1Var;
     }
 
-    @Override // wi7
+    @Override // zi7
     public final void a() {
         this.a.c(false);
         this.c.a.presentFragment(this.b);
     }
 
-    @Override // wi7
+    @Override // zi7
     public final void m(boolean z) {
         this.a.c(false);
         this.c.a.presentFragment(this.b);

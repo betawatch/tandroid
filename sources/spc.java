@@ -1,29 +1,132 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import android.net.Uri;
+import java.io.File;
+import java.net.URLEncoder;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class spc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerRewinder b;
+public final class spc {
+    public int a;
+    public boolean b;
+    public long c;
+    public Uri d;
+    public long e;
+    public Uri f;
+    public TLRPC.Document g;
+    public TLRPC.Document h;
+    public int i;
+    public int j;
+    public long k;
+    public double l;
+    public String m;
 
-    public /* synthetic */ spc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
-        this.a = b;
-        this.b = videoPlayerRewinder;
+    public static Uri a(int i, int i2, TLRPC.Document document) {
+        StringBuilder l = ps9.l(i, "?account=", "&id=");
+        l.append(document.id);
+        l.append("&hash=");
+        l.append(document.access_hash);
+        l.append("&dc=");
+        l.append(document.dc_id);
+        l.append("&size=");
+        l.append(document.size);
+        l.append("&mime=");
+        l.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+        l.append("&rid=");
+        l.append(i2);
+        l.append("&name=");
+        l.append(URLEncoder.encode(wf4.C(document), "UTF-8"));
+        l.append("&reference=");
+        byte[] bArr = document.file_reference;
+        if (bArr == null) {
+            bArr = new byte[0];
+        }
+        l.append(Utilities.f(bArr));
+        return Uri.parse("tg://" + wf4.s(null, document) + l.toString());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerRewinder videoPlayerRewinder = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerRewinder.lambda$updateRewindSpeed$0();
+    public static spc d(int i, TLRPC.Document document, TLRPC.Document document2, int i2, boolean z) {
+        String str;
+        TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo;
+        String str2;
+        spc spcVar = new spc();
+        int i3 = 0;
+        while (true) {
+            str = null;
+            if (i3 >= document.attributes.size()) {
+                tL_documentAttributeVideo = null;
                 break;
-            default:
-                videoPlayerRewinder.lambda$cancelRewind$1();
+            }
+            TLRPC.DocumentAttribute documentAttribute = document.attributes.get(i3);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                tL_documentAttributeVideo = (TLRPC.TL_documentAttributeVideo) documentAttribute;
                 break;
+            }
+            i3++;
+        }
+        if (tL_documentAttributeVideo != null && (str2 = tL_documentAttributeVideo.video_codec) != null) {
+            str = str2.toLowerCase();
+        }
+        spcVar.a = i;
+        spcVar.g = document;
+        spcVar.c = document.id;
+        spcVar.d = a(i, i2, document);
+        if (document2 != null) {
+            spcVar.h = document2;
+            spcVar.e = document2.id;
+            spcVar.f = a(i, i2, document2);
+        }
+        spcVar.m = str;
+        long j = document.size;
+        spcVar.k = j;
+        if (tL_documentAttributeVideo != null) {
+            double d = tL_documentAttributeVideo.duration;
+            spcVar.i = tL_documentAttributeVideo.w;
+            spcVar.j = tL_documentAttributeVideo.h;
+            spcVar.l = j / d;
+        }
+        return spcVar;
+    }
+
+    public final boolean b() {
+        Uri uri = this.d;
+        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
+    }
+
+    public final boolean c() {
+        Uri uri = this.f;
+        return uri != null && "file".equalsIgnoreCase(uri.getScheme());
+    }
+
+    public final void e(boolean z) {
+        if (!b() && this.g != null) {
+            wf4.H(this.a);
+            File L = wf4.L(this.g, null, false, z);
+            if (ig4.e(L)) {
+                this.d = Uri.fromFile(L);
+            } else {
+                wf4.H(this.a);
+                File L2 = wf4.L(this.g, null, true, z);
+                if (ig4.e(L2)) {
+                    this.d = Uri.fromFile(L2);
+                }
+            }
+        }
+        if (c() || this.h == null) {
+            return;
+        }
+        wf4.H(this.a);
+        File L3 = wf4.L(this.h, null, false, z);
+        if (ig4.e(L3)) {
+            this.f = Uri.fromFile(L3);
+            return;
+        }
+        wf4.H(this.a);
+        File L4 = wf4.L(this.h, null, true, z);
+        if (ig4.e(L4)) {
+            this.f = Uri.fromFile(L4);
         }
     }
 }

@@ -1,47 +1,32 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w56 implements Predicate {
+public final /* synthetic */ class w56 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+    public final /* synthetic */ LanguageSelectActivity b;
 
-    public /* synthetic */ w56(String str, byte b) {
+    public /* synthetic */ w56(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
-        this.b = str;
+        this.b = languageSelectActivity;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
+        LanguageSelectActivity languageSelectActivity = this.b;
         switch (b) {
             case 0:
-                return str2 != null && str2.equals(str);
+                languageSelectActivity.m0();
+                break;
             case 1:
-                return PhoneNumberUtils.compare(str, str2);
+                languageSelectActivity.a.f();
+                break;
             default:
-                return str2 != null && str2.equals(str);
+                languageSelectActivity.i0();
+                break;
         }
     }
 }

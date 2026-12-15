@@ -1,23 +1,27 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class gkf extends c4 {
-    public static final Parcelable.Creator<gkf> CREATOR = new iff((byte) 13);
-    public final PendingIntent a;
+public final class gkf implements ojf {
+    public final x86 a;
+    public final xif b;
 
-    public gkf(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
+    public gkf(Context context, xif xifVar) {
+        this.b = xifVar;
+        c71 c71Var = c71.e;
+        pfc.b(context);
+        mfc c = pfc.a().c(c71Var);
+        if (c71.d.contains(new n64("json"))) {
+            new x86(new zdf(c, (byte) 4));
+        }
+        this.a = new x86(new zdf(c, (byte) 5));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.k(parcel, 1, this.a, i);
-        c9f.s(parcel, r);
+    @Override // ojf
+    public final void a(oy oyVar) {
+        this.b.getClass();
+        ((ofc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), mv8.b, null), new nfc((byte) 0));
     }
 }

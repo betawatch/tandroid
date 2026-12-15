@@ -1,13 +1,17 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class m8e {
-    public static final /* synthetic */ int a = 0;
+    public static final f8e a;
+    public static final f8e b;
 
     static {
-        Logger.getLogger(m8e.class.getName());
+        f8e f8eVar = null;
+        try {
+            f8eVar = (f8e) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
+        }
+        a = f8eVar;
+        b = new f8e();
     }
 }

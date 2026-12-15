@@ -1,37 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.View;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class t49 extends View {
-    public final /* synthetic */ u49 a;
+public final /* synthetic */ class t49 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x49 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t49(u49 u49Var, Context context) {
-        super(context);
-        this.a = u49Var;
+    public /* synthetic */ t49(x49 x49Var, byte b) {
+        this.a = b;
+        this.b = x49Var;
     }
 
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        u49 u49Var = this.a;
-        RectF rectF = u49Var.E;
-        Bitmap bitmap = u49Var.H;
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        x49 x49Var = this.b;
+        switch (b) {
+            case 0:
+                if (!x49Var.T && !x49Var.S) {
+                    x49Var.a(1.0f);
+                    break;
+                }
+                break;
+            default:
+                if (!x49Var.T && !x49Var.S) {
+                    em0.d(x49Var.F, x49Var.h);
+                    x49Var.G.d();
+                    u1d u1dVar = x49Var.r;
+                    t49 t49Var = new t49(x49Var, (byte) 0);
+                    o1d o1dVar = u1dVar.E;
+                    if (o1dVar == null) {
+                        t49Var.run();
+                        break;
+                    } else if (o1dVar.b == null) {
+                        o1dVar.d = t49Var;
+                        break;
+                    } else {
+                        t49Var.run();
+                        break;
+                    }
+                }
+                break;
         }
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawBitmap(u49Var.H, (Rect) null, rectF, u49Var.y);
     }
 }

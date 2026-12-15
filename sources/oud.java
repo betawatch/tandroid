@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oud implements cz7 {
-    public static final oud a = new oud();
+public abstract class oud {
+    public static final xb4 a;
+    public static final xb4 b;
+    public static final xb4[] c;
 
     static {
-        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
-    }
-
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+        xb4 xb4Var = new xb4("EXECUTE", 1L);
+        a = xb4Var;
+        xb4 xb4Var2 = new xb4("INIT", 1L);
+        b = xb4Var2;
+        c = new xb4[]{xb4Var, xb4Var2};
     }
 }

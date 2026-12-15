@@ -1,70 +1,49 @@
 // default package
 
-import android.animation.TimeAnimator;
-import android.animation.ValueAnimator;
+import android.graphics.PointF;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class rza extends TimeAnimator {
-    public int a;
-    public int b;
-    public ValueAnimator.AnimatorUpdateListener c;
-    public Float d;
-    public float[] e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class rza {
+    public static final Pattern a = Pattern.compile("\\{([^}]*)\\}");
+    public static final Pattern b;
+    public static final Pattern c;
+    public static final Pattern d;
 
-    @Override // android.animation.ValueAnimator
-    public final void addUpdateListener(ValueAnimator.AnimatorUpdateListener animatorUpdateListener) {
-        this.c = animatorUpdateListener;
+    static {
+        String str = nmc.a;
+        Locale locale = Locale.US;
+        b = Pattern.compile(String.format(locale, "\\\\pos\\((%1$s),(%1$s)\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        c = Pattern.compile(String.format(locale, "\\\\move\\(%1$s,%1$s,(%1$s),(%1$s)(?:,%1$s,%1$s)?\\)", "\\s*\\d+(?:\\.\\d+)?\\s*"));
+        d = Pattern.compile("\\\\an(\\d+)");
     }
 
-    @Override // android.animation.ValueAnimator, android.animation.Animator
-    public final void end() {
-        this.c = null;
-        super.end();
-    }
-
-    @Override // android.animation.ValueAnimator
-    public final Object getAnimatedValue() {
-        return this.d;
-    }
-
-    @Override // android.animation.ValueAnimator
-    public final void setFloatValues(float[] fArr) {
-        super.setFloatValues(fArr);
-        this.e = fArr;
-    }
-
-    @Override // android.animation.TimeAnimator, android.animation.ValueAnimator, android.animation.Animator
-    public final void start() {
-        setTimeListener(new TimeAnimator.TimeListener() { // from class: qza
-            @Override // android.animation.TimeAnimator.TimeListener
-            public final void onTimeUpdate(TimeAnimator timeAnimator, long j, long j2) {
-                int i;
-                rza rzaVar = rza.this;
-                int i2 = rzaVar.a;
-                if (i2 <= 0 || (i = rzaVar.b) <= 0) {
-                    rzaVar.end();
-                    return;
-                }
-                int i3 = i2 - 1;
-                rzaVar.a = i3;
-                if (rzaVar.c != null) {
-                    float[] fArr = rzaVar.e;
-                    if (fArr == null || fArr.length != 2) {
-                        rzaVar.end();
-                        return;
-                    }
-                    float interpolation = rzaVar.getInterpolator().getInterpolation(1.0f - (i3 / i));
-                    float[] fArr2 = rzaVar.e;
-                    float f = fArr2[0];
-                    rzaVar.d = Float.valueOf(((fArr2[1] - f) * interpolation) + f);
-                    rzaVar.c.onAnimationUpdate(rzaVar);
-                }
+    public static PointF a(String str) {
+        String group;
+        String group2;
+        Matcher matcher = b.matcher(str);
+        Matcher matcher2 = c.matcher(str);
+        boolean find = matcher.find();
+        boolean find2 = matcher2.find();
+        if (find) {
+            if (find2) {
+                jqd.e("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
             }
-        });
-        int duration = (int) (getDuration() / bm.t);
-        this.a = duration;
-        this.b = duration;
-        super.start();
+            group = matcher.group(1);
+            group2 = matcher.group(2);
+        } else {
+            if (!find2) {
+                return null;
+            }
+            group = matcher2.group(1);
+            group2 = matcher2.group(2);
+        }
+        group.getClass();
+        float parseFloat = Float.parseFloat(group.trim());
+        group2.getClass();
+        return new PointF(parseFloat, Float.parseFloat(group2.trim()));
     }
 }

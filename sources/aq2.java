@@ -9,48 +9,48 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class aq2 extends FrameLayout implements oxb {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class aq2 extends FrameLayout implements vxb {
     public final mf0 a;
-    public final rxb b;
+    public final yxb b;
     public final TextView c;
     public final TextView d;
 
-    public aq2(Context context, rxb rxbVar) {
+    public aq2(Context context, yxb yxbVar) {
         super(context);
-        this.b = rxbVar;
+        this.b = yxbVar;
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
         mf0Var.setRoundRadius(bm.M(20.0f));
-        addView(mf0Var, x2f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
+        addView(mf0Var, h3f.d(72, 72.0f, 49, 0.0f, 36.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.c = textView;
         textView.setTypeface(bm.o());
         textView.setTextSize(1, 20.0f);
         textView.setGravity(17);
-        addView(textView, x2f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
+        addView(textView, h3f.d(-1, -2.0f, 49, 24.0f, 123.0f, 24.0f, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 14.0f);
         textView2.setGravity(17);
         textView2.setLineSpacing(bm.M(2.0f), 1.0f);
-        addView(textView2, x2f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
+        addView(textView2, h3f.d(-1, -2.0f, 49, 32.0f, 157.0f, 32.0f, 0.0f));
         updateColors();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.A6));
-        hashSet.add(Integer.valueOf(vxb.t6));
+        hashSet.add(Integer.valueOf(cyb.A6));
+        hashSet.add(Integer.valueOf(cyb.t6));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        Drawable drawable = vxb.P0;
+        Drawable drawable = cyb.P0;
         mf0 mf0Var = this.a;
-        yt3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
+        au3.a(canvas, drawable, (mf0Var.getWidth() / 2.0f) + mf0Var.getLeft(), (mf0Var.getHeight() / 2.0f) + mf0Var.getTop(), mf0Var.getHeight());
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -66,11 +66,11 @@ public final class aq2 extends FrameLayout implements oxb {
         this.c.setText(charSequence);
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
-        int i = vxb.A6;
-        rxb rxbVar = this.b;
-        this.c.setTextColor(vxb.u0(i, rxbVar));
-        this.d.setTextColor(vxb.u0(vxb.t6, rxbVar));
+        int i = cyb.A6;
+        yxb yxbVar = this.b;
+        this.c.setTextColor(cyb.u0(i, yxbVar));
+        this.d.setTextColor(cyb.u0(cyb.t6, yxbVar));
     }
 }

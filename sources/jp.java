@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jp extends es5 {
+public final class jp extends gs5 {
     public final String b;
     public final String c;
     public final short d;
@@ -20,9 +20,9 @@ public final class jp extends es5 {
         this.e = bArr;
     }
 
-    @Override // es5, fm7
-    public final void b(nz6 nz6Var) {
-        nz6Var.a(this.d, this.e);
+    @Override // gs5, im7
+    public final void b(qz6 qz6Var) {
+        qz6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -42,7 +42,7 @@ public final class jp extends es5 {
         return Arrays.hashCode(this.e) + ((h + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // es5
+    @Override // gs5
     public final String toString() {
         return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }

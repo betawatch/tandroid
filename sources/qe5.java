@@ -1,36 +1,36 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qe5 implements ViewTreeObserver.OnPreDrawListener {
+public final /* synthetic */ class qe5 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sf5 b;
+    public final /* synthetic */ de b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ qe5(sf5 sf5Var, byte b) {
+    public /* synthetic */ qe5(Object obj, de deVar, EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = sf5Var;
+        this.d = obj;
+        this.b = deVar;
+        this.c = editTextBoldCursor;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        sf5 sf5Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        de deVar = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                sf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                sf5Var.P3.h(null);
-                bm.Y3(sf5Var.a4);
-                sf5Var.b.requestLayout();
+                ((we5) obj).b.f1(null, deVar, editTextBoldCursor, true);
                 break;
             default:
-                sf5Var.F1.getViewTreeObserver().removeOnPreDrawListener(this);
-                sf5Var.P3.h(null);
-                bm.Y3(sf5Var.a4);
-                sf5Var.b.requestLayout();
+                ((re5) obj).n1.b.f1(null, deVar, editTextBoldCursor, true);
                 break;
         }
-        return false;
     }
 }

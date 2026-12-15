@@ -1,31 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jgf {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final pud e;
-    public final String f;
-    public final Boolean g;
-    public final Boolean h;
-    public final Boolean i;
-    public final Integer j;
-    public final Integer k;
-
-    public /* synthetic */ jgf(v7f v7fVar) {
-        this.a = v7fVar.a;
-        this.b = v7fVar.b;
-        this.c = v7fVar.c;
-        this.d = v7fVar.d;
-        this.e = (pud) v7fVar.k;
-        this.f = v7fVar.e;
-        this.g = v7fVar.f;
-        this.h = v7fVar.g;
-        this.i = v7fVar.h;
-        this.j = v7fVar.i;
-        this.k = v7fVar.j;
+public abstract class jgf {
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                xad.f(ps9.j(i2, "at index "));
+                return;
+            }
+        }
     }
 }

@@ -1,40 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class o0d extends FrameLayout {
-    public View a;
-    public float b;
-    public int c;
-    public final nd d;
-    public final /* synthetic */ z0d e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class o0d implements nv7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ lm5 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o0d(z0d z0dVar, Context context) {
-        super(context);
-        this.e = z0dVar;
-        this.d = new nd(this, (byte) 11);
+    public o0d(int i, TL_wallet.walletTransaction[] wallettransactionArr, lm5 lm5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = lm5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        getViewTreeObserver().addOnPreDrawListener(this.d);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        getViewTreeObserver().removeOnPreDrawListener(this.d);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.e.c1();
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == rv7.e4 || i == rv7.f4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 >= size) {
+                    wallettransaction = null;
+                    break;
+                }
+                Object obj = arrayList.get(i3);
+                i3++;
+                wallettransaction = (TL_wallet.walletTransaction) obj;
+                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                if (wallettransaction == wallettransaction2 || c.A0(wallettransaction2, wallettransaction)) {
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
+        }
     }
 }

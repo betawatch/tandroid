@@ -1,20 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum i4c extends t6c {
-    public i4c() {
-        super("RawtextLessthanSign", 13);
+public final class i4c extends c4 {
+    public static final Parcelable.Creator<i4c> CREATOR = new dpd(9);
+    public final g4c a;
+    public final String b;
+
+    static {
+        new i4c("supported", null);
+        new i4c("not-supported", null);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        if (ul1Var.m('/')) {
-            d4cVar.e();
-            d4cVar.a(t6c.E);
-        } else {
-            d4cVar.f('<');
-            d4cVar.c = t6c.e;
+    public i4c(String str, String str2) {
+        j7f.h(str);
+        try {
+            this.a = g4c.a(str);
+            this.b = str2;
+        } catch (h4c e) {
+            throw new IllegalArgumentException(e);
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof i4c)) {
+            return false;
+        }
+        i4c i4cVar = (i4c) obj;
+        return igf.a(this.a, i4cVar.a) && igf.a(this.b, i4cVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 2, this.a.a);
+        m9f.l(parcel, 3, this.b);
+        m9f.s(parcel, r);
     }
 }

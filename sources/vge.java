@@ -1,75 +1,60 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vge extends t2f {
-    private static final vge zzg;
-    private static volatile jbf zzh;
+public final class vge extends d3f {
+    private static final vge zzl;
+    private static volatile tbf zzm;
     private int zzc;
-    private yge zzd;
-    private ahe zze;
-    private q4f zzf = acf.d;
+    private boolean zze;
+    private int zzf;
+    private long zzg;
+    private long zzh;
+    private long zzi;
+    private boolean zzk;
+    private String zzd = "";
+    private String zzj = "";
 
     static {
         vge vgeVar = new vge();
-        zzg = vgeVar;
-        t2f.g(vge.class, vgeVar);
+        zzl = vgeVar;
+        d3f.g(vge.class, vgeVar);
     }
 
-    public static uge l() {
-        return (uge) ((p2f) zzg.d(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, jbf] */
-    @Override // t2f
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, tbf] */
+    @Override // d3f
     public final Object d(int i) {
-        jbf jbfVar;
-        switch (she.a[i - 1]) {
+        tbf tbfVar;
+        switch (cie.a[i - 1]) {
             case 1:
                 return new vge();
             case 2:
-                return new uge(zzg);
+                return new qge(zzl);
             case 3:
-                return new ybf(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b", new Object[]{"zzc", "zzd", "zze", "zzf", oge.class});
+                return new icf(zzl, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဌ\u0002\u0004ဂ\u0003\u0005ဂ\u0004\u0006ဂ\u0005\u0007ဈ\u0006\bဇ\u0007", new Object[]{"zzc", "zzd", "zze", "zzf", sie.b, "zzg", "zzh", "zzi", "zzj", "zzk"});
             case 4:
-                return zzg;
+                return zzl;
             case 5:
-                jbf jbfVar2 = zzh;
-                if (jbfVar2 != null) {
-                    return jbfVar2;
+                tbf tbfVar2 = zzm;
+                if (tbfVar2 != null) {
+                    return tbfVar2;
                 }
                 synchronized (vge.class) {
-                    jbf jbfVar3 = zzh;
-                    jbfVar = jbfVar3;
-                    if (jbfVar3 == null) {
-                        ?? o2fVar = new o2f();
-                        zzh = o2fVar;
-                        jbfVar = o2fVar;
+                    tbf tbfVar3 = zzm;
+                    tbfVar = tbfVar3;
+                    if (tbfVar3 == null) {
+                        ?? y2fVar = new y2f();
+                        zzm = y2fVar;
+                        tbfVar = y2fVar;
                     }
                 }
-                return jbfVar;
+                return tbfVar;
             case 6:
                 return (byte) 1;
             default:
-                oad.b();
+                xad.b();
             case 7:
                 return null;
         }
-    }
-
-    public final void j(yge ygeVar) {
-        this.zzd = ygeVar;
-        this.zzc |= 1;
-    }
-
-    public final void k(ArrayList arrayList) {
-        q4f q4fVar = this.zzf;
-        if (!q4fVar.zza()) {
-            int size = q4fVar.size();
-            this.zzf = q4fVar.zza(size == 0 ? 10 : size << 1);
-        }
-        wse.a(arrayList, this.zzf);
     }
 }

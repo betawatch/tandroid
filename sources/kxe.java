@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kxe implements cz7 {
-    public static final kxe a = new kxe();
+public final class kxe extends ted {
+    public final /* synthetic */ rre b;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kxe(rre rreVar) {
+        super((byte) 5, false);
+        this.b = rreVar;
+        attachInterface(this, "com.google.android.gms.clearcut.internal.IClearcutLoggerCallbacks");
     }
 }

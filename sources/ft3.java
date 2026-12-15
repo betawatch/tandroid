@@ -1,96 +1,67 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ft3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ it3 b;
-    public final /* synthetic */ TLRPC.Document c;
-    public final /* synthetic */ xa7 d;
+    public final /* synthetic */ kt3 b;
+    public final /* synthetic */ ab7 c;
 
-    public /* synthetic */ ft3(it3 it3Var, TLRPC.Document document, xa7 xa7Var, byte b) {
+    public /* synthetic */ ft3(kt3 kt3Var, ab7 ab7Var, byte b) {
         this.a = b;
-        this.b = it3Var;
-        this.c = document;
-        this.d = xa7Var;
+        this.b = kt3Var;
+        this.c = ab7Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        byte b;
-        TLRPC.Document F0;
-        TLRPC.Document F02;
-        byte b2 = this.a;
-        xa7 xa7Var = this.d;
-        TLRPC.Document document = this.c;
-        it3 it3Var = this.b;
-        byte b3 = 1;
-        switch (b2) {
+        byte b = this.a;
+        ab7 ab7Var = this.c;
+        kt3 kt3Var = this.b;
+        switch (b) {
             case 0:
-                ArrayList arrayList = it3Var.I;
-                ArrayList arrayList2 = it3Var.H;
-                int i = 0;
-                while (true) {
-                    if (i < arrayList.size()) {
-                        xa7 xa7Var2 = (xa7) arrayList.get(i);
-                        if (xa7Var2 == null || (F02 = xa7Var2.F0()) == null || F02.id != document.id) {
-                            i++;
-                        } else {
-                            b = 1;
-                        }
-                    } else {
-                        b = 0;
-                    }
+                try {
+                    SQLitePreparedStatement executeFast = kt3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+                    executeFast.bindInteger(1, ab7Var.F0().dc_id);
+                    executeFast.bindLong(2, ab7Var.F0().id);
+                    executeFast.step();
+                    executeFast.dispose();
+                    break;
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return;
                 }
-                if (b == 0) {
-                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                        xa7 xa7Var3 = (xa7) arrayList2.get(i2);
-                        if (xa7Var3 != null && (F0 = xa7Var3.F0()) != null && F0.id == document.id) {
-                            if (b3 == 0) {
-                                arrayList2.add(0, xa7Var);
-                                it3Var.getMessagesStorage().a.b(new dt3(it3Var, xa7Var, (byte) 2));
-                            }
-                            it3Var.getNotificationCenter().k(ov7.g5, new Object[0]);
-                            break;
-                        }
-                    }
+            case 1:
+                try {
+                    Locale locale = Locale.ENGLISH;
+                    kt3Var.getMessagesStorage().b.executeFast("UPDATE downloading_documents SET state = 1, date = " + System.currentTimeMillis() + " WHERE hash = " + ab7Var.F0().dc_id + " AND id = " + ab7Var.F0().id).stepThis().dispose();
+                    kt3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    bg4.g(e2, true);
                 }
-                b3 = b;
-                if (b3 == 0) {
-                }
-                it3Var.getNotificationCenter().k(ov7.g5, new Object[0]);
-                break;
             default:
-                ArrayList arrayList3 = it3Var.I;
-                ArrayList arrayList4 = it3Var.H;
-                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
-                    if (((xa7) arrayList4.get(i3)).F0() != null && ((xa7) arrayList4.get(i3)).F0().id == document.id) {
-                        arrayList4.remove(i3);
-                        int i4 = 0;
-                        while (true) {
-                            if (i4 >= arrayList3.size()) {
-                                arrayList3.add(0, xa7Var);
-                                it3Var.J.put(xa7Var.f1(), xa7Var);
-                                p1 p1Var = it3Var.T;
-                                bm.r(p1Var);
-                                bm.g3(p1Var, 60000L);
-                            } else if (((xa7) arrayList3.get(i4)).F0() == null || ((xa7) arrayList3.get(i4)).F0().id != document.id) {
-                                i4++;
-                            }
-                        }
-                        it3Var.getNotificationCenter().k(ov7.g5, new Object[0]);
-                        it3Var.getMessagesStorage().a.b(new dt3(it3Var, xa7Var, b3));
-                        break;
-                    }
+                try {
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(ab7Var.k.getObjectSize());
+                    ab7Var.k.serializeToStream(nativeByteBuffer);
+                    SQLitePreparedStatement executeFast2 = kt3Var.getMessagesStorage().b.executeFast("REPLACE INTO downloading_documents VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.bindByteBuffer(1, nativeByteBuffer);
+                    executeFast2.bindInteger(2, ab7Var.F0().dc_id);
+                    executeFast2.bindLong(3, ab7Var.F0().id);
+                    executeFast2.bindInteger(4, 0);
+                    executeFast2.bindLong(5, System.currentTimeMillis());
+                    executeFast2.step();
+                    executeFast2.dispose();
+                    nativeByteBuffer.reuse();
+                    break;
+                } catch (Exception e3) {
+                    bg4.g(e3, true);
+                    return;
                 }
-                break;
         }
     }
 }

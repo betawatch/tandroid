@@ -1,14 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Paint;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class mbd {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final z2d g = new z2d(this, (byte) 13);
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public interface mbd {
-    Bitmap canvas(int i);
-
-    Paint deviceFont(int i);
-
-    Bitmap image(int i);
+    public mbd(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+    }
 }

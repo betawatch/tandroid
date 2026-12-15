@@ -11,25 +11,25 @@ import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f92 implements jmc {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f92 implements qmc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ boolean[] b;
     public final /* synthetic */ o61 c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ rxb e;
+    public final /* synthetic */ yxb e;
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object i;
     public final /* synthetic */ KeyEvent.Callback j;
 
-    public /* synthetic */ f92(String str, String[] strArr, ImageView imageView, rxb rxbVar, boolean z, int[] iArr, o61 o61Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
+    public /* synthetic */ f92(String str, String[] strArr, ImageView imageView, yxb yxbVar, boolean z, int[] iArr, o61 o61Var, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
         this.f = str;
         this.g = strArr;
         this.h = imageView;
-        this.e = rxbVar;
+        this.e = yxbVar;
         this.d = z;
         this.i = iArr;
         this.c = o61Var;
@@ -37,10 +37,10 @@ public final /* synthetic */ class f92 implements jmc {
         this.b = zArr;
     }
 
-    @Override // jmc
+    @Override // qmc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        rxb rxbVar = this.e;
+        yxb yxbVar = this.e;
         KeyEvent.Callback callback = this.j;
         Object obj3 = this.i;
         Object obj4 = this.h;
@@ -58,14 +58,14 @@ public final /* synthetic */ class f92 implements jmc {
                 Boolean bool = (Boolean) obj2;
                 if (TextUtils.equals((String) obj6, ((String[]) obj5)[0])) {
                     if (bool.booleanValue()) {
-                        xyb.s(imageView, vxb.k7, rxbVar, PorterDuff.Mode.SRC_IN);
+                        ezb.s(imageView, cyb.k7, yxbVar, PorterDuff.Mode.SRC_IN);
                         if (!z) {
                             int i = -iArr[0];
                             iArr[0] = i;
                             bm.D3(i, imageView, null);
                         }
                     } else {
-                        xyb.s(imageView, vxb.A6, rxbVar, PorterDuff.Mode.SRC_IN);
+                        ezb.s(imageView, cyb.A6, yxbVar, PorterDuff.Mode.SRC_IN);
                     }
                     if (bitmap != null) {
                         imageView.setImageBitmap(bitmap);
@@ -77,28 +77,28 @@ public final /* synthetic */ class f92 implements jmc {
                 }
                 break;
             default:
-                ya5 ya5Var = (ya5) obj6;
+                ab5 ab5Var = (ab5) obj6;
                 boolean[] zArr2 = (boolean[]) obj5;
                 c cVar = (c) obj4;
                 TextView textView = (TextView) obj3;
-                dr7 dr7Var = (dr7) callback;
+                gr7 gr7Var = (gr7) callback;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str = (String) obj2;
-                if (!zArr[0] && !ya5Var.m && !ya5Var.n) {
-                    boolean z2 = ya5Var.p;
+                if (!zArr[0] && !ab5Var.m && !ab5Var.n) {
+                    boolean z2 = ab5Var.p;
                     zArr2[0] = z2;
                     o61Var.setEnabled(z2);
                     if (!zArr2[0]) {
                         if (str == null) {
-                            str = fi6.M0(2131742457, null);
-                            cb5.m("preview", str);
+                            str = hi6.M0(2131742457, null);
+                            eb5.m("preview", str);
                         }
-                        m41.d0(str, dr7Var.E, rxbVar);
+                        m41.d0(str, gr7Var.E, yxbVar);
                         break;
                     } else if (!z) {
                         SpannableStringBuilder r = c.r(wallettransaction.fee, true);
                         CharSequence q = cVar.q(wallettransaction.fee, true);
-                        textView.setText(TextUtils.isEmpty(q) ? fi6.V(null, null, 2131742672, r) : fi6.V(null, null, 2131742671, r, q));
+                        textView.setText(TextUtils.isEmpty(q) ? hi6.V(null, null, 2131742672, r) : hi6.V(null, null, 2131742671, r, q));
                         break;
                     }
                 }
@@ -106,15 +106,15 @@ public final /* synthetic */ class f92 implements jmc {
         }
     }
 
-    public /* synthetic */ f92(boolean[] zArr, ya5 ya5Var, boolean[] zArr2, o61 o61Var, boolean z, c cVar, TextView textView, dr7 dr7Var, rxb rxbVar) {
+    public /* synthetic */ f92(boolean[] zArr, ab5 ab5Var, boolean[] zArr2, o61 o61Var, boolean z, c cVar, TextView textView, gr7 gr7Var, yxb yxbVar) {
         this.b = zArr;
-        this.f = ya5Var;
+        this.f = ab5Var;
         this.g = zArr2;
         this.c = o61Var;
         this.d = z;
         this.h = cVar;
         this.i = textView;
-        this.j = dr7Var;
-        this.e = rxbVar;
+        this.j = gr7Var;
+        this.e = yxbVar;
     }
 }

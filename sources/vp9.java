@@ -1,36 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vp9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gr9 b;
-    public final /* synthetic */ int c;
+public final class vp9 {
+    public final long a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final boolean f;
+    public final boolean g;
+    public final u67 h;
+    public final ArrayList i;
+    public final ArrayList j;
 
-    public /* synthetic */ vp9(gr9 gr9Var, int i, byte b) {
-        this.a = b;
-        this.b = gr9Var;
+    public vp9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, u67 u67Var, ArrayList arrayList, ArrayList arrayList2) {
+        this.a = j;
+        this.b = bArr;
         this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gr9 gr9Var = this.b;
-        switch (b) {
-            case 0:
-                gr9Var.l4(i);
-                break;
-            case 1:
-                gr9Var.k4(i);
-                break;
-            case 2:
-                gr9Var.m4(i);
-                break;
-            default:
-                gr9Var.scrollBy(0, i);
-                break;
-        }
+        this.d = i2;
+        this.e = z;
+        this.f = z2;
+        this.g = z3;
+        this.h = u67Var;
+        this.i = arrayList;
+        this.j = arrayList2;
     }
 }

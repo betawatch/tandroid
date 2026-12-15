@@ -1,43 +1,55 @@
 // default package
 
+import android.graphics.Rect;
+import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class xpa extends rg9 {
-    public final /* synthetic */ npa a;
-    public final /* synthetic */ opa b;
-    public final /* synthetic */ nsa c;
+public final class xpa extends og9 {
+    public final /* synthetic */ qpa a;
+    public final /* synthetic */ qsa b;
 
-    public xpa(nsa nsaVar, npa npaVar, opa opaVar) {
-        this.c = nsaVar;
-        this.a = npaVar;
-        this.b = opaVar;
+    public xpa(qsa qsaVar, qpa qpaVar) {
+        this.b = qsaVar;
+        this.a = qpaVar;
     }
 
-    @Override // rg9
-    public final void a(RecyclerView recyclerView, int i) {
-        this.c.e1 = i != 0;
-    }
-
-    @Override // rg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3;
-        int i4;
-        nsa nsaVar = this.c;
-        csa[] csaVarArr = nsaVar.w1;
-        opa opaVar = this.b;
-        npa npaVar = this.a;
-        nsaVar.A(npaVar, (ag9) recyclerView, opaVar);
-        if (i2 != 0 && ((i4 = nsaVar.n0[0].F) == 0 || i4 == 5)) {
-            csaVarArr[0].a.isEmpty();
+    @Override // og9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
+        qpa qpaVar = this.a;
+        if (qpaVar.h.getAdapter() == this.b.R) {
+            int T = RecyclerView.T(view);
+            rect.left = 0;
+            rect.bottom = 0;
+            rpa rpaVar = qpaVar.x;
+            rpaVar.z1();
+            if (T <= rpaVar.U) {
+                rect.top = 0;
+            } else {
+                rect.top = bm.M(2.0f);
+            }
+            rect.right = qpaVar.x.C1(T) ? 0 : bm.M(2.0f);
+            return;
         }
-        if (i2 != 0 && ((i3 = npaVar.F) == 0 || nsa.m0(i3))) {
-            nsa.q1(npaVar, csaVarArr, true);
+        if (!(view instanceof tsa)) {
+            rect.left = 0;
+            rect.top = 0;
+            rect.bottom = 0;
+            rect.right = 0;
+            return;
         }
-        npaVar.h.R0(true);
-        if (npaVar.G != null) {
-            npaVar.invalidate();
-        }
+        tsa tsaVar = (tsa) view;
+        qpaVar.h.getClass();
+        int T2 = RecyclerView.T(tsaVar);
+        int i = qpaVar.x.J;
+        tsaVar.b0 = T2 < i;
+        int i2 = T2 % i;
+        tsaVar.W = i2 == 0;
+        tsaVar.a0 = i2 == i - 1;
+        rect.left = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        rect.right = 0;
     }
 }

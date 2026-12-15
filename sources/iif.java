@@ -1,122 +1,398 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.TreeMap;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class iif {
-    public static final yue a(nve nveVar) {
-        try {
-            xnc d = nveVar.d();
-            if (d == null) {
-                throw new vte("Parser being asked to parse an empty input stream");
+    public static int a(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public static int b(int i, byte[] bArr, int i2, int i3, a5f a5fVar, mqd mqdVar) {
+        m3f m3fVar = (m3f) a5fVar;
+        int h = h(bArr, i2, mqdVar);
+        m3fVar.i(mqdVar.a);
+        while (h < i3) {
+            int h2 = h(bArr, h, mqdVar);
+            if (i != mqdVar.a) {
+                break;
             }
-            try {
-                byte b = d.b;
-                byte b2 = d.a;
-                int i = 0;
-                if (b2 == Byte.MIN_VALUE) {
-                    long a = nveVar.a();
-                    if (a > 1000) {
-                        throw new vte("Parser being asked to read a large CBOR array");
-                    }
-                    b(b, a);
-                    yue[] yueVarArr = new yue[(int) a];
-                    while (i < a) {
-                        yueVarArr[i] = a(nveVar);
-                        i++;
-                    }
-                    return new dte(exd.B(yueVarArr));
-                }
-                if (b2 != -96) {
-                    if (b2 == -64) {
-                        throw new vte("Tags are currently unsupported");
-                    }
-                    if (b2 == -32) {
-                        return new ite(nveVar.e());
-                    }
-                    if (b2 == 0 || b2 == 32) {
-                        long b3 = nveVar.b();
-                        b(b, b3 > 0 ? b3 : ~b3);
-                        return new aue(b3);
-                    }
-                    if (b2 == 64) {
-                        nveVar.h((byte) 64);
-                        byte[] j = nveVar.j();
-                        int length = j.length;
-                        b(b, length);
-                        return new jte(wpe.o(length, j));
-                    }
-                    if (b2 != 96) {
-                        throw new vte("Unidentifiable major type: " + ((b2 >> 5) & 7));
-                    }
-                    nveVar.h((byte) 96);
-                    String str = new String(nveVar.j(), StandardCharsets.UTF_8);
-                    b(b, str.length());
-                    return new nue(str);
-                }
-                long c = nveVar.c();
-                if (c > 1000) {
-                    throw new vte("Parser being asked to read a large CBOR map");
-                }
-                b(b, c);
-                int i2 = (int) c;
-                bza[] bzaVarArr = new bza[i2];
-                yue yueVar = null;
-                int i3 = 0;
-                while (i3 < c) {
-                    yue a2 = a(nveVar);
-                    if (yueVar != null && a2.compareTo(yueVar) <= 0) {
-                        throw new in2("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + yueVar.toString() + "\nCurrent key: " + a2.toString());
-                    }
-                    bzaVarArr[i3] = new bza(a2, a(nveVar), (byte) 21);
-                    i3++;
-                    yueVar = a2;
-                }
-                TreeMap treeMap = new TreeMap();
-                while (i < i2) {
-                    bza bzaVar = bzaVarArr[i];
-                    if (treeMap.containsKey((yue) bzaVar.b)) {
-                        throw new in2("Attempted to add duplicate key to canonical CBOR Map.");
-                    }
-                    treeMap.put((yue) bzaVar.b, (yue) bzaVar.c);
-                    i++;
-                }
-                return new jue(vyd.c(treeMap));
-            } catch (IOException | RuntimeException e) {
-                throw new vte(e);
+            h = h(bArr, h2, mqdVar);
+            m3fVar.i(mqdVar.a);
+        }
+        return h;
+    }
+
+    public static int c(int i, byte[] bArr, int i2, int i3, gff gffVar, mqd mqdVar) {
+        if ((i >>> 3) == 0) {
+            throw new v4f("Protocol message contained an invalid tag (zero).");
+        }
+        int i4 = i & 7;
+        if (i4 == 0) {
+            int i5 = i(bArr, i2, mqdVar);
+            gffVar.a(i, Long.valueOf(mqdVar.b));
+            return i5;
+        }
+        if (i4 == 1) {
+            gffVar.a(i, Long.valueOf(j(i2, bArr)));
+            return i2 + 8;
+        }
+        if (i4 == 2) {
+            int h = h(bArr, i2, mqdVar);
+            int i6 = mqdVar.a;
+            if (i6 < 0) {
+                throw v4f.b();
             }
-        } catch (IOException e2) {
-            throw new vte(e2);
+            if (i6 > bArr.length - h) {
+                throw v4f.a();
+            }
+            if (i6 == 0) {
+                gffVar.a(i, iye.c);
+            } else {
+                gffVar.a(i, iye.j(h, i6, bArr));
+            }
+            return h + i6;
+        }
+        if (i4 != 3) {
+            if (i4 != 5) {
+                throw new v4f("Protocol message contained an invalid tag (zero).");
+            }
+            gffVar.a(i, Integer.valueOf(a(i2, bArr)));
+            return i2 + 4;
+        }
+        gff b = gff.b();
+        int i7 = (i & (-8)) | 4;
+        int i8 = 0;
+        while (true) {
+            if (i2 >= i3) {
+                break;
+            }
+            int h2 = h(bArr, i2, mqdVar);
+            int i9 = mqdVar.a;
+            if (i9 == i7) {
+                i8 = i9;
+                i2 = h2;
+                break;
+            }
+            i2 = c(i9, bArr, h2, i3, b, mqdVar);
+            i8 = i9;
+        }
+        if (i2 > i3 || i8 != i7) {
+            throw new v4f("Failed to parse the message.");
+        }
+        gffVar.a(i, b);
+        return i2;
+    }
+
+    public static int d(int i, byte[] bArr, int i2, mqd mqdVar) {
+        int i3 = i & rv7.K1;
+        int i4 = i2 + 1;
+        byte b = bArr[i2];
+        if (b >= 0) {
+            mqdVar.a = i3 | (b << 7);
+            return i4;
+        }
+        int i5 = i3 | ((b & Byte.MAX_VALUE) << 7);
+        int i6 = i2 + 2;
+        byte b2 = bArr[i4];
+        if (b2 >= 0) {
+            mqdVar.a = i5 | (b2 << 14);
+            return i6;
+        }
+        int i7 = i5 | ((b2 & Byte.MAX_VALUE) << 14);
+        int i8 = i2 + 3;
+        byte b3 = bArr[i6];
+        if (b3 >= 0) {
+            mqdVar.a = i7 | (b3 << 21);
+            return i8;
+        }
+        int i9 = i7 | ((b3 & Byte.MAX_VALUE) << 21);
+        int i10 = i2 + 4;
+        byte b4 = bArr[i8];
+        if (b4 >= 0) {
+            mqdVar.a = i9 | (b4 << 28);
+            return i10;
+        }
+        int i11 = i9 | ((b4 & Byte.MAX_VALUE) << 28);
+        while (true) {
+            int i12 = i10 + 1;
+            if (bArr[i10] >= 0) {
+                mqdVar.a = i11;
+                return i12;
+            }
+            i10 = i12;
         }
     }
 
-    public static final void b(byte b, long j) {
-        switch (b) {
-            case 24:
-                if (j < 24) {
-                    throw new in2(zs8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
-                }
-                return;
-            case 25:
-                if (j < 256) {
-                    throw new in2(zs8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
-                }
-                return;
-            case 26:
-                if (j < 65536) {
-                    throw new in2(zs8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
-                }
-                return;
-            case 27:
-                if (j < 4294967296L) {
-                    throw new in2(zs8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
-                }
-                return;
-            default:
-                return;
+    public static int e(ncf ncfVar, int i, byte[] bArr, int i2, int i3, a5f a5fVar, mqd mqdVar) {
+        int g = g(ncfVar, bArr, i2, i3, mqdVar);
+        a5fVar.add(mqdVar.c);
+        while (g < i3) {
+            int h = h(bArr, g, mqdVar);
+            if (i != mqdVar.a) {
+                break;
+            }
+            g = g(ncfVar, bArr, h, i3, mqdVar);
+            a5fVar.add(mqdVar.c);
         }
+        return g;
+    }
+
+    public static int f(ncf ncfVar, byte[] bArr, int i, int i2, int i3, mqd mqdVar) {
+        haf hafVar = (haf) ncfVar;
+        Object zza = hafVar.zza();
+        int j = hafVar.j(zza, bArr, i, i2, i3, mqdVar);
+        hafVar.b(zza);
+        mqdVar.c = zza;
+        return j;
+    }
+
+    public static int g(ncf ncfVar, byte[] bArr, int i, int i2, mqd mqdVar) {
+        int i3 = i + 1;
+        int i4 = bArr[i];
+        if (i4 < 0) {
+            i3 = d(i4, bArr, i3, mqdVar);
+            i4 = mqdVar.a;
+        }
+        int i5 = i3;
+        if (i4 < 0 || i4 > i2 - i5) {
+            throw v4f.a();
+        }
+        Object zza = ncfVar.zza();
+        int i6 = i5 + i4;
+        ncfVar.c(zza, bArr, i5, i6, mqdVar);
+        ncfVar.b(zza);
+        mqdVar.c = zza;
+        return i6;
+    }
+
+    public static int h(byte[] bArr, int i, mqd mqdVar) {
+        int i2 = i + 1;
+        byte b = bArr[i];
+        if (b < 0) {
+            return d(b, bArr, i2, mqdVar);
+        }
+        mqdVar.a = b;
+        return i2;
+    }
+
+    public static int i(byte[] bArr, int i, mqd mqdVar) {
+        int i2 = i + 1;
+        long j = bArr[i];
+        if (j >= 0) {
+            mqdVar.b = j;
+            return i2;
+        }
+        int i3 = i + 2;
+        byte b = bArr[i2];
+        long j2 = (j & 127) | ((b & Byte.MAX_VALUE) << 7);
+        int i4 = 7;
+        while (b < 0) {
+            int i5 = i3 + 1;
+            i4 += 7;
+            j2 |= (r10 & Byte.MAX_VALUE) << i4;
+            b = bArr[i3];
+            i3 = i5;
+        }
+        mqdVar.b = j2;
+        return i3;
+    }
+
+    public static long j(int i, byte[] bArr) {
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    public static int k(byte[] bArr, int i, mqd mqdVar) {
+        int h = h(bArr, i, mqdVar);
+        int i2 = mqdVar.a;
+        if (i2 < 0) {
+            throw v4f.b();
+        }
+        if (i2 == 0) {
+            mqdVar.c = "";
+            return h;
+        }
+        mqdVar.c = new String(bArr, h, i2, w3f.a);
+        return h + i2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0046  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x0115  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int l(byte[] bArr, int i, mqd mqdVar) {
+        String str;
+        int h = h(bArr, i, mqdVar);
+        int i2 = mqdVar.a;
+        if (i2 < 0) {
+            throw v4f.b();
+        }
+        if (i2 == 0) {
+            mqdVar.c = "";
+            return h;
+        }
+        byte b = -16;
+        byte b2 = -32;
+        switch (hgf.a.a) {
+            case 0:
+                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
+                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
+                }
+                int i3 = h + i2;
+                char[] cArr = new char[i2];
+                int i4 = h;
+                int i5 = 0;
+                while (i4 < i3) {
+                    byte b3 = bArr[i4];
+                    if (b3 < 0) {
+                        while (i4 < i3) {
+                            int i6 = i4 + 1;
+                            byte b4 = bArr[i4];
+                            if (b4 >= 0) {
+                                int i7 = i5 + 1;
+                                cArr[i5] = (char) b4;
+                                while (i6 < i3) {
+                                    byte b5 = bArr[i6];
+                                    if (b5 >= 0) {
+                                        i6++;
+                                        cArr[i7] = (char) b5;
+                                        i7++;
+                                    } else {
+                                        i5 = i7;
+                                        i4 = i6;
+                                    }
+                                }
+                                i5 = i7;
+                                i4 = i6;
+                            } else if (b4 < -32) {
+                                if (i6 >= i3) {
+                                    throw v4f.c();
+                                }
+                                i4 += 2;
+                                yjf.c(b4, bArr[i6], cArr, i5);
+                                i5++;
+                            } else if (b4 < -16) {
+                                if (i6 >= i3 - 1) {
+                                    throw v4f.c();
+                                }
+                                int i8 = i4 + 2;
+                                i4 += 3;
+                                yjf.b(b4, bArr[i6], bArr[i8], cArr, i5);
+                                i5++;
+                            } else {
+                                if (i6 >= i3 - 2) {
+                                    throw v4f.c();
+                                }
+                                byte b6 = bArr[i6];
+                                int i9 = i4 + 3;
+                                byte b7 = bArr[i4 + 2];
+                                i4 += 4;
+                                int i10 = i5;
+                                yjf.a(b4, b6, b7, bArr[i9], cArr, i10);
+                                i5 = i10 + 2;
+                            }
+                        }
+                        str = new String(cArr, 0, i5);
+                        break;
+                    } else {
+                        i4++;
+                        cArr[i5] = (char) b3;
+                        i5++;
+                    }
+                }
+                while (i4 < i3) {
+                }
+                str = new String(cArr, 0, i5);
+            default:
+                if ((h | i2 | ((bArr.length - h) - i2)) < 0) {
+                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(h), Integer.valueOf(i2)));
+                }
+                int i11 = h + i2;
+                char[] cArr2 = new char[i2];
+                int i12 = h;
+                int i13 = 0;
+                while (i12 < i11) {
+                    byte a = zff.a(i12, bArr);
+                    if (a < 0) {
+                        while (i12 < i11) {
+                            int i14 = i12 + 1;
+                            byte a2 = zff.a(i12, bArr);
+                            if (a2 >= 0) {
+                                int i15 = i13 + 1;
+                                cArr2[i13] = (char) a2;
+                                while (i14 < i11) {
+                                    byte a3 = zff.a(i14, bArr);
+                                    if (a3 >= 0) {
+                                        i14++;
+                                        cArr2[i15] = (char) a3;
+                                        i15++;
+                                    } else {
+                                        i13 = i15;
+                                        i12 = i14;
+                                    }
+                                }
+                                i13 = i15;
+                                i12 = i14;
+                            } else if (a2 < b2) {
+                                if (i14 >= i11) {
+                                    throw v4f.c();
+                                }
+                                i12 += 2;
+                                yjf.c(a2, zff.a(i14, bArr), cArr2, i13);
+                                i13++;
+                            } else if (a2 < b) {
+                                if (i14 >= i11 - 1) {
+                                    throw v4f.c();
+                                }
+                                int i16 = i12 + 2;
+                                i12 += 3;
+                                yjf.b(a2, zff.a(i14, bArr), zff.a(i16, bArr), cArr2, i13);
+                                i13++;
+                            } else {
+                                if (i14 >= i11 - 2) {
+                                    throw v4f.c();
+                                }
+                                byte a4 = zff.a(i14, bArr);
+                                int i17 = i12 + 3;
+                                byte a5 = zff.a(i12 + 2, bArr);
+                                i12 += 4;
+                                int i18 = i13;
+                                yjf.a(a2, a4, a5, zff.a(i17, bArr), cArr2, i18);
+                                i13 = i18 + 2;
+                            }
+                            b = -16;
+                            b2 = -32;
+                        }
+                        str = new String(cArr2, 0, i13);
+                        break;
+                    } else {
+                        i12++;
+                        cArr2[i13] = (char) a;
+                        i13++;
+                    }
+                }
+                while (i12 < i11) {
+                }
+                str = new String(cArr2, 0, i13);
+        }
+        mqdVar.c = str;
+        return h + i2;
+    }
+
+    public static int m(byte[] bArr, int i, mqd mqdVar) {
+        int h = h(bArr, i, mqdVar);
+        int i2 = mqdVar.a;
+        if (i2 < 0) {
+            throw v4f.b();
+        }
+        if (i2 > bArr.length - h) {
+            throw v4f.a();
+        }
+        if (i2 == 0) {
+            mqdVar.c = iye.c;
+            return h;
+        }
+        mqdVar.c = iye.j(h, i2, bArr);
+        return h + i2;
     }
 }

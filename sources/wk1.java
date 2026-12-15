@@ -2,17 +2,17 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class wk1 extends e61 {
     public final /* synthetic */ byte k;
     public final /* synthetic */ Object l;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wk1(h19 h19Var) {
+    public wk1(k19 k19Var) {
         super((View) null);
         this.k = (byte) 2;
-        this.l = h19Var;
+        this.l = k19Var;
     }
 
     @Override // e61
@@ -21,13 +21,13 @@ public final class wk1 extends e61 {
         Object obj = this.l;
         switch (b) {
             case 0:
-                ((yd2) obj).r2();
+                ((yd2) obj).s2();
                 break;
             case 1:
-                ((yd2) obj).r2();
+                ((yd2) obj).s2();
                 break;
             default:
-                ((h19) obj).invalidateSelf();
+                ((k19) obj).invalidateSelf();
                 break;
         }
     }

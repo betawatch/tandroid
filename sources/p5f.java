@@ -1,37 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum p5f implements gzd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class p5f extends the {
+    private static final p5f zzb;
+    private int zzd;
+    private vye zze;
+    private long zzf;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    p5f(int i) {
-        this.a = i;
+    static {
+        p5f p5fVar = new p5f();
+        zzb = p5fVar;
+        the.k(p5f.class, p5fVar);
     }
 
-    @Override // gzd
-    public final int zza() {
-        return this.a;
+    public static /* synthetic */ void n(p5f p5fVar, vye vyeVar) {
+        p5fVar.zze = vyeVar;
+        p5fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void o(p5f p5fVar, long j) {
+        p5fVar.zzd |= 2;
+        p5fVar.zzf = j;
+    }
+
+    public static e5f p() {
+        return (e5f) zzb.f();
+    }
+
+    @Override // the
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new lqe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new p5f();
+        }
+        if (i2 == 4) {
+            return new e5f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

@@ -1,22 +1,69 @@
 // default package
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class yxa implements Spatializer$OnSpatializerStateChangedListener {
-    public final /* synthetic */ Runnable a;
+public final class yxa implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
 
-    public yxa(Runnable runnable) {
-        this.a = runnable;
+    public yxa(Object obj) {
+        this.a = obj;
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
     }
 
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof cic)) {
+            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+        }
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() <= 0 || !(obj instanceof cic)) {
+            if (Build.VERSION.SDK_INT < 28) {
+                if (i > i2) {
+                    i = 0;
+                }
+                if (i3 > i4) {
+                    i5 = i;
+                    i6 = 0;
+                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                }
+            }
+            i5 = i;
+            i6 = i3;
+            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+        }
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof cic)) {
+            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
     }
 }

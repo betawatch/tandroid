@@ -1,68 +1,85 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class djb implements qmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ljb b;
+public final class djb extends cg9 {
+    public final /* synthetic */ ejb c;
 
-    public /* synthetic */ djb(ljb ljbVar, byte b) {
-        this.a = b;
-        this.b = ljbVar;
+    public djb(ejb ejbVar) {
+        this.c = ejbVar;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        ljb ljbVar = this.b;
-        switch (b) {
-            case 0:
-                rjb rjbVar = ljbVar.a0;
-                rjbVar.i1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = rjbVar.q1;
-                hashSet.clear();
-                if (rjbVar.A1 && rjbVar.w1) {
-                    rjbVar.w1 = false;
-                }
-                qmc qmcVar = rjbVar.M1;
-                if (qmcVar != null) {
-                    qmcVar.a(rjbVar.i1);
-                }
-                xjb xjbVar = rjbVar.N1;
-                if (xjbVar != null) {
-                    xjbVar.a(new HashSet(hashSet));
-                }
-                ljbVar.h(true);
-                break;
-            case 1:
-                rjb rjbVar2 = ljbVar.a0;
-                int i = rjb.T1;
-                rjbVar2.B0(new pjb(5, rjbVar2.a, (ArrayList) obj), new pe8(rjbVar2, b2), false);
-                break;
-            case 2:
-                rjb rjbVar3 = ljbVar.a0;
-                HashSet hashSet2 = rjbVar3.q1;
-                hashSet2.add(Integer.valueOf(((sfb) obj).a));
-                ljbVar.h(true);
-                xjb xjbVar2 = rjbVar3.N1;
-                if (xjbVar2 != null) {
-                    xjbVar2.a(new HashSet(hashSet2));
-                    break;
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                ljbVar.J = str;
-                ljbVar.h(false);
-                break;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        return eh9Var.f == 2;
+    }
+
+    @Override // ig9
+    public final int b() {
+        return this.c.i1.size() + 2;
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
+        return i == 1 ? 1 : 2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
+    @Override // ig9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(eh9 eh9Var, int i) {
+        boolean z;
+        ejb ejbVar = this.c;
+        int i2 = ejbVar.h1;
+        if (eh9Var.f == 2) {
+            xjb xjbVar = (xjb) eh9Var.a;
+            xjbVar.d(true, true);
+            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) ejbVar.i1.get(i - 2);
+            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
+            if (z2) {
+                xjbVar.setUser(dlc.h(i2).f());
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
+                xjbVar.setUser(lj7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
+                xjbVar.a(0, lj7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
+            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
+                xjbVar.a(0, lj7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
+            }
+            xjbVar.f.setVisibility(8);
+            xjbVar.h.setVisibility(0);
+            TLRPC.InputPeer inputPeer2 = ejbVar.j1;
+            if (inputPeer2 != null || i != 2) {
+                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? dlc.h(ejbVar.h1).e() : si3.m(inputPeer2)) != (z2 ? dlc.h(ejbVar.h1).e() : si3.m(inputPeer))) {
+                    z = false;
+                    xjbVar.c(z, false);
+                    xjbVar.setDivider(i != b() - 1);
+                }
+            }
+            z = true;
+            xjbVar.c(z, false);
+            xjbVar.setDivider(i != b() - 1);
+        }
+    }
+
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        ejb ejbVar = this.c;
+        if (i == 0 || i == 1) {
+            view = new View(ejbVar.getContext());
+            view.setLayoutParams(new qg9(-1, i == 0 ? (bm.q.y + bm.m) - bm.M(306.0f) : bm.M(54.0f)));
+        } else {
+            view = new xjb(ejbVar.getContext(), ejbVar.H0);
+        }
+        return new nf9(view);
     }
 }

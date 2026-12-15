@@ -14,7 +14,7 @@ import android.widget.TextView;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class op {
     public Parcelable a;
@@ -74,7 +74,7 @@ public final class op {
 
     public final Bundle c(String str) {
         if (!this.d) {
-            irb.b("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
+            prb.b("You can consumeRestoredStateForKey only after super.onCreate of corresponding component");
             return null;
         }
         Bundle bundle = (Bundle) this.a;
@@ -94,21 +94,21 @@ public final class op {
         return bundle2;
     }
 
-    public final o2a d() {
+    public final r2a d() {
         String str;
-        o2a o2aVar;
-        Iterator it = ((i1a) this.f).iterator();
+        r2a r2aVar;
+        Iterator it = ((l1a) this.f).iterator();
         do {
-            e1a e1aVar = (e1a) it;
-            if (!e1aVar.hasNext()) {
+            h1a h1aVar = (h1a) it;
+            if (!h1aVar.hasNext()) {
                 return null;
             }
-            Map.Entry entry = (Map.Entry) e1aVar.next();
+            Map.Entry entry = (Map.Entry) h1aVar.next();
             entry.getClass();
             str = (String) entry.getKey();
-            o2aVar = (o2a) entry.getValue();
-        } while (!by5.a(str, "androidx.lifecycle.internal.SavedStateHandlesProvider"));
-        return o2aVar;
+            r2aVar = (r2a) entry.getValue();
+        } while (!dy5.a(str, "androidx.lifecycle.internal.SavedStateHandlesProvider"));
+        return r2aVar;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x005a A[Catch: all -> 0x0079, TryCatch #1 {all -> 0x0079, blocks: (B:3:0x0023, B:5:0x002a, B:8:0x0030, B:9:0x0053, B:11:0x005a, B:12:0x0061, B:14:0x0068, B:21:0x003c, B:23:0x0042, B:25:0x0048), top: B:2:0x0023 }] */
@@ -121,25 +121,25 @@ public final class op {
         int resourceId2;
         CompoundButton compoundButton = (CompoundButton) this.f;
         Context context = compoundButton.getContext();
-        int[] iArr = va9.m;
-        ym9 v = ym9.v(context, attributeSet, iArr, i);
+        int[] iArr = ya9.m;
+        bn9 v = bn9.v(context, attributeSet, iArr, i);
         TypedArray typedArray = (TypedArray) v.c;
-        jrc.k(compoundButton, compoundButton.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
+        rrc.k(compoundButton, compoundButton.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
         try {
             if (typedArray.hasValue(1) && (resourceId2 = typedArray.getResourceId(1, 0)) != 0) {
                 try {
-                    compoundButton.setButtonDrawable(u1e.a(compoundButton.getContext(), resourceId2));
+                    compoundButton.setButtonDrawable(e2e.a(compoundButton.getContext(), resourceId2));
                 } catch (Resources.NotFoundException unused) {
                 }
                 if (typedArray.hasValue(2)) {
                     compoundButton.setButtonTintList(v.m(2));
                 }
                 if (typedArray.hasValue(3)) {
-                    compoundButton.setButtonTintMode(zt3.b(typedArray.getInt(3, -1), null));
+                    compoundButton.setButtonTintMode(bu3.b(typedArray.getInt(3, -1), null));
                 }
             }
             if (typedArray.hasValue(0) && (resourceId = typedArray.getResourceId(0, 0)) != 0) {
-                compoundButton.setButtonDrawable(u1e.a(compoundButton.getContext(), resourceId));
+                compoundButton.setButtonDrawable(e2e.a(compoundButton.getContext(), resourceId));
             }
             if (typedArray.hasValue(2)) {
             }
@@ -150,56 +150,56 @@ public final class op {
         }
     }
 
-    public final void f(String str, o2a o2aVar) {
+    public final void f(String str, r2a r2aVar) {
         Object obj;
-        o2aVar.getClass();
-        i1a i1aVar = (i1a) this.f;
-        f1a h = i1aVar.h(str);
+        r2aVar.getClass();
+        l1a l1aVar = (l1a) this.f;
+        i1a h = l1aVar.h(str);
         if (h != null) {
             obj = h.b;
         } else {
-            f1a f1aVar = new f1a(str, o2aVar);
-            i1aVar.d++;
-            f1a f1aVar2 = i1aVar.b;
-            if (f1aVar2 == null) {
-                i1aVar.a = f1aVar;
-                i1aVar.b = f1aVar;
+            i1a i1aVar = new i1a(str, r2aVar);
+            l1aVar.d++;
+            i1a i1aVar2 = l1aVar.b;
+            if (i1aVar2 == null) {
+                l1aVar.a = i1aVar;
+                l1aVar.b = i1aVar;
             } else {
-                f1aVar2.c = f1aVar;
-                f1aVar.d = f1aVar2;
-                i1aVar.b = f1aVar;
+                i1aVar2.c = i1aVar;
+                i1aVar.d = i1aVar2;
+                l1aVar.b = i1aVar;
             }
             obj = null;
         }
-        if (((o2a) obj) == null) {
+        if (((r2a) obj) == null) {
             return;
         }
-        ei6.j("SavedStateProvider with the given key is already registered");
+        gi6.j("SavedStateProvider with the given key is already registered");
     }
 
     public final void g() {
         if (!this.e) {
-            irb.b("Can not perform this action after onSaveInstanceState");
+            prb.b("Can not perform this action after onSaveInstanceState");
             return;
         }
-        ve9 ve9Var = (ve9) this.b;
-        if (ve9Var == null) {
-            ve9Var = new ve9(this);
+        ye9 ye9Var = (ye9) this.b;
+        if (ye9Var == null) {
+            ye9Var = new ye9(this);
         }
-        this.b = ve9Var;
+        this.b = ye9Var;
         try {
-            b96.class.getDeclaredConstructor(null);
-            ve9 ve9Var2 = (ve9) this.b;
-            if (ve9Var2 != null) {
-                ve9Var2.a.add(b96.class.getName());
+            d96.class.getDeclaredConstructor(null);
+            ye9 ye9Var2 = (ye9) this.b;
+            if (ye9Var2 != null) {
+                ye9Var2.a.add(d96.class.getName());
             }
         } catch (NoSuchMethodException e) {
-            throw new IllegalArgumentException("Class " + b96.class.getSimpleName() + " must have default constructor in order to be automatically recreated", e);
+            throw new IllegalArgumentException("Class " + d96.class.getSimpleName() + " must have default constructor in order to be automatically recreated", e);
         }
     }
 
     public op() {
-        this.f = new i1a();
+        this.f = new l1a();
         this.e = true;
     }
 }

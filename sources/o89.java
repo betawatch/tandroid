@@ -1,652 +1,335 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import android.widget.FrameLayout;
-import com.android.billingclient.api.ProxyBillingActivityV2;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.io.IOException;
-import java.nio.charset.Charset;
-import java.util.ConcurrentModificationException;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.SecretMediaViewer;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.View;
+import android.view.animation.AnimationUtils;
+import j$.util.function.Consumer$-CC;
+import java.util.function.Consumer;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class o89 implements i89, kpc, bk, vt5, w59, tpc, v59, lra, jm0, bh6, e2c, o7a, e55, h9, ff8, oi9, OnSuccessListener, u9 {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o89 implements Consumer {
+    public final /* synthetic */ v89 a;
+    public final /* synthetic */ b89 b;
+    public final /* synthetic */ f89 c;
 
-    public o89(jbe jbeVar) {
-        this.a = (byte) 29;
-        Charset charset = oie.a;
-        this.b = jbeVar;
-        jbeVar.a = this;
+    public /* synthetic */ o89(v89 v89Var, b89 b89Var, f89 f89Var) {
+        this.a = v89Var;
+        this.b = b89Var;
+        this.c = f89Var;
     }
 
-    @Override // jm0
-    public final int A0() {
-        hva hvaVar = (hva) this.b;
-        jm0 d = d();
-        int A0 = (d == null || !hvaVar.d.g()) ? 0 : d.A0();
-        jm0 o = o();
-        if (o != null) {
-            return hp2.f(hvaVar.a, o.A0(), A0);
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        int[] iArr;
+        float f;
+        float max;
+        RectF rectF;
+        float f2;
+        float f3;
+        float f4;
+        Paint paint;
+        int[] iArr2;
+        Paint paint2;
+        Canvas canvas;
+        float f5;
+        Canvas canvas2;
+        float f6;
+        float f7;
+        float f8;
+        b89 b89Var;
+        Canvas canvas3 = (Canvas) obj;
+        v89 v89Var = this.a;
+        float[] fArr = v89Var.T;
+        int[] iArr3 = v89Var.V;
+        int[] iArr4 = v89Var.U;
+        RectF rectF2 = v89Var.S;
+        RectF rectF3 = v89Var.i0;
+        Paint paint3 = v89Var.P;
+        Paint paint4 = v89Var.K;
+        int[] iArr5 = v89Var.N;
+        Paint paint5 = v89Var.h0;
+        int[] iArr6 = v89Var.M;
+        Paint paint6 = v89Var.R;
+        Matrix matrix = v89Var.Q;
+        b89 b89Var2 = this.b;
+        if (b89Var2.isVerticalScrollBarEnabled()) {
+            b89Var2.setVerticalScrollBarEnabled(false);
         }
-        return A0;
-    }
-
-    @Override // e2c
-    public final void B(boolean z, float f) {
-        ((c9b) this.b).a(Boolean.FALSE, Float.valueOf(f));
-    }
-
-    @Override // lra
-    public final c8 B0(String str) {
-        fva fvaVar = ((nsa) this.b).J;
-        return fvaVar.d(0, 0, null, str, true, true, fvaVar.n0);
-    }
-
-    public final void C(int i, Object obj, hqe hqeVar) {
-        jbe jbeVar = (jbe) this.b;
-        jbeVar.m(i, 3);
-        hqeVar.f((z6e) obj, jbeVar.a);
-        jbeVar.m(i, 4);
-    }
-
-    public final void D(int i, Object obj, hqe hqeVar) {
-        z6e z6eVar = (z6e) obj;
-        jbe jbeVar = (jbe) this.b;
-        jbeVar.o((i << 3) | 2);
-        jbeVar.o(z6eVar.b(hqeVar));
-        hqeVar.f(z6eVar, jbeVar.a);
-    }
-
-    @Override // bk
-    public final void H(int i, int i2, boolean z) {
-        ((pp9) this.b).x0(i, i2, z);
-    }
-
-    @Override // jm0
-    public final float J0() {
-        hva hvaVar = (hva) this.b;
-        jm0 d = d();
-        jm0 o = o();
-        float J0 = d != null ? d.J0() : -1.0f;
-        float J02 = o != null ? o.J0() : J0;
-        return (J02 < 0.0f || J0 < 0.0f) ? hvaVar.a < 0.5f ? J02 : J0 : bm.U1(J02, J0, hvaVar.a);
-    }
-
-    @Override // jm0
-    public final float K0() {
-        hva hvaVar = (hva) this.b;
-        jm0 d = d();
-        jm0 o = o();
-        float K0 = d != null ? d.K0() : -1.0f;
-        float K02 = o != null ? o.K0() : K0;
-        return (K02 < 0.0f || K0 < 0.0f) ? hvaVar.a < 0.5f ? K02 : K0 : bm.U1(K02, K0, hvaVar.a);
-    }
-
-    @Override // jm0
-    public final int K1() {
-        q87 q87Var;
-        hva hvaVar = (hva) this.b;
-        jm0 d = d();
-        int K1 = d != null ? d.K1() : 0;
-        return (hvaVar.a >= 1.0f || (q87Var = hvaVar.d) == null) ? K1 : hp2.f(hvaVar.a, q87Var.getButtonsGlassBackgroundColor(), K1);
-    }
-
-    @Override // jm0
-    public final int M() {
-        hva hvaVar = (hva) this.b;
-        jm0 d = d();
-        int M = (d == null || !hvaVar.d.g()) ? 0 : d.M();
-        jm0 o = o();
-        if (o != null) {
-            return hp2.f(hvaVar.a, o.M(), M);
-        }
-        return M;
-    }
-
-    @Override // i89
-    public final void a(String str) {
-        s89 s89Var = (s89) this.b;
-        if (s89Var.getParentActivity() != null) {
-            v11.u(s89Var.getParentActivity(), str);
-        }
-    }
-
-    @Override // oi9
-    public final void accept(Object obj, Object obj2) {
-        xid xidVar = new xid((TaskCompletionSource) obj2);
-        ujd ujdVar = (ujd) ((ajd) obj).k();
-        ri0 ri0Var = (ri0) this.b;
-        Parcel e = ujdVar.e();
-        int i = fjd.a;
-        e.writeStrongBinder(xidVar);
-        fjd.c(e, ri0Var);
-        ujdVar.f(e, 1);
-    }
-
-    @Override // i89
-    public final void b(j89 j89Var) {
-        s89 s89Var = (s89) this.b;
-        FrameLayout frameLayout = s89Var.f;
-        if (frameLayout != null) {
-            frameLayout.removeView(j89Var);
-        }
-        if (s89Var.G == j89Var) {
-            s89Var.G = null;
-        }
-        g99 g99Var = s89Var.d;
-        if (g99Var != null) {
-            g99Var.setScanHidden(false);
-        }
-    }
-
-    @Override // jm0
-    public final float c1() {
-        jm0 d = d();
-        jm0 o = o();
-        float c1 = d != null ? d.c1() : 0.0f;
-        return o != null ? bm.U1(o.c1(), c1, ((hva) this.b).a) : c1;
-    }
-
-    public final jm0 d() {
-        q87 q87Var = ((hva) this.b).d;
-        if (q87Var != null) {
-            return q87Var.getMenuGlassColorProvider();
-        }
-        return null;
-    }
-
-    @Override // e55
-    public final long e() {
-        return ((un7) this.b).i0;
-    }
-
-    @Override // lra
-    public final c8 e2(int i, Runnable runnable, String str, boolean z, boolean z2) {
-        nsa nsaVar = (nsa) this.b;
-        c8 e = nsaVar.J.e(0, i, str);
-        if (z) {
-            int i2 = vxb.j7;
-            e.d(nsaVar.e0(i2), nsaVar.e0(i2));
-        }
-        e.setOnClickListener(new yy2(this, z2, runnable));
-        return e;
-    }
-
-    @Override // tpc
-    public final void f(float f) {
-        SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.b;
-        ok8 ok8Var = secretMediaViewer.E;
-        if (ok8Var != null) {
-            long U = ok8Var.U();
-            if (U != -9223372036854775807L) {
-                secretMediaViewer.E.p0((long) (f * U), false);
-            }
-            secretMediaViewer.E.g0();
-        }
-    }
-
-    @Override // u9
-    public final void g(Object obj) {
-        ProxyBillingActivityV2 proxyBillingActivityV2 = (ProxyBillingActivityV2) this.b;
-        t9 t9Var = (t9) obj;
-        Intent intent = t9Var.b;
-        int i = ewd.e("ProxyBillingActivityV2", intent).a;
-        ResultReceiver resultReceiver = proxyBillingActivityV2.O;
-        if (resultReceiver != null) {
-            resultReceiver.send(i, intent == null ? null : intent.getExtras());
-        }
-        int i2 = t9Var.a;
-        if (i2 != -1 || i != 0) {
-            ewd.h("ProxyBillingActivityV2", "External offer dialog finished with resultCode: " + i2 + " and billing's responseCode: " + i);
-        }
-        proxyBillingActivityV2.finish();
-    }
-
-    @Override // jm0
-    public final int g1() {
-        jm0 d = d();
-        jm0 o = o();
-        int g1 = d != null ? d.g1() : 0;
-        if (o != null) {
-            return hp2.f(((hva) this.b).a, o.g1(), g1);
-        }
-        return g1;
-    }
-
-    @Override // w59
-    public final Object get() {
-        switch (this.a) {
-            case 7:
-                return new b3a(b3a.d, (Context) ((pd3) this.b).b, "com.google.android.datatransport.events");
-            default:
-                return new cka((fta) ((v59) this.b).get());
-        }
-    }
-
-    @Override // o7a
-    public final CharSequence getContentDescription() {
-        return String.valueOf(Math.round((((gyb) this.b).a.getProgress() * r1.b) + 0.0f));
-    }
-
-    @Override // tpc
-    public final void h(float f) {
-        SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.b;
-        ok8 ok8Var = secretMediaViewer.E;
-        if (ok8Var != null) {
-            ok8Var.f0();
-            long U = secretMediaViewer.E.U();
-            if (U != -9223372036854775807L) {
-                secretMediaViewer.E.p0((long) (f * U), false);
+        if (v89Var.f0) {
+            iArr = iArr3;
+        } else {
+            iArr = iArr3;
+            t89 t89Var = v89Var.h;
+            if (t89Var != null) {
+                v89Var.f0 = true;
+                v89.b0(t89Var);
             }
         }
-    }
-
-    @Override // jm0
-    public final int h1() {
-        jm0 d = d();
-        jm0 o = o();
-        int h1 = d != null ? d.h1() : 0;
-        if (o != null) {
-            return hp2.f(((hva) this.b).a, o.h1(), h1);
+        if (v89Var.h == null || Float.isNaN(v89Var.L)) {
+            return;
         }
-        return h1;
-    }
-
-    @Override // bh6
-    public final void i(eh6 eh6Var, long j, long j2, boolean z) {
-        switch (this.a) {
-            case 12:
-                break;
-            default:
-                u68 u68Var = (u68) eh6Var;
-                dcb dcbVar = (dcb) this.b;
-                if (dcbVar.j) {
-                    zg6 a = dcb.a(u68Var, j, j2);
-                    kq kqVar = dcbVar.f;
-                    kqVar.getClass();
-                    kqVar.o(a, 8, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
+        j99 j99Var = v89Var.d;
+        float l = j99Var != null ? j99Var.h1 < 0.5f ? (-Utilities.l((AnimationUtils.currentAnimationTimeMillis() - j99Var.e6) / 150.0f)) - 1.0E-4f : !j99Var.f6 ? 0.0f : Utilities.l((AnimationUtils.currentAnimationTimeMillis() - j99Var.d6) / 470.0f) : 1.0f;
+        j99 j99Var2 = v89Var.d;
+        boolean z = j99Var2 != null && j99Var2.h1 > 0.5f;
+        float l2 = j99Var2 != null ? Utilities.l(j99Var2.g1) : 1.0f;
+        float f9 = 1.0f - l2;
+        boolean z2 = z;
+        float i = ds1.i(f9, f9, f9, 1.0f);
+        float V0 = z2 ? v89Var.d.V0() : -1.0f;
+        if (V0 >= 0.0f) {
+            float f10 = 1.0f - V0;
+            max = ((1.0f - ((f10 * f10) * f10)) * 0.25f) + 0.75f;
+            f = V0;
+        } else if (l2 >= 0.999f) {
+            f = V0;
+            max = 1.0f;
+        } else {
+            f = V0;
+            max = Math.max(b89Var2.getScaleX(), (0.25f * i) + 0.75f);
+        }
+        if (z2) {
+            rectF = rectF2;
+            f2 = 1.0f;
+            f3 = Math.min(1.0f, l2 / 0.55f);
+        } else {
+            rectF = rectF2;
+            f2 = 1.0f;
+            f3 = 1.0f;
+        }
+        if (V0 < 0.0f || f >= f2) {
+            f4 = f2;
+        } else {
+            f4 = f2;
+            v89Var.d.invalidate();
+        }
+        if (max < f4) {
+            b89Var2.postInvalidateOnAnimation();
+        }
+        if (b89Var2.getScaleX() != max) {
+            View view = b89Var2;
+            float f11 = 0.0f;
+            while (true) {
+                paint = paint5;
+                if (view == null || view == v89Var.h || !(view.getParent() instanceof View)) {
                     break;
                 }
+                f11 += view.getTop();
+                view = (View) view.getParent();
+                paint5 = paint;
+            }
+            float height = Float.isNaN(v89Var.L) ? b89Var2.getHeight() : Math.max(0.0f, Math.min(b89Var2.getHeight(), v89Var.L - f11));
+            b89Var2.setPivotX(b89Var2.getWidth() / 2.0f);
+            b89Var2.setPivotY(height);
+            b89Var2.setScaleX(max);
+            b89Var2.setScaleY(max);
+        } else {
+            paint = paint5;
+        }
+        if (b89Var2.getAlpha() != f3) {
+            b89Var2.setAlpha(f3);
+        }
+        b89Var2.getLocationOnScreen(iArr6);
+        v89Var.h.getLocationOnScreen(iArr5);
+        float f12 = iArr6[1] - iArr5[1];
+        float scaleY = b89Var2.getScaleY() > 0.01f ? b89Var2.getScaleY() : 1.0f;
+        float width = b89Var2.getWidth();
+        if (v89Var.W == null) {
+            LinearGradient k0 = v89.k0(false);
+            v89Var.W = k0;
+            paint4.setShader(k0);
+            iArr2 = iArr5;
+            PorterDuff.Mode mode = PorterDuff.Mode.DST_IN;
+            paint4.setXfermode(new PorterDuffXfermode(mode));
+            LinearGradient k02 = v89.k0(true);
+            v89Var.O = k02;
+            paint3.setShader(k02);
+            paint3.setXfermode(new PorterDuffXfermode(mode));
+            paint6.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+        } else {
+            iArr2 = iArr5;
+        }
+        f89 f89Var = this.c;
+        f89Var.getLocationOnScreen(iArr6);
+        float f13 = iArr6[1] - iArr2[1];
+        float f14 = (f13 - f12) / scaleY;
+        float M = ((bm.M(12.0f) + f89Var.getHeight()) / scaleY) + f14;
+        n14 n14Var = v89Var.y;
+        if (n14Var != null) {
+            float height2 = (f13 + f89Var.getHeight()) - v89Var.d0;
+            paint2 = paint3;
+            if (n14Var.L != height2) {
+                n14Var.L = height2;
+                n14Var.invalidate();
+            }
+        } else {
+            paint2 = paint3;
+        }
+        f89Var.getLocationOnScreen(v89Var.j0);
+        b89Var2.getLocationOnScreen(v89Var.k0);
+        float scaleX = (r0[0] - r4[0]) / b89Var2.getScaleX();
+        float f15 = scaleY;
+        rectF3.set((v89Var.b0 / scaleY) + scaleX, (v89Var.c0 / scaleY) + f14, ((f89Var.getWidth() - v89Var.b0) / scaleY) + scaleX, ((f89Var.getHeight() - v89Var.d0) / f15) + f14);
+        paint6.setAlpha(rv7.d4);
+        canvas3.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint6);
+        matrix.setScale(1.0f, M - f14);
+        matrix.postTranslate(0.0f, f14);
+        v89Var.O.setLocalMatrix(matrix);
+        Canvas canvas4 = canvas3;
+        canvas4.drawRect(0.0f, Math.min(f14, (-f12) / f15), width, M, paint2);
+        float M2 = bm.M(10.0f);
+        float f16 = ((v89Var.L - f12) - M2) / f15;
+        float f17 = M2 / f15;
+        matrix.setScale(1.0f, f17);
+        matrix.postTranslate(0.0f, f16);
+        v89Var.W.setLocalMatrix(matrix);
+        canvas4.drawRect(0.0f, f16, width, Math.max(f17 + f16, bm.M(200.0f) + b89Var2.getHeight()), paint4);
+        boolean z3 = l < 1.0f && !z2;
+        float f18 = z2 ? l2 : l;
+        j99 j99Var3 = v89Var.d;
+        float f19 = 90.0f;
+        if (j99Var3 != null) {
+            v89Var.e0 = v89Var.r - (j99Var3.H0() - bm.M(8.0f));
+            float translationY = f89Var.getTranslationY();
+            float f20 = v89Var.e0;
+            if (translationY != f20) {
+                f89Var.setTranslationY(f20);
+                f89Var.invalidate();
+            }
+            if (f18 >= 1.0f) {
+                f7 = 1.0f;
+                f8 = 1.0f;
+            } else if (f18 >= 0.0f) {
+                float max2 = Math.max(0.0f, Math.min(1.0f, f18));
+                float f21 = 1.0f - max2;
+                f7 = Math.min(1.0f, max2 / 0.35f);
+                f8 = ((1.0f - ((f21 * f21) * f21)) * 0.15f) + 0.85f;
+            } else {
+                float max3 = Math.max(0.0f, Math.min(1.0f, ((-f18) * 150.0f) / 90.0f));
+                f8 = ds1.i(max3, 0.15f, max3, 1.0f);
+                f7 = 1.0f - max3;
+            }
+            if (f89Var.getScaleX() != f8) {
+                f89Var.setPivotX(f89Var.getWidth() / 2.0f);
+                f89Var.setPivotY(f89Var.getHeight() / 2.0f);
+                f89Var.setScaleX(f8);
+                f89Var.setScaleY(f8);
+                f89Var.invalidate();
+            }
+            if (f89Var.getAlpha() != f7) {
+                f89Var.setAlpha(f7);
+            }
+            if ((f8 != 1.0f || f7 != 1.0f) && (b89Var = v89Var.a0) != null) {
+                b89Var.postInvalidateOnAnimation();
+            }
+        }
+        float max4 = Math.max(0.0f, -f12);
+        float f22 = v89Var.L - f12;
+        int i2 = 0;
+        float f23 = 0.0f;
+        while (true) {
+            float f24 = f19;
+            if (i2 >= b89Var2.getChildCount()) {
                 break;
-        }
-    }
-
-    @Override // jm0
-    public final int j0() {
-        jm0 d = d();
-        jm0 o = o();
-        int j0 = d != null ? d.j0() : 0;
-        if (o != null) {
-            return hp2.f(((hva) this.b).a, o.j0(), j0);
-        }
-        return j0;
-    }
-
-    @Override // o7a
-    public final void k(boolean z, float f) {
-        ((gyb) this.b).e.E0(Math.round((r0.b * f) + 0.0f), false);
-    }
-
-    @Override // bh6
-    public final void l(eh6 eh6Var, long j, long j2) {
-        boolean z;
-        switch (this.a) {
-            case 12:
-                a93 a93Var = (a93) this.b;
-                synchronized (nsd.b) {
-                    z = nsd.c;
+            }
+            View childAt = b89Var2.getChildAt(i2);
+            if (childAt instanceof a89) {
+                a89 a89Var = (a89) childAt;
+                if (f23 == 0.0f) {
+                    f23 = childAt.getHeight();
                 }
-                if (z) {
-                    a93Var.a();
-                    return;
+                if (!z3 || f23 <= 0.0f) {
+                    canvas2 = canvas4;
+                    f6 = 1.0f;
                 } else {
-                    a93Var.a.y(new IOException(new ConcurrentModificationException()));
-                    return;
-                }
-            default:
-                u68 u68Var = (u68) eh6Var;
-                if (((dcb) this.b).j) {
-                    bcb bcbVar = (bcb) u68Var.f;
-                    bcbVar.getClass();
-                    dcb dcbVar = (dcb) this.b;
-                    dcbVar.g = bcbVar;
-                    dcbVar.c.e(new hra((Object) this, (Object) bcbVar, (byte) 25));
-                    dcb dcbVar2 = (dcb) this.b;
-                    Uri uri = dcbVar2.d;
-                    uri.getClass();
-                    Uri uri2 = bcbVar.c;
-                    byte b = 0;
-                    if (uri2 != null) {
-                        String uri3 = uri2.toString();
-                        uri = (uri3 == null || edf.a(uri3)[0] == -1) ? edf.d(uri.toString(), uri2.toString()) : uri2;
+                    float B = zu2.B(f22, max4, f23, 1.0f);
+                    float height3 = (childAt.getHeight() / 2.0f) + childAt.getTop();
+                    if (l >= 0.0f) {
+                        canvas2 = canvas4;
+                        f6 = (j99.S(Math.max(0.0f, Math.min(1.0f, ((l * 470.0f) - (Math.max(0.0f, ((f22 - height3) / f23) - 0.5f) * Math.min(45.0f, 250.0f / B))) / 220.0f)), 1.2f) * 0.5f) + 0.5f;
+                    } else {
+                        canvas2 = canvas4;
+                        float max5 = Math.max(0.0f, Math.min(1.0f, (((-l) * 150.0f) - (Math.max(0.0f, ((height3 - max4) / f23) - 0.5f) * Math.min(25.0f, 60.0f / Math.max(1.0f, B - 1.0f)))) / f24));
+                        f6 = ds1.i(max5, 0.4f, max5, 1.0f);
                     }
-                    dcbVar2.d = uri;
-                    long j3 = bcbVar.b;
-                    if (j3 == -9223372036854775807L) {
-                        j3 = 300000;
-                    }
-                    rqb rqbVar = ((dcb) this.b).h;
-                    rqbVar.getClass();
-                    rqbVar.a.postDelayed(new ccb((dcb) this.b, b), j3);
-                    zg6 a = dcb.a(u68Var, j, j2);
-                    kq kqVar = ((dcb) this.b).f;
-                    kqVar.getClass();
-                    kqVar.p(a, 8);
-                    return;
                 }
+                if (a89Var.r != f6) {
+                    a89Var.r = f6;
+                    a89Var.invalidate();
+                }
+            } else {
+                canvas2 = canvas4;
+            }
+            i2++;
+            f19 = f24;
+            canvas4 = canvas2;
+        }
+        Canvas canvas5 = canvas4;
+        if (!z3 || f23 <= 0.0f) {
+            canvas = canvas5;
+            f5 = 1.0f;
+        } else {
+            float B2 = zu2.B(f22, max4, f23, 1.0f);
+            if (v89Var.g0 == null) {
+                v89Var.g0 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, 0, -16777216, Shader.TileMode.CLAMP);
+            }
+            if (l >= 0.0f) {
+                float max6 = f22 - (Math.max(-1.0f, ((l * 470.0f) - 38.5f) / Math.min(45.0f, 250.0f / B2)) * f23);
+                f5 = 1.0f;
+                matrix.setScale(1.0f, f23);
+                matrix.postTranslate(0.0f, max6 - (f23 / 2.0f));
+            } else {
+                f5 = 1.0f;
+                float max7 = (Math.max(-1.0f, (((-l) * 150.0f) - 76.5f) / Math.min(25.0f, 60.0f / Math.max(1.0f, B2 - 1.0f))) * f23) + max4;
+                matrix.setScale(1.0f, f23);
+                matrix.postTranslate(0.0f, max7 - (f23 / 2.0f));
+            }
+            v89Var.g0.setLocalMatrix(matrix);
+            Paint paint7 = paint;
+            paint7.setShader(v89Var.g0);
+            if (paint7.getXfermode() == null) {
+                paint7.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+            }
+            canvas = canvas5;
+            canvas.drawRect(0.0f, 0.0f, width, b89Var2.getHeight(), paint7);
+            b89Var2.invalidate();
+        }
+        n14 n14Var2 = v89Var.y;
+        if (n14Var2 != null) {
+            RectF rectF4 = n14Var2.G;
+            if (n14Var2.y <= 0.003f || rectF4.isEmpty()) {
                 return;
+            }
+            RectF rectF5 = rectF;
+            rectF5.set(rectF4);
+            fArr[0] = rectF4.height() / 2.0f;
+            fArr[1] = n14Var2.E;
+            v89Var.y.getLocationOnScreen(iArr4);
+            int[] iArr7 = iArr;
+            b89Var2.getLocationOnScreen(iArr7);
+            float scaleX2 = b89Var2.getScaleX() > 0.01f ? b89Var2.getScaleX() : f5;
+            float scaleY2 = b89Var2.getScaleY() > 0.01f ? b89Var2.getScaleY() : f5;
+            float f25 = iArr4[0] - iArr7[0];
+            float f26 = iArr4[1] - iArr7[1];
+            rectF5.set((rectF5.left + f25) / scaleX2, (rectF5.top + f26) / scaleY2, (rectF5.right + f25) / scaleX2, (rectF5.bottom + f26) / scaleY2);
+            fArr[0] = fArr[0] / scaleY2;
+            paint6.setAlpha((int) (fArr[1] * 255.0f));
+            float f27 = fArr[0];
+            canvas.drawRoundRect(rectF5, f27, f27, paint6);
         }
     }
 
-    @Override // e55
-    public final void m(int i, int i2, float f, float f2, Matrix matrix) {
-        ((un7) this.b).e(i, i2, 0.0f, f, f2, matrix);
-    }
-
-    public final jm0 o() {
-        q87 q87Var;
-        hva hvaVar = (hva) this.b;
-        if (hvaVar.a >= 1.0f || (q87Var = hvaVar.d) == null) {
-            return null;
-        }
-        return q87Var.getButtonsGlassColorProvider();
-    }
-
-    @Override // kpc
-    public final void onStateChanged(boolean z, int i) {
-        ue9 ue9Var = (ue9) this.b;
-        if (z && ue9Var.n.S() >= 0) {
-            ue9Var.x = true;
-        }
-        do8 do8Var = ue9Var.f;
-        f49 f49Var = ue9Var.y;
-        do8Var.a(z, true);
-        bm.r(f49Var);
-        if (z) {
-            bm.g3(f49Var, 16L);
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        gtd gtdVar = (gtd) this.b;
-        gtdVar.h = (kja) obj;
-        hb1 hb1Var = gtdVar.g;
-        if (hb1Var != null) {
-            hb1Var.a();
-        }
-    }
-
-    @Override // kpc
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        return false;
-    }
-
-    @Override // o7a
-    public final int p0() {
-        return ((gyb) this.b).b;
-    }
-
-    @Override // vt5
-    public final void q(ImageReceiver imageReceiver) {
-        ((ht9) this.b).u0(true);
-    }
-
-    @Override // bh6
-    public final void r(eh6 eh6Var, long j, long j2, int i) {
-        switch (this.a) {
-            case 12:
-                break;
-            default:
-                u68 u68Var = (u68) eh6Var;
-                dcb dcbVar = (dcb) this.b;
-                if (dcbVar.j) {
-                    zg6 a = dcb.a(u68Var, j, j2);
-                    kq kqVar = dcbVar.f;
-                    kqVar.getClass();
-                    kqVar.u(a, 8, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, i);
-                    break;
-                }
-                break;
-        }
-    }
-
-    public final void s(ym9 ym9Var) {
-        q7c q7cVar = (q7c) this.b;
-        q7cVar.b = ym9Var;
-        Iterator it = ((LinkedList) q7cVar.c).iterator();
-        while (it.hasNext()) {
-            ((khd) it.next()).b();
-        }
-        ((LinkedList) q7cVar.c).clear();
-    }
-
-    @Override // ff8
-    public final Object w(an9 an9Var) {
-        n1a n1aVar = (n1a) this.b;
-        n1aVar.a = an9Var;
-        return n1aVar;
-    }
-
-    @Override // lra
-    public final void w0() {
-        ((nsa) this.b).J.a(-1);
-    }
-
-    @Override // bh6
-    public final ch6 z(eh6 eh6Var, long j, long j2, IOException iOException, int i) {
-        long j3;
-        switch (this.a) {
-            case 12:
-                ((a93) this.b).a.y(iOException);
-                return s37.y;
-            default:
-                u68 u68Var = (u68) eh6Var;
-                ch6 ch6Var = s37.y;
-                dcb dcbVar = (dcb) this.b;
-                if (dcbVar.j) {
-                    int i2 = iOException instanceof uo5 ? ((uo5) iOException).c : ConnectionsManager.DEFAULT_DATACENTER_ID;
-                    boolean z = false;
-                    if (i2 == 410) {
-                        s37 s37Var = dcbVar.i;
-                        s37Var.getClass();
-                        s37Var.d0(null);
-                        rqb rqbVar = dcbVar.h;
-                        rqbVar.getClass();
-                        rqbVar.f();
-                        j3 = -9223372036854775807L;
-                    } else {
-                        j3 = 300000;
-                        if (i2 == 429) {
-                            List list = (List) u68Var.d.d.get("Retry-After");
-                            if (list != null) {
-                                try {
-                                    j3 = 1000 * Long.parseLong((String) list.get(0));
-                                } catch (NumberFormatException unused) {
-                                    zpd.f("SteeringManifestTracker", "Retry-After header string doesn't contain a parsable long");
-                                }
-                            }
-                        } else {
-                            bcb bcbVar = dcbVar.g;
-                            if (bcbVar != null) {
-                                long j4 = bcbVar.b;
-                                if (j4 != -9223372036854775807L) {
-                                    j3 = j4;
-                                }
-                            }
-                        }
-                    }
-                    byte b = 1;
-                    if (j3 != -9223372036854775807L) {
-                        rqb rqbVar2 = dcbVar.h;
-                        rqbVar2.getClass();
-                        rqbVar2.a.postDelayed(new ccb(dcbVar, b), j3);
-                    } else {
-                        z = true;
-                    }
-                    dcbVar.c.e(new ec8(this, iOException, z));
-                    zg6 a = dcb.a(u68Var, j, j2);
-                    kq kqVar = dcbVar.f;
-                    kqVar.getClass();
-                    kqVar.s(a, 8, iOException, z);
-                }
-                return ch6Var;
-        }
-    }
-
-    @Override // kpc
-    public final void onRenderedFirstFrame() {
-    }
-
-    public /* synthetic */ o89(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    public /* synthetic */ o89(zid zidVar, ri0 ri0Var) {
-        this.a = (byte) 25;
-        this.b = ri0Var;
-    }
-
-    public /* synthetic */ o89() {
-        this.a = (byte) 21;
-    }
-
-    @Override // o7a
-    public final void A() {
-    }
-
-    @Override // e2c
-    public final void b0() {
-    }
-
-    @Override // e2c
-    public final void y() {
-    }
-
-    @Override // e2c
-    public final void F(float f) {
-    }
-
-    @Override // e2c
-    public final void G(boolean z) {
-    }
-
-    @Override // e2c
-    public final void L(float f) {
-    }
-
-    @Override // e2c
-    public final void P(long j) {
-    }
-
-    @Override // e2c
-    public final void Q(boolean z) {
-    }
-
-    @Override // e2c
-    public final void U(float f) {
-    }
-
-    @Override // e2c
-    public final void X(float f) {
-    }
-
-    @Override // e2c
-    public final void a0(float f) {
-    }
-
-    @Override // e2c
-    public final void c(int i) {
-    }
-
-    @Override // e2c
-    public final void e0(float f) {
-    }
-
-    @Override // e2c
-    public final void j(float f) {
-    }
-
-    @Override // e2c
-    public final void k0(long j) {
-    }
-
-    @Override // e2c
-    public final void n(float f) {
-    }
-
-    @Override // kpc
-    public final void onRenderedFirstFrame(ok okVar) {
-    }
-
-    @Override // kpc
-    public final void onSeekFinished(ok okVar) {
-    }
-
-    @Override // kpc
-    public final void onSeekStarted(ok okVar) {
-    }
-
-    @Override // kpc
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // e2c
-    public final void I(float f, int i) {
-    }
-
-    @Override // e2c
-    public final void R(float f, int i) {
-    }
-
-    @Override // e2c
-    public final void Z(float f, int i) {
-    }
-
-    @Override // e2c
-    public final void f0(int i, long j) {
-    }
-
-    @Override // kpc
-    public final void onError(mpc mpcVar, Exception exc) {
-    }
-
-    @Override // e2c
-    public final void p(long j, boolean z) {
-    }
-
-    @Override // vt5
-    public final void x(int i, Drawable drawable) {
-    }
-
-    private final void u(eh6 eh6Var, long j, long j2, boolean z) {
-    }
-
-    private final void v(eh6 eh6Var, long j, long j2, int i) {
-    }
-
-    @Override // kpc
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-    }
-
-    @Override // vt5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

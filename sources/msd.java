@@ -1,114 +1,78 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
+import android.os.Bundle;
+import java.util.LinkedHashMap;
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class msd implements Serializable, Iterable {
-    public static final msd c = new msd(myd.b);
-    public static final zrd d;
-    public int a = 0;
-    public final byte[] b;
+public abstract class msd {
+    public static final hn7 a = new hn7((byte) 25);
+    public static final ule b = new ule();
+    public static final zl5 c = new zl5(25);
 
-    static {
-        d = tpd.a() ? new zjd() : new qrd();
+    public static final l2a a(x43 x43Var) {
+        x43Var.getClass();
+        s2a s2aVar = (s2a) x43Var.b(a);
+        if (s2aVar == null) {
+            gi6.j("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
+            return null;
+        }
+        bsc bscVar = (bsc) x43Var.b(b);
+        if (bscVar == null) {
+            gi6.j("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
+            return null;
+        }
+        Bundle bundle = (Bundle) x43Var.b(c);
+        String str = (String) x43Var.b(yef.e);
+        if (str == null) {
+            gi6.j("CreationExtras must have a value by `VIEW_MODEL_KEY`");
+            return null;
+        }
+        r2a d = s2aVar.g().d();
+        n2a n2aVar = d instanceof n2a ? (n2a) d : null;
+        if (n2aVar == null) {
+            prb.b("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
+            return null;
+        }
+        LinkedHashMap linkedHashMap = c(bscVar).b;
+        l2a l2aVar = (l2a) linkedHashMap.get(str);
+        if (l2aVar != null) {
+            return l2aVar;
+        }
+        Class[] clsArr = l2a.f;
+        n2aVar.a();
+        Bundle bundle2 = n2aVar.c;
+        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
+        Bundle bundle4 = n2aVar.c;
+        if (bundle4 != null) {
+            bundle4.remove(str);
+        }
+        Bundle bundle5 = n2aVar.c;
+        if (bundle5 != null && bundle5.isEmpty()) {
+            n2aVar.c = null;
+        }
+        l2a a2 = q9f.a(bundle3, bundle);
+        linkedHashMap.put(str, a2);
+        return a2;
     }
 
-    public msd(byte[] bArr) {
-        this.b = bArr;
+    public static final void b(s2a s2aVar) {
+        o96 o96Var = s2aVar.m().b;
+        if (o96Var != o96.b && o96Var != o96.c) {
+            gi6.j("Failed requirement.");
+        } else if (s2aVar.g().d() == null) {
+            n2a n2aVar = new n2a(s2aVar.g(), (bsc) s2aVar);
+            s2aVar.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", n2aVar);
+            s2aVar.m().a(new ze9(n2aVar, (byte) 2));
+        }
     }
 
-    public static msd i(int i, int i2, byte[] bArr) {
-        return new msd(d.c(i, i2, bArr));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof msd) || size() != ((msd) obj).size()) {
-            return false;
-        }
-        if (size() == 0) {
-            return true;
-        }
-        if (!(obj instanceof msd)) {
-            return obj.equals(this);
-        }
-        msd msdVar = (msd) obj;
-        int i = this.a;
-        int i2 = msdVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int size = size();
-        if (size > msdVar.size()) {
-            int size2 = size();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(size);
-            sb.append(size2);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (size > msdVar.size()) {
-            int size3 = msdVar.size();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(size);
-            sb2.append(", ");
-            sb2.append(size3);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = msdVar.b;
-        int h = h() + size;
-        int h2 = h();
-        int h3 = msdVar.h();
-        while (h2 < h) {
-            if (this.b[h2] != bArr[h3]) {
-                return false;
-            }
-            h2++;
-            h3++;
-        }
-        return true;
-    }
-
-    public final int h() {
-        return 0;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int size = size();
-        int h = h();
-        int i2 = size;
-        for (int i3 = h; i3 < h + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
-        }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new w61(this);
-    }
-
-    public final byte j(int i) {
-        return this.b[i];
-    }
-
-    public final int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        return String.format("<ByteString@%s size=%d>", Integer.toHexString(System.identityHashCode(this)), Integer.valueOf(size()));
+    public static final o2a c(bsc bscVar) {
+        yef yefVar = new yef((byte) 25);
+        asc f = bscVar.f();
+        x43 d = bscVar instanceof yk5 ? ((yk5) bscVar).d() : v43.b;
+        f.getClass();
+        d.getClass();
+        return (o2a) new bn9(f, yefVar, d).t(rh9.a(o2a.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
     }
 }

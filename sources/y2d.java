@@ -1,22 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class y2d extends View {
-    public final /* synthetic */ e3d a;
+public final /* synthetic */ class y2d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2d(e3d e3dVar, Context context) {
-        super(context);
-        this.a = e3dVar;
+    public /* synthetic */ y2d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
+                break;
+        }
     }
 }

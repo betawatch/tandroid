@@ -2,11 +2,11 @@
 
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ek2 {
     public final de0 a;
-    public final wbc b;
+    public final dcc b;
     public final int c;
     public final int d;
     public final long e;
@@ -21,7 +21,7 @@ public final class ek2 {
     public long[] n;
     public int[] o;
 
-    public ek2(int i, de0 de0Var, wbc wbcVar, boolean z) {
+    public ek2(int i, de0 de0Var, dcc dccVar, boolean z) {
         int i2 = de0Var.d;
         this.a = de0Var;
         this.f = z;
@@ -30,14 +30,14 @@ public final class ek2 {
         if (a != 1 && a != 2) {
             z2 = false;
         }
-        a7f.f(z2);
+        k7f.f(z2);
         int i3 = (((i % 10) + 48) << 8) | ((i / 10) + 48);
         this.c = (a == 2 ? 1667497984 : 1651965952) | i3;
         long j = de0Var.b * 1000000;
         long j2 = de0Var.c;
-        String str = gmc.a;
-        this.e = gmc.b0(i2, j, j2, RoundingMode.DOWN);
-        this.b = wbcVar;
+        String str = nmc.a;
+        this.e = nmc.b0(i2, j, j2, RoundingMode.DOWN);
+        this.b = dccVar;
         this.d = a == 2 ? i3 | 1650720768 : -1;
         this.m = -1L;
         this.n = new long[512];
@@ -45,23 +45,23 @@ public final class ek2 {
         this.g = i2;
     }
 
-    public final w7a a(int i) {
-        return new w7a((this.e / this.g) * this.o[i], this.n[i]);
+    public final z7a a(int i) {
+        return new z7a((this.e / this.g) * this.o[i], this.n[i]);
     }
 
-    public final t7a b(long j) {
+    public final w7a b(long j) {
         if (this.l == 0) {
-            w7a w7aVar = new w7a(0L, this.m);
-            return new t7a(w7aVar, w7aVar);
+            z7a z7aVar = new z7a(0L, this.m);
+            return new w7a(z7aVar, z7aVar);
         }
         int i = (int) (j / (this.e / this.g));
-        int e = gmc.e(this.o, i, true, true);
+        int e = nmc.e(this.o, i, true, true);
         if (this.o[e] == i) {
-            w7a a = a(e);
-            return new t7a(a, a);
+            z7a a = a(e);
+            return new w7a(a, a);
         }
-        w7a a2 = a(e);
+        z7a a2 = a(e);
         int i2 = e + 1;
-        return i2 < this.n.length ? new t7a(a2, a(i2)) : new t7a(a2, a2);
+        return i2 < this.n.length ? new w7a(a2, a(i2)) : new w7a(a2, a2);
     }
 }

@@ -1,23 +1,57 @@
 // default package
 
-import android.media.MediaRouter;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class yn8 extends b27 {
-    public final MediaRouter.RouteInfo a;
+public final class yn8 extends ep6 {
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public yn8(MediaRouter.RouteInfo routeInfo) {
-        this.a = routeInfo;
+    public yn8(int i, int i2, int i3, int i4, int i5, int i6) {
+        super(i5, i6);
+        if (i5 + i3 > i || i6 + i4 > i2) {
+            gi6.j("Crop rectangle does not fit within image data.");
+            throw null;
+        }
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // b27
-    public final void f(int i) {
-        this.a.requestSetVolume(i);
+    @Override // ep6
+    public final byte[] a() {
+        int i = this.a;
+        int i2 = this.b;
+        int i3 = this.c;
+        if (i == i3 && i2 == this.d) {
+            return null;
+        }
+        int i4 = i * i2;
+        byte[] bArr = new byte[i4];
+        int i5 = (this.f * i3) + this.e;
+        if (i == i3) {
+            System.arraycopy(null, i5, bArr, 0, i4);
+            throw null;
+        }
+        if (i2 <= 0) {
+            return bArr;
+        }
+        System.arraycopy(null, i5, bArr, 0, i);
+        throw null;
     }
 
-    @Override // b27
-    public final void i(int i) {
-        this.a.requestUpdateVolume(i);
+    @Override // ep6
+    public final byte[] b(int i, byte[] bArr) {
+        if (i < 0 || i >= this.b) {
+            throw new IllegalArgumentException(ps9.j(i, "Requested row is outside the image: "));
+        }
+        int i2 = this.a;
+        if (bArr == null || bArr.length < i2) {
+            bArr = new byte[i2];
+        }
+        System.arraycopy(null, ((i + this.f) * this.c) + this.e, bArr, 0, i2);
+        throw null;
     }
 }

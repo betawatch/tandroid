@@ -1,24 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class taf {
-    public static void a(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.setResult(obj);
-        } else {
-            taskCompletionSource.setException(p1e.a(status));
-        }
-    }
+public final class taf implements fz7 {
+    public static final taf a = new taf();
+    public static final re4 b = new re4("errorCode", o40.o(j4c.p(xxd.class, new svd(1))));
+    public static final re4 c = new re4("durationMs", o40.o(j4c.p(xxd.class, new svd(2))));
+    public static final re4 d = new re4("subjectSegmenterOptions", o40.o(j4c.p(xxd.class, new svd(3))));
 
-    public static void b(Status status, Object obj, TaskCompletionSource taskCompletionSource) {
-        if (status.b()) {
-            taskCompletionSource.trySetResult(obj);
-        } else {
-            taskCompletionSource.trySetException(p1e.a(status));
-        }
+    @Override // l64
+    public final void a(Object obj, Object obj2) {
+        crf crfVar = (crf) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, crfVar.a);
+        gz7Var.a(c, crfVar.b);
+        gz7Var.a(d, crfVar.c);
     }
 }

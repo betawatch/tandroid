@@ -1,36 +1,25 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public final class q79 {
-    public static final q79[] f = new q79[4];
-    public final int a;
-    public TLRPC.TL_shareThemeBackdrops b;
-    public boolean c;
-    public boolean d;
-    public final ArrayList e = new ArrayList();
+    public final String a;
+    public final PointF[] b;
+    public final float c;
+    public final float d;
 
-    public q79(int i) {
-        this.a = i;
-        String string = ij7.s1(i).a4.getString("qrBackdrops", null);
-        if (TextUtils.isEmpty(string)) {
-            return;
+    public q79(String str, PointF[] pointFArr) {
+        this.a = str;
+        this.b = pointFArr;
+        float f = 0.0f;
+        float f2 = 0.0f;
+        for (PointF pointF : pointFArr) {
+            f += pointF.x;
+            f2 += pointF.y;
         }
-        try {
-            SerializedData serializedData = new SerializedData(Utilities.v(string));
-            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
-                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
-            }
-            serializedData.cleanup();
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+        this.c = f / pointFArr.length;
+        this.d = f2 / pointFArr.length;
     }
 }

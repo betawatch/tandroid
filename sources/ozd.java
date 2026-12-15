@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ozd extends ujc {
-    public static final Object c = new Object();
-    public Object b;
+public final class ozd implements fz7 {
+    public static final ozd a = new ozd();
 
-    public ozd(Object obj) {
-        super((byte) 10);
-        this.b = obj;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b != c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object obj = this.b;
-        Object obj2 = c;
-        if (obj != obj2) {
-            this.b = obj2;
-            return obj;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        e95.p();
-        return null;
+        throw null;
     }
 }

@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class g5e implements cz7 {
-    public static final g5e a = new g5e();
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public abstract class g5e {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(xmc xmcVar) {
+        boolean z;
+        if (xmcVar == null || b) {
+            z = false;
+        } else {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(xmcVar);
+            z = true;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b() {
+        if (a || b) {
+            return;
         }
-        throw null;
+        a = true;
+        c = new ArrayList();
+        d = new LongSparseArray();
+        Utilities.e.b(new vc((byte) 12));
+    }
+
+    public static void c(w11 w11Var) {
+        if (w11Var == null || w11Var.d == null) {
+            return;
+        }
+        b();
+        w11 w11Var2 = (w11) d.get(w11Var.a);
+        if (w11Var2 != null) {
+            w11Var2.d = w11Var.d;
+        } else {
+            c.add(w11Var);
+            d.put(w11Var.a, w11Var);
+        }
+        byte b2 = 11;
+        bm.r(new vc(b2));
+        bm.g3(new vc(b2), 1000L);
     }
 }

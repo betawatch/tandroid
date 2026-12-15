@@ -1,54 +1,47 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.CheckBoxSquare;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qub extends FrameLayout {
-    public TextView a;
-    public CheckBoxSquare b;
-    public boolean c;
+public final /* synthetic */ class qub implements vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sub b;
 
-    public final void a(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
+    public /* synthetic */ qub(sub subVar, byte b) {
+        this.a = b;
+        this.b = subVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.b.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(fi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, vxb.h0);
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        sub subVar = this.b;
+        switch (b) {
+            case 0:
+                subVar.a();
+                break;
+            case 1:
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(subVar.getContext());
+                String M0 = hi6.M0(2131743534, null);
+                de deVar2 = alertDialog$Builder.a;
+                deVar2.U = M0;
+                deVar2.S = hi6.M0(R.string.AppName, null);
+                alertDialog$Builder.j(hi6.M0(2131751611, null), new qub(subVar, (byte) 2));
+                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                alertDialog$Builder.o();
+                break;
+            default:
+                de deVar3 = new de(3, null, subVar.getContext());
+                deVar3.j0 = false;
+                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
+                deleteaccount.reason = "Decline ToS update";
+                ConnectionsManager.getInstance(subVar.d).sendRequest(deleteaccount, new t2b(subVar, deVar3, (byte) 11));
+                deVar3.show();
+                break;
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.h);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        this.b.a(z, true);
     }
 }

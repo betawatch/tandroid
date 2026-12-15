@@ -1,24 +1,8 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class kj7 extends yhc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        yhc.h(new kj7());
-    }
-
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        ((lj7) view).a((mfb) zhcVar.H);
-    }
-
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new lj7(context, rxbVar);
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class kj7 extends TLRPC.Updates {
 }

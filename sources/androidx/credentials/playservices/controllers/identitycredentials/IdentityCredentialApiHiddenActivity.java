@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class IdentityCredentialApiHiddenActivity extends Activity {
     public ResultReceiver a;
@@ -18,7 +18,7 @@ public class IdentityCredentialApiHiddenActivity extends Activity {
         ResultReceiver resultReceiver = this.a;
         if (resultReceiver != null) {
             f53 f53Var = k53.a;
-            Bundle j = go4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
+            Bundle j = io4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
             j.putParcelable("RESULT_DATA", intent);
             resultReceiver.send(i2, j);
         }

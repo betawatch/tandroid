@@ -1,67 +1,76 @@
 // default package
 
-import android.view.KeyEvent;
+import android.graphics.Canvas;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ph8 implements vd, bk, qf9, m8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wh8 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class ph8 extends View {
+    public boolean E;
+    public long F;
+    public float G;
+    public float H;
+    public float I;
+    public i38 J;
+    public TextPaint a;
+    public TextPaint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public StaticLayout f;
+    public float h;
+    public float n;
+    public boolean r;
+    public gn s;
+    public boolean w;
+    public rh8 x;
+    public dkb y;
 
-    public /* synthetic */ ph8(wh8 wh8Var, byte b) {
-        this.a = b;
-        this.b = wh8Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float d = this.s.d(this.r);
+        if (d <= 0.0f || this.c == null || this.f == null) {
+            return;
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (d * 255.0f), 31);
+        canvas.save();
+        canvas.translate(((getWidth() - this.d) / 2.0f) - this.e, getHeight() * 0.22f);
+        this.c.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        canvas.translate(((getWidth() - this.h) / 2.0f) - this.n, (getHeight() * 0.22f) + bm.M(60.0f));
+        this.f.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    @Override // bk
-    public final void H(int i, int i2, boolean z) {
-        byte b = this.a;
-        wh8 wh8Var = this.b;
-        switch (b) {
-            case 1:
-                wh8Var.k0(i, z);
-                break;
-            default:
-                wh8Var.k0(i, z);
-                break;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        TextPaint textPaint = this.a;
+        textPaint.setColor(-1);
+        textPaint.setShadowLayer(bm.M(8.0f), 0.0f, 0.0f, 805306368);
+        textPaint.setTextSize(bm.M(34.0f));
+        TextPaint textPaint2 = this.b;
+        textPaint2.setColor(-1);
+        textPaint2.setShadowLayer(bm.M(12.0f), 0.0f, 0.0f, 805306368);
+        textPaint2.setTextSize(bm.M(58.0f));
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(hi6.M0(2131751085, null), textPaint, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineCount() > 0 ? this.c.getLineWidth(0) : 0.0f;
+            this.e = this.c.getLineCount() > 0 ? this.c.getLineLeft(0) : 0.0f;
         }
     }
 
-    @Override // qf9
-    public final boolean c(int i, View view) {
-        wh8 wh8Var = this.b;
-        if (wh8Var.Z) {
-            wh8Var.g0(view, wh8Var.K.e.get(i));
-            return true;
-        }
-        if (!(view instanceof qg8)) {
-            return false;
-        }
-        fh9 fh9Var = wh8Var.W;
-        boolean z = !((qg8) view).c();
-        wh8Var.Y = z;
-        fh9Var.d(i, view, z);
-        return false;
+    public void setAllowTouch(boolean z) {
+        this.w = z;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        wh8 wh8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (wh8Var = this.b).n0) != null && o8Var.isShowing()) {
-            wh8Var.n0.d(true);
-        }
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        wh8 wh8Var = this.b;
-        vh8 vh8Var = wh8Var.u0;
-        if (vh8Var != null) {
-            vh8Var.d();
-        } else {
-            wh8Var.d0();
-        }
+    public void setFilterView(rh8 rh8Var) {
+        this.x = rh8Var;
     }
 }

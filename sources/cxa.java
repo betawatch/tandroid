@@ -1,62 +1,63 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cxa implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final /* synthetic */ axa d;
+public final class cxa implements im7 {
+    public final ArrayList a;
 
-    public cxa(axa axaVar) {
-        this.d = axaVar;
-    }
-
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it != null) {
-            return it;
+    public cxa(ArrayList arrayList) {
+        this.a = arrayList;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            long j = ((bxa) arrayList.get(0)).b;
+            int i = 1;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                if (((bxa) arrayList.get(i)).a < j) {
+                    z = true;
+                    break;
+                } else {
+                    j = ((bxa) arrayList.get(i)).b;
+                    i++;
+                }
+            }
         }
-        Iterator it2 = this.d.b.entrySet().iterator();
-        this.c = it2;
-        return it2;
+        k7f.f(!z);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        axa axaVar = this.d;
-        return i < axaVar.a.size() || (!axaVar.b.isEmpty() && a().hasNext());
+    @Override // im7
+    public final hs4 a() {
+        return null;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        axa axaVar = this.d;
-        return i < axaVar.a.size() ? (Map.Entry) axaVar.a.get(this.a) : (Map.Entry) a().next();
+    @Override // im7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.b) {
-            irb.b("remove() was called before next()");
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b = false;
-        int i = axa.f;
-        axa axaVar = this.d;
-        axaVar.c();
-        if (this.a >= axaVar.a.size()) {
-            a().remove();
-            return;
+        if (obj == null || cxa.class != obj.getClass()) {
+            return false;
         }
-        int i2 = this.a;
-        this.a = i2 - 1;
-        axaVar.i(i2);
+        return this.a.equals(((cxa) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SlowMotion: segments=" + this.a;
+    }
+
+    @Override // im7
+    public final void b(qz6 qz6Var) {
     }
 }

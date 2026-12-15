@@ -4,13 +4,13 @@ import android.content.Context;
 import android.os.Build;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class t22 extends mu4 {
+public final class t22 extends ou4 {
     public final b32 L;
 
-    public t22(b32 b32Var, rxb rxbVar, Context context) {
-        super(context, rxbVar);
+    public t22(b32 b32Var, yxb yxbVar, Context context) {
+        super(context, yxbVar);
         this.L = b32Var;
     }
 

@@ -1,30 +1,53 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.net.Uri;
+import com.google.android.gms.tasks.OnSuccessListener;
+import org.telegram.utils.twidget.w;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class k7d extends TLObject {
-    public double a;
-    public double b;
-    public String c;
-    public float d;
+public final /* synthetic */ class k7d implements OnSuccessListener, vd, pbd {
+    public final /* synthetic */ Object a;
+    public final /* synthetic */ Object b;
 
-    public final String a() {
-        boolean a = l7d.a();
-        float f = this.d;
-        if (!a) {
-            return ms9.k(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
-        }
-        return Math.round(f) + "°C";
+    public /* synthetic */ k7d(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeDouble(this.a);
-        outputSerializedData.writeDouble(this.b);
-        outputSerializedData.writeString(this.c);
-        outputSerializedData.writeFloat(this.d);
+    @Override // vd
+    public final void o(de deVar, int i) {
+        v11.r((Activity) this.a, Uri.parse((String) this.b), true, false);
+    }
+
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        mo2 mo2Var = (mo2) this.a;
+        o61 o61Var = (o61) this.b;
+        bg4.b("wear-auth: /token delivered to " + ((String) mo2Var.e));
+        o61Var.setLoading(false);
+        m7d.d = null;
+        vy0 vy0Var = m7d.c;
+        if (vy0Var != null) {
+            vy0Var.dismiss();
+            m7d.c = null;
+        }
+    }
+
+    @Override // pbd
+    public final Object run() {
+        w wVar = (w) this.a;
+        byte[] bArr = (byte[]) this.b;
+        synchronized (wVar) {
+            if (bArr != null) {
+                if (wVar.d.size() + bArr.length <= 16777216) {
+                    wVar.d.write(bArr, 0, bArr.length);
+                }
+            }
+            wVar.d.reset();
+            throw new IllegalStateException("Widget engine: argument too large");
+        }
+        return null;
     }
 }

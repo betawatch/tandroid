@@ -1,160 +1,127 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.os.Build;
+import j$.time.ZoneOffset;
+import j$.time.format.DateTimeFormatter;
+import j$.util.DateRetargetClass;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class dm5 implements za4 {
-    public bb4 b;
-    public yd3 c;
-    public jj2 d;
-    public io7 e;
-    public int g;
-    public long h;
-    public int i;
-    public final p68 a = new p68(16);
-    public long j = -1;
-    public byte f = 0;
+public final class dm5 {
+    public static final ts8 b = new ts8("fire-global");
+    public static final ts8 c = new ts8("fire-count");
+    public static final ts8 d = new ts8("last-used-date");
+    public final n16 a;
 
-    @Override // za4
-    public final int b(ab4 ab4Var, e31 e31Var) {
-        while (true) {
-            byte b = this.f;
-            if (b == 0) {
-                int i = this.i;
-                p68 p68Var = this.a;
-                if (i == 0) {
-                    if (!((yd3) ab4Var).d(p68Var.a, 0, 8, true)) {
-                        bb4 bb4Var = this.b;
-                        bb4Var.getClass();
-                        bb4Var.C();
-                        this.b.w0(new zd0(-9223372036854775807L));
-                        this.f = (byte) 4;
-                        return -1;
+    public dm5(Context context, String str) {
+        this.a = new n16(context, "FirebaseHeartBeat".concat(str));
+    }
+
+    public static String c(long j) {
+        return Build.VERSION.SDK_INT >= 26 ? DateRetargetClass.toInstant(new Date(j)).atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE) : new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
+    }
+
+    public static ts8 d(dq7 dq7Var, String str) {
+        for (Map.Entry entry : dq7Var.a().entrySet()) {
+            if (entry.getValue() instanceof Set) {
+                Iterator it = ((Set) entry.getValue()).iterator();
+                while (it.hasNext()) {
+                    if (str.equals((String) it.next())) {
+                        String str2 = ((ts8) entry.getKey()).a;
+                        str2.getClass();
+                        return new ts8(str2);
                     }
-                    this.i = 8;
-                    p68Var.N(0);
-                    this.h = p68Var.C();
-                    this.g = p68Var.m();
-                }
-                long j = this.h;
-                if (j == 1) {
-                    ((yd3) ab4Var).d(p68Var.a, 8, 8, false);
-                    this.i += 8;
-                    j = p68Var.G();
-                    this.h = j;
-                }
-                if (this.g == 1836086884) {
-                    long j2 = ((yd3) ab4Var).d;
-                    this.j = j2;
-                    long j3 = this.i;
-                    xn7 xn7Var = new xn7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
-                    bb4 bb4Var2 = this.b;
-                    bb4Var2.getClass();
-                    wbc m0 = bb4Var2.m0(1024, 4);
-                    es4 es4Var = new es4();
-                    es4Var.r = qm7.n("image/heic");
-                    es4Var.l = new hm7(xn7Var);
-                    c4c.v(es4Var, m0);
-                    this.f = (byte) 2;
-                } else {
-                    this.f = (byte) 1;
-                }
-            } else if (b == 1) {
-                ((yd3) ab4Var).l((int) (this.h - this.i), false);
-                this.i = 0;
-                this.f = (byte) 0;
-            } else {
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b == 4) {
-                            return -1;
-                        }
-                        irb.a();
-                        return 0;
-                    }
-                    if (this.d == null || ab4Var != this.c) {
-                        yd3 yd3Var = (yd3) ab4Var;
-                        this.c = yd3Var;
-                        this.d = new jj2(yd3Var, this.j);
-                    }
-                    io7 io7Var = this.e;
-                    io7Var.getClass();
-                    int b2 = io7Var.b(this.d, e31Var);
-                    if (b2 == 1) {
-                        e31Var.a += this.j;
-                    }
-                    return b2;
-                }
-                if (this.e == null) {
-                    this.e = new io7(kob.B, 8);
-                }
-                jj2 jj2Var = new jj2((yd3) ab4Var, this.j);
-                this.d = jj2Var;
-                if (this.e.c(jj2Var)) {
-                    io7 io7Var2 = this.e;
-                    long j4 = this.j;
-                    bb4 bb4Var3 = this.b;
-                    bb4Var3.getClass();
-                    io7Var2.f(new jj2(j4, bb4Var3, (byte) 9));
-                    this.f = (byte) 3;
-                } else {
-                    bb4 bb4Var4 = this.b;
-                    bb4Var4.getClass();
-                    bb4Var4.C();
-                    this.b.w0(new zd0(-9223372036854775807L));
-                    this.f = (byte) 4;
                 }
             }
         }
+        return null;
     }
 
-    @Override // za4
-    public final boolean c(ab4 ab4Var) {
-        return fze.a((yd3) ab4Var, true);
-    }
-
-    @Override // za4
-    public final void d(long j, long j2) {
-        if (j != 0) {
-            if (this.f == 3) {
-                io7 io7Var = this.e;
-                io7Var.getClass();
-                io7Var.d(j, j2);
-                return;
-            }
+    public static void f(dq7 dq7Var, String str) {
+        ts8 d2 = d(dq7Var, str);
+        if (d2 == null) {
             return;
         }
-        this.f = (byte) 0;
-        this.i = 0;
-        this.j = -1L;
-        if (this.e != null) {
-            this.e = null;
+        HashSet hashSet = new HashSet((Collection) q1f.a(dq7Var, d2, new HashSet()));
+        hashSet.remove(str);
+        if (!hashSet.isEmpty()) {
+            dq7Var.d(d2, hashSet);
+        } else {
+            dq7Var.b();
+            dq7Var.a.remove(d2);
         }
     }
 
-    @Override // za4
-    public final List e() {
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+    public final synchronized void a() {
+        this.a.a(new e03(this));
     }
 
-    @Override // za4
-    public final void f(bb4 bb4Var) {
-        this.b = bb4Var;
+    public final synchronized ArrayList b() {
+        ArrayList arrayList;
+        arrayList = new ArrayList();
+        String c2 = c(System.currentTimeMillis());
+        for (Map.Entry entry : ((Map) n5e.a(new pa3(this.a, null, (byte) 1))).entrySet()) {
+            if (entry.getValue() instanceof Set) {
+                HashSet hashSet = new HashSet((Set) entry.getValue());
+                hashSet.remove(c2);
+                if (!hashSet.isEmpty()) {
+                    arrayList.add(new fb0(((ts8) entry.getKey()).a, new ArrayList(hashSet)));
+                }
+            }
+        }
+        j(System.currentTimeMillis());
+        return arrayList;
     }
 
-    @Override // za4
-    public final void release() {
-        io7 io7Var = this.e;
-        if (io7Var != null) {
-            io7Var.getClass();
-            this.e = null;
+    public final synchronized void e() {
+        this.a.a(new a2(this, c(System.currentTimeMillis())));
+    }
+
+    public final synchronized boolean g(long j) {
+        return h(b, j);
+    }
+
+    public final synchronized boolean h(ts8 ts8Var, long j) {
+        if (c(((Long) this.a.b(ts8Var, -1L)).longValue()).equals(c(j))) {
+            return false;
+        }
+        return true;
+    }
+
+    public final synchronized void i(long j, String str) {
+        try {
+            try {
+                String c2 = c(j);
+                str.getClass();
+                ts8 ts8Var = new ts8(str);
+                this.a.a(new f43(this, c2, str, ts8Var, (byte) 2));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            throw th;
         }
     }
 
-    @Override // za4
-    public final za4 a() {
-        return this;
+    public final synchronized void j(final long j) {
+        this.a.a(new sv4() { // from class: cm5
+            @Override // sv4
+            public final Object invoke(Object obj) {
+                ((dq7) obj).c(dm5.b, Long.valueOf(j));
+                return null;
+            }
+        });
     }
 }

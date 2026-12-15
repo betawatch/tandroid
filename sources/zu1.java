@@ -4,7 +4,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zu1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,17 +27,17 @@ public final /* synthetic */ class zu1 implements Runnable {
                 break;
             case 1:
                 gw1 gw1Var2 = qv1Var.a;
-                new ot8((e) gw1Var2, 8, true).show();
+                new rt8((e) gw1Var2, 8, true).show();
                 gw1Var2.getMessagesController().P3();
                 break;
             case 2:
                 gw1 gw1Var3 = qv1Var.a;
-                new ot8((e) gw1Var3, 8, true).show();
+                new rt8((e) gw1Var3, 8, true).show();
                 gw1Var3.getMessagesController().P3();
                 break;
             case 3:
                 gw1 gw1Var4 = qv1Var.a;
-                new ot8((e) gw1Var4, 8, true).show();
+                new rt8((e) gw1Var4, 8, true).show();
                 gw1Var4.getMessagesController().P3();
                 break;
             case 4:
@@ -62,7 +62,7 @@ public final /* synthetic */ class zu1 implements Runnable {
                 break;
             default:
                 gw1 gw1Var7 = qv1Var.a;
-                gw1Var7.showDialog(new ot8((e) gw1Var7, 39, false));
+                gw1Var7.showDialog(new rt8((e) gw1Var7, 39, false));
                 break;
         }
     }

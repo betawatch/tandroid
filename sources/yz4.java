@@ -1,152 +1,97 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yz4 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public TL_stars.StarGift d;
-    public TL_stars.TL_StarGiftAuctionUserState e;
-    public TL_stars.TL_starGiftAuctionState f;
-    public TL_stars.TL_starGiftAuctionStateFinished g;
-    public ArrayList h;
-    public int i;
+public final /* synthetic */ class yz4 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public yz4(int i, TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
-        this.a = i;
-        this.d = starGift;
-        this.e = tL_StarGiftAuctionUserState;
-        this.b = starGift.id;
-        TLRPC.Document document = starGift.sticker;
-        this.c = document != null ? document.id : 0L;
-        a(starGiftAuctionState);
+    public /* synthetic */ yz4(Object obj, long j, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
+        this.d = obj2;
     }
 
-    public final boolean a(TL_stars.StarGiftAuctionState starGiftAuctionState) {
-        int i;
-        if (starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionState) {
-            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = (TL_stars.TL_starGiftAuctionState) starGiftAuctionState;
-            if (f()) {
-                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState2 = this.f;
-                i = tL_starGiftAuctionState2 != null ? tL_starGiftAuctionState2.version : 0;
-            }
-            if (tL_starGiftAuctionState.version > i) {
-                this.f = tL_starGiftAuctionState;
-                h();
-                return true;
-            }
-        } else if ((starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionStateFinished) && !f()) {
-            this.g = (TL_stars.TL_starGiftAuctionStateFinished) starGiftAuctionState;
-            return true;
-        }
-        return false;
-    }
-
-    public final long b(int i) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return e();
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i2);
-            i2++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            if (i <= tL_AuctionBidLevel2.pos) {
-                return tL_AuctionBidLevel2.amount;
-            }
-        }
-        return e();
-    }
-
-    public final int c(int i, long j) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return -1;
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i3);
-            i3++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            long j2 = tL_AuctionBidLevel2.amount;
-            if (j > j2 || (j == j2 && i <= tL_AuctionBidLevel2.date)) {
-                return tL_AuctionBidLevel2.pos;
-            }
-            i2 = tL_AuctionBidLevel2.pos;
-        }
-        return i2 + 1;
-    }
-
-    public final int d() {
-        TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-        if (tL_StarGiftAuctionUserState.returned) {
-            return 3;
-        }
-        if (tL_StarGiftAuctionUserState.bid_amount == 0) {
-            return 4;
-        }
-        return this.i <= this.d.gifts_per_round ? 1 : 2;
-    }
-
-    public final long e() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState != null) {
-            long j = this.e.min_bid_amount;
-            if (j > 0) {
-                return Math.max(tL_starGiftAuctionState.min_bid_amount, j);
-            }
-        }
-        long j2 = this.e.min_bid_amount;
-        if (j2 > 0) {
-            return j2;
-        }
-        if (tL_starGiftAuctionState != null) {
-            return tL_starGiftAuctionState.min_bid_amount;
-        }
-        return 0L;
-    }
-
-    public final boolean f() {
-        return this.g != null;
-    }
-
-    public final boolean g(int i) {
-        return this.d.auction_start_date > i;
-    }
-
-    public final void h() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        int i = -1;
-        if (tL_starGiftAuctionState != null) {
-            if (tL_starGiftAuctionState.top_bidders != null) {
-                long e = wkc.h(this.a).e();
-                for (int i2 = 0; i2 < this.f.top_bidders.size(); i2++) {
-                    if (e == this.f.top_bidders.get(i2).longValue()) {
-                        i = i2 + 1;
-                        break;
-                    }
+    @Override // qmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        TLRPC.Updates updates = null;
+        long j = this.b;
+        Object obj3 = this.d;
+        Object obj4 = this.c;
+        switch (b) {
+            case 0:
+                ((hh) obj3).a(((e05) obj4).b(j), (TLRPC.TL_error) obj2);
+                break;
+            case 1:
+                v26 v26Var = (v26) obj4;
+                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) obj3;
+                TLRPC.ChatInviteJoinResult chatInviteJoinResult = (TLRPC.ChatInviteJoinResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
+                    updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
+                    lj7.s1(v26Var.a).Z3(updates, false);
+                } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
+                    bm.f3(new q26(v26Var, (TLRPC.TL_chatInviteJoinResultWebView) chatInviteJoinResult, this.b, (byte) 1));
                 }
-            }
-            TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-            long j = tL_StarGiftAuctionUserState.bid_amount;
-            if (j > 0 && !tL_StarGiftAuctionUserState.returned) {
-                i = c(tL_StarGiftAuctionUserState.bid_date, j);
-            }
+                bm.f3(new gb5(v26Var, tL_error, updates, tL_messages_importChatInvite, (byte) 9));
+                break;
+            case 2:
+                lj7 lj7Var = (lj7) obj4;
+                nr2 nr2Var = (nr2) obj3;
+                TLRPC.Bool bool = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (bool != null) {
+                    lj7Var.e3(0, j, true);
+                }
+                nr2Var.a(bool, tL_error2);
+                break;
+            case 3:
+                lj7 lj7Var2 = (lj7) obj4;
+                nr2 nr2Var2 = (nr2) obj3;
+                TLRPC.Bool bool2 = (TLRPC.Bool) obj;
+                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
+                if (bool2 != null) {
+                    lj7Var2.e3(0, j, true);
+                }
+                nr2Var2.a(bool2, tL_error3);
+                break;
+            case 4:
+                do6 do6Var = (do6) obj3;
+                TLRPC.auth_Authorization auth_authorization = (TLRPC.auth_Authorization) obj;
+                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
+                ((de) obj4).dismiss();
+                if (tL_error4 == null) {
+                    do6Var.a(Long.valueOf(j), auth_authorization, null);
+                    break;
+                } else {
+                    do6Var.a(Long.valueOf(j), null, tL_error4.text);
+                    break;
+                }
+            case 5:
+                gm9 gm9Var = (gm9) obj4;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
+                u3b u3bVar = (u3b) obj;
+                u11 u11Var = (u11) obj2;
+                u11Var.d();
+                d7b.u(gm9Var.a, u3bVar.a).f(u3bVar.b, tL_starGiftUnique, this.b, null, true, new p((Object) gm9Var, (Object) u11Var, (Object) tL_starGiftUnique, (byte) 26));
+                break;
+            default:
+                ((t8b) obj4).T0((gic) obj3, this.b, (Boolean) obj, (String) obj2);
+                break;
         }
-        this.i = i;
+    }
+
+    public /* synthetic */ yz4(Object obj, Object obj2, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = j;
     }
 }

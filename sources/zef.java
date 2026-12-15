@@ -1,14 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class zef {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                oad.f(ms9.j(i2, "at index "));
-                return;
-            }
-        }
-    }
+public abstract class zef implements Closeable {
+    public static final /* synthetic */ int a = 0;
+    public static final /* synthetic */ int b = 0;
 }

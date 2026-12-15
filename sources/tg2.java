@@ -16,10 +16,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class tg2 extends zf9 {
-    public final rxb c;
+public final class tg2 extends cg9 {
+    public final yxb c;
     public ArrayList d;
     public WeakReference e;
     public final int h;
@@ -30,15 +30,15 @@ public final class tg2 extends zf9 {
     public final HashMap w = new HashMap();
 
     /* JADX WARN: Multi-variable type inference failed */
-    public tg2(int i, long j, rxb rxbVar, int i2) {
+    public tg2(int i, long j, yxb yxbVar, int i2) {
         this.n = i2;
         this.r = j;
-        this.c = rxbVar;
+        this.c = yxbVar;
         this.h = i;
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
         return false;
     }
 
@@ -50,16 +50,16 @@ public final class tg2 extends zf9 {
         if (i2 >= 0) {
             g(i2);
             WeakReference weakReference = this.e;
-            a1c a1cVar = weakReference == null ? null : (a1c) weakReference.get();
-            if (a1cVar != null) {
-                a1cVar.setSelected(false);
+            h1c h1cVar = weakReference == null ? null : (h1c) weakReference.get();
+            if (h1cVar != null) {
+                h1cVar.setSelected(false);
             }
         }
         this.f = i;
         g(i);
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList == null) {
@@ -112,11 +112,11 @@ public final class tg2 extends zf9 {
     /* JADX WARN: Type inference failed for: r14v60 */
     /* JADX WARN: Type inference failed for: r14v61 */
     /* JADX WARN: Type inference failed for: r14v9 */
-    @Override // fg9
+    @Override // ig9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -130,8 +130,8 @@ public final class tg2 extends zf9 {
         String queryParameter;
         String queryParameter2;
         String queryParameter3;
-        a1c a1cVar = (a1c) bh9Var.a;
-        uxb i3 = ((ug2) this.d.get(i)).a.i(((ug2) this.d.get(i)).c);
+        h1c h1cVar = (h1c) eh9Var.a;
+        byb i3 = ((ug2) this.d.get(i)).a.i(((ug2) this.d.get(i)).c);
         if (i3 == null || i3.b == null || i3.U || !new File(i3.b).exists() || i3.b == null) {
             z = false;
         } else {
@@ -166,7 +166,7 @@ public final class tg2 extends zf9 {
                                             String substring = str.substring(4);
                                             Uri parse = Uri.parse(substring);
                                             i3.e = parse.getQueryParameter("slug");
-                                            i3.c = t5d.d(substring).getAbsolutePath();
+                                            i3.c = d6d.d(substring).getAbsolutePath();
                                             String queryParameter4 = parse.getQueryParameter("mode");
                                             if (queryParameter4 != null) {
                                                 try {
@@ -278,9 +278,9 @@ public final class tg2 extends zf9 {
                                             int indexOf = str.indexOf(61);
                                             bArr = bArr;
                                             if (indexOf != -1) {
-                                                int d = fbf.d(str.substring(0, indexOf));
-                                                if (d != vxb.la && d != vxb.lb && d != vxb.ye && d != vxb.ze && d != vxb.Ae) {
-                                                    int i11 = vxb.Be;
+                                                int d = pbf.d(str.substring(0, indexOf));
+                                                if (d != cyb.la && d != cyb.lb && d != cyb.ye && d != cyb.ze && d != cyb.Ae) {
+                                                    int i11 = cyb.Be;
                                                     bArr = i11;
                                                 }
                                                 String substring2 = str.substring(indexOf + 1);
@@ -296,24 +296,24 @@ public final class tg2 extends zf9 {
                                                         } catch (Exception unused3) {
                                                             i2 = Utilities.z(substring2).intValue();
                                                         }
-                                                        if (d != vxb.la) {
+                                                        if (d != cyb.la) {
                                                             i3.R = i2;
                                                             bArr = z6;
-                                                        } else if (d == vxb.lb) {
+                                                        } else if (d == cyb.lb) {
                                                             i3.S = i2;
                                                             bArr = z6;
-                                                        } else if (d == vxb.ye) {
+                                                        } else if (d == cyb.ye) {
                                                             i3.M = i2;
                                                             bArr = z6;
-                                                        } else if (d == vxb.ze) {
+                                                        } else if (d == cyb.ze) {
                                                             i3.N = i2;
                                                             bArr = z6;
-                                                        } else if (d == vxb.Ae) {
+                                                        } else if (d == cyb.Ae) {
                                                             i3.O = i2;
                                                             bArr = z6;
                                                         } else {
                                                             bArr = z6;
-                                                            if (d == vxb.Be) {
+                                                            if (d == cyb.Be) {
                                                                 i3.P = i2;
                                                                 bArr = z6;
                                                             }
@@ -324,7 +324,7 @@ public final class tg2 extends zf9 {
                                                 }
                                                 i2 = Utilities.z(substring2).intValue();
                                                 z6 = z5;
-                                                if (d != vxb.la) {
+                                                if (d != cyb.la) {
                                                 }
                                             }
                                         } catch (Throwable th6) {
@@ -364,24 +364,24 @@ public final class tg2 extends zf9 {
                             }
                         } catch (Throwable th8) {
                             th = th8;
-                            zf4.g(th, true);
+                            bg4.g(th, true);
                             z3 = z2;
                             if (i3.c != null) {
                             }
                             i3.U = true;
                             z = z3;
                             ug2 ug2Var = (ug2) this.d.get(i);
-                            ug2 ug2Var2 = a1cVar.H;
+                            ug2 ug2Var2 = h1cVar.H;
                             if (ug2Var2 == null) {
                             }
-                            a1cVar.setFocusable(true);
-                            a1cVar.setEnabled(true);
-                            xyb.h(vxb.c5, null, a1cVar);
-                            a1cVar.g(ug2Var, this.r, r5);
+                            h1cVar.setFocusable(true);
+                            h1cVar.setEnabled(true);
+                            ezb.h(cyb.c5, null, h1cVar);
+                            h1cVar.g(ug2Var, this.r, r5);
                             boolean z8 = z;
                             if (i == this.f) {
                             }
-                            a1cVar.h(z8, r5);
+                            h1cVar.h(z8, r5);
                             if (i != this.f) {
                             }
                         }
@@ -414,25 +414,25 @@ public final class tg2 extends zf9 {
             }
         }
         ug2 ug2Var3 = (ug2) this.d.get(i);
-        ug2 ug2Var22 = a1cVar.H;
-        boolean z9 = (ug2Var22 == null && czb.a(ug2Var22.a.c, ug2Var3.a.c) && !nm3.F4 && a1cVar.W == ug2Var3.c) ? true : z ? 1 : 0;
-        a1cVar.setFocusable(true);
-        a1cVar.setEnabled(true);
-        xyb.h(vxb.c5, null, a1cVar);
-        a1cVar.g(ug2Var3, this.r, z9);
+        ug2 ug2Var22 = h1cVar.H;
+        boolean z9 = (ug2Var22 == null && jzb.a(ug2Var22.a.c, ug2Var3.a.c) && !om3.F4 && h1cVar.W == ug2Var3.c) ? true : z ? 1 : 0;
+        h1cVar.setFocusable(true);
+        h1cVar.setEnabled(true);
+        ezb.h(cyb.c5, null, h1cVar);
+        h1cVar.g(ug2Var3, this.r, z9);
         boolean z82 = z;
         if (i == this.f) {
             z82 = true;
         }
-        a1cVar.h(z82, z9);
+        h1cVar.h(z82, z9);
         if (i != this.f) {
-            this.e = new WeakReference(a1cVar);
+            this.e = new WeakReference(h1cVar);
         }
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
         Context context = viewGroup.getContext();
-        return new kf9(new a1c(this.h, this.n ? 1 : 0, this.c, context));
+        return new nf9(new h1c(this.h, this.n ? 1 : 0, this.c, context));
     }
 }

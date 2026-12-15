@@ -1,27 +1,29 @@
 // default package
 
 import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class duf implements stf {
-    public final v86 a;
-    public final mtf b;
+public final class duf implements cuf {
+    public final ArrayList a;
 
-    public duf(Context context, mtf mtfVar) {
-        this.b = mtfVar;
-        c71 c71Var = c71.e;
-        ifc.b(context);
-        ffc c = ifc.a().c(c71Var);
-        if (c71.d.contains(new l64("json"))) {
-            new v86(new pdf(c, (byte) 6));
-        }
-        this.a = new v86(new pdf(c, (byte) 7));
+    public duf(Context context, wtf wtfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        wtfVar.getClass();
+        arrayList.add(new nuf(context, wtfVar));
     }
 
-    @Override // stf
+    @Override // cuf
     public final void a(oy oyVar) {
-        this.b.getClass();
-        ((hfc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), jv8.b, null), new gfc((byte) 0));
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((cuf) obj).a(oyVar);
+        }
     }
 }

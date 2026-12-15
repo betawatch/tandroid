@@ -1,46 +1,50 @@
 // default package
 
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.TextView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class he5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ ly7 b;
-    public final /* synthetic */ de5 c;
-    public final /* synthetic */ ee5 d;
+public final class he5 extends TextView {
+    public final RectF a;
+    public final Paint b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public he5(LaunchActivity launchActivity, ly7 ly7Var, de5 de5Var, ee5 ee5Var) {
+    public he5(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.b = ly7Var;
-        this.c = de5Var;
-        this.d = ee5Var;
-        this.a = false;
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(-16711936);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.b);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        paint.setColor(-16711936);
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        super.onDraw(canvas);
+    }
+
+    @Override // android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
-        this.a = true;
-        ly7 ly7Var = this.b;
-        ly7Var.setItemCount(5);
-        de5 de5Var = this.c;
-        de5Var.setItemCount(5);
-        ee5 ee5Var = this.d;
-        ee5Var.setItemCount(5);
-        ly7Var.getLayoutParams().height = bm.M(54.0f) * 5;
-        de5Var.getLayoutParams().height = bm.M(54.0f) * 5;
-        ee5Var.getLayoutParams().height = bm.M(54.0f) * 5;
-        this.a = false;
         super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
-        }
-        super.requestLayout();
     }
 }

@@ -1,48 +1,38 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class gjc extends FrameLayout {
-    public int a;
-    public boolean b;
+public final class gjc {
+    public fjc a;
+    public final HashMap b = new HashMap();
+    public final ArrayList c = new ArrayList();
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.a;
-        View view = getParent() instanceof View ? (View) getParent() : null;
-        if (this.b && view != null) {
-            i3 = view.getPaddingBottom() + view.getPaddingTop() + i3;
-        }
-        if (view != null && view.getMeasuredHeight() > 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(view.getMeasuredHeight() - i3, TLObject.FLAG_30));
-            return;
-        }
-        if (View.MeasureSpec.getMode(i2) != 0) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2) - i3, TLObject.FLAG_30));
-            return;
-        }
-        int size = View.MeasureSpec.getSize(i2);
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        measureChildren(makeMeasureSpec, i2);
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            i4 = Math.max(i4, getChildAt(i5).getMeasuredHeight());
-        }
-        if (size > 0) {
-            i4 = Math.min(i4, size - i3);
-        }
-        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i4, TLObject.FLAG_30));
+    public final boolean a() {
+        return !this.c.isEmpty();
     }
 
-    public void setMinusHeight(int i) {
-        this.a = i;
+    public final void b(UUID uuid, Runnable runnable) {
+        this.b.put(uuid, runnable);
+        this.c.add(uuid);
+        bm.f3(new cub(this, (byte) 25));
     }
 
-    public void setMinusPadding(boolean z) {
-        this.b = z;
+    public final void c() {
+        ArrayList arrayList = this.c;
+        if (arrayList.size() == 0) {
+            return;
+        }
+        int size = arrayList.size() - 1;
+        UUID uuid = (UUID) arrayList.get(size);
+        HashMap hashMap = this.b;
+        Runnable runnable = (Runnable) hashMap.get(uuid);
+        hashMap.remove(uuid);
+        arrayList.remove(size);
+        runnable.run();
+        bm.f3(new cub(this, (byte) 25));
     }
 }

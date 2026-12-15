@@ -1,102 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
 import android.view.View;
-import android.widget.TextView;
+import android.widget.LinearLayout;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class okc extends ReplacementSpan {
-    public View a;
-    public float d;
-    public boolean e;
-    public long f;
-    public boolean n;
-    public boolean r;
-    public int b = 1;
-    public int c = 2;
-    public final f73 h = new f73(0.0f, 0.5f, 0.5f, 1.0f);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class okc extends NestedScrollView {
+    public boolean W;
+    public final /* synthetic */ pkc a0;
 
-    public static CharSequence a(TextView textView, String str) {
-        int i;
-        int i2;
-        SpannableStringBuilder spannableStringBuilder = null;
-        int i3 = 0;
-        while (i3 < str.length()) {
-            if (str.charAt(i3) == 8230) {
-                i2 = 1;
-            } else {
-                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
-                    i2 = 3;
-                }
-                i3++;
-            }
-            if (spannableStringBuilder == null) {
-                spannableStringBuilder = new SpannableStringBuilder(str);
-            }
-            okc okcVar = new okc();
-            okcVar.a = textView;
-            okcVar.n = false;
-            spannableStringBuilder.setSpan(okcVar, i3, i3 + i2, 33);
-            i3 += i2 - 1;
-            i3++;
-        }
-        return spannableStringBuilder == null ? str : spannableStringBuilder;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public okc(pkc pkcVar, Context context) {
+        super(context);
+        this.a0 = pkcVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float f2;
-        TextPaint textPaint = (TextPaint) paint;
-        float measureText = paint.measureText("…") / 3.0f;
-        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
-        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
-        float f5 = f3 - f4;
-        if (!this.e) {
-            float f6 = this.d + 0.053333335f;
-            this.d = f6;
-            if (f6 > 1.0f) {
-                this.d = 0.0f;
-                int i6 = this.b - 1;
-                this.b = i6;
-                this.c--;
-                if (i6 < 0) {
-                    this.b = 1;
-                    this.c = 2;
-                    this.e = true;
-                    this.f = System.currentTimeMillis();
-                }
-            }
-        } else if (System.currentTimeMillis() - this.f > 1000) {
-            this.e = false;
-        }
-        for (int i7 = 0; i7 < 3; i7++) {
-            float f7 = measureText / 2.0f;
-            float f8 = (i7 * measureText) + f + f7;
-            if (i7 == this.b) {
-                f8 = bm.U1(f8, zu2.f(measureText, i7 + 1, f, f7), this.d);
-                float f9 = this.d;
-                f2 = bm.U1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : go4.w(f9, 0.5f, 0.5f, 1.0f)));
-            } else {
-                if (i7 == this.c) {
-                    f8 = bm.U1(f8, zu2.f(measureText, i7 - 1, f, f7), this.d);
-                }
-                f2 = f5;
-            }
-            canvas.drawCircle(f8, f2, f4, paint);
-        }
-        View view = this.a;
-        if (view != null) {
-            view.invalidate();
-        }
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.z0();
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) paint.measureText("…");
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
+    
+        if (r8 < (bm.M(90.0f) + (r0 / 2))) goto L6;
+     */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        LinearLayout linearLayout = this.a0.l1;
+        measureChildWithMargins(linearLayout, i, 0, i2, 0);
+        int measuredHeight = linearLayout.getMeasuredHeight();
+        int i3 = (size / 5) << 1;
+        if (measuredHeight - (size - i3) >= bm.M(90.0f)) {
+        }
+        i3 = size - measuredHeight;
+        if (i3 < 0) {
+            i3 = 0;
+        }
+        if (getPaddingTop() != i3) {
+            this.W = true;
+            setPadding(0, i3, 0, 0);
+            this.W = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.z0();
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.W) {
+            return;
+        }
+        super.requestLayout();
     }
 }

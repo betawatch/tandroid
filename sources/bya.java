@@ -1,15 +1,22 @@
 // default package
 
-import android.view.ViewGroup;
+import android.media.Spatializer;
+import android.media.Spatializer$OnSpatializerStateChangedListener;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class bya {
-    public boolean a;
+public final class bya implements Spatializer$OnSpatializerStateChangedListener {
+    public final /* synthetic */ Runnable a;
 
-    public abstract void a(ViewGroup viewGroup);
+    public bya(Runnable runnable) {
+        this.a = runnable;
+    }
 
-    public abstract void b(qe0 qe0Var, ViewGroup viewGroup);
+    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
 
-    public abstract void c(ViewGroup viewGroup);
+    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
+        this.a.run();
+    }
 }

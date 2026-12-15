@@ -1,39 +1,19 @@
 // default package
 
-import android.util.Pair;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class d67 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ g67 b;
-    public final /* synthetic */ Pair c;
-    public final /* synthetic */ lz6 d;
+public interface d67 {
+    void O(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var, int i2);
 
-    public /* synthetic */ d67(g67 g67Var, Pair pair, lz6 lz6Var, byte b) {
-        this.a = b;
-        this.b = g67Var;
-        this.c = pair;
-        this.d = lz6Var;
-    }
+    void i(int i, z57 z57Var, oz6 oz6Var);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        lz6 lz6Var = this.d;
-        Pair pair = this.c;
-        g67 g67Var = this.b;
-        switch (b) {
-            case 0:
-                zc3 zc3Var = g67Var.b.i;
-                int intValue = ((Integer) pair.first).intValue();
-                w57 w57Var = (w57) pair.second;
-                w57Var.getClass();
-                zc3Var.k(intValue, w57Var, lz6Var);
-                break;
-            default:
-                g67Var.b.i.i(((Integer) pair.first).intValue(), (w57) pair.second, lz6Var);
-                break;
-        }
-    }
+    void k(int i, z57 z57Var, oz6 oz6Var);
+
+    void s(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var);
+
+    void u(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var);
+
+    void w(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var, IOException iOException, boolean z);
 }

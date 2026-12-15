@@ -1,52 +1,33 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h2b implements Runnable {
+public final /* synthetic */ class h2b implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p4b b;
+    public final /* synthetic */ s4b b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ h2b(p4b p4bVar, byte b) {
+    public /* synthetic */ h2b(s4b s4bVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
         this.a = b;
-        this.b = p4bVar;
+        this.b = s4bVar;
+        this.c = twoStepVerificationActivity;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p4b p4bVar = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                p4bVar.dismiss();
-                e S = LaunchActivity.S();
-                TL_stars.TL_starGiftUnique x1 = p4bVar.x1();
-                if (S != null && x1 != null) {
-                    nm3 nm3Var = new nm3(go4.j(4, "onlySelect", "dialogsType", true));
-                    nm3Var.E2 = new bd8((Object) p4bVar, (Object) x1, (Object) nm3Var, (byte) 14);
-                    S.presentFragment(nm3Var);
-                    break;
-                }
-                break;
-            case 1:
-                p4bVar.X1();
-                break;
-            case 2:
-                p4bVar.onBackPressed();
-                break;
-            case 3:
-                my0 my0Var = p4bVar.c;
-                e41.a(my0Var, new v2b(p4bVar, my0Var));
-                e41 Q = new m41(my0Var, p4bVar.H0).Q(R.raw.timer_toast, 24, fi6.M0(2131749708, null));
-                n3b.a(Q);
-                Q.j();
+                bm.f3(new p2b(this.b, tLObject, this.c, this.d, tL_error));
                 break;
             default:
-                new ek5(p4bVar.getContext()).show();
+                bm.f3(new p2b(this.b, tL_error, this.c, tLObject, this.d));
                 break;
         }
     }

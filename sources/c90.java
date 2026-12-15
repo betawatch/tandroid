@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class c90 implements cz7 {
+public final class c90 implements fz7 {
     public static final c90 a = new c90();
-    public static final pe4 b = pe4.c("processName");
-    public static final pe4 c = pe4.c("pid");
-    public static final pe4 d = pe4.c("importance");
-    public static final pe4 e = pe4.c("defaultProcess");
+    public static final re4 b = re4.c("processName");
+    public static final re4 c = re4.c("pid");
+    public static final re4 d = re4.c("importance");
+    public static final re4 e = re4.c("defaultProcess");
 
-    @Override // j64
+    @Override // l64
     public final void a(Object obj, Object obj2) {
-        dx8 dx8Var = (dx8) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, dx8Var.a);
-        dz7Var.e(c, dx8Var.b);
-        dz7Var.e(d, dx8Var.c);
-        dz7Var.d(e, dx8Var.d);
+        gx8 gx8Var = (gx8) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, gx8Var.a);
+        gz7Var.e(c, gx8Var.b);
+        gz7Var.e(d, gx8Var.c);
+        gz7Var.d(e, gx8Var.d);
     }
 }

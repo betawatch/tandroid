@@ -2,14 +2,14 @@ package android.support.v4.media;
 
 import androidx.media.AudioAttributesCompat;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class AudioAttributesCompatParcelizer extends androidx.media.AudioAttributesCompatParcelizer {
-    public static AudioAttributesCompat read(znc zncVar) {
-        return androidx.media.AudioAttributesCompatParcelizer.read(zncVar);
+    public static AudioAttributesCompat read(goc gocVar) {
+        return androidx.media.AudioAttributesCompatParcelizer.read(gocVar);
     }
 
-    public static void write(AudioAttributesCompat audioAttributesCompat, znc zncVar) {
-        androidx.media.AudioAttributesCompatParcelizer.write(audioAttributesCompat, zncVar);
+    public static void write(AudioAttributesCompat audioAttributesCompat, goc gocVar) {
+        androidx.media.AudioAttributesCompatParcelizer.write(audioAttributesCompat, gocVar);
     }
 }

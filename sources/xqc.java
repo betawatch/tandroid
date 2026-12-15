@@ -1,126 +1,71 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class xqc {
-    public final int a;
-    public final Class b;
-    public final byte c;
-    public final byte d;
-    public final /* synthetic */ byte e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class xqc extends AsyncTask {
+    public int a = 0;
+    public final /* synthetic */ arc b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xqc(int i, Class cls, int i2, int i3, byte b) {
-        this.e = b;
-        this.a = i;
-        this.b = cls;
-        this.d = i2;
-        this.c = i3;
+    public xqc(arc arcVar) {
+        this.b = arcVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x00a0, code lost:
-    
-        r2 = !r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x009f, code lost:
-    
-        r2 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x009d, code lost:
-    
-        if (r0 == r1) goto L46;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(View view, Object obj) {
-        Object tag;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        int i = Build.VERSION.SDK_INT;
-        byte b = this.e;
-        byte b2 = this.c;
-        if (i >= b2) {
-            switch (b) {
-                case 0:
-                    erc.f(view, ((Boolean) obj).booleanValue());
-                    break;
-                case 1:
-                    erc.e(view, (CharSequence) obj);
-                    break;
-                default:
-                    erc.d(view, ((Boolean) obj).booleanValue());
-                    break;
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        arc arcVar = this.b;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = arcVar.r.getFrameAtTime(arcVar.y * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
             }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(arcVar.E, arcVar.F, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(arcVar.E / frameAtTime.getWidth(), arcVar.F / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((arcVar.E - width) / 2, (arcVar.F - height) / 2, width, height), (Paint) null);
+                    frameAtTime.recycle();
+                    return createBitmap;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                bg4.g(e, true);
+                return bitmap;
+            }
+        }
+        return null;
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
             return;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        int i3 = this.a;
-        if (i2 >= b2) {
-            switch (b) {
-                case 0:
-                    tag = Boolean.valueOf(erc.c(view));
-                    break;
-                case 1:
-                    tag = erc.a(view);
-                    break;
-                default:
-                    tag = Boolean.valueOf(erc.b(view));
-                    break;
-            }
+        arc arcVar = this.b;
+        arcVar.w.add(bitmap);
+        arcVar.invalidate();
+        int i = this.a;
+        if (i < arcVar.G) {
+            arcVar.b(i + 1);
         } else {
-            tag = view.getTag(i3);
-            if (!this.b.isInstance(tag)) {
-                tag = null;
-            }
-        }
-        boolean z4 = false;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) tag;
-                Boolean bool2 = (Boolean) obj;
-                boolean z5 = bool != null && bool.booleanValue();
-                if (bool2 != null && bool2.booleanValue()) {
-                    z = true;
-                    break;
-                } else {
-                    z = false;
-                    break;
-                }
-                break;
-            case 1:
-                z2 = !TextUtils.equals((CharSequence) tag, (CharSequence) obj);
-                break;
-            default:
-                Boolean bool3 = (Boolean) tag;
-                Boolean bool4 = (Boolean) obj;
-                boolean z6 = bool3 != null && bool3.booleanValue();
-                if (bool4 != null && bool4.booleanValue()) {
-                    z3 = true;
-                    break;
-                } else {
-                    z3 = false;
-                    break;
-                }
-        }
-        if (z2) {
-            View.AccessibilityDelegate e = jrc.e(view);
-            r4 r4Var = e != null ? e instanceof q4 ? ((q4) e).a : new r4(e) : null;
-            if (r4Var == null) {
-                r4Var = new r4();
-            }
-            jrc.l(view, r4Var);
-            view.setTag(i3, obj);
-            jrc.h(this.d, view);
+            arcVar.P = true;
         }
     }
 }

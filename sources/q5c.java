@@ -1,39 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum q5c extends t6c {
+public enum q5c extends a7c {
     public q5c() {
-        super("CommentStart", 44);
+        super("AttributeValue_singleQuoted", 38);
     }
 
-    @Override // t6c
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        s3c s3cVar = d4cVar.n;
-        char d = ul1Var.d();
-        s5c s5cVar = t6c.k0;
-        if (d == 0) {
-            d4cVar.m(this);
-            s3cVar.e.append((char) 65533);
-            d4cVar.c = s5cVar;
-            return;
-        }
-        if (d == '-') {
-            d4cVar.c = t6c.j0;
-            return;
-        }
-        o4c o4cVar = t6c.a;
-        if (d == '>') {
-            d4cVar.m(this);
-            d4cVar.i();
-            d4cVar.c = o4cVar;
-        } else if (d != 65535) {
-            s3cVar.e.append(d);
-            d4cVar.c = s5cVar;
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        String g = ul1Var.g(a7c.F0);
+        int length = g.length();
+        e4c e4cVar = k4cVar.i;
+        if (length > 0) {
+            e4cVar.w(g);
         } else {
-            d4cVar.l(this);
-            d4cVar.i();
-            d4cVar.c = o4cVar;
+            e4cVar.j = true;
+        }
+        char d = ul1Var.d();
+        if (d == 0) {
+            k4cVar.m(this);
+            k4cVar.i.v((char) 65533);
+            return;
+        }
+        if (d == 65535) {
+            k4cVar.l(this);
+            k4cVar.c = a7c.a;
+            return;
+        }
+        if (d != '&') {
+            if (d != '\'') {
+                k4cVar.i.v(d);
+                return;
+            } else {
+                k4cVar.c = a7c.e0;
+                return;
+            }
+        }
+        int[] c = k4cVar.c('\'', true);
+        e4c e4cVar2 = k4cVar.i;
+        if (c != null) {
+            e4cVar2.x(c);
+        } else {
+            e4cVar2.v('&');
         }
     }
 }

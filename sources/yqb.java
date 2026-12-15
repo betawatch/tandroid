@@ -1,26 +1,59 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.os.Handler;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class yqb {
-    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        if (keyboardButtonProto == null) {
-            return null;
-        }
-        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
-        if (cls.isInstance(type)) {
-            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
-        }
-        return null;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class yqb {
+    public static final ArrayList b = new ArrayList(50);
+    public final Handler a;
+
+    public yqb(Handler handler) {
+        this.a = handler;
     }
 
-    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    public static xqb d() {
+        xqb xqbVar;
+        ArrayList arrayList = b;
+        synchronized (arrayList) {
+            xqbVar = arrayList.isEmpty() ? new xqb() : (xqb) arrayList.remove(arrayList.size() - 1);
+        }
+        return xqbVar;
     }
 
-    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
-        return a(keyboardButtonProto, cls) != null;
+    public final xqb a(int i) {
+        xqb d = d();
+        d.a = this.a.obtainMessage(i);
+        return d;
+    }
+
+    public final xqb b(int i, int i2, int i3) {
+        xqb d = d();
+        d.a = this.a.obtainMessage(i, i2, i3);
+        return d;
+    }
+
+    public final xqb c(int i, Object obj) {
+        xqb d = d();
+        d.a = this.a.obtainMessage(i, obj);
+        return d;
+    }
+
+    public final void e(Runnable runnable) {
+        this.a.post(runnable);
+    }
+
+    public final void f() {
+        this.a.removeCallbacksAndMessages(null);
+    }
+
+    public final void g(int i) {
+        k7f.f(i != 0);
+        this.a.removeMessages(i);
+    }
+
+    public final void h(int i) {
+        this.a.sendEmptyMessage(i);
     }
 }

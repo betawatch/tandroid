@@ -5,7 +5,7 @@ import java.io.File;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class kz2 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -35,17 +35,17 @@ public final class kz2 implements Runnable {
         if (b == 5 || b == 3) {
             TLRPC.Document document2 = mz2Var.M;
             if (document2 != null) {
-                str2 = uf4.s(null, document2);
-                uf4.H(i);
-                file = uf4.K(mz2Var.M);
+                str2 = wf4.s(null, document2);
+                wf4.H(i);
+                file = wf4.K(mz2Var.M);
             } else {
                 if (mz2Var.K.content instanceof TLRPC.TL_webDocument) {
                     StringBuilder sb = new StringBuilder();
                     sb.append(Utilities.a(mz2Var.K.content.url));
                     sb.append(".");
-                    sb.append(pt5.x(mz2Var.K.content.url, mz2Var.Q == 5 ? "mp3" : "ogg"));
+                    sb.append(rt5.x(mz2Var.K.content.url, mz2Var.Q == 5 ? "mp3" : "ogg"));
                     str2 = sb.toString();
-                    file = new File(uf4.A(4), str2);
+                    file = new File(wf4.A(4), str2);
                 }
                 str = null;
                 file2 = null;
@@ -58,25 +58,25 @@ public final class kz2 implements Runnable {
                 if (botInlineResult != null) {
                     TLRPC.Document document3 = botInlineResult.document;
                     if (document3 instanceof TLRPC.TL_document) {
-                        s = uf4.s(null, document3);
-                        uf4.H(i);
-                        K = uf4.K(mz2Var.K.document);
+                        s = wf4.s(null, document3);
+                        wf4.H(i);
+                        K = wf4.K(mz2Var.K.document);
                     } else {
                         TLRPC.Photo photo = botInlineResult.photo;
                         if (photo instanceof TLRPC.TL_photo) {
-                            TLRPC.PhotoSize x = uf4.x(photo.sizes, bm.a1(false), true, null, false);
+                            TLRPC.PhotoSize x = wf4.x(photo.sizes, bm.a1(false), true, null, false);
                             mz2Var.P = x;
-                            s = uf4.s(null, x);
-                            uf4.H(i);
-                            K = uf4.K(mz2Var.P);
+                            s = wf4.s(null, x);
+                            wf4.H(i);
+                            K = wf4.K(mz2Var.P);
                         } else if (botInlineResult.content instanceof TLRPC.TL_webDocument) {
                             StringBuilder sb2 = new StringBuilder();
                             sb2.append(Utilities.a(mz2Var.K.content.url));
                             sb2.append(".");
                             TLRPC.WebDocument webDocument = mz2Var.K.content;
-                            sb2.append(pt5.x(webDocument.url, uf4.I(webDocument.mime_type)));
+                            sb2.append(rt5.x(webDocument.url, wf4.I(webDocument.mime_type)));
                             s = sb2.toString();
-                            K = new File(uf4.A(4), s);
+                            K = new File(wf4.A(4), s);
                             if (mz2Var.Q == 2) {
                                 TLRPC.WebDocument webDocument2 = mz2Var.K.thumb;
                                 if ((webDocument2 instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument2.mime_type)) {
@@ -89,16 +89,16 @@ public final class kz2 implements Runnable {
                                 sb3.append(Utilities.a(mz2Var.K.thumb.url));
                                 sb3.append(".");
                                 TLRPC.WebDocument webDocument3 = mz2Var.K.thumb;
-                                sb3.append(pt5.x(webDocument3.url, uf4.I(webDocument3.mime_type)));
+                                sb3.append(rt5.x(webDocument3.url, wf4.I(webDocument3.mime_type)));
                                 s = sb3.toString();
-                                K = new File(uf4.A(4), s);
+                                K = new File(wf4.A(4), s);
                             }
                             K = null;
                             s = null;
                         }
                     }
                     document = mz2Var.M;
-                    if (document == null && mz2Var.Q == 2 && xa7.K0(document) != null) {
+                    if (document == null && mz2Var.Q == 2 && ab7.K0(document) != null) {
                         file2 = K;
                         str = str2;
                     } else {
@@ -108,9 +108,9 @@ public final class kz2 implements Runnable {
                 } else {
                     TLRPC.Document document4 = mz2Var.M;
                     if (document4 != null) {
-                        s = uf4.s(null, document4);
-                        uf4.H(i);
-                        K = uf4.K(mz2Var.M);
+                        s = wf4.s(null, document4);
+                        wf4.H(i);
+                        K = wf4.K(mz2Var.M);
                         document = mz2Var.M;
                         if (document == null) {
                         }

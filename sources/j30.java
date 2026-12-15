@@ -18,7 +18,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class j30 extends FrameLayout {
     public final TextView[] a;
@@ -48,7 +48,7 @@ public abstract class j30 extends FrameLayout {
                 this.a[i].setAlpha(0.0f);
                 this.a[i].setVisibility(8);
             }
-            addView(this.a[i], x2f.c(-1.0f, -2));
+            addView(this.a[i], h3f.c(-1.0f, -2));
         }
         this.d = new Matrix();
         Paint paint = new Paint(1);
@@ -190,7 +190,7 @@ public abstract class j30 extends FrameLayout {
                     break;
                 }
                 TextView textView = textViewArr[i];
-                if ((textView instanceof xr6) && ((xr6) textView).d) {
+                if ((textView instanceof zr6) && ((zr6) textView).d) {
                     this.s = -1;
                     break;
                 }
@@ -293,8 +293,8 @@ public abstract class j30 extends FrameLayout {
     public void setCustomPaddingRight(int i) {
         this.x = i;
         for (TextView textView : this.a) {
-            if (textView instanceof xr6) {
-                ((xr6) textView).setCustomPaddingRight(i);
+            if (textView instanceof zr6) {
+                ((zr6) textView).setCustomPaddingRight(i);
             }
         }
         invalidate();

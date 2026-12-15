@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        pxd pxdVar = new pxd("IdentifiedLanguage", (byte) 7);
-        pxd pxdVar2 = new pxd((byte) 1);
-        ((pxd) pxdVar.d).d = pxdVar2;
-        pxdVar.d = pxdVar2;
-        pxdVar2.c = this.a;
-        pxdVar2.b = "languageTag";
+        zxd zxdVar = new zxd("IdentifiedLanguage", (byte) 7);
+        zxd zxdVar2 = new zxd((byte) 1);
+        ((zxd) zxdVar.d).d = zxdVar2;
+        zxdVar.d = zxdVar2;
+        zxdVar2.c = this.a;
+        zxdVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        bwd bwdVar = new bwd((byte) 1);
-        ((pxd) pxdVar.d).d = bwdVar;
-        pxdVar.d = bwdVar;
-        bwdVar.c = valueOf;
-        bwdVar.b = "confidence";
-        return pxdVar.toString();
+        lwd lwdVar = new lwd((byte) 1);
+        ((zxd) zxdVar.d).d = lwdVar;
+        zxdVar.d = lwdVar;
+        lwdVar.c = valueOf;
+        lwdVar.b = "confidence";
+        return zxdVar.toString();
     }
 }

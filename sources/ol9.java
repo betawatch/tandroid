@@ -1,57 +1,41 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ol9 extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class ol9 extends LinearLayout {
+    public final TextView a;
 
-    static {
-        yhc.h(new ol9());
+    public ol9(Context context, yxb yxbVar) {
+        super(context);
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setImageDrawable(new db9(R.raw.utyan_empty, bm.M(130.0f), bm.M(130.0f)));
+        addView(mf0Var, h3f.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ezb.X(textView, cyb.u6, yxbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, h3f.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        pl9 pl9Var = (pl9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) zhcVar.H;
-        int i = zhcVar.A;
-        String str = (String) zhcVar.m;
-        boolean z2 = zhcVar.e;
-        db9 db9Var = pl9Var.c;
-        nl9 nl9Var = pl9Var.d0;
-        if (nl9Var == null || pl9Var.c0 != stargiftattributemodel.document.id) {
-            pl9Var.c0 = stargiftattributemodel.document.id;
-            if (nl9Var != null) {
-                nl9Var.o(db9Var);
-            }
-            pl9Var.d0 = new nl9(3, pl9Var.b0, stargiftattributemodel.document);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = bm.M(250.0f);
         }
-        if (db9Var.isAttachedToWindow()) {
-            pl9Var.d0.b(db9Var);
-        }
-        CharSequence charSequence = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = bm.x1(charSequence, str, pl9Var.P);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new whc(bm.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        pl9Var.k(charSequence, 0, pl9Var.d0);
-        pl9Var.setChecked(z2);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new pl9(i, rxbVar, context);
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

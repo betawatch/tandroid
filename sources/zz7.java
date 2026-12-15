@@ -1,31 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class zz7 implements gc1 {
-    public final xt4 a;
-    public final /* synthetic */ a08 b;
+import android.window.BackEvent;
+import android.window.OnBackAnimationCallback;
 
-    public zz7(a08 a08Var, xt4 xt4Var) {
-        this.b = a08Var;
-        this.a = xt4Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class zz7 implements OnBackAnimationCallback {
+    public final /* synthetic */ sv4 a;
+    public final /* synthetic */ sv4 b;
+    public final /* synthetic */ qv4 c;
+    public final /* synthetic */ qv4 d;
+
+    public zz7(sv4 sv4Var, sv4 sv4Var2, qv4 qv4Var, qv4 qv4Var2) {
+        this.a = sv4Var;
+        this.b = sv4Var2;
+        this.c = qv4Var;
+        this.d = qv4Var2;
     }
 
-    @Override // gc1
-    public final void cancel() {
-        a08 a08Var = this.b;
-        kt ktVar = a08Var.b;
-        xt4 xt4Var = this.a;
-        ktVar.remove(xt4Var);
-        if (by5.a(a08Var.c, xt4Var)) {
-            xt4Var.a();
-            a08Var.c = null;
-        }
-        xt4Var.b.remove(this);
-        ov4 ov4Var = xt4Var.c;
-        if (ov4Var != null) {
-            ov4Var.invoke();
-        }
-        xt4Var.c = null;
+    public final void onBackCancelled() {
+        this.d.invoke();
+    }
+
+    public final void onBackInvoked() {
+        this.c.invoke();
+    }
+
+    public final void onBackProgressed(BackEvent backEvent) {
+        backEvent.getClass();
+        this.b.invoke(new qe0(backEvent));
+    }
+
+    public final void onBackStarted(BackEvent backEvent) {
+        backEvent.getClass();
+        this.a.invoke(new qe0(backEvent));
     }
 }

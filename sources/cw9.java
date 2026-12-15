@@ -2,84 +2,115 @@
 
 import android.os.Handler;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class cw9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jw9 b;
-    public final /* synthetic */ mw9 c;
+    public final /* synthetic */ mw9 b;
 
-    public /* synthetic */ cw9(jw9 jw9Var, mw9 mw9Var, byte b) {
+    public /* synthetic */ cw9(mw9 mw9Var, byte b) {
         this.a = b;
-        this.b = jw9Var;
-        this.c = mw9Var;
+        this.b = mw9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        sw9 sw9Var;
-        byte b = 2;
-        switch (this.a) {
+        vw9 vw9Var;
+        byte b = this.a;
+        mw9 mw9Var = this.b;
+        switch (b) {
             case 0:
-                jw9 jw9Var = this.b;
-                mw9 mw9Var = this.c;
-                jw9Var.getClass();
-                cw9 cw9Var = new cw9(jw9Var, mw9Var, (byte) 3);
-                Handler handler = jw9Var.n;
-                if (handler != null) {
-                    handler.post(cw9Var);
-                    return;
+                mw9Var.U = false;
+                mw9Var.f();
+                pw9 pw9Var = mw9Var.w;
+                if (pw9Var != null) {
+                    long p = pw9Var.p();
+                    vw9 vw9Var2 = mw9Var.v;
+                    if (vw9Var2 != null && p != Long.MAX_VALUE) {
+                        vw9Var2.q = Math.max(0L, p) * 1000;
+                        Handler handler = vw9Var2.u;
+                        if (handler != null) {
+                            handler.removeCallbacks(vw9Var2.y0);
+                        }
+                    }
                 }
-                return;
+                mw9Var.k();
+                pw9 pw9Var2 = mw9Var.w;
+                if (pw9Var2 != null) {
+                    pw9Var2.u();
+                    mw9Var.w = null;
+                }
+                mw9Var.Y = false;
+                fy9 fy9Var = (fy9) mw9Var.k.b;
+                fy9Var.i.post(new qx9(fy9Var, (byte) 3));
+                break;
             case 1:
-                jw9 jw9Var2 = this.b;
-                mw9 mw9Var2 = this.c;
-                jw9Var2.getClass();
-                cw9 cw9Var2 = new cw9(jw9Var2, mw9Var2, b);
-                Handler handler2 = jw9Var2.n;
-                if (handler2 != null) {
-                    handler2.post(cw9Var2);
-                    return;
-                }
-                return;
+                mw9Var.H();
+                break;
             case 2:
-                jw9 jw9Var3 = this.b;
-                mw9 mw9Var3 = this.c;
-                if (jw9Var3.U && !jw9Var3.Y && jw9Var3.w == mw9Var3) {
-                    jw9Var3.f();
-                    if (jw9Var3.h0 == 0) {
-                        jw9Var3.h0 = mw9Var3.e;
+                mw9Var.r();
+                break;
+            case 3:
+                int x = mw9Var.x();
+                if (x != mw9Var.D0 && (vw9Var = mw9Var.v) != null) {
+                    mw9Var.D0 = x;
+                    vw9Var.s0 = x;
+                    Handler handler2 = vw9Var.u;
+                    if (vw9Var.r0 && handler2 != null) {
+                        handler2.post(new ji7((Object) vw9Var, x, (byte) 19));
                     }
-                    jw9Var3.j.b("common A/V start completed: segmentElapsedMs=" + jw9.y(jw9Var3.E0));
-                    cy9 cy9Var = (cy9) jw9Var3.k.b;
-                    cy9Var.i.post(new nx9(cy9Var, b));
-                    return;
+                    mw9Var.j.b("display rotation applied: degrees=" + x);
+                    break;
                 }
-                return;
+                break;
+            case 4:
+                mw9Var.c0();
+                break;
+            case 5:
+                mw9Var.d0 = true;
+                Handler handler3 = mw9Var.n;
+                if (handler3 != null) {
+                    handler3.post(new cw9(mw9Var, (byte) 6));
+                    break;
+                }
+                break;
+            case 6:
+                mw9Var.W();
+                break;
+            case 7:
+                pw9 pw9Var3 = mw9Var.x;
+                if (mw9Var.U && !mw9Var.Y && pw9Var3 != null && mw9Var.w == pw9Var3) {
+                    mw9Var.x = null;
+                    mw9Var.N(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
+                    break;
+                }
+                break;
+            case 8:
+                if (mw9Var.U && !mw9Var.Y && !mw9Var.d0 && mw9Var.z != null) {
+                    mw9Var.j.b("active camera first frame timeout: dualActive=" + mw9Var.m0 + ", captureFrames=" + mw9Var.Z0 + ", retried=" + mw9Var.e0 + ", segmentElapsedMs=" + mw9.y(mw9Var.E0));
+                    if (!mw9Var.e0) {
+                        mw9Var.e0 = true;
+                        if (!mw9Var.m0) {
+                            mw9Var.j("active camera delivered no frames", null);
+                            break;
+                        } else {
+                            mw9Var.z("active camera delivered no frames", null, false);
+                            break;
+                        }
+                    }
+                }
+                break;
             default:
-                jw9 jw9Var4 = this.b;
-                mw9 mw9Var4 = this.c;
-                if (!jw9Var4.U || jw9Var4.Y || jw9Var4.w != mw9Var4 || jw9Var4.z == null || (sw9Var = jw9Var4.v) == null) {
-                    return;
-                }
-                try {
-                    long j = mw9Var4.F;
-                    if (j <= 0) {
-                        throw new IllegalArgumentException("Invalid recording time origin");
+                if (mw9Var.m0 && mw9Var.M > 0.0f) {
+                    if (mw9Var.U && !mw9Var.V && mw9Var.z != null && mw9Var.n0) {
+                        mw9Var.w("zoom requested", null, 5);
+                        break;
                     }
-                    sw9Var.p = j;
-                    sw9Var.Q = -1L;
-                    sw9Var.R = 0L;
-                    sw9Var.S = -1L;
-                    sw9Var.q = Long.MAX_VALUE;
-                    sw9Var.t0 = true;
-                    jw9Var4.j.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + jw9.y(jw9Var4.E0));
-                    return;
-                } catch (RuntimeException e) {
-                    jw9Var4.f();
-                    jw9Var4.N(e);
-                    return;
+                } else {
+                    mw9Var.a();
+                    break;
                 }
+                break;
         }
     }
 }

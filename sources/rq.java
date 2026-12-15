@@ -7,14 +7,14 @@ import android.util.AttributeSet;
 import android.widget.SeekBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class rq extends SeekBar {
     public final sq a;
 
     public rq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.seekBarStyle);
-        c1c.a(getContext(), this);
+        j1c.a(getContext(), this);
         sq sqVar = new sq(this);
         this.a = sqVar;
         sqVar.z(attributeSet, R.attr.seekBarStyle);

@@ -1,46 +1,41 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Locale;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ywa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ axa b;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ywa {
-    public final long a;
-    public final long b;
-    public final int c;
-
-    public ywa(long j, int i, long j2) {
-        a7f.f(j < j2);
-        this.a = j;
-        this.b = j2;
-        this.c = i;
+    public /* synthetic */ ywa(axa axaVar, byte b) {
+        this.a = b;
+        this.b = axaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        axa axaVar = this.b;
+        switch (b) {
+            case 0:
+                axaVar.W0 = false;
+                if (!axaVar.Z0 && axaVar.X0) {
+                    axaVar.y(true);
+                    break;
+                }
+                break;
+            case 1:
+                axaVar.W0 = false;
+                break;
+            case 2:
+                axaVar.Z0 = false;
+                if (!axaVar.W0 && axaVar.X0) {
+                    axaVar.y(true);
+                    break;
+                }
+                break;
+            default:
+                axaVar.Z0 = false;
+                break;
         }
-        if (obj != null && ywa.class == obj.getClass()) {
-            ywa ywaVar = (ywa) obj;
-            if (this.a == ywaVar.a && this.b == ywaVar.b && this.c == ywaVar.c) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
-    }
-
-    public final String toString() {
-        String str = gmc.a;
-        Locale locale = Locale.US;
-        StringBuilder o = zs8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
-        o.append(this.b);
-        o.append(", speedDivisor=");
-        o.append(this.c);
-        return o.toString();
     }
 }

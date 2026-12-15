@@ -1,46 +1,42 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class r74 {
-    public static final Pattern a = Pattern.compile("[\\\\&]");
-    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
-    public static final Pattern c;
-    public static final kle d;
+public class r74 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    static {
-        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
-        c = Pattern.compile("[ \t\r\n]+");
-        d = new kle();
+    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 
-    public static String a(String str) {
-        if (!a.matcher(str).find()) {
-            return str;
+    @Override // android.app.DialogFragment
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog != null) {
+            return alertDialog;
         }
-        Matcher matcher = b.matcher(str);
-        if (!matcher.find()) {
-            return str;
+        setShowsDialog(false);
+        AlertDialog alertDialog2 = this.c;
+        if (alertDialog2 != null) {
+            return alertDialog2;
         }
-        StringBuilder sb = new StringBuilder(str.length() + 16);
-        int i = 0;
-        do {
-            sb.append((CharSequence) str, i, matcher.start());
-            String group = matcher.group();
-            d.getClass();
-            if (group.charAt(0) == '\\') {
-                sb.append((CharSequence) group, 1, group.length());
-            } else {
-                sb.append(ko5.a(group));
-            }
-            i = matcher.end();
-        } while (matcher.find());
-        if (i != str.length()) {
-            sb.append((CharSequence) str, i, str.length());
-        }
-        return sb.toString();
+        Activity activity = getActivity();
+        j7f.h(activity);
+        AlertDialog create = new AlertDialog.Builder(activity).create();
+        this.c = create;
+        return create;
     }
 }

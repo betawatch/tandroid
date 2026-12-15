@@ -1,446 +1,234 @@
 // default package
 
-import android.graphics.RectF;
-import android.text.style.CharacterStyle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class k3c implements sd2 {
-    public final /* synthetic */ l3c a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class k3c extends ng0 {
+    public final /* synthetic */ byte i;
 
-    public k3c(l3c l3cVar) {
-        this.a = l3cVar;
+    public static void m(int i, ByteBuffer byteBuffer) {
+        float f = (float) (i * 4.656612875245797E-10d);
+        byteBuffer.putInt(Float.isNaN(f) ? 0 : Float.floatToIntBits(f));
     }
 
-    @Override // sd2
-    public final /* synthetic */ boolean A1(xa7 xa7Var) {
-        return ds1.a(xa7Var);
-    }
-
-    @Override // sd2
-    public final boolean B1(yd2 yd2Var, int i) {
-        return false;
-    }
-
-    @Override // sd2
-    public final zvb B2() {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean F0(yd2 yd2Var, TLRPC.PollAnswer pollAnswer) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean G(yd2 yd2Var, TLRPC.TodoItem todoItem) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean H0(yd2 yd2Var) {
-        return false;
-    }
-
-    @Override // sd2
-    public final int I0() {
-        return 0;
-    }
-
-    @Override // sd2
-    public final void J1(yd2 yd2Var, TLRPC.WebPage webPage, String str, boolean z) {
-        v11.u(yd2Var.getContext(), str);
-    }
-
-    @Override // sd2
-    public final boolean M1() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean N0(long j) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean P() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean R() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean S1(bn bnVar) {
-        return false;
-    }
-
-    @Override // sd2
-    public final int W() {
-        return 0;
-    }
-
-    @Override // sd2
-    public final boolean X0(yd2 yd2Var, TLRPC.TodoItem todoItem, boolean z) {
-        l3c l3cVar = this.a;
-        if (l3cVar.L.getDelegate() != null) {
-            return l3cVar.L.getDelegate().X0(l3cVar.L, todoItem, z);
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0180 A[ADDED_TO_REGION, LOOP:9: B:62:0x0180->B:63:0x0182, LOOP_START, PHI: r2
+      0x0180: PHI (r2v24 int) = (r2v23 int), (r2v25 int) binds: [B:19:0x0056, B:63:0x0182] A[DONT_GENERATE, DONT_INLINE]] */
+    @Override // w30
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(ByteBuffer byteBuffer) {
+        ByteBuffer l;
+        int i;
+        switch (this.i) {
+            case 0:
+                int position = byteBuffer.position();
+                int limit = byteBuffer.limit();
+                int i2 = limit - position;
+                int i3 = this.b.c;
+                if (i3 == 2) {
+                    l = l(i2 << 1);
+                    while (position < limit) {
+                        m(byteBuffer.getShort(position) << 16, l);
+                        position += 2;
+                    }
+                } else if (i3 == 3) {
+                    l = l(i2 << 2);
+                    while (position < limit) {
+                        m(((byteBuffer.get(position) & 255) - 128) << 24, l);
+                        position++;
+                    }
+                } else if (i3 == 21) {
+                    l = l((i2 / 3) << 2);
+                    while (position < limit) {
+                        m(f1f.c(byteBuffer.get(position + 2), byteBuffer.get(position + 1), byteBuffer.get(position), (byte) 0), l);
+                        position += 3;
+                    }
+                } else if (i3 == 22) {
+                    l = l(i2);
+                    while (position < limit) {
+                        m(byteBuffer.getInt(position), l);
+                        position += 4;
+                    }
+                } else if (i3 == 268435456) {
+                    l = l(i2 << 1);
+                    while (position < limit) {
+                        m(Short.reverseBytes(byteBuffer.getShort(position)) << 16, l);
+                        position += 2;
+                    }
+                } else if (i3 == 1342177280) {
+                    l = l((i2 / 3) << 2);
+                    while (position < limit) {
+                        m(f1f.c(byteBuffer.get(position), byteBuffer.get(position + 1), byteBuffer.get(position + 2), (byte) 0), l);
+                        position += 3;
+                    }
+                } else if (i3 == 1610612736) {
+                    l = l(i2);
+                    while (position < limit) {
+                        m(Integer.reverseBytes(byteBuffer.getInt(position)), l);
+                        position += 4;
+                    }
+                } else if (i3 == 1879048192) {
+                    l = l(i2 / 2);
+                    while (position < limit) {
+                        l.putFloat((float) byteBuffer.getDouble(position));
+                        position += 8;
+                    }
+                } else if (i3 == 1895825408) {
+                    l = l(i2);
+                    while (position < limit) {
+                        l.putFloat(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position))));
+                        position += 4;
+                    }
+                } else if (i3 != 1912602624) {
+                    prb.a();
+                    break;
+                } else {
+                    l = l(i2 / 2);
+                    while (position < limit) {
+                        l.putFloat((float) Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position))));
+                        position += 8;
+                    }
+                }
+                byteBuffer.position(byteBuffer.limit());
+                l.flip();
+                break;
+            default:
+                int position2 = byteBuffer.position();
+                int limit2 = byteBuffer.limit();
+                int i4 = limit2 - position2;
+                int i5 = this.b.c;
+                if (i5 != 3) {
+                    if (i5 != 4) {
+                        if (i5 != 21) {
+                            if (i5 != 22) {
+                                if (i5 != 268435456) {
+                                    if (i5 != 1342177280) {
+                                        if (i5 != 1610612736) {
+                                            if (i5 != 1879048192) {
+                                                if (i5 != 1895825408) {
+                                                    if (i5 != 1912602624) {
+                                                        prb.a();
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            i4 /= 4;
+                                        }
+                                    }
+                                }
+                                ByteBuffer l2 = l(i4);
+                                i = this.b.c;
+                                if (i == 3) {
+                                    while (position2 < limit2) {
+                                        l2.put((byte) 0);
+                                        l2.put((byte) ((byteBuffer.get(position2) & 255) - 128));
+                                        position2++;
+                                    }
+                                } else if (i == 4) {
+                                    while (position2 < limit2) {
+                                        short h = (short) (nmc.h(byteBuffer.getFloat(position2), -1.0f, 1.0f) * 32767.0f);
+                                        l2.put((byte) (h & 255));
+                                        l2.put((byte) ((h >> 8) & rv7.d4));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 21) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2 + 2));
+                                        position2 += 3;
+                                    }
+                                } else if (i == 22) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 2));
+                                        l2.put(byteBuffer.get(position2 + 3));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 268435456) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 2;
+                                    }
+                                } else if (i == 1342177280) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 3;
+                                    }
+                                } else if (i == 1610612736) {
+                                    while (position2 < limit2) {
+                                        l2.put(byteBuffer.get(position2 + 1));
+                                        l2.put(byteBuffer.get(position2));
+                                        position2 += 4;
+                                    }
+                                } else if (i == 1879048192) {
+                                    while (position2 < limit2) {
+                                        short max = (short) (Math.max(-1.0d, Math.min(byteBuffer.getDouble(position2), 1.0d)) * 32767.0d);
+                                        l2.put((byte) (max & 255));
+                                        l2.put((byte) ((max >> 8) & rv7.d4));
+                                        position2 += 8;
+                                    }
+                                } else if (i == 1895825408) {
+                                    while (position2 < limit2) {
+                                        short h2 = (short) (nmc.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt(position2))), -1.0f, 1.0f) * 32767.0f);
+                                        l2.put((byte) (h2 & 255));
+                                        l2.put((byte) ((h2 >> 8) & rv7.d4));
+                                        position2 += 4;
+                                    }
+                                } else if (i != 1912602624) {
+                                    prb.a();
+                                    break;
+                                } else {
+                                    while (position2 < limit2) {
+                                        short max2 = (short) (Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong(position2))), 1.0d)) * 32767.0d);
+                                        l2.put((byte) (max2 & 255));
+                                        l2.put((byte) ((max2 >> 8) & rv7.d4));
+                                        position2 += 8;
+                                    }
+                                }
+                                byteBuffer.position(byteBuffer.limit());
+                                l2.flip();
+                                break;
+                            }
+                        }
+                        i4 /= 3;
+                    }
+                    i4 /= 2;
+                    ByteBuffer l22 = l(i4);
+                    i = this.b.c;
+                    if (i == 3) {
+                    }
+                    byteBuffer.position(byteBuffer.limit());
+                    l22.flip();
+                }
+                i4 <<= 1;
+                ByteBuffer l222 = l(i4);
+                i = this.b.c;
+                if (i == 3) {
+                }
+                byteBuffer.position(byteBuffer.limit());
+                l222.flip();
         }
-        return false;
     }
 
-    @Override // sd2
-    public final int Y(yd2 yd2Var) {
-        return 0;
-    }
-
-    @Override // sd2
-    public final um8 Y1() {
-        return null;
-    }
-
-    @Override // sd2
-    public final qw1 a0() {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean b2(long j) {
-        return false;
-    }
-
-    @Override // sd2
-    public final String e1(yd2 yd2Var) {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean f0() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean f2(xa7 xa7Var) {
-        return true;
-    }
-
-    @Override // sd2
-    public final CharacterStyle g0(yd2 yd2Var) {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean j1(yd2 yd2Var, TL_iv.PageBlock pageBlock) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean j2(yd2 yd2Var, TLRPC.User user) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean k0() {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean k2(yd2 yd2Var) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // sd2
-    public final boolean u0(yd2 yd2Var, boolean z) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean w2(int i) {
-        return false;
-    }
-
-    @Override // sd2
-    public final String x(long j) {
-        return null;
-    }
-
-    @Override // sd2
-    public final boolean y2(yd2 yd2Var, xa7 xa7Var) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean z0(yd2 yd2Var, TLRPC.Chat chat) {
-        return false;
-    }
-
-    @Override // sd2
-    public final boolean z1() {
-        return false;
-    }
-
-    @Override // sd2
-    public final void D0() {
-    }
-
-    @Override // sd2
-    public final void E(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void E1(ua7 ua7Var) {
-    }
-
-    @Override // sd2
-    public final void E2(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void K(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void L1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void Q1() {
-    }
-
-    @Override // sd2
-    public final void R0(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void W1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void X(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void X1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void Z(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void a1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void b0(xa7 xa7Var) {
-    }
-
-    @Override // sd2
-    public final void d2(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void e0(int i) {
-    }
-
-    @Override // sd2
-    public final void f1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void k1() {
-    }
-
-    @Override // sd2
-    public final void l0(xa7 xa7Var) {
-    }
-
-    @Override // sd2
-    public final void n0(String str) {
-    }
-
-    @Override // sd2
-    public final void n1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void p1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void q() {
-    }
-
-    @Override // sd2
-    public final void r(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void s1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void s2() {
-    }
-
-    @Override // sd2
-    public final void t0(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void t2(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void u() {
-    }
-
-    @Override // sd2
-    public final void y1(yd2 yd2Var) {
-    }
-
-    @Override // sd2
-    public final void z2() {
-    }
-
-    @Override // sd2
-    public final void D1(yd2 yd2Var, boolean z) {
-    }
-
-    @Override // sd2
-    public final void G0(yd2 yd2Var, long j) {
-    }
-
-    @Override // sd2
-    public final void G1(yd2 yd2Var, int i) {
-    }
-
-    @Override // sd2
-    public final void N1(yd2 yd2Var, rr0 rr0Var) {
-    }
-
-    @Override // sd2
-    public final void Q0(yd2 yd2Var, boolean z) {
-    }
-
-    @Override // sd2
-    public final void Z0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // sd2
-    public final void a2(String str, String str2) {
-    }
-
-    @Override // sd2
-    public final void c0(yd2 yd2Var, TLRPC.MessageExtendedMedia messageExtendedMedia) {
-    }
-
-    @Override // sd2
-    public final void c2(yd2 yd2Var, ec8 ec8Var) {
-    }
-
-    @Override // sd2
-    public final void i2(yd2 yd2Var, TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-    }
-
-    @Override // sd2
-    public final void o0(yd2 yd2Var, int i) {
-    }
-
-    @Override // sd2
-    public final void x0(yd2 yd2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-    }
-
-    @Override // sd2
-    public final void B(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void H1(yd2 yd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // sd2
-    public final void J(yd2 yd2Var, TLRPC.Document document, RectF rectF) {
-    }
-
-    @Override // sd2
-    public final void Q(yd2 yd2Var, CharacterStyle characterStyle, boolean z) {
-    }
-
-    @Override // sd2
-    public final void V1(yd2 yd2Var, TLObject tLObject, boolean z) {
-    }
-
-    @Override // sd2
-    public final void b1(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void q2(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void u2(yd2 yd2Var, boolean z, boolean z2) {
-    }
-
-    @Override // sd2
-    public final void w1(yd2 yd2Var, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void y0(yd2 yd2Var, int i, int i2) {
-    }
-
-    @Override // sd2
-    public final void C0(yd2 yd2Var, float f, float f2, boolean z) {
-    }
-
-    @Override // sd2
-    public final void D(yd2 yd2Var, TLRPC.User user, TLRPC.Document document, String str) {
-    }
-
-    @Override // sd2
-    public final void d0(yd2 yd2Var, TLRPC.User user, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void t(yd2 yd2Var, TLRPC.PollAnswer pollAnswer, TLRPC.MessageMedia messageMedia, int i) {
-    }
-
-    @Override // sd2
-    public final void N(yd2 yd2Var, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // sd2
-    public final void o1(yd2 yd2Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
-    }
-
-    @Override // sd2
-    public final void t1(yd2 yd2Var, ArrayList arrayList, int i, int i2, int i3) {
-    }
-
-    @Override // sd2
-    public final void h2(yd2 yd2Var, TLRPC.Chat chat, int i, float f, float f2, boolean z) {
-    }
-
-    @Override // sd2
-    public final void I1(xa7 xa7Var, String str, String str2, String str3, String str4, int i, int i2) {
+    @Override // ng0
+    public final s30 h(s30 s30Var) {
+        switch (this.i) {
+            case 0:
+                int i = s30Var.c;
+                if (nmc.N(i)) {
+                    return i != 4 ? new s30(s30Var.a, s30Var.b, 4) : s30.e;
+                }
+                throw new v30(s30Var);
+            default:
+                int i2 = s30Var.c;
+                if (nmc.N(i2)) {
+                    return i2 != 2 ? new s30(s30Var.a, s30Var.b, 2) : s30.e;
+                }
+                throw new v30(s30Var);
+        }
     }
 }

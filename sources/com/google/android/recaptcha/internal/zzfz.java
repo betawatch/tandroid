@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzfz extends spb implements ew4 {
+final class zzfz extends zpb implements gw4 {
     int zza;
     final /* synthetic */ zzgb zzb;
     final /* synthetic */ fs2 zzc;
@@ -23,9 +23,9 @@ final class zzfz extends spb implements ew4 {
         return new zzfz(this.zzb, this.zzc, this.zzd, this.zze, qz2Var);
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfz) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzfz) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     @Override // yg0
@@ -39,7 +39,7 @@ final class zzfz extends spb implements ew4 {
         zzfy zzfyVar;
         if (this.zza != 0) {
             try {
-                q8f.b(obj);
+                a9f.b(obj);
                 zzfzVar = this;
             } catch (zzcg e2) {
                 zzcgVar = e2;
@@ -48,10 +48,10 @@ final class zzfz extends spb implements ew4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar.zzf = zzdrVar;
                 ((gs2) zzfzVar.zzc).P(zzcgVar);
-                return fjc.a;
+                return mjc.a;
             }
         } else {
-            q8f.b(obj);
+            a9f.b(obj);
             try {
                 zzcxVar = zzcx.zza;
                 zzgb zzgbVar2 = this.zzb;
@@ -67,7 +67,7 @@ final class zzfz extends spb implements ew4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar3.zzf = zzdrVar;
                 ((gs2) zzfzVar.zzc).P(zzcgVar);
-                return fjc.a;
+                return mjc.a;
             }
             try {
                 obj = zzcxVar.zzb(zzfwVar, 100L, 1000L, 2.0d, zzfyVar, zzfzVar);
@@ -82,10 +82,10 @@ final class zzfz extends spb implements ew4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar32.zzf = zzdrVar;
                 ((gs2) zzfzVar.zzc).P(zzcgVar);
-                return fjc.a;
+                return mjc.a;
             }
         }
         ((Boolean) obj).getClass();
-        return fjc.a;
+        return mjc.a;
     }
 }

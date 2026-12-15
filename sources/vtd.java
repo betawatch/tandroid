@@ -1,142 +1,131 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class vtd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final /* synthetic */ class vtd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lud b;
+    public final /* synthetic */ int c;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public /* synthetic */ vtd(lud ludVar, int i, byte b) {
+        this.a = b;
+        this.b = ludVar;
+        this.c = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract mud k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
+    private final void a() {
+        lud ludVar = this.b;
+        sud sudVar = ludVar.c;
+        sudVar.y = -1;
+        sudVar.z = -1;
+        sudVar.u = null;
+        sudVar.v = null;
+        sudVar.w = 0.0d;
+        sudVar.j();
+        sudVar.x = false;
+        sudVar.A = null;
+        sud sudVar2 = ludVar.c;
+        sudVar2.G = (byte) 1;
+        int i = this.c;
+        synchronized (sudVar2.F) {
+            Iterator it = ludVar.c.F.iterator();
+            while (it.hasNext()) {
+                ynd yndVar = ((cld) it.next()).a.e;
+                if (yndVar != null) {
+                    try {
+                        mv2 mv2Var = new mv2(i, null, null);
+                        nnd nndVar = (nnd) yndVar;
+                        Parcel R = nndVar.R();
+                        awd.c(R, mv2Var);
+                        nndVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        af1.m.a(e, "Unable to call %s on %s.", "onDisconnected", ynd.class.getSimpleName());
+                    }
+                }
             }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
         }
-        h(objArr);
-        return objArr;
+        ludVar.c.h();
+        sud sudVar3 = ludVar.c;
+        oe6 oe6Var = v64.j0(sudVar3.g, sudVar3.l, "castDeviceControllerListenerKey").b;
+        j7f.i(oe6Var, "Key must not be null");
+        sudVar3.c(oe6Var, 8415);
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
+    private final void b() {
+        lud ludVar = this.b;
+        int i = this.c;
+        sud sudVar = ludVar.c;
+        if (i == 0) {
+            sudVar.G = (byte) 2;
+            sudVar.n = true;
+            sudVar.o = true;
+            synchronized (sudVar.F) {
+                Iterator it = ludVar.c.F.iterator();
+                while (it.hasNext()) {
+                    ((cld) it.next()).a();
+                }
+            }
+            return;
+        }
+        sudVar.G = (byte) 1;
+        synchronized (sudVar.F) {
+            Iterator it2 = ludVar.c.F.iterator();
+            while (it2.hasNext()) {
+                ynd yndVar = ((cld) it2.next()).a.e;
+                if (yndVar != null) {
+                    try {
+                        mv2 mv2Var = new mv2(i, null, null);
+                        nnd nndVar = (nnd) yndVar;
+                        Parcel R = nndVar.R();
+                        awd.c(R, mv2Var);
+                        nndVar.V(R, 3);
+                    } catch (RemoteException e) {
+                        af1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", ynd.class.getSimpleName());
+                    }
+                }
+            }
+        }
+        ludVar.c.h();
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a();
+                return;
+            case 1:
+                b();
+                return;
+            case 2:
+                this.b.c.E.b(this.c);
+                return;
+            default:
+                lud ludVar = this.b;
+                sud sudVar = ludVar.c;
+                sudVar.G = (byte) 3;
+                int i = this.c;
+                synchronized (sudVar.F) {
+                    Iterator it = ludVar.c.F.iterator();
+                    while (it.hasNext()) {
+                        ynd yndVar = ((cld) it.next()).a.e;
+                        if (yndVar != null) {
+                            try {
+                                nnd nndVar = (nnd) yndVar;
+                                Parcel R = nndVar.R();
+                                R.writeInt(i);
+                                nndVar.V(R, 2);
+                            } catch (RemoteException e) {
+                                af1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", ynd.class.getSimpleName());
+                            }
+                        }
+                    }
+                }
+                return;
+        }
     }
 }

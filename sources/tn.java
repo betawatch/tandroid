@@ -2,9 +2,9 @@
 
 import android.graphics.drawable.Animatable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tn extends j1e {
+public final class tn extends t1e {
     public final /* synthetic */ byte a;
     public final Animatable b;
 
@@ -13,7 +13,7 @@ public final class tn extends j1e {
         this.b = animatable;
     }
 
-    @Override // j1e
+    @Override // t1e
     public final void c() {
         switch (this.a) {
             case 0:
@@ -25,7 +25,7 @@ public final class tn extends j1e {
         }
     }
 
-    @Override // j1e
+    @Override // t1e
     public final void d() {
         switch (this.a) {
             case 0:

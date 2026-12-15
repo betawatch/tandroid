@@ -1,22 +1,58 @@
 // default package
 
-import org.telegram.messenger.voip.OrientationHelper;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class wwb extends OrientationHelper {
-    public final /* synthetic */ ywb a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class wwb extends MetricAffectingSpan {
+    public final int a;
+    public final vwb b;
 
-    public wwb(ywb ywbVar) {
-        this.a = ywbVar;
+    public wwb(vwb vwbVar, int i) {
+        this.b = vwbVar;
+        if (i > 0) {
+            this.a = i;
+        }
     }
 
-    @Override // org.telegram.messenger.voip.OrientationHelper
-    public final void onOrientationUpdate(int i) {
-        ywb ywbVar = this.a;
-        if (ywbVar.x) {
-            return;
+    public final void a(TextPaint textPaint) {
+        vwb vwbVar = this.b;
+        if (j4e.a(vwbVar.a, 49152)) {
+            float textSize = textPaint.getTextSize();
+            textPaint.setTextSize(0.75f * textSize);
+            if (j4e.a(vwbVar.a, 32768)) {
+                textPaint.baselineShift -= (int) (textSize * 0.35f);
+            } else if (j4e.a(vwbVar.a, TLObject.FLAG_14)) {
+                textPaint.baselineShift += (int) (textSize * 0.12f);
+            }
         }
-        ywbVar.f();
+    }
+
+    public final boolean b() {
+        return (this.b.a & 256) > 0;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        int i = this.a;
+        if (i != 0) {
+            textPaint.setTextSize(i);
+        }
+        a(textPaint);
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        this.b.a(textPaint);
     }
 }

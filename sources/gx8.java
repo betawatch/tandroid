@@ -1,86 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class gx8 extends p54 {
-    final /* synthetic */ ix8 this$0;
+public final class gx8 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-    public static final class a extends p54 {
-        final /* synthetic */ ix8 this$0;
-
-        public a(ix8 ix8Var) {
-            this.this$0 = ix8Var;
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            ix8 ix8Var = this.this$0;
-            int i = ix8Var.a + 1;
-            ix8Var.a = i;
-            if (i == 1 && ix8Var.d) {
-                ix8Var.f.e(l96.ON_START);
-                ix8Var.d = false;
-            }
-        }
+    public gx8(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    public gx8(ix8 ix8Var) {
-        this.this$0 = ix8Var;
-    }
-
-    @Override // p54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = ok9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((ok9) findFragmentByTag).a = this.this$0.n;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-    }
-
-    @Override // p54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        ix8 ix8Var = this.this$0;
-        int i = ix8Var.b - 1;
-        ix8Var.b = i;
-        if (i == 0) {
-            Handler handler = ix8Var.e;
-            handler.getClass();
-            handler.postDelayed(ix8Var.h, 700L);
+        if (!(obj instanceof gx8)) {
+            return false;
         }
+        gx8 gx8Var = (gx8) obj;
+        return this.a.equals(gx8Var.a) && this.b == gx8Var.b && this.c == gx8Var.c && this.d == gx8Var.d;
     }
 
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        fx8.a(activity, new a(this.this$0));
+    public final int hashCode() {
+        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
     }
 
-    @Override // p54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        ix8 ix8Var = this.this$0;
-        int i = ix8Var.a - 1;
-        ix8Var.a = i;
-        if (i == 0 && ix8Var.c) {
-            ix8Var.f.e(l96.ON_STOP);
-            ix8Var.d = true;
-        }
+    public final String toString() {
+        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
     }
 }

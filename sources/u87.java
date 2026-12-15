@@ -1,92 +1,82 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
 import android.graphics.Rect;
-import android.view.Display;
-import android.view.Gravity;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class u87 {
-    public final Context a;
-    public final h87 b;
-    public final boolean c;
-    public final int d;
-    public View e;
-    public boolean g;
-    public a97 h;
-    public r87 i;
-    public s87 j;
-    public int f = 8388611;
-    public final s87 k = new s87(this);
+public abstract class u87 implements yta, e97, AdapterView.OnItemClickListener {
+    public Rect a;
 
-    public u87(Context context, h87 h87Var, View view, boolean z, int i, int i2) {
-        this.a = context;
-        this.b = h87Var;
-        this.e = view;
-        this.c = z;
-        this.d = i;
-    }
-
-    public final r87 a() {
-        r87 r87Var = this.i;
-        if (r87Var == null) {
-            Context context = this.a;
-            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
-            Point point = new Point();
-            t87.a(defaultDisplay, point);
-            int min = Math.min(point.x, point.y);
-            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
-            Context context2 = this.a;
-            if (min >= dimensionPixelSize) {
-                r87Var = new te1(context2, this.e, this.d, this.c);
-            } else {
-                r87Var = new j0b(context2, this.b, this.e, this.d, this.c);
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
             }
-            r87Var.l(this.b);
-            r87Var.r(this.k);
-            r87Var.n(this.e);
-            r87Var.h(this.h);
-            r87Var.o(this.g);
-            r87Var.p(this.f);
-            this.i = r87Var;
-        }
-        return r87Var;
-    }
-
-    public final boolean b() {
-        r87 r87Var = this.i;
-        return r87Var != null && r87Var.a();
-    }
-
-    public void c() {
-        this.i = null;
-        s87 s87Var = this.j;
-        if (s87Var != null) {
-            s87Var.onDismiss();
-        }
-    }
-
-    public final void d(int i, int i2, boolean z, boolean z2) {
-        r87 a = a();
-        a.s(z2);
-        if (z) {
-            int i3 = this.f;
-            View view = this.e;
-            WeakHashMap weakHashMap = jrc.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i -= this.e.getWidth();
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
             }
-            a.q(i);
-            a.t(i2);
-            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
-            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
+            }
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
+            }
         }
-        a.f();
+        return i2;
+    }
+
+    @Override // e97
+    public final boolean g(o87 o87Var) {
+        return false;
+    }
+
+    @Override // e97
+    public final boolean i(o87 o87Var) {
+        return false;
+    }
+
+    public abstract void n(View view);
+
+    public abstract void o(boolean z);
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        (listAdapter instanceof HeaderViewListAdapter ? (h87) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (h87) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof te1) ? 0 : 4);
+    }
+
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(k87 k87Var) {
+    }
+
+    @Override // e97
+    public final void k(Context context, k87 k87Var) {
     }
 }

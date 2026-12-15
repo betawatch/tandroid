@@ -3,7 +3,7 @@
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n20 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,28 +19,28 @@ public final /* synthetic */ class n20 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         FrameLayout frameLayout;
-        rxb rxbVar;
+        yxb yxbVar;
         byte b = this.a;
         TLRPC.TL_error tL_error = this.c;
         p30 p30Var = this.b;
         switch (b) {
             case 0:
                 frameLayout = (FrameLayout) p30Var.b;
-                rxbVar = p30Var.H0;
+                yxbVar = p30Var.H0;
                 break;
             case 1:
                 frameLayout = (FrameLayout) p30Var.b;
-                rxbVar = p30Var.H0;
+                yxbVar = p30Var.H0;
                 break;
             case 2:
                 frameLayout = (FrameLayout) p30Var.b;
-                rxbVar = p30Var.H0;
+                yxbVar = p30Var.H0;
                 break;
             default:
                 frameLayout = (FrameLayout) p30Var.b;
-                rxbVar = p30Var.H0;
+                yxbVar = p30Var.H0;
                 break;
         }
-        zs8.v(frameLayout, rxbVar, tL_error, false);
+        ct8.v(frameLayout, yxbVar, tL_error, false);
     }
 }

@@ -24,22 +24,22 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implements kv7 {
+public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implements nv7 {
     public static final int[][] h0 = {new int[]{-2368069, -9722489, -2762611, -7817084}, new int[]{-7487253, -4599318, -3755537, -1320977}, new int[]{-6832405, -5117462, -3755537, -1067044}, new int[]{-7676942, -7827988, -1859606, -9986835}, new int[]{-5190165, -6311702, -4461867, -5053475}, new int[]{-2430264, -6114049, -1258497, -4594945}, new int[]{-2298990, -7347754, -9985038, -8006011}, new int[]{-1399954, -990074, -876865, -1523602}, new int[]{-15438, -1916673, -6222, -471346}, new int[]{-2891798}, new int[]{-5913125}, new int[]{-9463352}, new int[]{-2956375}, new int[]{-5974898}, new int[]{-8537234}, new int[]{-1647186}, new int[]{-2769263}, new int[]{-3431303}, new int[]{-1326919}, new int[]{-2054243}, new int[]{-3573648}, new int[]{-1328696}, new int[]{-2056777}, new int[]{-2984557}, new int[]{-2440467}, new int[]{-2906649}, new int[]{-4880430}, new int[]{-4013331}, new int[]{-5921305}, new int[]{-8421424}, new int[]{-4005139}, new int[]{-5908761}, new int[]{-8406320}, new int[]{-2702663}, new int[]{-6518654}, new int[]{-16777216}};
     public static final int[][] i0 = {new int[]{-14797481, -15394250, -14924974, -14006975}, new int[]{-14867905, -14870478, -14997181, -15460815}, new int[]{-14666695, -15720408, -14861254, -15260107}, new int[]{-14932175, -15066075, -14208965, -15000799}, new int[]{-12968902, -14411460, -13029826, -15067598}, new int[]{-13885157, -12307670, -14542561, -12899018}, new int[]{-14797481, -15196106, -14924974, -15325638}, new int[]{-15658442, -15449521, -16047308, -12897955}, new int[]{-13809610, -15258855, -13221071, -15715791}, new int[]{-14865092}, new int[]{-15656154}, new int[]{-16051170}, new int[]{-14731745}, new int[]{-15524075}, new int[]{-15853808}, new int[]{-13685209}, new int[]{-14014945}, new int[]{-15132649}, new int[]{-12374480}, new int[]{-13755362}, new int[]{-14740716}, new int[]{-12374468}, new int[]{-13755352}, new int[]{-14740709}, new int[]{-12833213}, new int[]{-14083026}, new int[]{-14872031}, new int[]{-13554109}, new int[]{-14803922}, new int[]{-15461855}, new int[]{-13680833}, new int[]{-14602960}, new int[]{-15458784}, new int[]{-14211804}, new int[]{-15132906}, new int[]{-16777216}};
     public static final int[] j0 = {-16746753, -65536, -30208, -13824, -16718798, -14702165, -9240406, -409915, -9224159, -16777216, -10725281, -1};
     public static final String[] k0 = {"Blue", "Red", "Orange", "Yellow", "Green", "Teal", "Purple", "Pink", "Brown", "Black", "Gray", "White"};
     public static final int[] l0 = {2131753662, 2131745985, 2131747410, 2131742303, 2131749224, 2131743809, 2131746218, 2131746876, 2131752854, 2131753683, 2131749225, 2131742340};
-    public p6d E;
-    public q6d F;
-    public ag9 G;
-    public r6d H;
-    public s6d I;
+    public z6d E;
+    public a7d F;
+    public dg9 G;
+    public b7d H;
+    public c7d I;
     public ys J;
-    public fva K;
-    public z54 L;
+    public iva K;
+    public b64 L;
     public de M;
     public mo2 N;
     public byte O;
@@ -73,8 +73,8 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     public Paint s;
     private int uploadImageRow;
     public Paint w;
-    public p6d x;
-    public q6d y;
+    public z6d x;
+    public a7d y;
 
     /* JADX WARN: Multi-variable type inference failed */
     public WallpapersListActivity(int i) {
@@ -95,9 +95,9 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     public static void B0(ArrayList arrayList, boolean z) {
         for (int[] iArr : z ? i0 : h0) {
             if (iArr.length == 1) {
-                arrayList.add(new p6d(iArr[0], 0, 45, "c"));
+                arrayList.add(new z6d(iArr[0], 0, 45, "c"));
             } else {
-                arrayList.add(new p6d(iArr[0], iArr[1], iArr[2], iArr[3], "c"));
+                arrayList.add(new z6d(iArr[0], iArr[1], iArr[2], iArr[3], "c"));
             }
         }
     }
@@ -107,7 +107,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     /* JADX WARN: Type inference failed for: r5v0 */
     /* JADX WARN: Type inference failed for: r5v1 */
     /* JADX WARN: Type inference failed for: r5v14, types: [org.telegram.tgnet.TLRPC$TL_wallPaper, org.telegram.tgnet.TLRPC$WallPaper] */
-    /* JADX WARN: Type inference failed for: r5v15, types: [p6d] */
+    /* JADX WARN: Type inference failed for: r5v15, types: [z6d] */
     public final void C0() {
         HashMap hashMap;
         TLRPC.TL_wallPaper tL_wallPaper;
@@ -116,10 +116,10 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         Object obj;
         TLRPC.TL_wallPaper tL_wallPaper2;
         TLRPC.WallPaper wallPaper;
-        p6d p6dVar;
+        z6d z6dVar;
         int i;
         int i2;
-        p6d p6dVar2;
+        z6d z6dVar2;
         int i3;
         int i4;
         String str2;
@@ -127,29 +127,29 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         Object obj2;
         ?? r0 = this.r;
         if (r0 == 0 || r0 == 2) {
-            ij7.e1();
-            p6d p6dVar3 = this.x;
+            lj7.e1();
+            z6d z6dVar3 = this.x;
             ArrayList arrayList = this.b0;
-            if (p6dVar3 != null) {
-                arrayList.remove(p6dVar3);
+            if (z6dVar3 != null) {
+                arrayList.remove(z6dVar3);
                 this.x = null;
             }
-            q6d q6dVar = this.y;
-            if (q6dVar != null) {
-                arrayList.remove(q6dVar);
+            a7d a7dVar = this.y;
+            if (a7dVar != null) {
+                arrayList.remove(a7dVar);
                 this.y = null;
             }
-            p6d p6dVar4 = this.E;
-            if (p6dVar4 == null) {
-                p6d p6dVar5 = new p6d(-2368069, -9722489, -2762611, -7817084, "d");
-                this.E = p6dVar5;
-                p6dVar5.h = 0.34f;
+            z6d z6dVar4 = this.E;
+            if (z6dVar4 == null) {
+                z6d z6dVar5 = new z6d(-2368069, -9722489, -2762611, -7817084, "d");
+                this.E = z6dVar5;
+                z6dVar5.h = 0.34f;
             } else {
-                arrayList.remove(p6dVar4);
+                arrayList.remove(z6dVar4);
             }
-            q6d q6dVar2 = this.F;
-            if (q6dVar2 != null) {
-                arrayList.remove(q6dVar2);
+            a7d a7dVar2 = this.F;
+            if (a7dVar2 != null) {
+                arrayList.remove(a7dVar2);
             }
             int size = arrayList.size();
             int i5 = 0;
@@ -160,8 +160,8 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                     break;
                 }
                 Object obj3 = arrayList.get(i5);
-                if (obj3 instanceof p6d) {
-                    tL_wallPaper = (p6d) obj3;
+                if (obj3 instanceof z6d) {
+                    tL_wallPaper = (z6d) obj3;
                     String str3 = tL_wallPaper.a;
                     if (str3 != null) {
                         tL_wallPaper.g = (TLRPC.TL_wallPaper) hashMap.get(str3);
@@ -190,7 +190,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                 } else {
                     if (obj3 instanceof TLRPC.TL_wallPaper) {
                         tL_wallPaper = (TLRPC.TL_wallPaper) obj3;
-                        if (tL_wallPaper.settings != null && TextUtils.equals(this.P, tL_wallPaper.slug) && this.Q == vxb.Y0(tL_wallPaper.settings.background_color) && this.R == vxb.Y0(tL_wallPaper.settings.second_background_color) && this.S == vxb.Y0(tL_wallPaper.settings.third_background_color) && this.T == vxb.Y0(tL_wallPaper.settings.fourth_background_color) && ((this.R == 0 || this.U == bm.t1(tL_wallPaper.settings.rotation, false)) && Math.abs(vxb.S0(tL_wallPaper.settings.intensity / 100.0f) - this.V) <= 0.001f)) {
+                        if (tL_wallPaper.settings != null && TextUtils.equals(this.P, tL_wallPaper.slug) && this.Q == cyb.Y0(tL_wallPaper.settings.background_color) && this.R == cyb.Y0(tL_wallPaper.settings.second_background_color) && this.S == cyb.Y0(tL_wallPaper.settings.third_background_color) && this.T == cyb.Y0(tL_wallPaper.settings.fourth_background_color) && ((this.R == 0 || this.U == bm.t1(tL_wallPaper.settings.rotation, false)) && Math.abs(cyb.S0(tL_wallPaper.settings.intensity / 100.0f) - this.V) <= 0.001f)) {
                             break;
                         }
                     } else {
@@ -201,9 +201,9 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             }
             if (tL_wallPaper instanceof TLRPC.WallPaper) {
                 TLRPC.TL_wallPaper tL_wallPaper4 = tL_wallPaper;
-                qxb qxbVar = vxb.I.j0;
+                xxb xxbVar = cyb.I.j0;
                 TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper4.settings;
-                if (wallPaperSettings != null && this.Q == vxb.Y0(wallPaperSettings.background_color) && this.R == vxb.Y0(tL_wallPaper4.settings.second_background_color) && this.S == vxb.Y0(tL_wallPaper4.settings.third_background_color) && this.T == vxb.Y0(tL_wallPaper4.settings.fourth_background_color) && (this.R == 0 || this.S != 0 || this.U == bm.t1(tL_wallPaper4.settings.rotation, false) || Math.abs(vxb.S0(tL_wallPaper4.settings.intensity / 100.0f) - this.V) <= 0.001f)) {
+                if (wallPaperSettings != null && this.Q == cyb.Y0(wallPaperSettings.background_color) && this.R == cyb.Y0(tL_wallPaper4.settings.second_background_color) && this.S == cyb.Y0(tL_wallPaper4.settings.third_background_color) && this.T == cyb.Y0(tL_wallPaper4.settings.fourth_background_color) && (this.R == 0 || this.S != 0 || this.U == bm.t1(tL_wallPaper4.settings.rotation, false) || Math.abs(cyb.S0(tL_wallPaper4.settings.intensity / 100.0f) - this.V) <= 0.001f)) {
                     str2 = this.P;
                     tL_wallPaper3 = null;
                     obj2 = tL_wallPaper;
@@ -218,13 +218,13 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                 j = tL_wallPaper4.id;
             } else {
                 str = this.P;
-                j = (!(tL_wallPaper instanceof p6d) || (wallPaper = tL_wallPaper.k) == null) ? 0L : wallPaper.id;
+                j = (!(tL_wallPaper instanceof z6d) || (wallPaper = tL_wallPaper.k) == null) ? 0L : wallPaper.id;
                 obj = tL_wallPaper;
                 tL_wallPaper2 = null;
             }
-            final boolean o = vxb.A0().o();
+            final boolean o = cyb.A0().o();
             try {
-                Collections.sort(arrayList, new Comparator() { // from class: j6d
+                Collections.sort(arrayList, new Comparator() { // from class: t6d
                     /* JADX WARN: Code restructure failed: missing block: B:41:0x0072, code lost:
                     
                         if (r7 == false) goto L36;
@@ -235,11 +235,11 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                     */
                     public final int compare(Object obj4, Object obj5) {
                         ArrayList arrayList2 = WallpapersListActivity.this.Y;
-                        if (obj4 instanceof p6d) {
-                            obj4 = ((p6d) obj4).k;
+                        if (obj4 instanceof z6d) {
+                            obj4 = ((z6d) obj4).k;
                         }
-                        if (obj5 instanceof p6d) {
-                            obj5 = ((p6d) obj5).k;
+                        if (obj5 instanceof z6d) {
+                            obj5 = ((z6d) obj5).k;
                         }
                         if (!(obj4 instanceof TLRPC.WallPaper) || !(obj5 instanceof TLRPC.WallPaper)) {
                             return 0;
@@ -292,58 +292,58 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                     }
                 });
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
-            if (vxb.e1() && TextUtils.isEmpty(vxb.e0)) {
-                q6d q6dVar3 = this.F;
-                if (q6dVar3 == null) {
-                    q6dVar3 = new q6d();
-                    q6dVar3.a = "t";
-                    q6dVar3.b = -2;
-                    q6dVar3.c = -2;
-                    this.F = q6dVar3;
+            if (cyb.e1() && TextUtils.isEmpty(cyb.e0)) {
+                a7d a7dVar3 = this.F;
+                if (a7dVar3 == null) {
+                    a7dVar3 = new a7d();
+                    a7dVar3.a = "t";
+                    a7dVar3.b = -2;
+                    a7dVar3.c = -2;
+                    this.F = a7dVar3;
                 }
-                arrayList.add(0, q6dVar3);
+                arrayList.add(0, a7dVar3);
             } else {
                 this.F = null;
             }
-            uxb uxbVar = vxb.I;
+            byb bybVar = cyb.I;
             if (TextUtils.isEmpty(this.P) || (!"d".equals(this.P) && obj == null)) {
                 if ("c".equals(this.P) || (i2 = this.Q) == 0) {
                     int i7 = this.Q;
                     if (i7 != 0) {
                         int i8 = this.R;
                         if (i8 == 0 || (i = this.S) == 0) {
-                            p6dVar = new p6d(i7, i8, this.U, this.P);
-                            this.x = p6dVar;
+                            z6dVar = new z6d(i7, i8, this.U, this.P);
+                            this.x = z6dVar;
                         } else {
-                            p6dVar = new p6d(i7, i8, i, this.T, this.P);
-                            this.x = p6dVar;
-                            p6dVar.f = this.U;
+                            z6dVar = new z6d(i7, i8, i, this.T, this.P);
+                            this.x = z6dVar;
+                            z6dVar.f = this.U;
                         }
-                        arrayList.add(0, p6dVar);
-                    } else if (uxbVar.j0 != null && !hashMap.containsKey(this.P)) {
-                        q6d q6dVar4 = new q6d(t5d.e(uxbVar.j0.a), t5d.e(uxbVar.j0.b), this.P);
-                        this.y = q6dVar4;
-                        arrayList.add(this.F != null ? 1 : 0, q6dVar4);
+                        arrayList.add(0, z6dVar);
+                    } else if (bybVar.j0 != null && !hashMap.containsKey(this.P)) {
+                        a7d a7dVar4 = new a7d(d6d.e(bybVar.j0.a), d6d.e(bybVar.j0.b), this.P);
+                        this.y = a7dVar4;
+                        arrayList.add(this.F != null ? 1 : 0, a7dVar4);
                     }
-                } else if (uxbVar.j0 != null) {
-                    p6d p6dVar6 = new p6d(this.P, i2, this.R, this.S, this.T, this.U, this.V, this.W);
-                    this.x = p6dVar6;
-                    p6dVar6.g = tL_wallPaper2;
-                    arrayList.add(0, p6dVar6);
+                } else if (bybVar.j0 != null) {
+                    z6d z6dVar6 = new z6d(this.P, i2, this.R, this.S, this.T, this.U, this.V, this.W);
+                    this.x = z6dVar6;
+                    z6dVar6.g = tL_wallPaper2;
+                    arrayList.add(0, z6dVar6);
                 }
             } else if (obj == null && this.Q != 0 && "c".equals(this.P)) {
                 int i9 = this.R;
                 if (i9 == 0 || (i3 = this.S) == 0 || (i4 = this.T) == 0) {
-                    p6dVar2 = new p6d(this.Q, i9, this.U, this.P);
-                    this.x = p6dVar2;
+                    z6dVar2 = new z6d(this.Q, i9, this.U, this.P);
+                    this.x = z6dVar2;
                 } else {
-                    p6dVar2 = new p6d(this.Q, i9, i3, i4, this.P);
-                    this.x = p6dVar2;
-                    p6dVar2.f = this.U;
+                    z6dVar2 = new z6d(this.Q, i9, i3, i4, this.P);
+                    this.x = z6dVar2;
+                    z6dVar2.f = this.U;
                 }
-                arrayList.add(0, p6dVar2);
+                arrayList.add(0, z6dVar2);
             }
             if ("d".equals(this.P) || arrayList.isEmpty()) {
                 arrayList.add(0, this.E);
@@ -364,7 +364,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         this.M = deVar;
         deVar.j0 = false;
         deVar.show();
-        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.resetWallPapers(), new rv9(this, (byte) 26));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.resetWallPapers(), new uv9(this, (byte) 26));
     }
 
     public final void E0(int i) {
@@ -381,16 +381,16 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             presentFragment(wallpapersListActivity);
         } else if (i == this.e) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-            String M0 = fi6.M0(2131745745, null);
+            String M0 = hi6.M0(2131745745, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = fi6.M0(2131745746, null);
-            alertDialog$Builder.j(fi6.M0(2131745757, null), new k6d(this));
-            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            deVar.U = hi6.M0(2131745746, null);
+            alertDialog$Builder.j(hi6.M0(2131745757, null), new u6d(this));
+            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
             showDialog(deVar);
             TextView textView = (TextView) deVar.d(-1);
             if (textView != null) {
-                xyb.X(textView, vxb.k7, null);
+                ezb.X(textView, cyb.k7, null);
             }
         }
     }
@@ -406,7 +406,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                 if (obj instanceof TLRPC.WallPaper) {
                     long j3 = ((TLRPC.WallPaper) obj).id;
                     if (j3 >= 0) {
-                        j2 = my6.r(j2, j3);
+                        j2 = py6.r(j2, j3);
                     }
                 }
             }
@@ -421,7 +421,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         Object obj2 = obj;
         boolean z = true;
         if (this.simpleActionBar.M()) {
-            Object obj3 = obj2 instanceof p6d ? ((p6d) obj2).k : obj2;
+            Object obj3 = obj2 instanceof z6d ? ((z6d) obj2).k : obj2;
             if (obj3 instanceof TLRPC.WallPaper) {
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj3;
                 long j = wallPaper.id;
@@ -434,11 +434,11 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                     longSparseArray.put(j2, obj2);
                 }
                 int size = longSparseArray.size();
-                yua yuaVar = this.simpleActionBar;
+                bva bvaVar = this.simpleActionBar;
                 if (size == 0) {
-                    yuaVar.L();
+                    bvaVar.L();
                 } else {
-                    yuaVar.Y(longSparseArray.size(), true);
+                    bvaVar.Y(longSparseArray.size(), true);
                 }
                 this.g0 = false;
                 y32Var.c(i, longSparseArray.indexOfKey(wallPaper.id) >= 0, true);
@@ -448,21 +448,21 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         }
         boolean z2 = obj2 instanceof TLRPC.TL_wallPaper;
         Bitmap bitmap = null;
-        String str = z2 ? ((TLRPC.TL_wallPaper) obj2).slug : obj2 instanceof p6d ? ((p6d) obj2).a : obj2 instanceof q6d ? ((q6d) obj2).a : null;
+        String str = z2 ? ((TLRPC.TL_wallPaper) obj2).slug : obj2 instanceof z6d ? ((z6d) obj2).a : obj2 instanceof a7d ? ((a7d) obj2).a : null;
         if (z2) {
             TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj2;
             if (tL_wallPaper.pattern) {
                 String str2 = tL_wallPaper.slug;
                 TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
-                p6d p6dVar = new p6d(str2, wallPaperSettings.background_color, wallPaperSettings.second_background_color, wallPaperSettings.third_background_color, wallPaperSettings.fourth_background_color, bm.t1(wallPaperSettings.rotation, false), r1.intensity / 100.0f, tL_wallPaper.settings.motion);
-                p6dVar.g = tL_wallPaper;
-                p6dVar.k = tL_wallPaper;
-                obj2 = p6dVar;
+                z6d z6dVar = new z6d(str2, wallPaperSettings.background_color, wallPaperSettings.second_background_color, wallPaperSettings.third_background_color, wallPaperSettings.fourth_background_color, bm.t1(wallPaperSettings.rotation, false), r1.intensity / 100.0f, tL_wallPaper.settings.motion);
+                z6dVar.g = tL_wallPaper;
+                z6dVar.k = tL_wallPaper;
+                obj2 = z6dVar;
             }
         }
         lg2 lg2Var = new lg2(obj2, bitmap, z, (byte) 4);
         if (this.r) {
-            lg2Var.K1 = new k6d(this);
+            lg2Var.K1 = new u6d(this);
         }
         if (this.P.equals(str)) {
             boolean z3 = this.X;
@@ -473,14 +473,14 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             lg2Var.p1 = f;
         }
         lg2Var.W0 = this.d0;
-        if (lg2Var.b == 1 || (lg2Var.D1 instanceof p6d)) {
-            ((p6d) lg2Var.D1).getClass();
+        if (lg2Var.b == 1 || (lg2Var.D1 instanceof z6d)) {
+            ((z6d) lg2Var.D1).getClass();
         }
         lg2Var.i1(0L);
         kh0 kh0Var = new kh0();
         kh0Var.a = true;
         lg2Var.a.a = this.resourceProvider;
-        kh0Var.c = new dxa((byte) 22);
+        kh0Var.c = new gxa((byte) 22);
         kh0Var.e = true;
         showAsSheet(lg2Var, kh0Var);
     }
@@ -489,7 +489,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     public final boolean H0(y32 y32Var, Object obj, int i) {
         boolean z = this.r;
         if (z != 2 && z != 3) {
-            Object obj2 = obj instanceof p6d ? ((p6d) obj).k : obj;
+            Object obj2 = obj instanceof z6d ? ((z6d) obj).k : obj;
             if (!this.simpleActionBar.M() && getParentActivity() != null && (obj2 instanceof TLRPC.WallPaper)) {
                 bm.w1(getParentActivity().getCurrentFocus());
                 this.f0.put(((TLRPC.WallPaper) obj2).id, obj);
@@ -543,10 +543,10 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             this.e = -1;
             this.f = -1;
         }
-        r6d r6dVar = this.H;
-        if (r6dVar != null) {
+        b7d b7dVar = this.H;
+        if (b7dVar != null) {
             this.g0 = true;
-            r6dVar.f();
+            b7dVar.f();
         }
     }
 
@@ -554,10 +554,10 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         int childCount = this.G.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = this.G.getChildAt(i);
-            if (childAt instanceof r5d) {
-                r5d r5dVar = (r5d) childAt;
+            if (childAt instanceof b6d) {
+                b6d b6dVar = (b6d) childAt;
                 for (int i2 = 0; i2 < 5; i2++) {
-                    r5dVar.c(i2, false, true);
+                    b6dVar.c(i2, false, true);
                 }
             }
         }
@@ -566,15 +566,15 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(vxb.Y6));
-        hashSet.add(Integer.valueOf(vxb.Z6));
-        hashSet.add(Integer.valueOf(vxb.g6));
-        hashSet.add(Integer.valueOf(vxb.C6));
-        hashSet.add(Integer.valueOf(vxb.A6));
-        hashSet.add(Integer.valueOf(vxb.v6));
-        hashSet.add(Integer.valueOf(vxb.c6));
-        hashSet.add(Integer.valueOf(vxb.u8));
-        hashSet.add(Integer.valueOf(vxb.X5));
+        hashSet.add(Integer.valueOf(cyb.Y6));
+        hashSet.add(Integer.valueOf(cyb.Z6));
+        hashSet.add(Integer.valueOf(cyb.g6));
+        hashSet.add(Integer.valueOf(cyb.C6));
+        hashSet.add(Integer.valueOf(cyb.A6));
+        hashSet.add(Integer.valueOf(cyb.v6));
+        hashSet.add(Integer.valueOf(cyb.c6));
+        hashSet.add(Integer.valueOf(cyb.u8));
+        hashSet.add(Integer.valueOf(cyb.X5));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -587,74 +587,74 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         paint.setStrokeWidth(bm.M(1.0f));
         this.w.setStyle(Paint.Style.STROKE);
         this.w.setColor(855638016);
-        this.N = new mo2(getParentActivity(), this, new l6d(this));
+        this.N = new mo2(getParentActivity(), this, new v6d(this));
         this.hasOwnBackground = true;
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         boolean z = this.r;
         if (z == 0) {
-            this.simpleActionBar.setTitle(fi6.M0(2131752203, null));
+            this.simpleActionBar.setTitle(hi6.M0(2131752203, null));
         } else if (z == 2) {
             this.simpleActionBar.setTitle("Channel Wallpaper");
         } else if (z == 1) {
-            this.simpleActionBar.setTitle(fi6.M0(2131745296, null));
+            this.simpleActionBar.setTitle(hi6.M0(2131745296, null));
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new n6d(this));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new x6d(this));
         boolean z2 = false;
         Object[] objArr = 0;
         if (z == 0) {
-            fva a = this.simpleActionBar.D().a(0, R.drawable.outline_header_search);
+            iva a = this.simpleActionBar.D().a(0, R.drawable.outline_header_search);
             a.N();
             a.E0 = new y20(this, (byte) 25);
             this.K = a;
-            a.setSearchFieldHint(fi6.M0(2131745456, null));
-            eva A = this.simpleActionBar.A();
-            A.c(3, R.drawable.msg_forward, bm.M(54.0f), fi6.M0(2131750541, null));
-            A.c(4, R.drawable.msg_delete, bm.M(54.0f), fi6.M0(2131751557, null));
+            a.setSearchFieldHint(hi6.M0(2131745456, null));
+            hva A = this.simpleActionBar.A();
+            A.c(3, R.drawable.msg_forward, bm.M(54.0f), hi6.M0(2131750541, null));
+            A.c(4, R.drawable.msg_delete, bm.M(54.0f), hi6.M0(2131751557, null));
             this.f0.clear();
         }
         FrameLayout frameLayout = new FrameLayout(context);
         this.fragmentView = frameLayout;
-        ag9 ag9Var = new ag9(context, null);
-        this.G = ag9Var;
-        ag9Var.y1();
-        ag9 ag9Var2 = this.G;
-        int i2 = vxb.U6;
-        xyb.h(i2, getResourceProvider(), ag9Var2);
+        dg9 dg9Var = new dg9(context, null);
+        this.G = dg9Var;
+        dg9Var.y1();
+        dg9 dg9Var2 = this.G;
+        int i2 = cyb.U6;
+        ezb.h(i2, getResourceProvider(), dg9Var2);
         this.G.setHorizontalScrollBarEnabled(false);
         this.G.setVerticalScrollBarEnabled(false);
         this.G.setItemAnimator(null);
         this.G.setLayoutAnimation(null);
-        ag9 ag9Var3 = this.G;
+        dg9 dg9Var3 = this.G;
         ys ysVar = new ys((byte) 19, i, z2);
         this.J = ysVar;
-        ag9Var3.setLayoutManager(ysVar);
-        frameLayout.addView(this.G, x2f.e(-1, -1, 51));
-        ag9 ag9Var4 = this.G;
-        r6d r6dVar = new r6d(this, context);
-        this.H = r6dVar;
-        ag9Var4.setAdapter(r6dVar);
-        this.I = new s6d(this, context);
-        xyb.H(this.G, vxb.Y7, null);
-        this.G.setOnItemClickListener(new i6d(this, objArr == true ? 1 : 0));
-        this.G.setOnScrollListener(new k8b(this, (byte) 16));
-        z54 z54Var = new z54(context, null);
-        this.L = z54Var;
-        z54Var.setVisibility(8);
+        dg9Var3.setLayoutManager(ysVar);
+        frameLayout.addView(this.G, h3f.e(-1, -1, 51));
+        dg9 dg9Var4 = this.G;
+        b7d b7dVar = new b7d(this, context);
+        this.H = b7dVar;
+        dg9Var4.setAdapter(b7dVar);
+        this.I = new c7d(this, context);
+        ezb.H(this.G, cyb.Y7, null);
+        this.G.setOnItemClickListener(new s6d(this, objArr == true ? 1 : 0));
+        this.G.setOnScrollListener(new n8b(this, (byte) 16));
+        b64 b64Var = new b64(context, null);
+        this.L = b64Var;
+        b64Var.setVisibility(8);
         this.L.setShowAtCenter(true);
-        xyb.h(i2, null, this.L);
-        this.L.setText(fi6.M0(2131747813, null));
+        ezb.h(i2, null, this.L);
+        this.L.setText(hi6.M0(2131747813, null));
         this.G.setEmptyView(this.L);
-        frameLayout.addView(this.L, x2f.c(-1.0f, -1));
+        frameLayout.addView(this.L, h3f.c(-1.0f, -1));
         I0();
         return this.fragmentView;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         boolean z;
         ArrayList arrayList;
-        p6d p6dVar;
+        z6d z6dVar;
         HashMap hashMap;
         TLRPC.WallPaperSettings wallPaperSettings;
         int i3;
@@ -662,21 +662,21 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         TLRPC.WallPaperSettings wallPaperSettings2;
         TLRPC.WallPaperSettings wallPaperSettings3;
         boolean z3 = true;
-        if (i != ov7.j4) {
-            if (i != ov7.E4) {
-                if (i == ov7.k4) {
+        if (i != rv7.j4) {
+            if (i != rv7.E4) {
+                if (i == rv7.k4) {
                     getMessagesStorage().o0();
                     return;
                 }
                 return;
             }
-            ag9 ag9Var = this.G;
-            if (ag9Var != null) {
-                ag9Var.m1();
+            dg9 dg9Var = this.G;
+            if (dg9Var != null) {
+                dg9Var.m1();
             }
-            yua yuaVar = this.simpleActionBar;
-            if (yuaVar != null) {
-                yuaVar.x(true);
+            bva bvaVar = this.simpleActionBar;
+            if (bvaVar != null) {
+                bvaVar.x(true);
                 return;
             }
             return;
@@ -723,7 +723,7 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                             }
                         }
                         hashMap3.put(wallPaper.slug, wallPaper);
-                        if (z != z3 && ((!(z2 = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z != 2 || z2) && (vxb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
+                        if (z != z3 && ((!(z2 = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z != 2 || z2) && (cyb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
                             arrayList4.add(wallPaper);
                         }
                         arrayList = arrayList2;
@@ -738,30 +738,30 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
                     if (i6 == 0 || (i3 = wallPaperSettings4.third_background_color) == 0) {
                         arrayList = arrayList2;
                         hashMap = hashMap2;
-                        p6dVar = new p6d(i5, i6, wallPaperSettings4.rotation, null);
+                        z6dVar = new z6d(i5, i6, wallPaperSettings4.rotation, null);
                     } else {
                         arrayList = arrayList2;
-                        p6dVar = new p6d(i5, i6, i3, wallPaperSettings4.fourth_background_color, null);
+                        z6dVar = new z6d(i5, i6, i3, wallPaperSettings4.fourth_background_color, null);
                         hashMap = hashMap2;
                     }
-                    p6dVar.a = wallPaper.slug;
-                    p6dVar.h = wallPaperSettings4.intensity / 100.0f;
-                    p6dVar.f = bm.t1(wallPaperSettings4.rotation, false);
-                    p6dVar.k = wallPaper;
+                    z6dVar.a = wallPaper.slug;
+                    z6dVar.h = wallPaperSettings4.intensity / 100.0f;
+                    z6dVar.f = bm.t1(wallPaperSettings4.rotation, false);
+                    z6dVar.k = wallPaper;
                     if (wallPaper.id < 0) {
-                        String a = p6dVar.a();
+                        String a = z6dVar.a();
                         if (hashMap4.containsKey(a)) {
                             if (arrayList6 == null) {
                                 arrayList6 = new ArrayList();
                             }
                             arrayList6.add(wallPaper);
                         } else {
-                            arrayList3.add(p6dVar);
-                            hashMap4.put(a, p6dVar);
+                            arrayList3.add(z6dVar);
+                            hashMap4.put(a, z6dVar);
                         }
                     }
-                    if (vxb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0) {
-                        arrayList4.add(p6dVar);
+                    if (cyb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0) {
+                        arrayList4.add(z6dVar);
                     }
                 }
                 arrayList = arrayList2;
@@ -776,27 +776,27 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
         if (arrayList6 != null) {
             int size2 = arrayList6.size();
             for (int i7 = 0; i7 < size2; i7++) {
-                wl7 messagesStorage = getMessagesStorage();
-                messagesStorage.a.b(new xk7(messagesStorage, ((TLRPC.WallPaper) arrayList6.get(i7)).id, (byte) 3));
+                zl7 messagesStorage = getMessagesStorage();
+                messagesStorage.a.b(new bl7(messagesStorage, ((TLRPC.WallPaper) arrayList6.get(i7)).id, (byte) 3));
             }
         }
-        this.P = vxb.H0();
+        this.P = cyb.H0();
         C0();
         F0(false);
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ag9 getListViewForSimpleGlass() {
+    public final dg9 getListViewForSimpleGlass() {
         return this.G;
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new zyb(this.fragmentView, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.U6));
-        arrayList.add(new zyb(this.L, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.W6));
-        arrayList.add(new zyb(this.L, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.b6));
-        arrayList.add(new zyb(this.L, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.X5));
+        arrayList.add(new gzb(this.fragmentView, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.U6));
+        arrayList.add(new gzb(this.L, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.W6));
+        arrayList.add(new gzb(this.L, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.b6));
+        arrayList.add(new gzb(this.L, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.X5));
         return arrayList;
     }
 
@@ -807,32 +807,32 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onActivityResultFragment(int i, int i2, Intent intent) {
-        this.N.v(i, i2, intent);
+        this.N.w(i, i2, intent);
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        ag9 ag9Var = this.G;
-        if (ag9Var != null) {
-            ag9Var.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 11));
+        dg9 dg9Var = this.G;
+        if (dg9Var != null) {
+            dg9Var.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 11));
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        int i = ov7.j4;
+        int i = rv7.j4;
         boolean z = this.r;
         if (z == 0 || z == 2) {
-            ov7.e().b(this, i);
-            ov7.e().b(this, ov7.E4);
-            ov7.e().b(this, ov7.k4);
+            rv7.e().b(this, i);
+            rv7.e().b(this, rv7.E4);
+            rv7.e().b(this, rv7.k4);
             getMessagesStorage().o0();
         } else {
-            B0(this.b0, vxb.I.o());
+            B0(this.b0, cyb.I.o());
             if (z == 1 && this.d0.isEmpty()) {
-                ov7.e().b(this, i);
+                rv7.e().b(this, i);
                 getMessagesStorage().o0();
             }
         }
@@ -842,19 +842,19 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     /* JADX WARN: Multi-variable type inference failed */
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        int i = ov7.j4;
+        int i = rv7.j4;
         boolean z = this.r;
         if (z == 0 || z == 2) {
-            s6d s6dVar = this.I;
-            if (s6dVar.s != 0) {
-                ConnectionsManager.getInstance(s6dVar.F.currentAccount).cancelRequest(s6dVar.s, true);
-                s6dVar.s = 0;
+            c7d c7dVar = this.I;
+            if (c7dVar.s != 0) {
+                ConnectionsManager.getInstance(c7dVar.F.currentAccount).cancelRequest(c7dVar.s, true);
+                c7dVar.s = 0;
             }
-            ov7.e().n(this, i);
-            ov7.e().n(this, ov7.E4);
-            ov7.e().n(this, ov7.k4);
+            rv7.e().n(this, i);
+            rv7.e().n(this, rv7.E4);
+            rv7.e().n(this, rv7.k4);
         } else if (z == 1) {
-            ov7.e().n(this, i);
+            rv7.e().n(this, i);
         }
         this.N.getClass();
         super.onFragmentDestroy();
@@ -863,24 +863,24 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        ij7.e1();
-        qxb qxbVar = vxb.I.j0;
-        if (qxbVar != null) {
-            String str = qxbVar.c;
+        lj7.e1();
+        xxb xxbVar = cyb.I.j0;
+        if (xxbVar != null) {
+            String str = xxbVar.c;
             this.P = str;
             if (str == null) {
                 this.P = "";
             }
-            this.Q = qxbVar.d;
-            this.R = qxbVar.e;
-            this.S = qxbVar.f;
-            this.T = qxbVar.g;
-            this.U = qxbVar.h;
-            this.V = qxbVar.k;
-            this.W = qxbVar.j;
-            this.X = qxbVar.i;
+            this.Q = xxbVar.d;
+            this.R = xxbVar.e;
+            this.S = xxbVar.f;
+            this.T = xxbVar.g;
+            this.U = xxbVar.h;
+            this.V = xxbVar.k;
+            this.W = xxbVar.j;
+            this.X = xxbVar.i;
         } else {
-            this.P = vxb.e1() ? "t" : "d";
+            this.P = cyb.e1() ? "t" : "d";
             this.Q = 0;
             this.R = 0;
             this.S = 0;
@@ -891,9 +891,9 @@ public class WallpapersListActivity extends org.telegram.ui.ActionBar.e implemen
             this.X = false;
         }
         C0();
-        ag9 ag9Var = this.G;
-        if (ag9Var != null) {
-            ag9Var.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 11));
+        dg9 dg9Var = this.G;
+        if (dg9Var != null) {
+            dg9Var.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 11));
         }
     }
 

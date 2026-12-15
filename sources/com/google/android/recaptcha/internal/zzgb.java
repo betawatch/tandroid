@@ -4,12 +4,12 @@ import com.google.android.recaptcha.RecaptchaAction;
 import java.util.concurrent.TimeUnit;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzgb implements zzdw {
     private final zzfp zza;
-    private fs2 zzb = k9e.a();
-    private final u86 zzc;
+    private fs2 zzb = u9e.a();
+    private final w86 zzc;
     private zzcg zzd;
     private zzxn zze;
     private zzdv zzf;
@@ -18,7 +18,7 @@ public final class zzgb implements zzdw {
         zzdu zzduVar;
         this.zza = zzfpVar;
         int i = zzby.zza;
-        this.zzc = y2f.b(zzfv.zza);
+        this.zzc = i3f.b(zzfv.zza);
         zzduVar = zzdv.zza;
         this.zzf = zzduVar;
     }
@@ -32,7 +32,7 @@ public final class zzgb implements zzdw {
             return true;
         }
         zzcg zzcgVar = (zzcg) exc;
-        return (by5.a(zzcgVar.zzb(), zzce.zzd) || by5.a(zzcgVar.zzb(), zzce.zze) || by5.a(zzcgVar.zzb(), zzce.zzf)) ? false : true;
+        return (dy5.a(zzcgVar.zzb(), zzce.zzd) || dy5.a(zzcgVar.zzb(), zzce.zze) || dy5.a(zzcgVar.zzb(), zzce.zzf)) ? false : true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -41,7 +41,7 @@ public final class zzgb implements zzdw {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object zzp(qv4 qv4Var, qz2 qz2Var) {
+    public final Object zzp(sv4 sv4Var, qz2 qz2Var) {
         zzfr zzfrVar;
         int i;
         zzcs zzcsVar;
@@ -53,11 +53,11 @@ public final class zzgb implements zzdw {
                 Object obj = zzfrVar.zza;
                 i = zzfrVar.zzc;
                 if (i != 0) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     zzcs zzcsVar2 = new zzcs();
                     zzfrVar.zzd = zzcsVar2;
                     zzfrVar.zzc = 1;
-                    Object invoke = qv4Var.invoke(zzfrVar);
+                    Object invoke = sv4Var.invoke(zzfrVar);
                     Object obj2 = m03.a;
                     if (invoke == obj2) {
                         return obj2;
@@ -65,11 +65,11 @@ public final class zzgb implements zzdw {
                     zzcsVar = zzcsVar2;
                 } else {
                     if (i != 1) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     zzcsVar = zzfrVar.zzd;
-                    q8f.b(obj);
+                    a9f.b(obj);
                 }
                 zzcsVar.zzc();
                 return new Long(zzcsVar.zza(TimeUnit.MILLISECONDS));

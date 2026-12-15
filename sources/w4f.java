@@ -1,115 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class w4f {
-    public static jp a(p68 p68Var) {
-        int m = p68Var.m();
-        if (p68Var.m() != 1684108385) {
-            zpd.f("MetadataUtil", "Failed to parse cover art attribute");
-            return null;
-        }
-        int m2 = p68Var.m();
-        byte[] bArr = i01.a;
-        int i = m2 & 16777215;
-        String str = i == 13 ? "image/jpeg" : i == 14 ? "image/png" : null;
-        if (str == null) {
-            zs8.q(i, "Unrecognized cover art flags: ", "MetadataUtil");
-            return null;
-        }
-        p68Var.O(4);
-        int i2 = m - 16;
-        byte[] bArr2 = new byte[i2];
-        p68Var.k(0, i2, bArr2);
-        return new jp(3, str, null, bArr2);
-    }
-
-    public static gvb b(int i, p68 p68Var, String str) {
-        int m = p68Var.m();
-        if (p68Var.m() == 1684108385 && m >= 22) {
-            p68Var.O(10);
-            int H = p68Var.H();
-            if (H > 0) {
-                String valueOf = String.valueOf(H);
-                int H2 = p68Var.H();
-                if (H2 > 0) {
-                    valueOf = valueOf + "/" + H2;
+    public static to8 a(to8 to8Var, to8 to8Var2) {
+        if (to8Var != null) {
+            ho4 ho4Var = to8Var.a;
+            if (to8Var2 != null) {
+                so8 so8Var = new so8();
+                for (int i = 0; i < ho4Var.a.size(); i++) {
+                    if (to8Var2.a(ho4Var.a(i))) {
+                        so8Var.a.b(ho4Var.a(i));
+                    }
                 }
-                return new gvb(str, null, wu5.u(valueOf));
+                return so8Var.b();
             }
         }
-        zpd.f("MetadataUtil", "Failed to parse index/count attribute: ".concat(t06.e(i)));
-        return null;
+        return to8.b;
     }
 
-    public static int c(p68 p68Var) {
-        int m = p68Var.m();
-        if (p68Var.m() == 1684108385) {
-            p68Var.O(8);
-            int i = m - 16;
-            if (i == 1) {
-                return p68Var.A();
-            }
-            if (i == 2) {
-                return p68Var.H();
-            }
-            if (i == 3) {
-                return p68Var.D();
-            }
-            if (i == 4 && (p68Var.j() & 128) == 0) {
-                return p68Var.E();
-            }
-        }
-        zpd.f("MetadataUtil", "Failed to parse data atom to int");
-        return -1;
-    }
-
-    public static es5 d(int i, String str, p68 p68Var, boolean z, boolean z2) {
-        int c = c(p68Var);
-        if (z2) {
-            c = Math.min(1, c);
-        }
-        if (c >= 0) {
-            return z ? new gvb(str, null, wu5.u(Integer.toString(c))) : new pp2("und", str, Integer.toString(c));
-        }
-        zpd.f("MetadataUtil", "Failed to parse uint8 attribute: ".concat(t06.e(i)));
-        return null;
-    }
-
-    public static gvb e(int i, p68 p68Var, String str) {
-        int m = p68Var.m();
-        if (p68Var.m() == 1684108385) {
-            p68Var.O(8);
-            return new gvb(str, null, wu5.u(p68Var.w(m - 16)));
-        }
-        zpd.f("MetadataUtil", "Failed to parse text attribute: ".concat(t06.e(i)));
-        return null;
-    }
-
-    public static void f(int i, hm7 hm7Var, es4 es4Var, hm7 hm7Var2, hm7... hm7VarArr) {
-        if (hm7Var2 == null) {
-            hm7Var2 = new hm7(new fm7[0]);
-        }
-        if (hm7Var != null) {
-            tu5 p = wu5.p();
-            for (fm7 fm7Var : hm7Var.a) {
-                if (ns6.class.isAssignableFrom(fm7Var.getClass())) {
-                    p.c((fm7) ns6.class.cast(fm7Var));
+    public static void b(xo8 xo8Var, b37 b37Var) {
+        int i = b37Var.b;
+        long j = b37Var.c;
+        yu5 yu5Var = b37Var.a;
+        if (i == -1) {
+            if (xo8Var.m0(20)) {
+                xo8Var.N0(yu5Var);
+                return;
+            } else {
+                if (yu5Var.isEmpty()) {
+                    return;
                 }
-            }
-            uu5 listIterator = p.f().listIterator(0);
-            while (listIterator.hasNext()) {
-                ns6 ns6Var = (ns6) listIterator.next();
-                if (!ns6Var.a.equals("com.android.capture.fps") || i == 2) {
-                    hm7Var2 = hm7Var2.a(ns6Var);
-                }
+                xo8Var.D0((kz6) yu5Var.get(0));
+                return;
             }
         }
-        for (hm7 hm7Var3 : hm7VarArr) {
-            hm7Var2 = hm7Var2.b(hm7Var3);
-        }
-        if (hm7Var2.a.length > 0) {
-            es4Var.l = hm7Var2;
+        if (xo8Var.m0(20)) {
+            xo8Var.T(yu5Var, b37Var.b, j);
+        } else {
+            if (yu5Var.isEmpty()) {
+                return;
+            }
+            xo8Var.r((kz6) yu5Var.get(0), j);
         }
     }
 }

@@ -7,29 +7,29 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dd2 extends FrameLayout implements oxb {
-    public final j7a a;
+public final class dd2 extends FrameLayout implements vxb {
+    public final m7a a;
     public final RadialProgressView b;
-    public final rxb c;
-    public final uha d;
+    public final yxb c;
+    public final xha d;
     public float e;
     public int f;
 
-    public dd2(Context context, rxb rxbVar) {
+    public dd2(Context context, yxb yxbVar) {
         super(context);
-        this.c = rxbVar;
-        this.d = new uha(rxbVar);
-        j7a j7aVar = new j7a(this, context);
-        this.a = j7aVar;
-        j7aVar.setWillNotDraw(false);
-        addView(j7aVar, x2f.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, rxbVar);
+        this.c = yxbVar;
+        this.d = new xha(yxbVar);
+        m7a m7aVar = new m7a(this, context);
+        this.a = m7aVar;
+        m7aVar.setWillNotDraw(false);
+        addView(m7aVar, h3f.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, yxbVar);
         this.b = radialProgressView;
         radialProgressView.setSize(bm.M(28.0f));
-        radialProgressView.setProgressColor(vxb.u0(vxb.g1(rxbVar) ? vxb.Ea : vxb.Tc, rxbVar));
-        j7aVar.addView(radialProgressView, x2f.e(32, 32, 17));
+        radialProgressView.setProgressColor(cyb.u0(cyb.g1(yxbVar) ? cyb.Ea : cyb.Tc, yxbVar));
+        m7aVar.addView(radialProgressView, h3f.e(32, 32, 17));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -41,18 +41,18 @@ public final class dd2 extends FrameLayout implements oxb {
         this.a.setVisibility(z ? 0 : 4);
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
-        rxb rxbVar = this.c;
+        yxb yxbVar = this.c;
         try {
-            this.b.setProgressColor(vxb.u0(vxb.g1(rxbVar) ? vxb.Ea : vxb.Tc, rxbVar));
+            this.b.setProgressColor(cyb.u0(cyb.g1(yxbVar) ? cyb.Ea : cyb.Tc, yxbVar));
             invalidate();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

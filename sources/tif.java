@@ -1,37 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum tif implements axd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class tif {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    tif(int i) {
-        this.a = i;
-    }
-
-    @Override // axd
-    public final int zza() {
-        return this.a;
+    public /* synthetic */ tif(x4f x4fVar) {
+        this.a = x4fVar.a;
+        this.b = x4fVar.b;
+        this.c = x4fVar.c;
+        this.d = x4fVar.d;
+        this.e = x4fVar.e;
+        this.f = x4fVar.f;
     }
 }

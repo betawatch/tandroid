@@ -1,335 +1,185 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.IdentityHashMap;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class i97 implements zz6, yz6 {
-    public final zz6[] a;
-    public final boolean[] b;
-    public final IdentityHashMap c;
-    public final ArrayList d = new ArrayList();
-    public final HashMap e = new HashMap();
-    public yz6 f;
-    public tbc h;
-    public zz6[] n;
-    public ut2 r;
+public final class i97 extends yp implements Menu {
+    public final k87 c;
 
-    public i97(en7 en7Var, long[] jArr, zz6... zz6VarArr) {
-        this.a = zz6VarArr;
-        uu5 uu5Var = wu5.b;
-        fi9 fi9Var = fi9.e;
-        this.r = new ut2(fi9Var, fi9Var);
-        this.c = new IdentityHashMap();
-        this.n = new zz6[0];
-        this.b = new boolean[zz6VarArr.length];
-        for (int i = 0; i < zz6VarArr.length; i++) {
-            long j = jArr[i];
-            if (j != 0) {
-                this.b[i] = true;
-                this.a[i] = new r1c(zz6VarArr[i], j);
-            }
+    public i97(Context context, k87 k87Var) {
+        super(context);
+        if (k87Var != null) {
+            this.c = k87Var;
+        } else {
+            gi6.j("Wrapped Object can not be null.");
+            throw null;
         }
     }
 
-    @Override // yz6
-    public final void a(zz6 zz6Var) {
-        ArrayList arrayList = this.d;
-        arrayList.remove(zz6Var);
-        if (arrayList.isEmpty()) {
-            zz6[] zz6VarArr = this.a;
-            int i = 0;
-            for (zz6 zz6Var2 : zz6VarArr) {
-                i += zz6Var2.s().a;
+    @Override // android.view.Menu
+    public final MenuItem add(CharSequence charSequence) {
+        return f(this.c.a(0, 0, 0, charSequence));
+    }
+
+    @Override // android.view.Menu
+    public final int addIntentOptions(int i, int i2, int i3, ComponentName componentName, Intent[] intentArr, Intent intent, int i4, MenuItem[] menuItemArr) {
+        MenuItem[] menuItemArr2 = menuItemArr != null ? new MenuItem[menuItemArr.length] : null;
+        int addIntentOptions = this.c.addIntentOptions(i, i2, i3, componentName, intentArr, intent, i4, menuItemArr2);
+        if (menuItemArr2 != null) {
+            int length = menuItemArr2.length;
+            for (int i5 = 0; i5 < length; i5++) {
+                menuItemArr[i5] = f(menuItemArr2[i5]);
             }
-            sbc[] sbcVarArr = new sbc[i];
+        }
+        return addIntentOptions;
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(CharSequence charSequence) {
+        return this.c.addSubMenu(0, 0, 0, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final void clear() {
+        lva lvaVar = (lva) this.b;
+        if (lvaVar != null) {
+            lvaVar.clear();
+        }
+        this.c.clear();
+    }
+
+    @Override // android.view.Menu
+    public final void close() {
+        this.c.close();
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem findItem(int i) {
+        return f(this.c.findItem(i));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem getItem(int i) {
+        return f(this.c.getItem(i));
+    }
+
+    @Override // android.view.Menu
+    public final boolean hasVisibleItems() {
+        return this.c.hasVisibleItems();
+    }
+
+    @Override // android.view.Menu
+    public final boolean isShortcutKey(int i, KeyEvent keyEvent) {
+        return this.c.isShortcutKey(i, keyEvent);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performIdentifierAction(int i, int i2) {
+        return this.c.performIdentifierAction(i, i2);
+    }
+
+    @Override // android.view.Menu
+    public final boolean performShortcut(int i, KeyEvent keyEvent, int i2) {
+        return this.c.performShortcut(i, keyEvent, i2);
+    }
+
+    @Override // android.view.Menu
+    public final void removeGroup(int i) {
+        if (((lva) this.b) != null) {
             int i2 = 0;
-            for (int i3 = 0; i3 < zz6VarArr.length; i3++) {
-                tbc s = zz6VarArr[i3].s();
-                int i4 = s.a;
-                int i5 = 0;
-                while (i5 < i4) {
-                    sbc a = s.a(i5);
-                    int i6 = a.a;
-                    fs4[] fs4VarArr = new fs4[i6];
-                    int i7 = 0;
-                    while (i7 < i6) {
-                        fs4 fs4Var = a.d[i7];
-                        es4 a2 = fs4Var.a();
-                        String str = fs4Var.n;
-                        zz6[] zz6VarArr2 = zz6VarArr;
-                        StringBuilder sb = new StringBuilder();
-                        sb.append(i3);
-                        sb.append(":");
-                        String str2 = fs4Var.a;
-                        if (str2 == null) {
-                            str2 = "";
-                        }
-                        sb.append(str2);
-                        a2.a = sb.toString();
-                        if (str != null) {
-                            a2.m = i3 + ":" + str;
-                        }
-                        fs4VarArr[i7] = new fs4(a2);
-                        i7++;
-                        zz6VarArr = zz6VarArr2;
-                    }
-                    zz6[] zz6VarArr3 = zz6VarArr;
-                    sbc sbcVar = new sbc(i3 + ":" + a.b, fs4VarArr);
-                    this.e.put(sbcVar, a);
-                    sbcVarArr[i2] = sbcVar;
-                    i5++;
-                    i2++;
-                    zz6VarArr = zz6VarArr3;
+            while (true) {
+                lva lvaVar = (lva) this.b;
+                if (i2 >= lvaVar.c) {
+                    break;
                 }
-            }
-            this.h = new tbc(sbcVarArr);
-            yz6 yz6Var = this.f;
-            yz6Var.getClass();
-            yz6Var.a(this);
-        }
-    }
-
-    @Override // eha
-    public final void c(fha fhaVar) {
-        yz6 yz6Var = this.f;
-        yz6Var.getClass();
-        yz6Var.c(this);
-    }
-
-    @Override // fha
-    public final boolean d() {
-        return this.r.d();
-    }
-
-    @Override // zz6
-    public final long e(aa4[] aa4VarArr, boolean[] zArr, u1a[] u1aVarArr, boolean[] zArr2, long j) {
-        IdentityHashMap identityHashMap;
-        int[] iArr;
-        int[] iArr2 = new int[aa4VarArr.length];
-        int[] iArr3 = new int[aa4VarArr.length];
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            int length = aa4VarArr.length;
-            identityHashMap = this.c;
-            if (i2 >= length) {
-                break;
-            }
-            u1a u1aVar = u1aVarArr[i2];
-            Integer num = u1aVar == null ? null : (Integer) identityHashMap.get(u1aVar);
-            iArr2[i2] = num == null ? -1 : num.intValue();
-            aa4 aa4Var = aa4VarArr[i2];
-            if (aa4Var != null) {
-                String str = aa4Var.c().b;
-                iArr3[i2] = Integer.parseInt(str.substring(0, str.indexOf(":")));
-            } else {
-                iArr3[i2] = -1;
-            }
-            i2++;
-        }
-        identityHashMap.clear();
-        int length2 = aa4VarArr.length;
-        u1a[] u1aVarArr2 = new u1a[length2];
-        u1a[] u1aVarArr3 = new u1a[aa4VarArr.length];
-        aa4[] aa4VarArr2 = new aa4[aa4VarArr.length];
-        zz6[] zz6VarArr = this.a;
-        ArrayList arrayList = new ArrayList(zz6VarArr.length);
-        long j2 = j;
-        int i3 = 0;
-        while (i3 < zz6VarArr.length) {
-            int i4 = i;
-            while (i4 < aa4VarArr.length) {
-                u1aVarArr3[i4] = iArr2[i4] == i3 ? u1aVarArr[i4] : null;
-                if (iArr3[i4] == i3) {
-                    aa4 aa4Var2 = aa4VarArr[i4];
-                    aa4Var2.getClass();
-                    iArr = iArr2;
-                    sbc sbcVar = (sbc) this.e.get(aa4Var2.c());
-                    sbcVar.getClass();
-                    aa4VarArr2[i4] = new h97(aa4Var2, sbcVar);
-                } else {
-                    iArr = iArr2;
-                    aa4VarArr2[i4] = null;
+                if (((vpb) lvaVar.f(i2)).getGroupId() == i) {
+                    ((lva) this.b).g(i2);
+                    i2--;
                 }
-                i4++;
-                iArr2 = iArr;
+                i2++;
             }
-            int[] iArr4 = iArr2;
-            zz6[] zz6VarArr2 = zz6VarArr;
-            int i5 = i3;
-            long e = zz6VarArr2[i3].e(aa4VarArr2, zArr, u1aVarArr3, zArr2, j2);
-            if (i5 == 0) {
-                j2 = e;
-            } else if (e != j2) {
-                irb.b("Children enabled at different positions.");
-                return 0L;
-            }
-            boolean z = false;
-            for (int i6 = 0; i6 < aa4VarArr.length; i6++) {
-                if (iArr3[i6] == i5) {
-                    u1a u1aVar2 = u1aVarArr3[i6];
-                    u1aVar2.getClass();
-                    u1aVarArr2[i6] = u1aVarArr3[i6];
-                    identityHashMap.put(u1aVar2, Integer.valueOf(i5));
-                    z = true;
-                } else if (iArr4[i6] == i5) {
-                    a7f.p(u1aVarArr3[i6] == null);
+        }
+        this.c.removeGroup(i);
+    }
+
+    @Override // android.view.Menu
+    public final void removeItem(int i) {
+        if (((lva) this.b) != null) {
+            int i2 = 0;
+            while (true) {
+                lva lvaVar = (lva) this.b;
+                if (i2 >= lvaVar.c) {
+                    break;
                 }
-            }
-            if (z) {
-                arrayList.add(zz6VarArr2[i5]);
-            }
-            i3 = i5 + 1;
-            zz6VarArr = zz6VarArr2;
-            iArr2 = iArr4;
-            i = 0;
-        }
-        int i7 = i;
-        System.arraycopy(u1aVarArr2, i7, u1aVarArr, i7, length2);
-        this.n = (zz6[]) arrayList.toArray(new zz6[i7]);
-        this.r = new ut2(arrayList, o3f.b(arrayList, new y41((byte) 16)));
-        return j2;
-    }
-
-    @Override // zz6
-    public final void f() {
-        for (zz6 zz6Var : this.a) {
-            zz6Var.f();
-        }
-    }
-
-    @Override // fha
-    public final long g() {
-        return this.r.g();
-    }
-
-    @Override // zz6
-    public final long h(long j, v7a v7aVar) {
-        zz6[] zz6VarArr = this.n;
-        return (zz6VarArr.length > 0 ? zz6VarArr[0] : this.a[0]).h(j, v7aVar);
-    }
-
-    @Override // zz6
-    public final void k() {
-        for (zz6 zz6Var : this.a) {
-            zz6Var.k();
-        }
-    }
-
-    @Override // zz6
-    public final long m(long j) {
-        long m = this.n[0].m(j);
-        int i = 1;
-        while (true) {
-            zz6[] zz6VarArr = this.n;
-            if (i >= zz6VarArr.length) {
-                return m;
-            }
-            if (zz6VarArr[i].m(m) != m) {
-                irb.b("Unexpected child seekToUs result.");
-                return 0L;
-            }
-            i++;
-        }
-    }
-
-    @Override // zz6
-    public final void n(long j) {
-        for (zz6 zz6Var : this.n) {
-            zz6Var.n(j);
-        }
-    }
-
-    @Override // zz6
-    public final long p() {
-        long j;
-        zz6 zz6Var;
-        zz6[] zz6VarArr = this.n;
-        int length = zz6VarArr.length;
-        long j2 = -9223372036854775807L;
-        long j3 = -9223372036854775807L;
-        int i = 0;
-        while (i < length) {
-            zz6 zz6Var2 = zz6VarArr[i];
-            long p = zz6Var2.p();
-            if (p == j2) {
-                j = j2;
-                if (j3 != j && zz6Var2.m(j3) != j3) {
-                    irb.b("Unexpected child seekToUs result.");
-                    return 0L;
+                if (((vpb) lvaVar.f(i2)).getItemId() == i) {
+                    ((lva) this.b).g(i2);
+                    break;
                 }
-            } else if (j3 == j2) {
-                zz6[] zz6VarArr2 = this.n;
-                int length2 = zz6VarArr2.length;
-                int i2 = 0;
-                while (true) {
-                    j = j2;
-                    if (i2 >= length2 || (zz6Var = zz6VarArr2[i2]) == zz6Var2) {
-                        break;
-                    }
-                    if (zz6Var.m(p) != p) {
-                        irb.b("Unexpected child seekToUs result.");
-                        return 0L;
-                    }
-                    i2++;
-                    j2 = j;
-                }
-                j3 = p;
-            } else {
-                j = j2;
-                if (p != j3) {
-                    irb.b("Conflicting discontinuities.");
-                    return 0L;
-                }
+                i2++;
             }
-            i++;
-            j2 = j;
         }
-        return j3;
+        this.c.removeItem(i);
     }
 
-    @Override // zz6
-    public final void q(yz6 yz6Var, long j) {
-        this.f = yz6Var;
-        ArrayList arrayList = this.d;
-        zz6[] zz6VarArr = this.a;
-        Collections.addAll(arrayList, zz6VarArr);
-        for (zz6 zz6Var : zz6VarArr) {
-            zz6Var.q(this, j);
-        }
+    @Override // android.view.Menu
+    public final void setGroupCheckable(int i, boolean z, boolean z2) {
+        this.c.setGroupCheckable(i, z, z2);
     }
 
-    @Override // zz6
-    public final tbc s() {
-        tbc tbcVar = this.h;
-        tbcVar.getClass();
-        return tbcVar;
+    @Override // android.view.Menu
+    public final void setGroupEnabled(int i, boolean z) {
+        this.c.setGroupEnabled(i, z);
     }
 
-    @Override // fha
-    public final boolean u(nh6 nh6Var) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
-            return this.r.u(nh6Var);
-        }
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((zz6) arrayList.get(i)).u(nh6Var);
-        }
-        return false;
+    @Override // android.view.Menu
+    public final void setGroupVisible(int i, boolean z) {
+        this.c.setGroupVisible(i, z);
     }
 
-    @Override // fha
-    public final long v() {
-        return this.r.v();
+    @Override // android.view.Menu
+    public final void setQwertyMode(boolean z) {
+        this.c.setQwertyMode(z);
     }
 
-    @Override // fha
-    public final void w(long j) {
-        this.r.w(j);
+    @Override // android.view.Menu
+    public final int size() {
+        return this.c.f.size();
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i) {
+        return this.c.addSubMenu(i);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
+        return this.c.addSubMenu(i, i2, i3, charSequence);
+    }
+
+    @Override // android.view.Menu
+    public final SubMenu addSubMenu(int i, int i2, int i3, int i4) {
+        return this.c.addSubMenu(i, i2, i3, i4);
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i) {
+        return f(this.c.add(i));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, CharSequence charSequence) {
+        return f(this.c.a(i, i2, i3, charSequence));
+    }
+
+    @Override // android.view.Menu
+    public final MenuItem add(int i, int i2, int i3, int i4) {
+        return f(this.c.add(i, i2, i3, i4));
     }
 }

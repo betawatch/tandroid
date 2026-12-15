@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class qoe implements cz7 {
-    public static final qoe a = new qoe();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qoe extends c4 {
+    public static final Parcelable.Creator<qoe> CREATOR = new hee((byte) 13);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final boolean d;
+
+    public qoe(int i, String str, String str2, boolean z) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = z;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj instanceof qoe) {
+            return ((qoe) obj).a.equals(this.a);
         }
-        throw null;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder l = j4c.l("Node{", this.b, ", id=", this.a, ", hops=");
+        l.append(this.c);
+        l.append(", isNearby=");
+        l.append(this.d);
+        l.append("}");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 2, this.a);
+        m9f.l(parcel, 3, this.b);
+        m9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        m9f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

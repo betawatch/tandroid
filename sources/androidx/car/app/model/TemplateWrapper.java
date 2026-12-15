@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class TemplateWrapper {
     private int mCurrentTaskStep;
     private String mId;
     private boolean mIsRefresh;
-    private hub mTemplate;
+    private oub mTemplate;
     private List<TemplateInfo> mTemplateInfoForScreenStack;
 
     private TemplateWrapper() {
@@ -36,10 +36,10 @@ public final class TemplateWrapper {
         return UUID.randomUUID().toString();
     }
 
-    public static TemplateWrapper wrap(hub hubVar, String str) {
-        Objects.requireNonNull(hubVar);
+    public static TemplateWrapper wrap(oub oubVar, String str) {
+        Objects.requireNonNull(oubVar);
         Objects.requireNonNull(str);
-        return new TemplateWrapper(hubVar, str);
+        return new TemplateWrapper(oubVar, str);
     }
 
     public int getCurrentTaskStep() {
@@ -52,10 +52,10 @@ public final class TemplateWrapper {
         return str;
     }
 
-    public hub getTemplate() {
-        hub hubVar = this.mTemplate;
-        Objects.requireNonNull(hubVar);
-        return hubVar;
+    public oub getTemplate() {
+        oub oubVar = this.mTemplate;
+        Objects.requireNonNull(oubVar);
+        return oubVar;
     }
 
     public List<TemplateInfo> getTemplateInfosForScreenStack() {
@@ -79,8 +79,8 @@ public final class TemplateWrapper {
         this.mIsRefresh = z;
     }
 
-    public void setTemplate(hub hubVar) {
-        this.mTemplate = hubVar;
+    public void setTemplate(oub oubVar) {
+        this.mTemplate = oubVar;
     }
 
     public void setTemplateInfosForScreenStack(List<TemplateInfo> list) {
@@ -94,13 +94,13 @@ public final class TemplateWrapper {
         return o40.l(sb, this.mId, "]");
     }
 
-    public static TemplateWrapper wrap(hub hubVar) {
-        return wrap(hubVar, createRandomId());
+    public static TemplateWrapper wrap(oub oubVar) {
+        return wrap(oubVar, createRandomId());
     }
 
-    private TemplateWrapper(hub hubVar, String str) {
+    private TemplateWrapper(oub oubVar, String str) {
         this.mTemplateInfoForScreenStack = new ArrayList();
-        this.mTemplate = hubVar;
+        this.mTemplate = oubVar;
         this.mId = str;
     }
 }

@@ -1,86 +1,41 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_feed;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zt7 implements RequestDelegate {
+public final /* synthetic */ class zt7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ qmc c;
+    public final /* synthetic */ bu7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ zt7(int i, qmc qmcVar, byte b) {
+    public /* synthetic */ zt7(bu7 bu7Var, long j, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = qmcVar;
+        this.b = bu7Var;
+        this.c = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final qmc qmcVar = this.c;
-        final int i = this.b;
+        long j = this.c;
+        bu7 bu7Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 0;
-                bm.f3(new Runnable() { // from class: au7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        qmc qmcVar2 = qmcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b3) {
-                            case 0:
-                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? bu7.p((TL_feed.FeedMessages) tLObject2) : null;
-                                bu7.a(i2, p);
-                                qmcVar2.a(Boolean.valueOf(p != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    bu7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (qmcVar2 != null) {
-                                    qmcVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                bu7Var.a.presentFragment(gw1.da(j));
+                break;
+            case 1:
+                bu7Var.a.presentFragment(ProfileActivity.b3(j));
                 break;
             default:
-                final byte b3 = 1;
-                bm.f3(new Runnable() { // from class: au7
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        qmc qmcVar2 = qmcVar;
-                        int i2 = i;
-                        TLObject tLObject2 = tLObject;
-                        switch (b32) {
-                            case 0:
-                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? bu7.p((TL_feed.FeedMessages) tLObject2) : null;
-                                bu7.a(i2, p);
-                                qmcVar2.a(Boolean.valueOf(p != null));
-                                break;
-                            default:
-                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
-                                if (z) {
-                                    bu7.a(i2, (TL_feed.FeedSettings) tLObject2);
-                                }
-                                if (qmcVar2 != null) {
-                                    qmcVar2.a(Boolean.valueOf(z));
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                mt7 mt7Var = bu7Var.a;
+                Activity parentActivity = mt7Var.getParentActivity();
+                int i = cyb.oj;
+                yxb yxbVar = bu7Var.b;
+                e41 v = m41.v(parentActivity, mt7Var, null, 1, this.c, 1, cyb.u0(i, yxbVar), cyb.u0(cyb.qj, yxbVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
                 break;
         }
     }

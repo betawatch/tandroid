@@ -1,157 +1,58 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.LinearLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ActionBar.a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class rt7 implements ViewTreeObserver.OnGlobalLayoutListener {
-    public final /* synthetic */ LinearLayout a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ ValueAnimator[] e;
-    public final /* synthetic */ float[] f;
-    public final /* synthetic */ q06 h;
+public final class rt7 extends fic {
+    public static final /* synthetic */ int b = 0;
 
-    public rt7(LinearLayout linearLayout, int[] iArr, int i, int i2, ValueAnimator[] valueAnimatorArr, float[] fArr, q06 q06Var) {
-        this.a = linearLayout;
-        this.b = iArr;
-        this.c = i;
-        this.d = i2;
-        this.e = valueAnimatorArr;
-        this.f = fArr;
-        this.h = q06Var;
+    static {
+        fic.h(new rt7());
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00a9  */
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onGlobalLayout() {
-        final float f;
-        ValueAnimator valueAnimator;
-        final float f2;
-        final float f3;
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
         int i;
-        int x;
-        int i2;
-        final LinearLayout linearLayout = this.a;
-        if (!linearLayout.isAttachedToWindow()) {
-            linearLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-            return;
-        }
-        int[] iArr = this.b;
-        if (iArr[1] == 0) {
-            int[] iArr2 = new int[2];
-            linearLayout.getLocationOnScreen(iArr2);
-            iArr[1] = iArr2[1];
-        }
-        WeakHashMap weakHashMap = jrc.a;
-        edd a = crc.a(linearLayout);
-        boolean z = a != null && a.a.p(8);
-        int i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        if (z) {
-            int i4 = iArr[0];
-            if ((i4 != Integer.MAX_VALUE && i4 != Integer.MIN_VALUE) || (i2 = a.a.f(8).d) <= 0) {
-                return;
+        eq6 eq6Var = (eq6) view;
+        long j = gicVar.y;
+        eq6Var.setDelegate(new m12((qmc) gicVar.H, j, (byte) 10));
+        TLRPC.Chat M0 = lj7.s1(dlc.t0).M0(Long.valueOf(j));
+        eq6Var.c(M0, M0 != null ? M0.title : "", (M0 == null || (i = M0.participants_count) <= 0) ? hi6.M0(2131752282, null) : hi6.H(',', "Subscribers", i), z);
+    }
+
+    @Override // fic
+    public final boolean c(gic gicVar, gic gicVar2) {
+        return gicVar.y == gicVar2.y;
+    }
+
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        eq6 eq6Var = new eq6(context, 6, 2, true, yxbVar);
+        for (int i2 = 0; i2 < eq6Var.getChildCount(); i2++) {
+            View childAt = eq6Var.getChildAt(i2);
+            if ((childAt instanceof ImageView) && hi6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = bm.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                childAt.setTranslationX(hi6.a0 ? bm.M(2.7f) : -bm.M(2.7f));
+                childAt.setBackground(cyb.c0(cyb.u0(cyb.c6, yxbVar), 1, -1));
             }
-            View rootView = linearLayout.getRootView();
-            int[] iArr3 = new int[2];
-            rootView.getLocationOnScreen(iArr3);
-            i3 = (rootView.getHeight() + iArr3[1]) - i2;
         }
-        if (i3 != iArr[0]) {
-            iArr[0] = i3;
-            int i5 = this.c;
-            final float f4 = i5;
-            float f5 = 0.0f;
-            if (z && (x = a37.x(8.0f, i3, (i = iArr[1]))) < i5) {
-                int i6 = this.d;
-                float max = Math.max(x, i6);
-                if (x >= i6) {
-                    f = 0.0f;
-                    f4 = max;
-                    ValueAnimator[] valueAnimatorArr = this.e;
-                    valueAnimator = valueAnimatorArr[0];
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    final float[] fArr = this.f;
-                    f2 = fArr[0];
-                    f3 = fArr[1];
-                    if (f2 == f || f3 != f4) {
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        valueAnimatorArr[0] = ofFloat;
-                        final q06 q06Var = this.h;
-                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qt7
-                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                float f6 = f;
-                                float f7 = f2;
-                                float z2 = go4.z(f6, f7, floatValue, f7);
-                                float[] fArr2 = fArr;
-                                fArr2[0] = z2;
-                                float f8 = f4;
-                                float f9 = f3;
-                                fArr2[1] = go4.z(f8, f9, floatValue, f9);
-                                q06Var.a0(z2);
-                                LinearLayout linearLayout2 = linearLayout;
-                                linearLayout2.getLayoutParams().height = Math.round(fArr2[1]);
-                                linearLayout2.requestLayout();
-                            }
-                        });
-                        valueAnimatorArr[0].setDuration(250L);
-                        valueAnimatorArr[0].setInterpolator(new f73(0.2d, 0.0d, 0.0d, 1.0d));
-                        valueAnimatorArr[0].start();
-                    }
-                    return;
-                }
-                int max2 = Math.max(0, Math.min(i6 - x, i - (bm.M(8.0f) + (a.getCurrentActionBarHeight() + bm.m))));
-                f5 = -max2;
-                f4 = Math.min(i5, x + max2);
-            }
-            f = f5;
-            ValueAnimator[] valueAnimatorArr2 = this.e;
-            valueAnimator = valueAnimatorArr2[0];
-            if (valueAnimator != null) {
-            }
-            final float[] fArr2 = this.f;
-            f2 = fArr2[0];
-            f3 = fArr2[1];
-            if (f2 == f) {
-            }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-            valueAnimatorArr2[0] = ofFloat2;
-            final q06 q06Var2 = this.h;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: qt7
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                    float f6 = f;
-                    float f7 = f2;
-                    float z2 = go4.z(f6, f7, floatValue, f7);
-                    float[] fArr22 = fArr2;
-                    fArr22[0] = z2;
-                    float f8 = f4;
-                    float f9 = f3;
-                    fArr22[1] = go4.z(f8, f9, floatValue, f9);
-                    q06Var2.a0(z2);
-                    LinearLayout linearLayout2 = linearLayout;
-                    linearLayout2.getLayoutParams().height = Math.round(fArr22[1]);
-                    linearLayout2.requestLayout();
-                }
-            });
-            valueAnimatorArr2[0].setDuration(250L);
-            valueAnimatorArr2[0].setInterpolator(new f73(0.2d, 0.0d, 0.0d, 1.0d));
-            valueAnimatorArr2[0].start();
-        }
+        return eq6Var;
+    }
+
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.y == gicVar2.y;
+    }
+
+    @Override // fic
+    public final boolean f() {
+        return true;
     }
 }

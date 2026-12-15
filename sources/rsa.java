@@ -1,155 +1,192 @@
 // default package
 
 import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.graphics.Paint;
-import android.util.Property;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class rsa extends FrameLayout implements oxb {
-    public osa[] a;
-    public xa7[] b;
-    public int[] c;
-    public psa d;
-    public int e;
-    public boolean f;
-    public boolean h;
-    public Paint n;
-    public boolean r;
-    public int s;
+public final class rsa extends FrameLayout {
+    public final mf0 a;
+    public final TextView b;
+    public final qg8 c;
+    public final View d;
+    public final yi2 e;
+    public final FrameLayout f;
+    public AnimatorSet h;
+    public ab7 n;
+    public final /* synthetic */ usa r;
 
-    public static int a(int i) {
-        if (bm.R1()) {
-            return (bm.M(490.0f) - (bm.M(2.0f) * (i - 1))) / i;
-        }
-        return (bm.q.x - (bm.M(2.0f) * (i - 1))) / i;
-    }
-
-    public final void b(int i, boolean z, boolean z2) {
-        osa osaVar = this.a[i];
-        FrameLayout frameLayout = osaVar.f;
-        yi2 yi2Var = osaVar.e;
-        if (yi2Var.getVisibility() != 0) {
-            yi2Var.setVisibility(0);
-        }
-        yi2Var.a(z, true);
-        AnimatorSet animatorSet = osaVar.h;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            osaVar.h = null;
-        }
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        osaVar.h = animatorSet2;
-        animatorSet2.playTogether(ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_X, z ? 0.81f : 1.0f), ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) View.SCALE_Y, z ? 0.81f : 1.0f));
-        osaVar.h.setDuration(200L);
-        osaVar.h.addListener(new w09(osaVar, (byte) 23));
-        osaVar.h.start();
-    }
-
-    public final void c(int i, int i2, xa7 xa7Var) {
-        xa7[] xa7VarArr = this.b;
-        xa7VarArr[i] = xa7Var;
-        this.c[i] = i2;
-        osa[] osaVarArr = this.a;
-        if (xa7Var != null) {
-            osaVarArr[i].setVisibility(0);
-            osaVarArr[i].setMessageObject(xa7Var);
-        } else {
-            osaVarArr[i].clearAnimation();
-            osaVarArr[i].setVisibility(4);
-            xa7VarArr[i] = null;
-        }
-    }
-
-    public psa getDelegate() {
-        return this.d;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rsa(usa usaVar, Context context) {
+        super(context);
+        this.r = usaVar;
+        setWillNotDraw(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.f = frameLayout;
+        addView(frameLayout, h3f.c(-1.0f, -1));
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.getImageReceiver().G0 = true;
+        mf0Var.getImageReceiver().H0 = true;
+        frameLayout.addView(mf0Var, h3f.c(-1.0f, -1));
+        qg8 qg8Var = new qg8(context, (byte) 1);
+        qg8Var.b = new RectF();
+        this.c = qg8Var;
+        qg8Var.setWillNotDraw(false);
+        qg8Var.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
+        frameLayout.addView(qg8Var, h3f.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.play_mini_video);
+        qg8Var.addView(imageView, h3f.e(-2, -2, 19));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setImportantForAccessibility(2);
+        qg8Var.addView(textView, h3f.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
+        View view = new View(context);
+        this.d = view;
+        view.setBackgroundDrawable(cyb.K0(false));
+        addView(view, h3f.c(-1.0f, -1));
+        yi2 yi2Var = new yi2(21, null, context);
+        this.e = yi2Var;
+        yi2Var.setVisibility(4);
+        yi2Var.b(-1, cyb.ui, cyb.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(1);
+        addView(yi2Var, h3f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
     }
 
     @Override // android.view.View
-    public final void invalidate() {
-        for (int i = 0; i < 6; i++) {
-            this.a[i].invalidate();
+    public final void clearAnimation() {
+        super.clearAnimation();
+        AnimatorSet animatorSet = this.h;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.h = null;
         }
-        super.invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int size = this.r ? (View.MeasureSpec.getSize(i) - (bm.M(2.0f) * (this.e - 1))) / this.e : a(this.e);
-        this.h = true;
-        for (int i3 = 0; i3 < this.e; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = this.f ? 0 : bm.M(2.0f);
-            layoutParams.leftMargin = (bm.M(2.0f) + size) * i3;
-            if (i3 != this.e - 1) {
-                layoutParams.width = size;
-            } else if (bm.R1()) {
-                layoutParams.width = bm.M(490.0f) - ((bm.M(2.0f) + size) * (this.e - 1));
-            } else {
-                layoutParams.width = bm.q.x - ((bm.M(2.0f) + size) * (this.e - 1));
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (!this.e.a.q) {
+            mf0 mf0Var = this.a;
+            if (mf0Var.getImageReceiver().B() && mf0Var.getImageReceiver().i1 == 1.0f && !PhotoViewer.P0(this.n)) {
+                return;
             }
-            layoutParams.height = size;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
         }
-        this.h = false;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((this.f ? 0 : bm.M(2.0f)) + size, TLObject.FLAG_30));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.r.n);
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.n.F3()) {
+            accessibilityNodeInfo.setText(hi6.M0(2131753947, null));
+        } else if (ab7.N4(this.n.k)) {
+            accessibilityNodeInfo.setText(hi6.M0(2131753918, null) + ", " + hi6.z((int) this.n.M0()));
+        } else {
+            accessibilityNodeInfo.setText(hi6.M0(2131753933, null));
+        }
+        if (this.e.a.q) {
+            accessibilityNodeInfo.setCheckable(true);
+            accessibilityNodeInfo.setChecked(true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setMessageObject(ab7 ab7Var) {
+        TLRPC.PhotoSize photoSize;
+        this.n = ab7Var;
+        this.a.getImageReceiver().v0(!PhotoViewer.P0(ab7Var), false);
+        if (!TextUtils.isEmpty(lj7.s1(this.r.s).E1(ab7Var.k.restriction_reason))) {
+            this.c.setVisibility(4);
+            this.a.setImageResource(R.drawable.photo_placeholder_in);
             return;
         }
-        super.requestLayout();
-    }
-
-    public void setDelegate(psa psaVar) {
-        this.d = psaVar;
-    }
-
-    public void setIsFirst(boolean z) {
-        this.f = z;
-    }
-
-    public void setItemsCount(int i) {
-        osa[] osaVarArr = this.a;
-        int i2 = 0;
-        while (i2 < osaVarArr.length) {
-            osaVarArr[i2].clearAnimation();
-            osaVarArr[i2].setVisibility(i2 < i ? 0 : 4);
-            i2++;
+        if (ab7.N4(ab7Var.k)) {
+            this.c.setVisibility(0);
+            this.b.setText(bm.h0((int) ab7Var.M0(), false, false));
+            TLRPC.Document F0 = ab7Var.F0();
+            TLRPC.PhotoSize x = wf4.x(F0.thumbs, 50, false, null, false);
+            TLRPC.PhotoSize x2 = wf4.x(F0.thumbs, rv7.q5, false, null, false);
+            photoSize = x != x2 ? x2 : null;
+            if (x == null) {
+                this.a.setImageResource(R.drawable.photo_placeholder_in);
+                return;
+            }
+            BitmapDrawable bitmapDrawable = ab7Var.I1;
+            mf0 mf0Var = this.a;
+            if (bitmapDrawable != null) {
+                mf0Var.o(st5.c(photoSize, F0), "100_100", null, ab7Var.I1, ab7Var);
+                return;
+            } else {
+                mf0Var.l(st5.c(photoSize, F0), "100_100", st5.c(x, F0), "b", a.b.getResources().getDrawable(R.drawable.photo_placeholder_in), null, 0, ab7Var);
+                return;
+            }
         }
-        this.e = i;
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        try {
-            this.n.setColor(vxb.v0(null, vxb.ui, false));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+        TLRPC.MessageMedia messageMedia = ab7Var.k.media;
+        if (!(messageMedia instanceof TLRPC.TL_messageMediaPhoto) || messageMedia.photo == null || ab7Var.p0.isEmpty()) {
+            this.c.setVisibility(4);
+            this.a.setImageResource(R.drawable.photo_placeholder_in);
+            return;
         }
-    }
-
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
+        this.c.setVisibility(4);
+        TLRPC.PhotoSize x3 = wf4.x(ab7Var.p0, 50, false, null, false);
+        TLRPC.PhotoSize x4 = wf4.x(ab7Var.p0, rv7.q5, false, x3, false);
+        if (!ab7Var.z0 && !kt3.q(this.r.s).d(ab7Var)) {
+            BitmapDrawable bitmapDrawable2 = ab7Var.I1;
+            mf0 mf0Var2 = this.a;
+            if (bitmapDrawable2 != null) {
+                mf0Var2.l(null, null, null, null, bitmapDrawable2, null, 0, ab7Var);
+                return;
+            } else {
+                mf0Var2.l(null, null, st5.f(x3, ab7Var.n0), "b", a.b.getResources().getDrawable(R.drawable.photo_placeholder_in), null, 0, ab7Var);
+                return;
+            }
+        }
+        photoSize = x4 != x3 ? x3 : null;
+        BitmapDrawable bitmapDrawable3 = ab7Var.I1;
+        mf0 mf0Var3 = this.a;
+        if (bitmapDrawable3 != null) {
+            ImageReceiver imageReceiver = mf0Var3.getImageReceiver();
+            st5 f = st5.f(x4, ab7Var.n0);
+            long j = 0;
+            BitmapDrawable bitmapDrawable4 = ab7Var.I1;
+            if (x4 != null) {
+                j = x4.size;
+            }
+            imageReceiver.Z(f, "100_100", null, null, bitmapDrawable4, j, null, ab7Var, ab7.V5(ab7Var.k) ? 2 : 1);
+            return;
+        }
+        long j2 = 0;
+        ImageReceiver imageReceiver2 = mf0Var3.getImageReceiver();
+        st5 f2 = st5.f(x4, ab7Var.n0);
+        st5 f3 = st5.f(photoSize, ab7Var.n0);
+        if (x4 != null) {
+            j2 = x4.size;
+        }
+        imageReceiver2.Z(f2, "100_100", f3, "b", null, j2, null, ab7Var, ab7.V5(ab7Var.k) ? 2 : 1);
     }
 }

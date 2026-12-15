@@ -10,18 +10,18 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dk7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wl7 b;
+    public final /* synthetic */ zl7 b;
     public final /* synthetic */ long c;
     public final /* synthetic */ long d;
     public final /* synthetic */ String e;
 
-    public /* synthetic */ dk7(wl7 wl7Var, long j, long j2, String str, byte b) {
+    public /* synthetic */ dk7(zl7 zl7Var, long j, long j2, String str, byte b) {
         this.a = b;
-        this.b = wl7Var;
+        this.b = zl7Var;
         this.c = j;
         this.d = j2;
         this.e = str;
@@ -46,7 +46,7 @@ public final /* synthetic */ class dk7 implements Runnable {
         ?? r5 = 0;
         switch (this.a) {
             case 0:
-                wl7 wl7Var = this.b;
+                zl7 zl7Var = this.b;
                 long j3 = this.c;
                 long j4 = this.d;
                 String str = this.e;
@@ -55,7 +55,7 @@ public final /* synthetic */ class dk7 implements Runnable {
                 sQLiteCursor2 = 0;
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase = wl7Var.b;
+                        SQLiteDatabase sQLiteDatabase = zl7Var.b;
                         Locale locale = Locale.US;
                         sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT mid, data FROM messages_v2 WHERE uid = " + j3 + " ORDER BY date DESC LIMIT 20", new Object[0]);
                         while (sQLiteCursor2.next()) {
@@ -66,18 +66,18 @@ public final /* synthetic */ class dk7 implements Runnable {
                                 if (TLdeserialize != null) {
                                     j2 = j3;
                                     try {
-                                        TLdeserialize.readAttachPath(byteBufferValue, wkc.h(wl7Var.currentAccount).n);
+                                        TLdeserialize.readAttachPath(byteBufferValue, dlc.h(zl7Var.currentAccount).n);
                                     } catch (Exception e) {
                                         e = e;
                                         j = j2;
-                                        zf4.g(e, true);
+                                        bg4.g(e, true);
                                         sQLiteCursor = sQLiteCursor2;
                                         break;
                                     }
                                 } else {
                                     j2 = j3;
                                 }
-                                if (ri3.n(TLdeserialize.from_id) == j4) {
+                                if (si3.n(TLdeserialize.from_id) == j4) {
                                     TLdeserialize.flags2 |= TLObject.FLAG_12;
                                     TLdeserialize.from_rank = str;
                                     arrayList.add(new Pair(Integer.valueOf(intValue), TLdeserialize));
@@ -88,7 +88,7 @@ public final /* synthetic */ class dk7 implements Runnable {
                                 e = e2;
                                 j2 = j3;
                                 j = j2;
-                                zf4.g(e, true);
+                                bg4.g(e, true);
                                 sQLiteCursor = sQLiteCursor2;
                             }
                         }
@@ -98,10 +98,10 @@ public final /* synthetic */ class dk7 implements Runnable {
                         while (i < arrayList.size()) {
                             int intValue2 = ((Integer) ((Pair) arrayList.get(i)).first).intValue();
                             TLRPC.Message message = (TLRPC.Message) ((Pair) arrayList.get(i)).second;
-                            SQLitePreparedStatement executeFast = wl7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+                            SQLitePreparedStatement executeFast = zl7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
                             executeFast.requery();
                             NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                            xa7.u5(message);
+                            ab7.u5(message);
                             message.serializeToStream(nativeByteBuffer);
                             executeFast.bindByteBuffer(1, nativeByteBuffer);
                             executeFast.bindInteger(2, intValue2);
@@ -115,7 +115,7 @@ public final /* synthetic */ class dk7 implements Runnable {
                                 j2 = j;
                             } catch (Exception e3) {
                                 e = e3;
-                                zf4.g(e, true);
+                                bg4.g(e, true);
                                 sQLiteCursor = sQLiteCursor2;
                             }
                         }
@@ -127,7 +127,7 @@ public final /* synthetic */ class dk7 implements Runnable {
                     }
                     sQLiteCursor.dispose();
                     if (arrayList.size() > 0) {
-                        bm.f3(new dk7(wl7Var, j, j4, str, (byte) 1));
+                        bm.f3(new dk7(zl7Var, j, j4, str, (byte) 1));
                         return;
                     }
                     return;
@@ -138,9 +138,9 @@ public final /* synthetic */ class dk7 implements Runnable {
                     throw th;
                 }
             default:
-                wl7 wl7Var2 = this.b;
-                ov7.f(wl7Var2.currentAccount).k(2, 0);
-                ov7.f(wl7Var2.currentAccount).k(ov7.a4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
+                zl7 zl7Var2 = this.b;
+                rv7.f(zl7Var2.currentAccount).k(2, 0);
+                rv7.f(zl7Var2.currentAccount).k(rv7.a4, Long.valueOf(-this.c), Long.valueOf(this.d), this.e);
                 return;
         }
     }

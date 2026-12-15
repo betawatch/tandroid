@@ -1,101 +1,88 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class f0b implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ t28 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class f0b implements kh3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
 
-    public f0b(int i, EditTextBoldCursor editTextBoldCursor, t28 t28Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = t28Var;
-        this.e = iArr;
-        this.f = textView;
+    public f0b(char c) {
+        this.a = c;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
-        }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > ij7.s1(this.b).n4.W2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ij7.s1(this.b).n4.W2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    t28 t28Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    bm.D3(i, t28Var, null);
-                } else if (d > 0.0d && d < ij7.s1(this.b).n4.V2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ij7.s1(this.b).n4.V2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    t28 t28Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    bm.D3(i2, t28Var2, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
+    @Override // kh3
+    public final void a(uub uubVar, uub uubVar2, int i) {
+        kh3 kh3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                kh3Var = (kh3) linkedList.getFirst();
+                break;
+            } else {
+                kh3Var = (kh3) it.next();
+                if (kh3Var.c() <= i) {
+                    break;
                 }
             }
-        } catch (Exception unused2) {
-            d = 0.0d;
         }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        mj0.h();
-        sb.append(mj0.f("USD", 2, (long) (d * ij7.s1(this.b).n4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
+        kh3Var.a(uubVar, uubVar2, i);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // kh3
+    public final char b() {
+        return this.a;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // kh3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // kh3
+    public final int d(jh3 jh3Var, jh3 jh3Var2) {
+        kh3 kh3Var;
+        int i = jh3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                kh3Var = (kh3) linkedList.getFirst();
+                break;
+            }
+            kh3Var = (kh3) it.next();
+            if (kh3Var.c() <= i) {
+                break;
+            }
+        }
+        return kh3Var.d(jh3Var, jh3Var2);
+    }
+
+    @Override // kh3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(kh3 kh3Var) {
+        int c = kh3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((kh3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(kh3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(kh3Var);
+        this.b = c;
     }
 }

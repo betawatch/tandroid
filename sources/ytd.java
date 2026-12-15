@@ -1,21 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class ytd {
-    public static final vb4 a;
-    public static final vb4 b;
-    public static final vb4[] c;
+import java.util.Iterator;
 
-    static {
-        vb4 vb4Var = new vb4("GET_CREDENTIAL", 1L);
-        a = vb4Var;
-        vb4 vb4Var2 = new vb4("CREDENTIAL_REGISTRY", 1L);
-        vb4 vb4Var3 = new vb4("CLEAR_REGISTRY", 2L);
-        vb4 vb4Var4 = new vb4("CLEAR_CREATION_OPTIONS", 1L);
-        vb4 vb4Var5 = new vb4("CLEAR_CREDENTIAL_STATE", 1L);
-        vb4 vb4Var6 = new vb4("CREATE_CREDENTIAL", 3L);
-        b = vb4Var6;
-        c = new vb4[]{vb4Var, vb4Var2, vb4Var3, vb4Var4, vb4Var5, vb4Var6, new vb4("REGISTER_CREATION_OPTIONS", 1L), new vb4("REGISTER_EXPORT", 1L), new vb4("IMPORT_CREDENTIALS", 1L), new vb4("SIGNAL_CREDENTIAL_STATE", 1L), new vb4("CLEAR_EXPORT", 1L), new vb4("IMPORT_CREDENTIALS_FOR_DEVICE_SETUP", 3L), new vb4("EXPORT_CREDENTIALS_TO_DEVICE_SETUP", 3L), new vb4("GET_CREDENTIAL_TRANSFER_CAPABILITIES", 3L)};
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ytd extends pqd {
+    public final transient eud h;
+    public final transient bud n;
+
+    public ytd(eud eudVar, bud budVar) {
+        super((byte) 0);
+        this.h = eudVar;
+        this.n = budVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // rod
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

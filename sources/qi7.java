@@ -1,271 +1,101 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class qi7 {
-    public final long a;
-    public boolean e;
-    public final /* synthetic */ ij7 h;
-    public final ArrayList b = new ArrayList();
-    public boolean c = true;
-    public boolean d = false;
-    public int f = -1;
-    public int g = -1;
+    public static int q = 10;
+    public int a;
+    public String b;
+    public int d;
+    public volatile int e;
+    public int f;
+    public int g;
+    public int m;
+    public boolean n;
+    public final int o;
+    public boolean p;
+    public ArrayList c = new ArrayList();
+    public ArrayList h = new ArrayList();
+    public ArrayList i = new ArrayList();
+    public final LongSparseIntArray j = new LongSparseIntArray();
+    public final ArrayList k = new ArrayList();
+    public final ArrayList l = new ArrayList();
 
-    public qi7(ij7 ij7Var, long j) {
-        this.h = ij7Var;
-        this.a = j;
+    public qi7() {
+        int i = q;
+        q = i + 1;
+        this.o = i;
     }
 
-    public final void a(final int i, final int i2) {
-        if (this.e || i2 <= 0 || i < 0) {
-            return;
+    public final boolean a(k5 k5Var, long j) {
+        TLRPC.Dialog dialog = (TLRPC.Dialog) lj7.s1(k5Var.a).T.f(j);
+        if (dialog == null) {
+            return false;
         }
-        if (i2 == this.g && i == this.f) {
-            return;
-        }
-        final byte b = 1;
-        this.e = true;
-        this.f = i;
-        this.g = i2;
-        long j = this.a;
-        final byte b2 = 0;
-        ij7 ij7Var = this.h;
-        if (j < 0) {
-            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
-            tL_messages_search.add_offset = i;
-            tL_messages_search.limit = i2;
-            tL_messages_search.offset_id = 0;
-            tL_messages_search.q = "";
-            tL_messages_search.peer = ij7Var.j1(j);
-            ij7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) { // from class: pi7
-                public final /* synthetic */ qi7 b;
+        return b(k5Var, j, dialog, false);
+    }
 
-                {
-                    this.b = this;
-                }
-
-                @Override // org.telegram.tgnet.RequestDelegate
-                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                    switch (b) {
-                        case 0:
-                            if (tL_error == null) {
-                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                                qi7 qi7Var = this.b;
-                                qi7Var.h.getMessagesStorage().p1(photos_photos.users, null, true, true);
-                                bm.f3(new ir1(qi7Var, photos_photos, i, i2, (byte) 8));
-                                break;
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
+    
+        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogCommunity ? r3.V0(r13) == 0 && !r13.unread_mark && r13.unread_mentions_count == 0 : !r3.s2(r13)) == false) goto L33;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(k5 k5Var, long j, TLRPC.Dialog dialog, boolean z) {
+        TLRPC.Chat M0;
+        int i = k5Var.a;
+        if (!lj7.s1(i).D2(j) && !this.i.contains(Long.valueOf(j))) {
+            if (!this.h.contains(Long.valueOf(j))) {
+                if (dialog.folder_id == 0 || (this.g & 128) == 0) {
+                    lj7 s1 = lj7.s1(i);
+                    by2 r = by2.r(i);
+                    if ((this.g & 32) == 0 || !s1.p2(dialog.id, 0L, null) || dialog.unread_mentions_count != 0) {
+                        if (!z && (this.g & 64) != 0) {
+                        }
+                        if (j > 0) {
+                            TLRPC.User X1 = s1.X1(Long.valueOf(j));
+                            if (X1 != null) {
+                                if (!X1.bot) {
+                                }
                             }
-                            break;
-                        default:
-                            if (tL_error == null) {
-                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                                qi7 qi7Var2 = this.b;
-                                qi7Var2.h.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
-                                bm.f3(new ir1(qi7Var2, messages_messages, i, i2, (byte) 9));
-                                break;
+                        } else if (j < 0 && (M0 = s1.M0(Long.valueOf(-j))) != null) {
+                            if (bf2.Y(M0)) {
+                                int i2 = this.g;
+                                int i3 = lj7.x5;
+                                if ((i2 & i3) == i3) {
+                                }
+                            } else if (bf2.X(i, M0) || (!bf2.T(M0) || M0.megagroup ? (this.g & 4) == 0 : (this.g & 8) == 0)) {
                             }
-                            break;
-                    }
-                }
-            });
-            return;
-        }
-        TLRPC.User X1 = ij7Var.X1(Long.valueOf(j));
-        if (X1 == null) {
-            this.e = false;
-            return;
-        }
-        TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
-        tL_photos_getUserPhotos.offset = i;
-        tL_photos_getUserPhotos.limit = i2;
-        tL_photos_getUserPhotos.max_id = 0L;
-        tL_photos_getUserPhotos.user_id = ij7Var.q1(X1);
-        ij7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: pi7
-            public final /* synthetic */ qi7 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                switch (b2) {
-                    case 0:
-                        if (tL_error == null) {
-                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
-                            qi7 qi7Var = this.b;
-                            qi7Var.h.getMessagesStorage().p1(photos_photos.users, null, true, true);
-                            bm.f3(new ir1(qi7Var, photos_photos, i, i2, (byte) 8));
-                            break;
-                        }
-                        break;
-                    default:
-                        if (tL_error == null) {
-                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                            qi7 qi7Var2 = this.b;
-                            qi7Var2.h.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
-                            bm.f3(new ir1(qi7Var2, messages_messages, i, i2, (byte) 9));
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-    }
-
-    public final void b(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        int i2 = 0;
-        if (arrayList.isEmpty()) {
-            a(0, 80);
-            return;
-        }
-        if (i < 0) {
-            i += arrayList.size();
-        }
-        if (i >= arrayList.size()) {
-            i -= arrayList.size();
-        }
-        if (i < 0 || i >= arrayList.size()) {
-            return;
-        }
-        for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            if (arrayList.get(i3) == null) {
-                if (z) {
-                    while (arrayList.get(i) != null) {
-                        i++;
-                        if (i >= arrayList.size()) {
-                            i = 0;
                         }
                     }
-                    while (i2 <= 80) {
-                        int i4 = i + i2;
-                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
-                            break;
-                        } else {
-                            i2++;
-                        }
-                    }
-                    if (i2 > 0) {
-                        a(i, i2);
-                        return;
-                    }
-                    return;
                 }
-                while (arrayList.get(i) != null) {
-                    i--;
-                    if (i < 0) {
-                        i = arrayList.size() - 1;
-                    }
-                }
-                while (i2 <= 80) {
-                    int i5 = i - i2;
-                    if (i5 < 0 || arrayList.get(i5) != null) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (i2 > 0) {
-                    a(i - i2, i2);
-                    return;
-                }
-                return;
             }
+            return true;
         }
+        return false;
     }
 
-    public final void c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.b;
-            if (i < arrayList.size()) {
-                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
-                g();
-                this.h.getNotificationCenter().k(ov7.h3, this);
-            }
-        }
+    public final boolean c() {
+        int i = this.g;
+        int i2 = lj7.w5;
+        return (i & 512) > 0;
     }
 
-    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
-        boolean z = this.d;
-        this.e = false;
-        this.d = true;
-        this.c = false;
-        int max = Math.max(photos_photos.count, photos_photos.photos.size());
-        photos_photos.count = max;
-        ArrayList arrayList = this.b;
-        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
-        if (!z2) {
-            int i3 = 0;
-            while (true) {
-                if (i3 >= photos_photos.photos.size()) {
-                    break;
-                }
-                int i4 = i + i3;
-                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
-                    z2 = true;
-                    break;
-                }
-                i3++;
-            }
-        }
-        if (z2) {
-            arrayList.clear();
-            for (int i5 = 0; i5 < photos_photos.count; i5++) {
-                int i6 = i5 - i;
-                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
-            }
-        } else {
-            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
-                arrayList.set(i + i7, photos_photos.photos.get(i7));
-            }
-        }
-        g();
-        this.h.getNotificationCenter().k(ov7.h3, this);
-        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
-            return;
-        }
-        a(arrayList.size() - 80, 80);
+    public final boolean d() {
+        return this.a == 0;
     }
 
-    public final void e(long j) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
-            if (photo != null && photo.id == j) {
-                arrayList.remove(i);
-                i--;
-                z = true;
-            }
-            i++;
+    public final boolean e() {
+        if (!c()) {
+            return false;
         }
-        if (z) {
-            g();
-            this.h.getNotificationCenter().k(ov7.h3, this);
-        }
-    }
-
-    public final void f() {
-        this.b.clear();
-        this.f = -1;
-        this.g = -1;
-        this.c = true;
-        g();
-    }
-
-    public final void g() {
-        this.h.getMessagesStorage().a.b(new oi7(this, (byte) 1));
+        int i = this.g;
+        int i2 = lj7.w5;
+        return (i & 1024) > 0;
     }
 }

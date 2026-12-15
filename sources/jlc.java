@@ -1,78 +1,50 @@
 // default package
 
-import android.graphics.Typeface;
+import android.content.Context;
 import android.text.TextUtils;
-import android.util.LruCache;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class jlc {
-    public final int a;
-    public final LruCache b = new LruCache(100);
-    public final HashMap c = new HashMap();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class jlc extends fic {
+    public static final /* synthetic */ int b = 0;
 
-    public jlc(int i) {
-        this.a = i;
+    static {
+        fic.h(new jlc());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final g3c a(String str, String str2, qmc qmcVar) {
-        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername;
-        if (TextUtils.isEmpty(str2)) {
-            LruCache lruCache = this.b;
-            ilc ilcVar = (ilc) lruCache.get(str);
-            if (ilcVar != null) {
-                long j = ilcVar.a;
-                if (System.currentTimeMillis() - ilcVar.b < 3600000) {
-                    qmcVar.a(Long.valueOf(j));
-                    zf4.b("resolve username from cache " + str + " " + j);
-                    return null;
-                }
-                lruCache.remove(str);
-            }
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        klc klcVar = (klc) view;
+        int i = gicVar.k;
+        CharSequence charSequence = gicVar.m;
+        CharSequence charSequence2 = gicVar.n;
+        boolean z2 = gicVar.r;
+        boolean z3 = gicVar.s;
+        int i2 = gicVar.A;
+        TextView textView = klcVar.e;
+        klcVar.h = z2;
+        klcVar.n = z3;
+        klcVar.b.setImageResource(i);
+        ImageView imageView = klcVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
         }
-        HashMap hashMap = this.c;
-        ArrayList arrayList = (ArrayList) hashMap.get(str);
-        if (arrayList != null) {
-            arrayList.add(qmcVar);
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList();
-        arrayList2.add(qmcVar);
-        hashMap.put(str, arrayList2);
-        Typeface typeface = bm.a;
-        try {
-            Double.parseDouble(str);
-            TLRPC.TL_contacts_resolvePhone tL_contacts_resolvePhone = new TLRPC.TL_contacts_resolvePhone();
-            tL_contacts_resolvePhone.phone = str;
-            tL_contacts_resolveUsername = tL_contacts_resolvePhone;
-        } catch (NumberFormatException unused) {
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername2 = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername2.username = str;
-            if (!TextUtils.isEmpty(str2)) {
-                tL_contacts_resolveUsername2.flags |= 1;
-                tL_contacts_resolveUsername2.referer = str2;
-            }
-            tL_contacts_resolveUsername = tL_contacts_resolveUsername2;
-        }
-        return new g3c((Object) this, (Object) str, ConnectionsManager.getInstance(this.a).sendRequest(tL_contacts_resolveUsername, new q2b(this, str, (byte) 20)), (byte) 2);
+        klcVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = bm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        klcVar.c.setPadding(0, M, 0, M);
+        klcVar.updateColors();
     }
 
-    public final void b(TLRPC.User user, TLRPC.User user2) {
-        String str;
-        if (user == null || user2 == null || (str = user.username) == null || TextUtils.equals(str, user2.username)) {
-            return;
-        }
-        String str2 = user.username;
-        LruCache lruCache = this.b;
-        lruCache.remove(str2);
-        String str3 = user2.username;
-        if (str3 != null) {
-            lruCache.put(str3, new ilc(user2.id));
-        }
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new klc(context, yxbVar);
     }
 }

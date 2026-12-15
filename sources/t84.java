@@ -1,34 +1,26 @@
 // default package
 
-import java.io.InputStream;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class t84 extends p84 {
-    public t84(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        } else {
-            ei6.j("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+public final class t84 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public t84(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public t84(byte[] bArr) {
-        super(bArr);
-        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+    /* JADX WARN: Multi-variable type inference failed */
+    public t84(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

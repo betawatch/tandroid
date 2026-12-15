@@ -2,862 +2,476 @@
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
 import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.Typeface;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
-import android.location.LocationManager;
-import android.media.MediaCodec;
-import android.media.MediaFormat;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
 import android.text.TextUtils;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
-import j$.util.DesugarCollections;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.Serializable;
-import java.lang.reflect.Array;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.ByteBuffer;
-import java.util.ArrayDeque;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import android.widget.FrameLayout;
+import j$.util.Collection;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
-import org.xmlpull.v1.XmlPullParserException;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public class ym9 implements jy9, w59, v59, ghb, cob, OnCompleteListener, oi9 {
-    public static ym9 e;
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ym9 extends e implements nv7 {
+    public static boolean s;
+    public static HashSet w;
+    public a66 a;
+    public dg9 b;
+    public a66 c;
+    public b64 d;
+    public int e;
+    public ArrayList f;
+    public ArrayList h;
+    public HashSet n;
+    public HashSet r;
 
-    public ym9(ArrayList arrayList) {
-        this.a = (byte) 20;
-        this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
-        this.c = new long[arrayList.size() << 1];
-        for (int i = 0; i < arrayList.size(); i++) {
-            fad fadVar = (fad) arrayList.get(i);
-            int i2 = i << 1;
-            long[] jArr = (long[]) this.c;
-            jArr[i2] = fadVar.b;
-            jArr[i2 + 1] = fadVar.c;
-        }
-        long[] jArr2 = (long[]) this.c;
-        long[] copyOf = Arrays.copyOf(jArr2, jArr2.length);
-        this.d = copyOf;
-        Arrays.sort(copyOf);
+    public ym9() {
+        super(null);
+        this.e = -1;
     }
 
-    public static ym9 e(View view) {
-        return new ym9(view);
-    }
-
-    public static Object i(Task task) {
-        try {
-            return Tasks.await(task, 30L, TimeUnit.SECONDS);
-        } catch (InterruptedException e2) {
-            e = e2;
-            throw new IOException("SERVICE_NOT_AVAILABLE", e);
-        } catch (ExecutionException e3) {
-            Throwable cause = e3.getCause();
-            if (cause instanceof IOException) {
-                throw ((IOException) cause);
-            }
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            throw new IOException(e3);
-        } catch (TimeoutException e4) {
-            e = e4;
-            throw new IOException("SERVICE_NOT_AVAILABLE", e);
-        }
-    }
-
-    public static Object[] k(Object[] objArr, int[] iArr) {
-        int length = objArr.length;
-        Class<?> componentType = objArr.getClass().getComponentType();
-        hsb hsbVar = vsb.U;
-        int i = -1;
-        for (int i2 : iArr) {
-            i = Math.max(i, i2);
-        }
-        Object[] objArr2 = (Object[]) Array.newInstance(componentType, i + 1);
-        for (int i3 = 0; i3 < length; i3++) {
-            objArr2[iArr[i3]] = objArr[i3];
-        }
-        return objArr2;
-    }
-
-    public static ym9 l(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        ym9 ym9Var = new ym9(sharedPreferences, scheduledThreadPoolExecutor);
-        synchronized (((ArrayDeque) ym9Var.c)) {
-            ((ArrayDeque) ym9Var.c).clear();
-            String string = ((SharedPreferences) ym9Var.b).getString("topic_operation_queue", "");
-            if (TextUtils.isEmpty(string) || !string.contains(",")) {
-                return ym9Var;
-            }
-            String[] split = string.split(",", -1);
-            if (split.length == 0) {
-                Log.e("FirebaseMessaging", "Corrupted queue. Please check the queue contents and item separator provided");
-            }
-            for (String str : split) {
-                if (!TextUtils.isEmpty(str)) {
-                    ((ArrayDeque) ym9Var.c).add(str);
+    public static void a0(boolean z) {
+        final byte b = 0;
+        boolean z2 = lj7.e1().getBoolean("translate_button_restricted_languages_changed", false);
+        final byte b2 = 2;
+        if (lj7.e1().getInt("translate_button_restricted_languages_version", 0) != 2 || (z && !z2)) {
+            jn0 jn0Var = new jn0((byte) 23);
+            final HashSet hashSet = new HashSet();
+            final byte b3 = 1;
+            Utilities.u(0, new xmc() { // from class: xm9
+                @Override // xmc
+                public final void a(Object obj) {
+                    byte b4 = b;
+                    HashSet hashSet2 = hashSet;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            try {
+                                String str = hi6.D0().B.f;
+                                if (xdc.F0(str, null, null, false) != null) {
+                                    hashSet2.add(str);
+                                }
+                            } catch (Exception e) {
+                                bg4.g(e, true);
+                            }
+                            runnable.run();
+                            break;
+                        case 1:
+                            try {
+                                String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                                if (xdc.F0(language, null, null, false) != null) {
+                                    hashSet2.add(language);
+                                }
+                            } catch (Exception e2) {
+                                bg4.g(e2, true);
+                            }
+                            runnable.run();
+                            break;
+                        default:
+                            try {
+                                InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                                Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+                                while (it.hasNext()) {
+                                    for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                                        if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                            String locale = inputMethodSubtype.getLocale();
+                                            if (locale != null && locale.contains("_")) {
+                                                locale = locale.split("_")[0];
+                                            }
+                                            if (xdc.F0(locale, null, null, false) != null) {
+                                                hashSet2.add(locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e3) {
+                                bg4.g(e3, true);
+                            }
+                            runnable.run();
+                            break;
+                    }
                 }
+            }, new xmc() { // from class: xm9
+                @Override // xmc
+                public final void a(Object obj) {
+                    byte b4 = b3;
+                    HashSet hashSet2 = hashSet;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            try {
+                                String str = hi6.D0().B.f;
+                                if (xdc.F0(str, null, null, false) != null) {
+                                    hashSet2.add(str);
+                                }
+                            } catch (Exception e) {
+                                bg4.g(e, true);
+                            }
+                            runnable.run();
+                            break;
+                        case 1:
+                            try {
+                                String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                                if (xdc.F0(language, null, null, false) != null) {
+                                    hashSet2.add(language);
+                                }
+                            } catch (Exception e2) {
+                                bg4.g(e2, true);
+                            }
+                            runnable.run();
+                            break;
+                        default:
+                            try {
+                                InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                                Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+                                while (it.hasNext()) {
+                                    for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                                        if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                            String locale = inputMethodSubtype.getLocale();
+                                            if (locale != null && locale.contains("_")) {
+                                                locale = locale.split("_")[0];
+                                            }
+                                            if (xdc.F0(locale, null, null, false) != null) {
+                                                hashSet2.add(locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e3) {
+                                bg4.g(e3, true);
+                            }
+                            runnable.run();
+                            break;
+                    }
+                }
+            }, new xmc() { // from class: xm9
+                @Override // xmc
+                public final void a(Object obj) {
+                    byte b4 = b2;
+                    HashSet hashSet2 = hashSet;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            try {
+                                String str = hi6.D0().B.f;
+                                if (xdc.F0(str, null, null, false) != null) {
+                                    hashSet2.add(str);
+                                }
+                            } catch (Exception e) {
+                                bg4.g(e, true);
+                            }
+                            runnable.run();
+                            break;
+                        case 1:
+                            try {
+                                String language = Resources.getSystem().getConfiguration().locale.getLanguage();
+                                if (xdc.F0(language, null, null, false) != null) {
+                                    hashSet2.add(language);
+                                }
+                            } catch (Exception e2) {
+                                bg4.g(e2, true);
+                            }
+                            runnable.run();
+                            break;
+                        default:
+                            try {
+                                InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+                                Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+                                while (it.hasNext()) {
+                                    for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                                        if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                                            String locale = inputMethodSubtype.getLocale();
+                                            if (locale != null && locale.contains("_")) {
+                                                locale = locale.split("_")[0];
+                                            }
+                                            if (xdc.F0(locale, null, null, false) != null) {
+                                                hashSet2.add(locale);
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e3) {
+                                bg4.g(e3, true);
+                            }
+                            runnable.run();
+                            break;
+                    }
+                }
+            }, new l85(jn0Var, hashSet, (byte) 29));
+        }
+    }
+
+    public static void b0() {
+        s = false;
+        lj7.e1().edit().remove("translate_button_restricted_languages_changed").remove("translate_button_restricted_languages_version").remove("translate_button_restricted_languages").apply();
+        a0(false);
+    }
+
+    public static HashSet d0() {
+        if (!s) {
+            Set<String> stringSet = lj7.e1().getStringSet("translate_button_restricted_languages", null);
+            w = stringSet != null ? new HashSet(stringSet) : null;
+            s = true;
+        }
+        HashSet hashSet = w;
+        if (hashSet != null) {
+            return hashSet;
+        }
+        String[] strArr = {hi6.D0().B.f};
+        HashSet hashSet2 = new HashSet(e4f.a(1));
+        Collections.addAll(hashSet2, strArr);
+        w = hashSet2;
+        return hashSet2;
+    }
+
+    public static void g0(HashSet hashSet, Boolean bool) {
+        w = hashSet;
+        s = true;
+        SharedPreferences.Editor edit = lj7.e1().edit();
+        if (hashSet == null) {
+            edit.remove("translate_button_restricted_languages");
+        } else {
+            edit.putStringSet("translate_button_restricted_languages", hashSet);
+        }
+        if (bool == null) {
+            edit.remove("translate_button_restricted_languages_changed");
+        } else if (bool.booleanValue()) {
+            edit.putBoolean("translate_button_restricted_languages_changed", true);
+        }
+        edit.apply();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(cyb.u6));
+        hashSet.add(Integer.valueOf(cyb.A6));
+        hashSet.add(Integer.valueOf(cyb.X6));
+        hashSet.add(Integer.valueOf(cyb.c6));
+        hashSet.add(Integer.valueOf(cyb.n8));
+        hashSet.add(Integer.valueOf(cyb.u8));
+        hashSet.add(Integer.valueOf(cyb.p8));
+        hashSet.add(Integer.valueOf(cyb.m8));
+        hashSet.add(Integer.valueOf(cyb.X5));
+    }
+
+    public final void c0() {
+        this.h = hfc.n();
+        String str = hi6.D0().B.f;
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(this.n);
+        zec zecVar = null;
+        int i = 0;
+        while (i < this.h.size()) {
+            zec zecVar2 = (zec) this.h.get(i);
+            if (TextUtils.equals(zecVar2.a, str)) {
+                arrayList2.remove(zecVar2.a);
+                this.h.remove(i);
+                i--;
+                zecVar = zecVar2;
+            } else if (this.n.contains(zecVar2.a)) {
+                arrayList.add(zecVar2);
+                arrayList2.remove(zecVar2.a);
+                this.h.remove(i);
+                i--;
             }
-            return ym9Var;
+            i++;
+        }
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            zec zecVar3 = new zec();
+            String str2 = (String) arrayList2.get(i2);
+            zecVar3.a = str2;
+            String upperCase = str2.toUpperCase();
+            zecVar3.b = upperCase;
+            zecVar3.c = upperCase;
+            zecVar3.d = zecVar3.a.toLowerCase();
+            arrayList.add(zecVar3);
+        }
+        this.e = 0;
+        this.h.addAll(0, arrayList);
+        int size = arrayList.size() + this.e;
+        this.e = size;
+        if (zecVar != null) {
+            this.h.add(0, zecVar);
+            size = this.e + 1;
+            this.e = size;
+        }
+        if (size <= 0) {
+            this.e = -1;
         }
     }
 
-    public static boolean u() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            return true;
-        }
-        return Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(hi6.M0(2131751317, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ow8(this, (byte) 9));
+        iva a = this.simpleActionBar.D().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new y20(this, (byte) 21);
+        a.setSearchFieldHint(hi6.M0(2131745476, null));
+        this.a = new a66(this, context, false, (byte) 1);
+        this.c = new a66(this, context, 1 == true ? 1 : 0, 1 == true ? 1 : 0);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        b64 b64Var = new b64(context, null);
+        this.d = b64Var;
+        b64Var.setText(hi6.M0(2131747813, null));
+        this.d.c();
+        this.d.setShowAtCenter(true);
+        dg9 dg9Var = new dg9(context, null);
+        this.b = dg9Var;
+        dg9Var.y1();
+        this.b.setEmptyView(this.d);
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new nb6(1, false));
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setAdapter(this.a);
+        frameLayout.addView(this.b, h3f.c(-1.0f, -1));
+        frameLayout.addView(this.d, h3f.c(-1.0f, -1));
+        this.b.setOnItemClickListener(new gc9(this, (byte) 3));
+        this.b.setOnScrollListener(new zo7(this, (byte) 16));
+        return this.fragmentView;
     }
 
-    public static ym9 v(Context context, AttributeSet attributeSet, int[] iArr, int i) {
-        return new ym9(context, context.obtainStyledAttributes(attributeSet, iArr, i, 0));
-    }
-
-    public final boolean A(Object obj) {
-        boolean remove;
-        synchronized (((ArrayDeque) this.c)) {
-            remove = ((ArrayDeque) this.c).remove(obj);
-            if (remove) {
-                ((ScheduledThreadPoolExecutor) this.d).execute(new wea(this, (byte) 14));
-            }
-        }
-        return remove;
-    }
-
-    public final void B(Object obj, String str) {
-        ym9 ym9Var = new ym9((byte) 27);
-        ((ym9) this.d).d = ym9Var;
-        this.d = ym9Var;
-        ym9Var.c = obj;
-        ym9Var.b = str;
-    }
-
-    @Override // ghb
-    public final void a(ArrayList arrayList) {
-        npc npcVar = (npc) this.d;
-        if (npcVar.b == ((lhb) this.c)) {
-            npcVar.g = arrayList;
-        }
-    }
-
-    @Override // oi9
-    public final void accept(Object obj, Object obj2) {
-        iud iudVar = (iud) this.c;
-        String str = (String) this.b;
-        s86 s86Var = (s86) this.d;
-        rwf rwfVar = (rwf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        z6f.j("Not connected to device", iudVar.G == 2);
-        hmd hmdVar = (hmd) rwfVar.k();
-        Parcel R = hmdVar.R();
-        R.writeString(str);
-        qvd.c(R, s86Var);
-        hmdVar.W(R, 13);
-        synchronized (iudVar.s) {
-            if (iudVar.p != null) {
-                iudVar.i(2477);
-            }
-            iudVar.p = taskCompletionSource;
-        }
-    }
-
-    @Override // cob
-    public final int b(long j) {
-        long[] jArr = (long[]) this.d;
-        int b = gmc.b(jArr, j, false);
-        if (b < jArr.length) {
-            return b;
-        }
-        return -1;
-    }
-
-    @Override // ghb
-    public final void c(long j, long j2, boolean z) {
-        ((ud1) this.b).i(j, j2, z);
-    }
-
-    @Override // cob
-    public final long d(int i) {
-        long[] jArr = (long[]) this.d;
-        a7f.f(i >= 0);
-        a7f.f(i < jArr.length);
-        return jArr[i];
-    }
-
-    @Override // ghb
-    public final void f() {
-        npc npcVar = (npc) this.d;
-        if (npcVar.b != ((lhb) this.c)) {
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != rv7.D4 || this.a == null) {
             return;
         }
-        npcVar.c();
-        npcVar.a.a();
+        c0();
+        this.a.f();
     }
 
-    @Override // cob
-    public final List g(long j) {
-        List list = (List) this.b;
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        for (int i = 0; i < list.size(); i++) {
-            long[] jArr = (long[]) this.c;
-            int i2 = i << 1;
-            if (jArr[i2] <= j && j < jArr[i2 + 1]) {
-                fad fadVar = (fad) list.get(i);
-                h73 h73Var = fadVar.a;
-                if (h73Var.e == -3.4028235E38f) {
-                    arrayList2.add(fadVar);
-                } else {
-                    arrayList.add(h73Var);
+    public final void e0(int i, View view) {
+        zec zecVar;
+        ArrayList arrayList;
+        if (getParentActivity() == null || this.parentLayout == null || !(view instanceof bvb)) {
+            return;
+        }
+        int i2 = 0;
+        boolean z = this.b.getAdapter() == this.c;
+        if (!z || (arrayList = this.f) == null) {
+            int i3 = this.e;
+            if (i3 >= 0 && i > i3) {
+                i--;
+            }
+            zecVar = (i < 0 || i >= this.h.size()) ? null : (zec) this.h.get(i);
+        } else {
+            zecVar = (zec) arrayList.get(i);
+        }
+        if (zecVar == null || zecVar.a == null) {
+            return;
+        }
+        ei6 ei6Var = hi6.D0().B;
+        String str = zecVar.a;
+        boolean contains = this.r.contains(str);
+        HashSet hashSet = this.r;
+        if (contains) {
+            Collection.-EL.removeIf(hashSet, new y56(str, (byte) 2));
+        } else {
+            hashSet.add(str);
+        }
+        if (this.r.size() == 1 && this.r.contains(ei6Var.f)) {
+            g0(null, null);
+        } else {
+            g0(this.r, Boolean.TRUE);
+        }
+        if (z) {
+            int i4 = 0;
+            while (i2 < this.f.size()) {
+                if (TextUtils.equals(str, ((zec) this.f.get(i2)).a)) {
+                    f0(i4);
                 }
+                i2++;
+                i4++;
+            }
+        } else {
+            int i5 = 0;
+            while (i2 < this.h.size()) {
+                if (i5 == this.e) {
+                    i5++;
+                }
+                if (TextUtils.equals(str, ((zec) this.h.get(i2)).a)) {
+                    f0(i5);
+                }
+                i2++;
+                i5++;
             }
         }
-        Collections.sort(arrayList2, new kna((byte) 20));
-        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-            h73 h73Var2 = ((fad) arrayList2.get(i3)).a;
-            arrayList.add(new h73(h73Var2.a, h73Var2.b, h73Var2.c, h73Var2.d, (-1) - i3, 1, h73Var2.g, h73Var2.h, h73Var2.i, h73Var2.n, h73Var2.o, h73Var2.j, h73Var2.k, h73Var2.l, h73Var2.m, h73Var2.p, h73Var2.q, h73Var2.r));
+        lj7.s1(this.currentAccount).l4.g();
+    }
+
+    public final void f0(int i) {
+        int b;
+        ig9 adapter = this.b.getAdapter();
+        for (int i2 = 0; i2 < this.b.getChildCount(); i2++) {
+            eh9 V = this.b.V(this.b.getChildAt(i2));
+            if (V != null && (b = V.b()) != -1 && b == i) {
+                adapter.t(V, i);
+                return;
+            }
         }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final dg9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new gzb(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.W6));
+        arrayList.add(new gzb(this.b, 0, new Class[]{p56.class}, new String[]{"checkImage"}, (Drawable[]) null, (fzb) null, cyb.vi));
         return arrayList;
     }
 
-    @Override // w59
-    public final Object get() {
-        switch (this.a) {
-            case 5:
-                return new jp3(((pd3) this.b).b, ((w59) this.c).get(), ((ohf) this.d).get(), (byte) 13);
-            case 6:
-                return new ala((d03) ((vw5) this.b).a, (s1c) ((v59) this.c).get(), (ja3) ((v59) this.d).get());
-            default:
-                return new ifc(new kle(), new ohf((byte) 28), (nf3) ((mo2) this.b).get(), (kb0) ((q7c) this.c).get(), (f9d) ((wha) this.d).get());
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.n = d0();
+        this.r = d0();
+        c0();
+        hi6.D0().V0(this.currentAccount, true);
+        rv7.e().b(this, rv7.D4);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        rv7.e().n(this, rv7.D4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        a66 a66Var = this.a;
+        if (a66Var != null) {
+            a66Var.f();
         }
     }
 
-    @Override // cob
-    public final int h() {
-        return ((long[]) this.d).length;
-    }
-
-    public final String j(int i, long j, long j2, String str) {
-        ArrayList arrayList = (ArrayList) this.d;
-        ArrayList arrayList2 = (ArrayList) this.c;
-        StringBuilder sb = new StringBuilder();
-        int i2 = 0;
-        while (true) {
-            int size = arrayList2.size();
-            ArrayList arrayList3 = (ArrayList) this.b;
-            if (i2 >= size) {
-                sb.append((String) arrayList3.get(arrayList2.size()));
-                return sb.toString();
-            }
-            sb.append((String) arrayList3.get(i2));
-            if (((Integer) arrayList2.get(i2)).intValue() == 1) {
-                sb.append(str);
-            } else if (((Integer) arrayList2.get(i2)).intValue() == 2) {
-                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Long.valueOf(j)));
-            } else if (((Integer) arrayList2.get(i2)).intValue() == 3) {
-                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Integer.valueOf(i)));
-            } else if (((Integer) arrayList2.get(i2)).intValue() == 4) {
-                sb.append(String.format(Locale.US, (String) arrayList.get(i2), Long.valueOf(j2)));
-            }
-            i2++;
-        }
-    }
-
-    public final ColorStateList m(int i) {
-        int resourceId;
-        ColorStateList e2;
-        TypedArray typedArray = (TypedArray) this.c;
-        return (!typedArray.hasValue(i) || (resourceId = typedArray.getResourceId(i, 0)) == 0 || (e2 = td.e((Context) this.b, resourceId)) == null) ? typedArray.getColorStateList(i) : e2;
-    }
-
-    @Override // jy9
-    public final void n(ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(bufferInfo.size);
-        byteBuffer.position(bufferInfo.offset);
-        byteBuffer.limit(bufferInfo.offset + bufferInfo.size);
-        allocateDirect.put(byteBuffer).flip();
-        MediaCodec.BufferInfo bufferInfo2 = new MediaCodec.BufferInfo();
-        bufferInfo2.set(0, bufferInfo.size, bufferInfo.presentationTimeUs, bufferInfo.flags);
-        ((ArrayList) this.b).add(allocateDirect);
-        ((ArrayList) this.c).add(bufferInfo2);
-    }
-
-    public final Drawable o(int i) {
-        int resourceId;
-        TypedArray typedArray = (TypedArray) this.c;
-        return (!typedArray.hasValue(i) || (resourceId = typedArray.getResourceId(i, 0)) == 0) ? typedArray.getDrawable(i) : u1e.a((Context) this.b, resourceId);
-    }
-
-    @Override // com.google.android.gms.tasks.OnCompleteListener
-    public final /* synthetic */ void onComplete(Task task) {
-        py9 py9Var = (py9) this.c;
-        String str = (String) this.b;
-        ScheduledFuture scheduledFuture = (ScheduledFuture) this.d;
-        iva ivaVar = py9Var.a;
-        synchronized (ivaVar) {
-            ivaVar.remove(str);
-        }
-        scheduledFuture.cancel(false);
-    }
-
-    public final Drawable p(int i) {
-        int resourceId;
-        Drawable f;
-        if (!((TypedArray) this.c).hasValue(i) || (resourceId = ((TypedArray) this.c).getResourceId(i, 0)) == 0) {
-            return null;
-        }
-        fq a = fq.a();
-        Context context = (Context) this.b;
-        synchronized (a) {
-            f = a.a.f(resourceId, context, true);
-        }
-        return f;
-    }
-
-    @Override // jy9
-    public final void q(MediaFormat mediaFormat) {
-        this.d = mediaFormat;
-    }
-
-    public final Typeface r(int i, int i2, ir irVar) {
-        ir irVar2;
-        XmlPullParserException xmlPullParserException;
-        IOException iOException;
-        int resourceId = ((TypedArray) this.c).getResourceId(i, 0);
-        if (resourceId != 0) {
-            TypedValue typedValue = (TypedValue) this.d;
-            if (typedValue == null) {
-                typedValue = new TypedValue();
-                this.d = typedValue;
-            }
-            Context context = (Context) this.b;
-            ThreadLocal threadLocal = pm9.a;
-            if (!context.isRestricted()) {
-                Resources resources = context.getResources();
-                resources.getValue(resourceId, typedValue, true);
-                CharSequence charSequence = typedValue.string;
-                if (charSequence == null) {
-                    throw new Resources.NotFoundException("Resource \"" + resources.getResourceName(resourceId) + "\" (" + Integer.toHexString(resourceId) + ") is not a Font: " + typedValue);
-                }
-                String charSequence2 = charSequence.toString();
-                if (!charSequence2.startsWith("res/")) {
-                    irVar.e();
-                    return null;
-                }
-                int i3 = typedValue.assetCookie;
-                bp6 bp6Var = phc.b;
-                Typeface typeface = (Typeface) bp6Var.a(phc.b(resources, resourceId, charSequence2, i3, i2));
-                byte b = 10;
-                if (typeface != null) {
-                    new Handler(Looper.getMainLooper()).post(new ak9(irVar, typeface, b));
-                    return typeface;
-                }
-                try {
-                    if (!charSequence2.toLowerCase().endsWith(".xml")) {
-                        irVar2 = irVar;
-                        try {
-                            int i4 = typedValue.assetCookie;
-                            Typeface d = phc.a.d(context, resources, resourceId, charSequence2, i2);
-                            if (d != null) {
-                                bp6Var.b(phc.b(resources, resourceId, charSequence2, i4, i2), d);
-                                new Handler(Looper.getMainLooper()).post(new ak9(irVar2, d, b));
-                            } else {
-                                irVar2.e();
-                            }
-                            return d;
-                        } catch (IOException e2) {
-                            e = e2;
-                            iOException = e;
-                            Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
-                            irVar2.e();
-                            return null;
-                        } catch (XmlPullParserException e3) {
-                            e = e3;
-                            xmlPullParserException = e;
-                            Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
-                            irVar2.e();
-                            return null;
-                        }
-                    }
-                    wr4 a = vxe.a(resources.getXml(resourceId), resources);
-                    if (a != null) {
-                        try {
-                            return phc.a(context, a, resources, resourceId, charSequence2, typedValue.assetCookie, i2, irVar);
-                        } catch (IOException e4) {
-                            e = e4;
-                            irVar2 = irVar;
-                            iOException = e;
-                            Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
-                            irVar2.e();
-                            return null;
-                        } catch (XmlPullParserException e5) {
-                            e = e5;
-                            irVar2 = irVar;
-                            xmlPullParserException = e;
-                            Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
-                            irVar2.e();
-                            return null;
-                        }
-                    }
-                    try {
-                        Log.e("ResourcesCompat", "Failed to find font-family tag");
-                        irVar.e();
-                        return null;
-                    } catch (IOException e6) {
-                        iOException = e6;
-                        irVar2 = irVar;
-                        Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
-                        irVar2.e();
-                        return null;
-                    } catch (XmlPullParserException e7) {
-                        xmlPullParserException = e7;
-                        irVar2 = irVar;
-                        Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
-                        irVar2.e();
-                        return null;
-                    }
-                } catch (IOException e8) {
-                    e = e8;
-                    irVar2 = irVar;
-                } catch (XmlPullParserException e9) {
-                    e = e9;
-                    irVar2 = irVar;
-                }
-            }
-        }
-        return null;
-    }
-
-    public final void s(s65 s65Var) {
-        try {
-            qbf qbfVar = (qbf) this.c;
-            bkd bkdVar = new bkd(s65Var);
-            Parcel R = qbfVar.R();
-            zvd.c(R, bkdVar);
-            qbfVar.V(R, 9);
-        } catch (RemoteException e2) {
-            oad.g(e2);
-        }
-    }
-
-    public final orc t(uk2 uk2Var, String str) {
-        boolean isInstance;
-        orc f;
-        rrc rrcVar = (rrc) this.c;
-        src srcVar = (src) this.b;
-        srcVar.getClass();
-        LinkedHashMap linkedHashMap = srcVar.a;
-        orc orcVar = (orc) linkedHashMap.get(str);
-        Class cls = uk2Var.a;
-        cls.getClass();
-        Map map = uk2.b;
-        map.getClass();
-        Integer num = (Integer) map.get(cls);
-        if (num != null) {
-            isInstance = ohc.b(num.intValue(), orcVar);
-        } else {
-            if (cls.isPrimitive()) {
-                cls = p1f.a(oh9.a(cls));
-            }
-            isInstance = cls.isInstance(orcVar);
-        }
-        if (isInstance) {
-            if (rrcVar instanceof q2a) {
-                q2a q2aVar = (q2a) rrcVar;
-                orcVar.getClass();
-                n96 n96Var = q2aVar.d;
-                if (n96Var != null) {
-                    op opVar = q2aVar.e;
-                    opVar.getClass();
-                    d3f.a(orcVar, opVar, n96Var);
-                }
-            }
-            orcVar.getClass();
-            return orcVar;
-        }
-        xp7 xp7Var = new xp7((x43) this.d);
-        ((LinkedHashMap) xp7Var.a).put(oef.e, str);
-        try {
-            f = rrcVar.f(uk2Var, xp7Var);
-        } catch (Error unused) {
-            f = rrcVar.f(uk2Var, v43.b);
-        }
-        f.getClass();
-        orc orcVar2 = (orc) linkedHashMap.put(str, f);
-        if (orcVar2 != null) {
-            orcVar2.a();
-        }
-        return f;
-    }
-
-    public final String toString() {
-        String str = "";
-        switch (this.a) {
-            case 0:
-                return (String) this.b;
-            case 25:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                jgc jgcVar = (jgc) this.c;
-                while (true) {
-                    jgcVar = (jgc) jgcVar.c;
-                    if (jgcVar == null) {
-                        sb.append('}');
-                        return sb.toString();
-                    }
-                    Object obj = jgcVar.b;
-                    sb.append(str);
-                    if (obj == null || !obj.getClass().isArray()) {
-                        sb.append(obj);
-                    } else {
-                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r4.length() - 1);
-                    }
-                    str = ", ";
-                }
-                break;
-            case 28:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                ym9 ym9Var = (ym9) ((ym9) this.c).d;
-                while (ym9Var != null) {
-                    Object obj2 = ym9Var.c;
-                    sb2.append(str);
-                    String str2 = (String) ym9Var.b;
-                    if (str2 != null) {
-                        sb2.append(str2);
-                        sb2.append('=');
-                    }
-                    if (obj2 == null || !obj2.getClass().isArray()) {
-                        sb2.append(obj2);
-                    } else {
-                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r4.length() - 1);
-                    }
-                    ym9Var = (ym9) ym9Var.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public final String w() {
-        String str;
-        synchronized (((ArrayDeque) this.c)) {
-            str = (String) ((ArrayDeque) this.c).peek();
-        }
-        return str;
-    }
-
-    /* JADX WARN: Finally extract failed */
-    public final void x(String str, String str2, String str3, String str4) {
-        gm4 gm4Var = (gm4) this.c;
-        if (str2 == null || str3 == null) {
-            tu3.d("FIS auth token or FIS ID is empty");
-            return;
-        }
-        gm4Var.a();
-        vm4 vm4Var = gm4Var.c;
-        String str5 = vm4Var.h;
-        gm4Var.a();
-        String str6 = vm4Var.a;
-        if (str5 == null) {
-            tu3.d("Project ID or API Key is missing");
-            return;
-        }
-        URL url = new URL(a37.o(str, ":", str4, c4c.l("https://fcmregistrations.googleapis.com/v1/projects/", str5, "/registrations/", str3, "/topicSubscriptions/")));
-        if (u()) {
-            StringBuilder l = c4c.l("Topic ", str4, " for: ", str, " with url: ");
-            l.append(url);
-            Log.d("FirebaseMessaging", l.toString());
-        }
-        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("x-goog-api-key", str6);
-        httpURLConnection.setRequestProperty("x-goog-firebase-installations-auth", str2);
-        httpURLConnection.setDoOutput(false);
-        try {
-            try {
-                int responseCode = httpURLConnection.getResponseCode();
-                String responseMessage = httpURLConnection.getResponseMessage();
-                try {
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    if (inputStream != null) {
-                        inputStream.close();
-                    }
-                } catch (IOException unused) {
-                }
-                try {
-                    InputStream errorStream = httpURLConnection.getErrorStream();
-                    if (errorStream != null) {
-                        errorStream.close();
-                    }
-                } catch (IOException unused2) {
-                }
-                httpURLConnection.disconnect();
-                if (responseCode >= 200 && responseCode < 300) {
-                    if (u()) {
-                        Log.d("FirebaseMessaging", o40.k("Topic ", str4, " for: ", str, " succeeded."));
-                        return;
-                    }
-                    return;
-                }
-                if (responseCode == 404 || responseCode == 403) {
-                    if (u()) {
-                        Log.d("FirebaseMessaging", "Topic " + str4 + " failed: " + responseMessage);
-                    }
-                    tu3.d(go4.q("Topic ", str4, " failed: ", responseMessage));
-                    return;
-                }
-                if (responseCode >= 500) {
-                    tu3.d("INTERNAL_SERVER_ERROR");
-                    return;
-                }
-                throw new IOException("Topic " + str4 + " failed with status: " + responseCode);
-            } catch (IOException e2) {
-                throw new IOException("SERVICE_NOT_AVAILABLE", e2);
-            }
-        } catch (Throwable th) {
-            try {
-                InputStream inputStream2 = httpURLConnection.getInputStream();
-                if (inputStream2 != null) {
-                    inputStream2.close();
-                }
-            } catch (IOException unused3) {
-            }
-            try {
-                InputStream errorStream2 = httpURLConnection.getErrorStream();
-                if (errorStream2 != null) {
-                    errorStream2.close();
-                }
-            } catch (IOException unused4) {
-            }
-            httpURLConnection.disconnect();
-            throw th;
-        }
-    }
-
-    public final void y(bn9 bn9Var, Serializable serializable) {
-        EnumMap enumMap = (EnumMap) this.d;
-        if (enumMap == null) {
-            enumMap = new EnumMap(bn9.class);
-            this.d = enumMap;
-        }
-        enumMap.put((EnumMap) bn9Var, (bn9) serializable);
-    }
-
-    public final void z() {
-        ((TypedArray) this.c).recycle();
-    }
-
-    public /* synthetic */ ym9(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = obj2;
-        this.c = obj3;
-    }
-
-    public /* synthetic */ ym9(Object obj, Object obj2, Object obj3, boolean z, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-    }
-
-    public /* synthetic */ ym9(Object obj, String str, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = str;
-        this.d = obj2;
-    }
-
-    public ym9(ri9 ri9Var) {
-        this.a = (byte) 26;
-        this.d = ri9Var;
-        this.c = new AtomicLong((ef1.b.nextLong() & 65535) * 10000);
-    }
-
-    public ym9(j7a j7aVar, qbf qbfVar) {
-        this.a = (byte) 22;
-        this.c = qbfVar;
-        z6f.h(j7aVar);
-        this.b = j7aVar;
-    }
-
-    public ym9(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 28:
-                ym9 ym9Var = new ym9((byte) 27);
-                this.c = ym9Var;
-                this.d = ym9Var;
-                this.b = str;
-                break;
-            default:
-                jgc jgcVar = new jgc((byte) 13, false);
-                this.c = jgcVar;
-                this.d = jgcVar;
-                this.b = str;
-                break;
-        }
-    }
-
-    public ym9(src srcVar, rrc rrcVar, x43 x43Var) {
-        this.a = (byte) 17;
-        srcVar.getClass();
-        rrcVar.getClass();
-        x43Var.getClass();
-        this.b = srcVar;
-        this.c = rrcVar;
-        this.d = x43Var;
-    }
-
-    public ym9(String str, Boolean bool, ne1 ne1Var, String str2) {
-        this.a = (byte) 10;
-        this.b = str;
-        this.c = str2;
-        this.d = ne1Var;
-    }
-
-    public /* synthetic */ ym9(byte b) {
-        this.a = b;
-    }
-
-    public ym9(View view) {
-        this.a = (byte) 15;
-        this.d = view;
-        coc cocVar = new coc(this, view);
-        this.b = cocVar;
-        view.addOnLayoutChangeListener(cocVar);
-    }
-
-    public ym9(String str, cn9[] cn9VarArr) {
-        this.a = (byte) 0;
-        System.currentTimeMillis();
-        this.b = str;
-        this.c = cn9VarArr;
-        this.d = null;
-    }
-
-    public ym9(SharedPreferences sharedPreferences, ScheduledThreadPoolExecutor scheduledThreadPoolExecutor) {
-        this.a = (byte) 7;
-        this.c = new ArrayDeque();
-        this.b = sharedPreferences;
-        this.d = scheduledThreadPoolExecutor;
-    }
-
-    public ym9(Context context, TypedArray typedArray) {
-        this.a = (byte) 9;
-        this.b = context;
-        this.c = typedArray;
-    }
-
-    public ym9(Context context, LocationManager locationManager) {
-        this.a = (byte) 13;
-        this.d = new lob();
-        this.b = context;
-        this.c = locationManager;
-    }
-
-    public ym9(gm4 gm4Var, FirebaseMessaging firebaseMessaging, pm4 pm4Var) {
-        this.a = (byte) 11;
-        this.b = pm4Var;
-        this.c = gm4Var;
-        this.d = firebaseMessaging;
-    }
-
-    public ym9() {
-        this.a = (byte) 4;
-        this.b = new ArrayList();
-        this.c = new ArrayList();
-    }
-
-    public ym9(View view, ysc yscVar) {
-        ViewTreeObserver viewTreeObserver;
-        ViewTreeObserver viewTreeObserver2;
-        this.a = (byte) 18;
-        id idVar = new id(this, (byte) 21);
-        this.b = view;
-        this.c = yscVar;
-        view.addOnAttachStateChangeListener(idVar);
-        if (!view.isAttachedToWindow() || (viewTreeObserver2 = (ViewTreeObserver) this.d) == (viewTreeObserver = view.getViewTreeObserver())) {
-            return;
-        }
-        if (viewTreeObserver2 != null) {
-            if (viewTreeObserver2.isAlive()) {
-                ((ViewTreeObserver) this.d).removeOnPreDrawListener(yscVar);
-            }
-            this.d = null;
-        }
-        this.d = viewTreeObserver;
-        if (viewTreeObserver.isAlive()) {
-            viewTreeObserver.addOnPreDrawListener(yscVar);
-        }
-    }
-
-    public ym9(String str, String str2) {
-        this.a = (byte) 19;
-        this.b = str;
-        this.c = str2;
-        this.d = str2.isEmpty() ? str : go4.x(str, "/", str2);
-    }
-
-    public ym9(Object[] objArr, Object[] objArr2) {
-        this.a = (byte) 8;
-        int length = objArr.length;
-        int[] iArr = new int[length];
-        HashMap hashMap = new HashMap();
-        for (int i = 0; i < length; i++) {
-            Object obj = objArr[i];
-            Integer num = (Integer) hashMap.get(obj);
-            if (num == null) {
-                num = Integer.valueOf(hashMap.size());
-                hashMap.put(obj, num);
-            }
-            iArr[i] = num.intValue();
-        }
-        this.b = iArr;
-        this.c = k(objArr, iArr);
-        this.d = k(objArr2, iArr);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

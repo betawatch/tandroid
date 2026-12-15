@@ -1,21 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class cdf implements cz7 {
-    public static final cdf a = new cdf();
-    public static final pe4 b = new pe4("width", o40.o(c4c.p(nxd.class, new ivd(1))));
-    public static final pe4 c = new pe4("height", o40.o(c4c.p(nxd.class, new ivd(2))));
-    public static final pe4 d = new pe4("startX", o40.o(c4c.p(nxd.class, new ivd(3))));
-    public static final pe4 e = new pe4("startY", o40.o(c4c.p(nxd.class, new ivd(4))));
+import java.util.Map;
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        rrf rrfVar = (rrf) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, rrfVar.a);
-        dz7Var.a(c, rrfVar.b);
-        dz7Var.a(d, rrfVar.c);
-        dz7Var.a(e, rrfVar.d);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class cdf {
+    public static zgc a(zgc zgcVar, String[] strArr, Map map) {
+        int i = 0;
+        if (zgcVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (zgc) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                zgc zgcVar2 = new zgc();
+                int length = strArr.length;
+                while (i < length) {
+                    zgcVar2.a((zgc) map.get(strArr[i]));
+                    i++;
+                }
+                return zgcVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                zgcVar.a((zgc) map.get(strArr[0]));
+                return zgcVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    zgcVar.a((zgc) map.get(strArr[i]));
+                    i++;
+                }
+            }
+        }
+        return zgcVar;
     }
 }

@@ -1,31 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zg5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ yg5 a;
-    public final /* synthetic */ kd b;
-    public final /* synthetic */ WindowManager c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ m91 e;
-    public final /* synthetic */ ah5 f;
+public final class zg5 implements Runnable {
+    public final /* synthetic */ ah5 a;
 
-    public zg5(ah5 ah5Var, yg5 yg5Var, kd kdVar, WindowManager windowManager, FrameLayout frameLayout, m91 m91Var) {
-        this.f = ah5Var;
-        this.a = yg5Var;
-        this.b = kdVar;
-        this.c = windowManager;
-        this.d = frameLayout;
-        this.e = m91Var;
+    public zg5(ah5 ah5Var) {
+        this.a = ah5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ov7.f(this.f.h).d(new j25((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (Object) this.e, (byte) 7));
+    @Override // java.lang.Runnable
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || !sharedInstance.isMicMute()) {
+            return;
+        }
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
+            ah5 ah5Var = this.a;
+            bm.g3(ah5Var.f, 90L);
+            try {
+                ah5Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            ah5Var.c = true;
+        }
     }
 }

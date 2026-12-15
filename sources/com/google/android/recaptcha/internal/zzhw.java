@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzhw extends spb implements ew4 {
+final class zzhw extends zpb implements gw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzib zzc;
@@ -25,9 +25,9 @@ final class zzhw extends spb implements ew4 {
         return zzhwVar;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhw) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzhw) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:35:0x0087, code lost:
@@ -60,7 +60,7 @@ final class zzhw extends spb implements ew4 {
         ?? r0 = this.zzb;
         m03 m03Var = m03.a;
         if (r0 == 0) {
-            q8f.b(obj);
+            a9f.b(obj);
             zzhk zzhkVar6 = (zzhk) this.zzf;
             zzib zzibVar = this.zzc;
             String str2 = this.zzd;
@@ -76,14 +76,14 @@ final class zzhw extends spb implements ew4 {
         if (r0 != 1) {
             if (r0 == 2) {
                 zzhk zzhkVar7 = (zzhk) this.zzf;
-                q8f.b(obj);
+                a9f.b(obj);
                 r0 = zzhkVar7;
                 return (String) obj;
             }
             if (r0 == 3) {
                 zzhk zzhkVar8 = (zzhk) this.zza;
                 zzhkVar = (zzhk) this.zzf;
-                q8f.b(obj);
+                a9f.b(obj);
                 zzhkVar2 = zzhkVar8;
                 this.zzf = zzhkVar;
                 this.zza = null;
@@ -105,19 +105,19 @@ final class zzhw extends spb implements ew4 {
             if (r0 != 4) {
                 if (r0 != 5) {
                     String str5 = (String) this.zzf;
-                    q8f.b(obj);
+                    a9f.b(obj);
                     return str5;
                 }
                 zzhkVar3 = (zzhk) this.zza;
                 str = (String) this.zzf;
-                q8f.b(obj);
+                a9f.b(obj);
                 this.zzf = str;
                 this.zza = null;
                 this.zzb = 6;
                 return zzhj.zzb(zzhkVar3, (zzhf) obj, this) == m03Var ? str : m03Var;
             }
             zzhkVar3 = (zzhk) this.zzf;
-            q8f.b(obj);
+            a9f.b(obj);
             zzib zzibVar22 = this.zzc;
             String str32 = this.zzd;
             String str42 = (String) obj;
@@ -138,7 +138,7 @@ final class zzhw extends spb implements ew4 {
         zzhk zzhkVar9 = (zzhk) this.zza;
         zzhk zzhkVar10 = (zzhk) this.zzf;
         try {
-            q8f.b(obj);
+            a9f.b(obj);
             zzhkVar4 = zzhkVar9;
             zzhkVar5 = zzhkVar10;
         } catch (Exception unused) {

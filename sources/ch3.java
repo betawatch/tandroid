@@ -7,9 +7,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
+public final /* synthetic */ class ch3 implements anc, sf9, tl7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ hh3 b;
 
@@ -20,7 +20,7 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0030  */
     /* JADX WARN: Removed duplicated region for block: B:153:0x018a  */
-    @Override // tmc
+    @Override // anc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -34,19 +34,19 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
                 TLRPC.Chat chat = hh3Var.P1;
                 if (hh3Var.t2) {
                     if (tLObject instanceof TLRPC.User) {
-                        ij7.s1(hh3Var.a).i0(chat, (TLRPC.User) tLObject, null, 0);
+                        lj7.s1(hh3Var.a).i0(chat, (TLRPC.User) tLObject, null, 0);
                     } else if (tLObject instanceof TLRPC.Chat) {
-                        ij7.s1(hh3Var.a).i0(chat, null, (TLRPC.Chat) tLObject, 0);
+                        lj7.s1(hh3Var.a).i0(chat, null, (TLRPC.Chat) tLObject, 0);
                     }
                 }
                 if (hh3Var.u2) {
                     if (!(tLObject instanceof TLRPC.User)) {
                         if (tLObject instanceof TLRPC.Chat) {
-                            ij7.s1(hh3Var.a).h0(chat, null, (TLRPC.Chat) tLObject);
+                            lj7.s1(hh3Var.a).h0(chat, null, (TLRPC.Chat) tLObject);
                             break;
                         }
                     } else {
-                        ij7.s1(hh3Var.a).h0(chat, (TLRPC.User) tLObject, null);
+                        lj7.s1(hh3Var.a).h0(chat, (TLRPC.User) tLObject, null);
                         break;
                     }
                 }
@@ -55,11 +55,11 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
                 TLRPC.Chat chat2 = hh3Var.P1;
                 if (!(tLObject instanceof TLRPC.User)) {
                     if (tLObject instanceof TLRPC.Chat) {
-                        ij7.s1(hh3Var.a).i0(chat2, null, (TLRPC.Chat) tLObject, 0);
+                        lj7.s1(hh3Var.a).i0(chat2, null, (TLRPC.Chat) tLObject, 0);
                         break;
                     }
                 } else {
-                    ij7.s1(hh3Var.a).i0(chat2, (TLRPC.User) tLObject, null, 0);
+                    lj7.s1(hh3Var.a).i0(chat2, (TLRPC.User) tLObject, null, 0);
                     break;
                 }
                 break;
@@ -67,11 +67,11 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
                 TLRPC.Chat chat3 = hh3Var.P1;
                 if (!(tLObject instanceof TLRPC.User)) {
                     if (tLObject instanceof TLRPC.Chat) {
-                        ij7.s1(hh3Var.a).h0(chat3, null, (TLRPC.Chat) tLObject);
+                        lj7.s1(hh3Var.a).h0(chat3, null, (TLRPC.Chat) tLObject);
                         break;
                     }
                 } else {
-                    ij7.s1(hh3Var.a).h0(chat3, (TLRPC.User) tLObject, null);
+                    lj7.s1(hh3Var.a).h0(chat3, (TLRPC.User) tLObject, null);
                     break;
                 }
                 break;
@@ -116,20 +116,20 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
                             }
                             if (!(tLObject instanceof TLRPC.User)) {
                                 if (tLObject instanceof TLRPC.Chat) {
-                                    ij7.s1(hh3Var.a).b5(j, null, (TLRPC.Chat) tLObject, tL_chatBannedRights, false, hh3Var.n1, null);
+                                    lj7.s1(hh3Var.a).b5(j, null, (TLRPC.Chat) tLObject, tL_chatBannedRights, false, hh3Var.n1, null);
                                     break;
                                 }
                             } else {
-                                ij7.s1(hh3Var.a).b5(j, (TLRPC.User) tLObject, null, tL_chatBannedRights, false, hh3Var.n1, null);
+                                lj7.s1(hh3Var.a).b5(j, (TLRPC.User) tLObject, null, tL_chatBannedRights, false, hh3Var.n1, null);
                                 break;
                             }
                         } else if (!(tLObject instanceof TLRPC.User)) {
                             if (tLObject instanceof TLRPC.Chat) {
-                                ij7.s1(hh3Var.a).e0(j, null, (TLRPC.Chat) tLObject, false, false);
+                                lj7.s1(hh3Var.a).e0(j, null, (TLRPC.Chat) tLObject, false, false);
                                 break;
                             }
                         } else {
-                            ij7.s1(hh3Var.a).e0(j, (TLRPC.User) tLObject, null, false, false);
+                            lj7.s1(hh3Var.a).e0(j, (TLRPC.User) tLObject, null, false, false);
                             break;
                         }
                     }
@@ -141,11 +141,11 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
         }
     }
 
-    @Override // pf9
+    @Override // sf9
     public final void g(float f, float f2, int i, View view) {
         boolean z;
         hh3 hh3Var = this.b;
-        zhc G = hh3Var.O1.G(i - 1);
+        gic G = hh3Var.O1.G(i - 1);
         if (G != null) {
             gh3 gh3Var = hh3Var.b2;
             gh3 gh3Var2 = hh3Var.a2;
@@ -156,7 +156,7 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
             if (i2 == 103) {
                 boolean z2 = !hh3Var.g2;
                 hh3Var.g2 = z2;
-                ((sub) view).setChecked(z2);
+                ((zub) view).setChecked(z2);
                 return;
             }
             int i3 = G.a;
@@ -187,11 +187,11 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(hh3Var.getContext());
-                        String M0 = fi6.M0(2131743277, null);
+                        String M0 = hi6.M0(2131743277, null);
                         de deVar = alertDialog$Builder.a;
                         deVar.S = M0;
-                        deVar.U = fi6.M0(2131743276, null);
-                        alertDialog$Builder.j(fi6.M0(2131747473, null), null);
+                        deVar.U = hi6.M0(2131743276, null);
+                        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
                         deVar.show();
                         return;
                     }
@@ -268,11 +268,11 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
             if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(hh3Var.getContext());
-                    String M02 = fi6.M0(2131743277, null);
+                    String M02 = hi6.M0(2131743277, null);
                     de deVar2 = alertDialog$Builder2.a;
                     deVar2.S = M02;
-                    deVar2.U = fi6.M0(2131743276, null);
-                    alertDialog$Builder2.j(fi6.M0(2131747473, null), null);
+                    deVar2.U = hi6.M0(2131743276, null);
+                    alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
                     deVar2.show();
                     return;
                 }
@@ -315,9 +315,9 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
                                     if (i6 >= hh3Var.O1.E.size()) {
                                         break;
                                     }
-                                    zhc G2 = hh3Var.O1.G(i6);
+                                    gic G2 = hh3Var.O1.G(i6);
                                     if (G2.a == 39 && G2.d == 0) {
-                                        bh9 M = hh3Var.j1.M(i6 + 1);
+                                        eh9 M = hh3Var.j1.M(i6 + 1);
                                         if (M != null) {
                                             View view2 = M.a;
                                             float f3 = -hh3Var.w2;
@@ -355,7 +355,7 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
         }
     }
 
-    @Override // ql7
+    @Override // tl7
     public final void run(long j) {
         byte b = this.a;
         hh3 hh3Var = this.b;
@@ -377,12 +377,12 @@ public final /* synthetic */ class ch3 implements tmc, pf9, ql7 {
         }
     }
 
-    @Override // pf9
+    @Override // sf9
     public final boolean z(View view) {
         return false;
     }
 
-    @Override // pf9
+    @Override // sf9
     public final void l(View view, float f, float f2) {
     }
 }

@@ -1,42 +1,80 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class gwf extends w55 {
-    @Override // rh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+public final class gwf {
+    public static final gwf c = new gwf();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final akd a = new akd((byte) 2);
+
+    public final jwf a(Class cls) {
+        jwf j;
+        Class cls2;
+        Charset charset = uuf.a;
+        if (cls == null) {
+            xad.f("messageType");
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof sre ? (sre) queryLocalInterface : new sre(iBinder);
-    }
-
-    @Override // rh0
-    public final vb4[] f() {
-        return ptd.b;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+        ConcurrentHashMap concurrentHashMap = this.b;
+        jwf jwfVar = (jwf) concurrentHashMap.get(cls);
+        if (jwfVar != null) {
+            return jwfVar;
+        }
+        Class cls3 = kwf.a;
+        if (!luf.class.isAssignableFrom(cls) && (cls2 = kwf.a) != null && !cls2.isAssignableFrom(cls)) {
+            gi6.j("Message classes must extend GeneratedMessage or GeneratedMessageLite");
+            return null;
+        }
+        iwf zzb = ((qvf) this.a.a).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (luf.class.isAssignableFrom(cls)) {
+                j = new cwf(kwf.c, fuf.a, zzb.a);
+            } else {
+                twf twfVar = kwf.b;
+                euf eufVar = fuf.b;
+                if (eufVar == null) {
+                    prb.b("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                j = new cwf(twfVar, eufVar, zzb.a);
+            }
+        } else if (luf.class.isAssignableFrom(cls)) {
+            if (zzb.a() - 1 != 1) {
+                int i = ewf.a;
+                mvf mvfVar = ovf.b;
+                twf twfVar2 = kwf.c;
+                euf eufVar2 = fuf.a;
+                int i2 = svf.a;
+                j = bwf.j(zzb, mvfVar, twfVar2, eufVar2);
+            } else {
+                int i3 = ewf.a;
+                mvf mvfVar2 = ovf.b;
+                twf twfVar3 = kwf.c;
+                int i4 = svf.a;
+                j = bwf.j(zzb, mvfVar2, twfVar3, null);
+            }
+        } else if (zzb.a() - 1 != 1) {
+            int i5 = ewf.a;
+            kvf kvfVar = ovf.a;
+            twf twfVar4 = kwf.b;
+            euf eufVar3 = fuf.b;
+            if (eufVar3 == null) {
+                prb.b("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            int i6 = svf.a;
+            j = bwf.j(zzb, kvfVar, twfVar4, eufVar3);
+        } else {
+            int i7 = ewf.a;
+            kvf kvfVar2 = ovf.a;
+            twf twfVar5 = kwf.b;
+            int i8 = svf.a;
+            j = bwf.j(zzb, kvfVar2, twfVar5, null);
+        }
+        jwf jwfVar2 = (jwf) concurrentHashMap.putIfAbsent(cls, j);
+        return jwfVar2 == null ? j : jwfVar2;
     }
 }

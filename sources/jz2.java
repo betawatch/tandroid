@@ -2,9 +2,9 @@
 
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jz2 implements yee {
+public final class jz2 implements ife {
     public final /* synthetic */ byte a;
     public Object b;
     public volatile Object c;
@@ -17,24 +17,24 @@ public final class jz2 implements yee {
     public final String toString() {
         switch (this.a) {
             case 2:
-                Object obj = (yee) this.c;
+                Object obj = (ife) this.c;
                 if (obj == bm2.f) {
-                    obj = go4.x("<supplier that returned ", String.valueOf(this.b), ">");
+                    obj = io4.x("<supplier that returned ", String.valueOf(this.b), ">");
                 }
-                return go4.x("Suppliers.memoize(", String.valueOf(obj), ")");
+                return io4.x("Suppliers.memoize(", String.valueOf(obj), ")");
             default:
                 return super.toString();
         }
     }
 
-    @Override // yee
+    @Override // ife
     public final Object zza() {
-        yee yeeVar = (yee) this.c;
+        ife ifeVar = (ife) this.c;
         bm2 bm2Var = bm2.f;
-        if (yeeVar != bm2Var) {
+        if (ifeVar != bm2Var) {
             synchronized (this) {
-                if (((yee) this.c) != bm2Var) {
-                    Object zza = ((yee) this.c).zza();
+                if (((ife) this.c) != bm2Var) {
+                    Object zza = ((ife) this.c).zza();
                     this.b = zza;
                     this.c = bm2Var;
                     return zza;

@@ -1,57 +1,46 @@
 // default package
 
-import android.content.ClipData;
-import android.content.Context;
-import android.text.Editable;
-import android.text.Selection;
-import android.text.Spanned;
-import android.util.Log;
-import android.view.View;
-import android.widget.TextView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class swb {
-    public static ry2 a(View view, ry2 ry2Var) {
-        CharSequence coerceToStyledText;
-        if (Log.isLoggable("ReceiveContent", 3)) {
-            Log.d("ReceiveContent", "onReceive: " + ry2Var);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class swb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ twb b;
+
+    public /* synthetic */ swb(twb twbVar, byte b) {
+        this.a = b;
+        this.b = twbVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        twb twbVar = this.b;
+        switch (b) {
+            case 0:
+                twbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                twbVar.invalidate();
+                break;
+            case 1:
+                twbVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                twbVar.invalidate();
+                break;
+            case 2:
+                twbVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                twbVar.invalidate();
+                break;
+            case 3:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                twbVar.s = floatValue;
+                twbVar.x = (int) ((twbVar.h * floatValue) + 0.0f);
+                twbVar.invalidate();
+                break;
+            default:
+                twbVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                twbVar.y = twbVar.r + ((int) Math.ceil((twbVar.n - r0) * r4));
+                twbVar.invalidate();
+                break;
         }
-        qy2 qy2Var = ry2Var.a;
-        if (qy2Var.f() == 2) {
-            return ry2Var;
-        }
-        ClipData b = qy2Var.b();
-        int a = qy2Var.a();
-        TextView textView = (TextView) view;
-        Editable editable = (Editable) textView.getText();
-        Context context = textView.getContext();
-        boolean z = false;
-        for (int i = 0; i < b.getItemCount(); i++) {
-            ClipData.Item itemAt = b.getItemAt(i);
-            if ((a & 1) != 0) {
-                coerceToStyledText = itemAt.coerceToText(context);
-                if (coerceToStyledText instanceof Spanned) {
-                    coerceToStyledText = coerceToStyledText.toString();
-                }
-            } else {
-                coerceToStyledText = itemAt.coerceToStyledText(context);
-            }
-            if (coerceToStyledText != null) {
-                if (z) {
-                    editable.insert(Selection.getSelectionEnd(editable), "\n");
-                    editable.insert(Selection.getSelectionEnd(editable), coerceToStyledText);
-                } else {
-                    int selectionStart = Selection.getSelectionStart(editable);
-                    int selectionEnd = Selection.getSelectionEnd(editable);
-                    int max = Math.max(0, Math.min(selectionStart, selectionEnd));
-                    int max2 = Math.max(0, Math.max(selectionStart, selectionEnd));
-                    Selection.setSelection(editable, max2);
-                    editable.replace(max, max2, coerceToStyledText);
-                    z = true;
-                }
-            }
-        }
-        return null;
     }
 }

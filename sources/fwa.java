@@ -1,45 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fwa {
-    public static final fwa c = new fwa(-1, -1);
-    public final int a;
-    public final int b;
+public final class fwa extends kv5 {
+    public final transient Object d;
 
-    static {
-        new fwa(0, 0);
-        String str = gmc.a;
+    public fwa(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    public fwa(int i, int i2) {
-        a7f.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
-        this.a = i;
-        this.b = i2;
+    @Override // su5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof fwa) {
-            fwa fwaVar = (fwa) obj;
-            if (this.a == fwaVar.a && this.b == fwaVar.b) {
-                return true;
-            }
-        }
+    @Override // kv5, su5
+    public final yu5 h() {
+        return yu5.u(this.d);
+    }
+
+    @Override // kv5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // su5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // su5
+    public final boolean m() {
         return false;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final bkc iterator() {
+        return new d16(this.d);
     }
 
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
     public final String toString() {
-        return this.a + "x" + this.b;
+        return "[" + this.d.toString() + ']';
     }
 }

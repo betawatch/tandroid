@@ -1,29 +1,13 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hda extends c8a {
-    public final /* synthetic */ AtomicReferenceArray g;
+public final /* synthetic */ class hda extends sw4 implements gw4 {
+    public static final hda a = new hda(2, jda.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
 
-    public hda(long j, hda hdaVar, int i) {
-        super(j, hdaVar, i);
-        this.g = new AtomicReferenceArray(gda.f);
-    }
-
-    @Override // c8a
-    public final int g() {
-        return gda.f;
-    }
-
-    @Override // c8a
-    public final void h(int i, d03 d03Var) {
-        this.g.set(i, gda.e);
-        i();
-    }
-
-    public final String toString() {
-        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    @Override // gw4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = jda.a;
+        return new kda(((Number) obj).longValue(), (kda) obj2, 0);
     }
 }

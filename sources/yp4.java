@@ -1,40 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.view.MenuItem;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
+import android.widget.RelativeLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yp4 extends ArrayAdapter {
-    public final /* synthetic */ eq4 a;
+public final class yp4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ gq4 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yp4(eq4 eq4Var, Context context) {
-        super(context, 0);
-        this.a = eq4Var;
+    public /* synthetic */ yp4(gq4 gq4Var, int i, int i2, float f, byte b) {
+        this.a = b;
+        this.e = gq4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f;
     }
 
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        eq4 eq4Var = this.a;
-        dq4 dq4Var = eq4Var.q;
-        MenuItem menuItem = (MenuItem) getItem(i);
-        int width = eq4Var.I.getWidth();
-        if (view != null) {
-            int i2 = dq4Var.b;
-            gq4.e(view, menuItem, dq4Var.e.Q.j != null);
-        } else {
-            gq4 gq4Var = dq4Var.e.Q;
-            Context context = dq4Var.d;
-            sp4 sp4Var = gq4.p;
-            view = gq4Var.b(context, menuItem, true, false, false);
-            int i3 = dq4Var.c;
-            view.setPadding(i3, 0, i3, 0);
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        float f2 = this.d;
+        gq4 gq4Var = this.e;
+        int i = this.c;
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                int i3 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout = gq4Var.f;
+                gq4.l(relativeLayout, relativeLayout.getLayoutParams().width, i + i3);
+                if (gq4Var.M) {
+                    gq4Var.f.setY(f2 - r4.getHeight());
+                    gq4Var.g();
+                    break;
+                }
+                break;
+            case 1:
+                RelativeLayout relativeLayout2 = gq4Var.f;
+                gq4.l(relativeLayout2, ((int) (f * (i2 - i))) + i, relativeLayout2.getLayoutParams().height);
+                gq4Var.f.setX(f2 - r5.getWidth());
+                gq4Var.g.setX(r5.getWidth() - i);
+                gq4Var.h.setX(r5.getWidth() - i2);
+                break;
+            case 2:
+                int i4 = (int) (f * (i2 - i));
+                RelativeLayout relativeLayout3 = gq4Var.f;
+                gq4.l(relativeLayout3, relativeLayout3.getLayoutParams().width, i4 + i);
+                if (gq4Var.M) {
+                    gq4Var.f.setY(f2 - (r4.getHeight() - i));
+                    gq4Var.g();
+                    break;
+                }
+                break;
+            default:
+                RelativeLayout relativeLayout4 = gq4Var.f;
+                gq4.l(relativeLayout4, ((int) (f * (i2 - i))) + i, relativeLayout4.getLayoutParams().height);
+                gq4Var.f.setX(f2 - r5.getWidth());
+                gq4Var.g.setX(r5.getWidth() - i2);
+                gq4Var.h.setX(r5.getWidth() - i);
+                break;
         }
-        view.setMinimumWidth(width);
-        return view;
+    }
+
+    public /* synthetic */ yp4(gq4 gq4Var, int i, int i2, float f, float f2, byte b) {
+        this.a = b;
+        this.e = gq4Var;
+        this.b = i;
+        this.c = i2;
+        this.d = f2;
     }
 }

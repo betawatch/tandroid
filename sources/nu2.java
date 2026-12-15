@@ -3,7 +3,7 @@
 import android.content.SharedPreferences;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class nu2 extends ou2 {
     public final double d;
@@ -66,7 +66,7 @@ public final class nu2 extends ou2 {
             try {
                 this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
             } catch (ClassCastException e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
                 this.i = this.d;
             }
         } catch (ClassCastException unused) {

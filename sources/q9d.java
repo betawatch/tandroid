@@ -1,58 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import j$.util.function.IntUnaryOperator$-CC;
+import java.util.function.IntUnaryOperator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class q9d extends Thread {
-    public final k9d a;
-
-    public q9d(String str, k9d k9dVar, int i) {
-        super(str);
-        this.a = k9dVar;
+public final /* synthetic */ class q9d implements IntUnaryOperator {
+    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
     }
 
-    public abstract void a();
+    @Override // java.util.function.IntUnaryOperator
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        tl4 tl4Var = this.a.d;
-        int i = 0;
-        if (tl4Var != null) {
-            ArrayList arrayList = (ArrayList) tl4Var.u();
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                v95 v95Var = (v95) obj;
-                try {
-                    try {
-                        v95Var.getClass();
-                    } catch (Throwable unused) {
-                        v95Var.getClass();
-                    }
-                } catch (Throwable unused2) {
-                }
-            }
-        }
-        a();
-        if (tl4Var != null) {
-            ArrayList arrayList2 = (ArrayList) tl4Var.u();
-            int size2 = arrayList2.size();
-            while (i < size2) {
-                Object obj2 = arrayList2.get(i);
-                i++;
-                v95 v95Var2 = (v95) obj2;
-                try {
-                    try {
-                        v95Var2.getClass();
-                    } catch (Throwable unused3) {
-                        v95Var2.getClass();
-                    }
-                } catch (Throwable unused4) {
-                }
-            }
-        }
+    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

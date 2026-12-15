@@ -1,214 +1,142 @@
 // default package
 
-import android.graphics.RectF;
-import android.provider.Settings;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.b0;
-import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dl8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class dl8 extends rl8 {
+    public final vt5 a;
+    public final /* synthetic */ xl8 b;
+    public final /* synthetic */ ab7 c;
+    public final /* synthetic */ tu6 d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ PhotoViewer g;
 
-    public /* synthetic */ dl8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dl8(PhotoViewer photoViewer, xl8 xl8Var, ab7 ab7Var, tu6 tu6Var, boolean z, boolean z2) {
+        this.g = photoViewer;
+        this.b = xl8Var;
+        this.c = ab7Var;
+        this.d = tu6Var;
+        this.e = z;
+        this.f = z2;
+        this.a = photoViewer.B4.p();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = ((kk8) obj).b;
-                Runnable runnable = photoViewer.o4;
-                if (runnable != null) {
-                    runnable.run();
-                    photoViewer.o4 = null;
-                    break;
-                }
-                break;
-            case 1:
-                ((ll8) obj).y.e(true);
-                break;
-            case 2:
-                ((pl8) obj).d = true;
-                break;
-            case 3:
-                z zVar = (z) obj;
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zVar.a.O0.getLayoutParams();
-                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
-                int E = zs8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
-                PhotoViewer photoViewer2 = zVar.a;
-                int i = E + (!photoViewer2.s ? bm.m : 0);
-                if (i != layoutParams.topMargin) {
-                    layoutParams.topMargin = i;
-                    photoViewer2.O0.setLayoutParams(layoutParams);
-                }
-                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zVar.a.P0.getLayoutParams();
-                int E2 = zs8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
-                PhotoViewer photoViewer3 = zVar.a;
-                int i2 = E2 + (photoViewer3.s ? 0 : bm.m);
-                if (layoutParams2.topMargin != i2) {
-                    layoutParams2.topMargin = i2;
-                    photoViewer3.P0.setLayoutParams(layoutParams2);
-                    break;
-                }
-                break;
-            case 4:
-                ((bm8) obj).h = null;
-                break;
-            case 5:
-                bm8 bm8Var = (bm8) ((vt4) obj).c;
-                bm8Var.d.p0(bm8Var.e, false);
-                break;
-            case 6:
-                cl8 cl8Var = (cl8) obj;
-                if (cl8Var.y) {
-                    cl8Var.h("pollPosition();");
-                }
-                if (cl8Var.H) {
-                    bm.g3(cl8Var.M, 500L);
-                    break;
-                }
-                break;
-            case 7:
-                bf3 bf3Var = (bf3) obj;
-                ArrayList arrayList = (ArrayList) bf3Var.c;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    dn8 dn8Var = (dn8) arrayList.get(i3);
-                    rp4 rp4Var = dn8Var.e;
-                    if (rp4Var != null && dn8Var.c == 1 && rp4Var.h && !rp4Var.N) {
-                        if ((!rp4Var.d && rp4Var.b.S() && Settings.canDrawOverlays(rp4Var.c)) != rp4Var.g) {
-                            rp4Var.m();
-                            rp4Var.a();
-                        }
-                    }
-                }
-                bf3Var.d();
-                break;
-            case 8:
-                ((an8) obj).v1();
-                break;
-            case 9:
-                dn8 dn8Var2 = (dn8) obj;
-                if (dn8Var2.c == 1) {
-                    dn8Var2.a.O1();
-                    break;
-                }
-                break;
-            case 10:
-                ((oo8) obj).m--;
-                break;
-            case 11:
-                ((gp8) obj).f();
-                break;
-            case 12:
-                bm.H3(((op8) obj).a);
-                break;
-            case 13:
-                db9 db9Var = ((ft8) obj).G;
-                db9Var.getAnimatedDrawable().J(0, true, false);
-                db9Var.d();
-                break;
-            case 14:
-                ((ot8) ((lt8) obj).c).y0();
-                break;
-            case 15:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new ek5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (y0) null));
-                break;
-            case 16:
-                wu8 wu8Var = (wu8) obj;
-                int size = 1073741823 - (1073741823 % wu8Var.g3.size());
-                lb6 lb6Var = wu8Var.h3;
-                wu8Var.u3 = size;
-                lb6Var.g1(size, (wu8Var.getMeasuredHeight() - wu8Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                wu8Var.G1(null, false);
-                break;
-            case 17:
-                ((clb) obj).r();
-                break;
-            case 18:
-                ix8 ix8Var = (ix8) obj;
-                x96 x96Var = ix8Var.f;
-                if (ix8Var.b == 0) {
-                    ix8Var.c = true;
-                    x96Var.e(l96.ON_PAUSE);
-                }
-                if (ix8Var.a == 0 && ix8Var.c) {
-                    x96Var.e(l96.ON_STOP);
-                    ix8Var.d = true;
-                    break;
-                }
-                break;
-            case 19:
-                RectF rectF = ProfileActivity.s7;
-                ((ux8) obj).a(0);
-                break;
-            case 20:
-                sy8 sy8Var = (sy8) obj;
-                sy8Var.X0(sy8Var.getTabProgress());
-                break;
-            case 21:
-                vy8 vy8Var = (vy8) obj;
-                vy8Var.G.getNotificationCenter().j(vy8Var.F);
-                break;
-            case 22:
-                ProfileActivity profileActivity = (ProfileActivity) ((j7a) obj).c;
-                if (profileActivity.t5 != 1.0f) {
-                    ez8 ez8Var = profileActivity.o0;
-                    while (ez8Var.E0.k(r2) != ez8Var.getRealCount() - 1) {
-                        r2++;
-                    }
-                    ez8Var.x(r2, true);
-                    break;
-                }
-                break;
-            case 23:
-                ProfileActivity profileActivity2 = ((a09) obj).b;
-                RectF rectF2 = ProfileActivity.s7;
-                profileActivity2.getMessagesController().s5(profileActivity2.e1, 0, true, new zq2(profileActivity2, true, b2));
-                break;
-            case 24:
-                ((y09) obj).c();
-                break;
-            case 25:
-                ((p19) obj).a();
-                break;
-            case 26:
-                m19 m19Var = (m19) obj;
-                m19Var.f.add(m19Var.c);
-                m19Var.a();
-                break;
-            case 27:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                break;
-            case 28:
-                ((c49) obj).invalidate();
-                break;
-            default:
-                d49 d49Var = (d49) obj;
-                if (d49Var.getParent() instanceof ag9) {
-                    ((ag9) d49Var.getParent()).getOnItemClickListener().c(RecyclerView.T(d49Var), d49Var);
-                    break;
-                } else {
-                    d49Var.callOnClick();
-                    break;
-                }
+    @Override // rl8, xl8
+    public final void L(int i, xoc xocVar, boolean z, int i2, int i3, boolean z2) {
+        e0(xocVar, z, i2, false, z2);
+    }
+
+    @Override // rl8, xl8
+    public final yl8 M(ab7 ab7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        xl8 xl8Var = this.b;
+        if (xl8Var != null) {
+            return xl8Var.M(this.c, null, 0, z, false);
         }
+        return null;
+    }
+
+    @Override // rl8, xl8
+    public final ab7 V() {
+        return this.c;
+    }
+
+    @Override // rl8, xl8
+    public final void c(xoc xocVar) {
+        tu6 tu6Var = this.d;
+        if (tu6Var.w || tu6Var.v || tu6Var.u || xocVar != null || !TextUtils.isEmpty(tu6Var.a)) {
+            e0(xocVar, false, 0, true, false);
+        }
+    }
+
+    public final void e0(xoc xocVar, boolean z, int i, boolean z2, boolean z3) {
+        PhotoViewer photoViewer = this.g;
+        if (photoViewer.k4 != null) {
+            vv1 vv1Var = null;
+            ab7 ab7Var = this.c;
+            ab7 ab7Var2 = z2 ? ab7Var : null;
+            tu6 tu6Var = this.d;
+            if (ab7Var2 != null && !TextUtils.isEmpty(tu6Var.a)) {
+                ab7Var2.y1 = tu6Var.a;
+                ab7Var2.z1 = tu6Var.n;
+            }
+            if (z2 || ab7Var == null) {
+                gw1 gw1Var = photoViewer.k4;
+                ab7Var = gw1Var.F5;
+                vv1Var = gw1Var.D5;
+            }
+            vv1 vv1Var2 = vv1Var;
+            ab7 ab7Var3 = ab7Var;
+            if (!tu6Var.b) {
+                ab7 ab7Var4 = ab7Var2;
+                if (tu6Var.h != null) {
+                    k5 accountInstance = photoViewer.k4.getAccountInstance();
+                    String str = tu6Var.h;
+                    String str2 = tu6Var.c;
+                    long a = photoViewer.k4.a();
+                    gw1 gw1Var2 = photoViewer.k4;
+                    qga.Y(accountInstance, str, str2, null, a, ab7Var3, gw1Var2.m4, vv1Var2, tu6Var.n, tu6Var.r, null, tu6Var.x, ab7Var4, xocVar, z, i, z3, tu6Var.a, gw1Var2.W6(), 0L, 0L, photoViewer.k4.i7(), photoViewer.k4.y5);
+                    return;
+                }
+                if (tu6Var.I != null) {
+                    k5 accountInstance2 = photoViewer.k4.getAccountInstance();
+                    String str3 = tu6Var.I;
+                    String str4 = tu6Var.c;
+                    long a2 = photoViewer.k4.a();
+                    gw1 gw1Var3 = photoViewer.k4;
+                    qga.Y(accountInstance2, str3, str4, null, a2, ab7Var3, gw1Var3.m4, vv1Var2, tu6Var.n, tu6Var.r, null, tu6Var.x, ab7Var4, xocVar, z, i, z3, tu6Var.a, gw1Var3.W6(), 0L, 0L, photoViewer.k4.i7(), photoViewer.k4.y5);
+                    return;
+                }
+                return;
+            }
+            gw1 gw1Var4 = photoViewer.k4;
+            if (xocVar != null) {
+                k5 accountInstance3 = gw1Var4.getAccountInstance();
+                String str5 = tu6Var.I;
+                long a3 = photoViewer.k4.a();
+                gw1 gw1Var5 = photoViewer.k4;
+                ab7 ab7Var5 = gw1Var5.m4;
+                ArrayList arrayList = tu6Var.n;
+                ab7 ab7Var6 = ab7Var2;
+                int i2 = tu6Var.x;
+                boolean z4 = tu6Var.M;
+                qga.a0(i2, i, a3, 0L, 0L, photoViewer.k4.i7(), accountInstance3, vv1Var2, ab7Var3, ab7Var5, ab7Var6, photoViewer.k4.y5, gw1Var5.W6(), xocVar, tu6Var.a, str5, null, arrayList, null, null, z, z3, z4);
+                return;
+            }
+            ab7 ab7Var7 = ab7Var2;
+            k5 accountInstance4 = gw1Var4.getAccountInstance();
+            String str6 = tu6Var.I;
+            long a4 = photoViewer.k4.a();
+            gw1 gw1Var6 = photoViewer.k4;
+            ab7 ab7Var8 = gw1Var6.m4;
+            ArrayList arrayList2 = tu6Var.n;
+            int i3 = tu6Var.x;
+            boolean z5 = tu6Var.M;
+            qga.a0(i3, i, a4, 0L, 0L, photoViewer.k4.i7(), accountInstance4, vv1Var2, ab7Var3, ab7Var8, ab7Var7, photoViewer.k4.y5, gw1Var6.W6(), null, tu6Var.a, str6, null, arrayList2, null, null, z, z3, z5);
+        }
+    }
+
+    @Override // rl8, xl8
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // rl8, xl8
+    public final vt5 k(int i) {
+        return this.a;
+    }
+
+    @Override // rl8, xl8
+    public final boolean o() {
+        return this.b != null && this.e;
+    }
+
+    @Override // rl8, xl8
+    public final boolean q() {
+        return this.b != null && this.f;
     }
 }

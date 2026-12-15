@@ -1,37 +1,67 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zm7 extends es5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
+public final class zm7 {
+    public static final Object b = new Object();
+    public static zm7 c;
+    public it2 a;
 
-    public zm7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
+    public static zm7 c() {
+        zm7 zm7Var;
+        synchronized (b) {
+            j7f.j("MlKitContext has not been initialized", c != null);
+            zm7Var = c;
+            j7f.h(zm7Var);
+        }
+        return zm7Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static void d(Context context) {
+        synchronized (b) {
+            e(context, TaskExecutors.MAIN_THREAD);
         }
-        if (obj == null || zm7.class != obj.getClass()) {
-            return false;
-        }
-        zm7 zm7Var = (zm7) obj;
-        return this.b == zm7Var.b && this.c == zm7Var.c && this.d == zm7Var.d && Arrays.equals(this.e, zm7Var.e) && Arrays.equals(this.f, zm7Var.f);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
+    public static zm7 e(Context context, Executor executor) {
+        zm7 zm7Var;
+        synchronized (b) {
+            boolean z = false;
+            j7f.j("MlKitContext is already initialized", c == null);
+            zm7 zm7Var2 = new zm7();
+            c = zm7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList A = new u37(context, new pv2(MlKitComponentDiscoveryService.class), z, (byte) 15).A();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            p32 p32Var = ft2.q;
+            arrayList.addAll(A);
+            arrayList2.add(qs2.c(context, Context.class, new Class[0]));
+            arrayList2.add(qs2.c(zm7Var2, zm7.class, new Class[0]));
+            it2 it2Var = new it2(executor, arrayList, arrayList2, p32Var);
+            zm7Var2.a = it2Var;
+            it2Var.n(true);
+            zm7Var = c;
+        }
+        return zm7Var;
+    }
+
+    public final Object a(Class cls) {
+        j7f.j("MlKitContext has been deleted", c == this);
+        j7f.h(this.a);
+        return this.a.a(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

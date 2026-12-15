@@ -24,7 +24,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hu implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final /* synthetic */ class hu implements Runnable {
         int i2;
         byte b = this.a;
         byte b2 = 7;
-        rxb rxbVar = null;
+        yxb yxbVar = null;
         int i3 = 0;
         byte b3 = 1;
         long j = this.b;
@@ -56,7 +56,7 @@ public final /* synthetic */ class hu implements Runnable {
                 }
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    S.presentFragment(new gw1(a37.k(j, "user_id")));
+                    S.presentFragment(new gw1(d37.k(j, "user_id")));
                     break;
                 }
                 break;
@@ -73,8 +73,8 @@ public final /* synthetic */ class hu implements Runnable {
                 break;
             case 2:
                 x40 x40Var = (x40) ((vj2) obj).c;
-                String str = gmc.a;
-                zc3 zc3Var = ((j94) x40Var).a.s;
+                String str = nmc.a;
+                zc3 zc3Var = ((l94) x40Var).a.s;
                 ok U = zc3Var.U();
                 zc3Var.V(U, 1010, new yc3(U, j));
                 break;
@@ -87,7 +87,7 @@ public final /* synthetic */ class hu implements Runnable {
             case 5:
                 l81 l81Var = (l81) obj;
                 l81Var.getClass();
-                e41 Q = m41.b0(l81Var).Q(R.raw.ic_delete, 36, fi6.a0(null, null, 2131752620, bm.j0(j, false, false)));
+                e41 Q = m41.b0(l81Var).Q(R.raw.ic_delete, 36, hi6.a0(null, null, 2131752620, bm.j0(j, false, false)));
                 Q.s = false;
                 Q.j();
                 break;
@@ -105,50 +105,50 @@ public final /* synthetic */ class hu implements Runnable {
                     e eVar = b32Var.k1;
                     if ((k22Var.J() > bm.M(20.0f) && !u52Var.M0 && !u52Var.V0) || SystemClock.uptimeMillis() >= j) {
                         u52Var.Z0 = null;
-                        rxb rxbVar2 = u52Var.c;
+                        yxb yxbVar2 = u52Var.c;
                         Context context = (eVar == null || eVar.getParentActivity() == null) ? u52Var.getContext() : eVar.getParentActivity();
                         if (context != null) {
-                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar2, context);
-                            String M0 = fi6.M0(2131742758, null);
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yxbVar2, context);
+                            String M0 = hi6.M0(2131742758, null);
                             de deVar = alertDialog$Builder.a;
                             deVar.S = M0;
                             s52 s52Var = new s52(u52Var, context);
                             s52Var.setTextSize(1, 18.0f);
-                            xyb.X(s52Var, vxb.d5, rxbVar2);
-                            xyb.D(s52Var, vxb.n5, rxbVar2);
-                            s52Var.setHint(fi6.M0(2131742722, null));
+                            ezb.X(s52Var, cyb.d5, yxbVar2);
+                            ezb.D(s52Var, cyb.n5, yxbVar2);
+                            s52Var.setHint(hi6.M0(2131742722, null));
                             s52Var.setText(u52Var.E0);
                             s52Var.setSelection(s52Var.length());
                             s52Var.setInputType(147457);
                             s52Var.setMaxLines(5);
                             s52Var.setImeOptions(6);
-                            xyb.F(s52Var, vxb.e6, vxb.f6, vxb.j7, rxbVar2);
+                            ezb.F(s52Var, cyb.e6, cyb.f6, cyb.j7, yxbVar2);
                             s52Var.setBackground(null);
                             s52Var.setPadding(0, bm.M(10.0f), bm.M(48.0f), bm.M(10.0f));
-                            dj2 dj2Var = new dj2(1, rxbVar2, context);
-                            int i4 = vxb.c6;
-                            tv9 c0 = vxb.c0(vxb.u0(i4, rxbVar2), 7, bm.M(12.0f));
-                            tyb M = xyb.M(i4);
+                            dj2 dj2Var = new dj2(1, yxbVar2, context);
+                            int i4 = cyb.c6;
+                            wv9 c0 = cyb.c0(cyb.u0(i4, yxbVar2), 7, bm.M(12.0f));
+                            azb M = ezb.M(i4);
                             dj2Var.setBackground(c0);
-                            xyb.j(dj2Var, c0, null, M, rxbVar2);
-                            dj2Var.e(fi6.M0(2131742629, null), "", !u52Var.F0 || u52Var.getPublicKey() == null, false, false);
+                            ezb.j(dj2Var, c0, null, M, yxbVar2);
+                            dj2Var.e(hi6.M0(2131742629, null), "", !u52Var.F0 || u52Var.getPublicKey() == null, false, false);
                             dj2Var.setMultiline(true);
                             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) dj2Var.getCheckBoxView().getLayoutParams();
                             layoutParams.topMargin = 0;
-                            layoutParams.gravity = (fi6.a0 ? 5 : 3) | 16;
+                            layoutParams.gravity = (hi6.a0 ? 5 : 3) | 16;
                             dj2Var.getCheckBoxView().setLayoutParams(layoutParams);
-                            dj2Var.setPadding(fi6.a0 ? bm.M(4.0f) : 0, bm.M(12.0f), fi6.a0 ? 0 : bm.M(4.0f), bm.M(12.0f));
+                            dj2Var.setPadding(hi6.a0 ? bm.M(4.0f) : 0, bm.M(12.0f), hi6.a0 ? 0 : bm.M(4.0f), bm.M(12.0f));
                             dj2Var.setEnabled(u52Var.getPublicKey() != null);
                             dj2Var.setOnClickListener(new le(dj2Var, (byte) 1));
                             LinearLayout linearLayout = new LinearLayout(context);
                             linearLayout.setOrientation(1);
-                            linearLayout.addView(s52Var, x2f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                            linearLayout.addView(dj2Var, x2f.t(-1, -2, 83, 8, 0, 8, 0));
+                            linearLayout.addView(s52Var, h3f.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
+                            linearLayout.addView(dj2Var, h3f.t(-1, -2, 83, 8, 0, 8, 0));
                             deVar.H = (byte) 6;
                             alertDialog$Builder.n(linearLayout);
                             deVar.a = bm.M(292.0f);
-                            alertDialog$Builder.g(fi6.M0(2131752564, null), new p32((byte) 6));
-                            alertDialog$Builder.j(fi6.M0(2131754479, null), new cf((Object) u52Var, (Object) s52Var, (Object) dj2Var, (byte) 22));
+                            alertDialog$Builder.g(hi6.M0(2131752564, null), new p32((byte) 6));
+                            alertDialog$Builder.j(hi6.M0(2131754479, null), new cf((Object) u52Var, (Object) s52Var, (Object) dj2Var, (byte) 22));
                             u52Var.e1 = deVar;
                             deVar.k0 = false;
                             deVar.setOnShowListener(new ch(s52Var, (byte) 3));
@@ -192,11 +192,11 @@ public final /* synthetic */ class hu implements Runnable {
                 dk.I(q92Var.d.k1.getParentActivity(), j, new pv2(q92Var), q92Var.c);
                 break;
             case 9:
-                bm.f3(new kc2((zu0) obj, wdf.b(wdf.c(j)), (byte) 12));
+                bm.f3(new kc2((zu0) obj, gef.b(gef.c(j)), (byte) 12));
                 break;
             case 10:
                 ir2 ir2Var = (ir2) obj;
-                ij7.s1(ir2Var.a).Z2(this.b, ir2Var.k1, true, false, new wq2(ir2Var, b3));
+                lj7.s1(ir2Var.a).Z2(this.b, ir2Var.k1, true, false, new wq2(ir2Var, b3));
                 break;
             case 11:
                 qr2 qr2Var = (qr2) obj;
@@ -214,55 +214,55 @@ public final /* synthetic */ class hu implements Runnable {
                 ConnectionsManager.lambda$getHostByName$20((String) obj, j);
                 break;
             case 13:
-                ((kj3) obj).s.g0(j, false);
+                ((lj3) obj).s.g0(j, false);
                 break;
             case 14:
-                nm3 nm3Var = (nm3) obj;
-                nm3Var.V4(true, true);
+                om3 om3Var = (om3) obj;
+                om3Var.V4(true, true);
                 ArrayList arrayList = new ArrayList();
-                arrayList.add(vl7.a(j, 0L));
-                nm3Var.E2.r(nm3Var, arrayList, null, false, nm3Var.L2, nm3Var.M2, nm3Var.N2, null);
+                arrayList.add(yl7.a(j, 0L));
+                om3Var.E2.r(om3Var, arrayList, null, false, om3Var.L2, om3Var.M2, om3Var.N2, null);
                 break;
             case 15:
-                z5a z5aVar = (z5a) obj;
-                z5aVar.getClass();
+                c6a c6aVar = (c6a) obj;
+                c6aVar.getClass();
                 try {
-                    wl7.a0(z5aVar.t0).b.executeFast("DELETE FROM search_recent WHERE did = " + j).stepThis().dispose();
+                    zl7.a0(c6aVar.t0).b.executeFast("DELETE FROM search_recent WHERE did = " + j).stepThis().dispose();
                     break;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             case 16:
-                ((sf5) obj).Z0(j, false);
+                ((uf5) obj).Z0(j, false);
                 break;
             case 17:
                 ((GroupCallMessagesController) obj).lambda$pushMessageToList$7(j);
                 break;
             case 18:
-                ((rc6) obj).presentFragment(gw1.da(j));
+                ((tc6) obj).presentFragment(gw1.da(j));
                 break;
             case 19:
-                zj6 zj6Var = (zj6) obj;
-                ArrayList arrayList2 = zj6Var.b;
-                ro6 ro6Var = zj6Var.a;
-                yj6 yj6Var = (yj6) ro6Var.f(j);
-                ro6Var.l(j);
-                if (yj6Var != null) {
+                bk6 bk6Var = (bk6) obj;
+                ArrayList arrayList2 = bk6Var.b;
+                to6 to6Var = bk6Var.a;
+                ak6 ak6Var = (ak6) to6Var.f(j);
+                to6Var.l(j);
+                if (ak6Var != null) {
                     TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
-                    tL_messages_editMessage.peer = zj6Var.getMessagesController().j1(yj6Var.a);
-                    tL_messages_editMessage.id = yj6Var.b;
+                    tL_messages_editMessage.peer = bk6Var.getMessagesController().j1(ak6Var.a);
+                    tL_messages_editMessage.id = ak6Var.b;
                     tL_messages_editMessage.flags |= TLObject.FLAG_14;
                     TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
                     tL_messages_editMessage.media = tL_inputMediaGeoLive;
                     tL_inputMediaGeoLive.stopped = true;
                     tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
-                    zj6Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new rj6(zj6Var, b3));
-                    arrayList2.remove(yj6Var);
-                    zj6Var.l(yj6Var, 1);
-                    bm.f3(new uj6(zj6Var, yj6Var, r9 ? (byte) 1 : (byte) 0));
+                    bk6Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new tj6(bk6Var, b3));
+                    arrayList2.remove(ak6Var);
+                    bk6Var.l(ak6Var, 1);
+                    bm.f3(new wj6(bk6Var, ak6Var, r9 ? (byte) 1 : (byte) 0));
                     if (arrayList2.isEmpty()) {
-                        zj6Var.r(true);
+                        bk6Var.r(true);
                         break;
                     }
                 }
@@ -278,39 +278,39 @@ public final /* synthetic */ class hu implements Runnable {
                 gw1Var.presentFragment(new ProfileActivity(bundle, null));
                 break;
             case 21:
-                ((nt7) obj).a(Long.valueOf(j));
+                ((qt7) obj).a(Long.valueOf(j));
                 break;
             case 22:
-                a18.b.add(Long.valueOf(j));
-                a18.j(j, 60000L);
-                ((cj7) obj).run();
-                e41 Q2 = a18.h().Q(R.raw.contact_check, 36, fi6.M0(2131749475, null));
+                d18.b.add(Long.valueOf(j));
+                d18.j(j, 60000L);
+                ((fj7) obj).run();
+                e41 Q2 = d18.h().Q(R.raw.contact_check, 36, hi6.M0(2131749475, null));
                 Q2.u = true;
                 Q2.j();
                 break;
             case 23:
-                ((vd8) obj).a.U(j <= 0);
+                ((yd8) obj).a.U(j <= 0);
                 break;
             case 24:
-                bm.g3((ne8) obj, Math.max(0L, 500 - (System.currentTimeMillis() - j)));
+                bm.g3((qe8) obj, Math.max(0L, 500 - (System.currentTimeMillis() - j)));
                 break;
             case 25:
-                gm8 gm8Var = (gm8) obj;
-                gm8Var.getClass();
-                gm8Var.h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
-                bm.g3(new cm8(gm8Var, (byte) 1), 100L);
+                jm8 jm8Var = (jm8) obj;
+                jm8Var.getClass();
+                jm8Var.h("seekTo(" + Math.round(j / 1000.0f) + ", true);");
+                bm.g3(new fm8(jm8Var, (byte) 1), 100L);
                 break;
             case 26:
-                hn8 hn8Var = (hn8) obj;
-                tx4 tx4Var = mn8.b;
-                if (hn8Var != null) {
-                    tx4Var.put(Long.valueOf(j), hn8Var);
+                kn8 kn8Var = (kn8) obj;
+                vx4 vx4Var = pn8.b;
+                if (kn8Var != null) {
+                    vx4Var.put(Long.valueOf(j), kn8Var);
                 }
-                if (tx4Var.get(Long.valueOf(j)) == null) {
-                    mn8.c.put(Long.valueOf(j), Boolean.TRUE);
+                if (vx4Var.get(Long.valueOf(j)) == null) {
+                    pn8.c.put(Long.valueOf(j), Boolean.TRUE);
                 }
-                mn8.e.remove(Long.valueOf(j));
-                ArrayList arrayList3 = (ArrayList) mn8.d.remove(Long.valueOf(j));
+                pn8.e.remove(Long.valueOf(j));
+                ArrayList arrayList3 = (ArrayList) pn8.d.remove(Long.valueOf(j));
                 if (arrayList3 != null) {
                     int size = arrayList3.size();
                     while (i3 < size) {
@@ -322,30 +322,30 @@ public final /* synthetic */ class hu implements Runnable {
                 }
                 break;
             case 27:
-                ds8 ds8Var = (ds8) obj;
+                gs8 gs8Var = (gs8) obj;
                 Activity v0 = bm.v0();
                 e S2 = LaunchActivity.S();
                 if (!PhotoViewer.r0().V0()) {
                     if (S2 != null) {
                         if (!S2.hasShownSheet()) {
-                            rxbVar = S2.getResourceProvider();
+                            yxbVar = S2.getResourceProvider();
                         }
                     }
-                    new v8b(v0, rxbVar, this.b, 15, "", new as8(ds8Var, (byte) 0), 0L).show();
+                    new y8b(v0, yxbVar, this.b, 15, "", new ds8(gs8Var, (byte) 0), 0L).show();
                     break;
                 }
-                rxbVar = new s83();
-                new v8b(v0, rxbVar, this.b, 15, "", new as8(ds8Var, (byte) 0), 0L).show();
+                yxbVar = new s83();
+                new y8b(v0, yxbVar, this.b, 15, "", new ds8(gs8Var, (byte) 0), 0L).show();
             case 28:
-                pp9 pp9Var = (pp9) obj;
-                dk.I(pp9Var.getParentActivity(), j, new fv8(pp9Var, b2), pp9Var.getResourceProvider());
+                tp9 tp9Var = (tp9) obj;
+                dk.I(tp9Var.getParentActivity(), j, new iv8(tp9Var, b2), tp9Var.getResourceProvider());
                 break;
             default:
-                oba obaVar = (oba) obj;
-                HashSet hashSet = obaVar.V1;
+                rba rbaVar = (rba) obj;
+                HashSet hashSet = rbaVar.V1;
                 hashSet.remove(Long.valueOf(j));
-                obaVar.P1.b(true, hashSet, new jba(obaVar, (byte) 4), null);
-                obaVar.d1(true, false);
+                rbaVar.P1.b(true, hashSet, new mba(rbaVar, (byte) 4), null);
+                rbaVar.d1(true, false);
                 break;
         }
     }

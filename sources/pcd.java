@@ -1,18 +1,51 @@
 // default package
 
-import android.os.Build;
-import android.view.animation.Interpolator;
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pcd {
-    public ocd a;
+public final class pcd extends ltc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rcd b;
 
-    public pcd(int i, Interpolator interpolator, long j) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            this.a = new ncd(pf3.b(i, interpolator, j));
-        } else {
-            this.a = new lcd(i, interpolator, j);
+    public /* synthetic */ pcd(rcd rcdVar, byte b) {
+        this.a = b;
+        this.b = rcdVar;
+    }
+
+    @Override // ktc
+    public final void c() {
+        View view;
+        byte b = this.a;
+        rcd rcdVar = this.b;
+        switch (b) {
+            case 0:
+                if (rcdVar.o && (view = rcdVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    rcdVar.d.setTranslationY(0.0f);
+                }
+                rcdVar.d.setVisibility(8);
+                rcdVar.d.setTransitioning(false);
+                rcdVar.s = null;
+                vj2 vj2Var = rcdVar.k;
+                if (vj2Var != null) {
+                    vj2Var.A(rcdVar.j);
+                    rcdVar.j = null;
+                    rcdVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = rcdVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = rrc.a;
+                    hrc.c(actionBarOverlayLayout);
+                    break;
+                }
+                break;
+            default:
+                rcdVar.s = null;
+                rcdVar.d.requestLayout();
+                break;
         }
     }
 }

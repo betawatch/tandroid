@@ -5,7 +5,7 @@ import android.graphics.RectF;
 import android.view.MotionEvent;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class m1 extends TextView {
     public boolean a;
@@ -15,7 +15,7 @@ public final class m1 extends TextView {
         if (this.a) {
             RectF rectF = bm.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), vxb.S1);
+            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), cyb.S1);
         }
         super.onDraw(canvas);
     }

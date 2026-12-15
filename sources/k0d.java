@@ -1,32 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class k0d extends qm3 {
-    public final ShapeDrawable H;
-    public final /* synthetic */ z0d I;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class k0d extends xr7 {
+    public final /* synthetic */ ViewGroup S1;
+    public final /* synthetic */ View[] T1;
+    public final /* synthetic */ Context U1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k0d(z0d z0dVar, Context context) {
-        super(context);
-        this.I = z0dVar;
-        this.H = vxb.Y(bm.M(22.0f), z0dVar.getThemedColor(vxb.X5));
+    public k0d(Context context, ViewGroup viewGroup, yxb yxbVar, ViewGroup viewGroup2, View[] viewArr, Context context2) {
+        super(context, viewGroup, yxbVar);
+        this.S1 = viewGroup2;
+        this.T1 = viewArr;
+        this.U1 = context2;
     }
 
-    @Override // qm3, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int ceil = (int) Math.ceil(getMetadata().g.a);
-        if (ceil > 0) {
-            ShapeDrawable shapeDrawable = this.H;
-            shapeDrawable.getPaint().setColor(this.I.getThemedColor(vxb.X5));
-            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
-            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
-            shapeDrawable.draw(canvas);
+    @Override // xr7, wz0
+    public final void J0(float f) {
+        super.J0(f);
+        if (this.S1 instanceof dtc) {
+            this.q0.setBounds(0, (int) f, this.b.getWidth(), this.b.getHeight());
         }
-        super.dispatchDraw(canvas);
+    }
+
+    @Override // wz0
+    public final boolean P0() {
+        return !(this.S1 instanceof dtc);
+    }
+
+    @Override // xr7
+    public final int T0() {
+        return cyb.u0(cyb.X5, this.H0);
+    }
+
+    @Override // xr7, vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        if (this.S1 instanceof dtc) {
+            View[] viewArr = this.T1;
+            if (viewArr[0] == null) {
+                lda ldaVar = new lda(this, this.U1);
+                viewArr[0] = ldaVar;
+                this.b.addView(ldaVar, 0, h3f.e(-1, 50, 80));
+            }
+            this.b.setBackground(null);
+            this.b.setPadding(0, 0, 0, 0);
+            this.j1.setPadding(0, 0, 0, 0);
+        }
     }
 }

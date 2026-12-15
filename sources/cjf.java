@@ -1,36 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cjf extends buf {
+public final class cjf extends luf {
     private static final cjf zzb;
     private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
+    private xlf zze;
+    private boolean zzf;
+    private long zzg;
+    private int zzh;
     private int zzi;
+    private int zzj;
+    private int zzk;
+    private int zzl;
+    private jpf zzm;
+    private int zzn;
+    private int zzo;
+    private boolean zzp;
+    private int zzq;
+    private int zzr;
+    private boolean zzs;
 
     static {
         cjf cjfVar = new cjf();
         zzb = cjfVar;
-        buf.e(cjf.class, cjfVar);
+        luf.e(cjf.class, cjfVar);
     }
 
-    @Override // buf
-    public final Object h(int i, buf bufVar) {
+    public static bjf l() {
+        return (bjf) zzb.j();
+    }
+
+    public static bjf m(cjf cjfVar) {
+        kuf j = zzb.j();
+        luf lufVar = j.a;
+        if (!lufVar.equals(cjfVar)) {
+            if (!j.b.g()) {
+                luf lufVar2 = (luf) lufVar.h(4, null);
+                gwf.c.a(lufVar2.getClass()).c(lufVar2, j.b);
+                j.b = lufVar2;
+            }
+            luf lufVar3 = j.b;
+            gwf.c.a(lufVar3.getClass()).c(lufVar3, cjfVar);
+        }
+        return (bjf) j;
+    }
+
+    public static cjf n() {
+        return zzb;
+    }
+
+    public static /* synthetic */ void o(cjf cjfVar, xlf xlfVar) {
+        cjfVar.zze = xlfVar;
+        cjfVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void p(cjf cjfVar, boolean z) {
+        cjfVar.zzd |= 2;
+        cjfVar.zzf = z;
+    }
+
+    public static /* synthetic */ void q(cjf cjfVar, long j) {
+        cjfVar.zzd |= 4;
+        cjfVar.zzg = j;
+    }
+
+    public static /* synthetic */ void r(cjf cjfVar, int i) {
+        cjfVar.zzd |= 64;
+        cjfVar.zzk = i;
+    }
+
+    public static /* synthetic */ void s(cjf cjfVar, int i) {
+        cjfVar.zzd |= 128;
+        cjfVar.zzl = i;
+    }
+
+    public static /* synthetic */ void t(cjf cjfVar, int i) {
+        cjfVar.zzd |= 1024;
+        cjfVar.zzo = i;
+    }
+
+    public static /* synthetic */ void u(cjf cjfVar, boolean z) {
+        cjfVar.zzd |= 2048;
+        cjfVar.zzp = z;
+    }
+
+    public static /* synthetic */ void v(cjf cjfVar, int i) {
+        cjfVar.zzd |= TLObject.FLAG_12;
+        cjfVar.zzq = i;
+    }
+
+    public static /* synthetic */ void w(cjf cjfVar, int i) {
+        cjfVar.zzd |= TLObject.FLAG_13;
+        cjfVar.zzr = i;
+    }
+
+    public static /* synthetic */ void x(cjf cjfVar, boolean z) {
+        cjfVar.zzd |= TLObject.FLAG_14;
+        cjfVar.zzs = z;
+    }
+
+    @Override // luf
+    public final Object h(int i, luf lufVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new yvf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", xl5.w, "zzf", iuf.x, "zzg", bm2.w, "zzh", "zzi"});
+            return new iwf(zzb, "\u0001\u000f\u0000\u0001\u0001\u000f\u000f\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဇ\u0001\u0003စ\u0002\u0004ဆ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007င\u0006\bင\u0007\tဉ\b\n᠌\t\u000bင\n\fဇ\u000b\rင\f\u000eင\r\u000fဇ\u000e", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", yef.n, "zzj", ule.f, "zzk", "zzl", "zzm", "zzn", hn7.r, "zzo", "zzp", "zzq", "zzr", "zzs"});
         }
         if (i2 == 3) {
             return new cjf();
         }
         if (i2 == 4) {
-            return new boe(zzb);
+            return new bjf(zzb);
         }
         if (i2 != 5) {
             return null;

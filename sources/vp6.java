@@ -1,17 +1,8 @@
 // default package
 
-import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface vp6 {
-    k55 B();
-
-    void H();
-
-    boolean X(MotionEvent motionEvent, boolean z);
-
-    k55 j();
-
-    void v();
+public final class vp6 extends View implements q06 {
 }

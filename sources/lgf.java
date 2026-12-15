@@ -1,44 +1,60 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class lgf {
-    public static quf j;
-    public static final gxf k;
-    public final String a;
-    public final String b;
-    public final cgf c;
-    public final ssa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new gxf(objArr);
-    }
-
-    public lgf(Context context, ssa ssaVar, cgf cgfVar) {
-        this.a = context.getPackageName();
-        this.b = tp2.a(context);
-        this.d = ssaVar;
-        this.c = cgfVar;
-        ohf.M3();
-        this.g = "vision-common";
-        ui9.O();
-        this.e = ui9.T(new fn7(this, (byte) 6));
-        ui9.O();
-        ssaVar.getClass();
-        this.f = ui9.T(new ocf(ssaVar, (byte) 1));
-        gxf gxfVar = k;
-        this.h = gxfVar.containsKey("vision-common") ? tv3.d(context, (String) gxfVar.get("vision-common"), false) : -1;
+public abstract class lgf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String k;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                k = "null";
+            } else {
+                try {
+                    k = obj.toString();
+                } catch (Exception e) {
+                    String x = io4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
+                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
+                }
+            }
+            objArr[i2] = k;
+            i2++;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
+        }
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
+        }
+        return sb.toString();
     }
 }

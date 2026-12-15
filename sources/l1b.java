@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l1b implements Runnable {
+public final /* synthetic */ class l1b implements pmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p4b b;
-    public final /* synthetic */ y15 c;
+    public final /* synthetic */ s4b b;
 
-    public /* synthetic */ l1b(p4b p4bVar, y15 y15Var, byte b) {
+    public /* synthetic */ l1b(s4b s4bVar, byte b) {
         this.a = b;
-        this.b = p4bVar;
-        this.c = y15Var;
+        this.b = s4bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // pmc
+    public final Object run() {
         byte b = this.a;
-        y15 y15Var = this.c;
-        p4b p4bVar = this.b;
+        s4b s4bVar = this.b;
         switch (b) {
             case 0:
-                if (y15Var != null) {
-                    y15Var.dismiss();
-                    p4bVar.M0 = true;
+                if (s4bVar.I) {
+                    return null;
                 }
-                p4bVar.dismiss();
-                break;
+                my0 my0Var = s4bVar.c;
+                e41.a(my0Var, new y2b(s4bVar, my0Var));
+                return new m41(my0Var, s4bVar.H0);
             default:
-                if (y15Var != null) {
-                    y15Var.dismiss();
-                    p4bVar.M0 = true;
-                }
-                p4bVar.dismiss();
-                break;
+                return s4bVar.j();
         }
     }
 }

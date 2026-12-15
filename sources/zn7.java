@@ -1,164 +1,111 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Date;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class zn7 extends h2 {
-    public static final /* synthetic */ vl4 J;
-    public static final /* synthetic */ vl4 K;
-    public static final /* synthetic */ vl4 L;
-    public static final /* synthetic */ vl4 M;
-    public static final /* synthetic */ vl4 N;
-    public static final /* synthetic */ vl4 O;
-    public static final /* synthetic */ vl4 P;
-    public static final /* synthetic */ vl4 Q;
-    public static final /* synthetic */ vl4 R;
-    public static final /* synthetic */ vl4 S;
-    public static final /* synthetic */ vl4 T;
-    public static final /* synthetic */ vl4 U;
-    public static final /* synthetic */ vl4 V;
-    public static final /* synthetic */ vl4 W;
-    public int E;
-    public int F;
-    public int G;
-    public int H;
-    public int I;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public double r;
-    public float s;
-    public es6 w;
-    public long x;
-    public int y;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class zn7 extends Drawable {
+    private final Path a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public boolean e;
+    public final gn f;
 
-    static {
-        pb4 pb4Var = new pb4(zn7.class, "MovieHeaderBox.java");
-        J = pb4Var.e(pb4Var.d("getCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
-        K = pb4Var.e(pb4Var.d("getModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
-        S = pb4Var.e(pb4Var.d("setModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "modificationTime", "void"));
-        T = pb4Var.e(pb4Var.d("setTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "timescale", "void"));
-        U = pb4Var.e(pb4Var.d("setDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "duration", "void"));
-        pb4Var.e(pb4Var.d("setRate", "com.coremedia.iso.boxes.MovieHeaderBox", "double", "rate", "void"));
-        pb4Var.e(pb4Var.d("setVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "float", "volume", "void"));
-        V = pb4Var.e(pb4Var.d("setMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
-        W = pb4Var.e(pb4Var.d("setNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "nextTrackId", "void"));
-        pb4Var.e(pb4Var.d("getPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        pb4Var.e(pb4Var.d("setPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewTime", "void"));
-        pb4Var.e(pb4Var.d("getPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        L = pb4Var.e(pb4Var.d("getTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        pb4Var.e(pb4Var.d("setPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewDuration", "void"));
-        pb4Var.e(pb4Var.d("getPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        pb4Var.e(pb4Var.d("setPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "posterTime", "void"));
-        pb4Var.e(pb4Var.d("getSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        pb4Var.e(pb4Var.d("setSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionTime", "void"));
-        pb4Var.e(pb4Var.d("getSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        pb4Var.e(pb4Var.d("setSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionDuration", "void"));
-        pb4Var.e(pb4Var.d("getCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
-        pb4Var.e(pb4Var.d("setCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "currentTime", "void"));
-        M = pb4Var.e(pb4Var.d("getDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        N = pb4Var.e(pb4Var.d("getRate", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "double"));
-        O = pb4Var.e(pb4Var.d("getVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "float"));
-        pb4Var.e(pb4Var.d("getMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
-        P = pb4Var.e(pb4Var.d("getNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
-        Q = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.lang.String"));
-        R = pb4Var.e(pb4Var.d("setCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "creationTime", "void"));
+    public zn7() {
+        Path path = new Path();
+        this.a = path;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.f = new gn(new ca7(this, (byte) 7), 320L, f73.h, 0);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint2.setPathEffect(new CornerPathEffect(bm.O(2.0f)));
+        paint2.setColor(-1);
+        paint3.setStyle(style);
+        paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        path.moveTo(-bm.O(3.75f), -bm.O(5.4166f));
+        path.lineTo(bm.O(3.75f), 0.0f);
+        path.lineTo(-bm.O(3.75f), bm.O(5.4166f));
+        path.close();
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = pse.b(w0f.h(byteBuffer));
-            this.f = pse.b(w0f.h(byteBuffer));
-            this.h = w0f.g(byteBuffer);
-            this.n = w0f.h(byteBuffer);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        float O = bm.O(1.66f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(O);
+        float O2 = bm.O(3.32f);
+        Paint paint2 = this.d;
+        paint2.setStrokeWidth(O2);
+        float d = this.f.d(this.e);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float O3 = bm.O(10.66f);
+        RectF rectF = bm.P;
+        rectF.set(centerX - O3, centerY - O3, centerX + O3, O3 + centerY);
+        canvas.drawRoundRect(rectF, bm.O(8.33f), bm.O(8.33f), paint);
+        if (d > 0.0f) {
+            canvas.saveLayerAlpha(rectF, rv7.d4, 31);
         } else {
-            this.e = pse.b(w0f.g(byteBuffer));
-            this.f = pse.b(w0f.g(byteBuffer));
-            this.h = w0f.g(byteBuffer);
-            this.n = w0f.g(byteBuffer);
+            canvas.save();
         }
-        this.r = w0f.d(byteBuffer);
-        this.s = w0f.e(byteBuffer);
-        w0f.f(byteBuffer);
-        w0f.g(byteBuffer);
-        w0f.g(byteBuffer);
-        this.w = es6.a(byteBuffer);
-        this.y = byteBuffer.getInt();
-        this.E = byteBuffer.getInt();
-        this.F = byteBuffer.getInt();
-        this.G = byteBuffer.getInt();
-        this.H = byteBuffer.getInt();
-        this.I = byteBuffer.getInt();
-        this.x = w0f.g(byteBuffer);
-    }
-
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(pse.a(date));
-            byteBuffer.putLong(pse.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putLong(this.n);
+        canvas.save();
+        canvas.translate(bm.O(1.0f) + centerX, centerY - bm.O(0.5f));
+        canvas.drawPath(this.a, this.c);
+        canvas.restore();
+        if (d <= 0.0f) {
+            canvas2 = canvas;
+        } else if (this.e) {
+            canvas2 = canvas;
+            canvas2.drawLine(centerX - bm.O(8.33f), centerY - bm.O(8.33f), ds1.h(16.66f, d, centerX - bm.O(8.33f)), ds1.h(16.66f, d, centerY - bm.O(8.33f)), paint2);
+            canvas2.drawLine(centerX - bm.O(8.33f), centerY - bm.O(8.33f), ds1.h(16.66f, d, centerX - bm.O(8.33f)), ds1.h(16.66f, d, centerY - bm.O(8.33f)), paint);
         } else {
-            byteBuffer.putInt((int) pse.a(date));
-            byteBuffer.putInt((int) pse.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt((int) this.n);
+            canvas2 = canvas;
+            canvas2.drawLine(bm.O(8.33f) + centerX, bm.O(8.33f) + centerY, (bm.O(8.33f) + centerX) - (bm.O(16.66f) * d), (bm.O(8.33f) + centerY) - (bm.O(16.66f) * d), paint2);
+            canvas2.drawLine(bm.O(8.33f) + centerX, bm.O(8.33f) + centerY, (bm.O(8.33f) + centerX) - (bm.O(16.66f) * d), (bm.O(8.33f) + centerY) - (bm.O(16.66f) * d), paint);
         }
-        x0f.b(byteBuffer, this.r);
-        x0f.c(byteBuffer, this.s);
-        x0f.d(0, byteBuffer);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(0);
-        this.w.b(byteBuffer);
-        byteBuffer.putInt(this.y);
-        byteBuffer.putInt(this.E);
-        byteBuffer.putInt(this.F);
-        byteBuffer.putInt(this.G);
-        byteBuffer.putInt(this.H);
-        byteBuffer.putInt(this.I);
-        byteBuffer.putInt((int) this.x);
+        canvas2.restore();
     }
 
-    @Override // z1
-    public final long getContentSize() {
-        return (e() == 1 ? 32L : 20L) + 80;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
     }
 
-    public final String toString() {
-        wha b = pb4.b(Q, this, this);
-        yk9.a().getClass();
-        yk9.b(b);
-        StringBuilder sb = new StringBuilder("MovieHeaderBox[creationTime=");
-        ds1.s(pb4.b(J, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        ds1.s(pb4.b(K, this, this));
-        sb.append(this.f);
-        sb.append(";timescale=");
-        ds1.s(pb4.b(L, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        ds1.s(pb4.b(M, this, this));
-        sb.append(this.n);
-        sb.append(";rate=");
-        ds1.s(pb4.b(N, this, this));
-        sb.append(this.r);
-        sb.append(";volume=");
-        ds1.s(pb4.b(O, this, this));
-        sb.append(this.s);
-        sb.append(";matrix=");
-        sb.append(this.w);
-        sb.append(";nextTrackId=");
-        ds1.s(pb4.b(P, this, this));
-        return a37.p(sb, this.x, "]");
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.b.setAlpha(i);
+        this.c.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.b.setColorFilter(colorFilter);
     }
 }

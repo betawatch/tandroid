@@ -1,68 +1,77 @@
 // default package
 
+import android.content.IntentFilter;
 import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class h17 {
     public final Bundle a;
-    public d27 b;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public h17(d27 d27Var, boolean z) {
-        if (d27Var == null) {
-            ei6.j("selector must not be null");
-            throw null;
-        }
+    public h17(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
         Bundle bundle = new Bundle();
         this.a = bundle;
-        this.b = d27Var;
-        bundle.putBundle("selector", d27Var.a);
-        bundle.putBoolean("activeScan", z);
+        if (str == null) {
+            xad.f("id must not be null");
+            throw null;
+        }
+        bundle.putString("id", str);
+        if (str2 != null) {
+            bundle.putString("name", str2);
+        } else {
+            xad.f("name must not be null");
+            throw null;
+        }
     }
 
-    public final void a() {
-        if (this.b == null) {
-            d27 b = d27.b(this.a.getBundle("selector"));
-            this.b = b;
-            if (b == null) {
-                this.b = d27.c;
+    public final void a(ArrayList arrayList) {
+        if (arrayList == null) {
+            gi6.j("filters must not be null");
+            return;
+        }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            IntentFilter intentFilter = (IntentFilter) obj;
+            if (intentFilter != null) {
+                ArrayList arrayList2 = this.c;
+                if (!arrayList2.contains(intentFilter)) {
+                    arrayList2.add(intentFilter);
+                }
             }
         }
     }
 
-    public final boolean b() {
-        return this.a.getBoolean("activeScan");
+    public final i17 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new i17(bundle);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof h17) {
-            h17 h17Var = (h17) obj;
-            a();
-            d27 d27Var = this.b;
-            h17Var.a();
-            if (d27Var.equals(h17Var.b) && b() == h17Var.b()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode() ^ (b() ? 1 : 0);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("DiscoveryRequest{ selector=");
-        a();
-        sb.append(this.b);
-        sb.append(", activeScan=");
-        sb.append(b());
-        sb.append(", isValid=");
-        a();
-        this.b.a();
-        sb.append(!r2.b.contains(null));
-        sb.append(" }");
-        return sb.toString();
+    public h17(i17 i17Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(i17Var.a);
+        this.b = i17Var.c();
+        this.c = i17Var.b();
+        this.d = i17Var.a();
     }
 }

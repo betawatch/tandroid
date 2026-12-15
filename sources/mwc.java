@@ -1,22 +1,30 @@
 // default package
 
-import org.webrtc.VideoFrame;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public abstract /* synthetic */ class mwc {
-    public static final /* synthetic */ int[] a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class mwc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nwc b;
 
-    static {
-        int[] iArr = new int[VideoFrame.TextureBuffer.Type.values().length];
-        a = iArr;
-        try {
-            iArr[VideoFrame.TextureBuffer.Type.OES.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
-        }
-        try {
-            a[VideoFrame.TextureBuffer.Type.RGB.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+    public /* synthetic */ mwc(nwc nwcVar, byte b) {
+        this.a = b;
+        this.b = nwcVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nwc nwcVar = this.b;
+        switch (b) {
+            case 0:
+                nwcVar.b.setVisibility(8);
+                break;
+            default:
+                nwcVar.c.setVisibility(8);
+                break;
         }
     }
 }

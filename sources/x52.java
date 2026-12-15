@@ -4,17 +4,17 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x52 implements o7, gq5, iq5, vd, xh0 {
+public final /* synthetic */ class x52 implements o7, iq5, kq5, vd, xh0 {
     public final /* synthetic */ i62 a;
 
     public /* synthetic */ x52(i62 i62Var) {
         this.a = i62Var;
     }
 
-    @Override // gq5
-    public final boolean a(MotionEvent motionEvent, t65 t65Var) {
+    @Override // iq5
+    public final boolean a(MotionEvent motionEvent, v65 v65Var) {
         MotionEvent motionEvent2;
         i62 i62Var = this.a;
         if (i62Var.b0 != 0.0f) {
@@ -24,7 +24,7 @@ public final /* synthetic */ class x52 implements o7, gq5, iq5, vd, xh0 {
         } else {
             motionEvent2 = null;
         }
-        boolean booleanValue = t65Var.a(motionEvent).booleanValue();
+        boolean booleanValue = v65Var.a(motionEvent).booleanValue();
         if (motionEvent2 != null) {
             motionEvent2.recycle();
         }
@@ -38,7 +38,7 @@ public final /* synthetic */ class x52 implements o7, gq5, iq5, vd, xh0 {
         i62Var.y0();
     }
 
-    @Override // iq5
+    @Override // kq5
     public final void c(int i) {
         View childAt;
         i62 i62Var = this.a;
@@ -48,29 +48,29 @@ public final /* synthetic */ class x52 implements o7, gq5, iq5, vd, xh0 {
             return;
         }
         View H = cvVar.H(childAt);
-        bh9 V = H == null ? null : cvVar.V(H);
+        eh9 V = H == null ? null : cvVar.V(H);
         if (V == null || V.b() != 0) {
             return;
         }
         int M = i62Var.G0 == 0 ? 0 : bm.M(66.0f);
         int top = childAt.getTop();
         if (top < (-M)) {
-            f15 d = i62Var.V.d();
-            i62Var.a0 = ((oef) a.j()).newCameraUpdateLatLngZoom((hq5) d.b, d.a);
+            h15 d = i62Var.V.d();
+            i62Var.a0 = ((yef) a.j()).newCameraUpdateLatLngZoom((jq5) d.b, d.a);
             cvVar.B0(0, top + M, null);
         }
     }
 
     @Override // o7
     public final void l(int i) {
-        q65 q65Var = this.a.V;
-        if (q65Var != null) {
+        s65 s65Var = this.a.V;
+        if (s65Var != null) {
             if (i == 2) {
-                q65Var.j(0);
+                s65Var.j(0);
             } else if (i == 3) {
-                q65Var.j(1);
+                s65Var.j(1);
             } else if (i == 4) {
-                q65Var.j(2);
+                s65Var.j(2);
             }
         }
     }

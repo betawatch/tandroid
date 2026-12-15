@@ -1,39 +1,83 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.UUID;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class u69 {
-    public final short a;
-    public final byte[] b;
-    public final Object c;
-    public final Object d;
+    public final /* synthetic */ byte a;
+    public final c3c b;
+    public final s68 c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public long i;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u69(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
-        this.c = str;
-        this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
-        this.b = bArr;
-    }
-
-    public final int a() {
-        short s = this.a;
-        if (s != 2) {
-            return s != 3 ? 0 : 512;
+    public u69(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new c3c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new s68();
+                break;
+            default:
+                this.b = new c3c(0L);
+                this.g = -9223372036854775807L;
+                this.h = -9223372036854775807L;
+                this.i = -9223372036854775807L;
+                this.c = new s68();
+                break;
         }
-        return 2048;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u69(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
-        this.c = uuid;
-        this.a = i;
-        this.b = bArr;
-        this.d = uuidArr;
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    }
+
+    public static long c(s68 s68Var) {
+        int i = s68Var.b;
+        if (s68Var.a() < 9) {
+            return -9223372036854775807L;
+        }
+        byte[] bArr = new byte[9];
+        s68Var.k(0, 9, bArr);
+        s68Var.N(i);
+        byte b = bArr[0];
+        if ((b & 196) != 68) {
+            return -9223372036854775807L;
+        }
+        byte b2 = bArr[2];
+        if ((b2 & 4) != 4) {
+            return -9223372036854775807L;
+        }
+        byte b3 = bArr[4];
+        if ((b3 & 4) != 4 || (bArr[5] & 1) != 1 || (bArr[8] & 3) != 3) {
+            return -9223372036854775807L;
+        }
+        long j = b;
+        long j2 = b2;
+        return (((56 & j) >> 3) << 30) | ((j & 3) << 28) | ((bArr[1] & 255) << 20) | (((j2 & 248) >> 3) << 15) | ((j2 & 3) << 13) | ((bArr[3] & 255) << 5) | ((b3 & 248) >> 3);
+    }
+
+    public final void a(yd3 yd3Var) {
+        byte b = this.a;
+        s68 s68Var = this.c;
+        switch (b) {
+            case 0:
+                byte[] bArr = nmc.b;
+                s68Var.L(bArr.length, bArr);
+                this.d = true;
+                yd3Var.f = 0;
+                break;
+            default:
+                byte[] bArr2 = nmc.b;
+                s68Var.L(bArr2.length, bArr2);
+                this.d = true;
+                yd3Var.f = 0;
+                break;
+        }
     }
 }

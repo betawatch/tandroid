@@ -1,34 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h9b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x9b b;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ h9b(x9b x9bVar, byte b) {
-        this.a = b;
-        this.b = x9bVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class h9b extends vsc {
+    public final Context a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final yxb e;
+    public final long f;
+    public gg9 g;
+    public l45 h;
+    public final ArrayList i = new ArrayList();
+
+    public h9b(Context context, int i, boolean z, long j, int i2, yxb yxbVar) {
+        this.a = context;
+        this.b = i;
+        this.c = z;
+        this.d = i2;
+        this.e = yxbVar;
+        this.f = j;
+        i();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x9b x9bVar = this.b;
-        switch (b) {
-            case 0:
-                x9bVar.J1 = true;
-                x9bVar.z0(null);
-                bm.g3(new h9b(x9bVar, (byte) 1), 240L);
-                break;
-            case 1:
-                x9bVar.dismiss();
-                break;
-            default:
-                m9b m9bVar = x9bVar.o1;
-                m9bVar.G = false;
-                m9bVar.invalidate();
-                break;
+    @Override // vsc
+    public final void b(View view, int i, int i2) {
+        gg9 gg9Var = this.g;
+        if (gg9Var != null) {
+            gg9Var.L(view);
         }
+    }
+
+    @Override // vsc
+    public final View d(int i) {
+        g9b g9bVar = new g9b(this.a, this.c, this.f, i, this.b, this.d, this.e);
+        if (this.g != null) {
+            g9bVar.setClipChildren(false);
+            g9bVar.setClipToPadding(false);
+            wjc wjcVar = g9bVar.a;
+            wjcVar.setClipToPadding(false);
+            wjcVar.z1(bm.M(12.0f), bm.M(16.0f), false);
+            wjcVar.h3.r = false;
+            wjcVar.setCaptureSectionsDecoratorAllowed(true);
+            wjcVar.setOverScrollMode(0);
+            l45 l45Var = this.h;
+            if (l45Var != null) {
+                l45Var.b(wjcVar);
+            }
+        }
+        return g9bVar;
+    }
+
+    @Override // vsc
+    public final int e() {
+        return this.i.size();
+    }
+
+    @Override // vsc
+    public final CharSequence g(int i) {
+        int h = h(i);
+        return h != 0 ? h != 1 ? h != 2 ? "" : hi6.M0(2131744478, null) : hi6.M0(2131744479, null) : hi6.M0(2131744480, null);
+    }
+
+    @Override // vsc
+    public final int h(int i) {
+        if (i < 0) {
+            return 0;
+        }
+        ArrayList arrayList = this.i;
+        if (i < arrayList.size()) {
+            return ((gic) arrayList.get(i)).A;
+        }
+        return 0;
+    }
+
+    public final void i() {
+        ArrayList arrayList = this.i;
+        arrayList.clear();
+        long j = this.f;
+        int i = this.b;
+        if (j == 0) {
+            d7b v = d7b.v(i, this.c);
+            arrayList.add(gic.F(0));
+            if (v.K(1)) {
+                arrayList.add(gic.F(1));
+            }
+            if (v.K(2)) {
+                arrayList.add(gic.F(2));
+                return;
+            }
+            return;
+        }
+        tu0 g = tu0.g(i);
+        arrayList.add(gic.F(0));
+        if (!g.k(j).a[1].isEmpty()) {
+            arrayList.add(gic.F(1));
+        }
+        if (g.k(j).a[2].isEmpty()) {
+            return;
+        }
+        arrayList.add(gic.F(2));
     }
 }

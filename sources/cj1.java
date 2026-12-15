@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cj1 implements qmc {
+public final /* synthetic */ class cj1 implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gj1 b;
 
@@ -13,22 +13,22 @@ public final /* synthetic */ class cj1 implements qmc {
         this.b = gj1Var;
     }
 
-    @Override // qmc
+    @Override // xmc
     public final void a(Object obj) {
         byte b = this.a;
         gj1 gj1Var = this.b;
         View view = (View) obj;
         switch (b) {
             case 0:
-                if (view instanceof a1c) {
-                    view.setBackgroundColor(vxb.u0(vxb.c5, gj1Var.b));
+                if (view instanceof h1c) {
+                    view.setBackgroundColor(cyb.u0(cyb.c5, gj1Var.b));
                     break;
                 }
                 break;
             default:
-                if (view instanceof a1c) {
-                    a1c a1cVar = (a1c) view;
-                    a1cVar.setFallbackWallpaper(a1cVar.H.a.b ? null : gj1Var.w);
+                if (view instanceof h1c) {
+                    h1c h1cVar = (h1c) view;
+                    h1cVar.setFallbackWallpaper(h1cVar.H.a.b ? null : gj1Var.w);
                     break;
                 }
                 break;

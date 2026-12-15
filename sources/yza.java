@@ -1,15 +1,32 @@
 // default package
 
-import android.graphics.Paint;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class yza implements qz2, n03 {
+    public final qz2 a;
+    public final d03 b;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public class yza extends cb6 {
-    public yza(zl1 zl1Var) {
-        super(zl1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (xg0.B1) {
-            this.c.setAntiAlias(false);
+    public yza(qz2 qz2Var, d03 d03Var) {
+        this.a = qz2Var;
+        this.b = d03Var;
+    }
+
+    @Override // n03
+    public final n03 getCallerFrame() {
+        qz2 qz2Var = this.a;
+        if (qz2Var instanceof n03) {
+            return (n03) qz2Var;
         }
+        return null;
+    }
+
+    @Override // qz2
+    public final d03 getContext() {
+        return this.b;
+    }
+
+    @Override // qz2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pd extends LinearLayout implements oxb {
+public final class pd extends LinearLayout implements vxb {
     public boolean a;
     public Paint b;
     public final Rect c;
@@ -53,8 +53,8 @@ public final class pd extends LinearLayout implements oxb {
         ((View) getParent()).getLocationOnScreen(this.d);
         float scaleX = getScaleX();
         float scaleY = getScaleY();
-        float z = go4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
-        float z2 = go4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
+        float z = io4.z(1.0f, scaleX, getPivotX(), getTranslationX() + getLeft() + r2[0]);
+        float z2 = io4.z(1.0f, scaleY, getPivotY(), getTranslationY() + getTop() + r2[1]);
         if (z == this.f && z2 == this.h && scaleX == this.n && scaleY == this.r) {
             return false;
         }
@@ -180,7 +180,7 @@ public final class pd extends LinearLayout implements oxb {
         int i3;
         int measuredHeight;
         int i4;
-        bb6 bb6Var;
+        db6 db6Var;
         ViewGroup viewGroup;
         de deVar = this.w;
         byte b = deVar.g0;
@@ -199,7 +199,7 @@ public final class pd extends LinearLayout implements oxb {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int f = zs8.f(48.0f, paddingLeft, TLObject.FLAG_30);
+        int f = ct8.f(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = deVar.u0;
         if (viewGroup2 != null) {
@@ -212,7 +212,7 @@ public final class pd extends LinearLayout implements oxb {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(bm.M(zs8.E(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(bm.M(ct8.E(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -222,9 +222,9 @@ public final class pd extends LinearLayout implements oxb {
         } else {
             i3 = paddingTop;
         }
-        hza hzaVar = deVar.f;
-        if (hzaVar != null) {
-            hzaVar.measure(f, i2);
+        kza kzaVar = deVar.f;
+        if (kzaVar != null) {
+            kzaVar.measure(f, i2);
         }
         FrameLayout frameLayout = deVar.s;
         if (frameLayout != null) {
@@ -238,9 +238,9 @@ public final class pd extends LinearLayout implements oxb {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) deVar.h.getLayoutParams();
             i3 -= (deVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        db9 db9Var = deVar.l0;
-        if (db9Var != null) {
-            db9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(deVar.b0), TLObject.FLAG_30));
+        gb9 gb9Var = deVar.l0;
+        if (gb9Var != null) {
+            gb9Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(deVar.b0), TLObject.FLAG_30));
             i3 -= deVar.l0.getMeasuredHeight();
         }
         View view = deVar.W;
@@ -283,18 +283,18 @@ public final class pd extends LinearLayout implements oxb {
                 measuredHeight = deVar.r.getMeasuredHeight() + layoutParams5.bottomMargin;
                 i4 = layoutParams5.topMargin;
             } else {
-                tx3 tx3Var = deVar.n;
-                if (tx3Var != null) {
-                    tx3Var.measure(f, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
+                vx3 vx3Var = deVar.n;
+                if (vx3Var != null) {
+                    vx3Var.measure(f, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31));
                     if (deVar.n.getVisibility() != 8) {
                         LinearLayout.LayoutParams layoutParams6 = (LinearLayout.LayoutParams) deVar.n.getLayoutParams();
                         measuredHeight = deVar.n.getMeasuredHeight() + layoutParams6.bottomMargin;
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                bb6Var = deVar.v0;
-                if (bb6Var != null) {
-                    bb6Var.measure(f, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f), TLObject.FLAG_30));
+                db6Var = deVar.v0;
+                if (db6Var != null) {
+                    db6Var.measure(f, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) deVar.v0.getLayoutParams();
                     int measuredHeight2 = i3 - ((deVar.v0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     deVar.w0.measure(f, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -303,8 +303,8 @@ public final class pd extends LinearLayout implements oxb {
                 }
             }
             i3 -= measuredHeight + i4;
-            bb6Var = deVar.v0;
-            if (bb6Var != null) {
+            db6Var = deVar.v0;
+            if (db6Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (deVar.X ? bm.M(8.0f) : 0));
@@ -333,7 +333,7 @@ public final class pd extends LinearLayout implements oxb {
         super.requestLayout();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         int f;
         int f2;
@@ -349,7 +349,7 @@ public final class pd extends LinearLayout implements oxb {
                 }
                 FrameLayout frameLayout = deVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    vxb.A1(deVar.S0, deVar.r.getBackground());
+                    cyb.A1(deVar.S0, deVar.r.getBackground());
                 }
                 rm0 rm0Var = deVar.E0;
                 if (rm0Var != null) {
@@ -360,40 +360,40 @@ public final class pd extends LinearLayout implements oxb {
                     pdVar.invalidate();
                 }
             }
-            bb6 bb6Var = deVar.v0;
-            if (bb6Var != null) {
-                bb6Var.setProgressColor(deVar.f(vxb.z5));
-                deVar.v0.setBackColor(deVar.f(vxb.A5));
+            db6 db6Var = deVar.v0;
+            if (db6Var != null) {
+                db6Var.setProgressColor(deVar.f(cyb.z5));
+                deVar.v0.setBackColor(deVar.f(cyb.A5));
                 deVar.v0.invalidate();
             }
-            if (deVar.w != null && (f = deVar.f(vxb.u5)) != deVar.b1) {
+            if (deVar.w != null && (f = deVar.f(cyb.u5)) != deVar.b1) {
                 deVar.b1 = f;
                 bm.x3(deVar.w, f);
             }
             if (deVar.e1) {
                 return;
             }
-            hza hzaVar = deVar.f;
-            if (hzaVar != null && hzaVar.getCurrentTextColor() == deVar.c1) {
-                hza hzaVar2 = deVar.f;
-                int f3 = deVar.f(vxb.d5);
+            kza kzaVar = deVar.f;
+            if (kzaVar != null && kzaVar.getCurrentTextColor() == deVar.c1) {
+                kza kzaVar2 = deVar.f;
+                int f3 = deVar.f(cyb.d5);
                 deVar.c1 = f3;
-                hzaVar2.setTextColor(f3);
+                kzaVar2.setTextColor(f3);
             }
-            tx3 tx3Var = deVar.n;
-            if (tx3Var == null || tx3Var.getCurrentTextColor() != deVar.d1) {
+            vx3 vx3Var = deVar.n;
+            if (vx3Var == null || vx3Var.getCurrentTextColor() != deVar.d1) {
                 return;
             }
-            tx3 tx3Var2 = deVar.n;
-            int f4 = deVar.f(deVar.X ? vxb.s6 : vxb.d5);
+            vx3 vx3Var2 = deVar.n;
+            int f4 = deVar.f(deVar.X ? cyb.s6 : cyb.d5);
             deVar.d1 = f4;
-            tx3Var2.setTextColor(f4);
+            vx3Var2.setTextColor(f4);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -5,9 +5,9 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class um3 extends fvb {
+public final class um3 extends mvb {
     public long E;
     public int F;
     public int G;
@@ -21,7 +21,7 @@ public final class um3 extends fvb {
         this.H = ym3Var;
     }
 
-    @Override // fvb
+    @Override // mvb
     public final void a() {
         ym3 ym3Var = this.H;
         Drawable drawable = ym3Var.P;
@@ -33,7 +33,7 @@ public final class um3 extends fvb {
         }
     }
 
-    @Override // fvb
+    @Override // mvb
     public final void b() {
         ym3 ym3Var = this.H;
         Drawable drawable = ym3Var.P;

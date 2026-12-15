@@ -1,47 +1,45 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.AbstractMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_ephemeral;
+import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class j74 extends i74 {
-    public final void b(int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, int i2) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            TLRPC.TL_message b = l74.b((TL_ephemeral.EphemeralMessage) obj);
-            int i4 = i;
-            ConcurrentHashMap concurrentHashMap3 = concurrentHashMap;
-            ConcurrentHashMap concurrentHashMap4 = concurrentHashMap2;
-            xa7 xa7Var = new xa7(i4, (TLRPC.Message) b, (AbstractMap) concurrentHashMap3, (AbstractMap) concurrentHashMap4, true, true);
-            long B0 = xa7.B0(b);
-            if (i2 != 0) {
-                b.edit_date = i2;
-                b.flags |= 32768;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class j74 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
+
+    public j74(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
+    }
+
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = fla.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
             }
-            ro6 ro6Var = this.b;
-            TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) ro6Var.f(B0);
-            if (tL_messages_messages == null) {
-                tL_messages_messages = new TLRPC.TL_messages_messages();
-                ro6Var.k(B0, tL_messages_messages);
-            }
-            tL_messages_messages.messages.add(b);
-            ro6 ro6Var2 = this.c;
-            ArrayList arrayList2 = (ArrayList) ro6Var2.f(B0);
-            if (arrayList2 == null) {
-                arrayList2 = go4.s(ro6Var2, B0);
-            }
-            arrayList2.add(xa7Var);
-            i = i4;
-            concurrentHashMap = concurrentHashMap3;
-            concurrentHashMap2 = concurrentHashMap4;
         }
+        return this.d;
+    }
+
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        fla.a.edit().putString(this.a, r3.name()).apply();
     }
 }

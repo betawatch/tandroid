@@ -26,14 +26,14 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.secretmedia.ExtendedDefaultDataSourceFactory;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class xj2 extends yq7 {
+public final class xj2 extends br7 {
     public static final zj2 l;
     public static final HashMap m;
     public final ExtendedDefaultDataSourceFactory e;
     public final p32 f;
-    public final ukf g;
+    public final elf g;
     public final HashMap h;
     public Pair i;
     public boolean j;
@@ -56,7 +56,7 @@ public final class xj2 extends yq7 {
         this.j = false;
         this.k = new AtomicInteger();
         this.f = new p32((byte) 13);
-        this.g = new ukf((byte) 19);
+        this.g = new elf((byte) 19);
         this.e = new ExtendedDefaultDataSourceFactory(a.b, "Mozilla/5.0 (X11; Linux x86_64; rv:10.0) Gecko/20150101 Firefox/47.0 (Chrome)");
     }
 
@@ -76,22 +76,22 @@ public final class xj2 extends yq7 {
                     }
                 }
             } catch (SocketException e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
-        return (String.valueOf(ipAddress & ov7.d4) + '.' + ((ipAddress >> 8) & ov7.d4) + '.' + ((ipAddress >> 16) & ov7.d4) + '.' + ((ipAddress >> 24) & ov7.d4)).concat(":61578");
+        return (String.valueOf(ipAddress & rv7.d4) + '.' + ((ipAddress >> 8) & rv7.d4) + '.' + ((ipAddress >> 16) & rv7.d4) + '.' + ((ipAddress >> 24) & rv7.d4)).concat(":61578");
     }
 
     public static String i(String str, String str2) {
-        return go4.x("http://", str, str2);
+        return io4.x("http://", str, str2);
     }
 
-    @Override // yq7
-    public final wq7 d(uq7 uq7Var) {
+    @Override // br7
+    public final zq7 d(xq7 xq7Var) {
         String str;
         int incrementAndGet = this.k.incrementAndGet();
-        StringBuilder l2 = ms9.l(incrementAndGet, "Request ", " ");
-        switch (uq7Var.g) {
+        StringBuilder l2 = ps9.l(incrementAndGet, "Request ", " ");
+        switch (xq7Var.g) {
             case 1:
                 str = "GET";
                 break;
@@ -146,12 +146,12 @@ public final class xj2 extends yq7 {
         }
         l2.append(str);
         l2.append(" ");
-        l2.append(uq7Var.f);
+        l2.append(xq7Var.f);
         l2.append(" ");
-        l2.append((String) uq7Var.i.get("range"));
+        l2.append((String) xq7Var.i.get("range"));
         Log.d("CAST_SERVER", l2.toString());
         try {
-            wq7 j = j(uq7Var);
+            zq7 j = j(xq7Var);
             m02 m02Var = j.e;
             m02Var.put("Access-Control-Allow-Origin", "*");
             m02Var.put("Access-Control-Max-Age", "3628800");
@@ -160,7 +160,7 @@ public final class xj2 extends yq7 {
             return j;
         } catch (Throwable unused) {
             Log.d("CAST_SERVER", "Error " + incrementAndGet);
-            wq7 b = yq7.b(29, "text/plain", "Error reading file");
+            zq7 b = br7.b(29, "text/plain", "Error reading file");
             m02 m02Var2 = b.e;
             m02Var2.put("Access-Control-Allow-Origin", "*");
             m02Var2.put("Access-Control-Max-Age", "3628800");
@@ -182,29 +182,29 @@ public final class xj2 extends yq7 {
                 this.j = true;
                 return;
             } catch (IOException e) {
-                irb.c(e);
+                prb.c(e);
                 return;
             }
         }
         if (z) {
             try {
-                yq7.c(this.a);
+                br7.c(this.a);
                 ArrayList arrayList = new ArrayList((List) this.c.c);
                 int size = arrayList.size();
                 int i = 0;
                 while (i < size) {
                     Object obj = arrayList.get(i);
                     i++;
-                    qq7 qq7Var = (qq7) obj;
-                    yq7.c(qq7Var.a);
-                    yq7.c(qq7Var.b);
+                    tq7 tq7Var = (tq7) obj;
+                    br7.c(tq7Var.a);
+                    br7.c(tq7Var.b);
                 }
                 Thread thread = this.b;
                 if (thread != null) {
                     thread.join();
                 }
             } catch (Exception e2) {
-                yq7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
+                br7.d.log(Level.SEVERE, "Could not stop all connections", (Throwable) e2);
             }
             this.j = false;
         }
@@ -217,21 +217,21 @@ public final class xj2 extends yq7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final wq7 j(uq7 uq7Var) {
+    public final zq7 j(xq7 xq7Var) {
         String str;
         a01 a01Var;
         long j;
         long j2;
-        wq7 b;
+        zq7 b;
         long parseLong;
         long j3;
         long j4;
-        String str2 = (String) uq7Var.i.get("host");
+        String str2 = (String) xq7Var.i.get("host");
         StringBuilder m2 = o40.m("http://", str2);
-        m2.append(uq7Var.f);
+        m2.append(xq7Var.f);
         String path = Uri.parse(m2.toString()).getPath();
-        if (zs8.c(6, uq7Var.g)) {
-            return yq7.b(2, "text/plain", "");
+        if (ct8.c(6, xq7Var.g)) {
+            return br7.b(2, "text/plain", "");
         }
         boolean equals = TextUtils.equals(path, "/");
         HashMap hashMap = this.h;
@@ -251,12 +251,12 @@ public final class xj2 extends yq7 {
                         sb.append('\n');
                     }
                     sb.append(i(str2, (String) entry.getKey()));
-                    oz6 oz6Var = ((zj2) entry.getValue()).b;
-                    if (oz6Var != null) {
-                        Bundle bundle = oz6Var.b;
-                        oz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
+                    rz6 rz6Var = ((zj2) entry.getValue()).b;
+                    if (rz6Var != null) {
+                        Bundle bundle = rz6Var.b;
+                        rz6.c(1, "com.google.android.gms.cast.metadata.TITLE");
                         String string = bundle.getString("com.google.android.gms.cast.metadata.TITLE");
-                        oz6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
+                        rz6.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
                         String string2 = bundle.getString("com.google.android.gms.cast.metadata.SUBTITLE");
                         if (string != null) {
                             sb.append(' ');
@@ -271,7 +271,7 @@ public final class xj2 extends yq7 {
                 }
                 i++;
             }
-            return yq7.b(2, "text/plain", sb.toString());
+            return br7.b(2, "text/plain", sb.toString());
         }
         zj2 zj2Var = (zj2) hashMap2.get(path);
         if (zj2Var == null) {
@@ -280,13 +280,13 @@ public final class xj2 extends yq7 {
         if (zj2Var == null) {
             Pair pair = this.i;
             File file = (pair == null || !((String) pair.first).equalsIgnoreCase(path)) ? null : (File) this.i.second;
-            return file != null ? new wq7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : yq7.b(16, "text/plain", "file not found");
+            return file != null ? new zq7(2, "image/jpeg", new BufferedInputStream(new FileInputStream(file)), file.length()) : br7.b(16, "text/plain", "file not found");
         }
         Uri uri = zj2Var.c;
-        String str3 = (String) uq7Var.i.get("host");
+        String str3 = (String) xq7Var.i.get("host");
         String str4 = zj2Var.a;
         if (uri.toString().startsWith("data:application/x-mpegurl;base64,")) {
-            return yq7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
+            return br7.b(2, str4, new String(Base64.decode(uri.toString().substring(34), 0)).replaceAll("mtproto:", i(str3, "/mtproto_")));
         }
         ca3 createDataSource = (uri.toString().startsWith("file://") ? uri.toString().startsWith("file:///android_asset/") ? this.f : this.g : this.e).createDataSource();
         Map map = Collections.EMPTY_MAP;
@@ -296,7 +296,7 @@ public final class xj2 extends yq7 {
         createDataSource.close();
         boolean equals2 = TextUtils.equals(str4, "application/x-mpegURL");
         if (!equals2) {
-            String str5 = (String) uq7Var.i.get("range");
+            String str5 = (String) xq7Var.i.get("range");
             if (!TextUtils.isEmpty(str5)) {
                 String substring = str5.trim().substring(6);
                 if (substring.startsWith("-")) {
@@ -332,20 +332,20 @@ public final class xj2 extends yq7 {
                     createDataSource.open(new ia3(uri, 1, null, map, j5, j6, null, 0));
                     createDataSource.read(bArr, 0, i2);
                     createDataSource.close();
-                    return yq7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
+                    return br7.b(2, str4, new String(bArr).replaceAll("mtproto:", i(str3, "/mtproto_")));
                 }
                 if (j != 0) {
                     j2 = open;
-                    b = new wq7(a01Var != null ? 6 : 2, zj2Var.a, new wj2(createDataSource, new ia3(uri, 1, null, map, j5, j6, null, 0)), j);
+                    b = new zq7(a01Var != null ? 6 : 2, zj2Var.a, new wj2(createDataSource, new ia3(uri, 1, null, map, j5, j6, null, 0)), j);
                 } else {
                     j2 = open;
-                    b = yq7.b(5, str4, str);
+                    b = br7.b(5, str4, str);
                 }
-                wq7 wq7Var = b;
+                zq7 zq7Var = b;
                 if (a01Var != null) {
-                    wq7Var.e.put("Content-Range", "bytes " + a01Var.a + "-" + a01Var.b + "/" + j2);
+                    zq7Var.e.put("Content-Range", "bytes " + a01Var.a + "-" + a01Var.b + "/" + j2);
                 }
-                return wq7Var;
+                return zq7Var;
             }
         }
         str = "";

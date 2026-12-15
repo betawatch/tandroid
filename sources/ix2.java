@@ -8,13 +8,13 @@ import org.telegram.messenger.SmsReceiver;
 import org.telegram.messenger.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ix2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ String b;
 
-    public /* synthetic */ ix2(nad nadVar, String str) {
+    public /* synthetic */ ix2(wad wadVar, String str) {
         this.a = (byte) 9;
         this.b = str;
     }
@@ -29,13 +29,13 @@ public final /* synthetic */ class ix2 implements Runnable {
                 a.b.getContentResolver().update(parse, contentValues, null, null);
                 return;
             case 1:
-                be4.h(this.b).d(0L);
+                de4.h(this.b).d(0L);
                 return;
             case 2:
                 String str = this.b;
                 try {
-                    zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
-                    zf4.j().a.flush();
+                    bg4.j().a.write(bg4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    bg4.j().a.flush();
                     return;
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -44,8 +44,8 @@ public final /* synthetic */ class ix2 implements Runnable {
             case 3:
                 String str2 = this.b;
                 try {
-                    zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
-                    zf4.j().a.flush();
+                    bg4.j().a.write(bg4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    bg4.j().a.flush();
                     return;
                 } catch (Exception e2) {
                     e2.printStackTrace();
@@ -54,8 +54,8 @@ public final /* synthetic */ class ix2 implements Runnable {
             case 4:
                 String str3 = this.b;
                 try {
-                    zf4.j().a.write(zf4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
-                    zf4.j().a.flush();
+                    bg4.j().a.write(bg4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    bg4.j().a.flush();
                     return;
                 } catch (Exception e3) {
                     e3.printStackTrace();
@@ -69,24 +69,24 @@ public final /* synthetic */ class ix2 implements Runnable {
                 String str4 = this.b;
                 int i = GcmPushListenerService.n;
                 if (o21.a) {
-                    zf4.b("Refreshed FCM token: " + str4);
+                    bg4.b("Refreshed FCM token: " + str4);
                 }
                 a.v();
                 PushListenerController.sendRegistrationToServer(2, str4);
                 return;
             case 6:
                 String str5 = this.b;
-                s95 s95Var = yye.b;
-                if (s95Var == null || !str5.equals(s95Var.d)) {
+                u95 u95Var = ize.b;
+                if (u95Var == null || !str5.equals(u95Var.d)) {
                     return;
                 }
-                yye.b.c("STORAGE_CANCELED");
-                yye.b.e();
+                ize.b.c("STORAGE_CANCELED");
+                ize.b.e();
                 return;
             case 7:
                 String str6 = this.b;
                 int i2 = SmsReceiver.a;
-                ov7.e().k(ov7.l4, str6);
+                rv7.e().k(rv7.l4, str6);
                 return;
             case 8:
                 bm.g(this.b);

@@ -1,14 +1,47 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public interface m2c {
+    void B(boolean z, float f);
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class m2c extends CancellationException {
-    public final transient n2c a;
+    void F(float f);
 
-    public m2c(String str, n2c n2cVar) {
-        super(str);
-        this.a = n2cVar;
-    }
+    void G(boolean z);
+
+    void I(float f, int i);
+
+    void L(float f);
+
+    void P(long j);
+
+    void Q(boolean z);
+
+    void R(float f, int i);
+
+    void U(float f);
+
+    void X(float f);
+
+    void Z(float f, int i);
+
+    void a0(float f);
+
+    void b0();
+
+    void c(int i);
+
+    void e0(float f);
+
+    void f0(int i, long j);
+
+    void j(float f);
+
+    void k0(long j);
+
+    void n(float f);
+
+    void p(long j, boolean z);
+
+    void y();
 }

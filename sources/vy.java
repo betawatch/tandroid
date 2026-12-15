@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class vy extends View {
     public final ImageReceiver a;
@@ -71,9 +71,9 @@ public final class vy extends View {
     }
 
     public void setAttachBot(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
-        TLRPC.TL_attachMenuBotIcon l0 = my6.l0(tL_attachMenuBot);
+        TLRPC.TL_attachMenuBotIcon l0 = py6.l0(tL_attachMenuBot);
         if (l0 != null) {
-            this.a.d0(qt5.b(l0.icon), "42_42", is3.f(l0.icon, vxb.k5, 1.0f, null), "svg", tL_attachMenuBot, 0);
+            this.a.d0(st5.b(l0.icon), "42_42", ks3.f(l0.icon, cyb.k5, 1.0f, null), "svg", tL_attachMenuBot, 0);
         }
     }
 

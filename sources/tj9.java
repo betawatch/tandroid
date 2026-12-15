@@ -1,24 +1,37 @@
 // default package
 
-import android.view.animation.Interpolator;
-import java.util.Collections;
-import java.util.Iterator;
+import android.app.Activity;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class tj9 implements Iterable {
-    public final pd6 a;
+public final class tj9 extends w31 {
+    public final uj9 c;
 
-    public tj9(sj9 sj9Var, Interpolator interpolator, long j) {
-        this.a = new pd6(new oq4(this, sj9Var, false, (byte) 21), interpolator, j);
+    public tj9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        uj9 uj9Var = new uj9();
+        this.c = uj9Var;
+        imageView.setImageDrawable(uj9Var);
     }
 
-    public final void h(Object obj, boolean z) {
-        this.a.m(obj != null ? Collections.singletonList(obj) : null, z);
+    @Override // i31
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        uj9 uj9Var = this.c;
+        uj9Var.getClass();
+        uj9Var.g = System.currentTimeMillis();
+        uj9Var.invalidateSelf();
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return this.a.b.iterator();
+    @Override // i31
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        uj9 uj9Var = this.c;
+        uj9Var.g = -1L;
+        uj9Var.invalidateSelf();
     }
 }

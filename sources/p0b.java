@@ -1,30 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Build;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class p0b extends kjc {
-    public final /* synthetic */ u0b Q;
+public final /* synthetic */ class p0b implements h45, i45 {
+    public final /* synthetic */ x0b a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p0b(u0b u0bVar, ag9 ag9Var, Context context, int i, cr8 cr8Var, rxb rxbVar) {
-        super(ag9Var, context, i, 0, true, cr8Var, rxbVar);
-        this.Q = u0bVar;
+    @Override // i45
+    public final int h() {
+        return this.a.T0();
     }
 
-    @Override // kjc, fg9
-    public final void t(bh9 bh9Var, int i) {
-        super.t(bh9Var, i);
-        View view = bh9Var.a;
-        if (view instanceof s0b) {
-            s0b s0bVar = (s0b) view;
-            q0b q0bVar = s0bVar.w;
-            boolean V0 = this.Q.V0(q0bVar);
-            s0bVar.c.g(V0, false);
-            s0bVar.r.a(V0, false);
-            s0bVar.setOnClickListener(new gy8(this, q0bVar, (byte) 19));
+    @Override // h45
+    public final void q(int i) {
+        x0b x0bVar = this.a;
+        st3 st3Var = x0bVar.i2;
+        if (Build.VERSION.SDK_INT < 31 || st3Var == null) {
+            return;
         }
+        if (j4e.a(i, 4)) {
+            st3Var.h(x0bVar.V0.e());
+        }
+        st3Var.e(x0bVar.n2, x0bVar.b.getWidth(), x0bVar.b.getHeight());
     }
 }

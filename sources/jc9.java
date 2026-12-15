@@ -1,56 +1,66 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class jc9 extends LinearLayout {
-    public boolean a;
+public final class jc9 extends ig9 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ yxb e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ qc9 h;
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        fc9 fc9Var = null;
-        if (this.a) {
-            i3 = 0;
+    public jc9(qc9 qc9Var, int i, Context context, yxb yxbVar, boolean z) {
+        this.h = qc9Var;
+        this.c = i;
+        this.d = context;
+        this.e = yxbVar;
+        this.f = z;
+    }
+
+    @Override // ig9
+    public final int b() {
+        qc9 qc9Var = this.h;
+        return qc9Var.n.size() + ((qc9Var.I.isEmpty() || lj7.s1(this.c).N3()) ? 0 : 1);
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        return i < this.h.n.size() ? 0 : 1;
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        if (eh9Var.f == 0) {
+            ((fc9) eh9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
+        }
+    }
+
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        FrameLayout fc9Var;
+        if (i != 0) {
+            qc9 qc9Var = this.h;
+            v97 v97Var = qc9Var.K;
+            if (v97Var == null) {
+                qc9Var.e();
+            } else if (v97Var.getParent() != null) {
+                ((ViewGroup) qc9Var.K.getParent()).removeView(qc9Var.K);
+            }
+            Context context = this.d;
+            fc9Var = new FrameLayout(context);
+            View view = new View(context);
+            ezb.i(view, ezb.K(0.06f, cyb.y8), this.e);
+            fc9Var.addView(view, h3f.c(8.0f, -1));
+            fc9Var.addView(qc9Var.K, h3f.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
         } else {
-            i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof nc9) {
-                    fc9Var = ((nc9) getChildAt(i4)).e;
-                    if (fc9Var.getAdapter().b() == fc9Var.getChildCount()) {
-                        int childCount = fc9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            fc9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(bm.M(1000.0f), 0), i2);
-                            if (fc9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = fc9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += bm.M(16.0f);
-                    }
-                }
-            }
+            fc9Var = new fc9(0, this.c, this.e, this.d, true, this.f);
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < bm.M(240.0f)) {
-            size = bm.M(240.0f);
-        }
-        if (size > bm.M(280.0f)) {
-            size = bm.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (fc9Var != null) {
-            for (int i6 = 0; i6 < fc9Var.getChildCount(); i6++) {
-                fc9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+        return new nf9(fc9Var);
     }
 }

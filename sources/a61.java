@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class a61 {
     public static volatile a61[] e = new a61[4];
@@ -49,12 +49,12 @@ public final class a61 {
             ArrayList arrayList = this.b;
             int indexOf = arrayList.indexOf(c);
             arrayList.remove(c);
-            ov7.f(this.a).k(ov7.L1, new Object[0]);
-            m41.b0(w51Var).U(fi6.M0(2131752690, null), true, new ml7((Object) this, indexOf, (Object) c, (byte) 8), new xw0(this, str, c, (byte) 7)).j();
+            rv7.f(this.a).k(rv7.L1, new Object[0]);
+            m41.b0(w51Var).U(hi6.M0(2131752690, null), true, new pl7((Object) this, indexOf, (Object) c, (byte) 8), new xw0(this, str, c, (byte) 7)).j();
         }
     }
 
-    public final void b(TL_account.TL_businessChatLink tL_businessChatLink, TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink, mx1 mx1Var) {
+    public final void b(TL_account.TL_businessChatLink tL_businessChatLink, TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink, nx1 nx1Var) {
         TL_account.editBusinessChatLink editbusinesschatlink = new TL_account.editBusinessChatLink();
         editbusinesschatlink.slug = tL_businessChatLink.link;
         if (!tL_inputBusinessChatLink.entities.isEmpty()) {
@@ -64,7 +64,7 @@ public final class a61 {
             tL_inputBusinessChatLink.flags |= 2;
         }
         editbusinesschatlink.link = tL_inputBusinessChatLink;
-        ConnectionsManager.getInstance(this.a).sendRequest(editbusinesschatlink, new oo0((Object) this, (Object) tL_businessChatLink, (Object) mx1Var, (byte) 9));
+        ConnectionsManager.getInstance(this.a).sendRequest(editbusinesschatlink, new oo0((Object) this, (Object) tL_businessChatLink, (Object) nx1Var, (byte) 9));
     }
 
     public final TL_account.TL_businessChatLink c(String str) {
@@ -104,8 +104,8 @@ public final class a61 {
             this.c = true;
             int i = this.a;
             if (z) {
-                wl7 a0 = wl7.a0(i);
-                a0.a.b(new mg7((Object) this, (Object) a0, z2, (byte) 6));
+                zl7 a0 = zl7.a0(i);
+                a0.a.b(new pg7((Object) this, (Object) a0, z2, (byte) 6));
             } else {
                 ConnectionsManager.getInstance(i).sendRequest(new TL_account.getBusinessChatLinks(), new y51(this, (byte) 0));
             }
@@ -114,7 +114,7 @@ public final class a61 {
 
     public final void f() {
         ArrayList arrayList = new ArrayList(this.b);
-        wl7 a0 = wl7.a0(this.a);
+        zl7 a0 = zl7.a0(this.a);
         a0.a.b(new z51(a0, arrayList, (byte) 0));
     }
 }

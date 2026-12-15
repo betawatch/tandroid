@@ -1,64 +1,36 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.Iterator;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nr3 implements Handler.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class nr3 implements Executor {
+    public static final nr3 a;
+    public static final /* synthetic */ nr3[] b;
 
-    public /* synthetic */ nr3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    static {
+        nr3 nr3Var = new nr3("INSTANCE", 0);
+        a = nr3Var;
+        b = new nr3[]{nr3Var};
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((rr3) obj).handleMessage(message);
-                return true;
-            case 1:
-                se6 se6Var = (se6) obj;
-                qe6 qe6Var = se6Var.c;
-                qe6Var.getClass();
-                Iterator it = se6Var.d.iterator();
-                while (it.hasNext()) {
-                    re6 re6Var = (re6) it.next();
-                    if (!re6Var.d && re6Var.c) {
-                        fo4 f = re6Var.b.f();
-                        re6Var.b = new w41();
-                        re6Var.c = false;
-                        qe6Var.e(re6Var.a, f);
-                    }
-                    rqb rqbVar = se6Var.b;
-                    rqbVar.getClass();
-                    if (rqbVar.a.hasMessages(1)) {
-                        return true;
-                    }
-                }
-                return true;
-            default:
-                za0 za0Var = (za0) obj;
-                int i = message.what;
-                if (i == 1) {
-                    ((pnb) za0Var.g).a();
-                } else if (i == 2) {
-                    ((qnb) za0Var.h).a();
-                } else if (i == 3) {
-                    ((rnb) za0Var.i).a();
-                } else {
-                    if (i != 4) {
-                        return false;
-                    }
-                    ((snb) za0Var.j).a();
-                }
-                return true;
-        }
+    public static nr3 valueOf(String str) {
+        return (nr3) Enum.valueOf(nr3.class, str);
+    }
+
+    public static nr3[] values() {
+        return (nr3[]) b.clone();
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "DirectExecutor";
     }
 }

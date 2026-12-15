@@ -1,89 +1,46 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface an8 {
-    void A0(View view);
+public final class an8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bn8 b;
 
-    boolean C2();
+    public /* synthetic */ an8(bn8 bn8Var, byte b) {
+        this.a = b;
+        this.b = bn8Var;
+    }
 
-    void D2(int i);
-
-    View E0();
-
-    boolean F();
-
-    boolean J0();
-
-    void K0(en8 en8Var);
-
-    void K1(View view);
-
-    int L0();
-
-    void O1();
-
-    void P0();
-
-    int R1();
-
-    boolean S();
-
-    boolean T(boolean z, float f, x7a x7aVar);
-
-    boolean U();
-
-    int U0();
-
-    void W0(float f);
-
-    float Z1();
-
-    boolean d1();
-
-    void f();
-
-    void g(long j);
-
-    boolean g1();
-
-    long getDuration();
-
-    boolean k();
-
-    void l();
-
-    uo8 m1();
-
-    void m2(int i, ArrayList arrayList);
-
-    long n();
-
-    void o(View view);
-
-    void p0(Rect rect);
-
-    void p2(Canvas canvas, int i, int i2);
-
-    View r0(LaunchActivity launchActivity);
-
-    boolean r1();
-
-    void s0(View view);
-
-    int v();
-
-    void v1();
-
-    boolean v2();
-
-    void y(SurfaceTexture surfaceTexture, Bitmap bitmap);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bn8 bn8Var = this.b;
+        switch (b) {
+            case 0:
+                bn8Var.h = false;
+                bn8Var.a = bn8Var.c;
+                bn8Var.invalidate();
+                int i = bn8Var.K;
+                if (i >= 0) {
+                    bn8Var.b(i);
+                    bn8Var.K = -1;
+                    break;
+                }
+                break;
+            default:
+                bn8Var.n = false;
+                bn8Var.h = false;
+                bn8Var.invalidate();
+                int i2 = bn8Var.K;
+                if (i2 >= 0) {
+                    bn8Var.b(i2);
+                    bn8Var.K = -1;
+                }
+                bn8Var.a();
+                break;
+        }
+    }
 }

@@ -1,75 +1,27 @@
 // default package
 
-import android.webkit.JavascriptInterface;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class fm8 {
-    public final /* synthetic */ cl8 a;
+public final /* synthetic */ class fm8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jm8 b;
 
-    public fm8(cl8 cl8Var) {
-        this.a = cl8Var;
+    public /* synthetic */ fm8(jm8 jm8Var, byte b) {
+        this.a = b;
+        this.b = jm8Var;
     }
 
-    @JavascriptInterface
-    public void onPlayerError(String str) {
-        bm.f3(new gi7(this, Integer.parseInt(str), (byte) 11));
-    }
-
-    @JavascriptInterface
-    public void onPlayerLoaded() {
-        bm.f3(new dm8(this, (byte) 0));
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyBufferedPosition(float f) {
-        this.a.K = f;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyCurrentPosition(int i) {
-        this.a.J = i * 1000;
-    }
-
-    @JavascriptInterface
-    public void onPlayerNotifyDuration(int i) {
-        cl8 cl8Var = this.a;
-        cl8Var.I = i * 1000;
-        String str = cl8Var.s;
-        if (str != null) {
-            cl8Var.g(str);
-            cl8Var.s = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        jm8 jm8Var = this.b;
+        switch (b) {
+            case 0:
+                jm8Var.d();
+                break;
+            default:
+                jm8Var.f();
+                break;
         }
-    }
-
-    @JavascriptInterface
-    public void onPlayerStateChange(String str) {
-        int i;
-        int parseInt = Integer.parseInt(str);
-        cl8 cl8Var = this.a;
-        boolean z = cl8Var.H;
-        boolean z2 = false;
-        byte b = 1;
-        cl8Var.H = parseInt == 1 || parseInt == 3;
-        cl8Var.a(z);
-        if (parseInt != 0) {
-            if (parseInt != 1) {
-                i = 2;
-                if (parseInt == 2) {
-                    i = 3;
-                } else if (parseInt != 3) {
-                    i = 1;
-                }
-            } else {
-                i = 3;
-            }
-            z2 = true;
-        } else {
-            i = 4;
-        }
-        if (i == 3 && cl8Var.h.getVisibility() != 4) {
-            bm.g3(new dm8(this, b), 300L);
-        }
-        bm.f3(new xx6(this, z2, i, b));
     }
 }

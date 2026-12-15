@@ -1,151 +1,105 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qz8 extends ol8 {
+public final class qz8 implements um0 {
     public final /* synthetic */ ProfileActivity a;
 
     public qz8(ProfileActivity profileActivity) {
         this.a = profileActivity;
     }
 
-    @Override // ol8, ul8
-    public final void F() {
-        this.a.f0.getImageReceiver().v0(true, true);
+    @Override // jm0
+    public final int A0() {
+        int A0 = a().A0();
+        RectF rectF = ProfileActivity.s7;
+        return hp2.f(this.a.g2(), A0, 352321535);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
-    /* JADX WARN: Type inference failed for: r12v8, types: [mf0] */
-    @Override // ol8, ul8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        boolean z3;
-        ez8 ez8Var;
-        int i2;
-        boolean z4;
-        long j;
-        ez8 ez8Var2;
-        ez8 ez8Var3;
-        g29 g29Var;
-        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
-        if (fileLocation != null) {
-            ProfileActivity profileActivity = this.a;
-            if (profileActivity.Y.getScaleX() <= 0.96f || !z2) {
-                if (profileActivity.e1 != 0) {
-                    TLRPC.FileLocation fileLocation2 = null;
-                    boolean z5 = false;
-                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
-                    ez8Var = profileActivity.o0;
-                    if (ez8Var != null) {
-                        int realCount = ez8Var.getRealCount();
-                        i2 = 0;
-                        while (i2 < realCount) {
-                            qt5 G = profileActivity.o0.G(i2);
-                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
-                                z3 = true;
-                                break;
-                            }
-                            i2++;
-                        }
-                    }
-                    i2 = -1;
-                    if (z3) {
-                        dz8 dz8Var = profileActivity.f0;
-                        if (i2 >= 0 && (ez8Var2 = profileActivity.o0) != null && ez8Var2.getVisibility() == 0) {
-                            if (i2 != profileActivity.o0.getRealPosition() && (g29Var = (ez8Var3 = profileActivity.o0).E0) != null) {
-                                ez8Var3.x(g29Var.j() + i2, false);
-                            }
-                            ?? currentItemView = profileActivity.o0.getCurrentItemView();
-                            if (currentItemView != 0) {
-                                dz8Var = currentItemView;
-                                z4 = true;
-                                int[] iArr = new int[2];
-                                dz8Var.getLocationInWindow(iArr);
-                                vl8 vl8Var = new vl8();
-                                vl8Var.b = iArr[0];
-                                vl8Var.c = iArr[1];
-                                vl8Var.d = dz8Var;
-                                ImageReceiver imageReceiver = dz8Var.getImageReceiver();
-                                vl8Var.a = imageReceiver;
-                                j = profileActivity.e1;
-                                if (j == 0) {
-                                    vl8Var.f = j;
-                                } else {
-                                    long j2 = profileActivity.f1;
-                                    if (j2 != 0) {
-                                        vl8Var.f = -j2;
-                                    }
-                                }
-                                vl8Var.e = imageReceiver.p();
-                                vl8Var.g = -1L;
-                                vl8Var.h = dz8Var.getImageReceiver().z();
-                                vl8Var.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
-                                vl8Var.p = profileActivity.e1 != profileActivity.getUserConfig().n;
-                                if (!z4 && profileActivity.Y.getScaleX() > 0.96f) {
-                                    z5 = true;
-                                }
-                                vl8Var.r = z5;
-                                vl8Var.s = z4;
-                                return vl8Var;
-                            }
-                        }
-                        z4 = false;
-                        int[] iArr2 = new int[2];
-                        dz8Var.getLocationInWindow(iArr2);
-                        vl8 vl8Var2 = new vl8();
-                        vl8Var2.b = iArr2[0];
-                        vl8Var2.c = iArr2[1];
-                        vl8Var2.d = dz8Var;
-                        ImageReceiver imageReceiver2 = dz8Var.getImageReceiver();
-                        vl8Var2.a = imageReceiver2;
-                        j = profileActivity.e1;
-                        if (j == 0) {
-                        }
-                        vl8Var2.e = imageReceiver2.p();
-                        vl8Var2.g = -1L;
-                        vl8Var2.h = dz8Var.getImageReceiver().z();
-                        vl8Var2.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
-                        vl8Var2.p = profileActivity.e1 != profileActivity.getUserConfig().n;
-                        if (!z4) {
-                            z5 = true;
-                        }
-                        vl8Var2.r = z5;
-                        vl8Var2.s = z4;
-                        return vl8Var2;
-                    }
-                } else {
-                    TLRPC.FileLocation fileLocation22 = null;
-                    boolean z52 = false;
-                    if (fileLocation22 == null) {
-                    }
-                    ez8Var = profileActivity.o0;
-                    if (ez8Var != null) {
-                    }
-                    i2 = -1;
-                    if (z3) {
-                    }
-                }
-            }
+    @Override // jm0
+    public final float J0() {
+        return -1.0f;
+    }
+
+    @Override // jm0
+    public final float K0() {
+        return -1.0f;
+    }
+
+    @Override // jm0
+    public final int K1() {
+        xm0 xm0Var = (xm0) a();
+        int a = xm0Var.a(xm0Var.e);
+        RectF rectF = ProfileActivity.s7;
+        return cyb.p1(1.0f - this.a.g2(), a);
+    }
+
+    @Override // jm0
+    public final int M() {
+        int M = a().M();
+        RectF rectF = ProfileActivity.s7;
+        return hp2.f(this.a.g2(), M, 553648127);
+    }
+
+    @Override // um0
+    public final float O() {
+        return ((xm0) a()).h;
+    }
+
+    @Override // um0
+    public final float T() {
+        ((xm0) a()).getClass();
+        return 0.0f;
+    }
+
+    @Override // um0
+    public final float W0() {
+        return a().W0();
+    }
+
+    public final um0 a() {
+        ProfileActivity profileActivity = this.a;
+        xm0 xm0Var = profileActivity.d6;
+        if (xm0Var != null) {
+            return xm0Var;
         }
-        return null;
+        xm0 l = q4e.l(profileActivity.A0);
+        profileActivity.d6 = l;
+        return l;
     }
 
-    @Override // ol8, ul8
-    public final void g(String str, String str2, boolean z) {
-        this.a.r0.p(str, str2, z);
+    @Override // jm0
+    public final float c1() {
+        return 0.0f;
+    }
+
+    @Override // jm0
+    public final int g1() {
+        return 0;
+    }
+
+    @Override // jm0
+    public final int h1() {
+        int h1 = a().h1();
+        RectF rectF = ProfileActivity.s7;
+        return cyb.p1(1.0f - this.a.g2(), h1);
+    }
+
+    @Override // um0
+    public final float i0() {
+        return ((xm0) a()).f;
+    }
+
+    @Override // jm0
+    public final int j0() {
+        return 0;
+    }
+
+    @Override // um0
+    public final float r0() {
+        return a().r0();
     }
 }

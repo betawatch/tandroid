@@ -1,20 +1,9 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ivb extends c4 {
-    public static final Parcelable.Creator<ivb> CREATOR = new xwe((byte) 16);
-    public String a;
-    public String b;
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.l(parcel, 3, this.b);
-        c9f.s(parcel, r);
-    }
+public abstract class ivb {
+    public static final w41 a = new w41((bm2) null, false);
+    public static final w41 b = new w41((bm2) null, true);
+    public static final w41 c = new w41(bm2.d, false);
 }

@@ -1,116 +1,39 @@
 // default package
 
-import android.os.Handler;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zv9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jw9 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class zv9 extends c4 {
+    public static final Parcelable.Creator<zv9> CREATOR = new mkd(17);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final int d;
+    public final int e;
 
-    public /* synthetic */ zv9(jw9 jw9Var, byte b) {
-        this.a = b;
-        this.b = jw9Var;
+    public zv9(int i, int i2, int i3, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = i2;
+        this.e = i3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        sw9 sw9Var;
-        byte b = this.a;
-        jw9 jw9Var = this.b;
-        switch (b) {
-            case 0:
-                jw9Var.U = false;
-                jw9Var.f();
-                mw9 mw9Var = jw9Var.w;
-                if (mw9Var != null) {
-                    long p = mw9Var.p();
-                    sw9 sw9Var2 = jw9Var.v;
-                    if (sw9Var2 != null && p != Long.MAX_VALUE) {
-                        sw9Var2.q = Math.max(0L, p) * 1000;
-                        Handler handler = sw9Var2.u;
-                        if (handler != null) {
-                            handler.removeCallbacks(sw9Var2.y0);
-                        }
-                    }
-                }
-                jw9Var.k();
-                mw9 mw9Var2 = jw9Var.w;
-                if (mw9Var2 != null) {
-                    mw9Var2.u();
-                    jw9Var.w = null;
-                }
-                jw9Var.Y = false;
-                cy9 cy9Var = (cy9) jw9Var.k.b;
-                cy9Var.i.post(new nx9(cy9Var, (byte) 3));
-                break;
-            case 1:
-                jw9Var.H();
-                break;
-            case 2:
-                jw9Var.r();
-                break;
-            case 3:
-                int x = jw9Var.x();
-                if (x != jw9Var.D0 && (sw9Var = jw9Var.v) != null) {
-                    jw9Var.D0 = x;
-                    sw9Var.s0 = x;
-                    Handler handler2 = sw9Var.u;
-                    if (sw9Var.r0 && handler2 != null) {
-                        handler2.post(new gi7((Object) sw9Var, x, (byte) 19));
-                    }
-                    jw9Var.j.b("display rotation applied: degrees=" + x);
-                    break;
-                }
-                break;
-            case 4:
-                jw9Var.c0();
-                break;
-            case 5:
-                jw9Var.d0 = true;
-                Handler handler3 = jw9Var.n;
-                if (handler3 != null) {
-                    handler3.post(new zv9(jw9Var, (byte) 6));
-                    break;
-                }
-                break;
-            case 6:
-                jw9Var.W();
-                break;
-            case 7:
-                mw9 mw9Var3 = jw9Var.x;
-                if (jw9Var.U && !jw9Var.Y && mw9Var3 != null && jw9Var.w == mw9Var3) {
-                    jw9Var.x = null;
-                    jw9Var.N(new IllegalStateException("Timed out waiting for synchronized audio and video start"));
-                    break;
-                }
-                break;
-            case 8:
-                if (jw9Var.U && !jw9Var.Y && !jw9Var.d0 && jw9Var.z != null) {
-                    jw9Var.j.b("active camera first frame timeout: dualActive=" + jw9Var.m0 + ", captureFrames=" + jw9Var.Z0 + ", retried=" + jw9Var.e0 + ", segmentElapsedMs=" + jw9.y(jw9Var.E0));
-                    if (!jw9Var.e0) {
-                        jw9Var.e0 = true;
-                        if (!jw9Var.m0) {
-                            jw9Var.j("active camera delivered no frames", null);
-                            break;
-                        } else {
-                            jw9Var.z("active camera delivered no frames", null, false);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (jw9Var.m0 && jw9Var.M > 0.0f) {
-                    if (jw9Var.U && !jw9Var.V && jw9Var.z != null && jw9Var.n0) {
-                        jw9Var.w("zoom requested", null, 5);
-                        break;
-                    }
-                } else {
-                    jw9Var.a();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        m9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        m9f.s(parcel, r);
     }
 }

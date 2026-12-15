@@ -1,62 +1,7 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public final class tt5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
-
-    public tt5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            pt5.z().D(this.a);
-        }
-    }
-
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = pt5.z().l(this.a);
-        if (!pt5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof ab9) {
-                        ((ab9) drawable).y(false);
-                    } else if (drawable instanceof fn) {
-                        ((fn) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
-                    }
-                }
-            }
-        }
-        this.a = null;
-        this.c = null;
-        this.d = null;
-    }
-
-    public tt5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
-    }
+    public static final tt5 a = new tt5();
 }

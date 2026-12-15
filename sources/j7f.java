@@ -1,19 +1,87 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class j7f extends c2f {
-    public final byte[] c;
-
-    public j7f(byte[] bArr) {
-        super(Arrays.copyOfRange(bArr, 0, 25));
-        this.c = bArr;
+public abstract class j7f {
+    public static void a(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        gi6.j(str);
     }
 
-    @Override // c2f
-    public final byte[] T() {
-        return this.c;
+    public static void b(boolean z) {
+        if (z) {
+            return;
+        }
+        id8.h();
+    }
+
+    public static void c(boolean z, String str, Object... objArr) {
+        if (!z) {
+            throw new IllegalArgumentException(String.format(str, objArr));
+        }
+    }
+
+    public static void d(Handler handler) {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != handler.getLooper()) {
+            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
+            String name2 = handler.getLooper().getThread().getName();
+            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
+            d37.u(sb, "Must be called on ", name2, " thread, but got ", name);
+            nfc.i(sb, ".");
+        }
+    }
+
+    public static void e(String str) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            return;
+        }
+        prb.b(str);
+    }
+
+    public static void f(String str) {
+        if (TextUtils.isEmpty(str)) {
+            gi6.j("Given String is empty or null");
+        }
+    }
+
+    public static void g(String str, String str2) {
+        if (TextUtils.isEmpty(str)) {
+            gi6.j(str2);
+        }
+    }
+
+    public static void h(Object obj) {
+        if (obj != null) {
+            return;
+        }
+        xad.f("null reference");
+    }
+
+    public static void i(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        xad.f(str);
+    }
+
+    public static void j(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        prb.b(str);
+    }
+
+    public static void k(boolean z) {
+        if (z) {
+            return;
+        }
+        prb.a();
     }
 }

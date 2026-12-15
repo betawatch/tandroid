@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzfx extends spb implements ew4 {
+final class zzfx extends zpb implements gw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzgb zzc;
@@ -25,9 +25,9 @@ final class zzfx extends spb implements ew4 {
         return zzfxVar;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfx) create((zzgr) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzfx) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x0087, code lost:
@@ -53,7 +53,7 @@ final class zzfx extends spb implements ew4 {
         m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                q8f.b(obj);
+                a9f.b(obj);
                 zzgrVar = (zzgr) this.zzf;
                 zzfpVar = this.zzc.zza;
                 long j = this.zzd;
@@ -69,10 +69,10 @@ final class zzfx extends spb implements ew4 {
             if (i == 1) {
                 zzgrVar = (zzgr) this.zza;
                 zzgrVar2 = (zzgr) this.zzf;
-                q8f.b(obj);
+                a9f.b(obj);
             } else if (i == 2) {
                 zzgrVar3 = (zzgr) this.zzf;
-                q8f.b(obj);
+                a9f.b(obj);
                 zzxn zzxnVar = (zzxn) obj;
                 zzgb zzgbVar = this.zzc;
                 zzgbVar.zze = zzxnVar;
@@ -83,14 +83,14 @@ final class zzfx extends spb implements ew4 {
                 obj = zzfpVar2.zzn(zzxnVar, j2, this);
             } else {
                 if (i != 3) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     zzgb zzgbVar2 = this.zzc;
                     zzdsVar = zzdv.zzb;
                     zzgbVar2.zzf = zzdsVar;
-                    return Boolean.valueOf(((gs2) this.zze).B(fjc.a));
+                    return Boolean.valueOf(((gs2) this.zze).B(mjc.a));
                 }
                 zzgrVar3 = (zzgr) this.zzf;
-                q8f.b(obj);
+                a9f.b(obj);
                 this.zzf = null;
                 this.zzb = 4;
             }

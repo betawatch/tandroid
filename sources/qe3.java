@@ -5,18 +5,18 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class qe3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ bh9 b;
+    public final /* synthetic */ eh9 b;
     public final /* synthetic */ View c;
     public final /* synthetic */ ViewPropertyAnimator d;
     public final /* synthetic */ ve3 e;
 
-    public qe3(ve3 ve3Var, bh9 bh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+    public qe3(ve3 ve3Var, eh9 eh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
         this.e = ve3Var;
-        this.b = bh9Var;
+        this.b = eh9Var;
         this.d = viewPropertyAnimator;
         this.c = view;
     }
@@ -42,7 +42,7 @@ public final class qe3 extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        bh9 bh9Var = this.b;
+        eh9 eh9Var = this.b;
         ve3 ve3Var = this.e;
         ViewPropertyAnimator viewPropertyAnimator = this.d;
         switch (b) {
@@ -57,15 +57,15 @@ public final class qe3 extends AnimatorListenerAdapter {
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
                 ve3Var.Q();
-                ve3Var.d(bh9Var);
-                ve3Var.A.remove(bh9Var);
+                ve3Var.d(eh9Var);
+                ve3Var.A.remove(eh9Var);
                 ve3Var.G();
                 break;
             default:
                 viewPropertyAnimator.setListener(null);
                 ve3Var.M();
-                ve3Var.u(bh9Var);
-                ve3Var.y.remove(bh9Var);
+                ve3Var.u(eh9Var);
+                ve3Var.y.remove(eh9Var);
                 ve3Var.G();
                 break;
         }
@@ -76,9 +76,9 @@ public final class qe3 extends AnimatorListenerAdapter {
         byte b = this.a;
     }
 
-    public qe3(ve3 ve3Var, bh9 bh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+    public qe3(ve3 ve3Var, eh9 eh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
         this.e = ve3Var;
-        this.b = bh9Var;
+        this.b = eh9Var;
         this.c = view;
         this.d = viewPropertyAnimator;
     }

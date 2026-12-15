@@ -1,122 +1,160 @@
 // default package
 
+import android.content.Context;
+import android.os.Bundle;
 import android.os.Looper;
 import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class lqd {
-    public static ClassLoader a;
-    public static Thread b;
-    public static final String[] c = {"Ad", "what's this?", "Ad · what's this?", "Sponsored"};
-    public static long d = 1;
+public final class lqd extends h27 {
+    public static final bl6 f = new bl6("MRDiscoveryCallback", null);
+    public final eza e;
+    public final Map c = DesugarCollections.synchronizedMap(new HashMap());
+    public final LinkedHashSet d = new LinkedHashSet();
+    public final Set b = DesugarCollections.synchronizedSet(new LinkedHashSet());
+    public final iqd a = new iqd(this);
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x00aa, code lost:
-    
-        if (r2 == null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static synchronized ClassLoader a() {
-        ClassLoader classLoader;
-        SecurityException e;
-        Thread thread;
-        ThreadGroup threadGroup;
-        synchronized (lqd.class) {
-            classLoader = a;
-            if (classLoader == null) {
-                Thread thread2 = b;
-                ClassLoader classLoader2 = null;
-                if (thread2 == null) {
-                    ThreadGroup threadGroup2 = Looper.getMainLooper().getThread().getThreadGroup();
-                    if (threadGroup2 == null) {
-                        thread2 = null;
-                    } else {
-                        synchronized (Void.class) {
-                            try {
-                                try {
-                                    int activeGroupCount = threadGroup2.activeGroupCount();
-                                    ThreadGroup[] threadGroupArr = new ThreadGroup[activeGroupCount];
-                                    threadGroup2.enumerate(threadGroupArr);
-                                    int i = 0;
-                                    int i2 = 0;
-                                    while (true) {
-                                        if (i2 >= activeGroupCount) {
-                                            threadGroup = null;
-                                            break;
-                                        }
-                                        threadGroup = threadGroupArr[i2];
-                                        if ("dynamiteLoader".equals(threadGroup.getName())) {
-                                            break;
-                                        }
-                                        i2++;
-                                    }
-                                    if (threadGroup == null) {
-                                        threadGroup = new ThreadGroup(threadGroup2, "dynamiteLoader");
-                                    }
-                                    int activeCount = threadGroup.activeCount();
-                                    Thread[] threadArr = new Thread[activeCount];
-                                    threadGroup.enumerate(threadArr);
-                                    while (true) {
-                                        if (i >= activeCount) {
-                                            thread = null;
-                                            break;
-                                        }
-                                        thread = threadArr[i];
-                                        if ("GmsDynamite".equals(thread.getName())) {
-                                            break;
-                                        }
-                                        i++;
-                                    }
-                                    if (thread == null) {
-                                        try {
-                                            xjd xjdVar = new xjd(threadGroup, "GmsDynamite");
-                                            try {
-                                                xjdVar.setContextClassLoader(null);
-                                                xjdVar.start();
-                                                thread = xjdVar;
-                                            } catch (SecurityException e2) {
-                                                e = e2;
-                                                thread = xjdVar;
-                                                String message = e.getMessage();
-                                                StringBuilder sb = new StringBuilder(String.valueOf(message).length() + 39);
-                                                sb.append("Failed to enumerate thread/threadgroup ");
-                                                sb.append(message);
-                                                Log.w("DynamiteLoaderV2CL", sb.toString());
-                                                thread2 = thread;
-                                                b = thread2;
-                                            }
-                                        } catch (SecurityException e3) {
-                                            e = e3;
-                                        }
-                                    }
-                                } catch (SecurityException e4) {
-                                    e = e4;
-                                    thread = null;
-                                }
-                            } finally {
-                            }
-                        }
-                        thread2 = thread;
-                    }
-                    b = thread2;
+    public lqd(Context context) {
+        this.e = new eza(context, (byte) 16);
+    }
+
+    @Override // h27
+    public final void d(m27 m27Var) {
+        f.b("MediaRouterDiscoveryCallback.onRouteAdded.", new Object[0]);
+        o(m27Var, true);
+    }
+
+    @Override // h27
+    public final void e(m27 m27Var) {
+        f.b("MediaRouterDiscoveryCallback.onRouteChanged.", new Object[0]);
+        o(m27Var, true);
+    }
+
+    @Override // h27
+    public final void f(m27 m27Var) {
+        f.b("MediaRouterDiscoveryCallback.onRouteRemoved.", new Object[0]);
+        o(m27Var, false);
+    }
+
+    public final void m() {
+        bl6 bl6Var = f;
+        bl6Var.b(io4.n(this.d.size(), "Starting RouteDiscovery with ", " IDs"), new Object[0]);
+        bl6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            n();
+        } else {
+            new ai9(Looper.getMainLooper(), (byte) 3).post(new ppd(this, (byte) 1));
+        }
+    }
+
+    public final void n() {
+        eza ezaVar = this.e;
+        o27 o27Var = (o27) ezaVar.c;
+        if (o27Var == null) {
+            o27Var = o27.d((Context) ezaVar.b);
+            ezaVar.c = o27Var;
+        }
+        o27Var.h(this);
+        synchronized (this.d) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                String str = (String) it.next();
+                String a = k6e.a(str);
+                ArrayList<String> arrayList = new ArrayList<>();
+                if (!arrayList.contains(a)) {
+                    arrayList.add(a);
                 }
-                synchronized (thread2) {
-                    try {
-                        classLoader2 = b.getContextClassLoader();
-                    } catch (SecurityException e5) {
-                        String message2 = e5.getMessage();
-                        StringBuilder sb2 = new StringBuilder(String.valueOf(message2).length() + 41);
-                        sb2.append("Failed to get thread context classloader ");
-                        sb2.append(message2);
-                        Log.w("DynamiteLoaderV2CL", sb2.toString());
-                    }
+                Bundle bundle = new Bundle();
+                bundle.putStringArrayList("controlCategories", arrayList);
+                g27 g27Var = new g27(bundle, arrayList);
+                if (((cqd) this.c.get(str)) == null) {
+                    this.c.put(str, new cqd(g27Var));
                 }
-                classLoader = classLoader2;
-                a = classLoader;
+                f.b("Adding mediaRouter callback for control category " + k6e.a(str), new Object[0]);
+                eza ezaVar2 = this.e;
+                o27 o27Var2 = (o27) ezaVar2.c;
+                if (o27Var2 == null) {
+                    o27Var2 = o27.d((Context) ezaVar2.b);
+                    ezaVar2.c = o27Var2;
+                }
+                o27Var2.a(g27Var, this, 4);
             }
         }
-        return classLoader;
+        f.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
+    }
+
+    public final void o(m27 m27Var, boolean z) {
+        boolean z2;
+        Set z3;
+        boolean remove;
+        bl6 bl6Var = f;
+        bl6Var.b("MediaRouterDiscoveryCallback.updateRouteToAppIds (add=%b) route %s", Boolean.valueOf(z), m27Var);
+        synchronized (this.c) {
+            bl6Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
+            z2 = false;
+            for (Map.Entry entry : this.c.entrySet()) {
+                String str = (String) entry.getKey();
+                cqd cqdVar = (cqd) entry.getValue();
+                if (m27Var.h(cqdVar.b)) {
+                    bl6 bl6Var2 = f;
+                    if (z) {
+                        bl6Var2.b("Adding/updating route for appId " + str, new Object[0]);
+                        remove = cqdVar.a.add(m27Var);
+                        if (!remove) {
+                            Log.w(bl6Var2.a, bl6Var2.d("Route " + String.valueOf(m27Var) + " already exists for appId " + str, new Object[0]));
+                        }
+                    } else {
+                        bl6Var2.b("Removing route for appId " + str, new Object[0]);
+                        remove = cqdVar.a.remove(m27Var);
+                        if (!remove) {
+                            Log.w(bl6Var2.a, bl6Var2.d("Route " + String.valueOf(m27Var) + " already removed from appId " + str, new Object[0]));
+                        }
+                    }
+                    z2 = remove;
+                }
+            }
+        }
+        if (z2) {
+            f.b("Invoking callback.onRouteUpdated.", new Object[0]);
+            synchronized (this.b) {
+                HashMap hashMap = new HashMap();
+                synchronized (this.c) {
+                    try {
+                        for (String str2 : this.c.keySet()) {
+                            cqd cqdVar2 = (cqd) this.c.get(mhf.a(str2));
+                            if (cqdVar2 == null) {
+                                int i = hke.r;
+                                z3 = wme.G;
+                            } else {
+                                LinkedHashSet linkedHashSet = cqdVar2.a;
+                                int i2 = hke.r;
+                                Object[] array = linkedHashSet.toArray();
+                                z3 = hke.z(array.length, array);
+                            }
+                            if (!z3.isEmpty()) {
+                                hashMap.put(str2, z3);
+                            }
+                        }
+                    } finally {
+                    }
+                }
+                ymd.b(hashMap.entrySet());
+                Iterator it = this.b.iterator();
+                if (it.hasNext()) {
+                    if (it.next() != null) {
+                        throw new ClassCastException();
+                    }
+                    throw null;
+                }
+            }
+        }
     }
 }

@@ -5,9 +5,9 @@ import android.os.SystemClock;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g10 implements pe6, vd, uyb, vyb, wm0, hy7 {
+public final /* synthetic */ class g10 implements re6, vd, bzb, czb, wm0, ky7 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ g10(byte b) {
@@ -18,17 +18,17 @@ public final /* synthetic */ class g10 implements pe6, vd, uyb, vyb, wm0, hy7 {
         return (AudioDescriptor) obj;
     }
 
-    @Override // hy7
+    @Override // ky7
     public final String c(int i) {
         return String.valueOf(i);
     }
 
-    @Override // vyb
+    @Override // czb
     public final void e(int i, View view) {
         ((c8) view).d(i, i);
     }
 
-    @Override // uyb
+    @Override // bzb
     public final int g(View view) {
         c8 c8Var = (c8) view;
         if (c8Var.getTextView() != null) {
@@ -37,7 +37,7 @@ public final /* synthetic */ class g10 implements pe6, vd, uyb, vyb, wm0, hy7 {
         return 0;
     }
 
-    @Override // pe6
+    @Override // re6
     public final void invoke(Object obj) {
         long j;
         d50 d50Var;
@@ -52,18 +52,18 @@ public final /* synthetic */ class g10 implements pe6, vd, uyb, vyb, wm0, hy7 {
                         long j2 = ((z10) yj2Var.e).f / i;
                         t50 t50Var = ed3Var.t;
                         t50Var.getClass();
-                        j = gmc.Z(t50Var.a.getSampleRate(), j2);
+                        j = nmc.Z(t50Var.a.getSampleRate(), j2);
                     } else {
                         j = -9223372036854775807L;
                     }
-                    ed3Var.n.x2(gmc.i0(j), ((z10) ed3Var.p.e).f, SystemClock.elapsedRealtime() - ed3Var.Z);
+                    ed3Var.n.x2(nmc.i0(j), ((z10) ed3Var.p.e).f, SystemClock.elapsedRealtime() - ed3Var.Z);
                     break;
                 }
                 break;
             case 3:
                 d50 d50Var2 = ((cd3) obj).a.n;
                 if (d50Var2 != null) {
-                    d50Var2.C(new xl5((byte) 14));
+                    d50Var2.C(new zl5((byte) 14));
                     break;
                 }
                 break;
@@ -94,50 +94,50 @@ public final /* synthetic */ class g10 implements pe6, vd, uyb, vyb, wm0, hy7 {
     }
 
     @Override // wm0
-    public final int m(rxb rxbVar, boolean z) {
+    public final int m(yxb yxbVar, boolean z) {
         switch (this.a) {
             case 10:
-                return g4e.m(we6.e(262144) ? 0.85f : 0.8f, vxb.u0(vxb.U6, rxbVar), vxb.u0(vxb.X5, rxbVar));
+                return q4e.m(ye6.e(262144) ? 0.85f : 0.8f, cyb.u0(cyb.U6, yxbVar), cyb.u0(cyb.X5, yxbVar));
             case 11:
-                we6.e(262144);
+                ye6.e(262144);
                 return 0;
             case 12:
-                return vxb.p1(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.X5, rxbVar));
+                return cyb.p1(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.X5, yxbVar));
             case 13:
-                if (!we6.e(256)) {
-                    return vxb.v0(null, vxb.A8, false);
+                if (!ye6.e(256)) {
+                    return cyb.v0(null, cyb.A8, false);
                 }
-                return vxb.p1(z ? 0.85f : 0.825f, vxb.v0(null, vxb.A8, false));
+                return cyb.p1(z ? 0.85f : 0.825f, cyb.v0(null, cyb.A8, false));
             case 14:
-                return g4e.m(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.X5, rxbVar), vxb.u0(vxb.De, rxbVar));
+                return q4e.m(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.X5, yxbVar), cyb.u0(cyb.De, yxbVar));
             case 15:
-                return g4e.m(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.X5, rxbVar), vxb.u0(vxb.Il, rxbVar));
+                return q4e.m(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.X5, yxbVar), cyb.u0(cyb.Il, yxbVar));
             case 16:
-                return g4e.m(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.X5, rxbVar), vxb.u0(vxb.Il, rxbVar));
+                return q4e.m(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.X5, yxbVar), cyb.u0(cyb.Il, yxbVar));
             case 17:
                 return 855638016;
             case 18:
                 return TLObject.FLAG_30;
             case 19:
-                return vxb.p1(0.88f, vxb.u0(vxb.X5, rxbVar));
+                return cyb.p1(0.88f, cyb.u0(cyb.X5, yxbVar));
             case 20:
-                return z ? vxb.p1(0.9f, -15658735) : g4e.m(we6.e(262144) ? 0.82f : 0.76f, vxb.u0(vxb.X5, rxbVar), -14145496);
+                return z ? cyb.p1(0.9f, -15658735) : q4e.m(ye6.e(262144) ? 0.82f : 0.76f, cyb.u0(cyb.X5, yxbVar), -14145496);
             case 21:
-                return vxb.p1(z ? 0.82f : 0.78f, vxb.u0(vxb.b5, rxbVar));
+                return cyb.p1(z ? 0.82f : 0.78f, cyb.u0(cyb.b5, yxbVar));
             case 22:
-                return vxb.p1(0.075f, -16777216);
+                return cyb.p1(0.075f, -16777216);
             case 23:
-                return vxb.p1(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.oj, rxbVar));
+                return cyb.p1(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.oj, yxbVar));
             case 24:
-                return vxb.p1(z ? 0.85f : 0.825f, vxb.u0(vxb.A8, rxbVar));
+                return cyb.p1(z ? 0.85f : 0.825f, cyb.u0(cyb.A8, yxbVar));
             case 25:
-                return g4e.m(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.X5, rxbVar), vxb.u0(vxb.Hl, rxbVar));
+                return q4e.m(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.X5, yxbVar), cyb.u0(cyb.Hl, yxbVar));
             case 26:
-                return vxb.p1(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.X5, rxbVar));
+                return cyb.p1(ye6.e(262144) ? 0.85f : 0.76f, cyb.u0(cyb.X5, yxbVar));
             case 27:
-                return vxb.p1(0.78f, vxb.u0(vxb.b5, rxbVar));
+                return cyb.p1(0.78f, cyb.u0(cyb.b5, yxbVar));
             default:
-                return vxb.p1(0.7f, vxb.u0(vxb.X5, rxbVar));
+                return cyb.p1(0.7f, cyb.u0(cyb.X5, yxbVar));
         }
     }
 

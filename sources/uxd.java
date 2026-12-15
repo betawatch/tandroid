@@ -1,127 +1,160 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class uxd extends red implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient exd n;
+public abstract class uxd implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient eyd a;
 
-    public static uxd y(int i, Object... objArr) {
-        if (i == 0) {
-            return d1e.G;
+    @Override // java.util.Map
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final eyd entrySet() {
+        eyd eydVar = this.a;
+        if (eydVar == null) {
+            fzd fzdVar = (fzd) this;
+            eydVar = fzdVar.isEmpty() ? n1e.G : new xyd(fzdVar);
+            this.a = eydVar;
         }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new h2e(obj);
-        }
-        int z = z(i);
-        Object[] objArr2 = new Object[z];
-        int i2 = z - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                oad.f(ms9.j(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
-            while (true) {
-                int i6 = rotateLeft & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    rotateLeft++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new h2e(obj4);
-        }
-        if (z(i4) < z / 2) {
-            return y(i4, objArr);
-        }
-        if (i4 <= 0) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new d1e(i3, i2, i4, objArr, objArr2);
+        return eydVar;
     }
 
-    public static int z(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
-        }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        ei6.j("collection too large");
-        return 0;
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException();
     }
 
-    public exd A() {
-        exd exdVar = this.n;
-        if (exdVar != null) {
-            return exdVar;
-        }
-        exd B = B();
-        this.n = B;
-        return B;
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
     }
 
-    public exd B() {
-        Object[] array = toArray(red.f);
-        kvd kvdVar = exd.n;
-        return exd.A(array.length, array);
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public boolean equals(Object obj) {
-        if (obj == this) {
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return get(obj) != null;
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        return ((fzd) this).d.contains(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if ((obj instanceof uxd) && (this instanceof d1e) && (((uxd) obj) instanceof d1e) && ((d1e) this).w != obj.hashCode()) {
-            return false;
+        if (obj instanceof java.util.Map) {
+            return ((fzd) this).entrySet().equals(((java.util.Map) obj).entrySet());
         }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
-        try {
-            if (size() == set.size()) {
-                return containsAll(set);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
-        }
+        return false;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return sgf.a(this);
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override // java.util.Map
+    public abstract Object get(Object obj);
+
+    @Override // java.util.Map, j$.util.Map
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 != null ? obj3 : obj2;
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return chf.a(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return ((fzd) this).size() == 0;
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        fzd fzdVar = (fzd) this;
+        int size = fzdVar.size();
+        if (size < 0) {
+            gi6.j(ps9.j(size, "size cannot be negative but was: "));
+            return null;
+        }
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : fzdVar.entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map
+    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
+        return Map.-CC.$default$remove(this, obj, obj2);
     }
 }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class gc3 {
     public static final Object[] a = new Object[0];
@@ -95,18 +95,18 @@ public abstract class gc3 {
     }
 
     public static final String d(qz2 qz2Var) {
-        Object xm9Var;
-        if (qz2Var instanceof vr3) {
-            return ((vr3) qz2Var).toString();
+        Object an9Var;
+        if (qz2Var instanceof xr3) {
+            return ((xr3) qz2Var).toString();
         }
         try {
-            xm9Var = qz2Var + '@' + a(qz2Var);
+            an9Var = qz2Var + '@' + a(qz2Var);
         } catch (Throwable th) {
-            xm9Var = new xm9(th);
+            an9Var = new an9(th);
         }
-        if (zm9.a(xm9Var) != null) {
-            xm9Var = qz2Var.getClass().getName() + '@' + a(qz2Var);
+        if (cn9.a(an9Var) != null) {
+            an9Var = qz2Var.getClass().getName() + '@' + a(qz2Var);
         }
-        return (String) xm9Var;
+        return (String) an9Var;
     }
 }

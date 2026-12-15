@@ -3,7 +3,7 @@
 import android.view.View;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aw implements View.OnScrollChangeListener {
     public final /* synthetic */ byte a;
@@ -20,25 +20,25 @@ public final /* synthetic */ class aw implements View.OnScrollChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                yvb yvbVar = ((o) ((ep5) obj)).Q0;
-                if (yvbVar != null && yvbVar.w()) {
-                    yvbVar.v();
+                fwb fwbVar = ((o) ((gp5) obj)).Q0;
+                if (fwbVar != null && fwbVar.w()) {
+                    fwbVar.v();
                     break;
                 }
                 break;
             default:
-                cd4 cd4Var = (cd4) obj;
-                float f = cd4Var.d0;
+                ed4 ed4Var = (ed4) obj;
+                float f = ed4Var.d0;
                 if (f <= 0.0f || f >= 1.0f) {
                     if (f >= 1.0f) {
-                        for (int i5 = 0; i5 < cd4Var.a0; i5++) {
-                            if (cd4Var.p(i5)) {
+                        for (int i5 = 0; i5 < ed4Var.a0; i5++) {
+                            if (ed4Var.p(i5)) {
                             }
                         }
                         break;
                     }
                 }
-                cd4Var.requestLayout();
+                ed4Var.requestLayout();
                 break;
         }
     }

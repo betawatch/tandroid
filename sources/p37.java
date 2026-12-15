@@ -1,47 +1,14 @@
 // default package
 
+import android.content.Context;
 import android.media.session.MediaSession;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class p37 implements Parcelable {
-    public static final Parcelable.Creator<p37> CREATOR = new n37((byte) 0);
-    public final py6 a;
-    public final long b;
-    public MediaSession.QueueItem c;
-
-    public p37(py6 py6Var, long j) {
-        if (j == -1) {
-            ei6.j("Id cannot be QueueItem.UNKNOWN_ID");
-            throw null;
-        }
-        this.a = py6Var;
-        this.b = j;
-        this.c = null;
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MediaSession.QueueItem { Description=");
-        sb.append(this.a);
-        sb.append(", Id=");
-        return a37.p(sb, this.b, " }");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        this.a.writeToParcel(parcel, i);
-        parcel.writeLong(this.b);
-    }
-
-    public p37(Parcel parcel) {
-        this.a = py6.CREATOR.createFromParcel(parcel);
-        this.b = parcel.readLong();
+public final class p37 extends n37 {
+    @Override // n37, k37
+    public final MediaSession a(Context context, String str, Bundle bundle) {
+        return iw1.f(context, str, bundle);
     }
 }

@@ -1,29 +1,40 @@
 // default package
 
 import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zjd implements zrd, rv3, et2, fuf {
-    @Override // et2
-    public final Object H(mo2 mo2Var) {
-        return new ti9(mo2Var.e(kle.class));
+public abstract class zjd {
+    public static final vi0 a = new vi0("GoogleSignInCommon", new String[0]);
+
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // rv3
-    public final int a(Context context, String str, boolean z) {
-        return tv3.d(context, str, z);
-    }
-
-    @Override // rv3
-    public final int b(Context context, String str) {
-        return tv3.a(context, str);
-    }
-
-    @Override // zrd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    public static void b(Context context) {
+        akd.P2(context).Q2();
+        Set set = h65.a;
+        synchronized (set) {
+        }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((h65) it.next()).e();
+        }
+        i65.a();
     }
 }

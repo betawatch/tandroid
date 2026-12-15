@@ -1,54 +1,49 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class qib extends LinearLayout {
-    public final RectF a;
-    public final RectF b;
-    public final RectF c;
-    public final Paint d;
-    public final /* synthetic */ rib e;
+public final class qib extends fic {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qib(rib ribVar, Activity activity) {
-        super(activity);
-        this.e = ribVar;
-        this.a = new RectF();
-        this.b = new RectF();
-        this.c = new RectF();
-        this.d = new Paint(1);
+    static {
+        fic.h(new qib());
     }
 
-    public final void a(RectF rectF, int i) {
-        rib ribVar = this.e;
-        FrameLayout frameLayout = i <= -1 ? ribVar.b : i >= 1 ? ribVar.f : ribVar.d;
-        rectF.set(frameLayout.getLeft(), frameLayout.getBottom() - bm.M(30.0f), frameLayout.getRight(), frameLayout.getBottom());
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        rib ribVar = (rib) view;
+        Object obj = gicVar.H;
+        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
+        View.OnClickListener onClickListener = gicVar.E;
+        jo joVar = ribVar.e;
+        ImageView imageView = ribVar.b;
+        ImageView imageView2 = ribVar.c;
+        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        jo joVar2 = ribVar.d;
+        if (z2) {
+            joVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
+            joVar.c(webPage.description, false, true);
+        } else {
+            joVar2.c(ribVar.h, false, true);
+            joVar.c(ribVar.n, false, true);
+        }
+        ribVar.f.setOnClickListener(onClickListener);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        rib ribVar = this.e;
-        int floor = (int) Math.floor(ribVar.r);
-        RectF rectF = this.a;
-        a(rectF, floor);
-        int ceil = (int) Math.ceil(ribVar.r);
-        RectF rectF2 = this.b;
-        a(rectF2, ceil);
-        float f = ribVar.r;
-        float floor2 = f - ((float) Math.floor(f));
-        RectF rectF3 = this.c;
-        bm.Y1(floor2, rectF, rectF2, rectF3);
-        int p1 = vxb.p1(0.15f, hp2.f(ribVar.n, -1, -16777216));
-        Paint paint = this.d;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF3, rectF3.height() / 2.0f, rectF3.height() / 2.0f, paint);
-        super.dispatchDraw(canvas);
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new rib(context);
     }
 }

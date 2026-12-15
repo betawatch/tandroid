@@ -1,52 +1,41 @@
 // default package
 
-import java.util.Arrays;
 import java.util.Collection;
-import java.util.Iterator;
+import java.util.HashMap;
+import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class ou5 extends pu5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
-
-    public ou5(int i) {
-        i7e.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+public abstract class ou5 extends cv5 {
+    public static ou5 g(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        nu5 nu5Var = new nu5(entrySet != null ? entrySet.size() : 4);
+        nu5Var.E(entrySet);
+        return nu5Var.C();
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
+    @Override // cv5
+    /* renamed from: f */
+    public final su5 values() {
+        hi9 hi9Var = ((hi9) this).n;
+        kv5 kv5Var = hi9Var.b;
+        if (kv5Var != null) {
+            return kv5Var;
+        }
+        li9 d = hi9Var.d();
+        hi9Var.b = d;
+        return d;
     }
 
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof qu5) {
-                this.b = ((qu5) collection).i(this.b, this.a);
-                return;
-            }
+    @Override // cv5, java.util.Map
+    public final Collection values() {
+        hi9 hi9Var = ((hi9) this).n;
+        kv5 kv5Var = hi9Var.b;
+        if (kv5Var != null) {
+            return kv5Var;
         }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = pu5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
-        }
+        li9 d = hi9Var.d();
+        hi9Var.b = d;
+        return d;
     }
 }

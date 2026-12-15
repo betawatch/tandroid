@@ -1,34 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hqa implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gra b;
-    public final /* synthetic */ nsa c;
+public final class hqa extends FragmentContextView {
+    public final /* synthetic */ qsa X0;
 
-    public /* synthetic */ hqa(nsa nsaVar, gra graVar, byte b) {
-        this.a = b;
-        this.c = nsaVar;
-        this.b = graVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hqa(qsa qsaVar, Context context, e eVar, qsa qsaVar2, yxb yxbVar) {
+        super(context, eVar, qsaVar2, false, yxbVar);
+        this.X0 = qsaVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        gra graVar = this.b;
-        nsa nsaVar = this.c;
-        switch (b) {
-            case 0:
-                nsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                graVar.h.invalidate();
-                break;
-            default:
-                nsaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                graVar.h.invalidate();
-                break;
-        }
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        qsa qsaVar = this.X0;
+        qsaVar.S0.j(qsaVar.T0, i == 0, true);
     }
 }

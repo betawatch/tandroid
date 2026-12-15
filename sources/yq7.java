@@ -1,108 +1,31 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.net.ServerSocket;
-import java.net.Socket;
-import java.net.URLDecoder;
-import java.nio.charset.Charset;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.regex.Pattern;
+import java.io.FilterOutputStream;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class yq7 {
-    public static final Logger d;
-    public volatile ServerSocket a;
-    public Thread b;
-    public jj2 c;
-
-    static {
-        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
-        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
-        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
-        d = Logger.getLogger(yq7.class.getName());
+public final class yq7 extends FilterOutputStream {
+    public final void a() {
+        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
     }
 
-    public static String a(String str) {
-        try {
-            return URLDecoder.decode(str, "UTF8");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
-            return null;
+    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    public final void write(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return;
         }
+        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
+        ((FilterOutputStream) this).out.write(bArr, i, i2);
+        ((FilterOutputStream) this).out.write("\r\n".getBytes());
     }
 
-    public static wq7 b(int i, String str, String str2) {
-        byte[] bArr;
-        rq7 rq7Var = new rq7(str);
-        if (str2 == null) {
-            return new wq7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
-        }
-        String str3 = rq7Var.b;
-        try {
-            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
-                rq7Var = new rq7(str + "; charset=UTF-8");
-            }
-            String str4 = rq7Var.b;
-            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
-        } catch (UnsupportedEncodingException e) {
-            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
-            bArr = new byte[0];
-        }
-        return new wq7(i, rq7Var.a, new ByteArrayInputStream(bArr), bArr.length);
+    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    public final void write(byte[] bArr) {
+        write(bArr, 0, bArr.length);
     }
 
-    public static final void c(Object obj) {
-        if (obj != null) {
-            try {
-                if (obj instanceof Closeable) {
-                    ((Closeable) obj).close();
-                } else if (obj instanceof Socket) {
-                    ((Socket) obj).close();
-                } else {
-                    if (!(obj instanceof ServerSocket)) {
-                        throw new IllegalArgumentException("Unknown object to close");
-                    }
-                    ((ServerSocket) obj).close();
-                }
-            } catch (IOException e) {
-                d.log(Level.SEVERE, "Could not close", (Throwable) e);
-            }
-        }
-    }
-
-    public static boolean f(wq7 wq7Var) {
-        String str = wq7Var.b;
-        if (str != null) {
-            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
-        }
-        return false;
-    }
-
-    public abstract wq7 d(uq7 uq7Var);
-
-    public final void e() {
-        this.a = new ServerSocket();
-        this.a.setReuseAddress(true);
-        q6 q6Var = new q6(this);
-        Thread thread = new Thread(q6Var);
-        this.b = thread;
-        thread.setDaemon(true);
-        this.b.setName("NanoHttpd Main Listener");
-        this.b.start();
-        while (!q6Var.b && ((IOException) q6Var.c) == null) {
-            try {
-                Thread.sleep(10L);
-            } catch (Throwable unused) {
-            }
-        }
-        IOException iOException = (IOException) q6Var.c;
-        if (iOException != null) {
-            throw iOException;
-        }
+    @Override // java.io.FilterOutputStream, java.io.OutputStream
+    public final void write(int i) {
+        write(new byte[]{(byte) i}, 0, 1);
     }
 }

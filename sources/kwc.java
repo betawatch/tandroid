@@ -1,31 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.media.AudioManager;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kwc implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kwc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lwc b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ AudioManager c;
 
-    public /* synthetic */ kwc(lwc lwcVar, byte b) {
+    public /* synthetic */ kwc(VoIPService voIPService, AudioManager audioManager, byte b) {
         this.a = b;
-        this.b = lwcVar;
+        this.b = voIPService;
+        this.c = audioManager;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        lwc lwcVar = this.b;
+        AudioManager audioManager = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                lwcVar.getClass();
-                lwcVar.R = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lwcVar.a(lwcVar.S, lwcVar.T);
+                voIPService.lambda$configureDeviceForCall$108(audioManager);
                 break;
             default:
-                lwcVar.a0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lwcVar.invalidate();
+                voIPService.lambda$configureDeviceForCall$109(audioManager);
                 break;
         }
     }

@@ -1,411 +1,231 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.view.animation.OvershootInterpolator;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.SecretMediaViewer;
-import org.telegram.ui.Stories.ProfileStoriesView;
-import org.telegram.ui.UsersSelectActivity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class w88 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class w88 implements RequestDelegate {
+    public final /* synthetic */ xt4 a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ TL_account.saveSecureValue c;
+    public final /* synthetic */ TLRPC.TL_secureRequiredType d;
+    public final /* synthetic */ TLRPC.TL_secureRequiredType e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ k7a g;
+    public final /* synthetic */ k7a h;
+    public final /* synthetic */ k7a i;
+    public final /* synthetic */ ArrayList j;
+    public final /* synthetic */ String k;
+    public final /* synthetic */ String l;
+    public final /* synthetic */ Runnable m;
+    public final /* synthetic */ x88 n;
+    public final /* synthetic */ TLRPC.TL_inputSecureValue o;
+    public final /* synthetic */ x88 p;
 
-    public w88(ef9 ef9Var, oo4 oo4Var, mg9 mg9Var) {
-        this.a = (byte) 9;
-        this.c = ef9Var;
-        this.b = oo4Var;
+    public w88(x88 x88Var, xt4 xt4Var, String str, TL_account.saveSecureValue savesecurevalue, TLRPC.TL_secureRequiredType tL_secureRequiredType, TLRPC.TL_secureRequiredType tL_secureRequiredType2, ArrayList arrayList, k7a k7aVar, k7a k7aVar2, k7a k7aVar3, ArrayList arrayList2, String str2, String str3, Runnable runnable, x88 x88Var2, TLRPC.TL_inputSecureValue tL_inputSecureValue) {
+        this.p = x88Var;
+        this.a = xt4Var;
+        this.b = str;
+        this.c = savesecurevalue;
+        this.d = tL_secureRequiredType;
+        this.e = tL_secureRequiredType2;
+        this.f = arrayList;
+        this.g = k7aVar;
+        this.h = k7aVar2;
+        this.i = k7aVar3;
+        this.j = arrayList2;
+        this.k = str2;
+        this.l = str3;
+        this.m = runnable;
+        this.n = x88Var2;
+        this.o = tL_inputSecureValue;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 23:
-                ((ctc) this.b).a();
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                pwa pwaVar = (pwa) obj;
-                pwaVar.setVisibility(8);
-                pwaVar.setX(0.0f);
-                break;
-            case 1:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                xg8 xg8Var = photoViewer.D1;
-                Bitmap bitmap = (Bitmap) obj2;
-                ImageReceiver imageReceiver = xg8Var.e;
-                xg8Var.f = bitmap != null;
-                imageReceiver.f0(bitmap);
-                imageReceiver.o0(0, 0, false);
-                AnimatorSet animatorSet = xg8Var.s;
-                if (animatorSet != null) {
-                    animatorSet.cancel();
-                }
-                AnimatorSet animatorSet2 = xg8Var.w;
-                if (animatorSet2 != null) {
-                    animatorSet2.cancel();
-                }
-                xg8Var.h = true;
-                xg8Var.n = 1.0f;
-                AnimatorSet animatorSet3 = new AnimatorSet();
-                xg8Var.s = animatorSet3;
-                animatorSet3.playTogether(ObjectAnimator.ofFloat(xg8Var, xg8Var.F, 0.0f, 1.0f));
-                xg8Var.s.setDuration(250L);
-                xg8Var.s.setInterpolator(new OvershootInterpolator(1.01f));
-                xg8Var.s.addListener(new vg8(xg8Var, (byte) 0));
-                xg8Var.s.start();
-                AnimatorSet animatorSet4 = new AnimatorSet();
-                photoViewer.B2 = animatorSet4;
-                animatorSet4.playTogether(ObjectAnimator.ofFloat(photoViewer.A2, photoViewer.d4, 0.0f));
-                photoViewer.B2.setDuration(85L);
-                photoViewer.B2.setInterpolator(f73.g);
-                photoViewer.B2.addListener(new x38(this, (byte) 12));
-                photoViewer.B2.start();
-                break;
-            case 2:
-                ((nm8) obj).h = null;
-                ((Runnable) obj2).run();
-                break;
-            case 3:
-                ((ot8) obj).r1 = false;
-                ((ct8) obj2).setOffset(0.0f);
-                super.onAnimationEnd(animator);
-                break;
-            case 4:
-                bu8 bu8Var = (bu8) obj;
-                bu8Var.y2 = false;
-                bu8Var.x2 = 1.0f;
-                bu8Var.j2.invalidate();
-                Drawable drawable = (Drawable) obj2;
-                if (drawable != null) {
-                    ValueAnimator ofInt = ValueAnimator.ofInt(0, ov7.d4);
-                    ofInt.addUpdateListener(new fl(this, drawable, (byte) 23));
-                    ofInt.start();
-                }
-                super.onAnimationEnd(animator);
-                break;
-            case 5:
-                ju8 ju8Var = (ju8) obj;
-                PremiumPreviewFragment premiumPreviewFragment = ju8Var.n;
-                ((gu8) obj2).setVisibility(8);
-                for (int i = 0; i < premiumPreviewFragment.V.getChildCount(); i++) {
-                    View childAt = premiumPreviewFragment.V.getChildAt(i);
-                    if (childAt != ju8Var.e) {
-                        childAt.setTranslationY(0.0f);
+    public final void a(final TLRPC.TL_error tL_error, final TLRPC.TL_secureValue tL_secureValue, final TLRPC.TL_secureValue tL_secureValue2) {
+        x88 x88Var = this.p;
+        final boolean z = x88Var.b;
+        final int i = x88Var.c;
+        final xt4 xt4Var = this.a;
+        final String str = this.b;
+        final TL_account.saveSecureValue savesecurevalue = this.c;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType = this.d;
+        final TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.e;
+        final ArrayList arrayList = this.f;
+        final k7a k7aVar = this.g;
+        final k7a k7aVar2 = this.h;
+        final k7a k7aVar3 = this.i;
+        final ArrayList arrayList2 = this.j;
+        final String str2 = this.k;
+        final String str3 = this.l;
+        final Runnable runnable = this.m;
+        bm.f3(new Runnable() { // from class: v88
+            @Override // java.lang.Runnable
+            public final void run() {
+                TLRPC.TL_secureRequiredType tL_secureRequiredType3;
+                int i2;
+                r98 r98Var = w88.this.p.d;
+                TLRPC.TL_error tL_error2 = tL_error;
+                String str4 = str;
+                if (tL_error2 != null) {
+                    xt4 xt4Var2 = xt4Var;
+                    if (xt4Var2 != null) {
+                        xt4Var2.S(tL_error2.text, str4);
                     }
+                    i2 = ((e) r98Var).currentAccount;
+                    dk.c0(i2, tL_error2, r98Var, savesecurevalue, str4);
+                    return;
                 }
-                break;
-            case 6:
-                ProfileStoriesView profileStoriesView = (ProfileStoriesView) obj;
-                boolean[] zArr = (boolean[]) obj2;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    int i2 = ProfileStoriesView.t0;
-                    if (doa.o() > 0) {
-                        bm.Z3(profileStoriesView);
-                        bm.g3(new f49(profileStoriesView, b2), 180L);
-                    }
+                boolean z2 = z;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = tL_secureRequiredType;
+                TLRPC.TL_secureRequiredType tL_secureRequiredType5 = tL_secureRequiredType2;
+                if (!z2) {
+                    r98Var.L1(tL_secureRequiredType5);
+                    r98Var.L1(tL_secureRequiredType4);
+                } else if (tL_secureRequiredType4 != null) {
+                    r98Var.L1(tL_secureRequiredType4);
+                } else {
+                    r98Var.L1(tL_secureRequiredType5);
                 }
-                profileStoriesView.a0 = 1.0f;
-                profileStoriesView.invalidate();
-                break;
-            case 7:
-                rc9 rc9Var = (rc9) obj;
-                boolean[] zArr2 = (boolean[]) obj2;
-                if (!zArr2[0]) {
-                    zArr2[0] = true;
-                    rc9Var.t0.b(rc9Var.A0, false);
+                TLRPC.TL_secureValue tL_secureValue3 = tL_secureValue;
+                if (tL_secureValue3 != null) {
+                    r98Var.E.values.add(tL_secureValue3);
                 }
-                rc9Var.setRotationY(0.0f);
-                rc9Var.B0 = 1.0f;
-                break;
-            case 8:
-                bf9 bf9Var = (bf9) obj;
-                h27 h27Var = bf9Var.e;
-                if (((ValueAnimator) h27Var.g) != null) {
-                    ((ag9) h27Var.e).W1 = false;
-                    ArrayList arrayList = bf9Var.b;
-                    int size = arrayList.size();
+                TLRPC.TL_secureValue tL_secureValue4 = tL_secureValue2;
+                if (tL_secureValue4 != null) {
+                    r98Var.E.values.add(tL_secureValue4);
+                }
+                ArrayList arrayList3 = arrayList;
+                if (arrayList3 != null && !arrayList3.isEmpty()) {
+                    int size = arrayList3.size();
                     int i3 = 0;
                     while (i3 < size) {
-                        Object obj3 = arrayList.get(i3);
+                        k7a k7aVar4 = (k7a) arrayList3.get(i3);
+                        if (k7aVar4.d != null) {
+                            int size2 = tL_secureValue3.files.size();
+                            int i4 = 0;
+                            while (i4 < size2) {
+                                TLRPC.SecureFile secureFile = tL_secureValue3.files.get(i4);
+                                if (secureFile instanceof TLRPC.TL_secureFile) {
+                                    TLRPC.TL_secureFile tL_secureFile = (TLRPC.TL_secureFile) secureFile;
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                    if (Utilities.d(k7aVar4.e, tL_secureFile.secret, 0)) {
+                                        x88.b(k7aVar4, tL_secureFile);
+                                        break;
+                                    }
+                                } else {
+                                    tL_secureRequiredType3 = tL_secureRequiredType5;
+                                }
+                                i4++;
+                                tL_secureRequiredType5 = tL_secureRequiredType3;
+                            }
+                        }
+                        tL_secureRequiredType3 = tL_secureRequiredType5;
                         i3++;
-                        View view = (View) obj3;
-                        if (view instanceof wq5) {
-                            ((wq5) view).b(false, true);
+                        tL_secureRequiredType5 = tL_secureRequiredType3;
+                    }
+                }
+                TLRPC.TL_secureRequiredType tL_secureRequiredType6 = tL_secureRequiredType5;
+                k7a k7aVar5 = k7aVar;
+                if (k7aVar5 != null && k7aVar5.d != null) {
+                    TLRPC.SecureFile secureFile2 = tL_secureValue3.selfie;
+                    if (secureFile2 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile2 = (TLRPC.TL_secureFile) secureFile2;
+                        if (Utilities.d(k7aVar5.e, tL_secureFile2.secret, 0)) {
+                            x88.b(k7aVar5, tL_secureFile2);
                         }
-                        view.setTranslationY(0.0f);
-                        ((lb6) h27Var.f).getClass();
-                        mg9.w0(view);
-                        ((ag9) h27Var.e).removeView(view);
-                        i8f i8fVar = (i8f) h27Var.i;
-                        if (i8fVar != null) {
-                            i8fVar.d(view);
+                    }
+                }
+                k7a k7aVar6 = k7aVar2;
+                if (k7aVar6 != null && k7aVar6.d != null) {
+                    TLRPC.SecureFile secureFile3 = tL_secureValue3.front_side;
+                    if (secureFile3 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile3 = (TLRPC.TL_secureFile) secureFile3;
+                        if (Utilities.d(k7aVar6.e, tL_secureFile3.secret, 0)) {
+                            x88.b(k7aVar6, tL_secureFile3);
                         }
                     }
-                    ((ag9) h27Var.e).setScrollEnabled(true);
-                    ((ag9) h27Var.e).setVerticalScrollBarEnabled(true);
-                    boolean z = o21.a;
-                    int childCount = ((ag9) h27Var.e).getChildCount();
-                    for (int i4 = 0; i4 < childCount; i4++) {
-                        View childAt2 = ((ag9) h27Var.e).getChildAt(i4);
-                        if (childAt2 instanceof wq5) {
-                            ((wq5) childAt2).b(false, false);
+                }
+                k7a k7aVar7 = k7aVar3;
+                if (k7aVar7 != null && k7aVar7.d != null) {
+                    TLRPC.SecureFile secureFile4 = tL_secureValue3.reverse_side;
+                    if (secureFile4 instanceof TLRPC.TL_secureFile) {
+                        TLRPC.TL_secureFile tL_secureFile4 = (TLRPC.TL_secureFile) secureFile4;
+                        if (Utilities.d(k7aVar7.e, tL_secureFile4.secret, 0)) {
+                            x88.b(k7aVar7, tL_secureFile4);
                         }
-                        childAt2.setTranslationY(0.0f);
                     }
-                    ArrayList arrayList2 = (ArrayList) obj2;
-                    int size2 = arrayList2.size();
-                    int i5 = 0;
-                    while (i5 < size2) {
-                        Object obj4 = arrayList2.get(i5);
-                        i5++;
-                        View view2 = (View) obj4;
-                        if (view2 instanceof wq5) {
-                            ((wq5) view2).b(false, false);
+                }
+                ArrayList arrayList4 = arrayList2;
+                if (arrayList4 != null && !arrayList4.isEmpty()) {
+                    int size3 = arrayList4.size();
+                    for (int i5 = 0; i5 < size3; i5++) {
+                        k7a k7aVar8 = (k7a) arrayList4.get(i5);
+                        if (k7aVar8.d != null) {
+                            int size4 = tL_secureValue3.translation.size();
+                            int i6 = 0;
+                            while (true) {
+                                if (i6 < size4) {
+                                    TLRPC.SecureFile secureFile5 = tL_secureValue3.translation.get(i6);
+                                    if (secureFile5 instanceof TLRPC.TL_secureFile) {
+                                        TLRPC.TL_secureFile tL_secureFile5 = (TLRPC.TL_secureFile) secureFile5;
+                                        if (Utilities.d(k7aVar8.e, tL_secureFile5.secret, 0)) {
+                                            x88.b(k7aVar8, tL_secureFile5);
+                                            break;
+                                        }
+                                    }
+                                    i6++;
+                                }
+                            }
                         }
-                        view2.setTranslationY(0.0f);
                     }
-                    cf9 cf9Var = bf9Var.d;
-                    if (cf9Var != null) {
-                        cf9Var.E();
-                    }
-                    i8f i8fVar2 = (i8f) h27Var.i;
-                    if (i8fVar2 != null) {
-                        i8fVar2.a();
-                    }
-                    ((SparseArray) h27Var.j).clear();
-                    h27Var.g = null;
-                    break;
                 }
-                break;
-            case 9:
-                oo4 oo4Var = (oo4) obj2;
-                oo4Var.setAlpha(1.0f);
-                mg9.w0(oo4Var);
-                ef9 ef9Var = (ef9) obj;
-                ef9Var.c.remove(oo4Var);
-                ef9Var.a.removeView(oo4Var);
-                break;
-            case 10:
-                super.onAnimationEnd(animator);
-                ef9 ef9Var2 = (ef9) ((e52) obj).d;
-                ef9Var2.g.remove((AnimatorSet) obj2);
-                if (ef9Var2.g.isEmpty()) {
-                    ef9Var2.b.clear();
-                    ef9Var2.d = true;
-                    ef9Var2.a.invalidate();
-                    break;
-                }
-                break;
-            case 11:
-                pp9 pp9Var = (pp9) obj;
-                pp9Var.F = false;
-                pp9Var.w.setAlpha(1.0f);
-                pp9Var.w.p2.setVisibility(0);
-                pp9Var.y.s(bm.M(22.0f));
-                pp9Var.y.setAlpha(ov7.d4);
-                ac2 ac2Var = pp9Var.s;
-                ac2Var.e = true;
-                ac2Var.invalidate();
-                ((Runnable) obj2).run();
-                break;
-            case 12:
-                vt9 vt9Var = (vt9) obj;
-                vt9Var.b = true;
-                vt9Var.f = null;
-                View view3 = (View) obj2;
-                if (view3 != null) {
-                    view3.invalidate();
-                    break;
-                }
-                break;
-            case 13:
-                fl3 fl3Var = (fl3) obj;
-                if (fl3Var.h != null) {
-                    fl3Var.h = null;
-                    fl3Var.n.e();
-                    ((ml3) obj2).onTransitionAnimationEnd(true, false);
-                    fl3Var.e = 1.0f;
-                    fl3Var.g();
-                    fl3Var.d(false);
-                    break;
-                }
-                break;
-            case 14:
-                kd1 kd1Var = (kd1) obj;
-                ((ky9) obj2).setDraw(true);
-                if (kd1Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) kd1Var.getParent()).removeView(kd1Var);
-                    break;
-                }
-                break;
-            case 15:
-                vl8 vl8Var = (vl8) obj2;
-                if (vl8Var != null) {
-                    vl8Var.a.v0(true, true);
-                }
-                ((SecretMediaViewer) obj).s = false;
-                bm.f3(new fv9(this, (byte) 17));
-                break;
-            case 16:
-                ((x9a) obj2).run();
-                jaa jaaVar = (jaa) obj;
-                x8a x8aVar = jaaVar.Y0;
-                if (x8aVar != null) {
-                    x8aVar.dismiss();
-                    jaaVar.Y0 = null;
-                    break;
-                }
-                break;
-            case 17:
-                vba vbaVar = (vba) obj;
-                vbaVar.removeView((gj5) obj2);
-                vbaVar.h.clear();
-                vbaVar.b = null;
-                vbaVar.c = false;
-                ((wba) vbaVar.n).b.setAllowDrawCursor(true);
-                break;
-            case 18:
-                xga xgaVar = (xga) obj;
-                try {
-                    ((WindowManager) obj2).removeViewImmediate(xgaVar.C);
-                } catch (Exception unused) {
-                }
-                ty9 ty9Var = xgaVar.D;
-                if (ty9Var != null) {
-                    bm.r(ty9Var);
-                    break;
-                }
-                break;
-            case 19:
-                pdb pdbVar = (pdb) obj;
-                pdbVar.b = 0.0f;
-                pdbVar.invalidate();
-                ((r3a) obj2).invalidate();
-                break;
-            case 20:
-                vba vbaVar2 = (vba) obj;
-                vbaVar2.removeView((gj5) obj2);
-                vbaVar2.h.clear();
-                vbaVar2.b = null;
-                vbaVar2.c = false;
-                ojb ojbVar = (ojb) vbaVar2.n;
-                ojbVar.b.setAllowDrawCursor(true);
-                cjb cjbVar = ojbVar.h;
-                if (cjbVar != null) {
-                    cjbVar.run();
-                }
-                if (ojbVar.M) {
-                    ojbVar.fullScroll(ov7.N1);
-                    ojbVar.M = false;
-                    break;
-                }
-                break;
-            case 21:
-                epb epbVar = (epb) obj;
-                epbVar.b.remove((dpb) obj2);
-                epbVar.i();
-                break;
-            case 22:
-                cmc cmcVar = (cmc) obj;
-                cmcVar.removeView((gj5) obj2);
-                cmcVar.e = null;
-                cmcVar.a = null;
-                cmcVar.b = false;
-                UsersSelectActivity usersSelectActivity = cmcVar.f;
-                usersSelectActivity.c.setAllowDrawCursor(true);
-                if (usersSelectActivity.Q.isEmpty()) {
-                    usersSelectActivity.c.u(true, true);
-                    break;
-                }
-                break;
-            case 23:
-                ((ctc) obj2).c();
-                break;
-            case 24:
-                ((Runnable) obj2).run();
-                ouc oucVar = (ouc) obj;
-                oucVar.f0.setScaleX(1.15f);
-                oucVar.f0.setScaleY(1.15f);
-                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) oucVar.f0.getLayoutParams();
-                marginLayoutParams.leftMargin = bm.M(10.0f);
-                marginLayoutParams.rightMargin = bm.M(10.0f);
-                oucVar.f0.setVisibility(8);
-                break;
-            case 25:
-                TextView textView = ((gxc) obj).d;
-                textView.setText((String) obj2);
-                textView.setTranslationY(0.0f);
-                textView.setAlpha(1.0f);
-                break;
-            case 26:
-                ((gxc) obj).removeView((fxc) obj2);
-                break;
-            default:
-                pcd pcdVar = (pcd) obj2;
-                pcdVar.a.d(1.0f);
-                lcd.e((View) obj, pcdVar);
-                break;
+                r98Var.P1(tL_secureRequiredType6, str4, str2, tL_secureRequiredType4, str3, z2, i);
+                runnable.run();
+            }
+        });
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        w88 w88Var;
+        int i;
+        int i2;
+        r98 r98Var = this.p.d;
+        if (tL_error != null) {
+            boolean equals = tL_error.text.equals("EMAIL_VERIFICATION_NEEDED");
+            String str = this.b;
+            if (equals) {
+                TL_account.sendVerifyEmailCode sendverifyemailcode = new TL_account.sendVerifyEmailCode();
+                sendverifyemailcode.purpose = new TLRPC.TL_emailVerifyPurposePassport();
+                sendverifyemailcode.email = str;
+                i2 = ((e) r98Var).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(sendverifyemailcode, new ro0((Object) this, (Object) this.b, (Object) this.e, (Object) this.n, (Object) this.a, (byte) 13));
+                return;
+            }
+            w88Var = this;
+            if (tL_error.text.equals("PHONE_VERIFICATION_NEEDED")) {
+                bm.f3(new fj7(w88Var.a, tL_error, str, (byte) 27));
+                return;
+            }
+        } else {
+            w88Var = this;
+            TLRPC.TL_inputSecureValue tL_inputSecureValue = w88Var.o;
+            if (tL_inputSecureValue != null) {
+                TL_account.saveSecureValue savesecurevalue = new TL_account.saveSecureValue();
+                savesecurevalue.value = tL_inputSecureValue;
+                savesecurevalue.secure_secret_id = r98Var.c1;
+                i = ((e) r98Var).currentAccount;
+                ConnectionsManager.getInstance(i).sendRequest(savesecurevalue, new cs7(w88Var, (TLRPC.TL_secureValue) tLObject, (byte) 2));
+                return;
+            }
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((pwa) obj).setVisibility(0);
-                break;
-            case 23:
-                ((ctc) obj).b();
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
-        }
-    }
-
-    public /* synthetic */ w88(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public /* synthetic */ w88(Object obj, View view, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = view;
+        w88Var.a(tL_error, (TLRPC.TL_secureValue) tLObject, null);
     }
 }

@@ -1,57 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.Context;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class v2b implements a31 {
-    public final int[] a = new int[2];
-    public final /* synthetic */ my0 b;
-    public final /* synthetic */ p4b c;
+public final class v2b extends TextView {
+    public final /* synthetic */ float a;
 
-    public v2b(p4b p4bVar, my0 my0Var) {
-        this.c = p4bVar;
-        this.b = my0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v2b(Context context, float f) {
+        super(context);
+        this.a = f;
     }
 
-    @Override // a31
-    public final boolean a() {
-        return true;
-    }
-
-    @Override // a31
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // a31
-    public final int e(int i) {
-        my0 my0Var = this.b;
-        int[] iArr = this.a;
-        my0Var.getLocationInWindow(iArr);
-        int height = (my0Var.getHeight() + iArr[1]) - my0Var.getPaddingBottom();
-        a3b a3bVar = this.c.P1;
-        a3bVar.getLocationInWindow(iArr);
-        return bm.M(4.0f) + (height - ((int) (a3bVar.b() + iArr[1])));
-    }
-
-    @Override // a31
-    public final boolean f(int i) {
-        return false;
-    }
-
-    @Override // a31
-    public final int h(int i) {
-        return 0;
-    }
-
-    @Override // a31
-    public final void b(float f) {
-    }
-
-    @Override // a31
-    public final void c(e41 e41Var) {
-    }
-
-    @Override // a31
-    public final void g(e41 e41Var) {
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
+        }
+        super.onMeasure(i, i2);
     }
 }

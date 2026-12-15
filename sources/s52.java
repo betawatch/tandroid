@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class s52 extends EditTextBoldCursor {
     public final /* synthetic */ byte N1 = 2;
@@ -19,9 +19,9 @@ public final class s52 extends EditTextBoldCursor {
     public final /* synthetic */ Object R1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s52(j4d j4dVar, Activity activity) {
+    public s52(t4d t4dVar, Activity activity) {
         super(activity);
-        this.R1 = j4dVar;
+        this.R1 = t4dVar;
         this.P1 = 960;
         this.O1 = new fm(this);
         io ioVar = new io(false, true, true);
@@ -41,7 +41,7 @@ public final class s52 extends EditTextBoldCursor {
         switch (b) {
             case 0:
                 super.dispatchDraw(canvas);
-                ioVar.u(fmVar.a(vxb.u0(this.P1 <= 0 ? vxb.j7 : vxb.J5, ((u52) obj).c), false));
+                ioVar.u(fmVar.a(cyb.u0(this.P1 <= 0 ? cyb.j7 : cyb.J5, ((u52) obj).c), false));
                 int M = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height = getHeight() + getScrollY();
                 ioVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
@@ -49,19 +49,19 @@ public final class s52 extends EditTextBoldCursor {
                 break;
             case 1:
                 super.dispatchDraw(canvas);
-                ioVar.u(fmVar.a(vxb.u0(this.P1 < 0 ? vxb.j7 : vxb.J5, ((kj6) obj).getResourceProvider()), false));
+                ioVar.u(fmVar.a(cyb.u0(this.P1 < 0 ? cyb.j7 : cyb.J5, ((mj6) obj).getResourceProvider()), false));
                 ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 ioVar.draw(canvas);
                 break;
             case 2:
                 super.dispatchDraw(canvas);
-                ioVar.u(fmVar.a(vxb.u0(this.P1 < 0 ? vxb.j7 : vxb.J5, (rxb) obj), false));
+                ioVar.u(fmVar.a(cyb.u0(this.P1 < 0 ? cyb.j7 : cyb.J5, (yxb) obj), false));
                 ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
                 ioVar.draw(canvas);
                 break;
             default:
                 super.dispatchDraw(canvas);
-                ioVar.u(fmVar.a(vxb.u0(this.P1 <= 0 ? vxb.j7 : vxb.J5, ((j4d) obj).getResourceProvider()), false));
+                ioVar.u(fmVar.a(cyb.u0(this.P1 <= 0 ? cyb.j7 : cyb.J5, ((t4d) obj).getResourceProvider()), false));
                 int M2 = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
                 int height2 = getHeight() + getScrollY();
                 ioVar.setBounds(M2 - bm.M(48.0f), height2 - Math.min(bm.M(44.0f), getHeight()), M2, height2);
@@ -82,7 +82,7 @@ public final class s52 extends EditTextBoldCursor {
         }
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, zw3, android.widget.TextView
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, bx3, android.widget.TextView
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         byte b = this.N1;
         io ioVar = this.Q1;
@@ -154,9 +154,9 @@ public final class s52 extends EditTextBoldCursor {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s52(Activity activity, rxb rxbVar) {
+    public s52(Activity activity, yxb yxbVar) {
         super(activity);
-        this.R1 = rxbVar;
+        this.R1 = yxbVar;
         this.O1 = new fm(this);
         io ioVar = new io(false, true, true);
         this.Q1 = ioVar;
@@ -181,9 +181,9 @@ public final class s52 extends EditTextBoldCursor {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s52(kj6 kj6Var, Activity activity) {
+    public s52(mj6 mj6Var, Activity activity) {
         super(activity);
-        this.R1 = kj6Var;
+        this.R1 = mj6Var;
         this.O1 = new fm(this);
         io ioVar = new io(false, true, true);
         this.Q1 = ioVar;

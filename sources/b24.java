@@ -1,53 +1,77 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class b24 implements or5 {
-    public uxb a;
-    public TLRPC.TL_theme b;
-    public TLRPC.TL_chatThemeUniqueGift c;
-    public int d;
-    public int e = -1;
-    public SparseIntArray f;
-    public String g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class b24 implements TextWatcher {
+    public final EditText a;
+    public a24 b;
+    public boolean c = true;
 
-    public final long a() {
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme != null) {
-            return tL_theme.id;
-        }
-        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-        if (tL_chatThemeUniqueGift != null) {
-            return tL_chatThemeUniqueGift.gift.gift_id;
-        }
-        return 0L;
+    public b24(EditText editText) {
+        this.a = editText;
     }
 
-    public final TLRPC.ThemeSettings b(int i) {
-        ArrayList<TLRPC.ThemeSettings> arrayList;
-        TLRPC.TL_theme tL_theme = this.b;
-        if (tL_theme == null) {
-            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = this.c;
-            if (tL_chatThemeUniqueGift != null) {
-                arrayList = tL_chatThemeUniqueGift.theme_settings;
+    public static void a(EditText editText, int i) {
+        int length;
+        if (i == 1 && editText != null && editText.isAttachedToWindow()) {
+            Editable editableText = editText.getEditableText();
+            int selectionStart = Selection.getSelectionStart(editableText);
+            int selectionEnd = Selection.getSelectionEnd(editableText);
+            h04 a = h04.a();
+            if (editableText == null) {
+                length = 0;
+            } else {
+                a.getClass();
+                length = editableText.length();
             }
-            return null;
+            a.e(0, length, editableText);
+            if (selectionStart < 0) {
+                if (selectionEnd >= 0) {
+                    Selection.setSelection(editableText, selectionEnd);
+                }
+            } else if (selectionEnd >= 0) {
+                Selection.setSelection(editableText, selectionStart, selectionEnd);
+            } else {
+                Selection.setSelection(editableText, selectionStart);
+            }
         }
-        arrayList = tL_theme.settings;
-        if (arrayList != null && i >= 0 && arrayList.size() > i) {
-            return arrayList.get(i);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        EditText editText = this.a;
+        if (editText.isInEditMode() || !this.c || h04.j == null || i2 > i3 || !(charSequence instanceof Spannable)) {
+            return;
         }
-        return null;
+        int b = h04.a().b();
+        if (b != 0) {
+            if (b == 1) {
+                h04.a().e(i, i3 + i, (Spannable) charSequence);
+                return;
+            } else if (b != 3) {
+                return;
+            }
+        }
+        h04 a = h04.a();
+        a24 a24Var = this.b;
+        if (a24Var == null) {
+            a24Var = new a24(editText);
+            this.b = a24Var;
+        }
+        a.f(a24Var);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

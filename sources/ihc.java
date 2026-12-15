@@ -1,84 +1,135 @@
 // default package
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ihc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mhc b;
-    public final /* synthetic */ TLRPC.TL_error c;
+public final class ihc extends cg9 {
+    public final Context c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public /* synthetic */ ihc(mhc mhcVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = mhcVar;
-        this.c = tL_error;
+    public ihc(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
+        this.d = twoStepVerificationActivity;
+        this.c = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        mhc mhcVar = this.b;
-        switch (b) {
-            case 0:
-                mhcVar.x0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("CODE_INVALID")) {
-                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                            mhcVar.H0(fi6.M0(R.string.AppName, null), tL_error.text);
-                            break;
-                        } else {
-                            int intValue = Utilities.z(tL_error.text).intValue();
-                            mhcVar.H0(fi6.M0(R.string.AppName, null), fi6.a0("FloodWaitTime", null, 2131750640, intValue < 60 ? fi6.G(intValue, "Seconds", new Object[0]) : fi6.G(intValue / 60, "Minutes", new Object[0])));
-                            break;
-                        }
-                    } else {
-                        mhcVar.z0();
-                        break;
-                    }
-                } else if (mhcVar.getParentActivity() != null) {
-                    mhcVar.e0(new ehc(mhcVar, (byte) 4));
-                    break;
-                }
-                break;
-            case 1:
-                mhcVar.x0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        mhcVar.H0(fi6.M0(2131743489, null), tL_error.text);
-                        break;
-                    } else {
-                        int intValue2 = Utilities.z(tL_error.text).intValue();
-                        mhcVar.H0(fi6.M0(2131743489, null), fi6.a0("FloodWaitTime", null, 2131750640, intValue2 < 60 ? fi6.G(intValue2, "Seconds", new Object[0]) : fi6.G(intValue2 / 60, "Minutes", new Object[0])));
-                        break;
-                    }
-                } else {
-                    mhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mhcVar.getParentActivity());
-                    alertDialog$Builder.j(fi6.M0(2131747473, null), new fhc(mhcVar, (byte) 3));
-                    String M0 = fi6.M0(2131747078, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.U = M0;
-                    deVar.S = fi6.M0(2131743489, null);
-                    Dialog showDialog = mhcVar.showDialog(deVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                mhcVar.m0(tL_error);
-                break;
-            default:
-                mhcVar.r0(tL_error);
-                break;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        return eh9Var.f == 0;
+    }
+
+    @Override // ig9
+    public final int b() {
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (twoStepVerificationActivity.x || twoStepVerificationActivity.E == null) {
+            return 0;
         }
+        return twoStepVerificationActivity.W;
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (i == twoStepVerificationActivity.L || i == twoStepVerificationActivity.O || i == twoStepVerificationActivity.V) {
+            return 1;
+        }
+        if (i == twoStepVerificationActivity.P) {
+            return 2;
+        }
+        if (i == twoStepVerificationActivity.R) {
+            return 3;
+        }
+        return i == twoStepVerificationActivity.S ? 4 : 0;
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        int i2;
+        int i3;
+        int i4 = eh9Var.f;
+        View view = eh9Var.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (i4 != 0) {
+            if (i4 == 1) {
+                mvb mvbVar = (mvb) view;
+                if (i == twoStepVerificationActivity.L) {
+                    mvbVar.setText(hi6.M0(2131745182, null));
+                    return;
+                }
+                if (i == twoStepVerificationActivity.O) {
+                    mvbVar.setText(hi6.M0(2131751101, null));
+                    return;
+                } else {
+                    if (i == twoStepVerificationActivity.V) {
+                        int max = Math.max(1, twoStepVerificationActivity.E.pending_reset_date - twoStepVerificationActivity.getConnectionsManager().getCurrentTime());
+                        mvbVar.setText(hi6.a0("RestorePasswordResetIn", null, 2131745708, max > 86400 ? hi6.G(max / 86400, "Days", new Object[0]) : max >= 3600 ? hi6.G(max / 3600, "Hours", new Object[0]) : String.format(Locale.US, "%02d:%02d", Integer.valueOf(max / 60), Integer.valueOf(max % 60))));
+                        return;
+                    }
+                    return;
+                }
+            }
+            return;
+        }
+        uwb uwbVar = (uwb) view;
+        if (i == twoStepVerificationActivity.T || i == twoStepVerificationActivity.U) {
+            ezb.X(uwbVar.getTextView(), cyb.k6, null);
+        } else {
+            ezb.X(uwbVar.getTextView(), cyb.A6, null);
+        }
+        i2 = twoStepVerificationActivity.changePasswordRow;
+        if (i == i2) {
+            uwbVar.b(hi6.M0(2131752516, null), true);
+            return;
+        }
+        if (i == twoStepVerificationActivity.K) {
+            uwbVar.b(hi6.M0(2131745183, null), true);
+            return;
+        }
+        i3 = twoStepVerificationActivity.turnPasswordOffRow;
+        if (i == i3) {
+            uwbVar.b(hi6.M0(2131743500, null), true);
+            return;
+        }
+        if (i == twoStepVerificationActivity.N) {
+            uwbVar.b(hi6.M0(2131752506, null), false);
+            return;
+        }
+        if (i == twoStepVerificationActivity.M) {
+            uwbVar.b(hi6.M0(2131745149, null), false);
+        } else if (i == twoStepVerificationActivity.T) {
+            uwbVar.b(hi6.M0(twoStepVerificationActivity.E.pending_reset_date == 0 ? 2131750545 : 2131745732, null), false);
+        } else if (i == twoStepVerificationActivity.U) {
+            uwbVar.b(hi6.M0(2131752546, null), false);
+        }
+    }
+
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        View uwbVar;
+        Context context = this.c;
+        if (i != 0) {
+            TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+            if (i == 2) {
+                uwbVar = twoStepVerificationActivity.d;
+                bm.E2(uwbVar);
+            } else if (i != 3) {
+                uwbVar = i != 4 ? new mvb(context) : new zla(context, (ps9) null);
+            } else {
+                uwbVar = twoStepVerificationActivity.n;
+                bm.E2(uwbVar);
+            }
+        } else {
+            uwbVar = new uwb(context);
+        }
+        nf9 nf9Var = new nf9(uwbVar);
+        if (i != 2 && i != 3) {
+            return nf9Var;
+        }
+        nf9Var.q(false);
+        return nf9Var;
     }
 }

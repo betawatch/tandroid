@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class c {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -27,9 +27,9 @@ public final class c {
 
     public final boolean b(float[] fArr) {
         ChatActivityEnterView chatActivityEnterView = this.a;
-        ue9 ue9Var = chatActivityEnterView.i1;
+        xe9 xe9Var = chatActivityEnterView.i1;
         boolean z = false;
-        if (ue9Var != null && chatActivityEnterView.Q3 != null && ue9Var.getVisibility() == 0) {
+        if (xe9Var != null && chatActivityEnterView.Q3 != null && xe9Var.getVisibility() == 0) {
             fArr[0] = chatActivityEnterView.i1.getAudioLeft();
             z = true;
             fArr[1] = chatActivityEnterView.i1.getAudioRight();
@@ -52,8 +52,8 @@ public final class c {
         if ((chatActivityEnterView.T2 && chatActivityEnterView.d1) || !chatActivityEnterView.z0 || chatActivityEnterView.l1 || chatActivityEnterView.E3 == null || chatActivityEnterView.F0 == null || MediaController.y().J()) {
             return false;
         }
-        xp3 xp3Var = chatActivityEnterView.j1;
-        return (xp3Var == null || !xp3Var.q()) && !chatActivityEnterView.T1;
+        zp3 zp3Var = chatActivityEnterView.j1;
+        return (zp3Var == null || !zp3Var.q()) && !chatActivityEnterView.T1;
     }
 
     public final void e() {
@@ -73,16 +73,16 @@ public final class c {
         }
     }
 
-    public final void f(Object obj, String str, qmc qmcVar) {
+    public final void f(Object obj, String str, xmc xmcVar) {
         if (!(obj instanceof uo3)) {
-            qmcVar.a(null);
+            xmcVar.a(null);
             return;
         }
         int i = ChatActivityEnterView.U7;
-        xp3 C0 = this.a.C0();
+        zp3 C0 = this.a.C0();
         C0.n();
         long uptimeMillis = SystemClock.uptimeMillis();
-        C0.H.a((uo3) obj, str, new m12(C0, uptimeMillis, qmcVar));
+        C0.H.a((uo3) obj, str, new m12(C0, uptimeMillis, xmcVar));
     }
 
     public final void g(float f, float f2) {
@@ -91,17 +91,17 @@ public final class c {
         float f5;
         int i = ChatActivityEnterView.U7;
         ChatActivityEnterView chatActivityEnterView = this.a;
-        jwa jwaVar = chatActivityEnterView.b2;
+        mwa mwaVar = chatActivityEnterView.b2;
         RectF rectF = chatActivityEnterView.G4;
         if (chatActivityEnterView.D2 != null) {
             boolean z = true;
-            if (Float.isNaN(f) || rectF.isEmpty() || jwaVar == null) {
+            if (Float.isNaN(f) || rectF.isEmpty() || mwaVar == null) {
                 f3 = 0.0f;
                 f4 = 1.0f;
                 f5 = 1.0f;
             } else {
                 chatActivityEnterView.D2.getLocationInWindow(new int[2]);
-                jwaVar.getLocationInWindow(new int[2]);
+                mwaVar.getLocationInWindow(new int[2]);
                 f3 = Math.min(0.0f, f - (rectF.centerY() + (((r6[1] - r2[1]) - chatActivityEnterView.D2.getTranslationY()) + chatActivityEnterView.c6)));
                 float i2 = Utilities.i(f2, 1.0f, 0.0f);
                 if (f3 > -1.0f) {

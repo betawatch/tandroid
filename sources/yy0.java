@@ -4,22 +4,22 @@ import android.content.Context;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class yy0 extends wz0 {
     public final LinearLayout O1;
     public FrameLayout P1;
     public o61 Q1;
 
-    public yy0(Context context, rxb rxbVar) {
-        super(context, null, false, false, rxbVar);
+    public yy0(Context context, yxb yxbVar) {
+        super(context, null, false, false, yxbVar);
         LinearLayout linearLayout = new LinearLayout(context);
         this.O1 = linearLayout;
         linearLayout.setOrientation(1);
     }
 
     @Override // wz0
-    public final zf9 B0(ag9 ag9Var) {
+    public final cg9 B0(dg9 dg9Var) {
         return new wy0(this, (byte) 0);
     }
 

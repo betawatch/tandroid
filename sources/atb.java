@@ -1,88 +1,83 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class atb extends FrameLayout {
-    public final ctb a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
+public final class atb extends ka4 {
+    public final Rect o;
+    public final /* synthetic */ ctb p;
 
-    public atb(ctb ctbVar, View view, boolean z) {
-        super(ctbVar.getContext());
-        this.a = ctbVar;
-        setWillNotDraw(false);
-        if (!z) {
-            setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
-        }
-        addView(view, x2f.c(-1.0f, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public atb(ctb ctbVar, ctb ctbVar2) {
+        super(ctbVar2);
+        this.p = ctbVar;
+        this.o = new Rect();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Path path;
-        Path path2;
-        Path path3;
-        Path path4;
-        boolean z = this.c;
-        ctb ctbVar = this.a;
-        if (z || this.d) {
-            canvas2 = canvas;
-            float M = bm.M(10.0f);
-            float[] fArr = ctbVar.c;
-            float f = ctbVar.h;
-            boolean z2 = this.c;
-            float f2 = z2 ? M : 0.0f;
-            fArr[1] = f2;
-            fArr[0] = f2;
-            float f3 = z2 ? M : 0.0f;
-            fArr[3] = f3;
-            fArr[2] = f3;
-            boolean z3 = this.d;
-            float f4 = z3 ? M : 0.0f;
-            fArr[5] = f4;
-            fArr[4] = f4;
-            if (!z3) {
-                M = 0.0f;
+    @Override // ka4
+    public final int g(float f, float f2) {
+        int i;
+        ctb ctbVar = this.p;
+        int childCount = ctbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            vsb e = ctbVar.e(i2);
+            if (e.k > 0 && (i = e.l) > 0) {
+                if (f >= e.p && f < r5 + r3) {
+                    if (f2 >= e.q && f2 < r2 + i) {
+                        return i2;
+                    }
+                }
             }
-            fArr[7] = M;
-            fArr[6] = M;
-            path = ctbVar.b;
-            path.rewind();
-            RectF rectF = bm.P;
-            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
-            path2 = ctbVar.b;
-            path2.addRoundRect(rectF, ctbVar.c, Path.Direction.CW);
-            if (this.b) {
-                path4 = ctbVar.b;
-                canvas2.drawPath(path4, ctbVar.d);
-            }
-            path3 = ctbVar.b;
-            canvas2.drawPath(path3, ctbVar.e);
-        } else {
-            if (this.b) {
-                float f5 = ctbVar.h;
-                float f6 = ctbVar.h;
-                canvas2 = canvas;
-                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, ctbVar.d);
-            } else {
-                canvas2 = canvas;
-            }
-            float f7 = ctbVar.h;
-            float f8 = ctbVar.h;
-            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, ctbVar.e);
         }
-        super.onDraw(canvas2);
+        return TLObject.FLAG_31;
     }
 
-    public void setFilled(boolean z) {
-        this.b = z;
+    @Override // ka4
+    public final void h(ArrayList arrayList) {
+        ctb ctbVar = this.p;
+        int childCount = ctbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            vsb e = ctbVar.e(i);
+            if (e.k > 0 && e.l > 0) {
+                arrayList.add(Integer.valueOf(i));
+            }
+        }
+    }
+
+    @Override // ka4
+    public final void l(int i, v4 v4Var) {
+        Rect rect = this.o;
+        if (i >= 0) {
+            ctb ctbVar = this.p;
+            if (i < ctbVar.getChildCount()) {
+                vsb e = ctbVar.e(i);
+                int i2 = e.p;
+                int i3 = e.q;
+                rect.set(i2, i3, e.k + i2, e.l + i3);
+                v4Var.h(rect);
+                v4Var.i("android.widget.TextView");
+                v4Var.a.setEnabled(true);
+                usb usbVar = e.b;
+                CharSequence text = usbVar != null ? usbVar.getText() : null;
+                if (text == null || text.length() == 0) {
+                    text = " ";
+                }
+                v4Var.o(text);
+                TL_iv.pageTableCell pagetablecell = e.c;
+                if (pagetablecell == null || !pagetablecell.header) {
+                    return;
+                }
+                v4Var.k(true);
+                return;
+            }
+        }
+        rect.set(0, 0, 1, 1);
+        v4Var.h(rect);
+        v4Var.p(false);
+        v4Var.j("");
     }
 }

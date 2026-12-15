@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class rb0 {
     public static final /* synthetic */ int h = 0;
@@ -24,7 +24,7 @@ public final class rb0 {
         if ((b & 2) == 0) {
             sb.append(" tokenCreationEpochInSecs");
         }
-        irb.b(zu2.m("Missing required properties:", sb));
+        prb.b(zu2.m("Missing required properties:", sb));
     }
 
     public rb0(String str, int i, String str2, String str3, long j, long j2, String str4) {
@@ -67,7 +67,7 @@ public final class rb0 {
         } else if (!str2.equals(str)) {
             return false;
         }
-        if (!zs8.c(this.b, rb0Var.b)) {
+        if (!ct8.c(this.b, rb0Var.b)) {
             return false;
         }
         String str3 = rb0Var.c;
@@ -98,7 +98,7 @@ public final class rb0 {
 
     public final int hashCode() {
         String str = this.a;
-        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ zs8.F(this.b)) * 1000003;
+        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ ct8.F(this.b)) * 1000003;
         String str2 = this.c;
         int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
         String str3 = this.d;

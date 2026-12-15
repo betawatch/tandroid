@@ -1,48 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ko7 implements fm7 {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class ko7 {
+    public final vbc a;
+    public final ecc b;
+    public final dcc c;
+    public final ngc d;
+    public final boolean e;
+    public final boolean f;
+    public int g;
+    public hs4 h;
 
-    public ko7(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
-    }
-
-    @Override // fm7
-    public final fs4 a() {
-        return null;
-    }
-
-    @Override // fm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ko7)) {
-            return false;
-        }
-        ko7 ko7Var = (ko7) obj;
-        return this.a == ko7Var.a && this.b == ko7Var.b && this.c == ko7Var.c;
-    }
-
-    public final int hashCode() {
-        return t3f.b(this.c) + ((t3f.b(this.b) + ((t3f.b(this.a) + 527) * 31)) * 31);
-    }
-
-    public final String toString() {
-        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
-    }
-
-    @Override // fm7
-    public final void b(nz6 nz6Var) {
+    public ko7(vbc vbcVar, ecc eccVar, dcc dccVar) {
+        this.a = vbcVar;
+        this.b = eccVar;
+        this.c = dccVar;
+        int i = vbcVar.b;
+        hs4 hs4Var = vbcVar.g;
+        this.e = i == 2;
+        this.f = Objects.equals(hs4Var.t, "application/x-itut-t35");
+        this.d = "audio/true-hd".equals(hs4Var.t) ? new ngc() : null;
     }
 }

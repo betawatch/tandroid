@@ -1,59 +1,97 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oi6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ kj6 b;
-    public final /* synthetic */ lj6 c;
-    public final /* synthetic */ de d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class oi6 {
+    public static SparseIntArray b;
+    public static final oi6 c = new oi6();
+    public final SparseArray a;
 
-    public /* synthetic */ oi6(kj6 kj6Var, de deVar, lj6 lj6Var) {
-        this.b = kj6Var;
-        this.d = deVar;
-        this.c = lj6Var;
+    public oi6(ni6 ni6Var) {
+        SparseArray sparseArray = ni6Var.a;
+        this.a = sparseArray == null ? new SparseArray() : sparseArray;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        de deVar = this.d;
-        lj6 lj6Var = this.c;
-        kj6 kj6Var = this.b;
-        switch (b) {
-            case 0:
-                deVar.dismiss();
-                kj6Var.presentFragment(lj6Var);
-                break;
-            default:
-                try {
-                    List<Address> fromLocationName = new Geocoder(kj6Var.getParentActivity(), fi6.D0().y).getFromLocationName(kj6Var.y, 1);
-                    if (!fromLocationName.isEmpty()) {
-                        Address address = fromLocationName.get(0);
-                        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-                        tL_channelLocation.address = kj6Var.y;
-                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
-                        tL_channelLocation.geo_point = tL_geoPoint;
-                        tL_geoPoint.lat = address.getLatitude();
-                        tL_channelLocation.geo_point._long = address.getLongitude();
-                        lj6Var.I0 = tL_channelLocation;
-                    }
-                } catch (Exception e) {
-                    zf4.g(e, true);
+    public static SparseArray c(Context context, String str, SparseArray sparseArray) {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getAssets().open(str));
+        try {
+            SerializedData serializedData = new SerializedData(bufferedInputStream);
+            int readInt32 = serializedData.readInt32(true);
+            int i = 0;
+            if (sparseArray == null) {
+                sparseArray = new SparseArray(readInt32);
+                while (i < readInt32) {
+                    sparseArray.append(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
                 }
-                bm.f3(new oi6(kj6Var, deVar, lj6Var));
-                break;
+            } else {
+                while (i < readInt32) {
+                    sparseArray.put(serializedData.readInt32(true), serializedData.readString(true));
+                    i++;
+                }
+            }
+            bufferedInputStream.close();
+            return sparseArray;
+        } catch (Throwable th) {
+            try {
+                bufferedInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
         }
     }
 
-    public /* synthetic */ oi6(kj6 kj6Var, lj6 lj6Var, de deVar) {
-        this.b = kj6Var;
-        this.c = lj6Var;
-        this.d = deVar;
+    public final String a(String str) {
+        if (str == null) {
+            return null;
+        }
+        return (String) this.a.get(str.hashCode());
+    }
+
+    public final String b(int i, Context context, String str) {
+        String a = str != null ? a(str) : null;
+        if (a != null || i == 0) {
+            return a;
+        }
+        if (context != null && i != 0) {
+            SparseIntArray sparseIntArray = b;
+            if (sparseIntArray == null) {
+                try {
+                    BufferedInputStream bufferedInputStream = new BufferedInputStream(context.getResources().getAssets().open("string_resource_ids.bin"));
+                    try {
+                        SerializedData serializedData = new SerializedData(bufferedInputStream);
+                        int readInt32 = serializedData.readInt32(true);
+                        SparseIntArray sparseIntArray2 = new SparseIntArray(readInt32);
+                        for (int i2 = 0; i2 < readInt32; i2++) {
+                            sparseIntArray2.append(serializedData.readInt32(true), serializedData.readInt32(true));
+                        }
+                        bufferedInputStream.close();
+                        b = sparseIntArray2;
+                        sparseIntArray = sparseIntArray2;
+                    } finally {
+                    }
+                } catch (IOException e) {
+                    prb.c(e);
+                    return null;
+                }
+            }
+            int i3 = sparseIntArray.get(i);
+            if (i3 != 0) {
+                return (String) this.a.get(i3);
+            }
+        }
+        return null;
+    }
+
+    public oi6() {
+        this.a = new SparseArray();
     }
 }

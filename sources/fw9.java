@@ -1,126 +1,85 @@
 // default package
 
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CaptureRequest;
-import android.hardware.camera2.CaptureResult;
-import android.hardware.camera2.TotalCaptureResult;
-import android.os.SystemClock;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class fw9 extends CameraCaptureSession.CaptureCallback {
-    public final /* synthetic */ jw9 a;
+public final /* synthetic */ class fw9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mw9 b;
+    public final /* synthetic */ pw9 c;
 
-    public fw9(jw9 jw9Var) {
-        this.a = jw9Var;
+    public /* synthetic */ fw9(mw9 mw9Var, pw9 pw9Var, byte b) {
+        this.a = b;
+        this.b = mw9Var;
+        this.c = pw9Var;
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.CaptureCallback
-    public final void onCaptureCompleted(CameraCaptureSession cameraCaptureSession, CaptureRequest captureRequest, TotalCaptureResult totalCaptureResult) {
-        int i;
-        jw9 jw9Var = this.a;
-        nw9 nw9Var = jw9Var.j;
-        if (cameraCaptureSession == jw9Var.z) {
-            if (jw9Var.P) {
-                Object tag = captureRequest.getTag();
-                if ((tag instanceof Integer) && ((Integer) tag).intValue() == jw9Var.T) {
-                    jw9Var.Q++;
-                    Integer num = (Integer) totalCaptureResult.get(CaptureResult.FLASH_MODE);
-                    Integer num2 = (Integer) totalCaptureResult.get(CaptureResult.FLASH_STATE);
-                    boolean z = !jw9Var.O ? !(num == null || num.intValue() == 0) : !(num != null && num.intValue() == 2);
-                    boolean z2 = !jw9Var.O || num2 == null || num2.intValue() == 3 || num2.intValue() == 4;
-                    if (z && z2) {
-                        nw9Var.b("torch result confirmed: enabled=" + jw9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", frames=" + jw9Var.Q + ", retries=" + jw9Var.R);
-                        jw9Var.P = false;
-                    } else {
-                        int i2 = jw9Var.Q;
-                        if (i2 == 3 && (i = jw9Var.R) == 0) {
-                            jw9Var.R = i + 1;
-                            jw9Var.Q = 0;
-                            nw9Var.b("torch result not applied; rebuilding request: enabled=" + jw9Var.O + ", resultMode=" + num + ", flashState=" + num2);
-                            jw9Var.a();
-                        } else if (i2 >= 6) {
-                            nw9Var.b("torch result failed: enabled=" + jw9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", retries=" + jw9Var.R);
-                            jw9Var.P = false;
-                        }
-                    }
+    @Override // java.lang.Runnable
+    public final void run() {
+        vw9 vw9Var;
+        byte b = 2;
+        switch (this.a) {
+            case 0:
+                mw9 mw9Var = this.b;
+                pw9 pw9Var = this.c;
+                mw9Var.getClass();
+                fw9 fw9Var = new fw9(mw9Var, pw9Var, (byte) 3);
+                Handler handler = mw9Var.n;
+                if (handler != null) {
+                    handler.post(fw9Var);
+                    return;
                 }
-            }
-            Long l = (Long) totalCaptureResult.get(CaptureResult.SENSOR_TIMESTAMP);
-            if (l == null || l.longValue() <= jw9Var.Y0) {
                 return;
-            }
-            long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-            if (jw9Var.X0 == 0) {
-                jw9Var.X0 = l.longValue();
-                jw9Var.Z0 = 1L;
-            } else {
-                long longValue = l.longValue() - jw9Var.Y0;
-                jw9Var.b1++;
-                jw9Var.c1 += longValue;
-                double d = longValue;
-                jw9Var.d1 = (d * d) + jw9Var.d1;
-                long j = jw9Var.e1;
-                if (j == 0 || longValue < j) {
-                    jw9Var.e1 = longValue;
+            case 1:
+                mw9 mw9Var2 = this.b;
+                pw9 pw9Var2 = this.c;
+                mw9Var2.getClass();
+                fw9 fw9Var2 = new fw9(mw9Var2, pw9Var2, b);
+                Handler handler2 = mw9Var2.n;
+                if (handler2 != null) {
+                    handler2.post(fw9Var2);
+                    return;
                 }
-                jw9Var.f1 = Math.max(jw9Var.f1, longValue);
-                if (longValue > 50000000) {
-                    jw9Var.g1++;
+                return;
+            case 2:
+                mw9 mw9Var3 = this.b;
+                pw9 pw9Var3 = this.c;
+                if (mw9Var3.U && !mw9Var3.Y && mw9Var3.w == pw9Var3) {
+                    mw9Var3.f();
+                    if (mw9Var3.h0 == 0) {
+                        mw9Var3.h0 = pw9Var3.e;
+                    }
+                    mw9Var3.j.b("common A/V start completed: segmentElapsedMs=" + mw9.y(mw9Var3.E0));
+                    fy9 fy9Var = (fy9) mw9Var3.k.b;
+                    fy9Var.i.post(new qx9(fy9Var, b));
+                    return;
                 }
-                if (longValue > 100000000) {
-                    jw9Var.h1++;
+                return;
+            default:
+                mw9 mw9Var4 = this.b;
+                pw9 pw9Var4 = this.c;
+                if (!mw9Var4.U || mw9Var4.Y || mw9Var4.w != pw9Var4 || mw9Var4.z == null || (vw9Var = mw9Var4.v) == null) {
+                    return;
                 }
-                jw9Var.Z0++;
-            }
-            long j2 = jw9Var.a1;
-            if (j2 != 0) {
-                long j3 = elapsedRealtimeNanos - j2;
-                jw9Var.i1++;
-                jw9Var.j1 += j3;
-                jw9Var.k1 = Math.max(jw9Var.k1, j3);
-            }
-            jw9Var.a1 = elapsedRealtimeNanos;
-            jw9Var.Y0 = l.longValue();
-            long longValue2 = l.longValue() - jw9Var.X0;
-            if (longValue2 >= 3000000000L) {
-                float f = ((jw9Var.Z0 - 1) * 1.0E9f) / longValue2;
-                xx9 xx9Var = jw9Var.I;
-                byte b = xx9Var == null ? (byte) 0 : xx9Var.a;
-                StringBuilder sb = new StringBuilder("camera capture rate: measuredFps=");
-                sb.append(f);
-                sb.append(", requestedFps=");
-                sb.append((int) jw9Var.h.a);
-                sb.append(", activeFps=");
-                sb.append(b == 0 ? "unknown" : Integer.valueOf(b));
-                sb.append(", targetMet=");
-                sb.append(b == 0 || f >= ((float) b) * 0.85f);
-                sb.append(", fpsRange=");
-                sb.append(jw9Var.J);
-                sb.append(", sensorIntervalMs={avg=");
-                sb.append(jw9.d(jw9Var.c1, jw9Var.b1));
-                sb.append(", min=");
-                sb.append(jw9Var.e1 / 1000000.0f);
-                sb.append(", max=");
-                sb.append(jw9Var.f1 / 1000000.0f);
-                sb.append(", jitter=");
-                sb.append(jw9.V(jw9Var.d1, jw9Var.c1, jw9Var.b1));
-                sb.append("}, sensorGaps={over50ms=");
-                sb.append(jw9Var.g1);
-                sb.append(", over100ms=");
-                sb.append(jw9Var.h1);
-                sb.append("}, callbackIntervalMs={avg=");
-                sb.append(jw9.d(jw9Var.j1, jw9Var.i1));
-                sb.append(", max=");
-                sb.append(jw9Var.k1 / 1000000.0f);
-                sb.append("}");
-                nw9Var.b(sb.toString());
-                jw9Var.O();
-                jw9Var.X0 = l.longValue();
-                jw9Var.Y0 = l.longValue();
-                jw9Var.Z0 = 1L;
-                jw9Var.a1 = elapsedRealtimeNanos;
-            }
+                try {
+                    long j = pw9Var4.F;
+                    if (j <= 0) {
+                        throw new IllegalArgumentException("Invalid recording time origin");
+                    }
+                    vw9Var.p = j;
+                    vw9Var.Q = -1L;
+                    vw9Var.R = 0L;
+                    vw9Var.S = -1L;
+                    vw9Var.q = Long.MAX_VALUE;
+                    vw9Var.t0 = true;
+                    mw9Var4.j.b("common A/V start armed; waiting for next camera frame: segmentElapsedMs=" + mw9.y(mw9Var4.E0));
+                    return;
+                } catch (RuntimeException e) {
+                    mw9Var4.f();
+                    mw9Var4.N(e);
+                    return;
+                }
         }
     }
 }

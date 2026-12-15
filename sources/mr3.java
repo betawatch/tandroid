@@ -1,50 +1,35 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mr3 implements wbc {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final class mr3 implements Executor {
+    public static final mr3 b = new mr3(0);
+    public static final /* synthetic */ mr3 c = new mr3(1);
+    public static final /* synthetic */ mr3 d = new mr3(2);
+    public static final /* synthetic */ mr3 e = new mr3(3);
+    public final /* synthetic */ byte a;
 
-    @Override // wbc
-    public final void b(p68 p68Var, int i, int i2) {
-        p68Var.O(i);
+    public /* synthetic */ mr3(byte b2) {
+        this.a = b2;
     }
 
-    @Override // wbc
-    public final int c(u93 u93Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = u93Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        switch (this.a) {
+            case 0:
+                runnable.run();
+                break;
+            case 1:
+                runnable.run();
+                break;
+            case 2:
+                runnable.run();
+                break;
+            default:
+                runnable.run();
+                break;
         }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // wbc
-    public final /* synthetic */ void e(int i, p68 p68Var) {
-        c4c.b(this, p68Var, i);
-    }
-
-    @Override // wbc
-    public final int f(u93 u93Var, int i, boolean z) {
-        return c(u93Var, i, z);
-    }
-
-    @Override // wbc
-    public final void d(long j) {
-    }
-
-    @Override // wbc
-    public final void g(fs4 fs4Var) {
-    }
-
-    @Override // wbc
-    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
     }
 }

@@ -1,48 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class ss8 {
-    public static final /* synthetic */ int[] a;
+import android.content.Context;
+import android.content.SharedPreferences;
 
-    static {
-        int[] iArr = new int[zs8.G(9).length];
-        try {
-            iArr[0] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ss8 extends n56 implements qv4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ Object d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ss8(byte b, Context context, Object obj) {
+        super(0);
+        this.b = b;
+        this.c = context;
+        this.d = obj;
+    }
+
+    @Override // qv4
+    public final Object invoke() {
+        byte b = this.b;
+        Object obj = this.d;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                return yse.a(context, ((String) ((y86) obj).a).concat(".preferences_pb"));
+            default:
+                SharedPreferences sharedPreferences = context.getSharedPreferences((String) obj, 0);
+                sharedPreferences.getClass();
+                return sharedPreferences;
         }
-        try {
-            iArr[1] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[2] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[3] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[4] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[5] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        try {
-            iArr[7] = 8;
-        } catch (NoSuchFieldError unused8) {
-        }
-        try {
-            iArr[8] = 9;
-        } catch (NoSuchFieldError unused9) {
-        }
-        a = iArr;
     }
 }

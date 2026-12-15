@@ -1,18 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class gee implements cz7 {
-    public static final gee a = new gee();
-    public static final pe4 b = new pe4("confidence", o40.o(c4c.o(snd.class, new lmd(1))));
-    public static final pe4 c = new pe4("languageCode", o40.o(c4c.o(snd.class, new lmd(2))));
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        k1f k1fVar = (k1f) obj;
-        dz7 dz7Var = (dz7) obj2;
-        k1fVar.getClass();
-        dz7Var.a(b, null);
-        dz7Var.a(c, k1fVar.a);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class gee implements IInterface {
+    public final IBinder a;
+
+    public gee(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

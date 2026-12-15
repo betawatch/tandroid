@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class rpe {
-    public static fta a;
+public final class rpe implements fz7 {
+    public static final rpe a = new rpe();
 
-    public static final void a() {
-        try {
-            fta ftaVar = a;
-            if (ftaVar == null) {
-                ftaVar = (fta) ((o83) ((gn4) gm4.c().b(gn4.class))).o.get();
-                ftaVar.getClass();
-                a = ftaVar;
-            }
-            if (ftaVar == null) {
-                by5.e("sharedSessionRepository");
-                throw null;
-            }
-            if (ftaVar.i) {
-                if (ftaVar != null) {
-                    ftaVar.a();
-                } else {
-                    by5.e("sharedSessionRepository");
-                    throw null;
-                }
-            }
-        } catch (Exception unused) {
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

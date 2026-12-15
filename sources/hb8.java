@@ -1,75 +1,42 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import android.webkit.WebView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hb8 extends WebView {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ Object b;
+public final class hb8 implements pb8 {
+    public final /* synthetic */ p a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb8(p pVar, Context context) {
-        super(context);
-        this.b = pVar;
+    public hb8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+    @Override // pb8
+    public final void a(TL_account.Password password) {
+        this.a.b0 = password;
+    }
+
+    @Override // pb8
+    public final void b() {
+        this.a.g0 = null;
+    }
+
+    @Override // pb8
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
+        p pVar = this.a;
+        pb8 pb8Var = pVar.U;
+        if (pb8Var != null) {
+            pb8Var.c(str, str2, z, tL_inputPaymentCredentialsGooglePay, tL_paymentSavedCredentialsCard);
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                bm.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+        if (pVar.T0) {
+            pVar.removeSelfFromStack();
         }
+        return pVar.U != null;
     }
 
-    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb8(Activity activity, Activity activity2) {
-        super(activity);
-        this.b = activity2;
+    @Override // pb8
+    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
     }
 }

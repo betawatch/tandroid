@@ -1,38 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class w1a {
-    public final long a;
-    public final long b;
-    public final long c;
+public final class w1a extends h2 {
+    public static final /* synthetic */ xl4 n;
+    public static final /* synthetic */ xl4 r;
+    public static final /* synthetic */ xl4 s;
+    public static final /* synthetic */ xl4 w;
+    public long e;
+    public long[] f;
+    public int h;
 
-    public w1a(long j, long j2, long j3) {
-        this.a = j;
-        this.b = j2;
-        this.c = j3;
+    static {
+        rb4 rb4Var = new rb4(w1a.class, "SampleSizeBox.java");
+        n = rb4Var.e(rb4Var.d("getSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        rb4Var.e(rb4Var.d("setSampleSize", "com.coremedia.iso.boxes.SampleSizeBox", "long", "sampleSize", "void"));
+        rb4Var.e(rb4Var.d("getSampleSizeAtIndex", "com.coremedia.iso.boxes.SampleSizeBox", "int", "index", "long"));
+        r = rb4Var.e(rb4Var.d("getSampleCount", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "long"));
+        rb4Var.e(rb4Var.d("getSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "[J"));
+        s = rb4Var.e(rb4Var.d("setSampleSizes", "com.coremedia.iso.boxes.SampleSizeBox", "[J", "sampleSizes", "void"));
+        w = rb4Var.e(rb4Var.d("toString", "com.coremedia.iso.boxes.SampleSizeBox", "", "", "java.lang.String"));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = g1f.g(byteBuffer);
+        int a = n6e.a(g1f.g(byteBuffer));
+        this.h = a;
+        if (this.e == 0) {
+            this.f = new long[a];
+            for (int i = 0; i < this.h; i++) {
+                this.f[i] = g1f.g(byteBuffer);
+            }
         }
-        if (obj == null || w1a.class != obj.getClass()) {
-            return false;
-        }
-        w1a w1aVar = (w1a) obj;
-        return this.a == w1aVar.a && this.c == w1aVar.c && this.b == w1aVar.b;
     }
 
-    public final int hashCode() {
-        long j = this.a;
-        long j2 = this.b;
-        int i = ((((int) (j ^ (j >>> 32))) * 31) + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.c;
-        return i + ((int) (j3 ^ (j3 >>> 32)));
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt((int) this.e);
+        if (this.e != 0) {
+            byteBuffer.putInt(this.h);
+            return;
+        }
+        byteBuffer.putInt(this.f.length);
+        long[] jArr = this.f;
+        for (long j : jArr) {
+            byteBuffer.putInt((int) j);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e == 0 ? this.f.length << 2 : 0) + 12;
     }
 
     public final String toString() {
-        return "Entry{firstChunk=" + this.a + ", samplesPerChunk=" + this.b + ", sampleDescriptionIndex=" + this.c + '}';
+        zha b = rb4.b(w, this, this);
+        bl9.a().getClass();
+        bl9.b(b);
+        StringBuilder sb = new StringBuilder("SampleSizeBox[sampleSize=");
+        ds1.s(rb4.b(n, this, this));
+        sb.append(this.e);
+        sb.append(";sampleCount=");
+        ds1.s(rb4.b(r, this, this));
+        return d37.p(sb, this.e > 0 ? this.h : this.f.length, "]");
     }
 }

@@ -1,265 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.app.Activity;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashSet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class q9c extends bn0 {
-    public static final /* synthetic */ int p3 = 0;
-    public boolean l3;
-    public boolean m3;
-    public float n3;
-    public final /* synthetic */ s9c o3;
+public final class q9c extends View {
+    public final HashMap a;
+    public final /* synthetic */ r9c b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q9c(s9c s9cVar, Context context) {
-        super(context, null);
-        this.o3 = s9cVar;
-        this.l3 = true;
-        this.g1 = true;
-        this.j3 = bm.M(200.0f);
+    public q9c(r9c r9cVar, Activity activity) {
+        super(activity);
+        this.b = r9cVar;
+        this.a = new HashMap();
     }
 
-    public final void I1(boolean z, ji3 ji3Var) {
-        byte b;
-        s9c s9cVar = this.o3;
-        s9cVar.F = z;
-        if (z) {
-            s9cVar.G.g1(0, 0);
-            b = s9cVar.F ? (byte) 0 : (byte) 2;
-            s9cVar.E = b;
-            rk3 rk3Var = s9cVar.x;
-            if (rk3Var != null) {
-                rk3Var.X = b != 0;
-            }
-            if (ji3Var != null) {
-                ji3Var.b0();
-                ji3Var.invalidate();
-            }
-        } else if (ji3Var != null) {
-            s9cVar.G.g1(1, 0);
-            b = s9cVar.F ? (byte) 0 : (byte) 2;
-            s9cVar.E = b;
-            rk3 rk3Var2 = s9cVar.x;
-            if (rk3Var2 != null) {
-                rk3Var2.X = b != 0;
-            }
-        }
-        j9c j9cVar = s9cVar.F0;
-        if (j9cVar != null) {
-            j9cVar.forceLayout();
-        }
-    }
-
-    @Override // ag9
-    public final boolean L0(View view) {
-        return !(view instanceof tl5) || view.isClickable();
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        super.addView(view, i, layoutParams);
-        view.setTranslationY(this.n3);
-        view.setTranslationX(0.0f);
-        view.setAlpha(1.0f);
-    }
-
-    @Override // bn0, ag9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        s9c s9cVar = this.o3;
-        if (s9cVar.d1 != null) {
-            canvas.save();
-            canvas.translate(s9cVar.d1.getLeft(), s9cVar.d1.getY());
-            s9cVar.d1.draw(canvas);
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
-        if (getItemAnimator() != null) {
-            getItemAnimator().k();
-        }
-    }
-
-    @Override // bn0, ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (getItemAnimator() != null) {
-            getItemAnimator().k();
-        }
-        if (this.o3.d1 == view) {
-            return true;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        s9c s9cVar = this.o3;
-        if (s9cVar.x != null && this.n3 != 0.0f) {
-            int paddingTop = getPaddingTop();
-            if (paddingTop != 0) {
-                canvas.save();
-                canvas.translate(0.0f, paddingTop);
-            }
-            s9cVar.x.c(canvas, true);
-            if (paddingTop != 0) {
-                canvas.restore();
-            }
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        a aVar;
-        if (!this.W1) {
-            HashSet hashSet = s9c.s1;
-            s9c s9cVar = this.o3;
-            if (s9cVar.getParentLayout() == null || !((ActionBarLayout) s9cVar.getParentLayout()).v()) {
-                if (motionEvent.getAction() == 0) {
-                    aVar = ((e) s9cVar).actionBar;
-                    aVar.getClass();
-                    fg9 adapter = getAdapter();
-                    if (s9cVar.c != adapter.b()) {
-                        this.m3 = true;
-                        adapter.f();
-                        this.m3 = false;
-                    }
-                }
-                return super.onInterceptTouchEvent(motionEvent);
-            }
-        }
-        return false;
-    }
-
-    @Override // bn0, ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        a aVar;
-        if (this.l3) {
-            s9c s9cVar = this.o3;
-            if (s9cVar.getMessagesController().T1) {
-                if (s9cVar.y > 0) {
-                    this.m3 = true;
-                    lb6 lb6Var = (lb6) getLayoutManager();
-                    aVar = ((e) s9cVar).actionBar;
-                    lb6Var.g1(1, (int) aVar.getTranslationY());
-                    this.m3 = false;
+        z9c z9cVar = this.b.d;
+        int size = View.MeasureSpec.getSize(i);
+        int M = bm.M(64.0f);
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < z9cVar.b.size(); i5++) {
+            if (z9cVar.b.get(i5) != null && ((s9c) z9cVar.b.get(i5)).c != null) {
+                String str = ((s9c) z9cVar.b.get(i5)).c.title;
+                HashMap hashMap = this.a;
+                Boolean bool = (Boolean) hashMap.get(str);
+                if (bool == null) {
+                    bool = Boolean.valueOf(cyb.y0[0].measureText(str) <= ((float) (((size - bm.M(hi6.a0 ? 18.0f : (z9cVar.isInPreviewMode() ? 11 : 50) + 4)) - (hi6.a0 ? bm.M((z9cVar.isInPreviewMode() ? 11 : 50) + 13) : bm.M(22.0f))) - ((int) Math.ceil((double) cyb.F0.measureText("00:00"))))));
+                    hashMap.put(str, bool);
                 }
-                this.l3 = false;
+                int M2 = bm.M((!bool.booleanValue() ? 20 : 0) + 64);
+                if (((s9c) z9cVar.b.get(i5)).c.id == 1) {
+                    M = M2;
+                }
+                if (((s9c) z9cVar.b.get(i5)).c.hidden) {
+                    i3++;
+                }
+                i4 += M2;
             }
         }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        lb6 lb6Var;
-        int K0;
-        if (!this.W1) {
-            HashSet hashSet = s9c.s1;
-            s9c s9cVar = this.o3;
-            if (s9cVar.getParentLayout() == null || !((ActionBarLayout) s9cVar.getParentLayout()).v()) {
-                int action = motionEvent.getAction();
-                if (action == 0) {
-                    setOverScrollMode(0);
-                }
-                if (action == 1 || action == 3) {
-                    y8c y8cVar = s9cVar.P;
-                    if (y8cVar.E != 0 && s9cVar.Q.e && y8cVar.i(null, 4) != 0) {
-                        s9cVar.Q.getClass();
-                    }
-                }
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if ((action == 1 || action == 3) && s9cVar.E == 2 && s9cVar.y > 0 && (K0 = (lb6Var = (lb6) getLayoutManager()).K0()) == 0) {
-                    int paddingTop = getPaddingTop();
-                    View m = lb6Var.m(K0);
-                    int M = (int) (bm.M(doa.l1 ? 78.0f : 72.0f) * 0.85f);
-                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
-                    long currentTimeMillis = System.currentTimeMillis() - s9cVar.Z;
-                    if (measuredHeight < M || currentTimeMillis < 200) {
-                        B0(0, measuredHeight, f73.h);
-                        s9cVar.E = (byte) 2;
-                    } else if (s9cVar.E != 1) {
-                        if (this.n3 == 0.0f) {
-                            B0(0, m.getTop() - paddingTop, f73.h);
-                        }
-                        if (!s9cVar.a0) {
-                            s9cVar.a0 = true;
-                            try {
-                                performHapticFeedback(3, 2);
-                            } catch (Exception unused) {
-                            }
-                            rk3 rk3Var = s9cVar.x;
-                            if (rk3Var != null) {
-                                rk3Var.a(true);
-                            }
-                        }
-                        ((ji3) m).h0();
-                        s9cVar.E = (byte) 1;
-                    }
-                    float f = this.n3;
-                    if (f != 0.0f) {
-                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                        ofFloat.addUpdateListener(new mjb(this, (byte) 12));
-                        ofFloat.setDuration(Math.max(100L, (long) ms9.w(this.n3, bm.M(72.0f), 120.0f, 350.0f)));
-                        ofFloat.setInterpolator(f73.h);
-                        setScrollEnabled(false);
-                        ofFloat.addListener(new ecb(this, (byte) 15));
-                        ofFloat.start();
-                    }
-                }
-                return onTouchEvent;
-            }
-        }
-        return false;
-    }
-
-    @Override // android.view.ViewGroup, android.view.ViewManager
-    public final void removeView(View view) {
-        super.removeView(view);
-        view.setTranslationY(0.0f);
-        view.setTranslationX(0.0f);
-        view.setAlpha(1.0f);
-    }
-
-    @Override // bn0, ag9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.m3) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView
-    public final void setAdapter(fg9 fg9Var) {
-        super.setAdapter(fg9Var);
-        this.l3 = true;
-    }
-
-    public final void setViewsOffset(float f) {
-        View m;
-        this.n3 = f;
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            getChildAt(i).setTranslationY(f);
-        }
-        if (this.D1 != -1 && (m = getLayoutManager().m(this.D1)) != null) {
-            int left = m.getLeft();
-            int top = (int) (m.getTop() + f);
-            int right = m.getRight();
-            int bottom = (int) (m.getBottom() + f);
-            Rect rect = this.F1;
-            rect.set(left, top, right, bottom);
-            this.C1.setBounds(rect);
-        }
-        invalidate();
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(0, i3 > 0 ? (((z9cVar.O.getMeasuredHeight() - z9cVar.O.getPaddingTop()) - z9cVar.O.getPaddingBottom()) - i4) + M : 0), TLObject.FLAG_30));
     }
 }

@@ -1,47 +1,161 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public interface e2c {
-    void B(boolean z, float f);
+import j$.util.Objects;
 
-    void F(float f);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class e2c {
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public Object a;
+    public Object b;
+    public int c;
+    public long d;
+    public long e;
+    public boolean f;
 
-    void G(boolean z);
+    static {
+        String str = nmc.a;
+        g = "0";
+        h = "1";
+        i = "2";
+        j = "3";
+        k = "4";
+        l = "5";
+        m = "6";
+    }
 
-    void I(float f, int i);
+    public e2c() {
+        ha haVar = ha.c;
+    }
 
-    void L(float f);
+    public final long a(int i2, int i3) {
+        fa a = ha.c.a(i2);
+        if (a.a != -1) {
+            return a.e[i3];
+        }
+        return -9223372036854775807L;
+    }
 
-    void P(long j);
+    public final int b(long j2) {
+        fa a;
+        int i2;
+        ha haVar = ha.c;
+        long j3 = this.d;
+        int i3 = haVar.a;
+        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
+            int i4 = 0;
+            while (i4 < i3) {
+                haVar.a(i4).getClass();
+                haVar.a(i4).getClass();
+                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
+                    break;
+                }
+                i4++;
+            }
+            if (i4 < i3) {
+                if (j3 != -9223372036854775807L) {
+                    haVar.a(i4).getClass();
+                    if (0 <= j3) {
+                    }
+                }
+                return i4;
+            }
+        }
+        return -1;
+    }
 
-    void Q(boolean z);
+    public final int c(long j2) {
+        int i2;
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        int i4 = i3 - 1;
+        if (i4 == i3 - 1) {
+            haVar.a(i4).getClass();
+        }
+        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
+            haVar.a(i4).getClass();
+            if (j2 >= 0) {
+                break;
+            }
+            i4--;
+        }
+        if (i4 >= 0) {
+            fa a = haVar.a(i4);
+            int i5 = a.a;
+            if (i5 != -1) {
+                while (i2 < i5) {
+                    int i6 = a.d[i2];
+                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
+                }
+            }
+            return i4;
+        }
+        return -1;
+    }
 
-    void R(float f, int i);
+    public final long d(int i2) {
+        ha.c.a(i2).getClass();
+        return 0L;
+    }
 
-    void U(float f);
+    public final int e(int i2) {
+        return ha.c.a(i2).a(-1);
+    }
 
-    void X(float f);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !e2c.class.equals(obj.getClass())) {
+            return false;
+        }
+        e2c e2cVar = (e2c) obj;
+        if (!Objects.equals(this.a, e2cVar.a) || !Objects.equals(this.b, e2cVar.b) || this.c != e2cVar.c || this.d != e2cVar.d || this.e != e2cVar.e || this.f != e2cVar.f) {
+            return false;
+        }
+        ha haVar = ha.c;
+        return haVar.equals(haVar);
+    }
 
-    void Z(float f, int i);
+    public final boolean f(int i2) {
+        ha haVar = ha.c;
+        int i3 = haVar.a;
+        if (i2 != i3 - 1 || i2 != i3 - 1) {
+            return false;
+        }
+        haVar.a(i2).getClass();
+        return false;
+    }
 
-    void a0(float f);
+    public final boolean g(int i2) {
+        ha.c.a(i2).getClass();
+        return false;
+    }
 
-    void b0();
+    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
+        ha haVar = ha.c;
+        this.a = obj;
+        this.b = obj2;
+        this.c = i2;
+        this.d = j2;
+        this.e = j3;
+        this.f = z;
+    }
 
-    void c(int i);
-
-    void e0(float f);
-
-    void f0(int i, long j);
-
-    void j(float f);
-
-    void k0(long j);
-
-    void n(float f);
-
-    void p(long j, boolean z);
-
-    void y();
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (rv7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
+        Object obj2 = this.b;
+        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
+        long j2 = this.d;
+        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.e;
+        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+    }
 }

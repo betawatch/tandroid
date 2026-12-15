@@ -1,40 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qna b;
+import android.view.View;
 
-    public /* synthetic */ lma(qna qnaVar, byte b) {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lma implements qv3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ nv7 c;
+    public final /* synthetic */ View d;
+
+    public /* synthetic */ lma(nv7 nv7Var, View view, int[] iArr, byte b) {
         this.a = b;
-        this.b = qnaVar;
+        this.c = nv7Var;
+        this.d = view;
+        this.b = iArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qv3
+    public final void a(mza mzaVar, float f, float f2) {
         byte b = this.a;
-        qna qnaVar = this.b;
+        int[] iArr = this.b;
+        View view = this.d;
+        nv7 nv7Var = this.c;
         switch (b) {
             case 0:
-                qnaVar.r2 = true;
-                mu4 mu4Var = qnaVar.p2;
-                mu4Var.r.setText("");
-                bm.H3(mu4Var.r);
+                ((tna) nv7Var).F0((wna) view, iArr, f / 1000.0f);
                 break;
             default:
-                in6 in6Var = new in6((byte) 24);
-                if (!qnaVar.d) {
-                    in6Var.run();
-                    break;
-                } else {
-                    mu4 mu4Var2 = qnaVar.p2;
-                    if (mu4Var2 != null) {
-                        bm.w1(mu4Var2.r);
-                    }
-                    bm.g3(in6Var, 300L);
-                    break;
-                }
+                ((ana) nv7Var).d.F0(view, iArr, f / 1000.0f);
+                break;
         }
     }
 }

@@ -1,37 +1,26 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class q2f {
-    public static void a(String str, p56 p56Var, o56 o56Var) {
-        b(str, p56Var, o56Var, false);
+public abstract class q2f extends ted implements w7f {
+    public q2f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    public static void b(String str, p56 p56Var, o56 o56Var, boolean z) {
-        if (z) {
-            try {
-                wm7.d(a.b);
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    b(str, p56Var, o56Var, true);
-                    return;
-                } else {
-                    o56Var.k(e);
-                    zf4.g(e, false);
-                    return;
-                }
-            } catch (Exception e2) {
-                o56Var.k(e2);
-                zf4.g(e2, true);
-                return;
-            } catch (Throwable th) {
-                o56Var.k(null);
-                zf4.g(th, false);
-                return;
+    @Override // ted
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
             }
+            zze();
+            return true;
         }
-        r2f.a().c(str).addOnSuccessListener(new x55((Object) p56Var, (byte) 20)).addOnFailureListener(new x55((Object) o56Var, (byte) 21));
+        nle nleVar = (nle) iwd.a(parcel, nle.CREATOR);
+        iwd.b(parcel);
+        t(nleVar);
+        return true;
     }
 }

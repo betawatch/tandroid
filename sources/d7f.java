@@ -1,28 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class d7f extends f6f {
-    @Override // f6f
-    public final void a(t2f t2fVar, t2f t2fVar2, long j) {
-        q4f q4fVar = (q4f) pff.l(t2fVar, j);
-        q4f q4fVar2 = (q4f) pff.l(t2fVar2, j);
-        int size = q4fVar.size();
-        int size2 = q4fVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!q4fVar.zza()) {
-                q4fVar = q4fVar.zza(size2 + size);
-            }
-            q4fVar.addAll(q4fVar2);
-        }
-        if (size > 0) {
-            q4fVar2 = q4fVar;
-        }
-        pff.d(j, t2fVar, q4fVar2);
-    }
+import android.app.AppOpsManager;
+import android.content.Context;
+import android.os.Build;
+import android.os.Process;
 
-    @Override // f6f
-    public final void b(long j, Object obj) {
-        ((q4f) pff.l(obj, j)).zzb();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public abstract class d7f {
+    public static fn8 a;
+
+    public static boolean a(Context context) {
+        return Build.VERSION.SDK_INT >= 26 && context.getPackageManager().hasSystemFeature("android.software.picture_in_picture") && ((AppOpsManager) context.getSystemService("appops")).checkOpNoThrow("android:picture_in_picture", Process.myUid(), context.getPackageName()) == 0;
     }
 }

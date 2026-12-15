@@ -1,30 +1,14 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class w6c extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x6c b;
-
-    public /* synthetic */ w6c(x6c x6cVar, byte b) {
-        this.a = b;
-        this.b = x6cVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public enum w6c extends a7c {
+    public w6c() {
+        super("ScriptData", 5);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        x6c x6cVar = this.b;
-        switch (b) {
-            case 0:
-                x6cVar.b.s.setVisibility(8);
-                break;
-            default:
-                x6cVar.b.a.setVisibility(8);
-                break;
-        }
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        a7c.d(k4cVar, ul1Var, this, a7c.G);
     }
 }

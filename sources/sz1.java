@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class sz1 extends gw1 {
     public boolean Yd;
@@ -27,6 +27,6 @@ public final class sz1 extends gw1 {
             return;
         }
         this.Yd = true;
-        m41.b0(this).I(R.raw.contact_check, fi6.a0(null, null, 2131751698, klc.r(this.Zd)), bm.Q2(fi6.a0(null, null, 2131751699, klc.r(this.ae)), -1, 0, new hu(this, this.be, (byte) 6), null)).j();
+        m41.b0(this).I(R.raw.contact_check, hi6.a0(null, null, 2131751698, rlc.r(this.Zd)), bm.Q2(hi6.a0(null, null, 2131751699, rlc.r(this.ae)), -1, 0, new hu(this, this.be, (byte) 6), null)).j();
     }
 }

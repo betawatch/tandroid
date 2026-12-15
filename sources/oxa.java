@@ -1,50 +1,80 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.inputmethod.InputMethodManager;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import javax.net.SocketFactory;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oxa extends fv8 {
-    public View c;
+public final class oxa extends Thread {
+    public final o9d a;
+    public final SocketFactory b;
+    public final InetSocketAddress c;
+    public final short d;
+    public final qd e;
+    public final qd f;
 
-    @Override // fv8
-    public final void P2() {
-        View view = this.c;
-        if (view != null && Build.VERSION.SDK_INT < 33) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
-        }
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController != null) {
-            windowInsetsController.show(WindowInsets.Type.ime());
-        }
-        super.P2();
+    /* JADX WARN: Multi-variable type inference failed */
+    public oxa(o9d o9dVar, SocketFactory socketFactory, InetSocketAddress inetSocketAddress, int i, qd qdVar, qd qdVar2) {
+        this.a = o9dVar;
+        this.b = socketFactory;
+        this.c = inetSocketAddress;
+        this.d = i;
+        this.e = qdVar;
+        this.f = qdVar2;
     }
 
-    @Override // fv8
-    public final void v2() {
-        View view = this.c;
-        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
-        if (windowInsetsController == null) {
-            super.v2();
-            return;
-        }
-        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: nxa
-            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
-            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
-                atomicBoolean.set((i & 8) != 0);
+    public final void a(Exception exc) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
             }
-        };
-        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        if (!atomicBoolean.get() && view != null) {
-            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+            this.a.s(exc);
+            ((CountDownLatch) this.f.c).countDown();
         }
-        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
-        windowInsetsController.hide(WindowInsets.Type.ime());
+    }
+
+    public final void b(Socket socket) {
+        synchronized (this.a) {
+            if (((CountDownLatch) this.f.c).getCount() == 0) {
+                return;
+            }
+            this.a.t(this, socket);
+            ((CountDownLatch) this.f.c).countDown();
+        }
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        boolean z;
+        Socket socket = null;
+        try {
+            qd qdVar = this.e;
+            if (qdVar != null) {
+                ((CountDownLatch) qdVar.c).await(qdVar.b, TimeUnit.MILLISECONDS);
+            }
+            o9d o9dVar = this.a;
+            synchronized (o9dVar) {
+                z = ((Socket) o9dVar.c) != null;
+            }
+            if (z) {
+                return;
+            }
+            Socket createSocket = this.b.createSocket();
+            int i = w0a.a;
+            createSocket.connect(this.c, this.d);
+            b(createSocket);
+        } catch (Exception e) {
+            a(e);
+            if (0 != 0) {
+                try {
+                    socket.close();
+                } catch (IOException unused) {
+                }
+            }
+        }
     }
 }

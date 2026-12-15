@@ -1,63 +1,77 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pv7 {
-    public final IconCompat a;
-    public final CharSequence b;
-    public final PendingIntent c;
-    public boolean d;
-    public final Bundle e;
-    public ArrayList f;
-    public byte g;
-    public boolean h;
+public final class pv7 extends ArrayList {
+    public HashSet a;
 
-    public pv7(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
-        Bundle bundle = new Bundle();
-        this.d = true;
-        this.h = true;
-        this.a = e;
-        this.b = bw7.c(str);
-        this.c = pendingIntent;
-        this.e = bundle;
-        this.f = null;
-        this.d = true;
-        this.g = (byte) 0;
-        this.h = true;
-    }
-
-    public final void a(pi9 pi9Var) {
-        ArrayList arrayList = this.f;
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.f = arrayList;
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean add(Object obj) {
+        if (this.a.add(obj)) {
+            return super.add(obj);
         }
-        arrayList.add(pi9Var);
+        return false;
     }
 
-    public final qv7 b() {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        ArrayList arrayList3 = this.f;
-        if (arrayList3 != null) {
-            int size = arrayList3.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                pi9 pi9Var = (pi9) obj;
-                pi9Var.getClass();
-                arrayList2.add(pi9Var);
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            if (add(it.next())) {
+                z = true;
             }
         }
-        if (!arrayList.isEmpty()) {
+        return z;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        this.a.clear();
+        super.clear();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj);
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean remove(Object obj) {
+        if (this.a.remove(obj)) {
+            return super.remove(obj);
         }
-        return new qv7(this.a, this.b, this.c, this.e, arrayList2.isEmpty() ? null : (pi9[]) arrayList2.toArray(new pi9[arrayList2.size()]), this.d, this.g, this.h);
+        return false;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        if (this.a.add(obj)) {
+            super.add(i, obj);
+        }
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        Object remove = super.remove(i);
+        if (remove != null) {
+            this.a.remove(remove);
+        }
+        return remove;
+    }
+
+    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
     }
 }

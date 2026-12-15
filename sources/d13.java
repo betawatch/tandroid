@@ -3,16 +3,16 @@
 import android.view.View;
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d13 implements nu4, sz7 {
+public final /* synthetic */ class d13 implements pu4, vz7 {
     public final /* synthetic */ i13 a;
 
     public /* synthetic */ d13(i13 i13Var) {
         this.a = i13Var;
     }
 
-    @Override // nu4
+    @Override // pu4
     public final void a(int i) {
         int min = Math.min(i, bm.M(144.0f));
         if (i > 0) {
@@ -26,12 +26,12 @@ public final /* synthetic */ class d13 implements nu4, sz7 {
         }
     }
 
-    @Override // sz7
-    public final edd r1(View view, edd eddVar) {
-        WindowInsets g = eddVar.g();
+    @Override // vz7
+    public final ndd r1(View view, ndd nddVar) {
+        WindowInsets g = nddVar.g();
         i13 i13Var = this.a;
         i13Var.m0(g);
-        i13Var.P1.a(eddVar.a.f(8).d > 0, true);
-        return edd.b;
+        i13Var.P1.a(nddVar.a.f(8).d > 0, true);
+        return ndd.b;
     }
 }

@@ -26,7 +26,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class dq0 {
     public static final WeakHashMap k = new WeakHashMap();
@@ -39,7 +39,7 @@ public final class dq0 {
     public boolean f;
     public String g;
     public String h;
-    public vv9 i;
+    public yv9 i;
     public xg2 j;
 
     public dq0(Context context, int i, long j) {
@@ -72,7 +72,7 @@ public final class dq0 {
         return dq0Var2;
     }
 
-    public static void c(Activity activity, int i, qmc qmcVar) {
+    public static void c(Activity activity, int i, xmc xmcVar) {
         int i2 = 0;
         SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
         ArrayList arrayList = new ArrayList();
@@ -83,7 +83,7 @@ public final class dq0 {
                 try {
                     arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                 }
             }
         }
@@ -99,9 +99,9 @@ public final class dq0 {
             }
         }
         if (arrayList.isEmpty()) {
-            qmcVar.a(new ArrayList());
+            xmcVar.a(new ArrayList());
         } else {
-            wl7.a0(i).a.b(new jv6(i, arrayList, hashMap, qmcVar));
+            zl7.a0(i).a.b(new mv6(i, arrayList, hashMap, xmcVar));
         }
     }
 
@@ -118,7 +118,7 @@ public final class dq0 {
         if (keyStore2.containsAlias(sb.toString())) {
             return (SecretKey) l.getKey("9bot_" + j, null);
         }
-        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(a37.n(j, "9bot_"), 3);
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(d37.n(j, "9bot_"), 3);
         builder.setBlockModes("CBC");
         builder.setEncryptionPaddings("PKCS7Padding");
         builder.setUserAuthenticationRequired(true);
@@ -147,7 +147,7 @@ public final class dq0 {
         Context context = this.a;
         try {
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
         if (new pk0(new ok0(context, (byte) 0)).a(15) == 0) {
             str = "unknown";
@@ -169,7 +169,7 @@ public final class dq0 {
                 byte[] bArr = new byte[32];
                 new SecureRandom().nextBytes(bArr);
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                String n = a37.n(j, "device_id");
+                String n = d37.n(j, "device_id");
                 string = Utilities.f(bArr);
                 edit.putString(n, string).apply();
             }
@@ -221,23 +221,23 @@ public final class dq0 {
             }
             return new rk0(cipher);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             return null;
         }
     }
 
-    public final void h(String str, boolean z, String str2, lmc lmcVar) {
+    public final void h(String str, boolean z, String str2, smc smcVar) {
         int i;
         this.j = null;
         try {
             if (this.i == null) {
-                this.i = new vv9(LaunchActivity.I1, td.g(this.a), new bq0(this, (byte) 0));
+                this.i = new yv9(LaunchActivity.I1, td.g(this.a), new bq0(this, (byte) 0));
             }
             rk0 g = g(z);
-            TLRPC.User X1 = ij7.s1(this.b).X1(Long.valueOf(this.c));
+            TLRPC.User X1 = lj7.s1(this.b).X1(Long.valueOf(this.c));
             sk0 sk0Var = new sk0();
-            sk0Var.a = klc.r(X1);
-            sk0Var.c = fi6.M0(2131753742, null);
+            sk0Var.a = rlc.r(X1);
+            sk0Var.c = hi6.M0(2131753742, null);
             sk0Var.d = (byte) 15;
             if (!TextUtils.isEmpty(str)) {
                 sk0Var.b = str;
@@ -254,32 +254,32 @@ public final class dq0 {
                             this.h = Utilities.f(cipher.getIV());
                         }
                         i();
-                        lmcVar.a(Boolean.TRUE, null, null);
+                        smcVar.a(Boolean.TRUE, null, null);
                         return;
                     } catch (Exception e) {
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                         g = g(z);
                     }
                 }
             }
-            this.j = new xg2((Object) lmcVar, (Object) ((g == null || Build.VERSION.SDK_INT >= 30) ? null : g), (byte) 3);
+            this.j = new xg2((Object) smcVar, (Object) ((g == null || Build.VERSION.SDK_INT >= 30) ? null : g), (byte) 3);
             if (g == null || (i = Build.VERSION.SDK_INT) >= 30) {
                 this.i.x(a, null);
                 return;
             }
-            vv9 vv9Var = this.i;
-            vv9Var.getClass();
-            int a2 = b3e.a(a, g);
-            if ((a2 & ov7.d4) == 255) {
-                ei6.j("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
-            } else if (i >= 30 || !b3e.b(a2)) {
-                vv9Var.x(a, g);
+            yv9 yv9Var = this.i;
+            yv9Var.getClass();
+            int a2 = l3e.a(a, g);
+            if ((a2 & rv7.d4) == 255) {
+                gi6.j("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+            } else if (i >= 30 || !l3e.b(a2)) {
+                yv9Var.x(a, g);
             } else {
-                ei6.j("Crypto-based authentication is not supported for device credential prior to API 30.");
+                gi6.j("Crypto-based authentication is not supported for device credential prior to API 30.");
             }
         } catch (Exception e2) {
-            zf4.g(e2, true);
-            lmcVar.a(Boolean.FALSE, null, null);
+            bg4.g(e2, true);
+            smcVar.a(Boolean.FALSE, null, null);
         }
     }
 
@@ -315,8 +315,8 @@ public final class dq0 {
     }
 
     public final void j(String str, final String str2, final rd rdVar) {
-        h(str, false, str2, new lmc() { // from class: aq0
-            @Override // lmc
+        h(str, false, str2, new smc() { // from class: aq0
+            @Override // smc
             public final void a(Object obj, Object obj2, Object obj3) {
                 String str3 = str2;
                 Boolean bool = (Boolean) obj;
@@ -342,7 +342,7 @@ public final class dq0 {
                         }
                         dq0Var.i();
                     } catch (Exception e) {
-                        zf4.g(e, true);
+                        bg4.g(e, true);
                         bool = Boolean.FALSE;
                     }
                 }

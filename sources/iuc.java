@@ -1,23 +1,94 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class iuc extends xw8 {
-    public final /* synthetic */ ouc W;
+public final /* synthetic */ class iuc implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wuc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iuc(ouc oucVar, Context context, float f, float f2) {
-        super(context, f, f2);
-        this.W = oucVar;
+    public /* synthetic */ iuc(wuc wucVar, byte b) {
+        this.a = b;
+        this.b = wucVar;
     }
 
-    @Override // xw8
-    public final int[] getFloatingViewLocation() {
-        int[] iArr = new int[2];
-        ouc oucVar = this.W;
-        oucVar.Z.getLocationOnScreen(iArr);
-        return new int[]{iArr[0], iArr[1], oucVar.Z.getMeasuredWidth()};
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        VoIPService sharedInstance;
+        byte b = this.a;
+        int i = 1;
+        wuc wucVar = this.b;
+        switch (b) {
+            case 0:
+                if (VoIPService.getSharedInstance() != null) {
+                    bm.r(wucVar.S0);
+                    wucVar.R0 = false;
+                    VoIPService.getSharedInstance().hangUp();
+                    break;
+                }
+                break;
+            case 1:
+                if (wucVar.n0 && wucVar.m0 && System.currentTimeMillis() - wucVar.K0 > 500) {
+                    bm.r(wucVar.S0);
+                    wucVar.R0 = false;
+                    wucVar.K0 = System.currentTimeMillis();
+                    wucVar.a0.setRelativePosition(wucVar.Z);
+                    wucVar.b0 = true;
+                    wucVar.H0 = true;
+                    wucVar.q0 = wucVar.p0;
+                    wucVar.y();
+                    break;
+                }
+                break;
+            case 2:
+                if (wucVar.H0 && System.currentTimeMillis() - wucVar.K0 > 500) {
+                    bm.r(wucVar.S0);
+                    wucVar.R0 = false;
+                    wucVar.K0 = System.currentTimeMillis();
+                    wucVar.Z.setRelativePosition(wucVar.a0);
+                    wucVar.b0 = false;
+                    wucVar.H0 = false;
+                    wucVar.q0 = wucVar.p0;
+                    wucVar.y();
+                    break;
+                }
+                break;
+            case 3:
+                if (System.currentTimeMillis() - wucVar.K0 >= 500) {
+                    wucVar.K0 = System.currentTimeMillis();
+                    boolean z = wucVar.C0;
+                    if (!z && wucVar.B0) {
+                        wucVar.c(!z);
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                if (System.currentTimeMillis() - wucVar.K0 >= 500) {
+                    wucVar.K0 = System.currentTimeMillis();
+                    if (wucVar.B0) {
+                        wucVar.c(!wucVar.C0);
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                if (wucVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
+                    wucVar.s();
+                    if (sharedInstance.isBluetoothOn()) {
+                        i = 2;
+                    } else if (sharedInstance.isSpeakerphoneOn()) {
+                        i = 0;
+                    }
+                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(wucVar.b, false, Integer.valueOf(i));
+                    break;
+                }
+                break;
+            default:
+                wucVar.g();
+                break;
+        }
     }
 }

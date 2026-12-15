@@ -1,121 +1,74 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class vi4 extends ej4 {
-    public final /* synthetic */ wi4 F;
+public final class vi4 extends FrameLayout {
+    public final TextView a;
+    public final ImageView b;
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vi4(wi4 wi4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.F = wi4Var;
-    }
-
-    @Override // ej4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        xi4 xi4Var = this.F.d;
-        xi4Var.Q1.remove(tL_exportedChatlistInvite);
-        xi4Var.W0();
-        xi4Var.X0(true);
-    }
-
-    @Override // ej4
-    public final void c() {
-        q06 I = q06.I(this.F.d.c, null, this);
-        final byte b = 0;
-        I.b(R.drawable.msg_copy, fi6.M0(2131751721, null), new Runnable(this) { // from class: ui4
-            public final /* synthetic */ vi4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                vi4 vi4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        String str = vi4Var.y;
-                        if (str != null && bm.g(str)) {
-                            new m41(vi4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vi4Var.d();
-                        break;
-                    default:
-                        vi4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, fi6.M0(2131750423, null), new Runnable(this) { // from class: ui4
-            public final /* synthetic */ vi4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                vi4 vi4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = vi4Var.y;
-                        if (str != null && bm.g(str)) {
-                            new m41(vi4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vi4Var.d();
-                        break;
-                    default:
-                        vi4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b3 = 2;
-        I.b(R.drawable.msg_delete, fi6.M0(2131751493, null), new Runnable(this) { // from class: ui4
-            public final /* synthetic */ vi4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                vi4 vi4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = vi4Var.y;
-                        if (str != null && bm.g(str)) {
-                            new m41(vi4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        vi4Var.d();
-                        break;
-                    default:
-                        vi4Var.a();
-                        break;
-                }
-            }
-        }, true);
-        if (fi6.a0) {
-            I.i = (byte) 3;
+    public vi4(Context context) {
+        super(context);
+        int i;
+        int i2;
+        TextView textView = new TextView(context);
+        this.a = textView;
+        ezb.X(textView, cyb.k6, null);
+        zu2.p(16.0f, 1, 2131751672, textView, null);
+        textView.setGravity(hi6.a0 ? 5 : 3);
+        if (hi6.a0) {
+            i2 = 16;
+            i = 0;
+        } else {
+            i = 16;
+            i2 = 0;
         }
-        I.c0();
+        textView.setPadding(i2, 0, i, 0);
+        boolean z = hi6.a0;
+        addView(textView, h3f.d(-1, -2.0f, 23, z ? 0.0f : 64.0f, 0.0f, z ? 64.0f : 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
+        Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
+        int i3 = cyb.xi;
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        ezb.x(this, drawable, i3, null, mode);
+        ezb.x(this, drawable2, cyb.e7, null, mode);
+        imageView.setImageDrawable(new lp2(drawable, drawable2));
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        boolean z2 = hi6.a0;
+        addView(imageView, h3f.d(32, 32.0f, (z2 ? 5 : 3) | 16, z2 ? 0.0f : 16.0f, 0.0f, z2 ? 16.0f : 0.0f, 0.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            TextView textView = this.a;
+            canvas.drawRect(textView.getLeft(), getMeasuredHeight() - 1, textView.getRight(), getMeasuredHeight(), cyb.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final void setEnabled(boolean z) {
+        super.setEnabled(z);
+        this.a.setAlpha(z ? 1.0f : 0.5f);
+        this.b.setAlpha(z ? 1.0f : 0.5f);
     }
 }

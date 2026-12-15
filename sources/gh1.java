@@ -6,9 +6,9 @@ import android.graphics.RectF;
 import android.os.SystemClock;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class gh1 extends jwa {
+public abstract class gh1 extends mwa {
     public final /* synthetic */ ih1 U;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -62,7 +62,7 @@ public abstract class gh1 extends jwa {
                     }
                     canvas.restore();
                     ih1Var.w.drawChild(canvas, childAt, uptimeMillis);
-                    if (yd2Var.l2()) {
+                    if (yd2Var.m2()) {
                         canvas.save();
                         canvas.translate(yd2Var.getX(), yd2Var.getY());
                         yd2Var.h1(canvas);

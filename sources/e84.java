@@ -1,21 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class e84 {
-    public final b84[] a;
-    public final long[] b;
-    public final String c;
-    public final String d;
+    public final String a;
+    public final long b;
+    public final Map c;
 
-    public e84(String str, String str2, long[] jArr, b84[] b84VarArr) {
-        this.c = str;
-        this.d = str2;
-        this.b = jArr;
-        this.a = b84VarArr;
+    public e84(String str, long j, Map map) {
+        map.getClass();
+        this.a = str;
+        this.b = j;
+        this.c = map;
     }
 
-    public final String a() {
-        return this.c + "/" + this.d;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof e84)) {
+            return false;
+        }
+        e84 e84Var = (e84) obj;
+        return this.a.equals(e84Var.a) && this.b == e84Var.b && dy5.a(this.c, e84Var.c);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        long j = this.b;
+        return this.c.hashCode() + ((hashCode + ((int) (j ^ (j >>> 32)))) * 31);
+    }
+
+    public final String toString() {
+        return "EventMetadata(sessionId=" + this.a + ", timestamp=" + this.b + ", additionalCustomKeys=" + this.c + ')';
     }
 }

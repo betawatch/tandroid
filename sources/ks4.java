@@ -1,54 +1,93 @@
 // default package
 
-import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ks4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s9c b;
+public final class ks4 extends URLSpan {
+    public static final /* synthetic */ int e = 0;
+    public final String a;
+    public final TLRPC.TL_messageEntityFormattedDate b;
+    public final vwb c;
+    public final boolean d;
 
-    public /* synthetic */ ks4(s9c s9cVar, byte b) {
-        this.a = b;
-        this.b = s9cVar;
+    public ks4(ks4 ks4Var, boolean z) {
+        super(ks4Var.a);
+        this.a = ks4Var.a;
+        this.b = ks4Var.b;
+        this.c = ks4Var.c;
+        this.d = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        s9c s9cVar = this.b;
-        switch (b) {
-            case 0:
-                if (s9cVar.getParentLayout() != null) {
-                    s9cVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", s9cVar.a);
-                    gw1 gw1Var = new gw1(bundle);
-                    gw1Var.La = true;
-                    s9cVar.presentFragment(gw1Var);
-                    break;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v0 */
+    /* JADX WARN: Type inference failed for: r4v1 */
+    /* JADX WARN: Type inference failed for: r4v2 */
+    /* JADX WARN: Type inference failed for: r4v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r4v4 */
+    /* JADX WARN: Type inference failed for: r4v5 */
+    public static CharSequence a(CharSequence charSequence, boolean z) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            ks4[] ks4VarArr = (ks4[]) spanned.getSpans(0, spanned.length(), ks4.class);
+            int length = ks4VarArr.length;
+            ?? r4 = 0;
+            int i = 0;
+            while (i < length) {
+                ks4 ks4Var = ks4VarArr[i];
+                TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate = ks4Var.b;
+                if (tL_messageEntityFormattedDate.flags != 0 && (ks4Var.d != z || (z && tL_messageEntityFormattedDate.relative))) {
+                    if (r4 == 0) {
+                        charSequence = new SpannableStringBuilder(spanned);
+                        r4 = charSequence;
+                    }
+                    int spanStart = r4.getSpanStart(ks4Var);
+                    int spanEnd = r4.getSpanEnd(ks4Var);
+                    if (spanStart >= 0 && spanEnd >= spanStart) {
+                        String A = z ? hi6.A(ks4Var.b, System.currentTimeMillis(), Locale.getDefault(), false) : ks4Var.a;
+                        r4.removeSpan(ks4Var);
+                        r4.replace(spanStart, spanEnd, A);
+                        r4.setSpan(new ks4(ks4Var, z), spanStart, A.length() + spanStart, 33);
+                    }
                 }
-                break;
-            case 1:
-                s9cVar.z0();
-                s9cVar.D0();
-                break;
-            case 2:
-                s9cVar.z0();
-                break;
-            case 3:
-                s9cVar.T0(true);
-                break;
-            case 4:
-                s9cVar.B0 = null;
-                s9cVar.a1(true, false);
-                break;
-            case 5:
-                s9cVar.finishPreviewFragment();
-                break;
-            default:
-                s9cVar.O.postOnAnimation(new ks4(s9cVar, (byte) 2));
-                break;
+                i++;
+                r4 = r4;
+            }
         }
+        return charSequence;
+    }
+
+    public static CharSequence b(SpannableStringBuilder spannableStringBuilder) {
+        return a(spannableStringBuilder, false);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        vwb vwbVar = this.c;
+        if (vwbVar != null) {
+            vwbVar.a(textPaint);
+        }
+        textPaint.setUnderlineText(i == color);
+    }
+
+    public ks4(String str, vwb vwbVar, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate) {
+        super(str);
+        this.a = str;
+        this.b = tL_messageEntityFormattedDate;
+        this.c = vwbVar;
+        this.d = false;
+    }
+
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
     }
 }

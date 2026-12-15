@@ -1,29 +1,15 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class iha implements cha {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public interface iha {
+    boolean d();
 
-    public /* synthetic */ iha(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
+    long g();
 
-    @Override // cha
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                dha dhaVar = new dha();
-                dhaVar.c = ((z16) obj).create(dhaVar, dhaVar);
-                return dhaVar;
-            default:
-                return (Iterator) obj;
-        }
-    }
+    boolean u(ph6 ph6Var);
+
+    long v();
+
+    void w(long j);
 }

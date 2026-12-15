@@ -1,43 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zk5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bl5 b;
-
-    public /* synthetic */ zk5(bl5 bl5Var, byte b) {
-        this.a = b;
-        this.b = bl5Var;
+public final class zk5 implements era {
+    @Override // era
+    public final boolean Y() {
+        return false;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        ow1 ow1Var;
-        cv cvVar;
-        byte b = this.a;
-        bl5 bl5Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bl5Var.x = floatValue;
-                bl5Var.e.setTranslationY(floatValue * bm.M(48.0f));
-                bl5Var.e.setPadding(0, 0, 0, (int) (bl5Var.x * bm.M(48.0f)));
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                bl5Var.F = floatValue2;
-                bl5Var.n.setScaleX(bm.U1(0.95f, 1.0f, floatValue2));
-                bl5Var.n.setScaleY(bm.U1(0.95f, 1.0f, bl5Var.F));
-                ss1 ss1Var = bl5Var.f;
-                if (ss1Var != null && (ow1Var = ss1Var.a) != null && (cvVar = ow1Var.a4) != null) {
-                    cvVar.setScaleX(bm.U1(1.0f, 0.95f, bl5Var.F));
-                    bl5Var.f.a.a4.setScaleY(bm.U1(1.0f, 0.95f, bl5Var.F));
-                }
-                bl5Var.h.setAlpha(bl5Var.F);
-                break;
-        }
+    @Override // era
+    public final dg9 d() {
+        return null;
+    }
+
+    @Override // era
+    public final TLRPC.Chat f() {
+        return null;
+    }
+
+    @Override // era
+    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
+        return false;
+    }
+
+    @Override // era
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // era
+    public final void K() {
+    }
+
+    @Override // era
+    public final void W() {
     }
 }

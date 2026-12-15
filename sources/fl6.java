@@ -1,46 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class fl6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ io6 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ boolean e;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ fl6(io6 io6Var, int i, boolean z, boolean z2) {
-        this.b = io6Var;
-        this.c = i;
-        this.d = z;
-        this.e = z2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fl6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ko6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
+
+    public /* synthetic */ fl6(ko6 ko6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = ko6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        boolean z2 = this.d;
-        boolean z3 = this.c;
-        io6 io6Var = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                io6Var.N1(z3, z2, z);
+                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                boolean z4 = io6Var.K;
-                io6Var.K = z3;
-                io6Var.N1(z2, z, true);
-                io6Var.K = z4;
+                this.b.v1(this.c, this.d, this.e, this.f, (q1a) obj);
                 break;
         }
     }
 
-    public /* synthetic */ fl6(io6 io6Var, boolean z, boolean z2, boolean z3) {
-        this.b = io6Var;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+    public /* synthetic */ fl6(ko6 ko6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = ko6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

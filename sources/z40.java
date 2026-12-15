@@ -3,7 +3,7 @@
 import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class z40 extends d4 {
     public int f;
@@ -15,14 +15,14 @@ public final class z40 extends d4 {
         writableByteChannel.write(d());
         ByteBuffer allocate = ByteBuffer.allocate(28);
         allocate.position(6);
-        x0f.d(1, allocate);
-        x0f.d(0, allocate);
-        x0f.d(0, allocate);
+        h1f.d(1, allocate);
+        h1f.d(0, allocate);
+        h1f.d(0, allocate);
         allocate.putInt(0);
-        x0f.d(this.f, allocate);
-        x0f.d(this.h, allocate);
-        x0f.d(0, allocate);
-        x0f.d(0, allocate);
+        h1f.d(this.f, allocate);
+        h1f.d(this.h, allocate);
+        h1f.d(0, allocate);
+        h1f.d(0, allocate);
         boolean equals = this.e.equals("mlpa");
         long j = this.n;
         if (equals) {

@@ -1,56 +1,27 @@
 // default package
 
-import android.view.Surface;
-import java.util.List;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public interface hqc {
-    boolean a();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class hqc extends lp2 {
+    public final /* synthetic */ iqc E;
 
-    Surface b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hqc(iqc iqcVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = iqcVar;
+    }
 
-    void c(float f);
-
-    void d(Surface surface, fwa fwaVar);
-
-    void e();
-
-    void f();
-
-    void g(fs4 fs4Var, long j, int i, List list);
-
-    void h(long j);
-
-    void i();
-
-    void j(int i);
-
-    void k();
-
-    boolean l(long j, ot6 ot6Var);
-
-    boolean m(fs4 fs4Var);
-
-    void n(boolean z);
-
-    void o(List list);
-
-    void p(long j, long j2);
-
-    void q(boolean z);
-
-    boolean r(boolean z);
-
-    void release();
-
-    void s(uoc uocVar);
-
-    void t();
-
-    void u(pd3 pd3Var);
-
-    boolean v();
-
-    void w();
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        iqc iqcVar = this.E;
+        boolean z = iqcVar.d;
+        float f = iqcVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
+        } else {
+            super.setBounds(i, i2, i3, (int) (i4 + f));
+        }
+    }
 }

@@ -1,110 +1,40 @@
 // default package
 
-import android.view.LayoutInflater;
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.BaseAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class e87 extends BaseAdapter {
-    public final h87 a;
-    public int b = -1;
-    public boolean c;
-    public final boolean d;
-    public final LayoutInflater e;
-    public final int f;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class e87 extends og9 {
+    public final /* synthetic */ f87 a;
 
-    public e87(h87 h87Var, LayoutInflater layoutInflater, boolean z, int i) {
-        this.d = z;
-        this.e = layoutInflater;
-        this.a = h87Var;
-        this.f = i;
-        a();
+    public e87(f87 f87Var) {
+        this.a = f87Var;
     }
 
-    public final void a() {
-        h87 h87Var = this.a;
-        l87 l87Var = h87Var.v;
-        if (l87Var != null) {
-            h87Var.i();
-            ArrayList arrayList = h87Var.j;
-            int size = arrayList.size();
-            for (int i = 0; i < size; i++) {
-                if (((l87) arrayList.get(i)) == l87Var) {
-                    this.b = i;
-                    return;
-                }
+    @Override // og9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, bh9 bh9Var) {
+        int T;
+        rect.left = 0;
+        rect.right = 0;
+        rect.top = 0;
+        rect.bottom = 0;
+        pg9 layoutManager = recyclerView.getLayoutManager();
+        g87 g87Var = this.a.k3;
+        if (layoutManager != g87Var.d || (T = RecyclerView.T(view)) == 0 || g87Var.f.N()) {
+            return;
+        }
+        if (g87Var.f.I() == null && g87Var.f.V == null) {
+            rect.top = bm.M(2.0f);
+        } else {
+            T--;
+            z77 z77Var = g87Var.d;
+            z77Var.z1();
+            if (T > z77Var.U) {
+                rect.top = bm.M(2.0f);
             }
         }
-        this.b = -1;
-    }
-
-    @Override // android.widget.Adapter
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final l87 getItem(int i) {
-        ArrayList l;
-        boolean z = this.d;
-        h87 h87Var = this.a;
-        if (z) {
-            h87Var.i();
-            l = h87Var.j;
-        } else {
-            l = h87Var.l();
-        }
-        int i2 = this.b;
-        if (i2 >= 0 && i >= i2) {
-            i++;
-        }
-        return (l87) l.get(i);
-    }
-
-    @Override // android.widget.Adapter
-    public final int getCount() {
-        ArrayList l;
-        boolean z = this.d;
-        h87 h87Var = this.a;
-        if (z) {
-            h87Var.i();
-            l = h87Var.j;
-        } else {
-            l = h87Var.l();
-        }
-        return this.b < 0 ? l.size() : l.size() - 1;
-    }
-
-    @Override // android.widget.Adapter
-    public final long getItemId(int i) {
-        return i;
-    }
-
-    @Override // android.widget.Adapter
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        boolean z = false;
-        if (view == null) {
-            view = this.e.inflate(this.f, viewGroup, false);
-        }
-        int i2 = getItem(i).b;
-        int i3 = i - 1;
-        int i4 = i3 >= 0 ? getItem(i3).b : i2;
-        ListMenuItemView listMenuItemView = (ListMenuItemView) view;
-        if (this.a.m() && i2 != i4) {
-            z = true;
-        }
-        listMenuItemView.setGroupDividerEnabled(z);
-        d97 d97Var = (d97) view;
-        if (this.c) {
-            listMenuItemView.setForceShowIcon(true);
-        }
-        d97Var.a(getItem(i));
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter
-    public final void notifyDataSetChanged() {
-        a();
-        super.notifyDataSetChanged();
+        rect.right = g87Var.d.C1(T) ? 0 : bm.M(2.0f);
     }
 }

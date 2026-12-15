@@ -12,7 +12,7 @@ import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class yz2 {
     public static SpannableStringBuilder a(String str) {
@@ -83,7 +83,7 @@ public abstract class yz2 {
                 }
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fromHtml.toString());
-            my6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
+            py6.h(arrayList, spannableStringBuilder, spannableStringBuilder, -1);
             for (Object obj2 : spans) {
                 if (obj2 instanceof URLSpan) {
                     int spanStart2 = fromHtml.getSpanStart(obj2);
@@ -93,11 +93,11 @@ public abstract class yz2 {
                     if (charSequence.equals(url)) {
                         spannableStringBuilder.setSpan(new URLSpan(url), spanStart2, spanEnd2, 33);
                     } else {
-                        spannableStringBuilder.setSpan(new fic(url, null), spanStart2, spanEnd2, 33);
+                        spannableStringBuilder.setSpan(new mic(url, null), spanStart2, spanEnd2, 33);
                     }
                 }
             }
-            my6.a(arrayList, spannableStringBuilder, null);
+            py6.a(arrayList, spannableStringBuilder, null);
             for (int i = 0; i < arrayList2.size(); i++) {
                 xz2 xz2Var2 = (xz2) arrayList2.get(i);
                 int spanStart3 = fromHtml.getSpanStart(xz2Var2);
@@ -106,11 +106,11 @@ public abstract class yz2 {
             }
             for (int i2 = 0; i2 < arrayList3.size(); i2++) {
                 xz2 xz2Var3 = (xz2) arrayList3.get(i2);
-                qa9.e(spannableStringBuilder, fromHtml.getSpanStart(xz2Var3), fromHtml.getSpanEnd(xz2Var3), xz2Var3.a == 3);
+                ta9.e(spannableStringBuilder, fromHtml.getSpanStart(xz2Var3), fromHtml.getSpanEnd(xz2Var3), xz2Var3.a == 3);
             }
             return spannableStringBuilder;
         } catch (Exception e) {
-            zf4.e("Html.fromHtml", e);
+            bg4.e("Html.fromHtml", e);
             return null;
         }
     }

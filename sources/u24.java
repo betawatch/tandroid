@@ -2,78 +2,63 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.MotionEvent;
-import j$.util.Objects;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class u24 extends cg9 {
-    public boolean h3;
-    public final /* synthetic */ m54 i3;
+public final class u24 extends FrameLayout {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ o54 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u24(m54 m54Var, Context context) {
-        super(context, null);
-        this.i3 = m54Var;
+    public u24(o54 o54Var, Context context, boolean z) {
+        super(context);
+        this.b = o54Var;
+        this.a = z;
     }
 
-    @Override // cg9, ag9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.i3.n2.g();
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        m54 m54Var = this.i3;
-        if (m54Var.f) {
-            return false;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        o54 o54Var = this.b;
+        b34 b34Var = o54Var.C0;
+        w24 w24Var = o54Var.E0;
+        a34 a34Var = o54Var.H0;
+        if (this.a || !(view == w24Var || view == a34Var)) {
+            return super.drawChild(canvas, view, j);
         }
-        iz2 e = iz2.e();
-        u24 u24Var = m54Var.E0;
-        m54Var.getMeasuredHeight();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, u24Var, m54Var.h2, this.o2);
+        canvas.save();
+        float y = b34Var.getY() + b34Var.getMeasuredHeight() + 1.0f;
+        if (view == w24Var) {
+            y = Math.max(y, a34Var.getY() + a34Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (bm.M(16.0f) * o54Var.a.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        m54 m54Var = this.i3;
-        if (m54Var.J0 && m54Var.z0.b() > 0) {
-            this.h3 = true;
-            m54Var.F0.g1(0, 0);
-            m54Var.J0 = false;
-            this.h3 = false;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        m54Var.n(true);
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void p0(int i) {
-        m54 m54Var = this.i3;
-        h54 h54Var = m54Var.A0;
-        byte b = 0;
-        if (m54Var.D0 != null) {
-            m54Var.C0.setUnderlineHeight(m54Var.E0.canScrollVertically(-1) ? bm.h1() : 0);
-        }
-        if (h54Var != null && getAdapter() == h54Var && h54Var.d == 0) {
-            h54 h54Var2 = h54Var.P.x;
-            if (h54Var2.R.H0.G || h54Var2.E) {
-                return;
-            }
-            if (m54Var.F0.M0() + 50 > h54Var.b()) {
-                g54 g54Var = h54Var.P;
-                Objects.requireNonNull(g54Var);
-                bm.f3(new t24(g54Var, b));
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        o54 o54Var = this.b;
+        o54Var.L0 = true;
+        o54Var.Z();
+        h34 h34Var = o54Var.U0;
+        if (h34Var != null) {
+            h34Var.a();
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h3) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        o54 o54Var = this.b;
+        o54Var.L0 = false;
+        o54Var.Z();
+        h34 h34Var = o54Var.U0;
+        if (h34Var != null) {
+            h34Var.a();
         }
-        super.requestLayout();
     }
 }

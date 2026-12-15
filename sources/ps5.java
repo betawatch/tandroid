@@ -1,62 +1,96 @@
 // default package
 
-import java.util.Arrays;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ps5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+public final class ps5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
 
-    public ps5(float f, int i, String str, String str2) {
-        int i2 = kre.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
+    public ps5(URL url) {
+        this.a = url;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final Bitmap a() {
+        byte[] a;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
         }
-        if (!(obj instanceof ps5)) {
-            return false;
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() > 1048576) {
+            vu3.d("Content-Length exceeds max size of 1048576");
+            return null;
         }
-        ps5 ps5Var = (ps5) obj;
-        return x5f.a(this.a, ps5Var.a) && Float.compare(this.b, ps5Var.b) == 0 && this.c == ps5Var.c && x5f.a(this.d, ps5Var.d);
+        InputStream inputStream = openConnection.getInputStream();
+        try {
+            u61 u61Var = new u61(inputStream);
+            ArrayDeque arrayDeque = new ArrayDeque(20);
+            int i = 128;
+            int i2 = 0;
+            loop0: while (true) {
+                if (i2 < 2147483639) {
+                    int min = Math.min(i, 2147483639 - i2);
+                    byte[] bArr = new byte[min];
+                    arrayDeque.add(bArr);
+                    int i3 = 0;
+                    while (i3 < min) {
+                        int read = u61Var.read(bArr, i3, min - i3);
+                        if (read == -1) {
+                            a = z5e.a(arrayDeque, i2);
+                            break loop0;
+                        }
+                        i3 += read;
+                        i2 += read;
+                    }
+                    long j = i * (i < 4096 ? 4 : 2);
+                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+                } else {
+                    if (u61Var.read() != -1) {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                    a = z5e.a(arrayDeque, 2147483639);
+                }
+            }
+            if (inputStream != null) {
+                inputStream.close();
+            }
+            if (Log.isLoggable("FirebaseMessaging", 2)) {
+                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
+            }
+            if (a.length > 1048576) {
+                vu3.d("Image exceeds max size of 1048576");
+                return null;
+            }
+            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+            if (decodeByteArray == null) {
+                vg.f(url, "Failed to decode image: ");
+                return null;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+            }
+            return decodeByteArray;
+        } finally {
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        pxd pxdVar = new pxd(ps5.class.getSimpleName(), (byte) 2);
-        byte b = 29;
-        ym9 ym9Var = new ym9(b);
-        ((ym9) pxdVar.d).d = ym9Var;
-        pxdVar.d = ym9Var;
-        ym9Var.c = this.a;
-        ym9Var.b = "text";
-        String valueOf = String.valueOf(this.b);
-        oqd oqdVar = new oqd(b);
-        ((ym9) pxdVar.d).d = oqdVar;
-        pxdVar.d = oqdVar;
-        oqdVar.c = valueOf;
-        oqdVar.b = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        oqd oqdVar2 = new oqd(b);
-        ((ym9) pxdVar.d).d = oqdVar2;
-        oqdVar2.c = valueOf2;
-        oqdVar2.b = "index";
-        ym9 ym9Var2 = new ym9(b);
-        oqdVar2.d = ym9Var2;
-        pxdVar.d = ym9Var2;
-        ym9Var2.c = this.d;
-        ym9Var2.b = "mid";
-        return pxdVar.toString();
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.b.cancel(true);
     }
 }

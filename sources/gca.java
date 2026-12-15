@@ -1,219 +1,30 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class gca implements qf9 {
-    public final /* synthetic */ gmb a;
-    public final /* synthetic */ uca b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class gca extends dg9 implements hgb {
+    public final /* synthetic */ xca g3;
+    public final /* synthetic */ xca h3;
 
-    public gca(uca ucaVar, gmb gmbVar) {
-        this.b = ucaVar;
-        this.a = gmbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gca(xca xcaVar, Context context, s83 s83Var) {
+        super(context, s83Var);
+        this.h3 = xcaVar;
+        this.g3 = xcaVar;
     }
 
-    @Override // qf9
-    public final boolean c(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final ij7 s1;
-        final TLRPC.User X1;
-        boolean z;
-        TLRPC.InputStickerSet c;
-        uca ucaVar = this.b;
-        s83 s83Var = ucaVar.s;
-        int i2 = ucaVar.w;
-        if (!(view instanceof cc9)) {
-            return false;
-        }
-        final cc9 cc9Var = (cc9) view;
-        gmb gmbVar = this.a;
-        if (gmbVar.w == null || (storyView = ((nca) ucaVar.x.c.get(i)).b) == null || (X1 = (s1 = ij7.s1(i2)).X1(Long.valueOf(storyView.user_id))) == null) {
-            return false;
-        }
-        boolean z2 = s1.z0.indexOfKey(X1.id) >= 0;
-        boolean z3 = X1.contact || by2.r(i2).g0.get(Long.valueOf(X1.id)) != null;
-        boolean b = ucaVar.b(storyView);
-        boolean M = s1.O1().M(storyView);
-        boolean D = klc.D(X1);
-        String str = TextUtils.isEmpty(X1.first_name) ? TextUtils.isEmpty(X1.last_name) ? "" : X1.last_name : X1.first_name;
-        int indexOf = str.indexOf(" ");
-        if (indexOf > 2) {
-            str = str.substring(0, indexOf);
-        }
-        if (D) {
-            return false;
-        }
-        q06 I = q06.I(gmbVar.w, s83Var, view);
-        I.i = (byte) 3;
-        I.j = true;
-        I.Z(new ColorDrawable(vxb.u0(vxb.b5, s83Var)));
-        I.s = (short) 133;
-        boolean z4 = (!b || M || z2 || D) ? false : true;
-        final byte b2 = 0;
-        final String str2 = str;
-        I.l(R.drawable.msg_stories_myhide, fi6.a0(null, null, 2131744219, str), new Runnable(this) { // from class: eca
-            public final /* synthetic */ gca b;
+    @Override // hgb
+    public final void b(int[] iArr) {
+        iArr[0] = bm.M(this.g3.e);
+        iArr[1] = getMeasuredHeight();
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                TL_stories.StoryView storyView2 = storyView;
-                cc9 cc9Var2 = cc9Var;
-                String str3 = str2;
-                TLRPC.User user = X1;
-                ij7 ij7Var = s1;
-                gca gcaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        ij7Var.O1().m0(user.id, true, true);
-                        uca ucaVar2 = gcaVar.b;
-                        new m41(ucaVar2, ucaVar2.s).Q(R.raw.ic_ban, 36, fi6.a0(null, null, 2131744220, str3)).j();
-                        cc9Var2.a(true, ucaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        ij7Var.O1().m0(user.id, false, true);
-                        uca ucaVar3 = gcaVar.b;
-                        new m41(ucaVar3, ucaVar3.s).Q(R.raw.contact_check, 36, fi6.a0(null, null, 2131744018, str3)).j();
-                        cc9Var2.a(true, ucaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, z4);
-        I.H();
-        I.u();
-        final byte b3 = 1;
-        I.l(R.drawable.msg_menu_stories, fi6.a0(null, null, 2131744019, str2), new Runnable(this) { // from class: eca
-            public final /* synthetic */ gca b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b32 = b3;
-                TL_stories.StoryView storyView2 = storyView;
-                cc9 cc9Var2 = cc9Var;
-                String str3 = str2;
-                TLRPC.User user = X1;
-                ij7 ij7Var = s1;
-                gca gcaVar = this.b;
-                switch (b32) {
-                    case 0:
-                        ij7Var.O1().m0(user.id, true, true);
-                        uca ucaVar2 = gcaVar.b;
-                        new m41(ucaVar2, ucaVar2.s).Q(R.raw.ic_ban, 36, fi6.a0(null, null, 2131744220, str3)).j();
-                        cc9Var2.a(true, ucaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        ij7Var.O1().m0(user.id, false, true);
-                        uca ucaVar3 = gcaVar.b;
-                        new m41(ucaVar3, ucaVar3.s).Q(R.raw.contact_check, 36, fi6.a0(null, null, 2131744018, str3)).j();
-                        cc9Var2.a(true, ucaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (!M || z2 || D) ? false : true);
-        I.H();
-        I.u();
-        final byte b4 = 0;
-        I.m(R.drawable.msg_user_remove, new Runnable(this) { // from class: fca
-            public final /* synthetic */ gca b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b5 = b4;
-                TL_stories.StoryView storyView2 = storyView;
-                cc9 cc9Var2 = cc9Var;
-                TLRPC.User user = X1;
-                ij7 ij7Var = s1;
-                gca gcaVar = this.b;
-                switch (b5) {
-                    case 0:
-                        ij7Var.u(user.id);
-                        uca ucaVar2 = gcaVar.b;
-                        new m41(ucaVar2, ucaVar2.s).e(true).j();
-                        cc9Var2.a(true, ucaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        ij7Var.O1().m0(user.id, false, true);
-                        ij7Var.u5(null, user.id);
-                        uca ucaVar3 = gcaVar.b;
-                        new m41(ucaVar3, ucaVar3.s).e(false).j();
-                        cc9Var2.a(true, ucaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, fi6.M0(2131753678, null), (z3 || z2 || D) ? false : true, true);
-        final byte b5 = 1;
-        I.l(R.drawable.msg_block, fi6.M0(2131743469, null), new Runnable(this) { // from class: fca
-            public final /* synthetic */ gca b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b52 = b5;
-                TL_stories.StoryView storyView2 = storyView;
-                cc9 cc9Var2 = cc9Var;
-                TLRPC.User user = X1;
-                ij7 ij7Var = s1;
-                gca gcaVar = this.b;
-                switch (b52) {
-                    case 0:
-                        ij7Var.u(user.id);
-                        uca ucaVar2 = gcaVar.b;
-                        new m41(ucaVar2, ucaVar2.s).e(true).j();
-                        cc9Var2.a(true, ucaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        ij7Var.O1().m0(user.id, false, true);
-                        ij7Var.u5(null, user.id);
-                        uca ucaVar3 = gcaVar.b;
-                        new m41(ucaVar3, ucaVar3.s).e(false).j();
-                        cc9Var2.a(true, ucaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (z3 || !z2 || D) ? false : true);
-        I.m(R.drawable.msg_user_remove, new y88((Object) this, (Object) X1, (Object) str2, (Object) cc9Var, (Object) storyView, (byte) 20), fi6.M0(2131744244, null), z3 && !D, true);
-        TLRPC.Reaction reaction = storyView.reaction;
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || (c = qm.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) == null) {
-            z = false;
-        } else {
-            I.k();
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(c);
-            s97 s97Var = new s97(ucaVar.w, 3, s83Var, ucaVar.getContext(), arrayList);
-            s97Var.setOnClickListener(new rx4(this, arrayList, I, (byte) 22));
-            I.q(s97Var);
-            z = true;
-        }
-        if (I.A() <= 0 && !z) {
-            return false;
-        }
-        I.c0();
-        try {
-            ucaVar.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
-        }
-        return true;
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        this.h3.n = View.MeasureSpec.getSize(i2);
+        super.onMeasure(i, i2);
     }
 }

@@ -1,32 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.style.ImageSpan;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class wkb extends ImageSpan {
-    public final /* synthetic */ Drawable a;
+public final class wkb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ulb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wkb(Drawable drawable, Drawable drawable2) {
-        super(drawable);
-        this.a = drawable2;
+    public /* synthetic */ wkb(ulb ulbVar, byte b) {
+        this.a = b;
+        this.b = ulbVar;
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(0.0f, bm.M(1.0f) + ((i5 - i3) / 2));
-        this.a.setAlpha(paint.getAlpha());
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        ulb ulbVar = this.b;
+        switch (b) {
+            case 0:
+                ulbVar.k2 = null;
+                ulbVar.r.setTranslationY(0.0f);
+                ulbVar.r.b(0.0f);
+                break;
+            case 1:
+                ulbVar.n.removeView(ulbVar.N0);
+                ulbVar.N0 = null;
+                ulbVar.o2 = null;
+                ulbVar.q2 = null;
+                ulbVar.d1.M.b(ulbVar.g0 != 1);
+                break;
+            default:
+                elb elbVar = ulbVar.E2;
+                if (elbVar != null) {
+                    if (elbVar.getParent() != null) {
+                        ((ViewGroup) ulbVar.E2.getParent()).removeView(ulbVar.E2);
+                    }
+                    ulbVar.E2 = null;
+                }
+                ulbVar.G2 = null;
+                super.onAnimationEnd(animator);
+                break;
+        }
     }
 }

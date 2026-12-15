@@ -1,80 +1,93 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class kd9 extends FrameLayout {
-    public final om a;
-    public final /* synthetic */ ld9 b;
+public final class kd9 extends cg9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ od9 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kd9(ld9 ld9Var, Context context) {
-        super(context);
-        this.b = ld9Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        xyb.X(textView, vxb.A6, ld9Var.getResourceProvider());
-        textView.setText(fi6.M0(2131751309, null));
-        addView(textView, x2f.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new om(bm.M(24.0f), this);
+    public kd9(od9 od9Var, Context context) {
+        this.d = od9Var;
+        this.c = context;
     }
 
-    public final void a(boolean z) {
-        int i;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        int i = eh9Var.f;
+        return i == 3 || i == 2;
+    }
+
+    @Override // ig9
+    public final int b() {
+        od9 od9Var = this.d;
+        return od9Var.f + (od9Var.e < 0 ? od9Var.getMediaDataController().h.size() : 0) + 1;
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        od9 od9Var = this.d;
+        if (i == od9Var.c) {
+            return 2;
+        }
+        if (i == od9Var.e) {
+            return 3;
+        }
+        return i == b() - 1 ? 4 : 1;
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
         int i2;
-        ld9 ld9Var = this.b;
-        i = ((e) ld9Var).currentAccount;
-        String S = my6.d0(i).S();
-        om omVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                omVar.j(Long.parseLong(S.substring(9)), z);
-                return;
-            } catch (Exception unused) {
-            }
+        int i3;
+        if (d(i) != 1) {
+            return;
         }
-        i2 = ((e) ld9Var).currentAccount;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(i2).r.get(S);
-        if (tL_availableReaction != null) {
-            omVar.i(tL_availableReaction.static_icon, z);
+        gc0 gc0Var = (gc0) eh9Var.a;
+        od9 od9Var = this.d;
+        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) od9Var.getMediaDataController().h.get(i - od9Var.d);
+        String str = tL_availableReaction.reaction;
+        i2 = ((e) od9Var).currentAccount;
+        boolean contains = str.contains(py6.d0(i2).S());
+        i3 = ((e) od9Var).currentAccount;
+        gc0Var.a(tL_availableReaction, contains, i3);
+    }
+
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        fr5 fr5Var;
+        View view;
+        od9 od9Var = this.d;
+        Context context = this.c;
+        if (i == 0) {
+            fr5Var = ((e) od9Var).parentLayout;
+            b1c b1cVar = new b1c(context, fr5Var, 2);
+            b1cVar.setImportantForAccessibility(4);
+            b1cVar.y = od9Var;
+            view = b1cVar;
+        } else if (i == 2) {
+            mvb mvbVar = new mvb(context);
+            mvbVar.setText(hi6.M0(2131751311, null));
+            view = mvbVar;
+        } else if (i == 3) {
+            nd9 nd9Var = new nd9(od9Var, context);
+            nd9Var.a(false);
+            view = nd9Var;
+        } else if (i != 4) {
+            view = new gc0(context, true, true);
+        } else {
+            View n82Var = new n82(context, (byte) 22);
+            n82Var.setTag(-33024);
+            view = n82Var;
         }
-    }
-
-    public final void b() {
-        int width = getWidth();
-        om omVar = this.a;
-        omVar.setBounds((width - omVar.s) - bm.M(21.0f), (getHeight() - omVar.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + omVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+        return new nf9(view);
     }
 }

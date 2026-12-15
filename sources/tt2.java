@@ -2,38 +2,38 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tt2 implements fha {
-    public final fha a;
-    public final wu5 b;
+public final class tt2 implements iha {
+    public final iha a;
+    public final yu5 b;
 
-    public tt2(fha fhaVar, List list) {
-        this.a = fhaVar;
-        this.b = wu5.q(list);
+    public tt2(iha ihaVar, List list) {
+        this.a = ihaVar;
+        this.b = yu5.q(list);
     }
 
-    @Override // fha
+    @Override // iha
     public final boolean d() {
         return this.a.d();
     }
 
-    @Override // fha
+    @Override // iha
     public final long g() {
         return this.a.g();
     }
 
-    @Override // fha
-    public final boolean u(nh6 nh6Var) {
-        return this.a.u(nh6Var);
+    @Override // iha
+    public final boolean u(ph6 ph6Var) {
+        return this.a.u(ph6Var);
     }
 
-    @Override // fha
+    @Override // iha
     public final long v() {
         return this.a.v();
     }
 
-    @Override // fha
+    @Override // iha
     public final void w(long j) {
         this.a.w(j);
     }

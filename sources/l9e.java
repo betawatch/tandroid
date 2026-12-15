@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class l9e extends gae {
-    public final int d;
+public final class l9e implements fz7 {
+    public static final l9e a = new l9e();
 
-    public l9e(int i, byte[] bArr) {
-        super(bArr);
-        gae.k(0, i, bArr.length);
-        this.d = i;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
     }
 
-    @Override // gae
-    public final byte h(int i) {
-        int i2 = this.d;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[i];
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(ms9.j(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(o40.i(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // gae
-    public final byte i(int i) {
-        return this.b[i];
-    }
-
-    @Override // gae
-    public final int j() {
-        return this.d;
+        throw null;
     }
 }

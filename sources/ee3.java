@@ -3,9 +3,9 @@
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ee3 implements ctc {
+public final class ee3 implements ktc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -29,18 +29,18 @@ public final class ee3 implements ctc {
         arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // ctc
+    @Override // ktc
     public final void a() {
         this.a = true;
     }
 
-    @Override // ctc
+    @Override // ktc
     public final void b() {
         super/*android.view.ViewGroup*/.setVisibility(0);
         this.a = false;
     }
 
-    @Override // ctc
+    @Override // ktc
     public final void c() {
         if (this.a) {
             return;
@@ -50,19 +50,19 @@ public final class ee3 implements ctc {
         super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final fs4 e(fs4 fs4Var) {
-        if (!this.a || !((ktf) this.c).g(fs4Var)) {
-            return fs4Var;
+    public final hs4 e(hs4 hs4Var) {
+        if (!this.a || !((utf) this.c).g(hs4Var)) {
+            return hs4Var;
         }
-        es4 a = fs4Var.a();
-        String str = fs4Var.l;
-        a.s = qm7.n("application/x-media3-cues");
-        a.T = ((ktf) this.c).y(fs4Var);
+        gs4 a = hs4Var.a();
+        String str = hs4Var.l;
+        a.s = tm7.n("application/x-media3-cues");
+        a.T = ((utf) this.c).y(hs4Var);
         StringBuilder sb = new StringBuilder();
-        sb.append(fs4Var.t);
+        sb.append(hs4Var.t);
         sb.append(str != null ? " ".concat(str) : "");
         a.k = sb.toString();
         a.x = Long.MAX_VALUE;
-        return new fs4(a);
+        return new hs4(a);
     }
 }

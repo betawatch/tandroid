@@ -1,47 +1,46 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class vo7 extends o61 {
-    public final /* synthetic */ byte m0;
-    public final /* synthetic */ wz0 n0;
+public final /* synthetic */ class vo7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bp7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ vo7(wz0 wz0Var, Context context, rxb rxbVar, byte b) {
-        super(rxbVar, context, true);
-        this.m0 = b;
-        this.n0 = wz0Var;
+    public /* synthetic */ vo7(bp7 bp7Var, byte b) {
+        this.a = b;
+        this.b = bp7Var;
     }
 
-    @Override // o61
-    public final float b(float f, float f2) {
-        boolean z;
-        byte b = this.m0;
-        wz0 wz0Var = this.n0;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        bp7 bp7Var = this.b;
         switch (b) {
             case 0:
-                yo7 yo7Var = (yo7) wz0Var;
-                z = yo7Var.e2 == 0.0f;
-                yo7Var.e2 = f;
-                if (z) {
-                    yo7Var.f2 = new ej2(yo7Var, (byte) 2);
-                    yo7Var.U0(false);
+                ap7 ap7Var = bp7Var.h2;
+                HashSet hashSet = bp7Var.U1;
+                if (hashSet.size() != 0 && ap7Var != null) {
+                    ArrayList arrayList = new ArrayList();
+                    for (TLRPC.User user : bp7Var.Z1.values()) {
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(Long.valueOf(user.id));
+                        }
+                    }
+                    ap7Var.a(arrayList);
+                    bp7Var.dismiss();
                     break;
                 }
                 break;
             default:
-                rlc rlcVar = (rlc) wz0Var;
-                z = rlcVar.j2 == 0.0f;
-                rlcVar.j2 = f;
-                if (z) {
-                    rlcVar.k2 = new ej2(rlcVar, (byte) 4);
-                    rlcVar.Z0(false);
-                    break;
-                }
+                bp7Var.U1.clear();
+                bp7Var.P1.d.b(true);
+                bp7Var.W0(true, false);
                 break;
         }
-        return f;
     }
 }

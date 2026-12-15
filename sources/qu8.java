@@ -1,38 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qu8 extends View implements oxb {
-    public TextPaint a;
-    public int b;
+public final /* synthetic */ class qu8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ su8 b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        st8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(1.5f), st8.d().e());
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
+    public /* synthetic */ qu8(su8 su8Var, byte b) {
+        this.a = b;
+        this.b = su8Var;
     }
 
-    @Override // oxb
-    public final void updateColors() {
-        try {
-            this.a.setColor(vxb.v0(null, vxb.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        su8 su8Var = this.b;
+        switch (b) {
+            case 0:
+                String str = "https://t.me/giftcode/" + su8Var.I2;
+                om3 om3Var = new om3(io4.j(3, "onlySelect", "dialogsType", true));
+                om3Var.E2 = new pe8(su8Var, str, (byte) 11);
+                su8Var.n1.presentFragment(om3Var);
+                su8Var.dismiss();
+                break;
+            default:
+                eu8 eu8Var = new eu8(su8Var.n1, dlc.t0, null, null, null, su8Var.H0);
+                eu8Var.A2 = true;
+                eu8Var.B2 = true;
+                eu8Var.T1 = true;
+                su8Var.n1.showDialog(eu8Var);
+                break;
         }
-    }
-
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

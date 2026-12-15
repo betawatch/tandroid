@@ -1,26 +1,67 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import android.net.Uri;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class xbb extends BasePendingResult {
-    public final /* synthetic */ byte o;
+public final class xbb implements ca3 {
+    public final ca3 a;
+    public long b;
+    public Uri c;
+    public Map d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xbb(ehd ehdVar, byte b) {
-        super(ehdVar);
-        this.o = b;
+    public xbb(ca3 ca3Var) {
+        ca3Var.getClass();
+        this.a = ca3Var;
+        this.c = Uri.EMPTY;
+        this.d = Collections.EMPTY_MAP;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ an9 d(Status status) {
-        switch (this.o) {
-            case 0:
-                return status;
-            default:
-                return new fsd(status, (byte) 0);
+    @Override // ca3
+    public final void addTransferListener(bdc bdcVar) {
+        bdcVar.getClass();
+        this.a.addTransferListener(bdcVar);
+    }
+
+    @Override // ca3
+    public final void close() {
+        this.a.close();
+    }
+
+    @Override // ca3
+    public final Map getResponseHeaders() {
+        return this.a.getResponseHeaders();
+    }
+
+    @Override // ca3
+    public final Uri getUri() {
+        return this.a.getUri();
+    }
+
+    @Override // ca3
+    public final long open(ia3 ia3Var) {
+        ca3 ca3Var = this.a;
+        this.c = ia3Var.a;
+        this.d = Collections.EMPTY_MAP;
+        try {
+            return ca3Var.open(ia3Var);
+        } finally {
+            Uri uri = ca3Var.getUri();
+            if (uri != null) {
+                this.c = uri;
+            }
+            this.d = ca3Var.getResponseHeaders();
         }
+    }
+
+    @Override // u93
+    public final int read(byte[] bArr, int i, int i2) {
+        int read = this.a.read(bArr, i, i2);
+        if (read != -1) {
+            this.b += read;
+        }
+        return read;
     }
 }

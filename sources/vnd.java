@@ -1,57 +1,20 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vnd extends bnd {
-    public final transient pmd r;
-    public final transient Object[] s;
-    public final transient int w;
+public final class vnd {
+    public static final vnd a;
+    public static final /* synthetic */ vnd[] b;
 
-    public vnd(pmd pmdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = pmdVar;
-        this.s = objArr;
-        this.w = i;
+    static {
+        vnd vndVar = new vnd("DEFAULT", 0);
+        a = vndVar;
+        b = new vnd[]{vndVar, new vnd("SIGNED", 1), new vnd("FIXED", 2)};
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        bmd bmdVar = this.n;
-        if (bmdVar == null) {
-            bmdVar = new rnd(this);
-            this.n = bmdVar;
-        }
-        return bmdVar.listIterator(0);
-    }
-
-    @Override // red
-    public final int p(Object[] objArr) {
-        bmd bmdVar = this.n;
-        if (bmdVar == null) {
-            bmdVar = new rnd(this);
-            this.n = bmdVar;
-        }
-        return bmdVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
+    public static vnd[] values() {
+        return (vnd[]) b.clone();
     }
 }

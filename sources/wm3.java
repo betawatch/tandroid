@@ -6,7 +6,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class wm3 extends na {
     public final TLRPC.Dialog c;
@@ -48,13 +48,13 @@ public final class wm3 extends na {
             int i5 = ym3Var.h;
             int i6 = ym3Var.G;
             if (i5 == 7 || i5 == 8) {
-                ni7 ni7Var = ij7.s1(i6).N[ym3Var.h == 8 ? (char) 1 : (char) 0];
-                this.g = ni7Var != null && ni7Var.j.indexOfKey(dialog.id) >= 0;
+                qi7 qi7Var = lj7.s1(i6).N[ym3Var.h == 8 ? (char) 1 : (char) 0];
+                this.g = qi7Var != null && qi7Var.j.indexOfKey(dialog.id) >= 0;
             } else {
                 this.g = dialog.pinned;
             }
             this.h = dialog.isFolder;
-            this.f = ij7.s1(i6).v2(dialog.id);
+            this.f = lj7.s1(i6).v2(dialog.id);
         }
     }
 

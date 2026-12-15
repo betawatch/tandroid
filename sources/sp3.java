@@ -1,35 +1,51 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Components.d;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sp3 implements Runnable {
+public final /* synthetic */ class sp3 implements aq3, n15 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xp3 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ zp3 b;
 
-    public /* synthetic */ sp3(xp3 xp3Var, String str, byte b) {
+    public /* synthetic */ sp3(zp3 zp3Var, byte b) {
         this.a = b;
-        this.b = xp3Var;
-        this.c = str;
+        this.b = zp3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    public final int a(float f, float f2) {
+        zp3 zp3Var = this.b;
+        RectF rectF = zp3Var.y;
+        if (zp3Var.p(rectF)) {
+            return zp3Var.x.a(f, f2, rectF);
+        }
+        return 0;
+    }
+
+    @Override // n15
+    public final void b(Canvas canvas) {
         byte b = this.a;
-        String str = this.c;
-        xp3 xp3Var = this.b;
+        zp3 zp3Var = this.b;
         switch (b) {
-            case 0:
-                xp3Var.D(str);
+            case 3:
+                d dVar = zp3Var.f;
+                dVar.a.b2.getLocationInWindow(new int[2]);
+                zp3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar.a(canvas);
+                canvas.restore();
                 break;
             default:
-                xp3Var.L = str;
-                uo3 uo3Var = new uo3(qdc.A0(qdc.F0(str, null, null, false)), 0L, null, false);
-                uo3Var.e = str;
-                uo3Var.f = R.drawable.outline_ai_translate2;
-                xp3Var.c(uo3Var);
+                d dVar2 = zp3Var.f;
+                dVar2.a.b2.getLocationInWindow(new int[2]);
+                zp3Var.w.getLocationInWindow(new int[2]);
+                canvas.save();
+                canvas.translate(r0[0] - r3[0], r0[1] - r3[1]);
+                dVar2.a(canvas);
+                canvas.restore();
                 break;
         }
     }

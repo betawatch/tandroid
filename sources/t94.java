@@ -1,19 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class t94 {
-    public final ArrayList a;
-    public final wta b;
-    public final int c;
-    public final long d;
-
-    public t94(ArrayList arrayList, wta wtaVar, int i, long j) {
-        this.a = arrayList;
-        this.b = wtaVar;
-        this.c = i;
-        this.d = j;
-    }
+public final /* synthetic */ class t94 {
+    public final /* synthetic */ aa4 a;
 }

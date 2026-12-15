@@ -5,7 +5,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class rf3 implements ThreadFactory {
     public final /* synthetic */ byte a;
@@ -26,11 +26,11 @@ public final class rf3 implements ThreadFactory {
                 thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
                 return thread;
             case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new n84(runnable, (byte) 0));
+                Thread newThread = Executors.defaultThreadFactory().newThread(new p84(runnable, (byte) 0));
                 newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
                 return newThread;
             default:
-                return ((ThreadFactory) obj).newThread(new j1a(runnable, (byte) 4));
+                return ((ThreadFactory) obj).newThread(new m1a(runnable, (byte) 4));
         }
     }
 

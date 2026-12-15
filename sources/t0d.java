@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class t0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u0d b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-    public /* synthetic */ t0d(u0d u0dVar, byte b) {
-        this.a = b;
-        this.b = u0dVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class t0d extends rm3 {
+    public final ShapeDrawable H;
+    public final /* synthetic */ i1d I;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t0d(i1d i1dVar, Context context) {
+        super(context);
+        this.I = i1dVar;
+        this.H = cyb.Y(bm.M(22.0f), i1dVar.getThemedColor(cyb.X5));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        u0d u0dVar = this.b;
-        switch (b) {
-            case 0:
-                bm.f3(new t0d(u0dVar, (byte) 1));
-                break;
-            default:
-                u0dVar.a();
-                break;
+    @Override // rm3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(cyb.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
+        super.dispatchDraw(canvas);
     }
 }

@@ -1,31 +1,42 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+import android.app.Activity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class qeb implements TextWatcher {
-    public final /* synthetic */ NumberTextView a;
-    public final /* synthetic */ peb b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qeb extends cg9 {
+    public final Activity c;
+    public final /* synthetic */ reb d;
 
-    public qeb(NumberTextView numberTextView, peb pebVar) {
-        this.a = numberTextView;
-        this.b = pebVar;
+    public qeb(reb rebVar, Activity activity) {
+        this.d = rebVar;
+        this.c = activity;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a.a(50 - Character.codePointCount(editable, 0, editable.length()), true);
-        this.b.setErrorText(null);
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        return false;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // ig9
+    public final int b() {
+        return this.d.c.size();
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        dt dtVar = (dt) eh9Var.a;
+        ArrayList arrayList = this.d.c;
+        dtVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
+    }
+
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        dt dtVar = new dt(this.c, false);
+        dtVar.setLayoutParams(new qg9(-1, bm.M(82.0f)));
+        return new nf9(dtVar);
     }
 }

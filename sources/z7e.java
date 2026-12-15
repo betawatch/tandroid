@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class z7e {
-    public final p7e a;
-    public final Integer b;
-    public final jif c;
+    public final clf a;
+    public final Boolean b;
+    public final esf c;
 
-    public /* synthetic */ z7e(pxd pxdVar) {
-        this.a = (p7e) pxdVar.b;
-        this.b = (Integer) pxdVar.c;
-        this.c = (jif) pxdVar.d;
+    public /* synthetic */ z7e(zxd zxdVar) {
+        this.a = (clf) zxdVar.b;
+        this.b = (Boolean) zxdVar.c;
+        this.c = (esf) zxdVar.d;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof z7e)) {
+            return false;
+        }
+        z7e z7eVar = (z7e) obj;
+        return h6f.a(this.a, z7eVar.a) && h6f.a(this.b, z7eVar.b) && h6f.a(null, null) && h6f.a(this.c, z7eVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

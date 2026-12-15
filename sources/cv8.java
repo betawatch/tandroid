@@ -1,115 +1,38 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class cv8 extends FrameLayout {
-    public final int a;
-    public int b;
-    public final p91 c;
-    public final FrameLayout d;
-    public final bhb e;
-    public boolean f;
-    public boolean h;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class cv8 extends ImageView {
+    public final byte a;
+    public final /* synthetic */ ev8 b;
 
-    public cv8(Activity activity, int i, s83 s83Var) {
-        super(activity);
-        this.b = 1;
-        this.f = false;
-        this.h = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public cv8(ev8 ev8Var, Context context, int i, int i2) {
+        super(context);
+        this.b = ev8Var;
         this.a = i;
-        TLRPC.User f = wkc.h(i).f();
-        p91 p91Var = new p91(this, getContext());
-        this.c = p91Var;
-        ye8 ye8Var = new ye8(getContext(), null);
-        vc0 vc0Var = ye8Var.a;
-        vc0Var.getAvatarDrawable().q(f);
-        vc0Var.g(f, vc0Var.getAvatarDrawable());
-        String r = klc.r(f);
-        og0 og0Var = ye8Var.b;
-        og0Var.l(oy3.m(r, og0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
-        ye8Var.b(fi6.M0(2131745637, null), false);
-        p91Var.addView(ye8Var, x2f.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(activity);
-        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
-        imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
-        p91Var.addView(imageView, x2f.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
-        addView(p91Var, x2f.c(-2.0f, -1));
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.d = frameLayout;
-        bhb bhbVar = new bhb(getContext(), s83Var);
-        this.e = bhbVar;
-        bhbVar.s0 = true;
-        bhbVar.setTranslationY(bm.M(8.0f));
-        frameLayout.addView(bhbVar, x2f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
-        ImageView imageView2 = new ImageView(activity);
-        imageView2.setImageResource(R.drawable.msg_share);
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout.addView(imageView2, x2f.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
-        FrameLayout frameLayout2 = new FrameLayout(activity);
-        frameLayout2.setBackground(vxb.Y(bm.M(22.0f), hp2.o(-16777216, ov7.G1)));
-        TextView textView = new TextView(activity);
-        textView.setTextSize(1, 18.0f);
-        textView.setTextColor(1694498815);
-        textView.setText(fi6.M0(2131745895, null));
-        frameLayout2.addView(textView, x2f.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
-        ImageView imageView3 = new ImageView(activity);
-        imageView3.setImageResource(R.drawable.input_attach);
-        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        frameLayout2.addView(imageView3, x2f.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
-        frameLayout.addView(frameLayout2, x2f.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
-        addView(frameLayout, x2f.c(-1.0f, -1));
-        p91Var.setAlpha(0.0f);
-        frameLayout.setAlpha(0.0f);
-        setImportantForAccessibility(4);
-    }
-
-    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
-        View view;
-        if (z) {
-            if (this.f == z2) {
-                return;
-            }
-            this.f = z2;
-            view = this.c;
-        } else {
-            if (this.h == z2) {
-                return;
-            }
-            this.h = z2;
-            view = this.d;
-        }
-        view.clearAnimation();
-        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
-        if (frameLayout != null) {
-            frameLayout.clearAnimation();
-            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
-        }
-    }
-
-    public final void b(CharSequence charSequence) {
-        this.e.b0.b(bn.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
+        setBackground(cyb.c0(1090519039, 1, -1));
+        setScaleType(ImageView.ScaleType.CENTER);
+        setImageResource(i2);
+        setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
+        setOnClickListener(new lb(this, i, (byte) 5));
     }
 
     @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
+    }
+
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(40.0f), bm.M(40.0f));
     }
 }

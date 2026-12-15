@@ -1,165 +1,57 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class yxe implements Serializable, Iterable {
-    public static final yxe c = new yxe(m3f.b);
-    public static final uwe d;
-    public int a = 0;
-    public final byte[] b;
-
-    static {
-        d = pte.a() ? new pld((byte) 3) : new old();
-    }
-
-    public yxe(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static yxe j(int i, int i2, byte[] bArr) {
-        l(i, i + i2, bArr.length);
-        return new yxe(d.a(i, i2, bArr));
-    }
-
-    public static int l(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            StringBuilder sb = new StringBuilder(32);
-            sb.append("Beginning index: ");
-            sb.append(i);
-            sb.append(" < 0");
-            throw new IndexOutOfBoundsException(sb.toString());
-        }
-        if (i2 < i) {
-            StringBuilder sb2 = new StringBuilder(66);
-            sb2.append("Beginning index larger than ending index: ");
-            sb2.append(i);
-            sb2.append(", ");
-            sb2.append(i2);
-            throw new IndexOutOfBoundsException(sb2.toString());
-        }
-        StringBuilder sb3 = new StringBuilder(37);
-        sb3.append("End index: ");
-        sb3.append(i2);
-        sb3.append(" >= ");
-        sb3.append(i3);
-        throw new IndexOutOfBoundsException(sb3.toString());
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof yxe) || i() != ((yxe) obj).i()) {
-            return false;
-        }
-        if (i() == 0) {
-            return true;
-        }
-        if (!(obj instanceof yxe)) {
-            return obj.equals(this);
-        }
-        yxe yxeVar = (yxe) obj;
-        int i = this.a;
-        int i2 = yxeVar.a;
-        if (i != 0 && i2 != 0 && i != i2) {
-            return false;
-        }
-        int i3 = i();
-        if (i3 > yxeVar.i()) {
-            int i4 = i();
-            StringBuilder sb = new StringBuilder(40);
-            sb.append("Length too large: ");
-            sb.append(i3);
-            sb.append(i4);
-            throw new IllegalArgumentException(sb.toString());
-        }
-        if (i3 > yxeVar.i()) {
-            int i5 = yxeVar.i();
-            StringBuilder sb2 = new StringBuilder(59);
-            sb2.append("Ran off end of other: 0, ");
-            sb2.append(i3);
-            sb2.append(", ");
-            sb2.append(i5);
-            throw new IllegalArgumentException(sb2.toString());
-        }
-        byte[] bArr = yxeVar.b;
-        int m = m() + i3;
-        int m2 = m();
-        int m3 = yxeVar.m();
-        while (m2 < m) {
-            if (this.b[m2] != bArr[m3]) {
-                return false;
+public abstract class yxe {
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(p1c p1cVar, sa3 sa3Var, Throwable th, qz2 qz2Var) {
+        mq4 mq4Var;
+        int i;
+        try {
+            if (qz2Var instanceof mq4) {
+                mq4Var = (mq4) qz2Var;
+                int i2 = mq4Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    mq4Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = mq4Var.b;
+                    i = mq4Var.c;
+                    if (i != 0) {
+                        a9f.b(obj);
+                        mq4Var.a = th;
+                        mq4Var.c = 1;
+                        Object a = sa3Var.a(p1cVar, th, mq4Var);
+                        Object obj2 = m03.a;
+                        if (a == obj2) {
+                            return obj2;
+                        }
+                    } else {
+                        if (i != 1) {
+                            prb.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        th = mq4Var.a;
+                        a9f.b(obj);
+                    }
+                    return mjc.a;
+                }
             }
-            m2++;
-            m3++;
+            if (i != 0) {
+            }
+            return mjc.a;
+        } catch (Throwable th2) {
+            if (th != null && th != th2) {
+                uve.a(th2, th);
+            }
+            throw th2;
         }
-        return true;
-    }
-
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
-        }
-        int i2 = i();
-        int m = m();
-        int i3 = i2;
-        for (int i4 = m; i4 < m + i2; i4++) {
-            i3 = (i3 * 31) + this.b[i4];
-        }
-        if (i3 == 0) {
-            i3 = 1;
-        }
-        this.a = i3;
-        return i3;
-    }
-
-    public int i() {
-        return this.b.length;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ Iterator iterator() {
-        return new w61(this);
-    }
-
-    public byte k(int i) {
-        return this.b[i];
-    }
-
-    public int m() {
-        return 0;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int i = i();
-        if (i() <= 50) {
-            concat = ljf.a(this);
-        } else {
-            int l = l(0, 47, i());
-            concat = ljf.a(l == 0 ? c : new fwe(this.b, m(), l)).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(i);
-        sb.append(" contents=\"");
-        return o40.l(sb, concat, "\">");
+        mq4Var = new mq4(qz2Var);
+        Object obj3 = mq4Var.b;
+        i = mq4Var.c;
     }
 }

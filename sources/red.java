@@ -1,412 +1,474 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
+import j$.util.Objects;
+import java.math.RoundingMode;
 import java.util.Arrays;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class red extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
-    public static final Object[] f = new Object[0];
-    public static final Object[] h = new Object[0];
-    public final /* synthetic */ byte a;
+public abstract class red {
+    public static final int[] a = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+    public static final int[] b = {-1, 8000, ce1.AUDIO_CONTENT_SAMPLING_RATE, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1};
+    public static final int[] c = {64, rv7.w1, 128, rv7.V2, rv7.A3, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, TLObject.FLAG_12, 6144, 7680};
+    public static final int[] d = {8000, ce1.AUDIO_CONTENT_SAMPLING_RATE, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, 48000, 96000, 192000, 384000};
+    public static final int[] e = {5, 8, 10, 12};
+    public static final int[] f = {6, 9, 12, 15};
+    public static final int[] g = {2, 4, 6, 8};
+    public static final int[] h = {9, 11, 13, 16};
+    public static final int[] i = {5, 8, 10, 12};
 
-    public /* synthetic */ red(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0061  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(byte[] bArr) {
+        int i2;
+        byte b2;
+        int i3;
+        int i4;
+        byte b3;
+        boolean z = false;
+        byte b4 = bArr[0];
+        if (b4 != -2) {
+            if (b4 == -1) {
+                i4 = ((bArr[7] & 3) << 12) | ((bArr[6] & 255) << 4);
+                b3 = bArr[9];
+            } else if (b4 != 31) {
+                i2 = ((bArr[5] & 3) << 12) | ((bArr[6] & 255) << 4);
+                b2 = bArr[7];
+            } else {
+                i4 = ((bArr[6] & 3) << 12) | ((bArr[7] & 255) << 4);
+                b3 = bArr[8];
+            }
+            i3 = (i4 | ((b3 & 60) >> 2)) + 1;
+            z = true;
+            return !z ? (i3 << 4) / 14 : i3;
+        }
+        i2 = ((bArr[4] & 3) << 12) | ((bArr[7] & 255) << 4);
+        b2 = bArr[6];
+        i3 = (i2 | ((b2 & 240) >> 4)) + 1;
+        if (!z) {
         }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+    public static int b(int i2) {
+        if (i2 == 2147385345 || i2 == -25230976 || i2 == 536864768 || i2 == -14745368) {
+            return 1;
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        if (i2 == 1683496997 || i2 == 622876772) {
+            return 2;
         }
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        byte b2 = this.a;
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        return 0;
-    }
-
-    public int j() {
-        return 0;
-    }
-
-    public abstract Object[] k();
-
-    public abstract int l(Object[] objArr);
-
-    public abstract int m();
-
-    public int n() {
-        return 0;
-    }
-
-    public abstract Object[] o();
-
-    public int p(Object[] objArr) {
-        ujc u = u();
-        int i = 0;
-        while (u.hasNext()) {
-            objArr[i] = u.next();
-            i++;
+        if (i2 == 1078008818 || i2 == -233094848) {
+            return 3;
         }
-        return i;
+        return (i2 == 1908687592 || i2 == -398277519) ? 4 : 0;
     }
 
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        byte b2 = this.a;
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    public int q() {
-        switch (this.a) {
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-            default:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
+    public static nf1 c(byte[] bArr) {
+        byte[] bArr2;
+        byte b2 = bArr[0];
+        if (b2 == Byte.MAX_VALUE || b2 == 100 || b2 == 64 || b2 == 113) {
+            return new nf1(bArr.length, bArr);
         }
-    }
-
-    public Object[] r() {
-        return null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
+        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
+        byte b3 = copyOf[0];
+        if (b3 == -2 || b3 == -1 || b3 == 37 || b3 == -14 || b3 == -24) {
+            for (int i2 = 0; i2 < copyOf.length - 1; i2 += 2) {
+                byte b4 = copyOf[i2];
+                int i3 = i2 + 1;
+                copyOf[i2] = copyOf[i3];
+                copyOf[i3] = b4;
+            }
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        byte b2 = this.a;
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int s() {
-        switch (this.a) {
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final Spliterator spliterator() {
-        switch (this.a) {
-        }
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        byte b2 = this.a;
-        return Stream.Wrapper.convert(stream());
-    }
-
-    public int t() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k != null) {
-                        break;
-                    } else {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size);
+        nf1 nf1Var = new nf1(copyOf.length, copyOf);
+        if (copyOf[0] == 31) {
+            nf1 nf1Var2 = new nf1(copyOf.length, copyOf);
+            while (nf1Var2.b() >= 16) {
+                nf1Var2.n(2);
+                int f2 = nf1Var2.f(14) & 16383;
+                int min = Math.min(8 - nf1Var.d, 14);
+                int i4 = nf1Var.d;
+                int i5 = (8 - i4) - min;
+                int i6 = (65280 >> i4) | ((1 << i5) - 1);
+                byte[] bArr3 = nf1Var.b;
+                int i7 = nf1Var.c;
+                byte b5 = (byte) (bArr3[i7] & i6);
+                bArr3[i7] = b5;
+                int i8 = 14 - min;
+                bArr3[i7] = (byte) (b5 | ((f2 >>> i8) << i5));
+                int i9 = i7 + 1;
+                while (true) {
+                    bArr2 = nf1Var.b;
+                    if (i8 > 8) {
+                        bArr2[i9] = (byte) (f2 >>> (i8 - 8));
+                        i8 -= 8;
+                        i9++;
                     }
-                } else if (length > size) {
-                    objArr[size] = null;
                 }
-                h(objArr);
-                break;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] o = o();
-                    if (o != null) {
-                        break;
-                    } else {
-                        if (length2 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size2);
-                    }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
-                }
-                l(objArr);
-                break;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] v = v();
-                    if (v != null) {
-                        break;
-                    } else {
-                        if (length3 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size3);
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                p(objArr);
-                break;
-            case 3:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] r = r();
-                    if (r != null) {
-                        break;
-                    } else {
-                        if (length4 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size4);
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
-                }
-                w(objArr);
-                break;
-            case 4:
-                objArr.getClass();
-                int size5 = size();
-                int length5 = objArr.length;
-                if (length5 < size5) {
-                    Object[] v2 = v();
-                    if (v2 != null) {
-                        break;
-                    } else {
-                        if (length5 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size5);
-                    }
-                } else if (length5 > size5) {
-                    objArr[size5] = null;
-                }
-                p(objArr);
-                break;
-            default:
-                objArr.getClass();
-                int size6 = size();
-                int length6 = objArr.length;
-                if (length6 < size6) {
-                    Object[] x = x();
-                    if (x != null) {
-                        break;
-                    } else {
-                        if (length6 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size6);
-                    }
-                } else if (length6 > size6) {
-                    objArr[size6] = null;
-                }
-                p(objArr);
-                break;
+                int i10 = 8 - i8;
+                byte b6 = (byte) (bArr2[i9] & ((1 << i10) - 1));
+                bArr2[i9] = b6;
+                bArr2[i9] = (byte) (b6 | ((f2 & ((1 << i8) - 1)) << i10));
+                nf1Var.n(14);
+                nf1Var.a();
+            }
         }
-        return objArr;
+        nf1Var.j(copyOf.length, copyOf);
+        return nf1Var;
     }
 
-    public abstract ujc u();
-
-    public Object[] v() {
-        byte b2 = this.a;
-        return null;
-    }
-
-    public abstract int w(Object[] objArr);
-
-    public Object[] x() {
-        return null;
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        byte b2 = this.a;
-        return Collection.-CC.$default$parallelStream(this);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        byte b2 = this.a;
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ java.util.Spliterator spliterator() {
-        byte b2 = this.a;
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        switch (this.a) {
-            case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            case 3:
-                return toArray(e);
-            case 4:
-                return toArray(f);
-            default:
-                return toArray(h);
+    public static int d(int i2) {
+        int i3 = (i2 & 1) != 0 ? 1 : 0;
+        if ((i2 & 2) != 0) {
+            i3 += 2;
         }
+        if ((i2 & 4) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 8) != 0) {
+            i3++;
+        }
+        if ((i2 & 16) != 0) {
+            i3++;
+        }
+        if ((i2 & 32) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 64) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 128) != 0) {
+            i3++;
+        }
+        if ((i2 & 256) != 0) {
+            i3++;
+        }
+        if ((i2 & 512) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 1024) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & 2048) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & TLObject.FLAG_12) != 0) {
+            i3++;
+        }
+        if ((i2 & TLObject.FLAG_13) != 0) {
+            i3 += 2;
+        }
+        if ((i2 & TLObject.FLAG_14) != 0) {
+            i3++;
+        }
+        return (i2 & 32768) != 0 ? i3 + 2 : i3;
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        byte b2 = this.a;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    public static boolean e(String str) {
+        return Objects.equals(str, "audio/vnd.dts") || Objects.equals(str, "audio/vnd.dts.hd");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x0232, code lost:
+    
+        if ((r0.f(12) & 256) != 0) goto L111;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0241  */
+    /* JADX WARN: Removed duplicated region for block: B:131:0x0276  */
+    /* JADX WARN: Removed duplicated region for block: B:138:0x0239  */
+    /* JADX WARN: Removed duplicated region for block: B:29:0x00a8  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static yu3 f(byte[] bArr) {
+        int i2;
+        int i3;
+        int i4;
+        boolean z;
+        int i5;
+        int i6;
+        int[] iArr;
+        int i7;
+        String str;
+        int i8;
+        long j;
+        int i9;
+        int i10;
+        int i11;
+        int i12;
+        int i13;
+        int i14;
+        int i15;
+        int i16;
+        int i17;
+        nf1 c2 = c(bArr);
+        c2.n(40);
+        int f2 = c2.f(2);
+        if (c2.e()) {
+            i2 = 20;
+            i3 = 12;
+        } else {
+            i2 = 16;
+            i3 = 8;
+        }
+        c2.n(i3);
+        int f3 = c2.f(i2) + 1;
+        boolean e2 = c2.e();
+        if (e2) {
+            i6 = c2.f(2);
+            i5 = (c2.f(3) + 1) << 9;
+            if (c2.e()) {
+                c2.n(36);
+            }
+            int f4 = c2.f(3) + 1;
+            int f5 = c2.f(3) + 1;
+            if (f4 != 1 || f5 != 1) {
+                throw v68.d("Multiple audio presentations or assets not supported");
+            }
+            int i18 = f2 + 1;
+            int f6 = c2.f(i18);
+            for (int i19 = 0; i19 < i18; i19++) {
+                if (((f6 >> i19) & 1) == 1) {
+                    c2.n(8);
+                }
+            }
+            i4 = 0;
+            z = c2.e();
+            if (z) {
+                c2.n(2);
+                int f7 = (c2.f(2) + 1) << 2;
+                int f8 = c2.f(2) + 1;
+                iArr = new int[f8];
+                for (int i20 = 0; i20 < f8; i20++) {
+                    iArr[i20] = d(c2.f(f7));
+                }
+                c2.n(i2);
+                c2.n(12);
+                if (e2) {
+                    i7 = -2147483647;
+                    str = null;
+                    i8 = -1;
+                } else {
+                    if (c2.e()) {
+                        c2.n(4);
+                    }
+                    if (c2.e()) {
+                        c2.n(24);
+                    }
+                    if (c2.e()) {
+                        c2.o(c2.f(10) + 1);
+                    }
+                    int i21 = 5;
+                    c2.n(5);
+                    i7 = d[c2.f(4)];
+                    int f9 = c2.f(8) + 1;
+                    if (c2.e()) {
+                        int e3 = f9 > 2 ? c2.e() : i4;
+                        int e4 = f9 > 6 ? c2.e() : i4;
+                        if (c2.e()) {
+                            i12 = 1;
+                            i17 = (c2.f(2) + 1) << 2;
+                            c2.n(i17);
+                        } else {
+                            i12 = 1;
+                            i17 = i4;
+                        }
+                        i11 = 6;
+                        int f10 = c2.f(3);
+                        int[] iArr2 = new int[f10];
+                        for (int i22 = i4; i22 < f10; i22++) {
+                            iArr2[i22] = c2.f(i17);
+                        }
+                        int i23 = i4;
+                        while (i23 < f10) {
+                            int d2 = d(iArr2[i23]);
+                            int i24 = i21;
+                            int f11 = c2.f(i21) + 1;
+                            int i25 = i4;
+                            while (i25 < d2) {
+                                c2.n(Integer.bitCount(c2.f(f11)) * 5);
+                                i25++;
+                                iArr2 = iArr2;
+                            }
+                            i23++;
+                            i21 = i24;
+                        }
+                        i10 = i21;
+                        i14 = e3;
+                        i13 = e4;
+                    } else {
+                        i10 = 5;
+                        i11 = 6;
+                        i12 = 1;
+                        c2.n(3);
+                        int i26 = i4;
+                        i13 = i26 == true ? 1 : 0;
+                        i14 = i26;
+                    }
+                    boolean e5 = c2.e();
+                    if (e5) {
+                        c2.n(8);
+                    }
+                    if (c2.e()) {
+                        c2.n(i10);
+                    }
+                    if (e5 && i14 != 0) {
+                        c2.n(8);
+                    }
+                    if (z && c2.e()) {
+                        iArr.getClass();
+                        c2.n(7);
+                        if (c2.f(2) < 3) {
+                            c2.n(3);
+                        } else {
+                            c2.n(8);
+                        }
+                        boolean e6 = c2.e();
+                        int length = iArr.length;
+                        int i27 = i4;
+                        while (i27 < length) {
+                            int i28 = iArr[i27];
+                            if (e6) {
+                                c2.n(i28 * 6);
+                                i16 = i11;
+                            } else {
+                                i16 = i11;
+                                c2.n(i16);
+                            }
+                            i27++;
+                            i11 = i16;
+                        }
+                        int i29 = i11;
+                        int[] iArr3 = new int[3];
+                        iArr3[i4] = f9;
+                        if (i13 != 0) {
+                            iArr3[i12] = i29;
+                            i15 = 2;
+                        } else {
+                            i15 = i12;
+                        }
+                        if (i14 != 0) {
+                            iArr3[i15] = 2;
+                            i15++;
+                        }
+                        int length2 = iArr.length;
+                        for (int i30 = i4; i30 < length2; i30++) {
+                            int i31 = iArr[i30];
+                            for (int i32 = i4; i32 < i15; i32++) {
+                                int i33 = iArr3[i32];
+                                int i34 = i4;
+                                while (i34 < i33) {
+                                    c2.n(Integer.bitCount(c2.f(i31)) * 6);
+                                    i34++;
+                                    iArr3 = iArr3;
+                                }
+                            }
+                        }
+                    }
+                    int f12 = c2.f(2);
+                    String str2 = "audio/vnd.dts.hd";
+                    if (f12 != 0) {
+                        if (f12 != i12) {
+                            if (f12 != 2) {
+                                throw v68.a("Unsupported coding mode in DTS HD header: " + f12, null);
+                            }
+                            str2 = "audio/vnd.dts.hd;profile=lbr";
+                        }
+                        i8 = f9;
+                        str = str2;
+                    }
+                }
+                int i35 = i7;
+                if (e2) {
+                    j = -9223372036854775807L;
+                } else {
+                    if (i6 == 0) {
+                        i9 = 32000;
+                    } else if (i6 == 1) {
+                        i9 = 44100;
+                    } else {
+                        if (i6 != 2) {
+                            throw v68.a("Unsupported reference clock code in DTS HD header: " + i6, null);
+                        }
+                        i9 = 48000;
+                    }
+                    long j2 = i9;
+                    String str3 = nmc.a;
+                    j = nmc.b0(i5, 1000000L, j2, RoundingMode.DOWN);
+                }
+                return new yu3(str, i8, i35, f3, j);
+            }
+        } else {
+            i4 = 0;
+            z = false;
+            i5 = 0;
+            i6 = -1;
+        }
+        iArr = null;
+        c2.n(i2);
+        c2.n(12);
+        if (e2) {
+        }
+        int i352 = i7;
+        if (e2) {
+        }
+        return new yu3(str, i8, i352, f3, j);
+    }
+
+    public static int g(nf1 nf1Var, int[] iArr) {
+        int i2 = 0;
+        for (int i3 = 0; i3 < 3 && nf1Var.e(); i3++) {
+            i2++;
+        }
+        int i4 = 0;
+        for (int i5 = 0; i5 < i2; i5++) {
+            i4 += 1 << iArr[i5];
+        }
+        return nf1Var.f(iArr[i2]) + i4;
+    }
+
+    public static hs4 h(cb4 cb4Var, int i2, hs4 hs4Var) {
+        s68 s68Var = new s68(i2);
+        if (cb4Var.f(s68Var.a, 0, i2, true)) {
+            cb4Var.i();
+            int i3 = s68Var.i();
+            if (b(i3) == 1) {
+                if (s68Var.a() >= 10) {
+                    byte[] bArr = new byte[10];
+                    s68Var.k(0, 10, bArr);
+                    int a2 = a(bArr);
+                    if (a2 > 0 && s68Var.c >= a2 + 4) {
+                        s68Var.N(a2);
+                        i3 = s68Var.i();
+                    }
+                }
+            }
+            if (b(i3) == 2 && s68Var.a() >= 7) {
+                int i4 = s68Var.b;
+                byte[] bArr2 = new byte[7];
+                s68Var.k(0, 7, bArr2);
+                s68Var.N(i4);
+                nf1 c2 = c(bArr2);
+                c2.n(42);
+                int f2 = c2.f(c2.e() ? 12 : 8) + 1;
+                if (f2 > 0 && s68Var.a() >= f2) {
+                    byte[] bArr3 = new byte[f2];
+                    s68Var.k(0, f2, bArr3);
+                    String str = f(bArr3).a;
+                    if (str == null) {
+                        str = "audio/vnd.dts.hd";
+                    }
+                    if (Objects.equals(hs4Var.t, str)) {
+                        return hs4Var;
+                    }
+                    gs4 a3 = hs4Var.a();
+                    a3.s = tm7.n(str);
+                    return new hs4(a3);
+                }
+            }
+        }
+        return hs4Var;
     }
 }

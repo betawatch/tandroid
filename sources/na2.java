@@ -3,15 +3,15 @@
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class na2 extends kb {
-    public final /* synthetic */ j7a x;
+    public final /* synthetic */ m7a x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na2(j7a j7aVar, j7a j7aVar2) {
-        super(j7aVar2);
-        this.x = j7aVar;
+    public na2(m7a m7aVar, m7a m7aVar2) {
+        super(m7aVar2);
+        this.x = m7aVar;
     }
 
     @Override // kb
@@ -19,7 +19,7 @@ public final class na2 extends kb {
         boolean z;
         boolean z2;
         ra2 ra2Var = (ra2) this.x.c;
-        dr5 parentLayout = ra2Var.getParentLayout();
+        fr5 parentLayout = ra2Var.getParentLayout();
         z = ((e) ra2Var).inPreviewMode;
         if (z || bm.R1()) {
             return false;
@@ -40,6 +40,6 @@ public final class na2 extends kb {
     public final void g(boolean z) {
         ra2 ra2Var = (ra2) this.x.c;
         ra2Var.w.setVisibility(0);
-        ra2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new vkc((byte) 10, this, z)).start();
+        ra2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new clc((byte) 10, this, z)).start();
     }
 }

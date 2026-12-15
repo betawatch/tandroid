@@ -2,9 +2,9 @@
 
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g31 implements nv3 {
+public final /* synthetic */ class g31 implements pv3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -15,8 +15,8 @@ public final /* synthetic */ class g31 implements nv3 {
         this.c = obj2;
     }
 
-    @Override // nv3
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    @Override // pv3
+    public final void a(mza mzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -32,11 +32,11 @@ public final /* synthetic */ class g31 implements nv3 {
             case 1:
                 b32 b32Var = (b32) obj2;
                 es0 es0Var = (es0) obj;
-                if (b32Var.z2 == jzaVar) {
-                    b32Var.H1.E(1.0f);
-                    b32Var.I1.E(1.0f);
-                    b32Var.H1.u();
-                    b32Var.I1.u();
+                if (b32Var.z2 == mzaVar) {
+                    b32Var.H1.F(1.0f);
+                    b32Var.I1.F(1.0f);
+                    b32Var.H1.v();
+                    b32Var.I1.v();
                     b32Var.d.invalidate();
                     es0Var.run();
                     break;
@@ -45,7 +45,7 @@ public final /* synthetic */ class g31 implements nv3 {
             case 2:
                 v32 v32Var = (v32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (jzaVar == v32Var.H) {
+                if (mzaVar == v32Var.H) {
                     v32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -67,41 +67,41 @@ public final /* synthetic */ class g31 implements nv3 {
                 }
                 break;
             case 3:
-                ((m15) obj2).b(0.0f);
-                ((il4) obj).run();
+                ((o15) obj2).b(0.0f);
+                ((kl4) obj).run();
                 break;
             case 4:
-                q78 q78Var = (q78) obj2;
-                un7 un7Var = (un7) obj;
-                LinkedList linkedList = q78Var.V;
-                q78Var.U = null;
-                un7Var.A = null;
-                un7Var.A();
+                t78 t78Var = (t78) obj2;
+                xn7 xn7Var = (xn7) obj;
+                LinkedList linkedList = t78Var.V;
+                t78Var.U = null;
+                xn7Var.A = null;
+                xn7Var.A();
                 if (!z) {
-                    un7Var.f = 1.0f;
-                    un7Var.A();
+                    xn7Var.f = 1.0f;
+                    xn7Var.A();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        q78Var.W.poll();
+                        t78Var.W.poll();
                         break;
                     }
                 }
                 break;
             case 5:
-                xga xgaVar = (xga) obj2;
-                jza jzaVar2 = (jza) obj;
+                aha ahaVar = (aha) obj2;
+                mza mzaVar2 = (mza) obj;
                 if (!z) {
-                    xgaVar.A.remove(jzaVar2);
-                    jzaVar.d();
+                    ahaVar.A.remove(mzaVar2);
+                    mzaVar.d();
                     break;
                 }
                 break;
             default:
                 qy1 qy1Var = (qy1) obj2;
-                jza jzaVar3 = (jza) obj;
+                mza mzaVar3 = (mza) obj;
                 if (!z) {
-                    qy1Var.A.remove(jzaVar3);
-                    jzaVar.d();
+                    qy1Var.A.remove(mzaVar3);
+                    mzaVar.d();
                     break;
                 } else {
                     qy1Var.getClass();

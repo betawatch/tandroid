@@ -1,46 +1,102 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.style.ReplacementSpan;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class vp3 extends ReplacementSpan {
-    public final Paint a;
-    private final Path b;
-    public final float c;
+public final /* synthetic */ class vp3 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
 
-    public vp3() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = 3.25f;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.O(1.25f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+    public /* synthetic */ vp3(o61 o61Var, boolean z, int i, c81 c81Var, Runnable runnable, Context context, yxb yxbVar) {
+        this.d = o61Var;
+        this.b = z;
+        this.c = i;
+        this.e = c81Var;
+        this.f = runnable;
+        this.h = context;
+        this.n = yxbVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        float M = f + bm.M(3.0f);
-        float textSize = i4 - (paint.getTextSize() * 0.36f);
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        paint2.setColor(color);
-        this.b.rewind();
-        Path path = this.b;
-        float f2 = this.c;
-        path.moveTo(M, textSize - bm.M(f2));
-        this.b.lineTo(bm.M(f2) + M, textSize);
-        this.b.lineTo(M, textSize + bm.M(f2));
-        canvas.drawPath(this.b, paint2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.n;
+        Object obj2 = this.h;
+        Object obj3 = this.f;
+        Object obj4 = this.e;
+        boolean z2 = this.b;
+        Object obj5 = this.d;
+        switch (b) {
+            case 0:
+                zp3 zp3Var = (zp3) obj5;
+                String str = (String) obj3;
+                String[] strArr = (String[]) obj2;
+                o15 o15Var = (o15) obj;
+                zp3Var.getClass();
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                String z0 = DictationAsr.z0((jp3) obj4, str);
+                int length = strArr.length;
+                int i = 0;
+                while (i < length) {
+                    String str2 = strArr[i];
+                    arrayList.add(new m7(zp3Var.h, zp3.R(str2), null, this.c, (z2 && str2.equals(z0)) ? true : z));
+                    arrayList2.add(new g33(zp3Var, str, str2, (byte) 8));
+                    i++;
+                    z = false;
+                }
+                o15Var.h(arrayList, arrayList2);
+                break;
+            default:
+                o61 o61Var = (o61) obj5;
+                c81 c81Var = (c81) obj4;
+                Runnable runnable = (Runnable) obj3;
+                Context context = (Context) obj2;
+                yxb yxbVar = (yxb) obj;
+                o61Var.setLoading(true);
+                int i2 = this.c;
+                if (!z2) {
+                    TL_account.setGlobalPrivacySettings setglobalprivacysettings = new TL_account.setGlobalPrivacySettings();
+                    TLRPC.GlobalPrivacySettings globalPrivacySettings = by2.r(i2).Y;
+                    setglobalprivacysettings.settings = globalPrivacySettings;
+                    if (globalPrivacySettings == null) {
+                        globalPrivacySettings = new TLRPC.TL_globalPrivacySettings();
+                        setglobalprivacysettings.settings = globalPrivacySettings;
+                    }
+                    globalPrivacySettings.hide_read_marks = false;
+                    ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new ro0(context, yxbVar, o61Var, c81Var, runnable, (byte) 9));
+                    break;
+                } else {
+                    TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
+                    setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
+                    setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
+                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new wc5(o61Var, c81Var, runnable, (byte) 13));
+                    break;
+                }
+        }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return bm.M(this.c + 3.0f + 1.0f);
+    public /* synthetic */ vp3(zp3 zp3Var, jp3 jp3Var, String str, String[] strArr, int i, boolean z, o15 o15Var) {
+        this.d = zp3Var;
+        this.e = jp3Var;
+        this.f = str;
+        this.h = strArr;
+        this.c = i;
+        this.b = z;
+        this.n = o15Var;
     }
 }

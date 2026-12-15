@@ -1,11 +1,43 @@
 // default package
 
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class n28 implements Comparator {
-    public n28 a() {
-        return new kn9(this);
+public final class n28 implements a69 {
+    public static final ps7 c = new ps7(9);
+    public static final gt2 d = new gt2(6);
+    public mg3 a;
+    public volatile a69 b;
+
+    public n28(ps7 ps7Var, a69 a69Var) {
+        this.a = ps7Var;
+        this.b = a69Var;
+    }
+
+    public final void a(mg3 mg3Var) {
+        a69 a69Var;
+        a69 a69Var2;
+        a69 a69Var3 = this.b;
+        gt2 gt2Var = d;
+        if (a69Var3 != gt2Var) {
+            mg3Var.d(a69Var3);
+            return;
+        }
+        synchronized (this) {
+            a69Var = this.b;
+            if (a69Var != gt2Var) {
+                a69Var2 = a69Var;
+            } else {
+                this.a = new gt6(this.a, mg3Var, (byte) 13);
+                a69Var2 = null;
+            }
+        }
+        if (a69Var2 != null) {
+            mg3Var.d(a69Var);
+        }
+    }
+
+    @Override // a69
+    public final Object get() {
+        return this.b.get();
     }
 }

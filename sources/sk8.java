@@ -1,117 +1,85 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
+import android.R;
+import android.net.Uri;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class sk8 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sk8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ PhotoViewer c;
+    public final /* synthetic */ w41 b;
 
-    public /* synthetic */ sk8(PhotoViewer photoViewer, boolean z, byte b) {
+    public /* synthetic */ sk8(w41 w41Var, byte b) {
         this.a = b;
-        this.c = photoViewer;
-        this.b = z;
+        this.b = w41Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
+    
+        if (r1 != 7) goto L28;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        no2 no2Var;
         byte b = this.a;
-        PhotoViewer photoViewer = this.c;
-        switch (b) {
-            case 1:
-                if (animator.equals(photoViewer.x)) {
-                    photoViewer.x = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    photoViewer.M = null;
-                    break;
-                }
-                break;
-            case 3:
-                photoViewer.b8 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        PhotoViewer photoViewer = this.c;
+        w41 w41Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    photoViewer.i3.setVisibility(8);
+                PhotoViewer photoViewer = (PhotoViewer) w41Var.c;
+                sl8 sl8Var = photoViewer.F2;
+                if (sl8Var != null) {
+                    tpc tpcVar = photoViewer.G2;
+                    if (sl8Var.e != tpcVar) {
+                        sl8Var.c = false;
+                        sl8Var.d = false;
+                        if (sl8Var.b) {
+                            sl8Var.a++;
+                            sl8Var.b = false;
+                        }
+                        sl8Var.setImageResource(R.color.transparent);
+                    }
+                    if (tpcVar != null) {
+                        q94 q94Var = tpcVar.d;
+                        if (q94Var != null) {
+                            try {
+                                q94Var.y1();
+                                hs4 hs4Var = q94Var.S;
+                                if (hs4Var != null && (no2Var = hs4Var.L) != null) {
+                                    int i = no2Var.c;
+                                    if (i != 6) {
+                                        break;
+                                    }
+                                }
+                            } catch (Exception unused) {
+                            }
+                        }
+                        long U = tpcVar.U() - tpcVar.S();
+                        if (!sl8Var.c && !sl8Var.d && !sl8Var.b && U < 5250.0f) {
+                            Uri uri = tpcVar.G;
+                            int i2 = sl8Var.a + 1;
+                            sl8Var.a = i2;
+                            Utilities.e.b(new vc5((Object) sl8Var, (Object) uri, i2, (byte) 27));
+                            sl8Var.b = true;
+                        }
+                    }
+                    sl8Var.e = tpcVar;
                     break;
                 }
                 break;
             case 1:
-                if (animator.equals(photoViewer.x)) {
-                    if (!z) {
-                        photoViewer.Y0.setVisibility(4);
-                    }
-                    photoViewer.x = null;
-                    break;
-                }
-                break;
-            case 2:
-                if (animator.equals(photoViewer.M)) {
-                    if (!z) {
-                        photoViewer.G.setVisibility(4);
-                        if (photoViewer.j0.getTag() != null) {
-                            photoViewer.j0.setVisibility(4);
-                        }
-                        if (photoViewer.R1.getTag() != null) {
-                            photoViewer.R1.setVisibility(4);
-                        }
-                    }
-                    photoViewer.M = null;
-                    break;
-                }
+                sl8 sl8Var2 = ((PhotoViewer) w41Var.c).F2;
+                int i3 = sl8.r;
+                sl8Var2.a();
                 break;
             default:
-                if (animator.equals(photoViewer.b8)) {
-                    photoViewer.b8 = new AnimatorSet();
-                    if (z) {
-                        photoViewer.V7.setVisibility(0);
-                        photoViewer.W7.setVisibility(0);
-                        AnimatorSet animatorSet = photoViewer.b8;
-                        wl8 wl8Var = photoViewer.V7;
-                        Property property = View.TRANSLATION_Y;
-                        animatorSet.playTogether(ObjectAnimator.ofFloat(wl8Var, (Property<wl8, Float>) property, 0.0f), ObjectAnimator.ofFloat(photoViewer.W7, (Property<rc2, Float>) property, 0.0f));
-                    } else {
-                        if (photoViewer.R4) {
-                            photoViewer.k0.setVisibility(8);
-                            photoViewer.k0.setAlpha(0.0f);
-                            photoViewer.k0.setBackgroundColor(photoViewer.d2 == 11 ? -16777216 : 2130706432);
-                        }
-                        photoViewer.V7.setVisibility(4);
-                        photoViewer.W7.setVisibility(4);
-                        AnimatorSet animatorSet2 = photoViewer.b8;
-                        sp0 sp0Var = photoViewer.Q0;
-                        Property property2 = View.TRANSLATION_Y;
-                        animatorSet2.playTogether(ObjectAnimator.ofFloat(sp0Var, (Property<sp0, Float>) property2, 0.0f), ObjectAnimator.ofFloat(photoViewer.Q0, (Property<sp0, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(photoViewer.T0, (Property<xk3, Float>) property2, 0.0f));
-                    }
-                    photoViewer.b8.addListener(new x38(this, (byte) 19));
-                    photoViewer.b8.setDuration(200L);
-                    photoViewer.b8.setInterpolator(bm.F);
-                    photoViewer.b8.start();
-                    break;
-                }
+                sl8 sl8Var3 = ((PhotoViewer) w41Var.c).F2;
+                int i4 = sl8.r;
+                sl8Var3.a();
                 break;
         }
     }

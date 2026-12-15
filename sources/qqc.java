@@ -1,116 +1,47 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qqc {
+    public static final qqc d = new qqc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class qqc extends View {
-    public ShapeDrawable a;
-    public Drawable b;
-    public StaticLayout c;
-    public TextPaint d;
-    public long e;
-    public float f;
-    public float h;
-    public boolean n;
-    public int r;
-
-    public final void a(boolean z) {
-        this.n = z;
-        invalidate();
+    static {
+        String str = nmc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    public final void b() {
-        int i;
-        Drawable drawable = this.b;
-        this.d.setColor(vxb.v0(null, vxb.ag, false));
-        ShapeDrawable shapeDrawable = this.a;
-        if (shapeDrawable != null) {
-            i = vxb.bg;
-            vxb.A1(vxb.v0(null, i, false), shapeDrawable);
-        } else {
-            int M = bm.M(5.0f);
-            i = vxb.bg;
-            this.a = vxb.Y(M, vxb.v0(null, i, false));
-        }
-        int v0 = vxb.v0(null, i, false);
-        if (v0 != this.r || drawable.getColorFilter() == null) {
-            this.r = v0;
-            drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-        }
+    public qqc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Drawable drawable = this.b;
-        if (this.c != null) {
-            boolean z = this.n;
-            float f = this.h;
-            if (!z) {
-                if (f != 0.0f) {
-                    float f2 = f - 0.12f;
-                    this.h = f2;
-                    if (f2 < 0.0f) {
-                        this.h = 0.0f;
-                    }
-                    invalidate();
-                }
-                if (this.h == 0.0f) {
-                    return;
-                }
-            } else if (f != 1.0f) {
-                float f3 = f + 0.12f;
-                this.h = f3;
-                if (f3 > 1.0f) {
-                    this.h = 1.0f;
-                }
-                invalidate();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof qqc) {
+            qqc qqcVar = (qqc) obj;
+            if (this.a == qqcVar.a && this.b == qqcVar.b && this.c == qqcVar.c) {
+                return true;
             }
-            float f4 = this.h;
-            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
-            canvas.save();
-            float f5 = this.h;
-            canvas.scale(f5, f5, this.f, getMeasuredHeight());
-            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
-            this.a.setBounds(-bm.M(8.0f), 0, bm.M(8.0f) + this.c.getWidth(), (int) (bm.O(4.0f) + this.c.getHeight()));
-            drawable.setBounds(ds1.A(2, this.c.getWidth() / 2, drawable), (int) (bm.O(4.0f) + this.c.getHeight()), ds1.x(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (bm.O(4.0f) + this.c.getHeight())));
-            drawable.setAlpha(i);
-            this.a.setAlpha(i);
-            this.d.setAlpha(i);
-            drawable.draw(canvas);
-            this.a.draw(canvas);
-            canvas.translate(0.0f, bm.O(1.0f));
-            this.c.draw(canvas);
-            canvas.restore();
         }
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + bm.M(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((rv7.t3 + this.a) * 31) + this.b) * 31);
     }
 
-    public void setCx(float f) {
-        this.f = f;
-        invalidate();
-    }
-
-    public void setTime(int i) {
-        long j = i;
-        if (j != this.e) {
-            this.e = j;
-            String h0 = bm.h0(i, false, false);
-            TextPaint textPaint = this.d;
-            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
-        }
+    public qqc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

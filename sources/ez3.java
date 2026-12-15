@@ -1,203 +1,177 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class ez3 implements gz2 {
-    @Override // gz2
-    public final boolean A() {
-        return false;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class ez3 extends View {
+    public lp2 a;
+    public boolean b;
+    public final int c;
+    public qm d;
+    public final fz3 e;
+    public ImageReceiver f;
+    public long h;
+    public final ut5[] n;
+    public ImageReceiver r;
+    public final e61 s;
+    public boolean w;
+
+    public ez3(Context context, fz3 fz3Var) {
+        super(context);
+        this.c = dlc.t0;
+        this.n = new ut5[2];
+        this.s = new e61(this);
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        this.e = fz3Var;
     }
 
-    @Override // gz2
-    public final boolean B(TLRPC.Document document) {
-        return false;
+    public final void a(TLRPC.Document document, boolean z) {
+        if (this.h != (document == null ? 0L : document.id)) {
+            qm qmVar = this.d;
+            if (qmVar != null) {
+                qmVar.o(this);
+            }
+            if (document == null) {
+                this.b = false;
+                this.h = 0L;
+                this.d = null;
+                return;
+            }
+            this.b = true;
+            this.h = document.id;
+            int i = a04.y1;
+            qm l = qm.l(this.c, ye6.e(z ? 1 : 16388) ? 3 : 13, document);
+            this.d = l;
+            if (this.w) {
+                l.b(this);
+            }
+        }
     }
 
-    @Override // gz2
-    public final String D(boolean z) {
-        return null;
+    public float getScale() {
+        return this.s.a(0.15f);
     }
 
-    @Override // gz2
-    public final boolean F() {
-        return false;
+    @Override // android.view.View
+    public final void invalidate() {
+        this.e.invalidate();
     }
 
-    @Override // gz2
-    public final q06 G(ViewGroup viewGroup) {
-        return null;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w = true;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
     }
 
-    @Override // gz2
-    public final boolean L() {
-        return false;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w = false;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
     }
 
-    @Override // gz2
-    public final boolean Q(TLRPC.Document document) {
-        return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.h(canvas, null);
+            return;
+        }
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
+        }
     }
 
-    @Override // gz2
-    public final Boolean S(TLRPC.Document document) {
-        return null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
     }
 
-    @Override // gz2
-    public final boolean T() {
-        return true;
+    public void setDrawable(Drawable drawable) {
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.m0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.S0 = true;
+            if (this.w) {
+                imageReceiver2.I();
+            }
+        }
+        this.f.g0(drawable);
     }
 
-    @Override // gz2
-    public final long a() {
-        return 0L;
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.s.c(z);
     }
 
-    @Override // gz2
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // gz2
-    public final TLRPC.TL_messageMediaPoll d() {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean e(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean f() {
-        return false;
-    }
-
-    @Override // gz2
-    public final TLRPC.PollAnswer g() {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean h() {
-        return true;
-    }
-
-    @Override // gz2
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // gz2
-    public final boolean j(int i) {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // gz2
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // gz2
-    public final xa7 x() {
-        return null;
-    }
-
-    @Override // gz2
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // gz2
-    public final void C(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void J(gga ggaVar) {
-    }
-
-    @Override // gz2
-    public final void M() {
-    }
-
-    @Override // gz2
-    public final void O() {
-    }
-
-    @Override // gz2
-    public final void R(String str) {
-    }
-
-    @Override // gz2
-    public final void l(String str) {
-    }
-
-    @Override // gz2
-    public final void m(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void p() {
-    }
-
-    @Override // gz2
-    public final void q() {
-    }
-
-    @Override // gz2
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void v(String str) {
-    }
-
-    @Override // gz2
-    public final void z(TLRPC.Document document) {
-    }
-
-    @Override // gz2
-    public final void K(Object obj, Object obj2) {
-    }
-
-    @Override // gz2
-    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // gz2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
-    }
-
-    @Override // gz2
-    public final void w(CharSequence charSequence, String str, tx1 tx1Var) {
-    }
-
-    @Override // gz2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // gz2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public void setSticker(TLRPC.Document document) {
+        this.b = false;
+        if (document == null) {
+            ImageReceiver imageReceiver = this.f;
+            if (imageReceiver != null) {
+                this.h = 0L;
+                imageReceiver.f();
+                return;
+            }
+            return;
+        }
+        long j = this.h;
+        long j2 = document.id;
+        if (j != j2) {
+            this.h = j2;
+            if (this.f == null) {
+                ImageReceiver imageReceiver2 = new ImageReceiver(null);
+                this.f = imageReceiver2;
+                imageReceiver2.m0(7);
+                ImageReceiver imageReceiver3 = this.f;
+                imageReceiver3.S0 = true;
+                if (this.w) {
+                    imageReceiver3.I();
+                }
+            }
+            this.f.p0(!this.b ? this : this.e);
+            TLRPC.PhotoSize x = wf4.x(document.thumbs, 90, false, null, false);
+            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
+            if (!ye6.e(1)) {
+                str = str.concat("_firstframe");
+            }
+            this.f.Z(st5.b(document), str, st5.c(x, document), "80_80", null, 0L, null, document, 0);
+        }
     }
 }

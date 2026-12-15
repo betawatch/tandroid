@@ -12,7 +12,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class zx1 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -102,7 +102,7 @@ public final class zx1 extends FrameLayout {
                                     rm0Var2.setAlpha((int) (f8 * 255.0f));
                                     rm0Var2.draw(canvas);
                                 } else {
-                                    paint.setColor(vxb.p1(f8, chatActivityEnterView.I0(vxb.De)));
+                                    paint.setColor(cyb.p1(f8, chatActivityEnterView.I0(cyb.De)));
                                     canvas.drawRoundRect(rectF, bm.M(f2), bm.M(f2), paint);
                                 }
                                 canvas.restore();
@@ -171,8 +171,8 @@ public final class zx1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.x0(canvas, new imc() { // from class: ay1
-                        @Override // imc
+                    return chatActivityEnterView.x0(canvas, new pmc() { // from class: ay1
+                        @Override // pmc
                         public final Object run() {
                             return zx1.this.a(canvas, view, j);
                         }
@@ -235,25 +235,25 @@ public final class zx1 extends FrameLayout {
                 super.onMeasure(i, i2);
                 int max = Math.max(bm.M(44.0f), getMeasuredHeight());
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                ob4 ob4Var = chatActivityEnterView.H7;
-                float f = ob4Var.f;
+                qb4 qb4Var = chatActivityEnterView.H7;
+                float f = qb4Var.f;
                 if (f > 0.0f) {
-                    if (ob4Var.h) {
-                        f = ob4Var.g;
+                    if (qb4Var.h) {
+                        f = qb4Var.g;
                     }
                     float f2 = max;
                     if (f != f2) {
-                        ob4Var.d = chatActivityEnterView.G0();
-                        ob4Var.e = (byte) 0;
+                        qb4Var.d = chatActivityEnterView.G0();
+                        qb4Var.e = (byte) 0;
                         f73 f73Var2 = cd2.V;
                         if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (f73Var = chatActivityEnterView.G1) != null) {
                             f73Var2 = f73Var;
                         }
-                        ob4Var.c = f73Var2;
+                        qb4Var.c = f73Var2;
                     }
-                    ob4Var.a(f2);
+                    qb4Var.a(f2);
                 } else {
-                    ob4Var.c(max);
+                    qb4Var.c(max);
                 }
                 chatActivityEnterView.T();
                 break;

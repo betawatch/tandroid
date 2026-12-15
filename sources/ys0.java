@@ -12,7 +12,7 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ys0 extends View {
     public final rm0 a;
@@ -59,19 +59,19 @@ public final class ys0 extends View {
     }
 
     public final void b() {
-        yua yuaVar;
-        yua yuaVar2;
-        yua yuaVar3;
+        bva bvaVar;
+        bva bvaVar2;
+        bva bvaVar3;
         zs0 zs0Var = this.w;
-        yuaVar = ((e) zs0Var).simpleActionBar;
-        View backButton = yuaVar.getBackButton();
+        bvaVar = ((e) zs0Var).simpleActionBar;
+        View backButton = bvaVar.getBackButton();
         if (backButton == null || this.f == null) {
             return;
         }
-        yuaVar2 = ((e) zs0Var).simpleActionBar;
-        if (yuaVar2.getHeight() != 0) {
-            yuaVar3 = ((e) zs0Var).simpleActionBar;
-            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + yuaVar3.getTop();
+        bvaVar2 = ((e) zs0Var).simpleActionBar;
+        if (bvaVar2.getHeight() != 0) {
+            bvaVar3 = ((e) zs0Var).simpleActionBar;
+            float height = (backButton.getHeight() / 2.0f) + backButton.getY() + bvaVar3.getTop();
             float height2 = backButton.getHeight();
             float max = (Math.max(this.n, this.r) + bm.M(36.0f)) / 2.0f;
             float f = height2 / 2.0f;
@@ -85,20 +85,20 @@ public final class ys0 extends View {
         String p;
         zs0 zs0Var = this.w;
         TLRPC.User X1 = zs0Var.getMessagesController().X1(Long.valueOf(zs0Var.a));
-        int themedColor = zs0Var.getThemedColor(vxb.A6);
+        int themedColor = zs0Var.getThemedColor(cyb.A6);
         TextPaint textPaint = this.b;
         textPaint.setColor(themedColor);
-        int themedColor2 = zs0Var.getThemedColor(vxb.s6);
+        int themedColor2 = zs0Var.getThemedColor(cyb.s6);
         TextPaint textPaint2 = this.c;
         textPaint2.setColor(themedColor2);
         if (X1 == null) {
             r = "";
             p = null;
         } else {
-            r = klc.r(X1);
-            p = klc.p(X1);
+            r = rlc.r(X1);
+            p = rlc.p(X1);
         }
-        String M0 = TextUtils.isEmpty(p) ? fi6.M0(2131753143, null) : o40.j("@", p);
+        String M0 = TextUtils.isEmpty(p) ? hi6.M0(2131753143, null) : o40.j("@", p);
         float d = o40.d(156.0f, getWidth(), bm.M(40.0f));
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         CharSequence ellipsize = TextUtils.ellipsize(r, textPaint, d, truncateAt);
@@ -177,7 +177,7 @@ public final class ys0 extends View {
                     f3 = 2.0f;
                     rectF = rectF5;
                 }
-                sva titleTextView = ((yr1) eqVar.f).getTitleTextView();
+                vva titleTextView = ((yr1) eqVar.f).getTitleTextView();
                 float textSize = titleTextView.getTextPaint().getTextSize();
                 float textSize2 = textSize > f4 ? textPaint.getTextSize() / textSize : 1.0f;
                 float textWidth = (titleTextView.getTextWidth() / f3) + rectF.left + titleTextView.getPaddingLeft();
@@ -213,8 +213,8 @@ public final class ys0 extends View {
                 textPaint2.setAlpha((int) (Math.max(0.0f, (f7 - 0.25f) / 0.75f) * 255.0f));
             } else {
                 f3 = 2.0f;
-                textPaint3.setAlpha(ov7.d4);
-                textPaint2.setAlpha(ov7.d4);
+                textPaint3.setAlpha(rv7.d4);
+                textPaint2.setAlpha(rv7.d4);
             }
             canvas2.save();
             canvas2.translate(centerX, centerY);

@@ -1,183 +1,96 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ht3 {
-    public final int[] a;
-    public final long[] b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public int h;
+public final /* synthetic */ class ht3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kt3 b;
+    public final /* synthetic */ TLRPC.Document c;
+    public final /* synthetic */ ab7 d;
 
-    public ht3(String str, String str2) {
-        String[] split;
-        int[] iArr = new int[4];
-        this.a = iArr;
-        long[] jArr = new long[4];
-        this.b = jArr;
-        String[] split2 = str.split("_");
-        if (split2.length >= 11) {
-            iArr[0] = Utilities.z(split2[0]).intValue();
-            iArr[1] = Utilities.z(split2[1]).intValue();
-            iArr[2] = Utilities.z(split2[2]).intValue();
-            iArr[3] = Utilities.z(split2[3]).intValue();
-            jArr[0] = Utilities.z(split2[4]).intValue();
-            jArr[1] = Utilities.z(split2[5]).intValue();
-            jArr[2] = Utilities.z(split2[6]).intValue();
-            jArr[3] = Utilities.z(split2[7]).intValue();
-            this.c = Utilities.z(split2[8]).intValue() == 1;
-            this.d = Utilities.z(split2[9]).intValue() == 1;
-            this.g = Utilities.z(split2[10]).intValue() == 1;
-            if (split2.length >= 12) {
-                this.f = Utilities.z(split2[11]).intValue() == 1;
-                split = null;
-            } else {
-                split = str2.split("_");
-                this.f = Utilities.z(split[11]).intValue() == 1;
-            }
-            if (split2.length >= 13) {
-                this.h = Utilities.z(split2[12]).intValue();
-            } else {
-                split = split == null ? str2.split("_") : split;
-                this.h = Utilities.z(split[12]).intValue();
-            }
-            if (split2.length >= 14) {
-                this.e = Utilities.z(split2[13]).intValue() == 1;
-            } else {
-                this.e = Utilities.z((split == null ? str2.split("_") : split)[13]).intValue() == 1;
-            }
+    public /* synthetic */ ht3(kt3 kt3Var, TLRPC.Document document, ab7 ab7Var, byte b) {
+        this.a = b;
+        this.b = kt3Var;
+        this.c = document;
+        this.d = ab7Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:55:0x00e2  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        TLRPC.Document F0;
+        TLRPC.Document F02;
+        byte b2 = this.a;
+        ab7 ab7Var = this.d;
+        TLRPC.Document document = this.c;
+        kt3 kt3Var = this.b;
+        byte b3 = 1;
+        switch (b2) {
+            case 0:
+                ArrayList arrayList = kt3Var.I;
+                ArrayList arrayList2 = kt3Var.H;
+                int i = 0;
+                while (true) {
+                    if (i < arrayList.size()) {
+                        ab7 ab7Var2 = (ab7) arrayList.get(i);
+                        if (ab7Var2 == null || (F02 = ab7Var2.F0()) == null || F02.id != document.id) {
+                            i++;
+                        } else {
+                            b = 1;
+                        }
+                    } else {
+                        b = 0;
+                    }
+                }
+                if (b == 0) {
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        ab7 ab7Var3 = (ab7) arrayList2.get(i2);
+                        if (ab7Var3 != null && (F0 = ab7Var3.F0()) != null && F0.id == document.id) {
+                            if (b3 == 0) {
+                                arrayList2.add(0, ab7Var);
+                                kt3Var.getMessagesStorage().a.b(new ft3(kt3Var, ab7Var, (byte) 2));
+                            }
+                            kt3Var.getNotificationCenter().k(rv7.g5, new Object[0]);
+                            break;
+                        }
+                    }
+                }
+                b3 = b;
+                if (b3 == 0) {
+                }
+                kt3Var.getNotificationCenter().k(rv7.g5, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList3 = kt3Var.I;
+                ArrayList arrayList4 = kt3Var.H;
+                for (int i3 = 0; i3 < arrayList4.size(); i3++) {
+                    if (((ab7) arrayList4.get(i3)).F0() != null && ((ab7) arrayList4.get(i3)).F0().id == document.id) {
+                        arrayList4.remove(i3);
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= arrayList3.size()) {
+                                arrayList3.add(0, ab7Var);
+                                kt3Var.J.put(ab7Var.f1(), ab7Var);
+                                p1 p1Var = kt3Var.T;
+                                bm.r(p1Var);
+                                bm.g3(p1Var, 60000L);
+                            } else if (((ab7) arrayList3.get(i4)).F0() == null || ((ab7) arrayList3.get(i4)).F0().id != document.id) {
+                                i4++;
+                            }
+                        }
+                        kt3Var.getNotificationCenter().k(rv7.g5, new Object[0]);
+                        kt3Var.getMessagesStorage().a.b(new ft3(kt3Var, ab7Var, b3));
+                        break;
+                    }
+                }
+                break;
         }
-    }
-
-    public final boolean a(ht3 ht3Var) {
-        int[] iArr = this.a;
-        int i = iArr[0];
-        int[] iArr2 = ht3Var.a;
-        if (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) {
-            long[] jArr = this.b;
-            long j = jArr[0];
-            long[] jArr2 = ht3Var.b;
-            if (j == jArr2[0] && jArr[1] == jArr2[1] && jArr[2] == jArr2[2] && jArr[3] == jArr2[3] && this.c == ht3Var.c && this.d == ht3Var.d && this.h == ht3Var.h && this.e == ht3Var.e) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean b() {
-        int i = 0;
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                return false;
-            }
-            if (iArr[i] != 0) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    public final void c(ht3 ht3Var) {
-        int[] iArr = ht3Var.a;
-        int[] iArr2 = this.a;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr2.length);
-        long[] jArr = ht3Var.b;
-        long[] jArr2 = this.b;
-        System.arraycopy(jArr, 0, jArr2, 0, jArr2.length);
-        this.c = ht3Var.c;
-        this.d = ht3Var.d;
-        this.f = ht3Var.f;
-        this.h = ht3Var.h;
-        this.e = ht3Var.e;
-    }
-
-    public final void d(TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings) {
-        this.d = tL_autoDownloadSettings.audio_preload_next;
-        this.c = tL_autoDownloadSettings.video_preload_large;
-        this.f = tL_autoDownloadSettings.phonecalls_less_data;
-        this.h = tL_autoDownloadSettings.video_upload_maxbitrate;
-        long max = Math.max(512000, tL_autoDownloadSettings.photo_size_max);
-        long[] jArr = this.b;
-        int i = 0;
-        jArr[0] = max;
-        jArr[1] = Math.max(512000L, tL_autoDownloadSettings.video_size_max);
-        jArr[2] = Math.max(512000L, tL_autoDownloadSettings.file_size_max);
-        while (true) {
-            int[] iArr = this.a;
-            if (i >= iArr.length) {
-                this.e = true;
-                return;
-            }
-            if (tL_autoDownloadSettings.photo_size_max == 0 || tL_autoDownloadSettings.disabled) {
-                iArr[i] = iArr[i] & (-2);
-            } else {
-                iArr[i] = iArr[i] | 1;
-            }
-            if (tL_autoDownloadSettings.video_size_max == 0 || tL_autoDownloadSettings.disabled) {
-                iArr[i] = iArr[i] & (-5);
-            } else {
-                iArr[i] = iArr[i] | 4;
-            }
-            if (tL_autoDownloadSettings.file_size_max == 0 || tL_autoDownloadSettings.disabled) {
-                iArr[i] = iArr[i] & (-9);
-            } else {
-                iArr[i] = iArr[i] | 8;
-            }
-            i++;
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        int[] iArr = this.a;
-        sb.append(iArr[0]);
-        sb.append("_");
-        sb.append(iArr[1]);
-        sb.append("_");
-        sb.append(iArr[2]);
-        sb.append("_");
-        sb.append(iArr[3]);
-        sb.append("_");
-        long[] jArr = this.b;
-        sb.append(jArr[0]);
-        sb.append("_");
-        sb.append(jArr[1]);
-        sb.append("_");
-        sb.append(jArr[2]);
-        sb.append("_");
-        sb.append(jArr[3]);
-        sb.append("_");
-        sb.append(this.c ? 1 : 0);
-        sb.append("_");
-        sb.append(this.d ? 1 : 0);
-        sb.append("_");
-        sb.append(this.g ? 1 : 0);
-        sb.append("_");
-        sb.append(this.f ? 1 : 0);
-        sb.append("_");
-        sb.append(this.h);
-        sb.append("_");
-        sb.append(this.e ? 1 : 0);
-        return sb.toString();
-    }
-
-    public ht3(int[] iArr, long j, long j2, long j3, boolean z, boolean z2, boolean z3, boolean z4, int i, boolean z5) {
-        int[] iArr2 = new int[4];
-        this.a = iArr2;
-        this.b = new long[]{j, j2, j3, 524288};
-        System.arraycopy(iArr, 0, iArr2, 0, Math.max(iArr.length, 4));
-        this.c = z;
-        this.d = z2;
-        this.f = z4;
-        this.h = i;
-        this.g = z3;
-        this.e = z5;
     }
 }

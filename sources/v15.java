@@ -1,247 +1,64 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class v15 implements e02 {
-    public final /* synthetic */ TL_stars.TL_starGiftUnique a;
-    public final /* synthetic */ y15 b;
+public final class v15 extends mwa {
+    public final /* synthetic */ a25 U;
 
-    public v15(y15 y15Var, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        this.b = y15Var;
-        this.a = tL_starGiftUnique;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v15(a25 a25Var, Context context) {
+        super(context, null);
+        this.U = a25Var;
     }
 
-    @Override // e02
-    public final vv1 A() {
-        return null;
-    }
-
-    @Override // e02
-    public final boolean E0() {
+    @Override // mwa
+    public final boolean H() {
         return false;
     }
 
-    @Override // e02
+    @Override // mwa
     public final boolean I() {
-        return true;
-    }
-
-    @Override // e02
-    public final void T0(CharSequence charSequence) {
-        a(charSequence);
-    }
-
-    @Override // e02
-    public final boolean U0() {
         return false;
     }
 
-    public final void a(CharSequence charSequence) {
-        int i;
-        y15 y15Var = this.b;
-        jo joVar = y15Var.r1;
-        y15Var.h1.a(this.a, wkc.h(y15Var.a).e(), y15Var.n1.getTextWithEntities(), fi6.M0(2131749660, null), true);
-        int codePointCount = Character.codePointCount(charSequence, 0, charSequence.length());
-        y15Var.v1 = codePointCount;
-        int i2 = y15Var.u1;
-        if (i2 <= 0 || (i = i2 - codePointCount) > 15) {
-            joVar.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new nx4((Object) this, (byte) 3));
-            return;
-        }
-        if (i < -9999) {
-            i = -9999;
-        }
-        joVar.c(fi6.E(i, ','), joVar.getVisibility() == 0, true);
-        if (joVar.getVisibility() != 0) {
-            joVar.setVisibility(0);
-            joVar.setAlpha(0.0f);
-            joVar.setScaleX(0.5f);
-            joVar.setScaleY(0.5f);
-        }
-        joVar.animate().setListener(null).cancel();
-        joVar.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-        if (i < 0) {
-            xyb.U(joVar, vxb.j7, y15Var.H0);
-        } else {
-            xyb.U(joVar, vxb.s6, y15Var.H0);
-        }
+    @Override // mwa
+    public final void N(Drawable drawable) {
+        a25 a25Var = this.U;
+        a25Var.j1.a = a25Var.i1.c(drawable);
     }
 
-    @Override // e02
-    public final boolean e() {
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.M) {
+            return super.drawChild(canvas, view, j);
+        }
+        a25 a25Var = this.U;
+        d55 d55Var = a25Var.j1.a;
+        if (d55Var instanceof h55) {
+            h55 h55Var = (h55) d55Var;
+            int width = getWidth();
+            int height = getHeight();
+            h55Var.h = width;
+            h55Var.n = height;
+        }
+        a25Var.j1.J(0.0f, 0.0f, getWidth(), getHeight(), canvas);
         return false;
     }
 
-    @Override // e02
-    public final int f() {
-        return 0;
+    @Override // mwa
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.U.t1;
+        return drawable != null ? drawable : super.getNewDrawable();
     }
 
-    @Override // e02
-    public final TLRPC.Peer g() {
-        return null;
-    }
-
-    @Override // e02
-    public final int p0() {
-        return 0;
-    }
-
-    @Override // e02
-    public final TL_stories.StoryItem q0() {
-        return null;
-    }
-
-    @Override // e02
-    public final TLRPC.TL_channels_sendAsPeers s() {
-        return null;
-    }
-
-    @Override // e02
-    public final boolean s0(long j) {
-        return false;
-    }
-
-    @Override // e02
-    public final boolean v0() {
-        return false;
-    }
-
-    @Override // e02
-    public final void w0(CharSequence charSequence, boolean z, boolean z2) {
-        a(charSequence);
-    }
-
-    @Override // e02
-    public final void B0() {
-    }
-
-    @Override // e02
-    public final void C1() {
-    }
-
-    @Override // e02
-    public final void F() {
-    }
-
-    @Override // e02
-    public final void L() {
-    }
-
-    @Override // e02
-    public final void L0() {
-    }
-
-    @Override // e02
-    public final void O0() {
-    }
-
-    @Override // e02
-    public final void P0() {
-    }
-
-    @Override // e02
-    public final void S() {
-    }
-
-    @Override // e02
-    public final void V() {
-    }
-
-    @Override // e02
-    public final void V0() {
-    }
-
-    @Override // e02
-    public final void Y0() {
-    }
-
-    @Override // e02
-    public final void c() {
-    }
-
-    @Override // e02
-    public final void d() {
-    }
-
-    @Override // e02
-    public final void h() {
-    }
-
-    @Override // e02
-    public final void i1() {
-    }
-
-    @Override // e02
-    public final void j(float f) {
-    }
-
-    @Override // e02
-    public final void k(boolean z) {
-    }
-
-    @Override // e02
-    public final void l() {
-    }
-
-    @Override // e02
-    public final void l1(int i) {
-    }
-
-    @Override // e02
-    public final void m0(int i) {
-    }
-
-    @Override // e02
-    public final void m1() {
-    }
-
-    @Override // e02
-    public final void o() {
-    }
-
-    @Override // e02
-    public final void q1(boolean z) {
-    }
-
-    @Override // e02
-    public final void u1() {
-    }
-
-    @Override // e02
-    public final void w() {
-    }
-
-    @Override // e02
-    public final void x1() {
-    }
-
-    @Override // e02
-    public final void y(boolean z) {
-    }
-
-    @Override // e02
-    public final void z() {
-    }
-
-    @Override // e02
-    public final void v(float f, int i) {
-    }
-
-    @Override // e02
-    public final void S0(View view, CharSequence charSequence, boolean z) {
-    }
-
-    @Override // e02
-    public final void p(CharSequence charSequence, boolean z, int i, int i2, long j) {
-    }
-
-    @Override // e02
-    public final void r1(int i, int i2, int i3, long j, long j2, boolean z) {
+    @Override // mwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.U.y0();
     }
 }

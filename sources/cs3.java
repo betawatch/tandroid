@@ -1,21 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.concurrent.ScheduledFuture;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cs3 extends t16 {
-    public final bs3 e;
+public final class cs3 implements ds3 {
+    public final ScheduledFuture a;
 
-    public cs3(bs3 bs3Var) {
-        this.e = bs3Var;
+    public cs3(ScheduledFuture scheduledFuture) {
+        this.a = scheduledFuture;
     }
 
-    @Override // t16
-    public final boolean k() {
-        return false;
+    @Override // ds3
+    public final void dispose() {
+        this.a.cancel(false);
     }
 
-    @Override // t16
-    public final void l(Throwable th) {
-        this.e.dispose();
+    public final String toString() {
+        return "DisposableFutureHandle[" + this.a + ']';
     }
 }

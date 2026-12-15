@@ -1,65 +1,36 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.HashSet;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class nk4 extends View implements oxb {
-    public final io a;
-    public rm0 b;
-    public String c;
+public final class nk4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ e52 b;
 
-    public nk4(Activity activity) {
-        super(activity);
-        io ioVar = new io(true, false, false);
-        this.a = ioVar;
-        ioVar.u(-1);
-        ioVar.b = 17;
-        ioVar.x(bm.o());
-        ioVar.w(bm.M(14.0f));
-        ioVar.setCallback(this);
+    public nk4(e52 e52Var) {
+        this.b = e52Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        io ioVar = this.a;
-        int O = (int) (bm.O(30.0f) + ioVar.c());
-        int width = (getWidth() - O) / 2;
-        int i = O + width;
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.setBounds(width, 0, i, getHeight());
-            this.b.draw(canvas);
-        }
-        ioVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setBounds(0, 0, i, i2);
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        rm0 rm0Var = this.b;
-        if (rm0Var != null) {
-            rm0Var.updateColors();
-            invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e52 e52Var = this.b;
+        switch (b) {
+            case 0:
+                ((yk4) e52Var.d).m0.e();
+                break;
+            default:
+                qo4 qo4Var = e52Var.b;
+                qo4Var.setAlpha(1.0f);
+                pg9.w0(qo4Var);
+                ((yk4) e52Var.d).b.removeView(qo4Var);
+                break;
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
-    }
-
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
+    public nk4(e52 e52Var, pg9 pg9Var) {
+        this.b = e52Var;
     }
 }

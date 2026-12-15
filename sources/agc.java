@@ -1,41 +1,50 @@
 // default package
 
+import android.content.Context;
 import android.view.MotionEvent;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class agc {
-    public String[] a = new String[0];
+public final class agc extends dg9 {
+    public final /* synthetic */ hgc g3;
+    public final /* synthetic */ kgc h3;
 
-    public boolean a() {
-        return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public agc(kgc kgcVar, Context context, hgc hgcVar) {
+        super(context, null);
+        this.h3 = kgcVar;
+        this.g3 = hgcVar;
     }
 
-    public String[] b() {
-        return this.a;
+    @Override // dg9
+    public final boolean K0(float f) {
+        return f >= ((float) (bm.M(58.0f) + this.h3.F));
     }
 
-    public boolean c() {
-        return false;
+    @Override // dg9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.h3.G = true;
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public boolean d(tfc tfcVar, MotionEvent motionEvent) {
-        return false;
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return super.onInterceptTouchEvent(motionEvent) || this.g3.d(this, motionEvent);
     }
 
-    public boolean e(tfc tfcVar, dc9 dc9Var, MotionEvent motionEvent) {
-        return false;
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (this.h3.M != null) {
+            return false;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
-
-    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
-
-    public void i(String[] strArr) {
-        this.a = strArr;
-    }
-
-    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h3.I) {
+            return;
+        }
+        super.requestLayout();
     }
 }

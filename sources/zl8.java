@@ -3,61 +3,117 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zl8 extends ag9 {
-    public final Drawable g3;
-    public final Paint h3;
-    public final RectF i3;
+public final class zl8 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public final String h;
+    public final String n;
+    public int r;
+    public final /* synthetic */ PhotoViewer s;
 
-    public zl8(Context context) {
-        super(context, null);
-        Paint paint = new Paint(1);
-        this.h3 = paint;
-        this.i3 = new RectF();
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        setTranslationY(-bm.M(10.0f));
-        yl8 yl8Var = new yl8(this);
-        setItemAnimator(yl8Var);
-        yl8Var.C = false;
-        yl8Var.m = false;
-        setPadding(bm.M(12.0f), bm.M(12.0f), bm.M(12.0f), bm.M(6.0f));
-        paint.setColor(2130706432);
-        this.g3 = context.getResources().getDrawable(R.drawable.photo_tooltip2).mutate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zl8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.s = photoViewer;
+        this.a = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setColor(-3289651);
+        this.h = hi6.M0(2131754732, "AccDescrVideoCompressLow");
+        this.n = hi6.M0(2131754733, "AccDescrVideoCompressHigh");
+        setImportantForAccessibility(1);
+        setFocusable(true);
+        setAccessibilityDelegate(new cf6(this, (byte) 1));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int childCount = getChildCount();
-        if (childCount > 0) {
-            int measuredWidth = getMeasuredWidth() - bm.M(87.0f);
-            Drawable drawable = this.g3;
-            drawable.setBounds(measuredWidth, 0, drawable.getIntrinsicWidth() + measuredWidth, bm.M(6.0f));
-            drawable.draw(canvas);
-            int i = Integer.MIN_VALUE;
-            int i2 = Integer.MAX_VALUE;
-            for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = getChildAt(i3);
-                i2 = (int) Math.min(i2, Math.floor(childAt.getX()));
-                i = (int) Math.max(i, Math.ceil(childAt.getX() + childAt.getMeasuredWidth()));
-            }
-            if (i2 == Integer.MAX_VALUE || i == Integer.MIN_VALUE) {
-                return;
-            }
-            float M = i2 - bm.M(6.0f);
-            float M2 = bm.M(6.0f);
-            float M3 = bm.M(6.0f) + i;
-            float M4 = bm.M(103.0f);
-            RectF rectF = this.i3;
-            rectF.set(M, M2, M3, M4);
-            canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.h3);
+        if (this.s.g8 != 1) {
+            this.f = (((getMeasuredWidth() - (this.c * this.s.g8)) - (((this.s.g8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.g8 - 1);
+        } else {
+            this.f = ((getMeasuredWidth() - (this.c * this.s.g8)) - (this.d << 1)) - (this.e << 1);
         }
+        int M = bm.M(6.0f) + (getMeasuredHeight() / 2);
+        int i = 0;
+        while (i < this.s.g8) {
+            int i2 = this.e;
+            int i3 = this.f + (this.d << 1);
+            int i4 = this.c;
+            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
+            int i6 = this.s.f8;
+            Paint paint = this.a;
+            if (i <= i6) {
+                paint.setColor(-11292945);
+            } else {
+                paint.setColor(1728053247);
+            }
+            canvas.drawCircle(i5, M, i == this.s.f8 ? bm.M(6.0f) : this.c / 2, this.a);
+            if (i != 0) {
+                canvas.drawRect((i == this.s.f8 + 1 ? bm.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - bm.M(1.0f), (r4 + this.f) - (i == this.s.f8 ? bm.O(2.0f) : 0.0f), bm.M(2.0f) + M, this.a);
+            }
+            i++;
+        }
+        canvas.drawText(this.h, this.e, M - bm.M(16.0f), this.b);
+        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - bm.M(16.0f), this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = bm.M(8.0f);
+        this.d = bm.M(2.0f);
+        this.e = bm.M(18.0f);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.r = this.s.f8;
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        int i = 0;
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            while (true) {
+                if (i >= this.s.g8) {
+                    break;
+                }
+                int i2 = this.e;
+                int i3 = this.f;
+                int i4 = this.d;
+                int i5 = this.c;
+                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
+                int i7 = i5 / 2;
+                int i8 = i6 + i7;
+                int i9 = (i3 / 2) + i7 + i4;
+                if (x <= i8 - i9 || x >= i8 + i9) {
+                    i++;
+                } else if (this.s.f8 != i) {
+                    this.s.f8 = i;
+                    this.s.O();
+                    invalidate();
+                    return true;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.s.f8 != this.r) {
+                this.s.x1(1);
+            }
+            this.s.K6 = false;
+            return true;
+        }
+        return true;
     }
 }

@@ -1,20 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public final class x45 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+    public final w45 a;
+    public final w45 b;
+    public float c;
+    public float d;
 
-    public x45(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    static {
+        w45 w45Var = w45.c;
+    }
+
+    public x45(w45 w45Var, w45 w45Var2) {
+        this.a = w45Var;
+        this.b = w45Var2;
     }
 }

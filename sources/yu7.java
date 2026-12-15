@@ -1,14 +1,25 @@
 // default package
 
-import android.graphics.Path;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class yu7 implements ds3, hj2 {
+    public static final yu7 a = new yu7();
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class yu7 {
-    public byte a;
-    public boolean b;
-    public boolean c;
-    public Path d;
-    public RectF e;
+    @Override // hj2
+    public final boolean a(Throwable th) {
+        return false;
+    }
+
+    @Override // hj2
+    public final r16 getParent() {
+        return null;
+    }
+
+    public final String toString() {
+        return "NonDisposableHandle";
+    }
+
+    @Override // ds3
+    public final void dispose() {
+    }
 }

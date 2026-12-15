@@ -1,192 +1,83 @@
 // default package
 
-import android.text.TextUtils;
+import android.webkit.ValueCallback;
+import android.webkit.WebView;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.SerializedData;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.web.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class n8d implements Runnable {
+public final /* synthetic */ class n8d implements ValueCallback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eb4 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ n8d(eb4 eb4Var, byte b) {
+    public /* synthetic */ n8d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
         this.a = b;
-        this.b = eb4Var;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        final byte b2 = 1;
-        final byte b3 = 0;
-        final eb4 eb4Var = this.b;
-        switch (b) {
+    @Override // android.webkit.ValueCallback
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
             case 0:
-                if (!eb4Var.c) {
-                    eb4Var.c = true;
-                    long currentTimeMillis = System.currentTimeMillis();
-                    final ArrayList arrayList = new ArrayList();
-                    for (q8d q8dVar : ((HashMap) eb4Var.d).values()) {
-                        if (!TextUtils.isEmpty(q8dVar.b) && currentTimeMillis - q8dVar.a <= 604800000) {
-                            arrayList.add(0, q8dVar);
-                            if (arrayList.size() >= 100) {
-                                Utilities.e.b(new Runnable() { // from class: o8d
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b4 = b2;
-                                        ArrayList arrayList2 = arrayList;
-                                        eb4 eb4Var2 = eb4Var;
-                                        switch (b4) {
-                                            case 0:
-                                                for (int i = 0; i < arrayList2.size(); i++) {
-                                                    q8d q8dVar2 = (q8d) arrayList2.get(i);
-                                                    ((HashMap) eb4Var2.d).put(q8dVar2.b, q8dVar2);
-                                                }
-                                                eb4Var2.a = true;
-                                                eb4Var2.b = false;
-                                                break;
-                                            default:
-                                                File file = new File(uf4.A(4), "webmetacache.dat");
-                                                if (!file.exists()) {
-                                                    try {
-                                                        file.createNewFile();
-                                                    } catch (Exception e) {
-                                                        zf4.g(e, true);
-                                                        eb4Var2.c = false;
-                                                        return;
-                                                    }
-                                                }
-                                                p8d p8dVar = new p8d();
-                                                p8dVar.a.addAll(arrayList2);
-                                                SerializedData serializedData = new SerializedData(p8dVar.getObjectSize());
-                                                p8dVar.serializeToStream(serializedData);
-                                                try {
-                                                    FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                                    fileOutputStream.write(serializedData.toByteArray());
-                                                    fileOutputStream.close();
-                                                } catch (Exception e2) {
-                                                    zf4.g(e2, true);
-                                                }
-                                                bm.f3(new n8d(eb4Var2, (byte) 2));
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                            }
-                        }
-                    }
-                    Utilities.e.b(new Runnable() { // from class: o8d
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b2;
-                            ArrayList arrayList2 = arrayList;
-                            eb4 eb4Var2 = eb4Var;
-                            switch (b4) {
-                                case 0:
-                                    for (int i = 0; i < arrayList2.size(); i++) {
-                                        q8d q8dVar2 = (q8d) arrayList2.get(i);
-                                        ((HashMap) eb4Var2.d).put(q8dVar2.b, q8dVar2);
-                                    }
-                                    eb4Var2.a = true;
-                                    eb4Var2.b = false;
-                                    break;
-                                default:
-                                    File file = new File(uf4.A(4), "webmetacache.dat");
-                                    if (!file.exists()) {
-                                        try {
-                                            file.createNewFile();
-                                        } catch (Exception e) {
-                                            zf4.g(e, true);
-                                            eb4Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    p8d p8dVar = new p8d();
-                                    p8dVar.a.addAll(arrayList2);
-                                    SerializedData serializedData = new SerializedData(p8dVar.getObjectSize());
-                                    p8dVar.serializeToStream(serializedData);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file);
-                                        fileOutputStream.write(serializedData.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e2) {
-                                        zf4.g(e2, true);
-                                    }
-                                    bm.f3(new n8d(eb4Var2, (byte) 2));
-                                    break;
-                            }
-                        }
-                    });
-                }
-                break;
+                u8d u8dVar = (u8d) this.b;
+                uw0 uw0Var = (uw0) this.c;
+                File file = (File) this.d;
+                uw0Var.saveWebArchive(file.getAbsolutePath(), false, new n8d(u8dVar, uw0Var, file, (a) this.e, (byte) 1));
+                return;
             case 1:
-                File file = new File(uf4.A(4), "webmetacache.dat");
-                if (file.exists()) {
-                    final ArrayList arrayList2 = new ArrayList();
-                    try {
-                        SerializedData serializedData = new SerializedData(file);
-                        p8d p8dVar = new p8d();
-                        p8dVar.readParams(serializedData, true);
-                        arrayList2.addAll(p8dVar.a);
-                    } catch (Exception e) {
-                        zf4.g(e, true);
+                u8d u8dVar2 = (u8d) this.b;
+                uw0 uw0Var2 = (uw0) this.c;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                uw0Var2.evaluateJavascript(bm.y2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new dw0());
+                try {
+                    zha zhaVar = new zha(file2);
+                    u8dVar2.b = zhaVar;
+                    if (!((ArrayList) zhaVar.c).isEmpty()) {
+                        aVar.a(((hp6) ((ArrayList) u8dVar2.b.c).get(0)).a());
+                        return;
                     }
-                    bm.f3(new Runnable() { // from class: o8d
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b4 = b3;
-                            ArrayList arrayList22 = arrayList2;
-                            eb4 eb4Var2 = eb4Var;
-                            switch (b4) {
-                                case 0:
-                                    for (int i = 0; i < arrayList22.size(); i++) {
-                                        q8d q8dVar2 = (q8d) arrayList22.get(i);
-                                        ((HashMap) eb4Var2.d).put(q8dVar2.b, q8dVar2);
-                                    }
-                                    eb4Var2.a = true;
-                                    eb4Var2.b = false;
-                                    break;
-                                default:
-                                    File file2 = new File(uf4.A(4), "webmetacache.dat");
-                                    if (!file2.exists()) {
-                                        try {
-                                            file2.createNewFile();
-                                        } catch (Exception e2) {
-                                            zf4.g(e2, true);
-                                            eb4Var2.c = false;
-                                            return;
-                                        }
-                                    }
-                                    p8d p8dVar2 = new p8d();
-                                    p8dVar2.a.addAll(arrayList22);
-                                    SerializedData serializedData2 = new SerializedData(p8dVar2.getObjectSize());
-                                    p8dVar2.serializeToStream(serializedData2);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                                        fileOutputStream.write(serializedData2.toByteArray());
-                                        fileOutputStream.close();
-                                    } catch (Exception e22) {
-                                        zf4.g(e22, true);
-                                    }
-                                    bm.f3(new n8d(eb4Var2, (byte) 2));
-                                    break;
-                            }
-                        }
-                    });
-                    break;
-                } else {
-                    eb4Var.a = true;
-                    break;
+                } catch (Exception e) {
+                    bg4.g(e, true);
                 }
+                aVar.a(null);
+                return;
             default:
-                eb4Var.c = false;
-                break;
+                s9d s9dVar = (s9d) this.b;
+                b0d b0dVar = (b0d) this.c;
+                WebView webView = (WebView) this.d;
+                p16 p16Var = (p16) this.e;
+                String str = (String) obj;
+                bm.r(b0dVar);
+                synchronized (s9dVar.a) {
+                    if (s9dVar.u || s9dVar.o != webView || s9dVar.p != p16Var || s9dVar.r) {
+                        return;
+                    }
+                    if (!"true".equals(str)) {
+                        bg4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                        s9dVar.q();
+                        return;
+                    } else {
+                        if (!s9dVar.j(webView)) {
+                            s9dVar.h();
+                            return;
+                        }
+                        s9dVar.s = false;
+                        s9dVar.r = true;
+                        bg4.b("WEB proxy: Base64 bridge ready");
+                        s9dVar.n(16, 0, new byte[]{1});
+                        return;
+                    }
+                }
         }
     }
 }

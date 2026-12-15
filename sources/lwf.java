@@ -1,122 +1,57 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class lwf extends bkc {
-    public final /* synthetic */ byte b;
+public final class lwf extends jsf {
+    public final transient ymd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lwf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public lwf(ymd ymdVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = ymdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // bkc
-    public final double k(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        return Double.longBitsToDouble(unsafe.getLong(obj, j));
+        return false;
     }
 
-    @Override // bkc
-    public final float p(Object obj, long j) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
+    @Override // rod
+    public final int h(Object[] objArr) {
+        vmf vmfVar = this.f;
+        if (vmfVar == null) {
+            vmfVar = new zvf(this);
+            this.f = vmfVar;
         }
-        return Float.intBitsToFloat(unsafe.getInt(obj, j));
+        return vmfVar.h(objArr);
     }
 
-    @Override // bkc
-    public final void s(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!mwf.g) {
-                    mwf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    mwf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!mwf.g) {
-                    mwf.d(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    mwf.c(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        vmf vmfVar = this.f;
+        if (vmfVar == null) {
+            vmfVar = new zvf(this);
+            this.f = vmfVar;
         }
+        return vmfVar.listIterator(0);
     }
 
-    @Override // bkc
-    public final void u(Object obj, long j, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!mwf.g) {
-                    mwf.d(obj, j, b);
-                    break;
-                } else {
-                    mwf.c(obj, j, b);
-                    break;
-                }
-            default:
-                if (!mwf.g) {
-                    mwf.d(obj, j, b);
-                    break;
-                } else {
-                    mwf.c(obj, j, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // bkc
-    public final void v(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // bkc
-    public final void w(Object obj, long j, float f) {
-        byte b = this.b;
-        Unsafe unsafe = this.a;
-        switch (b) {
-            case 0:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                unsafe.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // bkc
-    public final boolean x(Object obj, long j) {
-        switch (this.b) {
-            case 0:
-                if (!mwf.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!mwf.g) {
-                    break;
-                } else {
-                    break;
-                }
-        }
-        return mwf.k(obj, j);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

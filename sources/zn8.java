@@ -1,16 +1,37 @@
 // default package
 
-import android.media.MediaRouter;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zn8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public f17 c;
+public abstract class zn8 {
+    public static final Method a;
 
-    public zn8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+    static {
+        Method method;
+        Method[] methods = Throwable.class.getMethods();
+        methods.getClass();
+        int length = methods.length;
+        int i = 0;
+        while (true) {
+            method = null;
+            if (i >= length) {
+                break;
+            }
+            Method method2 = methods[i];
+            if (dy5.a(method2.getName(), "addSuppressed")) {
+                Class<?>[] parameterTypes = method2.getParameterTypes();
+                parameterTypes.getClass();
+                if (dy5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
+                    method = method2;
+                    break;
+                }
+            }
+            i++;
+        }
+        a = method;
+        int length2 = methods.length;
+        for (int i2 = 0; i2 < length2 && !dy5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+        }
     }
 }

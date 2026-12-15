@@ -1,17 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface kj9 {
-    boolean E();
+public final class kj9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ cn0 a;
+    public final /* synthetic */ oj9 b;
 
-    void Y();
+    public kj9(oj9 oj9Var, cn0 cn0Var) {
+        this.b = oj9Var;
+        this.a = cn0Var;
+    }
 
-    void h0();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        if (surfaceTexture != null) {
+            oj9 oj9Var = this.b;
+            if (oj9Var.d == null) {
+                mj9 mj9Var = new mj9(oj9Var, surfaceTexture, this.a);
+                oj9Var.d = mj9Var;
+                mj9Var.n = i;
+                mj9Var.r = i2;
+                oj9Var.i();
+                oj9Var.post(new jj9(this, (byte) 1));
+                b68 b68Var = oj9Var.c;
+                if (b68Var.v) {
+                    b68Var.f.f(new z58(b68Var, b68Var.w, (byte) 0));
+                    b68Var.w = null;
+                    b68Var.v = false;
+                }
+            }
+        }
+    }
 
-    void s();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        oj9 oj9Var = this.b;
+        if (oj9Var.d != null && !oj9Var.E) {
+            b68 b68Var = oj9Var.c;
+            b68Var.f.f(new g28(b68Var, new jj9(this, (byte) 2), (byte) 3));
+        }
+        return true;
+    }
 
-    void u();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        oj9 oj9Var = this.b;
+        mj9 mj9Var = oj9Var.d;
+        if (mj9Var == null) {
+            return;
+        }
+        mj9Var.n = i;
+        mj9Var.r = i2;
+        oj9Var.i();
+        mj9 mj9Var2 = oj9Var.d;
+        mj9Var2.postRunnable(mj9Var2.x);
+        oj9Var.d.postRunnable(new jj9(this, (byte) 0));
+    }
 
-    void w();
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    }
 }

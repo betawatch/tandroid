@@ -1,13 +1,11 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t76 implements qmc {
+public final /* synthetic */ class t76 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ LaunchActivity b;
 
@@ -16,44 +14,19 @@ public final /* synthetic */ class t76 implements qmc {
         this.b = launchActivity;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
-        e lastFragment;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
         LaunchActivity launchActivity = this.b;
         switch (b) {
             case 0:
-                TLRPC.User user = (TLRPC.User) obj;
                 String str = LaunchActivity.D1;
-                ij7.s1(launchActivity.P).H3(null, user, null, 0, null, false, false);
+                launchActivity.v0.invalidate();
                 break;
             default:
-                boolean booleanValue = ((Boolean) obj).booleanValue();
                 String str2 = LaunchActivity.D1;
-                if (launchActivity.p0 != null && booleanValue && we6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof ef6)) {
-                    int b2 = we6.b();
-                    m41 b0 = m41.b0(lastFragment);
-                    mi0 mi0Var = new mi0(b2 / 100.0f, lastFragment.getThemedColor(vxb.S5));
-                    String M0 = fi6.M0(2131748433, null);
-                    String a0 = fi6.a0("LowPowerEnabledSubtitle", null, 2131748434, String.format("%d%%", Integer.valueOf(b2)));
-                    String M02 = fi6.M0(2131751394, null);
-                    i66 i66Var = new i66(launchActivity, (byte) 11);
-                    b0.getClass();
-                    Context X = b0.X();
-                    rxb rxbVar = b0.c;
-                    b41 b41Var = new b41(X, rxbVar);
-                    b41Var.a.setImageDrawable(mi0Var);
-                    b41Var.b.setText(M0);
-                    b41Var.c.setText(a0);
-                    c41 c41Var = new c41(rxbVar, b0.X(), true);
-                    c41Var.e(M02);
-                    c41Var.b = i66Var;
-                    b41Var.setButton(c41Var);
-                    e41 b3 = b0.b(b41Var, 2750);
-                    b3.j = 5000;
-                    b3.j();
-                    break;
-                }
+                launchActivity.getClass();
+                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
         }
     }

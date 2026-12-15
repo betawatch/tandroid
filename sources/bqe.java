@@ -1,44 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class bqe {
-    public final z6e a;
-    public final String b;
-    public final Object[] c;
-    public final int d;
+public abstract class bqe {
+    public static ita a;
 
-    public bqe(z6e z6eVar, String str, Object[] objArr) {
-        this.a = z6eVar;
-        this.b = str;
-        this.c = objArr;
-        char charAt = str.charAt(0);
-        if (charAt < 55296) {
-            this.d = charAt;
-            return;
-        }
-        int i = charAt & 8191;
-        int i2 = 1;
-        int i3 = 13;
-        while (true) {
-            int i4 = i2 + 1;
-            char charAt2 = str.charAt(i2);
-            if (charAt2 < 55296) {
-                this.d = i | (charAt2 << i3);
-                return;
-            } else {
-                i |= (charAt2 & 8191) << i3;
-                i3 += 13;
-                i2 = i4;
+    public static final void a() {
+        try {
+            ita itaVar = a;
+            if (itaVar == null) {
+                itaVar = (ita) ((o83) ((in4) im4.c().b(in4.class))).o.get();
+                itaVar.getClass();
+                a = itaVar;
             }
+            if (itaVar == null) {
+                dy5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (itaVar.i) {
+                if (itaVar != null) {
+                    itaVar.a();
+                } else {
+                    dy5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
         }
-    }
-
-    public final int a() {
-        int i = this.d;
-        if ((i & 1) != 0) {
-            return 1;
-        }
-        return (i & 4) == 4 ? 3 : 2;
     }
 }

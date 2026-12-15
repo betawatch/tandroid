@@ -4,18 +4,18 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pn1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ gw1 b;
-    public final /* synthetic */ ij7 c;
+    public final /* synthetic */ lj7 c;
     public final /* synthetic */ CharSequence d;
     public final /* synthetic */ boolean e;
 
-    public /* synthetic */ pn1(gw1 gw1Var, ij7 ij7Var, CharSequence charSequence, boolean z) {
+    public /* synthetic */ pn1(gw1 gw1Var, lj7 lj7Var, CharSequence charSequence, boolean z) {
         this.b = gw1Var;
-        this.c = ij7Var;
+        this.c = lj7Var;
         this.d = charSequence;
         this.e = z;
     }
@@ -29,25 +29,25 @@ public final /* synthetic */ class pn1 implements Runnable {
             default:
                 gw1 gw1Var = this.b;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
-                String M0 = fi6.M0(R.string.AppName, null);
+                String M0 = hi6.M0(R.string.AppName, null);
                 de deVar = alertDialog$Builder.a;
                 deVar.S = M0;
-                String M02 = fi6.M0(2131747473, null);
-                ij7 ij7Var = this.c;
-                alertDialog$Builder.j(M02, new ug((e) gw1Var, (kv7) ij7Var, this.d, this.e, (byte) 1));
-                alertDialog$Builder.g(fi6.M0(2131752564, null), null);
-                deVar.U = fi6.M0(2131745325, null);
+                String M02 = hi6.M0(2131747473, null);
+                lj7 lj7Var = this.c;
+                alertDialog$Builder.j(M02, new ug((e) gw1Var, (nv7) lj7Var, this.d, this.e, (byte) 1));
+                alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+                deVar.U = hi6.M0(2131745325, null);
                 gw1Var.showDialog(deVar);
-                ij7Var.B2 = 0;
-                ij7.e1().edit().putInt("secretWebpage2", ij7Var.B2).commit();
+                lj7Var.B2 = 0;
+                lj7.e1().edit().putInt("secretWebpage2", lj7Var.B2).commit();
                 break;
         }
     }
 
-    public /* synthetic */ pn1(gw1 gw1Var, CharSequence charSequence, ij7 ij7Var, boolean z) {
+    public /* synthetic */ pn1(gw1 gw1Var, CharSequence charSequence, lj7 lj7Var, boolean z) {
         this.b = gw1Var;
         this.d = charSequence;
-        this.c = ij7Var;
+        this.c = lj7Var;
         this.e = z;
     }
 }

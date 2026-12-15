@@ -1,38 +1,27 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class j44 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ rjd b;
-    public final /* synthetic */ h6 c;
-
-    public j44(h6 h6Var, boolean[] zArr, rjd rjdVar) {
-        this.c = h6Var;
-        this.a = zArr;
-        this.b = rjdVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class j44 extends wjc {
+    public j44(Context context, int i, qmc qmcVar, vmc vmcVar, yxb yxbVar) {
+        super(context, i, -1, false, qmcVar, vmcVar, null, yxbVar, -1, 0);
+        this.z2 = true;
+        setOverScrollMode(2);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        m44 m44Var = (m44) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    public final void S1(View view) {
+        if (view != null) {
+            float M = bm.M(92.0f);
+            float width = getWidth() - M;
+            float x = view.getX();
+            float width2 = view.getWidth() + x;
+            int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
+            if (i != 0) {
+                bm.K(this, new pl7((Object) this, (Object) view, i, (byte) 28));
+            }
         }
-        zArr[0] = true;
-        de[] deVarArr = {new de(3, null, m44Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        m54 m54Var = m44Var.G;
-        String str = m44Var.x;
-        if (str == null) {
-            str = m54Var.X0[0];
-        }
-        tL_messages_getEmojiURL.lang_code = str;
-        bm.g3(new ml7((Object) this, (Object) deVarArr, ConnectionsManager.getInstance(m54Var.d1).sendRequest(tL_messages_getEmojiURL, new oo0((Object) this, (Object) deVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

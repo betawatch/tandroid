@@ -2,100 +2,42 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class t16 extends mk6 implements bs3, ov5 {
-    public d26 d;
+public class t16 extends f26 {
+    public final boolean d;
 
-    @Override // ov5
-    public final uu7 b() {
-        return null;
-    }
-
-    @Override // bs3
-    public final void dispose() {
-        t16 t16Var;
-        Unsafe unsafe;
-        long j;
-        d26 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof t16) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = cy.a;
-                    j = d26.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, upd.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof ov5) || ((ov5) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof bj9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    mk6 mk6Var = (mk6) f;
-                    Unsafe unsafe2 = cy.a;
-                    long j3 = mk6.c;
-                    bj9 bj9Var = (bj9) unsafe2.getObjectVolatile(mk6Var, j3);
-                    if (bj9Var == null) {
-                        bj9Var = new bj9(mk6Var);
-                        unsafe2.putObjectVolatile(mk6Var, j3, bj9Var);
-                    }
-                    bj9 bj9Var2 = bj9Var;
-                    while (true) {
-                        Unsafe unsafe3 = cy.a;
-                        long j4 = mk6.a;
-                        t16Var = this;
-                        if (unsafe3.compareAndSwapObject(t16Var, j4, f, bj9Var2)) {
-                            mk6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(t16Var, j4) != f) {
-                            break;
-                        } else {
-                            this = t16Var;
-                        }
-                    }
-                    this = t16Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public t16() {
+        super(true);
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = cy.a;
+        long j = f26.a;
+        hj2 hj2Var = (hj2) unsafe.getObjectVolatile(this, j);
+        ij2 ij2Var = hj2Var instanceof ij2 ? (ij2) hj2Var : null;
+        if (ij2Var != null) {
+            f26 j2 = ij2Var.j();
+            while (!j2.s()) {
+                hj2 hj2Var2 = (hj2) cy.a.getObjectVolatile(j2, j);
+                ij2 ij2Var2 = hj2Var2 instanceof ij2 ? (ij2) hj2Var2 : null;
+                if (ij2Var2 != null) {
+                    j2 = ij2Var2.j();
                 }
             }
+            this.d = z;
         }
+        z = false;
+        this.d = z;
     }
 
-    @Override // ov5
-    public final boolean isActive() {
+    @Override // f26
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override // f26
+    public final boolean t() {
         return true;
-    }
-
-    public final d26 j() {
-        d26 d26Var = this.d;
-        if (d26Var != null) {
-            return d26Var;
-        }
-        by5.e("job");
-        throw null;
-    }
-
-    public boolean k() {
-        return false;
-    }
-
-    public void l(Throwable th) {
-        throw null;
-    }
-
-    @Override // mk6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + gc3.a(this) + "[job@" + gc3.a(j()) + ']';
     }
 }

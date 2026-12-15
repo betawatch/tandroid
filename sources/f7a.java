@@ -1,95 +1,238 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class f7a implements ngc {
-    public final e7a a;
-    public final p68 b = new p68(32);
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.view.TextureView;
+import android.view.animation.LinearInterpolator;
 
-    public f7a(e7a e7aVar) {
-        this.a = e7aVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class f7a extends yd2 {
+    public boolean je;
+    public final RectF ke;
+    public final RectF le;
+    public final RectF me;
+    public RadialGradient ne;
+    public Paint oe;
+    public Matrix pe;
+    private Path qe;
+    public Paint re;
+    public final Paint se;
+    public b3c te;
+    public final gn ue;
+    public final /* synthetic */ int ve;
+    public final /* synthetic */ int we;
+    public final /* synthetic */ g7a xe;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f7a(g7a g7aVar, Context context, int i, yxb yxbVar, int i2, int i3) {
+        super(context, i, false, null, yxbVar);
+        this.xe = g7aVar;
+        this.ve = i2;
+        this.we = i3;
+        this.je = false;
+        this.ke = new RectF();
+        this.le = new RectF();
+        this.me = new RectF();
+        this.qe = new Path();
+        this.se = new Paint(1);
+        this.ue = new gn(0.0f, this, 0L, 120L, new LinearInterpolator());
     }
 
-    @Override // ngc
-    public final void a(int i, p68 p68Var) {
-        boolean z = (i & 1) != 0;
-        int A = z ? p68Var.b + p68Var.A() : -1;
-        if (this.f) {
-            if (!z) {
-                return;
-            }
-            this.f = false;
-            p68Var.N(A);
-            this.d = 0;
-        }
-        while (p68Var.a() > 0) {
-            int i2 = this.d;
-            p68 p68Var2 = this.b;
-            if (i2 < 3) {
-                if (i2 == 0) {
-                    int A2 = p68Var.A();
-                    p68Var.N(p68Var.b - 1);
-                    if (A2 == 255) {
-                        this.f = true;
-                        return;
-                    }
-                }
-                int min = Math.min(p68Var.a(), 3 - this.d);
-                p68Var.k(this.d, min, p68Var2.a);
-                int i3 = this.d + min;
-                this.d = i3;
-                if (i3 == 3) {
-                    p68Var2.N(0);
-                    p68Var2.M(3);
-                    p68Var2.O(1);
-                    int A3 = p68Var2.A();
-                    int A4 = p68Var2.A();
-                    this.e = (A3 & 128) != 0;
-                    int i4 = (((A3 & 15) << 8) | A4) + 3;
-                    this.c = i4;
-                    byte[] bArr = p68Var2.a;
-                    if (bArr.length < i4) {
-                        p68Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
-                    }
-                }
-            } else {
-                int min2 = Math.min(p68Var.a(), this.c - this.d);
-                p68Var.k(this.d, min2, p68Var2.a);
-                int i5 = this.d + min2;
-                this.d = i5;
-                int i6 = this.c;
-                if (i5 != i6) {
-                    continue;
-                } else {
-                    if (!this.e) {
-                        p68Var2.M(i6);
-                    } else {
-                        if (gmc.p(0, i6, -1, p68Var2.a) != 0) {
-                            this.f = true;
-                            return;
+    @Override // yd2
+    public final void M0(Canvas canvas) {
+        Paint paint = this.oe;
+        g7a g7aVar = this.xe;
+        if (paint != null) {
+            float f = g7aVar.s;
+            RectF rectF = g7aVar.S;
+            if (f > 0.0f) {
+                if (g7aVar.R) {
+                    if (this.bd) {
+                        Bitmap bitmap = g7aVar.Q.getBitmap();
+                        if (bitmap != null) {
+                            canvas.save();
+                            this.qe.rewind();
+                            this.qe.addCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, Path.Direction.CW);
+                            canvas.clipPath(this.qe);
+                            canvas.scale(rectF.width() / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                            canvas.translate(rectF.left, rectF.top);
+                            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                            canvas.restore();
+                            bitmap.recycle();
                         }
-                        p68Var2.M(this.c - 4);
+                    } else {
+                        float centerX = rectF.centerX();
+                        float centerY = rectF.centerY();
+                        float width = rectF.width() / 2.0f;
+                        if (this.re == null) {
+                            Paint paint2 = new Paint(1);
+                            this.re = paint2;
+                            paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                        }
+                        canvas.drawCircle(centerX, centerY, width, this.re);
                     }
-                    p68Var2.N(0);
-                    this.a.b(p68Var2);
-                    this.d = 0;
+                    getPhotoImage().setAlpha(Math.max(1.0f - this.ue.d(g7aVar.R), 1.0f - g7aVar.s));
+                    getPhotoImage().h(canvas, null);
+                } else {
+                    getPhotoImage().h(canvas, null);
                 }
             }
+            this.pe.reset();
+            float width2 = (rectF.width() / 76.8f) * g7aVar.w;
+            this.pe.postScale(width2, width2);
+            this.pe.postTranslate(rectF.centerX(), rectF.centerY());
+            this.ne.setLocalMatrix(this.pe);
+            canvas.saveLayerAlpha(rectF, rv7.d4, 31);
+            super.M0(canvas);
+            canvas.save();
+            canvas.drawRect(rectF, this.oe);
+            canvas.restore();
+            canvas.restore();
+        } else {
+            super.M0(canvas);
+        }
+        canvas.saveLayerAlpha(g7aVar.S, (int) (g7aVar.w * 178.0f), 31);
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint3 = this.se;
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(bm.M(3.33f));
+        paint3.setColor(-1);
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        RectF rectF2 = bm.P;
+        rectF2.set(g7aVar.S);
+        rectF2.inset(bm.M(7.0f), bm.M(7.0f));
+        canvas.drawArc(rectF2, -90.0f, (1.0f - g7aVar.b0) * (-360.0f), false, paint3);
+        if (this.te == null) {
+            b3c b3cVar = new b3c(rv7.E1);
+            this.te = b3cVar;
+            b3cVar.b = true;
+        }
+        paint3.setStrokeWidth(bm.M(2.8f));
+        this.te.a((1.0f - g7aVar.b0) * (-360.0f), 1.0f, canvas, paint3, rectF2);
+        canvas.restore();
+    }
+
+    @Override // yd2
+    public final void N0(Canvas canvas) {
+        float f = this.xe.w;
+        Typeface typeface = bm.a;
+        super.N0(canvas);
+    }
+
+    @Override // yd2, rg0
+    public final int getBoundsLeft() {
+        return 0;
+    }
+
+    @Override // yd2, rg0
+    public final int getBoundsRight() {
+        return getWidth();
+    }
+
+    @Override // yd2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        g7a g7aVar = this.xe;
+        boolean z = g7aVar.T;
+        RectF rectF = g7aVar.S;
+        if (z) {
+            boolean z2 = this.je;
+            RectF rectF2 = this.le;
+            RectF rectF3 = this.ke;
+            if (!z2) {
+                rectF3.set(getPhotoImage().L0, getPhotoImage().M0, getPhotoImage().w(), getPhotoImage().x());
+                float min = Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.92f;
+                rectF2.set((getMeasuredWidth() - min) / 2.0f, (getMeasuredHeight() - min) / 2.0f, (getMeasuredWidth() + min) / 2.0f, (getMeasuredHeight() + min) / 2.0f);
+                this.je = true;
+                this.ne = new RadialGradient(0.0f, 0.0f, 48.0f, new int[]{-1, -1, 0}, new float[]{0.0f, 0.8f, 1.0f}, Shader.TileMode.CLAMP);
+                Paint paint = new Paint(1);
+                this.oe = paint;
+                paint.setShader(this.ne);
+                this.oe.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+                this.pe = new Matrix();
+            }
+            bm.Y1(g7aVar.s, rectF3, rectF2, rectF);
+            RectF rectF4 = this.me;
+            if (!rectF4.equals(rectF)) {
+                rectF4.set(rectF);
+                g7aVar.c.invalidate();
+            }
+            z3(rectF.left, rectF.top, rectF.width(), rectF.height());
+            getPhotoImage().q0((int) rectF.width());
+            if (g7aVar.s <= 0.0f || !g7aVar.R) {
+                canvas2 = canvas;
+            } else {
+                canvas2 = canvas;
+                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
+            }
+            this.Qd = 1.0f - g7aVar.s;
+        } else {
+            canvas2 = canvas;
+        }
+        c1(canvas2);
+        if (g7aVar.T && g7aVar.s > 0.0f && g7aVar.R) {
+            canvas2.restore();
         }
     }
 
-    @Override // ngc
-    public final void c(u2c u2cVar, bb4 bb4Var, mgc mgcVar) {
-        this.a.c(u2cVar, bb4Var, mgcVar);
-        this.f = true;
+    @Override // yd2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.ve, this.we);
     }
 
-    @Override // ngc
-    public final void d() {
-        this.f = true;
+    @Override // yd2
+    public final void p1(Canvas canvas, float f, Integer num) {
+        canvas.save();
+        int i = -this.O.b;
+        g7a g7aVar = this.xe;
+        canvas.translate(bm.X1(g7aVar.s, 0, i), bm.X1(g7aVar.s, g7aVar.P.getBackgroundDrawableBottom() - getBackgroundDrawableBottom(), r0.n));
+        super.p1(canvas, (1.0f - g7aVar.s) * f, num);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        TextureView textureView = this.xe.Q;
+        if (textureView == null || i != 8) {
+            return;
+        }
+        textureView.setVisibility(i);
+    }
+
+    @Override // yd2
+    public final void y1(float f, Canvas canvas, boolean z) {
+        canvas.save();
+        g7a g7aVar = this.xe;
+        if (g7aVar.T) {
+            int i = this.S9;
+            ab7 ab7Var = g7aVar.N;
+            int i2 = 0;
+            if (ab7Var != null && ab7Var.Q3()) {
+                ab7 ab7Var2 = g7aVar.N;
+                if (ab7Var2 != null && ab7Var2.D == 19) {
+                    i2 = 4;
+                }
+                i2 += 20;
+            }
+            canvas.translate(((this.le.right - (bm.M(8 + i2) + i)) - this.U9) * g7aVar.s, 0.0f);
+        }
+        super.y1(f, canvas, z);
+        canvas.restore();
+    }
+
+    @Override // yd2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

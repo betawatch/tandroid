@@ -7,14 +7,14 @@ import android.view.View;
 import android.widget.RatingBar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class pq extends RatingBar {
     public final vj2 a;
 
     public pq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.ratingBarStyle);
-        c1c.a(getContext(), this);
+        j1c.a(getContext(), this);
         vj2 vj2Var = new vj2((Object) this, (byte) 1);
         this.a = vj2Var;
         vj2Var.z(attributeSet, R.attr.ratingBarStyle);

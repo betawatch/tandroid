@@ -1,19 +1,15 @@
 // default package
 
-import java.util.Set;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class had {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Set d;
+public interface had {
+    String[] M0();
 
-    public had(String str, int i, String str2, Set set) {
-        this.b = i;
-        this.a = str;
-        this.c = str2;
-        this.d = set;
-    }
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
+
+    StaticsBoundaryInterface getStatics();
 }

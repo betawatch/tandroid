@@ -5,7 +5,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class bz1 implements View.OnKeyListener {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -48,7 +48,7 @@ public final class bz1 implements View.OnKeyListener {
             if (chatActivityEnterView.U2 != 1 || chatActivityEnterView.b3 == null) {
                 if (keyEvent.getAction() == 1) {
                     if (chatActivityEnterView.U2 == 1 && chatActivityEnterView.b3 != null) {
-                        ij7.s1(chatActivityEnterView.R).a4.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.f1()).commit();
+                        lj7.s1(chatActivityEnterView.R).a4.edit().putInt("hidekeyboard_" + chatActivityEnterView.F3, chatActivityEnterView.b3.f1()).commit();
                     }
                     if (chatActivityEnterView.G2 != 0) {
                         chatActivityEnterView.Y1(0, true);

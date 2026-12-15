@@ -3,18 +3,14 @@
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class lpa {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ rxb c;
-    public final /* synthetic */ nsa d;
+public final class lpa extends j39 {
+    public final /* synthetic */ qsa b0;
 
-    public lpa(nsa nsaVar, Context context, e eVar, rxb rxbVar) {
-        this.d = nsaVar;
-        this.a = context;
-        this.b = eVar;
-        this.c = rxbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lpa(qsa qsaVar, e eVar, Context context, int i, long j, yxb yxbVar, tm0 tm0Var) {
+        super(eVar, context, i, j, yxbVar, tm0Var);
+        this.b0 = qsaVar;
     }
 }

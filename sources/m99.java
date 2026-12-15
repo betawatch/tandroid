@@ -1,69 +1,44 @@
 // default package
 
-import java.io.InputStream;
-import java.io.RandomAccessFile;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class m99 extends InputStream {
-    public int a;
-    public int b;
-    public final /* synthetic */ o99 c;
+public final class m99 {
+    public final Class a;
+    public final Class b;
 
-    public m99(o99 o99Var, l99 l99Var) {
-        this.c = o99Var;
-        this.a = o99Var.d(l99Var.b + 4);
-        this.b = l99Var.c;
+    public m99(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
     }
 
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        if (bArr == null) {
-            oad.f("buffer");
-            return 0;
-        }
-        if ((i | i2) < 0 || i2 > bArr.length - i) {
-            throw new ArrayIndexOutOfBoundsException();
-        }
-        int i3 = this.b;
-        if (i3 <= 0) {
-            return -1;
-        }
-        if (i2 > i3) {
-            i2 = i3;
-        }
-        int i4 = this.a;
-        o99 o99Var = this.c;
-        int d = o99Var.d(i4);
-        int i5 = d + i2;
-        int i6 = o99Var.b;
-        RandomAccessFile randomAccessFile = o99Var.a;
-        if (i5 <= i6) {
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i2);
-        } else {
-            int i7 = i6 - d;
-            randomAccessFile.seek(d);
-            randomAccessFile.readFully(bArr, i, i7);
-            randomAccessFile.seek(16L);
-            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
-        }
-        this.a = o99Var.d(this.a + i2);
-        this.b -= i2;
-        return i2;
+    public static m99 a(Class cls) {
+        return new m99(l99.class, cls);
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        o99 o99Var = this.c;
-        RandomAccessFile randomAccessFile = o99Var.a;
-        if (this.b == 0) {
-            return -1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        randomAccessFile.seek(this.a);
-        int read = randomAccessFile.read();
-        this.a = o99Var.d(this.a + 1);
-        this.b--;
-        return read;
+        if (obj == null || m99.class != obj.getClass()) {
+            return false;
+        }
+        m99 m99Var = (m99) obj;
+        if (this.b.equals(m99Var.b)) {
+            return this.a.equals(m99Var.a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + (this.b.hashCode() * 31);
+    }
+
+    public final String toString() {
+        Class cls = this.b;
+        Class cls2 = this.a;
+        if (cls2 == l99.class) {
+            return cls.getName();
+        }
+        return "@" + cls2.getName() + " " + cls.getName();
     }
 }

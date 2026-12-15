@@ -10,9 +10,9 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class k61 extends dd6 {
+public class k61 extends fd6 {
     private final Path M;
     public final RectF N;
     public l61 O;
@@ -38,7 +38,7 @@ public class k61 extends dd6 {
         this.P = null;
     }
 
-    @Override // dd6, android.widget.TextView, android.view.View
+    @Override // fd6, android.widget.TextView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         l61 l61Var;
         Runnable runnable;
@@ -100,8 +100,8 @@ public class k61 extends dd6 {
         return this.O != null || super.onTouchEvent(motionEvent);
     }
 
-    public k61(Context context, rxb rxbVar) {
-        super(context, rxbVar);
+    public k61(Context context, yxb yxbVar) {
+        super(context, yxbVar);
         this.M = new Path();
         this.N = new RectF();
     }

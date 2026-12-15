@@ -1,52 +1,52 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class al5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ bl5 c;
+public final class al5 extends qsa {
+    public final /* synthetic */ dl5 C2;
 
-    public /* synthetic */ al5(bl5 bl5Var, boolean z, byte b) {
-        this.a = b;
-        this.c = bl5Var;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public al5(dl5 dl5Var, Context context, isa isaVar, dl5 dl5Var2, zk5 zk5Var, yxb yxbVar) {
+        super(context, 0L, isaVar, 0, null, null, null, 8, 0, dl5Var2, zk5Var, 0, yxbVar, null);
+        this.C2 = dl5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float f;
-        ow1 ow1Var;
-        cv cvVar;
-        byte b = this.a;
-        boolean z = this.b;
-        bl5 bl5Var = this.c;
-        switch (b) {
-            case 0:
-                f = z ? 1.0f : 0.0f;
-                bl5Var.x = f;
-                bl5Var.e.setTranslationY(f * bm.M(48.0f));
-                bl5Var.e.setPadding(0, 0, 0, (int) (bl5Var.x * bm.M(48.0f)));
-                break;
-            default:
-                f = z ? 1.0f : 0.0f;
-                bl5Var.F = f;
-                bl5Var.n.setScaleX(bm.U1(0.95f, 1.0f, f));
-                bl5Var.n.setScaleY(bm.U1(0.95f, 1.0f, bl5Var.F));
-                ss1 ss1Var = bl5Var.f;
-                if (ss1Var != null && (ow1Var = ss1Var.a) != null && (cvVar = ow1Var.a4) != null) {
-                    cvVar.setScaleX(bm.U1(1.0f, 0.95f, bl5Var.F));
-                    bl5Var.f.a.a4.setScaleY(bm.U1(1.0f, 0.95f, bl5Var.F));
-                }
-                bl5Var.h.setAlpha(bl5Var.F);
-                if (!z) {
-                    bl5Var.h.setVisibility(8);
-                    break;
-                }
-                break;
-        }
+    @Override // qsa
+    public final int getInitialTab() {
+        return 8;
+    }
+
+    @Override // qsa
+    public final String getStoriesHashtag() {
+        return this.C2.b;
+    }
+
+    @Override // qsa
+    public final String getStoriesHashtagUsername() {
+        return this.C2.c;
+    }
+
+    @Override // qsa
+    public final boolean u0() {
+        return true;
+    }
+
+    @Override // qsa
+    public final void N0(SparseArray sparseArray) {
+    }
+
+    @Override // qsa
+    public final void V0(boolean z) {
+    }
+
+    @Override // qsa
+    public final void X0(float f) {
+    }
+
+    @Override // qsa
+    public final void p1(boolean z) {
     }
 }

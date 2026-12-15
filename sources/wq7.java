@@ -1,267 +1,213 @@
 // default package
 
-import j$.util.DesugarTimeZone;
-import java.io.BufferedWriter;
-import java.io.Closeable;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
-import java.io.Writer;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
-import java.util.zip.GZIPOutputStream;
-import org.telegram.tgnet.TLObject;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class wq7 implements Closeable {
-    public final int a;
-    public final String b;
-    public final InputStream c;
-    public final long d;
-    public final m02 e = new m02(this, (byte) 1);
-    public final HashMap f = new HashMap();
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class wq7 implements j73 {
+    public final /* synthetic */ byte a;
+    public final ArrayList b;
 
-    public wq7(int i, String str, InputStream inputStream, long j) {
-        this.a = i;
-        this.b = str;
-        this.c = inputStream;
-        this.d = j;
-        this.n = j < 0;
-        this.s = true;
-    }
-
-    public static void c(PrintWriter printWriter, String str, String str2) {
-        printWriter.append((CharSequence) str).append(": ").append((CharSequence) str2).append("\r\n");
-    }
-
-    public final String a(String str) {
-        return (String) this.f.get(str.toLowerCase());
-    }
-
-    public final boolean b() {
-        return "close".equals(a("connection"));
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        InputStream inputStream = this.c;
-        if (inputStream != null) {
-            inputStream.close();
-        }
-    }
-
-    public final void d(OutputStream outputStream) {
-        int i;
-        String str = this.b;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("E, d MMM yyyy HH:mm:ss 'GMT'", Locale.US);
-        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("GMT"));
-        int i2 = this.a;
-        try {
-            if (i2 == 0) {
-                throw new Error("sendResponse(): Status can't be null.");
-            }
-            String str2 = new rq7(str).b;
-            if (str2 == null) {
-                str2 = "US-ASCII";
-            }
-            PrintWriter printWriter = new PrintWriter((Writer) new BufferedWriter(new OutputStreamWriter(outputStream, str2)), false);
-            PrintWriter append = printWriter.append("HTTP/1.1 ");
-            StringBuilder sb = new StringBuilder("");
-            switch (i2) {
-                case 1:
-                    i = 101;
-                    break;
-                case 2:
-                    i = ov7.d3;
-                    break;
-                case 3:
-                    i = ov7.e3;
-                    break;
-                case 4:
-                    i = ov7.f3;
-                    break;
-                case 5:
-                    i = ov7.h3;
-                    break;
-                case 6:
-                    i = ov7.j3;
-                    break;
-                case 7:
-                    i = ov7.k3;
-                    break;
-                case 8:
-                    i = ov7.X4;
-                    break;
-                case 9:
-                    i = ov7.Y4;
-                    break;
-                case 10:
-                    i = ov7.Z4;
-                    break;
-                case 11:
-                    i = ov7.a5;
-                    break;
-                case 12:
-                    i = ov7.d5;
-                    break;
-                case 13:
-                    i = 400;
-                    break;
-                case 14:
-                    i = 401;
-                    break;
-                case 15:
-                    i = 403;
-                    break;
-                case 16:
-                    i = 404;
-                    break;
-                case 17:
-                    i = 405;
-                    break;
-                case 18:
-                    i = 406;
-                    break;
-                case 19:
-                    i = 408;
-                    break;
-                case 20:
-                    i = 409;
-                    break;
-                case 21:
-                    i = 410;
-                    break;
-                case 22:
-                    i = 411;
-                    break;
-                case 23:
-                    i = 412;
-                    break;
-                case 24:
-                    i = 413;
-                    break;
-                case 25:
-                    i = 415;
-                    break;
-                case 26:
-                    i = 416;
-                    break;
-                case 27:
-                    i = 417;
-                    break;
-                case 28:
-                    i = 429;
-                    break;
-                case 29:
-                    i = 500;
-                    break;
-                case ov7.S /* 30 */:
-                    i = 501;
-                    break;
-                case 31:
-                    i = 503;
-                    break;
-                case 32:
-                    i = 505;
-                    break;
-                default:
-                    throw null;
-            }
-            sb.append(i);
-            sb.append(" ");
-            sb.append(a37.b(i2));
-            append.append(sb.toString()).append(" \r\n");
-            if (str != null) {
-                c(printWriter, "Content-Type", str);
-            }
-            if (a("date") == null) {
-                c(printWriter, "Date", simpleDateFormat.format(new Date()));
-            }
-            for (Map.Entry entry : this.e.entrySet()) {
-                c(printWriter, (String) entry.getKey(), (String) entry.getValue());
-            }
-            if (a("connection") == null) {
-                c(printWriter, "Connection", this.s ? "keep-alive" : "close");
-            }
-            if (a("content-length") != null) {
-                this.r = false;
-            }
-            if (this.r) {
-                c(printWriter, "Content-Encoding", "gzip");
-                this.n = true;
-            }
-            InputStream inputStream = this.c;
-            long j = inputStream != null ? this.d : 0L;
-            if (this.h != 5 && this.n) {
-                c(printWriter, "Transfer-Encoding", "chunked");
-            } else if (!this.r) {
-                j = f(printWriter, j);
-            }
-            printWriter.append("\r\n");
-            printWriter.flush();
-            if (this.h != 5 && this.n) {
-                vq7 vq7Var = new vq7(outputStream);
-                if (this.r) {
-                    GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(vq7Var);
-                    e(gZIPOutputStream, -1L);
-                    gZIPOutputStream.finish();
-                } else {
-                    e(vq7Var, -1L);
+    public wq7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new ArrayList();
+                break;
+            case 3:
+                this.b = new ArrayList();
+                break;
+            default:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
                 }
-                vq7Var.a();
-            } else if (this.r) {
-                GZIPOutputStream gZIPOutputStream2 = new GZIPOutputStream(outputStream);
-                e(gZIPOutputStream2, -1L);
-                gZIPOutputStream2.finish();
-            } else {
-                e(outputStream, j);
-            }
-            outputStream.flush();
-            yq7.c(inputStream);
-        } catch (IOException e) {
-            yq7.d.log(Level.SEVERE, "Could not send response to the client", (Throwable) e);
+                this.b = new ArrayList();
+                break;
         }
     }
 
-    public final void e(OutputStream outputStream, long j) {
-        byte[] bArr = new byte[TLObject.FLAG_14];
-        boolean z = j == -1;
+    @Override // j73
+    public final long a(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return Long.MIN_VALUE;
+        }
+        if (j < ((k73) arrayList.get(0)).b) {
+            return ((k73) arrayList.get(0)).b;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j < j2) {
+                long j3 = ((k73) arrayList.get(i - 1)).d;
+                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
+            }
+        }
+        long j4 = ((k73) l1f.b(arrayList)).d;
+        if (j4 == -9223372036854775807L || j >= j4) {
+            return Long.MIN_VALUE;
+        }
+        return j4;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
+    @Override // j73
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(k73 k73Var, long j) {
+        boolean z;
+        int size;
+        long j2 = k73Var.b;
+        k7f.f(j2 != -9223372036854775807L);
+        if (j2 <= j) {
+            long j3 = k73Var.d;
+            if (j3 == -9223372036854775807L || j < j3) {
+                z = true;
+                ArrayList arrayList = this.b;
+                for (size = arrayList.size() - 1; size >= 0; size--) {
+                    if (j2 >= ((k73) arrayList.get(size)).b) {
+                        arrayList.add(size + 1, k73Var);
+                        return z;
+                    }
+                    if (((k73) arrayList.get(size)).b <= j) {
+                        z = false;
+                    }
+                }
+                arrayList.add(0, k73Var);
+                return z;
+            }
+        }
+        z = false;
+        ArrayList arrayList2 = this.b;
+        while (size >= 0) {
+        }
+        arrayList2.add(0, k73Var);
+        return z;
+    }
+
+    @Override // j73
+    public final yu5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            wu5 wu5Var = yu5.b;
+            return ii9.e;
+        }
+        k73 k73Var = (k73) this.b.get(f - 1);
+        long j2 = k73Var.d;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return k73Var.a;
+        }
+        wu5 wu5Var2 = yu5.b;
+        return ii9.e;
+    }
+
+    @Override // j73
+    public final void clear() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (obj != null) {
+                        nfc.e();
+                        return;
+                    }
+                    try {
+                        throw null;
+                        break;
+                    } catch (Exception e) {
+                        br7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                    }
+                }
+                arrayList.clear();
+                return;
+            default:
+                arrayList.clear();
+                return;
+        }
+    }
+
+    @Override // j73
+    public final long d(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty() || j < ((k73) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j == j2) {
+                return j2;
+            }
+            if (j < j2) {
+                k73 k73Var = (k73) arrayList.get(i - 1);
+                long j3 = k73Var.d;
+                return (j3 == -9223372036854775807L || j3 > j) ? k73Var.b : j3;
+            }
+        }
+        k73 k73Var2 = (k73) l1f.b(arrayList);
+        long j4 = k73Var2.d;
+        return (j4 == -9223372036854775807L || j < j4) ? k73Var2.b : j4;
+    }
+
+    @Override // j73
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        long j2 = ((k73) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
         while (true) {
-            if (j <= 0 && !z) {
-                return;
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return arrayList.size();
             }
-            int read = this.c.read(bArr, 0, (int) (z ? 16384L : Math.min(j, 16384L)));
-            if (read <= 0) {
-                return;
+            if (j < ((k73) arrayList.get(i)).b) {
+                return i;
             }
-            outputStream.write(bArr, 0, read);
-            if (!z) {
-                j -= read;
-            }
+            i++;
         }
     }
 
-    public final long f(PrintWriter printWriter, long j) {
-        String a = a("content-length");
-        if (a != null) {
-            try {
-                j = Long.parseLong(a);
-            } catch (NumberFormatException unused) {
-                yq7.d.severe("content-length was no number ".concat(a));
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.b));
+    }
+
+    public wq7(JSONArray jSONArray) {
+        this.a = (byte) 1;
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new px8(optJSONObject));
+                }
             }
         }
-        printWriter.print("Content-Length: " + j + "\r\n");
-        return j;
+        this.b = arrayList;
+    }
+
+    public wq7(ArrayList arrayList) {
+        this.a = (byte) 4;
+        this.b = arrayList;
     }
 }

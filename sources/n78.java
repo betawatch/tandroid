@@ -1,98 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class n78 extends FrameLayout {
-    public final ImageView a;
-    public final TextView b;
-    public final TextView c;
+public final class n78 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o78 b;
 
-    public n78(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.fingerprint);
-        addView(imageView, x2f.e(-1, -1, ov7.D1));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(bm.o());
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 26.0f);
-        textView.setGravity(17);
-        addView(textView, x2f.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        textView2.setTypeface(bm.o());
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        textView2.setGravity(17);
-        addView(textView2, x2f.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
+    public /* synthetic */ n78(o78 o78Var, byte b) {
+        this.a = b;
+        this.b = o78Var;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-    }
-
-    public void setImage(int i) {
-        ImageView imageView = this.a;
-        imageView.setVisibility(0);
-        this.b.setVisibility(8);
-        this.c.setVisibility(8);
-        imageView.setImageResource(i);
-    }
-
-    public void setNum(int i) {
-        String str;
-        this.a.setVisibility(8);
-        TextView textView = this.b;
-        textView.setVisibility(0);
-        TextView textView2 = this.c;
-        textView2.setVisibility(0);
-        textView.setText(String.valueOf(i));
-        if (i != 0) {
-            switch (i) {
-                case 2:
-                    str = "ABC";
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o78 o78Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = (AnimatorSet) o78Var.e;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    o78Var.e = null;
                     break;
-                case 3:
-                    str = "DEF";
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet2 = (AnimatorSet) o78Var.e;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    o78Var.e = null;
                     break;
-                case 4:
-                    str = "GHI";
+                }
+                break;
+            default:
+                AnimatorSet animatorSet3 = (AnimatorSet) o78Var.e;
+                if (animatorSet3 != null && animatorSet3.equals(animator)) {
+                    o78Var.e = null;
                     break;
-                case 5:
-                    str = "JKL";
-                    break;
-                case 6:
-                    str = "MNO";
-                    break;
-                case 7:
-                    str = "PQRS";
-                    break;
-                case 8:
-                    str = "TUV";
-                    break;
-                case 9:
-                    str = "WXYZ";
-                    break;
-                default:
-                    str = "";
-                    break;
-            }
-        } else {
-            str = "+";
+                }
+                break;
         }
-        textView2.setText(str);
     }
 }

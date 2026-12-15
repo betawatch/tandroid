@@ -1,53 +1,35 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zd8 implements x42 {
-    public final /* synthetic */ bf8 a;
+public final class zd8 extends g87 {
+    public final /* synthetic */ ef8 W;
 
-    public zd8(bf8 bf8Var) {
-        this.a = bf8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zd8(ef8 ef8Var, Context context, long j, e eVar, s83 s83Var) {
+        super(context, j, 0L, eVar, s83Var);
+        this.W = ef8Var;
     }
 
-    @Override // x42
-    public final void A() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
-            intent.setType("*/*");
-            e eVar = this.a.k0.f;
-            if (eVar.getParentActivity() == null) {
-                return;
-            }
-            eVar.getParentActivity().startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // g87
+    public final void f(Canvas canvas, Rect rect, float f) {
+        ef8 ef8Var = this.W;
+        eq eqVar = ef8Var.q1;
+        eqVar.j(getX(), -getY(), getX() + getMeasuredWidth(), (-getY()) + getMeasuredHeight());
+        RectF rectF = bm.P;
+        rectF.set(rect);
+        rectF.offset(0.0f, 0.0f);
+        canvas.drawRoundRect(rectF, f, f, (Paint) eqVar.a);
+        canvas.drawRoundRect(rectF, f, f, ef8Var.O1);
+        if (rectF.top < getMeasuredHeight() - 1) {
+            canvas.drawRect(0.0f, getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight() - 1, ef8Var.c0.c("paintDivider"));
         }
-    }
-
-    @Override // x42
-    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        k5 accountInstance;
-        bf8 bf8Var = this.a;
-        TL_stories.StoryItem storyItem = bf8Var.p1.a;
-        if (storyItem == null || (storyItem instanceof TL_stories.TL_storyItemSkipped)) {
-            return;
-        }
-        accountInstance = bf8Var.getAccountInstance();
-        nga.U(i, bf8Var.c1, 0L, j2, 0L, accountInstance, null, null, null, null, null, null, null, null, str, null, arrayList, arrayList, null, null, null, null, storyItem, z, false);
-        bf8Var.U(j2 <= 0);
-    }
-
-    @Override // x42
-    public final void T() {
-    }
-
-    @Override // x42
-    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

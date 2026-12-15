@@ -11,7 +11,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class dz implements a31 {
     public final /* synthetic */ byte a;
@@ -71,11 +71,11 @@ public final class dz implements a31 {
                 contactsActivity.e0();
                 break;
             case 9:
-                nm3 nm3Var = (nm3) obj;
-                UndoView undoView = nm3Var.z0[0];
+                om3 om3Var = (om3) obj;
+                UndoView undoView = om3Var.z0[0];
                 if (undoView == null || undoView.getVisibility() != 0) {
-                    nm3Var.w1 = Math.max(0.0f, (f - nm3Var.m4) - nm3Var.p4);
-                    nm3Var.v5();
+                    om3Var.w1 = Math.max(0.0f, (f - om3Var.m4) - om3Var.p4);
+                    om3Var.v5();
                     break;
                 }
                 break;
@@ -84,13 +84,13 @@ public final class dz implements a31 {
 
     @Override // a31
     public final void c(e41 e41Var) {
-        xe8 xe8Var;
+        af8 af8Var;
         switch (this.a) {
             case 15:
-                if (e41Var.a == 2 && (xe8Var = ((he8) this.b).y.r1) != null) {
-                    gmb gmbVar = ((xlb) xe8Var).d;
-                    gmbVar.Y0 = false;
-                    gmbVar.U();
+                if (e41Var.a == 2 && (af8Var = ((ke8) this.b).y.r1) != null) {
+                    nmb nmbVar = ((emb) af8Var).d;
+                    nmbVar.Y0 = false;
+                    nmbVar.U();
                     break;
                 }
                 break;
@@ -112,8 +112,8 @@ public final class dz implements a31 {
     public final int e(int i) {
         int i2;
         int i3;
-        sw5 sw5Var;
-        ul8 ul8Var;
+        uw5 uw5Var;
+        xl8 xl8Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -141,7 +141,7 @@ public final class dz implements a31 {
                 gw1 gw1Var = (gw1) obj;
                 zy zyVar = gw1Var.w;
                 if (i != 1) {
-                    return (i != 1313167187 || gw1Var.d1 == null) ? Math.round(gw1Var.U.getInputBubbleHeight() + bm.M(16.0f) + gw1Var.q7(gbc.c) + zyVar.d()) : Math.round(zyVar.d() + bm.M(59.0f));
+                    return (i != 1313167187 || gw1Var.d1 == null) ? Math.round(gw1Var.U.getInputBubbleHeight() + bm.M(16.0f) + gw1Var.q7(nbc.c) + zyVar.d()) : Math.round(zyVar.d() + bm.M(59.0f));
                 }
                 return 0;
             case 7:
@@ -150,10 +150,10 @@ public final class dz implements a31 {
                 i3 = contactsActivity.j0;
                 break;
             case 8:
-                return (int) ((z73) ((j7a) obj).c).v;
+                return (int) ((z73) ((m7a) obj).c).v;
             case 9:
-                nm3 nm3Var = (nm3) obj;
-                return nm3Var.a3 != 0 ? bm.M(60.0f) + nm3Var.m4 : nm3Var.F2();
+                om3 om3Var = (om3) obj;
+                return om3Var.a3 != 0 ? bm.M(60.0f) + om3Var.m4 : om3Var.F2();
             case 10:
                 o61 o61Var = (o61) obj;
                 if (o61Var.getVisibility() == 0) {
@@ -163,58 +163,58 @@ public final class dz implements a31 {
             case 11:
                 return 0;
             case 12:
-                i3 = ((wp6) obj).P;
+                i3 = ((yp6) obj).P;
                 i2 = bm.M(64.0f);
                 break;
             case 13:
-                sw5Var = ((e) ((us6) obj)).mSystemInsets;
-                i3 = sw5Var.d;
+                uw5Var = ((e) ((ws6) obj)).mSystemInsets;
+                i3 = uw5Var.d;
                 i2 = bm.M(72.0f);
                 break;
             case 14:
-                jt7 jt7Var = (jt7) obj;
-                return bm.M((jt7Var.L0() != 0 ? 60 : 0) + 72) + jt7Var.H;
+                mt7 mt7Var = (mt7) obj;
+                return bm.M((mt7Var.L0() != 0 ? 60 : 0) + 72) + mt7Var.H;
             case 15:
-                if (((he8) obj).y.Y1) {
+                if (((ke8) obj).y.Y1) {
                     return 0;
                 }
                 return bm.M(64.0f);
             case 16:
-                PhotoViewer photoViewer = ((ql8) obj).f0;
+                PhotoViewer photoViewer = ((tl8) obj).f0;
                 if (!photoViewer.Q4) {
                     b6 b6Var = photoViewer.j0;
                     if (b6Var != null && b6Var.getVisibility() == 0) {
                         r6 = (int) ((photoViewer.j0.getAlpha() * photoViewer.j0.getHeight()) + 0.0f);
                     }
-                    dk5 dk5Var = photoViewer.m1;
-                    return (dk5Var == null || !dk5Var.c()) ? r6 : (bm.R1() || photoViewer.f0.getMeasuredHeight() > photoViewer.f0.getMeasuredWidth()) ? (int) ((photoViewer.m1.getAlpha() * photoViewer.m1.getHeight()) + r6) : r6;
+                    fk5 fk5Var = photoViewer.m1;
+                    return (fk5Var == null || !fk5Var.c()) ? r6 : (bm.R1() || photoViewer.f0.getMeasuredHeight() > photoViewer.f0.getMeasuredWidth()) ? (int) ((photoViewer.m1.getAlpha() * photoViewer.m1.getHeight()) + r6) : r6;
                 }
-                ck8 ck8Var = photoViewer.V1;
-                if (ck8Var != null) {
-                    r6 = ck8Var.M.l;
-                    if (ck8Var.getVisibility() == 0 && ((ul8Var = photoViewer.d) == null || !ul8Var.z())) {
-                        r6 = ms9.v(12.0f, photoViewer.V1.getEditTextHeight(), r6);
+                fk8 fk8Var = photoViewer.V1;
+                if (fk8Var != null) {
+                    r6 = fk8Var.M.l;
+                    if (fk8Var.getVisibility() == 0 && ((xl8Var = photoViewer.d) == null || !xl8Var.z())) {
+                        r6 = ps9.v(12.0f, photoViewer.V1.getEditTextHeight(), r6);
                     }
                 }
                 sp0 sp0Var = photoViewer.Q0;
                 if (sp0Var == null || sp0Var.getVisibility() != 0) {
                     return r6;
                 }
-                ck8 ck8Var2 = photoViewer.V1;
-                return (ck8Var2 == null || !ck8Var2.M.c()) ? r6 + photoViewer.Q0.getHeight() : r6;
+                fk8 fk8Var2 = photoViewer.V1;
+                return (fk8Var2 == null || !fk8Var2.M.c()) ? r6 + photoViewer.Q0.getHeight() : r6;
             case 17:
                 return ((PremiumPreviewFragment) obj).p0.d;
             case 18:
                 ProfileActivity profileActivity = (ProfileActivity) obj;
                 int M = profileActivity.y5 == null ? profileActivity.i7 + profileActivity.h7 : ((int) (((bm.M(52.0f) - profileActivity.y5.getTranslationY()) - (((1.0f - profileActivity.z5[1].getAlpha()) * bm.M(72.0f)) * profileActivity.O.d0(9, false))) - (((1.0f - profileActivity.z5[0].getAlpha()) * bm.M(72.0f)) * profileActivity.O.d0(8, true)))) + profileActivity.i7 + profileActivity.h7;
-                sy8 sy8Var = profileActivity.O;
-                float d0 = (sy8Var == null || sy8Var.b0 == null) ? 0.0f : sy8Var.d0(14, false);
+                wy8 wy8Var = profileActivity.O;
+                float d0 = (wy8Var == null || wy8Var.b0 == null) ? 0.0f : wy8Var.d0(14, false);
                 if (d0 <= 0.0f) {
                     return M;
                 }
-                ipa ipaVar = profileActivity.O.b0;
+                lpa lpaVar = profileActivity.O.b0;
                 View view = profileActivity.fragmentView;
-                FrameLayout frameLayout = ipaVar.r;
+                FrameLayout frameLayout = lpaVar.r;
                 if (view != null && frameLayout != null && frameLayout.getVisibility() == 0 && frameLayout.getAlpha() > 0.0f) {
                     view.getLocationInWindow(new int[2]);
                     frameLayout.getLocationInWindow(new int[2]);
@@ -222,29 +222,29 @@ public final class dz implements a31 {
                 }
                 return bm.X1(Math.min(1.0f, d0), M, Math.max(M, r6));
             case 19:
-                return ((uca) obj).r.getPaddingBottom();
+                return ((xca) obj).r.getPaddingBottom();
             case 20:
-                n3b n3bVar = (n3b) obj;
-                return bm.M(10.0f) + ((n3bVar.getHeight() - n3bVar.getPaddingBottom()) - n3bVar.H.getTop());
+                q3b q3bVar = (q3b) obj;
+                return bm.M(10.0f) + ((q3bVar.getHeight() - q3bVar.getPaddingBottom()) - q3bVar.H.getTop());
             case 21:
                 return 0;
             case 22:
-                FrameLayout frameLayout2 = ((meb) obj).r1;
+                FrameLayout frameLayout2 = ((peb) obj).r1;
                 if (frameLayout2 != null) {
                     return frameLayout2.getHeight();
                 }
                 return 0;
             case 23:
-                i3 = ((nlb) obj).d1.getEditTextHeight();
+                i3 = ((ulb) obj).d1.getEditTextHeight();
                 i2 = bm.M(12.0f);
                 break;
             default:
-                s9c s9cVar = (s9c) obj;
-                e09 e09Var = s9cVar.p0;
-                if (e09Var == null || e09Var.getVisibility() != 0) {
+                z9c z9cVar = (z9c) obj;
+                j09 j09Var = z9cVar.p0;
+                if (j09Var == null || j09Var.getVisibility() != 0) {
                     return 0;
                 }
-                return s9cVar.p0.getMeasuredHeight();
+                return z9cVar.p0.getMeasuredHeight();
         }
         return i2 + i3;
     }
@@ -286,7 +286,7 @@ public final class dz implements a31 {
     @Override // a31
     public final void g(e41 e41Var) {
         xm0 c;
-        xe8 xe8Var;
+        af8 af8Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
@@ -311,14 +311,14 @@ public final class dz implements a31 {
                     c.n = M;
                     c.r = M2;
                 } else {
-                    c = g4e.c(ew1Var);
+                    c = q4e.c(ew1Var);
                 }
                 c2.q(c);
                 c2.s(bm.M(e41Var.l ? 24.0f : 16.0f));
                 i31Var.setCustomBackground(c2);
                 break;
             case 9:
-                UndoView[] undoViewArr = ((nm3) obj).z0;
+                UndoView[] undoViewArr = ((om3) obj).z0;
                 UndoView undoView = undoViewArr[0];
                 if (undoView != null && undoView.getVisibility() == 0) {
                     undoViewArr[0].d(2, true);
@@ -327,17 +327,17 @@ public final class dz implements a31 {
                 break;
             case 11:
                 i31 i31Var2 = e41Var.e;
-                y15 y15Var = (y15) obj;
-                rm0 c3 = y15Var.k1.c(i31Var2, null, true);
-                c3.q(g4e.c(y15Var.H0));
+                a25 a25Var = (a25) obj;
+                rm0 c3 = a25Var.k1.c(i31Var2, null, true);
+                c3.q(q4e.c(a25Var.H0));
                 c3.s(bm.M(16.0f));
                 i31Var2.setCustomBackground(c3);
                 break;
             case 15:
-                if (e41Var.a == 2 && (xe8Var = ((he8) obj).y.r1) != null) {
-                    gmb gmbVar = ((xlb) xe8Var).d;
-                    gmbVar.Y0 = true;
-                    gmbVar.U();
+                if (e41Var.a == 2 && (af8Var = ((ke8) obj).y.r1) != null) {
+                    nmb nmbVar = ((emb) af8Var).d;
+                    nmbVar.Y0 = true;
+                    nmbVar.U();
                     break;
                 }
                 break;
@@ -388,21 +388,21 @@ public final class dz implements a31 {
             case 8:
                 return 0;
             case 9:
-                nm3 nm3Var = (nm3) obj;
-                aVar4 = ((e) nm3Var).actionBar;
+                om3 om3Var = (om3) obj;
+                aVar4 = ((e) om3Var).actionBar;
                 if (aVar4 != null) {
-                    aVar5 = ((e) nm3Var).actionBar;
+                    aVar5 = ((e) om3Var).actionBar;
                     i2 = aVar5.getMeasuredHeight();
                 } else {
                     i2 = 0;
                 }
-                bm3 bm3Var = nm3Var.A0;
-                int measuredHeight2 = i2 + ((bm3Var == null || bm3Var.getVisibility() != 0) ? 0 : nm3Var.A0.getMeasuredHeight());
-                qm3 qm3Var = nm3Var.L1;
-                int height = measuredHeight2 + (qm3Var != null ? qm3Var.getHeight() : 0);
-                cl3 cl3Var = nm3Var.F0;
-                if (cl3Var != null && nm3Var.H0) {
-                    i3 = (int) ((1.0f - cl3Var.getCollapsedProgress()) * bm.M(81.0f));
+                cm3 cm3Var = om3Var.A0;
+                int measuredHeight2 = i2 + ((cm3Var == null || cm3Var.getVisibility() != 0) ? 0 : om3Var.A0.getMeasuredHeight());
+                rm3 rm3Var = om3Var.L1;
+                int height = measuredHeight2 + (rm3Var != null ? rm3Var.getHeight() : 0);
+                dl3 dl3Var = om3Var.F0;
+                if (dl3Var != null && om3Var.H0) {
+                    i3 = (int) ((1.0f - dl3Var.getCollapsedProgress()) * bm.M(81.0f));
                 }
                 return bm.M(48.0f) + height + i3;
             case 10:
@@ -416,7 +416,7 @@ public final class dz implements a31 {
             case 15:
                 return bm.M(58.0f);
             case 16:
-                return a.getCurrentActionBarHeight() + bm.m + ((int) (((ql8) obj).f0.W1.getAlpha() * r2.W1.getEditTextHeight()));
+                return a.getCurrentActionBarHeight() + bm.m + ((int) (((tl8) obj).f0.W1.getAlpha() * r2.W1.getEditTextHeight()));
             case 17:
                 return 0;
             case 18:
@@ -427,7 +427,7 @@ public final class dz implements a31 {
             case 20:
                 return 0;
             case 21:
-                return (int) (((e15) obj).b + bm.M(58.0f));
+                return (int) (((g15) obj).b + bm.M(58.0f));
             case 22:
             case 23:
             default:

@@ -1,16 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class cs5 {
-    public final short a;
-    public final boolean b;
-    public final int c;
+import java.util.Arrays;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cs5(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = z;
-        this.c = i2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class cs5 implements im7 {
+    public final byte[] a;
+    public final String b;
+    public final String c;
+
+    public cs5(byte[] bArr, String str, String str2) {
+        this.a = bArr;
+        this.b = str;
+        this.c = str2;
+    }
+
+    @Override // im7
+    public final hs4 a() {
+        return null;
+    }
+
+    @Override // im7
+    public final void b(qz6 qz6Var) {
+        String str = this.b;
+        if (str != null) {
+            qz6Var.a = str;
+        }
+    }
+
+    @Override // im7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || cs5.class != obj.getClass()) {
+            return false;
+        }
+        return Arrays.equals(this.a, ((cs5) obj).a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return ps9.k(j4c.l("ICY: title=\"", this.b, "\", url=\"", this.c, "\", rawMetadata.length=\""), this.a.length, "\"");
     }
 }

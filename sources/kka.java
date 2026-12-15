@@ -1,21 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class kka {
-    public final p40 a;
-    public final r10 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.SortedSet;
 
-    public kka(long j, p40 p40Var, r10 r10Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = p40Var;
-        this.b = r10Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class kka extends jka implements SortedSet {
+    @Override // java.util.SortedSet
+    public final Comparator comparator() {
+        return ((SortedSet) this.a).comparator();
+    }
+
+    @Override // java.util.SortedSet
+    public final Object first() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        js8 js8Var = this.b;
+        js8Var.getClass();
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (js8Var.apply(next)) {
+                return next;
+            }
+        }
+        g95.p();
+        return null;
+    }
+
+    @Override // java.util.SortedSet
+    public final SortedSet headSet(Object obj) {
+        return new kka(((SortedSet) this.a).headSet(obj), this.b);
+    }
+
+    @Override // java.util.SortedSet
+    public final Object last() {
+        SortedSet sortedSet = (SortedSet) this.a;
+        while (true) {
+            Object last = sortedSet.last();
+            if (this.b.apply(last)) {
+                return last;
+            }
+            sortedSet = sortedSet.headSet(last);
+        }
+    }
+
+    @Override // java.util.SortedSet
+    public final SortedSet subSet(Object obj, Object obj2) {
+        return new kka(((SortedSet) this.a).subSet(obj, obj2), this.b);
+    }
+
+    @Override // java.util.SortedSet
+    public final SortedSet tailSet(Object obj) {
+        return new kka(((SortedSet) this.a).tailSet(obj), this.b);
     }
 }

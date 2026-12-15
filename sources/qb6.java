@@ -1,47 +1,68 @@
 // default package
 
-import android.view.KeyEvent;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qb6 implements m8, vd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb6 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qb6 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    public /* synthetic */ qb6(xb6 xb6Var, byte b) {
-        this.a = b;
-        this.b = xb6Var;
+    public qb6(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    @Override // m8
-    public final void n(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            xb6 xb6Var = this.b;
-            if (xb6Var.s.isShowing()) {
-                xb6Var.s.d(true);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i;
+        int i2;
+        byte b = this.b;
+        if (b != 0) {
+            return b == 1;
+        }
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i;
+                this.d = length;
+                return true;
             }
         }
+        i = -1;
+        this.b = (byte) 1;
+        this.e = i;
+        this.d = length;
+        return true;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        byte b = this.a;
-        xb6 xb6Var = this.b;
-        switch (b) {
-            case 1:
-                wb6 wb6Var = xb6Var.r;
-                if (wb6Var != null) {
-                    wb6Var.e();
-                    break;
-                }
-                break;
-            default:
-                wb6 wb6Var2 = xb6Var.r;
-                if (wb6Var2 != null) {
-                    wb6Var2.h();
-                    break;
-                }
-                break;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            g95.p();
+            return null;
         }
+        this.b = (byte) 0;
+        int i = this.d;
+        int i2 = this.c;
+        this.c = this.e + i;
+        return this.a.subSequence(i2, i).toString();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

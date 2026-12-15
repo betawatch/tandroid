@@ -7,22 +7,22 @@ import android.widget.TextView;
 import java.util.HashMap;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class AlertDialog$Builder {
     public final de a;
     public final boolean[] b;
 
-    public AlertDialog$Builder(int i, rxb rxbVar, Context context) {
+    public AlertDialog$Builder(int i, yxb yxbVar, Context context) {
         this.b = new boolean[3];
         if (context == null && (context = bm.X(LaunchActivity.I1)) == null) {
             context = org.telegram.messenger.a.b;
         }
-        this.a = a(i, rxbVar, context);
+        this.a = a(i, yxbVar, context);
     }
 
-    public de a(int i, rxb rxbVar, Context context) {
-        return new de(i, rxbVar, context);
+    public de a(int i, yxb yxbVar, Context context) {
+        return new de(i, yxbVar, context);
     }
 
     public final void b() {
@@ -91,11 +91,11 @@ public class AlertDialog$Builder {
         deVar.a0 = hashMap;
     }
 
-    public final void m(int i, rxb rxbVar) {
+    public final void m(int i, yxb yxbVar) {
         de deVar = this.a;
         deVar.e0 = i;
-        deVar.f0 = rxbVar;
-        deVar.d0 = vxb.u0(i, rxbVar);
+        deVar.f0 = yxbVar;
+        deVar.d0 = cyb.u0(i, yxbVar);
     }
 
     public final void n(View view) {
@@ -115,7 +115,7 @@ public class AlertDialog$Builder {
                 return deVar;
             }
             if (zArr[i] && (textView = (TextView) deVar.d(-(i + 1))) != null) {
-                xyb.X(textView, vxb.k7, deVar.j1);
+                ezb.X(textView, cyb.k7, deVar.j1);
             }
             i++;
         }
@@ -129,8 +129,8 @@ public class AlertDialog$Builder {
         return this;
     }
 
-    public AlertDialog$Builder(Context context, rxb rxbVar) {
-        this(0, rxbVar, context);
+    public AlertDialog$Builder(Context context, yxb yxbVar) {
+        this(0, yxbVar, context);
     }
 
     public AlertDialog$Builder(Context context) {

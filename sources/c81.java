@@ -2,15 +2,15 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class c81 extends vy0 {
     public static final /* synthetic */ int i1 = 0;
     public final /* synthetic */ byte h1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c81(int i, rxb rxbVar, Context context, boolean z) {
-        super(i, rxbVar, context, z);
+    public /* synthetic */ c81(int i, yxb yxbVar, Context context, boolean z) {
+        super(i, yxbVar, context, z);
         this.h1 = (byte) 2;
     }
 
@@ -30,13 +30,13 @@ public final class c81 extends vy0 {
             case 2:
                 super.l0();
                 try {
-                    int u0 = vxb.u0(vxb.b5, this.H0);
+                    int u0 = cyb.u0(cyb.b5, this.H0);
                     if (this.F0 != u0) {
                         H(u0);
                         break;
                     }
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
                 break;

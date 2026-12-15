@@ -1,51 +1,20 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class rmd implements ztd {
-    public transient nkd a;
-    public transient e3 b;
+public final class rmd {
+    public static final rmd a;
+    public static final /* synthetic */ rmd[] b;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        tmd tmdVar = (tmd) this;
-        e3 e3Var2 = new e3(tmdVar, tmdVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+    static {
+        rmd rmdVar = new rmd("DEFAULT", 0);
+        a = rmdVar;
+        b = new rmd[]{rmdVar, new rmd("SIGNED", 1), new rmd("FIXED", 2)};
     }
 
-    public final Set b() {
-        nkd nkdVar = this.a;
-        if (nkdVar != null) {
-            return nkdVar;
-        }
-        tmd tmdVar = (tmd) this;
-        nkd nkdVar2 = new nkd(tmdVar, tmdVar.c);
-        this.a = nkdVar2;
-        return nkdVar2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof ztd) {
-            return a().equals(((rmd) ((ztd) obj)).a());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((wr2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((wr2) ((e3) a()).d).toString();
+    public static rmd[] values() {
+        return (rmd[]) b.clone();
     }
 }

@@ -1,34 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ik9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kk9 b;
+import android.content.Context;
 
-    public /* synthetic */ ik9(kk9 kk9Var, byte b) {
-        this.a = b;
-        this.b = kk9Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ik9 implements kk9 {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ m41 b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ yxb d;
+    public final /* synthetic */ Runnable e;
+
+    public ik9(Runnable runnable, m41 m41Var, Context context, yxb yxbVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = m41Var;
+        this.c = context;
+        this.d = yxbVar;
+        this.e = runnable2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kk9 kk9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = kk9Var.a;
-                lk9 lk9Var = kk9Var.w;
-                if (i != 0) {
-                    lk9Var.onBackPressed();
-                    break;
-                } else {
-                    lk9Var.dismiss();
-                    break;
-                }
-            default:
-                bm.H3(kk9Var.n.d);
-                break;
-        }
+    @Override // kk9
+    public final void d() {
+        bm.g3(new gk9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
+    }
+
+    @Override // kk9
+    public final void g() {
+        bm.g3(new dk9(this.a, this.b, (byte) 2), 200L);
+    }
+
+    @Override // kk9
+    public final void k() {
+        this.e.run();
     }
 }

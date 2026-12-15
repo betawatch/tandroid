@@ -22,7 +22,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class wr1 extends d6 {
     public final /* synthetic */ Context a;
@@ -40,7 +40,7 @@ public final class wr1 extends d6 {
         TLRPC.ChatFull chatFull;
         TLRPC.User X1;
         int i2;
-        rxb rxbVar;
+        yxb yxbVar;
         int i3;
         int i4;
         long j;
@@ -51,13 +51,13 @@ public final class wr1 extends d6 {
         int i8;
         TLRPC.User user2;
         a aVar;
-        lac lacVar;
+        sac sacVar;
         gw1 gw1Var = this.b;
         SparseArray[] sparseArrayArr = gw1Var.q6;
         SparseArray[] sparseArrayArr2 = gw1Var.p6;
         SparseArray[] sparseArrayArr3 = gw1Var.o6;
-        if (i != -2 && i != 75 && i != -1 && (lacVar = gw1Var.n0) != null && lacVar.y > 0.0f) {
-            lacVar.d();
+        if (i != -2 && i != 75 && i != -1 && (sacVar = gw1Var.n0) != null && sacVar.y > 0.0f) {
+            sacVar.d();
         }
         final byte b = 0;
         if (i == -1) {
@@ -117,17 +117,17 @@ public final class wr1 extends d6 {
                 gw1Var.p1.e(false, true);
                 return;
             }
-            s8c s8cVar = gw1Var.getMessagesController().j4;
+            z8c z8cVar = gw1Var.getMessagesController().j4;
             long j3 = -gw1Var.l6;
-            s8cVar.getClass();
+            z8cVar.getClass();
             TLRPC.TL_channels_toggleViewForumAsMessages tL_channels_toggleViewForumAsMessages = new TLRPC.TL_channels_toggleViewForumAsMessages();
-            tL_channels_toggleViewForumAsMessages.channel_id = s8cVar.getMessagesController().h1(j3);
+            tL_channels_toggleViewForumAsMessages.channel_id = z8cVar.getMessagesController().h1(j3);
             tL_channels_toggleViewForumAsMessages.enabled = false;
-            s8cVar.getConnectionsManager().sendRequest(tL_channels_toggleViewForumAsMessages, new rv9(s8cVar, b2));
-            s9c.N0(gw1Var);
+            z8cVar.getConnectionsManager().sendRequest(tL_channels_toggleViewForumAsMessages, new uv9(z8cVar, b2));
+            z9c.N0(gw1Var);
             return;
         }
-        xa7 xa7Var = null;
+        ab7 ab7Var = null;
         if (i == 10) {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
             long j4 = 0;
@@ -142,12 +142,12 @@ public final class wr1 extends d6 {
                     Collections.sort(arrayList, Collections.reverseOrder());
                 }
                 for (int i11 = 0; i11 < arrayList.size(); i11++) {
-                    xa7 xa7Var2 = (xa7) sparseArrayArr2[i9].get(((Integer) arrayList.get(i11)).intValue());
+                    ab7 ab7Var2 = (ab7) sparseArrayArr2[i9].get(((Integer) arrayList.get(i11)).intValue());
                     if (spannableStringBuilder.length() != 0) {
                         spannableStringBuilder.append((CharSequence) "\n\n");
                     }
-                    spannableStringBuilder.append((CharSequence) gw1.X6(j4, xa7Var2, arrayList.size() != 1 && ((user2 = gw1Var.f) == null || !user2.self)));
-                    j4 = xa7Var2.a1();
+                    spannableStringBuilder.append((CharSequence) gw1.X6(j4, ab7Var2, arrayList.size() != 1 && ((user2 = gw1Var.f) == null || !user2.self)));
+                    j4 = ab7Var2.a1();
                 }
             }
             if (spannableStringBuilder.length() != 0) {
@@ -190,14 +190,14 @@ public final class wr1 extends d6 {
                     j2 = gw1Var.l6;
                     long j6 = j5;
                     i7 = ((e) gw1Var).currentAccount;
-                    a7b.v(i7, false).h0(j6, j2, false, false);
+                    d7b.v(i7, false).h0(j6, j2, false, false);
                     return;
                 }
             }
             j2 = 0;
             long j62 = j5;
             i7 = ((e) gw1Var).currentAccount;
-            a7b.v(i7, false).h0(j62, j2, false, false);
+            d7b.v(i7, false).h0(j62, j2, false, false);
             return;
         }
         if (i == 71) {
@@ -209,14 +209,14 @@ public final class wr1 extends d6 {
                     j = gw1Var.l6;
                     long j8 = j7;
                     i5 = ((e) gw1Var).currentAccount;
-                    a7b.v(i5, false).z(j8, j, new no1(this, j8, j, (byte) 1));
+                    d7b.v(i5, false).z(j8, j, new no1(this, j8, j, (byte) 1));
                     return;
                 }
             }
             j = 0;
             long j82 = j7;
             i5 = ((e) gw1Var).currentAccount;
-            a7b.v(i5, false).z(j82, j, new no1(this, j82, j, (byte) 1));
+            d7b.v(i5, false).z(j82, j, new no1(this, j82, j, (byte) 1));
             return;
         }
         if (i == 28) {
@@ -233,7 +233,7 @@ public final class wr1 extends d6 {
             ArrayList arrayList2 = new ArrayList();
             for (int i12 = 1; i12 >= 0; i12--) {
                 for (int i13 = 0; i13 < sparseArrayArr3[i12].size(); i13++) {
-                    arrayList2.add((xa7) sparseArrayArr3[i12].valueAt(i13));
+                    arrayList2.add((ab7) sparseArrayArr3[i12].valueAt(i13));
                 }
                 sparseArrayArr3[i12].clear();
                 sparseArrayArr2[i12].clear();
@@ -264,7 +264,7 @@ public final class wr1 extends d6 {
                 }
                 TLRPC.ChatFull chatFull2 = gw1Var.s8;
                 boolean z2 = chatFull2 != null && chatFull2.can_delete_channel;
-                if (i != 26 && (i != 15 || gw1Var.h != null || (((user = gw1Var.f) == null || klc.D(user) || klc.z(gw1Var.f)) && ((chatFull = gw1Var.s8) == null || !chatFull.can_delete_channel)))) {
+                if (i != 26 && (i != 15 || gw1Var.h != null || (((user = gw1Var.f) == null || rlc.D(user) || rlc.z(gw1Var.f)) && ((chatFull = gw1Var.s8) == null || !chatFull.can_delete_channel)))) {
                     dk.r(gw1Var, i == 15, gw1Var.e, gw1Var.f, gw1Var.h == null ? (byte) 0 : (byte) 1, true, false, z2, new qh(this, i, z2));
                     return;
                 } else {
@@ -296,19 +296,19 @@ public final class wr1 extends d6 {
         }
         if (i == 24) {
             try {
-                my6 mediaDataController = gw1Var.getMediaDataController();
+                py6 mediaDataController = gw1Var.getMediaDataController();
                 long j9 = gw1Var.f.id;
-                Pattern pattern = my6.U1;
+                Pattern pattern = py6.U1;
                 mediaDataController.z0(j9, 0, null);
                 return;
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
                 return;
             }
         }
         if (i == 29) {
             if (!bf2.N(gw1Var.e)) {
-                gw1Var.getNotificationCenter().k(ov7.q3, Long.valueOf(gw1Var.l6));
+                gw1Var.getNotificationCenter().k(rv7.q3, Long.valueOf(gw1Var.l6));
                 return;
             }
             up0 up0Var = new up0(gw1Var.l6);
@@ -321,12 +321,12 @@ public final class wr1 extends d6 {
             return;
         }
         if (i == 21) {
-            int i14 = lk9.r1;
+            int i14 = ok9.r1;
             int currentAccount = gw1Var.getCurrentAccount();
             Activity parentActivity = gw1Var.getParentActivity();
             long a = gw1Var.a();
             if (parentActivity != null) {
-                lk9.y0(currentAccount, parentActivity, a, false, false, new ArrayList(), null, null, new byte[0], null, null);
+                ok9.y0(currentAccount, parentActivity, a, false, false, new ArrayList(), null, null, new byte[0], null, null);
                 return;
             }
             return;
@@ -334,8 +334,8 @@ public final class wr1 extends d6 {
         if (i == 22) {
             for (int i15 = 0; i15 < 2; i15++) {
                 for (int i16 = 0; i16 < sparseArrayArr[i15].size(); i16++) {
-                    xa7 xa7Var3 = (xa7) sparseArrayArr[i15].valueAt(i16);
-                    gw1Var.getMediaDataController().d(2, xa7Var3, xa7Var3.F0(), (int) (System.currentTimeMillis() / 1000), !gw1Var.r6);
+                    ab7 ab7Var3 = (ab7) sparseArrayArr[i15].valueAt(i16);
+                    gw1Var.getMediaDataController().d(2, ab7Var3, ab7Var3.F0(), (int) (System.currentTimeMillis() / 1000), !gw1Var.r6);
                 }
             }
             gw1Var.K5(false);
@@ -343,22 +343,22 @@ public final class wr1 extends d6 {
         }
         if (i == 23) {
             for (int i17 = 1; i17 >= 0; i17--) {
-                if (xa7Var == null && sparseArrayArr3[i17].size() == 1) {
+                if (ab7Var == null && sparseArrayArr3[i17].size() == 1) {
                     ArrayList arrayList3 = new ArrayList();
                     for (int i18 = 0; i18 < sparseArrayArr3[i17].size(); i18++) {
                         arrayList3.add(Integer.valueOf(sparseArrayArr3[i17].keyAt(i18)));
                     }
-                    xa7Var = (xa7) gw1Var.G6[i17].get(((Integer) arrayList3.get(0)).intValue());
+                    ab7Var = (ab7) gw1Var.G6[i17].get(((Integer) arrayList3.get(0)).intValue());
                 }
                 sparseArrayArr3[i17].clear();
                 sparseArrayArr2[i17].clear();
                 sparseArrayArr[i17].clear();
             }
-            if (xa7Var == null || !xa7Var.E4()) {
-                gw1Var.Bc(xa7Var, false);
+            if (ab7Var == null || !ab7Var.E4()) {
+                gw1Var.Bc(ab7Var, false);
             } else {
-                gw1Var.v5 = xa7Var;
-                gw1Var.Qa(ov7.t1);
+                gw1Var.v5 = ab7Var;
+                gw1Var.Qa(rv7.t1);
             }
             gw1Var.y7();
             gw1Var.hd(0, true);
@@ -367,15 +367,15 @@ public final class wr1 extends d6 {
         }
         if (i == 64) {
             i3 = ((e) gw1Var).currentAccount;
-            z99 c = aa9.f(i3).c(gw1Var.c7());
+            ca9 c = da9.f(i3).c(gw1Var.c7());
             Activity parentActivity2 = gw1Var.getParentActivity();
             i4 = ((e) gw1Var).currentAccount;
-            w99.i0(parentActivity2, i4, gw1Var.f4, c, gw1Var.getResourceProvider(), new y0(this, c, b3));
+            z99.i0(parentActivity2, i4, gw1Var.f4, c, gw1Var.getResourceProvider(), new y0(this, c, b3));
             return;
         }
         if (i == 14) {
             c8 c8Var = new c8(0, gw1Var.getResourceProvider(), this.a, true, true);
-            c8Var.k(fi6.M0(2131753938, null), R.drawable.input_attach, null);
+            c8Var.k(hi6.M0(2131753938, null), R.drawable.input_attach, null);
             c8Var.setOnClickListener(new x81(this, (byte) 9));
             t7 t7Var = gw1Var.j0;
             r6 r6Var = gw1Var.g0;
@@ -384,11 +384,11 @@ public final class wr1 extends d6 {
             return;
         }
         if (i == 30) {
-            gw1Var.getSendMessagesHelper().q0(lga.b("/help", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+            gw1Var.getSendMessagesHelper().q0(oga.b("/help", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
             return;
         }
         if (i == 31) {
-            gw1Var.getSendMessagesHelper().q0(lga.b("/settings", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+            gw1Var.getSendMessagesHelper().q0(oga.b("/settings", gw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
             return;
         }
         if (i == 40) {
@@ -410,7 +410,7 @@ public final class wr1 extends d6 {
             TLRPC.User user3 = gw1Var.f;
             boolean z4 = i == 33;
             TLRPC.UserFull userFull = gw1Var.t8;
-            zuc.m(user3, z4, userFull != null && userFull.video_calls_available, gw1Var.getParentActivity(), gw1Var.getMessagesController().Y1(gw1Var.f.id), gw1Var.getAccountInstance());
+            hvc.m(user3, z4, userFull != null && userFull.video_calls_available, gw1Var.getParentActivity(), gw1Var.getMessagesController().Y1(gw1Var.f.id), gw1Var.getAccountInstance());
             return;
         }
         if (i == 27) {
@@ -419,12 +419,12 @@ public final class wr1 extends d6 {
         }
         if (i == 60) {
             if (gw1Var.r4 != null) {
-                s8c s8cVar2 = gw1Var.getMessagesController().j4;
+                z8c z8cVar2 = gw1Var.getMessagesController().j4;
                 long j10 = gw1Var.e.id;
                 TLRPC.TL_forumTopic tL_forumTopic = gw1Var.r4;
                 int i19 = tL_forumTopic.id;
                 tL_forumTopic.closed = true;
-                s8cVar2.z(i19, j10, true);
+                z8cVar2.z(i19, j10, true);
                 gw1Var.Bd();
                 gw1Var.Oc(false);
                 gw1Var.Ad(true);
@@ -433,7 +433,7 @@ public final class wr1 extends d6 {
             return;
         }
         if (i == 61) {
-            s9c.N0(gw1Var);
+            z9c.N0(gw1Var);
             return;
         }
         if (i == 65) {
@@ -480,22 +480,22 @@ public final class wr1 extends d6 {
             Activity parentActivity3 = gw1Var.getParentActivity();
             i2 = ((e) gw1Var).currentAccount;
             TL_account.TL_businessChatLink tL_businessChatLink = gw1Var.e4;
-            rxbVar = ((e) gw1Var).resourceProvider;
-            w51.h0(parentActivity3, i2, tL_businessChatLink, rxbVar);
+            yxbVar = ((e) gw1Var).resourceProvider;
+            w51.h0(parentActivity3, i2, tL_businessChatLink, yxbVar);
             return;
         }
         if (i == 68) {
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.getResourceProvider(), gw1Var.getParentActivity());
-            String M0 = fi6.M0(2131752682, null);
+            String M0 = hi6.M0(2131752682, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = fi6.M0(2131752683, null);
-            alertDialog$Builder.j(fi6.M0(2131745963, null), new ff1(this, (byte) 7));
-            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            deVar.U = hi6.M0(2131752683, null);
+            alertDialog$Builder.j(hi6.M0(2131745963, null), new ff1(this, (byte) 7));
+            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
             gw1Var.showDialog(deVar);
             TextView textView2 = (TextView) deVar.d(-1);
             if (textView2 != null) {
-                xyb.X(textView2, vxb.k7, gw1Var.getResourceProvider());
+                ezb.X(textView2, cyb.k7, gw1Var.getResourceProvider());
                 return;
             }
             return;
@@ -506,13 +506,13 @@ public final class wr1 extends d6 {
             }
             bm.w1(gw1Var.m1);
             gw1Var.n0.requestLayout();
-            lac lacVar2 = gw1Var.n0;
-            lacVar2.n();
-            lacVar2.a(1.0f, 0.0f);
+            sac sacVar2 = gw1Var.n0;
+            sacVar2.n();
+            sacVar2.a(1.0f, 0.0f);
             return;
         }
         if (i == 73) {
-            y7c g0 = y7c.g0(-gw1Var.l6, 0L);
+            f8c g0 = f8c.g0(-gw1Var.l6, 0L);
             g0.E = gw1Var;
             gw1Var.presentFragment(g0);
         } else if (i == 888) {

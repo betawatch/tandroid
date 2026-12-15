@@ -1,866 +1,1205 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
-import android.os.Bundle;
+import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.util.Base64;
 import android.view.View;
-import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
+import j$.util.Collection;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
-import java.util.regex.Pattern;
-import org.telegram.messenger.MediaController;
+import java.util.Locale;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class eb5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class eb5 {
+    public final int a;
+    public final c b;
+    public final HashSet c = new HashSet();
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final ConnectionsManager f;
+    public ab5 g;
+    public boolean h;
 
-    public /* synthetic */ eb5(qb5 qb5Var, o61 o61Var, int[] iArr, o61 o61Var2) {
-        this.a = (byte) 0;
-        this.b = qb5Var;
-        this.c = o61Var;
-        this.e = iArr;
-        this.d = o61Var2;
-    }
-
-    private final void a() {
-        MediaController mediaController = (MediaController) this.b;
-        String str = (String) this.c;
-        byte[] bArr = (byte[]) this.d;
-        xa7 xa7Var = (xa7) this.e;
-        ConcurrentHashMap concurrentHashMap = MediaController.J1;
-        xa7 xa7Var2 = (xa7) mediaController.d0.remove(str);
-        if (xa7Var2 != null) {
-            int i = xa7Var2.K1;
-            if (bArr == null || xa7Var2.F0() == null) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                if (i2 >= xa7Var2.F0().attributes.size()) {
-                    break;
-                }
-                TLRPC.DocumentAttribute documentAttribute = xa7Var2.F0().attributes.get(i2);
-                if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
-                    documentAttribute.waveform = bArr;
-                    documentAttribute.flags |= 4;
-                    break;
-                }
-                i2++;
-            }
-            TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-            tL_messages_messages.messages.add(xa7Var2.k);
-            wl7.a0(i).k1(-1, 0, xa7Var.r1 ? 1 : 0, xa7.B0(xa7Var2.k), 0L, tL_messages_messages, false);
-            ov7.f(i).k(ov7.o0, Long.valueOf(xa7.B0(xa7Var2.k)), go4.t(xa7Var2));
+    public eb5(c cVar) {
+        this.e = -1;
+        int i = cVar.a;
+        this.a = i;
+        this.b = cVar;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        this.f = connectionsManager;
+        if (this.e >= 0) {
+            return;
         }
+        this.e = connectionsManager.sendRequestTyped(new TL_wallet.tonConnectGetSessions(), new tc((byte) 0), new gy4((Object) this, (byte) 8));
     }
 
-    private final void b() {
-        my6 my6Var = (my6) this.b;
-        TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-        TLObject tLObject = (TLObject) this.d;
-        SharedPreferences sharedPreferences = (SharedPreferences) this.e;
-        ArrayList arrayList = my6Var.H1;
-        if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_reactions)) {
-            TLRPC.TL_messages_reactions tL_messages_reactions = (TLRPC.TL_messages_reactions) tLObject;
-            arrayList.clear();
-            arrayList.addAll(tL_messages_reactions.reactions);
-            my6.W1(sharedPreferences, tL_messages_reactions.hash, tL_messages_reactions.reactions);
-            my6Var.getNotificationCenter().k(ov7.k3, 0L);
+    public static String C(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return hi6.M0(2131742443, null);
         }
-        my6Var.K1 = false;
-    }
-
-    private final void c() {
-        ((my6) this.b).d1(5, true, false, false, new rd((boolean[]) this.c, (ArrayList[]) this.d, (gx6) this.e, (byte) 27));
-    }
-
-    private final void d() {
-        my6 my6Var = (my6) this.b;
-        String[] strArr = (String[]) this.c;
-        jy6 jy6Var = (jy6) this.d;
-        ArrayList arrayList = (ArrayList) this.e;
-        for (String str : strArr) {
-            if (my6Var.C1.get(str) != null) {
-                return;
-            }
+        if (str.length() <= 10) {
+            return str;
         }
-        jy6Var.i(null, arrayList);
+        return str.substring(0, 4) + "…" + str.substring(str.length() - 4);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:306:0x088c, code lost:
-    
-        if (klc.z(r11) != false) goto L259;
-     */
-    @Override // java.lang.Runnable
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00e9  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0135  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0171  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x01d5  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x01f5  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00fc  */
+    /* JADX WARN: Type inference failed for: r2v28, types: [ga5, nv7] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
+    public static xr7 D(Context context, final int i, final za5 za5Var, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, final yxb yxbVar, final sa5 sa5Var, final Runnable runnable) {
+        TLRPC.WebDocument webDocument;
         boolean z;
-        boolean z2;
-        int b;
-        ro6 ro6Var;
-        ArrayList arrayList;
-        boolean z3;
-        ro6 ro6Var2;
-        String a0;
-        int i;
+        TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr;
+        String K0;
+        String M0;
+        u1d u1dVar;
+        boolean isAttachedToWindow;
         int i2;
-        int i3;
-        byte b2 = 9;
-        byte b3 = 16;
-        byte b4 = 10;
-        byte b5 = 2;
-        boolean z4 = true;
-        z4 = true;
-        boolean z5 = false;
-        boolean z6 = false;
-        boolean z7 = false;
-        boolean z8 = false;
-        switch (this.a) {
-            case 0:
-                qb5 qb5Var = (qb5) this.b;
-                o61 o61Var = (o61) this.c;
-                int[] iArr = (int[]) this.e;
-                o61 o61Var2 = (o61) this.d;
-                boolean a = qb5Var.a();
-                o61Var.setText(fi6.M0(iArr[0] == 2 ? 2131742461 : 2131742721, null));
-                if (!a && !qb5Var.d) {
-                    int i4 = iArr[0];
-                    z = true;
-                    if (i4 == 1 || i4 == 2) {
-                        z2 = true;
-                        o61Var.setEnabled(z2);
-                        if (!a || qb5Var.d) {
-                            z = false;
-                        }
-                        o61Var2.setEnabled(z);
-                        break;
-                    }
-                } else {
-                    z = true;
-                }
-                z2 = false;
-                o61Var.setEnabled(z2);
-                if (!a) {
-                }
-                z = false;
-                o61Var2.setEnabled(z);
-                break;
-            case 1:
-                sf5 sf5Var = (sf5) this.b;
-                TLRPC.Chat chat = (TLRPC.Chat) this.c;
-                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) this.d;
-                TL_update.TL_updateGroupCall tL_updateGroupCall = (TL_update.TL_updateGroupCall) this.e;
-                k5 k5Var = sf5Var.j1;
-                ze2 ze2Var = new ze2();
-                sf5Var.P2 = ze2Var;
-                ze2Var.b = new TLRPC.TL_groupCall();
-                ze2 ze2Var2 = sf5Var.P2;
-                TLRPC.GroupCall groupCall = ze2Var2.b;
-                groupCall.participants_count = 0;
-                groupCall.version = 1;
-                groupCall.can_start_video = true;
-                groupCall.can_change_join_muted = true;
-                ze2Var2.c = chat == null ? 0L : chat.id;
-                groupCall.schedule_date = sf5Var.Y3;
-                groupCall.flags |= 128;
-                ze2Var2.C = k5Var;
-                ze2Var2.y(inputPeer);
-                ze2 ze2Var3 = sf5Var.P2;
-                TLRPC.GroupCall groupCall2 = ze2Var3.b;
-                TLRPC.GroupCall groupCall3 = tL_updateGroupCall.call;
-                groupCall2.access_hash = groupCall3.access_hash;
-                groupCall2.id = groupCall3.id;
-                ze2Var3.f();
-                yf5 yf5Var = sf5Var.d4;
-                ze2 ze2Var4 = sf5Var.P2;
-                yf5Var.c = ze2Var4;
-                sf5Var.P3.setGroupCall(ze2Var4);
-                ai5 ai5Var = sf5Var.c4;
-                ze2 ze2Var5 = sf5Var.P2;
-                ai5Var.c = ze2Var5;
-                sf5Var.R1.I0(k5Var.a, ze2Var5.h(false));
-                ij7 s1 = ij7.s1(k5Var.a);
-                ze2 ze2Var6 = sf5Var.P2;
-                s1.i4(ze2Var6.c, ze2Var6);
-                break;
-            case 2:
-                sf5 sf5Var2 = (sf5) this.b;
-                HashSet hashSet = (HashSet) this.c;
-                ze2 ze2Var7 = (ze2) this.d;
-                String str = (String) this.e;
-                sf5Var2.getClass();
-                TL_account.getRequirementsToContact getrequirementstocontact = new TL_account.getRequirementsToContact();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    Long l = (Long) it.next();
-                    long longValue = l.longValue();
-                    if (ze2Var7 != null) {
-                        ze2Var7.u(longValue);
-                    }
-                    arrayList2.add(ij7.s1(sf5Var2.a).X1(l));
-                    ArrayList<TLRPC.InputUser> arrayList5 = getrequirementstocontact.id;
-                    ij7 s12 = ij7.s1(sf5Var2.a);
-                    arrayList5.add(s12.q1(s12.X1(l)));
-                }
-                j25 j25Var = new j25((Object) sf5Var2, (Object) arrayList2, (Object) arrayList3, (Object) arrayList4, (Object) str, (byte) 6);
-                if (wkc.h(sf5Var2.a).p()) {
-                    j25Var.run();
-                    break;
-                } else {
-                    ConnectionsManager.getInstance(sf5Var2.a).sendRequest(getrequirementstocontact, new uc5(arrayList2, arrayList3, j25Var, (byte) 0));
-                    break;
-                }
-            case 3:
-                TLObject tLObject = (TLObject) this.b;
-                ArrayList arrayList6 = (ArrayList) this.c;
-                ArrayList arrayList7 = (ArrayList) this.d;
-                j25 j25Var2 = (j25) this.e;
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    for (int i5 = 0; i5 < Math.min(arrayList6.size(), vector.objects.size()); i5++) {
-                        if (vector.objects.get(i5) instanceof TL_account.requirementToContactPremium) {
-                            arrayList7.add(Long.valueOf(((TLRPC.User) arrayList6.get(i5)).id));
-                        }
-                    }
-                }
-                j25Var2.run();
-                break;
-            case 4:
-                df5 df5Var = (df5) this.b;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
-                TLObject tLObject2 = (TLObject) this.d;
-                String str2 = (String) this.e;
-                sf5 sf5Var3 = df5Var.f;
-                k5 k5Var2 = sf5Var3.j1;
-                qd5 qd5Var = sf5Var3.h1;
-                qt5 qt5Var = df5Var.d;
-                if (qt5Var != null) {
-                    qd5Var.L0 = qt5Var;
-                    qd5Var.r1 = null;
-                    qd5Var.s1 = null;
-                    df5Var.d = null;
-                }
-                if (tL_error == null) {
-                    ij7 s13 = ij7.s1(k5Var2.a);
-                    int i6 = k5Var2.a;
-                    int i7 = k5Var2.a;
-                    TLRPC.User X1 = s13.X1(Long.valueOf(wkc.h(i6).e()));
-                    if (X1 == null) {
-                        X1 = wkc.h(i7).f();
-                        if (X1 != null) {
-                            ij7.s1(i7).j4(X1, false, false);
-                        }
+        TextView textView;
+        c cVar;
+        final c D = c.D(i);
+        boolean z2 = tL_urlAuthResultRequest != null;
+        final TL_wallet.tonConnectSession tonconnectsession = z2 ? null : za5Var.e;
+        TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr2 = {null};
+        LinearLayout i3 = ps9.i(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        final ImageView k = io4.k(context, R.drawable.ic_ab_close);
+        k.setScaleType(ImageView.ScaleType.CENTER);
+        int i4 = cyb.c6;
+        wv9 c0 = cyb.c0(cyb.u0(i4, yxbVar), 1, -1);
+        azb M = ezb.M(i4);
+        k.setBackground(c0);
+        ezb.j(k, c0, null, M, yxbVar);
+        int i5 = cyb.A6;
+        ezb.s(k, i5, yxbVar, PorterDuff.Mode.SRC_IN);
+        r9f.a(k);
+        frameLayout.addView(k, h3f.d(48, 48.0f, 51, 4.0f, 0.0f, 0.0f, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setRoundRadius(bm.M(38.0f));
+        if (z2) {
+            ad0 ad0Var = new ad0((yxb) null);
+            ad0Var.q(tL_urlAuthResultRequest.bot);
+            mf0Var.g(tL_urlAuthResultRequest.bot, ad0Var);
+        } else {
+            TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+            if (tonconnectmanifest != null && (webDocument = tonconnectmanifest.icon) != null) {
+                z = z2;
+                inputtonconnectoauthsessionArr = inputtonconnectoauthsessionArr2;
+                mf0Var.q(st5.p(k8d.c(webDocument)), "76_76", null, tonconnectsession.manifest);
+                frameLayout.addView(mf0Var, h3f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+                i3.addView(frameLayout, h3f.o(-1, -2));
+                TextView textView2 = new TextView(context);
+                textView2.setTypeface(bm.o());
+                textView2.setTextSize(1, 20.0f);
+                textView2.setGravity(17);
+                if (z) {
+                    TL_wallet.tonConnectManifest tonconnectmanifest2 = tonconnectsession.manifest;
+                    if (tonconnectmanifest2 != null) {
+                        textView2.setText(hi6.V(null, null, 2131742713, tonconnectmanifest2.name));
                     } else {
-                        wkc.h(i7).v(X1);
+                        textView2.setText(hi6.M0(2131742712, null));
                     }
-                    TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject2;
-                    ArrayList<TLRPC.PhotoSize> arrayList8 = tL_photos_photo.photo.sizes;
-                    TLRPC.PhotoSize x = uf4.x(arrayList8, ov7.f2, false, null, false);
-                    TLRPC.PhotoSize x2 = uf4.x(arrayList8, 800, false, null, false);
-                    TLRPC.VideoSize videoSize = tL_photos_photo.photo.video_sizes.isEmpty() ? null : tL_photos_photo.photo.video_sizes.get(0);
-                    TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
-                    X1.photo = tL_userProfilePhoto;
-                    TLRPC.VideoSize videoSize2 = videoSize;
-                    tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
-                    if (x != null) {
-                        tL_userProfilePhoto.photo_small = x.location;
-                    }
-                    if (x2 != null) {
-                        tL_userProfilePhoto.photo_big = x2.location;
-                    }
-                    if (x != null && df5Var.c != null) {
-                        uf4.H(sf5Var3.a);
-                        File L = uf4.L(x, null, true, true);
-                        uf4.H(sf5Var3.a);
-                        uf4.L(df5Var.c, null, true, true).renameTo(L);
-                        StringBuilder sb = new StringBuilder();
-                        sb.append(df5Var.c.volume_id);
-                        sb.append("_");
-                        String k = ms9.k(sb, df5Var.c.local_id, "@50_50");
-                        StringBuilder sb2 = new StringBuilder();
-                        sb2.append(x.location.volume_id);
-                        sb2.append("_");
-                        z4 = true;
-                        pt5.z().P(k, ms9.k(sb2, x.location.local_id, "@50_50"), qt5.l(sf5Var3.a, 1, X1));
-                    }
-                    if (x2 != null && df5Var.b != null) {
-                        uf4.H(sf5Var3.a);
-                        File L2 = uf4.L(x2, null, z4, z4);
-                        uf4.H(sf5Var3.a);
-                        uf4.L(df5Var.b, null, z4, z4).renameTo(L2);
-                    }
-                    if (videoSize2 != null && str2 != null) {
-                        uf4.H(sf5Var3.a);
-                        new File(str2).renameTo(uf4.L(videoSize2, "mp4", z4, z4));
-                    }
-                    ij7.s1(i7).U0(X1.id).f();
-                    ArrayList arrayList9 = new ArrayList();
-                    arrayList9.add(X1);
-                    wl7.a0(i7).p1(arrayList9, null, false, true);
-                    TLRPC.User X12 = ij7.s1(i7).X1(Long.valueOf(df5Var.e));
-                    qt5 l2 = qt5.l(i7, 0, X12);
-                    qt5 l3 = qt5.l(i7, 1, X12);
-                    if (qt5.e(df5Var.b) == null) {
-                        l3 = qt5.e(df5Var.c);
-                    }
-                    qd5Var.setCreateThumbFromParent(false);
-                    qd5Var.H(null, l2, l3, true);
-                    df5Var.c = null;
-                    df5Var.b = null;
-                    bm.Y3(sf5Var3.F1);
-                    df5Var.a(1.0f);
+                } else {
+                    textView2.setText(hi6.V(null, null, 2131742713, rlc.r(tL_urlAuthResultRequest.bot)));
                 }
-                ov7 f = ov7.f(k5Var2.a);
-                int i8 = ij7.w5;
-                f.k(2, Integer.valueOf(ij7.w5));
-                ov7.f(k5Var2.a).k(49, new Object[0]);
-                wkc.h(k5Var2.a).u(true);
-                break;
-            case 5:
-                ((ej5) this.b).e0((ArrayList) this.c, (ArrayList) this.d, (CountDownLatch) this.e);
-                break;
-            case 6:
-                tj5 tj5Var = (tj5) this.b;
-                ArrayList arrayList10 = (ArrayList) this.c;
-                ArrayList arrayList11 = (ArrayList) this.d;
-                String str3 = (String) this.e;
-                tj5Var.d = arrayList10;
-                tj5Var.e = arrayList11;
-                tj5Var.f();
-                uj5 uj5Var = tj5Var.r;
-                uj5Var.b.d.setVisibility(8);
-                uj5Var.b.e.setText(fi6.a0(null, null, 2131752076, str3));
-                uj5Var.b.e(false, true);
-                break;
-            case 7:
-                zj5 zj5Var = (zj5) this.b;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
-                TLObject tLObject3 = (TLObject) this.d;
-                TLRPC.TL_channels_getParticipants tL_channels_getParticipants = (TLRPC.TL_channels_getParticipants) this.e;
-                tcb tcbVar = zj5Var.p1;
-                ro6 ro6Var3 = zj5Var.Q1;
-                ro6 ro6Var4 = zj5Var.R1;
-                ArrayList arrayList12 = zj5Var.N1;
-                if (tL_error2 == null) {
-                    TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject3;
-                    ij7.s1(zj5Var.a).k4(tL_channels_channelParticipants.users, false);
-                    ij7.s1(zj5Var.a).d4(tL_channels_channelParticipants.chats, false);
-                    long e = wkc.h(zj5Var.a).e();
-                    int i9 = 0;
-                    while (true) {
-                        if (i9 < tL_channels_channelParticipants.participants.size()) {
-                            if (xa7.C1(tL_channels_channelParticipants.participants.get(i9).peer) == e) {
-                                tL_channels_channelParticipants.participants.remove(i9);
-                            } else {
-                                i9++;
+                ezb.X(textView2, i5, yxbVar);
+                i3.addView(textView2, h3f.t(-2, -2, 49, 36, 16, 36, 0));
+                K0 = !z ? tL_urlAuthResultRequest.domain : bm.K0(za5Var.b, false);
+                if (!TextUtils.isEmpty(K0)) {
+                    i3.addView(g(context, K0, yxbVar), h3f.t(-2, -2, 49, 36, 6, 36, 0));
+                }
+                TextView textView3 = new TextView(context);
+                textView3.setTextSize(1, 14.0f);
+                textView3.setGravity(17);
+                if (!z) {
+                    D.g.getClass();
+                    if (!w(za5Var)) {
+                        M0 = hi6.M0(2131742716, null);
+                        textView3.setText(M0);
+                        ezb.X(textView3, i5, yxbVar);
+                        i3.addView(textView3, h3f.t(-2, -2, 49, 36, 16, 36, 28));
+                        FrameLayout frameLayout2 = new FrameLayout(context);
+                        i3.addView(frameLayout2, h3f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
+                        u1dVar = new u1d(context, R.drawable.wallet_card_qr, 46);
+                        u1dVar.l(D);
+                        isAttachedToWindow = u1dVar.isAttachedToWindow();
+                        i2 = rv7.e4;
+                        if (isAttachedToWindow || (cVar = u1dVar.a0) == null) {
+                            textView = textView3;
+                        } else {
+                            textView = textView3;
+                            int i6 = u1dVar.W;
+                            if (i6 != i || cVar != D) {
+                                rv7.f(i6).n(u1dVar, i2);
                             }
                         }
-                    }
-                    zj5Var.K1--;
-                    if (tL_channels_getParticipants.filter instanceof TLRPC.TL_channelParticipantsContacts) {
-                        arrayList = zj5Var.O1;
-                        ro6Var = ro6Var4;
-                    } else {
-                        ro6Var = ro6Var3;
-                        arrayList = arrayList12;
-                    }
-                    arrayList.clear();
-                    arrayList.addAll(tL_channels_channelParticipants.participants);
-                    int size = tL_channels_channelParticipants.participants.size();
-                    for (int i10 = 0; i10 < size; i10++) {
-                        TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i10);
-                        ro6Var.k(xa7.C1(channelParticipant.peer), channelParticipant);
-                    }
-                    int size2 = arrayList12.size();
-                    int i11 = 0;
-                    while (i11 < size2) {
-                        long C1 = xa7.C1(((TLRPC.ChannelParticipant) arrayList12.get(i11)).peer);
-                        boolean z9 = ro6Var4.f(C1) != null || ((ro6Var2 = zj5Var.U1) != null && ro6Var2.h(C1) >= 0);
-                        TLRPC.User X13 = ij7.s1(zj5Var.a).X1(Long.valueOf(C1));
-                        if (X13 == null || !X13.bot) {
-                            z3 = z9;
-                            break;
+                        u1dVar.W = i;
+                        u1dVar.a0 = D;
+                        if (u1dVar.isAttachedToWindow() && u1dVar.a0 != null) {
+                            rv7.f(i).b(u1dVar, i2);
                         }
-                        z3 = true;
-                        if (z3) {
-                            arrayList12.remove(i11);
-                            ro6Var3.l(C1);
-                            i11--;
-                            size2--;
+                        frameLayout2.addView(u1dVar);
+                        TextView textView4 = new TextView(context);
+                        textView4.setTextSize(1, 14.0f);
+                        ps9.p(textView4, 17, null, 2131742715);
+                        ezb.X(textView4, cyb.t6, yxbVar);
+                        i3.addView(textView4, h3f.t(-2, -2, 49, 36, 16, 36, 28));
+                        LinearLayout linearLayout = new LinearLayout(context);
+                        linearLayout.setOrientation(0);
+                        linearLayout.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+                        i3.addView(linearLayout, h3f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
+                        final o61 o61Var = new o61(yxbVar, context, true);
+                        o61Var.setRoundRadius(24);
+                        o61Var.e();
+                        o61Var.setText(hi6.M0(2131742732, null));
+                        linearLayout.addView(o61Var, h3f.m(1.0f, 0, 44, 0, 6, 0));
+                        final o61 i7 = j4c.i(24, yxbVar, context, true);
+                        i7.setText(hi6.M0(2131742717, null));
+                        linearLayout.addView(i7, h3f.m(1.0f, 0, 44, 6, 0, 0));
+                        final xr7 xr7Var = new xr7(context, i3, yxbVar);
+                        xr7Var.x0 = new xa5(i7);
+                        final boolean z3 = z;
+                        final tw6 tw6Var = new tw6(z3, i7, D, tonconnectsession, za5Var, textView2, mf0Var, textView);
+                        final ?? r2 = new nv7() { // from class: ga5
+                            @Override // nv7
+                            public final void didReceivedNotification(int i8, int i9, Object[] objArr) {
+                                if (!z3 && objArr.length > 1) {
+                                    Object obj = objArr[1];
+                                    if (obj instanceof TL_wallet.tonConnectSession) {
+                                        TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
+                                        if (tonconnectsession2.id == tonconnectsession.id) {
+                                            za5Var.e = tonconnectsession2;
+                                        }
+                                    }
+                                }
+                                tw6Var.run();
+                            }
+                        };
+                        rv7.f(i).a(r2, i2);
+                        tw6Var.run();
+                        final boolean[] zArr = {false};
+                        final TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr3 = inputtonconnectoauthsessionArr;
+                        xr7Var.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: ha5
+                            @Override // android.content.DialogInterface.OnDismissListener
+                            public final void onDismiss(DialogInterface dialogInterface) {
+                                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession;
+                                rv7.f(i).n(r2, rv7.e4);
+                                boolean[] zArr2 = zArr;
+                                if (zArr2[0]) {
+                                    return;
+                                }
+                                zArr2[0] = true;
+                                if (!z3 || (inputtonconnectoauthsession = inputtonconnectoauthsessionArr3[0]) == null) {
+                                    runnable.run();
+                                } else {
+                                    sa5Var.a(inputtonconnectoauthsession);
+                                }
+                            }
+                        });
+                        xr7Var.show();
+                        k.setOnClickListener(new ia5(xr7Var, (byte) 0));
+                        o61Var.setOnClickListener(new eh3(i7, xr7Var, (byte) 24));
+                        final TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr4 = inputtonconnectoauthsessionArr;
+                        i7.setOnClickListener(new View.OnClickListener() { // from class: ja5
+                            @Override // android.view.View.OnClickListener
+                            public final void onClick(View view) {
+                                c cVar2 = D;
+                                eb5 eb5Var = cVar2.g;
+                                o61 o61Var2 = o61.this;
+                                if (o61Var2.R) {
+                                    return;
+                                }
+                                o61Var2.setLoading(true);
+                                o61 o61Var3 = o61Var;
+                                byte b = 0;
+                                o61Var3.setEnabled(false);
+                                ImageView imageView = k;
+                                imageView.setEnabled(false);
+                                sa5 sa5Var2 = new sa5(o61Var2, o61Var3, imageView, xr7Var, yxbVar, tw6Var, (byte) 0);
+                                if (!z3) {
+                                    eb5Var.getClass();
+                                    bm.f3(new oj4((Object) eb5Var, (Object) za5Var, (Object) sa5Var2, (byte) 16));
+                                    return;
+                                }
+                                String y = cVar2.y();
+                                byte[] E = cVar2.E();
+                                byte[] bArr = E == null ? null : (byte[]) E.clone();
+                                xg2 xg2Var = new xg2((Object) inputtonconnectoauthsessionArr4, (Object) sa5Var2, (byte) 21);
+                                eb5Var.getClass();
+                                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest2 = tL_urlAuthResultRequest;
+                                if (!tL_urlAuthResultRequest2.request_wallet || tL_urlAuthResultRequest2.bot == null || TextUtils.isEmpty(tL_urlAuthResultRequest2.domain) || !TLObject.hasFlag(tL_urlAuthResultRequest2.flags, 512) || !TLObject.hasFlag(tL_urlAuthResultRequest2.flags, 1024) || TextUtils.isEmpty(tL_urlAuthResultRequest2.tc_client_id) || y == null || bArr == null) {
+                                    xg2Var.a(null, "Missing wallet login request data");
+                                    return;
+                                }
+                                try {
+                                    JSONArray put = new JSONArray().put(new JSONObject().put("name", "ton_addr")).put(new JSONObject().put("name", "ton_proof").put("payload", "tc-login:" + tL_urlAuthResultRequest2.bot.id + ":" + tL_urlAuthResultRequest2.tc_client_id + ":" + tL_urlAuthResultRequest2.tc_session_id));
+                                    TL_wallet.tonConnectCreateSession tonconnectcreatesession = new TL_wallet.tonConnectCreateSession();
+                                    tonconnectcreatesession.dapp_client_id = tL_urlAuthResultRequest2.tc_client_id;
+                                    tonconnectcreatesession.manifest_url = o40.l(new StringBuilder("https://"), tL_urlAuthResultRequest2.domain, "/tonconnect-manifest.json");
+                                    eb5Var.f.sendRequestTyped(tonconnectcreatesession, new tc(b), new ea5(eb5Var, (Object) xg2Var, (TLObject) tL_urlAuthResultRequest2, y, bArr, (Object) put, (byte) 2));
+                                } catch (JSONException e) {
+                                    xg2Var.a(null, eb5.h("prepare OAuth request", e));
+                                }
+                            }
+                        });
+                        return xr7Var;
+                    }
+                }
+                M0 = hi6.M0(2131742714, null);
+                textView3.setText(M0);
+                ezb.X(textView3, i5, yxbVar);
+                i3.addView(textView3, h3f.t(-2, -2, 49, 36, 16, 36, 28));
+                FrameLayout frameLayout22 = new FrameLayout(context);
+                i3.addView(frameLayout22, h3f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
+                u1dVar = new u1d(context, R.drawable.wallet_card_qr, 46);
+                u1dVar.l(D);
+                isAttachedToWindow = u1dVar.isAttachedToWindow();
+                i2 = rv7.e4;
+                if (isAttachedToWindow) {
+                }
+                textView = textView3;
+                u1dVar.W = i;
+                u1dVar.a0 = D;
+                if (u1dVar.isAttachedToWindow()) {
+                    rv7.f(i).b(u1dVar, i2);
+                }
+                frameLayout22.addView(u1dVar);
+                TextView textView42 = new TextView(context);
+                textView42.setTextSize(1, 14.0f);
+                ps9.p(textView42, 17, null, 2131742715);
+                ezb.X(textView42, cyb.t6, yxbVar);
+                i3.addView(textView42, h3f.t(-2, -2, 49, 36, 16, 36, 28));
+                LinearLayout linearLayout2 = new LinearLayout(context);
+                linearLayout2.setOrientation(0);
+                linearLayout2.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+                i3.addView(linearLayout2, h3f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
+                final o61 o61Var2 = new o61(yxbVar, context, true);
+                o61Var2.setRoundRadius(24);
+                o61Var2.e();
+                o61Var2.setText(hi6.M0(2131742732, null));
+                linearLayout2.addView(o61Var2, h3f.m(1.0f, 0, 44, 0, 6, 0));
+                final o61 i72 = j4c.i(24, yxbVar, context, true);
+                i72.setText(hi6.M0(2131742717, null));
+                linearLayout2.addView(i72, h3f.m(1.0f, 0, 44, 6, 0, 0));
+                final xr7 xr7Var2 = new xr7(context, i3, yxbVar);
+                xr7Var2.x0 = new xa5(i72);
+                final boolean z32 = z;
+                final tw6 tw6Var2 = new tw6(z32, i72, D, tonconnectsession, za5Var, textView2, mf0Var, textView);
+                final ga5 r22 = new nv7() { // from class: ga5
+                    @Override // nv7
+                    public final void didReceivedNotification(int i8, int i9, Object[] objArr) {
+                        if (!z32 && objArr.length > 1) {
+                            Object obj = objArr[1];
+                            if (obj instanceof TL_wallet.tonConnectSession) {
+                                TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
+                                if (tonconnectsession2.id == tonconnectsession.id) {
+                                    za5Var.e = tonconnectsession2;
+                                }
+                            }
                         }
-                        i11++;
+                        tw6Var2.run();
                     }
-                    try {
-                        if (zj5Var.M1.participants_count <= 200) {
-                            Collections.sort(arrayList, new ph2(zj5Var, ConnectionsManager.getInstance(zj5Var.a).getCurrentTime(), z4 ? (byte) 1 : (byte) 0));
+                };
+                rv7.f(i).a(r22, i2);
+                tw6Var2.run();
+                final boolean[] zArr2 = {false};
+                final TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr32 = inputtonconnectoauthsessionArr;
+                xr7Var2.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: ha5
+                    @Override // android.content.DialogInterface.OnDismissListener
+                    public final void onDismiss(DialogInterface dialogInterface) {
+                        TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession;
+                        rv7.f(i).n(r22, rv7.e4);
+                        boolean[] zArr22 = zArr2;
+                        if (zArr22[0]) {
+                            return;
                         }
-                    } catch (Exception e2) {
-                        zf4.g(e2, true);
-                    }
-                }
-                if (zj5Var.K1 <= 0) {
-                    zj5Var.S1 = false;
-                    zj5Var.T1 = true;
-                    if (zj5Var.g2 == 1) {
-                        b = 1;
-                    } else {
-                        zf9 zf9Var = zj5Var.l1;
-                        b = zf9Var != null ? zf9Var.b() - 1 : 0;
-                    }
-                    zj5Var.E0(b);
-                    if (arrayList12.isEmpty()) {
-                        zj5Var.X1 = true;
-                        zj5Var.H0();
-                    }
-                }
-                zj5Var.J0();
-                zf9 zf9Var2 = zj5Var.l1;
-                if (zf9Var2 != null) {
-                    zf9Var2.f();
-                    if (tcbVar != null && zj5Var.l1.b() == 0 && zj5Var.T1) {
-                        tcbVar.e(false, true);
-                        break;
-                    }
-                }
-                break;
-            case 8:
-                ((pt5) this.b).P((String) this.c, (String) this.d, (qt5) this.e);
-                break;
-            case 9:
-                t26 t26Var = (t26) this.b;
-                TLRPC.TL_error tL_error3 = (TLRPC.TL_error) this.c;
-                TLRPC.Updates updates = (TLRPC.Updates) this.d;
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = (TLRPC.TL_messages_importChatInvite) this.e;
-                e eVar = t26Var.j1;
-                if (eVar != null && eVar.getParentActivity() != null) {
-                    if (tL_error3 != null) {
-                        "USER_ALREADY_PARTICIPANT".equals(tL_error3.text);
-                        dk.c0(t26Var.a, tL_error3, eVar, tL_messages_importChatInvite, new Object[0]);
-                        break;
-                    } else if (updates != null && !updates.chats.isEmpty()) {
-                        TLRPC.Chat chat2 = updates.chats.get(0);
-                        chat2.left = false;
-                        chat2.kicked = false;
-                        ij7.s1(t26Var.a).k4(updates.users, false);
-                        ij7.s1(t26Var.a).d4(updates.chats, false);
-                        long j = chat2.id;
-                        boolean z10 = !bf2.V(chat2);
-                        Bundle k2 = a37.k(j, "chat_id");
-                        ij7 s14 = ij7.s1(t26Var.a);
-                        e eVar2 = t26Var.j1;
-                        if (s14.C(k2, eVar2, null, null)) {
-                            eVar2.presentFragment(new s26(t26Var, k2, z10, j), eVar2 instanceof gw1);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 10:
-                de deVar = (de) this.b;
-                TLObject tLObject4 = (TLObject) this.c;
-                x8 x8Var = (x8) this.d;
-                TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.e;
-                String str4 = LaunchActivity.D1;
-                try {
-                    deVar.dismiss();
-                } catch (Exception unused) {
-                }
-                if (!(tLObject4 instanceof TLRPC.TL_authorization)) {
-                    bm.f3(new pj5(x8Var, tL_error4, (byte) 24));
-                    break;
-                }
-                break;
-            case 11:
-                LaunchActivity launchActivity = (LaunchActivity) this.b;
-                x76 x76Var = (x76) this.c;
-                TLObject tLObject5 = (TLObject) this.d;
-                TLRPC.TL_error tL_error5 = (TLRPC.TL_error) this.e;
-                String str5 = LaunchActivity.D1;
-                try {
-                    x76Var.run();
-                } catch (Exception e3) {
-                    zf4.g(e3, true);
-                }
-                if (tLObject5 instanceof TLRPC.TL_langPackLanguage) {
-                    TLRPC.TL_langPackLanguage tL_langPackLanguage = (TLRPC.TL_langPackLanguage) tLObject5;
-                    Pattern pattern = dk.a;
-                    tL_langPackLanguage.lang_code = tL_langPackLanguage.lang_code.replace('-', '_').toLowerCase();
-                    tL_langPackLanguage.plural_code = tL_langPackLanguage.plural_code.replace('-', '_').toLowerCase();
-                    String str6 = tL_langPackLanguage.base_lang_code;
-                    if (str6 != null) {
-                        tL_langPackLanguage.base_lang_code = str6.replace('-', '_').toLowerCase();
-                    }
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
-                    if (fi6.D0().B.c.equals(tL_langPackLanguage.lang_code)) {
-                        alertDialog$Builder.a.S = fi6.M0(2131748775, null);
-                        a0 = fi6.a0("LanguageSame", null, 2131748766, tL_langPackLanguage.name);
-                        alertDialog$Builder.g(fi6.M0(2131747473, null), null);
-                        alertDialog$Builder.h(fi6.M0(2131745623, null), new ke(launchActivity, z4 ? (byte) 1 : (byte) 0));
-                    } else if (tL_langPackLanguage.strings_count == 0) {
-                        alertDialog$Builder.a.S = fi6.M0(2131748763, null);
-                        a0 = fi6.a0("LanguageUnknownCustomAlert", null, 2131748764, tL_langPackLanguage.name);
-                        alertDialog$Builder.g(fi6.M0(2131747473, null), null);
-                    } else {
-                        alertDialog$Builder.a.S = fi6.M0(2131748765, null);
-                        boolean z11 = tL_langPackLanguage.official;
-                        String str7 = tL_langPackLanguage.name;
-                        int i12 = tL_langPackLanguage.translated_count;
-                        int i13 = tL_langPackLanguage.strings_count;
-                        a0 = z11 ? fi6.a0("LanguageAlert", null, 2131748774, str7, Integer.valueOf((int) Math.ceil((i12 / i13) * 100.0f))) : fi6.a0("LanguageCustomAlert", null, 2131748771, str7, Integer.valueOf((int) Math.ceil((i12 / i13) * 100.0f)));
-                        alertDialog$Builder.j(fi6.M0(2131752527, null), new o(tL_langPackLanguage, launchActivity, b5));
-                        alertDialog$Builder.g(fi6.M0(2131752564, null), null);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(bm.V2(a0));
-                    int indexOf = TextUtils.indexOf((CharSequence) spannableStringBuilder, '[');
-                    if (indexOf != -1) {
-                        int i14 = indexOf + 1;
-                        i = TextUtils.indexOf((CharSequence) spannableStringBuilder, ']', i14);
-                        if (i != -1) {
-                            spannableStringBuilder.delete(i, i + 1);
-                            spannableStringBuilder.delete(indexOf, i14);
-                        }
-                    } else {
-                        i = -1;
-                    }
-                    if (indexOf != -1 && i != -1) {
-                        spannableStringBuilder.setSpan(new si(tL_langPackLanguage.translations_url, alertDialog$Builder), indexOf, i - 1, 33);
-                    }
-                    TextView textView = new TextView(launchActivity);
-                    textView.setText(spannableStringBuilder);
-                    textView.setTextSize(1, 16.0f);
-                    xyb.G(textView, vxb.e5, null);
-                    xyb.C(textView, vxb.f5, null);
-                    textView.setPadding(bm.M(23.0f), 0, bm.M(23.0f), 0);
-                    textView.setMovementMethod(new xl((byte) 0));
-                    xyb.X(textView, vxb.d5, null);
-                    alertDialog$Builder.n(textView);
-                    launchActivity.F0(alertDialog$Builder);
-                    break;
-                } else if (tL_error5 != null) {
-                    if ("LANG_CODE_NOT_SUPPORTED".equals(tL_error5.text)) {
-                        launchActivity.F0(dk.K(launchActivity, null, fi6.M0(2131748762, null)));
-                        break;
-                    } else {
-                        launchActivity.F0(dk.K(launchActivity, null, fi6.M0(2131751064, null) + "\n" + tL_error5.text));
-                        break;
-                    }
-                }
-                break;
-            case 12:
-                xb6 xb6Var = (xb6) this.b;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) this.c;
-                TLRPC.TL_error tL_error6 = (TLRPC.TL_error) this.d;
-                TLObject tLObject6 = (TLObject) this.e;
-                xb6Var.E = false;
-                xb6Var.M = tL_chatInviteExported.link;
-                if (tL_error6 == null) {
-                    TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) tLObject6;
-                    ArrayList<TLRPC.User> arrayList13 = tL_chatInviteExported.importers;
-                    if (arrayList13 == null) {
-                        arrayList13 = new ArrayList<>(3);
-                        tL_chatInviteExported.importers = arrayList13;
-                    }
-                    arrayList13.clear();
-                    for (int i15 = 0; i15 < tL_messages_chatInviteImporters.users.size(); i15++) {
-                        tL_chatInviteExported.importers.addAll(tL_messages_chatInviteImporters.users);
-                    }
-                    xb6Var.e(tL_chatInviteExported.usage, tL_chatInviteExported.importers, true);
-                    break;
-                }
-                break;
-            case 13:
-                sc6 sc6Var = (sc6) this.b;
-                e eVar3 = (e) this.c;
-                TLRPC.User[] userArr = (TLRPC.User[]) this.d;
-                l33.e(eVar3.getContext(), sc6Var.b, userArr[0], (TLRPC.TL_requestPeerTypeCreateBot) this.e, true, new j85(sc6Var, userArr, b2), eVar3.getResourceProvider(), sc6.d());
-                break;
-            case 14:
-                ((pc6) this.b).A0((TLObject) this.c, (HashSet) this.d, (TLRPC.TL_error) this.e);
-                break;
-            case 15:
-                zj6 zj6Var = (zj6) this.b;
-                ArrayList arrayList14 = (ArrayList) this.c;
-                ArrayList arrayList15 = (ArrayList) this.d;
-                ArrayList arrayList16 = (ArrayList) this.e;
-                zj6Var.getMessagesController().k4(arrayList14, true);
-                zj6Var.getMessagesController().d4(arrayList15, true);
-                Utilities.d.b(new vj6(zj6Var, arrayList16, z5 ? 1 : 0));
-                break;
-            case 16:
-                t28 t28Var = (t28) this.b;
-                View view = (View) this.c;
-                EditText editText = (EditText) this.d;
-                b00 b00Var = (b00) this.e;
-                t28Var.a(0.0f);
-                view.setTag(R.id.timeout_callback, null);
-                if (editText != null) {
-                    editText.post(new x76(editText, b00Var, b3));
-                    break;
-                }
-                break;
-            case 17:
-                am6 am6Var = (am6) this.b;
-                String str8 = (String) this.c;
-                String str9 = (String) this.d;
-                TLRPC.TL_auth_recoverPassword tL_auth_recoverPassword = (TLRPC.TL_auth_recoverPassword) this.e;
-                byte[] j1 = str8 != null ? bm.j1(str8) : null;
-                zl6 zl6Var = new zl6(am6Var, str8, str9, z6 ? 1 : 0);
-                TLRPC.PasswordKdfAlgo passwordKdfAlgo = am6Var.s.new_algo;
-                if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
-                    if (str8 != null) {
-                        tL_auth_recoverPassword.new_settings.new_password_hash = y0a.b(j1, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
-                        if (tL_auth_recoverPassword.new_settings.new_password_hash == null) {
-                            TLRPC.TL_error tL_error7 = new TLRPC.TL_error();
-                            tL_error7.text = "ALGO_INVALID";
-                            zl6Var.run(null, tL_error7);
+                        zArr22[0] = true;
+                        if (!z32 || (inputtonconnectoauthsession = inputtonconnectoauthsessionArr32[0]) == null) {
+                            runnable.run();
+                        } else {
+                            sa5Var.a(inputtonconnectoauthsession);
                         }
                     }
-                    i2 = ((e) am6Var.H).currentAccount;
-                    ConnectionsManager.getInstance(i2).sendRequest(tL_auth_recoverPassword, zl6Var, 10);
-                    break;
-                } else {
-                    TLRPC.TL_error tL_error8 = new TLRPC.TL_error();
-                    tL_error8.text = "PASSWORD_HASH_INVALID";
-                    zl6Var.run(null, tL_error8);
-                    break;
-                }
-            case 18:
-                om6 om6Var = (om6) this.b;
-                TLObject tLObject7 = (TLObject) this.c;
-                String str10 = (String) this.d;
-                TLRPC.TL_error tL_error9 = (TLRPC.TL_error) this.e;
-                io6 io6Var = om6Var.E;
-                io6Var.z1(false, true);
-                om6Var.n = false;
-                if (tLObject7 instanceof TLRPC.TL_boolTrue) {
-                    Bundle bundle = new Bundle();
-                    bundle.putString("emailCode", str10);
-                    bundle.putString("password", om6Var.h);
-                    io6Var.L1(9, true, bundle, false);
-                    break;
-                } else if (tL_error9 != null && !tL_error9.text.startsWith("CODE_INVALID")) {
-                    if (tL_error9.text.startsWith("FLOOD_WAIT")) {
-                        int intValue = Utilities.z(tL_error9.text).intValue();
-                        io6Var.A1(fi6.M0(2131745710, null), fi6.a0("FloodWaitTime", null, 2131750640, intValue < 60 ? fi6.G(intValue, "Seconds", new Object[0]) : fi6.G(intValue / 60, "Minutes", new Object[0])));
-                        break;
-                    } else {
-                        io6Var.A1(fi6.M0(2131745710, null), tL_error9.text);
-                        break;
-                    }
-                } else {
-                    om6Var.n(true);
-                    break;
-                }
-                break;
-            case 19:
-                mn6 mn6Var = (mn6) this.b;
-                TLRPC.TL_error tL_error10 = (TLRPC.TL_error) this.c;
-                Bundle bundle2 = (Bundle) this.d;
-                TLObject tLObject8 = (TLObject) this.e;
-                io6 io6Var2 = mn6Var.v0;
-                mn6Var.g0 = false;
-                if (tL_error10 == null) {
-                    mn6Var.r0 = bundle2;
-                    if (tLObject8 instanceof TLRPC.TL_auth_sentCode) {
-                        TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject8;
-                        mn6Var.s0 = tL_auth_sentCode;
-                        TLRPC.auth_SentCodeType auth_sentcodetype = tL_auth_sentCode.type;
-                        if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
-                            mn6Var.j0 = 17;
-                        } else if (auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
-                            mn6Var.j0 = 16;
+                });
+                xr7Var2.show();
+                k.setOnClickListener(new ia5(xr7Var2, (byte) 0));
+                o61Var2.setOnClickListener(new eh3(i72, xr7Var2, (byte) 24));
+                final TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr42 = inputtonconnectoauthsessionArr;
+                i72.setOnClickListener(new View.OnClickListener() { // from class: ja5
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        c cVar2 = D;
+                        eb5 eb5Var = cVar2.g;
+                        o61 o61Var22 = o61.this;
+                        if (o61Var22.R) {
+                            return;
                         }
-                        io6Var2.r1(bundle2, tL_auth_sentCode, true);
-                    } else if (tLObject8 instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
-                        TLRPC.TL_auth_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLRPC.TL_auth_sentCodePaymentRequired) tLObject8;
-                        bundle2.putString("product", tL_auth_sentCodePaymentRequired.store_product);
-                        bundle2.putString("phoneHash", tL_auth_sentCodePaymentRequired.phone_code_hash);
-                        bundle2.putString("support_email_address", tL_auth_sentCodePaymentRequired.support_email_address);
-                        bundle2.putString("support_email_subject", tL_auth_sentCodePaymentRequired.support_email_subject);
-                        bundle2.putString("currency", tL_auth_sentCodePaymentRequired.currency);
-                        bundle2.putInt("premium_days", tL_auth_sentCodePaymentRequired.premium_days);
-                        bundle2.putLong("amount", tL_auth_sentCodePaymentRequired.amount);
-                        io6Var2.L1(18, true, bundle2, true);
+                        o61Var22.setLoading(true);
+                        o61 o61Var3 = o61Var2;
+                        byte b = 0;
+                        o61Var3.setEnabled(false);
+                        ImageView imageView = k;
+                        imageView.setEnabled(false);
+                        sa5 sa5Var2 = new sa5(o61Var22, o61Var3, imageView, xr7Var2, yxbVar, tw6Var2, (byte) 0);
+                        if (!z32) {
+                            eb5Var.getClass();
+                            bm.f3(new oj4((Object) eb5Var, (Object) za5Var, (Object) sa5Var2, (byte) 16));
+                            return;
+                        }
+                        String y = cVar2.y();
+                        byte[] E = cVar2.E();
+                        byte[] bArr = E == null ? null : (byte[]) E.clone();
+                        xg2 xg2Var = new xg2((Object) inputtonconnectoauthsessionArr42, (Object) sa5Var2, (byte) 21);
+                        eb5Var.getClass();
+                        TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest2 = tL_urlAuthResultRequest;
+                        if (!tL_urlAuthResultRequest2.request_wallet || tL_urlAuthResultRequest2.bot == null || TextUtils.isEmpty(tL_urlAuthResultRequest2.domain) || !TLObject.hasFlag(tL_urlAuthResultRequest2.flags, 512) || !TLObject.hasFlag(tL_urlAuthResultRequest2.flags, 1024) || TextUtils.isEmpty(tL_urlAuthResultRequest2.tc_client_id) || y == null || bArr == null) {
+                            xg2Var.a(null, "Missing wallet login request data");
+                            return;
+                        }
+                        try {
+                            JSONArray put = new JSONArray().put(new JSONObject().put("name", "ton_addr")).put(new JSONObject().put("name", "ton_proof").put("payload", "tc-login:" + tL_urlAuthResultRequest2.bot.id + ":" + tL_urlAuthResultRequest2.tc_client_id + ":" + tL_urlAuthResultRequest2.tc_session_id));
+                            TL_wallet.tonConnectCreateSession tonconnectcreatesession = new TL_wallet.tonConnectCreateSession();
+                            tonconnectcreatesession.dapp_client_id = tL_urlAuthResultRequest2.tc_client_id;
+                            tonconnectcreatesession.manifest_url = o40.l(new StringBuilder("https://"), tL_urlAuthResultRequest2.domain, "/tonconnect-manifest.json");
+                            eb5Var.f.sendRequestTyped(tonconnectcreatesession, new tc(b), new ea5(eb5Var, (Object) xg2Var, (TLObject) tL_urlAuthResultRequest2, y, bArr, (Object) put, (byte) 2));
+                        } catch (JSONException e) {
+                            xg2Var.a(null, eb5.h("prepare OAuth request", e));
+                        }
                     }
-                } else {
-                    String str11 = tL_error10.text;
-                    if (str11 != null) {
-                        if (str11.contains("PHONE_NUMBER_INVALID")) {
-                            io6Var2.A1(fi6.M0(2131745710, null), fi6.M0(2131748900, null));
-                        } else if (tL_error10.text.contains("PHONE_CODE_EMPTY") || tL_error10.text.contains("PHONE_CODE_INVALID")) {
-                            io6Var2.A1(fi6.M0(2131745710, null), fi6.M0(2131748904, null));
-                        } else if (tL_error10.text.contains("PHONE_CODE_EXPIRED")) {
-                            mn6Var.c(true);
-                            io6Var2.L1(0, true, null, true);
-                            io6Var2.A1(fi6.M0(2131745710, null), fi6.M0(2131751980, null));
-                        } else if (tL_error10.text.startsWith("FLOOD_WAIT")) {
-                            io6Var2.A1(fi6.M0(2131745710, null), fi6.M0(2131750641, null));
-                        } else if (tL_error10.code != -1000) {
-                            io6Var2.A1(fi6.M0(2131745710, null), fi6.M0(2131751064, null) + "\n" + tL_error10.text);
+                });
+                return xr7Var2;
+            }
+        }
+        z = z2;
+        inputtonconnectoauthsessionArr = inputtonconnectoauthsessionArr2;
+        frameLayout.addView(mf0Var, h3f.d(76, 76.0f, 49, 0.0f, 32.0f, 0.0f, 0.0f));
+        i3.addView(frameLayout, h3f.o(-1, -2));
+        TextView textView22 = new TextView(context);
+        textView22.setTypeface(bm.o());
+        textView22.setTextSize(1, 20.0f);
+        textView22.setGravity(17);
+        if (z) {
+        }
+        ezb.X(textView22, i5, yxbVar);
+        i3.addView(textView22, h3f.t(-2, -2, 49, 36, 16, 36, 0));
+        if (!z) {
+        }
+        if (!TextUtils.isEmpty(K0)) {
+        }
+        TextView textView32 = new TextView(context);
+        textView32.setTextSize(1, 14.0f);
+        textView32.setGravity(17);
+        if (!z) {
+        }
+        M0 = hi6.M0(2131742714, null);
+        textView32.setText(M0);
+        ezb.X(textView32, i5, yxbVar);
+        i3.addView(textView32, h3f.t(-2, -2, 49, 36, 16, 36, 28));
+        FrameLayout frameLayout222 = new FrameLayout(context);
+        i3.addView(frameLayout222, h3f.k(0.0f, -12.0f, 0.0f, -12.0f, -1, -2));
+        u1dVar = new u1d(context, R.drawable.wallet_card_qr, 46);
+        u1dVar.l(D);
+        isAttachedToWindow = u1dVar.isAttachedToWindow();
+        i2 = rv7.e4;
+        if (isAttachedToWindow) {
+        }
+        textView = textView32;
+        u1dVar.W = i;
+        u1dVar.a0 = D;
+        if (u1dVar.isAttachedToWindow()) {
+        }
+        frameLayout222.addView(u1dVar);
+        TextView textView422 = new TextView(context);
+        textView422.setTextSize(1, 14.0f);
+        ps9.p(textView422, 17, null, 2131742715);
+        ezb.X(textView422, cyb.t6, yxbVar);
+        i3.addView(textView422, h3f.t(-2, -2, 49, 36, 16, 36, 28));
+        LinearLayout linearLayout22 = new LinearLayout(context);
+        linearLayout22.setOrientation(0);
+        linearLayout22.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        i3.addView(linearLayout22, h3f.k(0.0f, 0.0f, 0.0f, 16.0f, -1, -2));
+        final o61 o61Var22 = new o61(yxbVar, context, true);
+        o61Var22.setRoundRadius(24);
+        o61Var22.e();
+        o61Var22.setText(hi6.M0(2131742732, null));
+        linearLayout22.addView(o61Var22, h3f.m(1.0f, 0, 44, 0, 6, 0));
+        final o61 i722 = j4c.i(24, yxbVar, context, true);
+        i722.setText(hi6.M0(2131742717, null));
+        linearLayout22.addView(i722, h3f.m(1.0f, 0, 44, 6, 0, 0));
+        final xr7 xr7Var22 = new xr7(context, i3, yxbVar);
+        xr7Var22.x0 = new xa5(i722);
+        final boolean z322 = z;
+        final tw6 tw6Var22 = new tw6(z322, i722, D, tonconnectsession, za5Var, textView22, mf0Var, textView);
+        final ga5 r222 = new nv7() { // from class: ga5
+            @Override // nv7
+            public final void didReceivedNotification(int i8, int i9, Object[] objArr) {
+                if (!z322 && objArr.length > 1) {
+                    Object obj = objArr[1];
+                    if (obj instanceof TL_wallet.tonConnectSession) {
+                        TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
+                        if (tonconnectsession2.id == tonconnectsession.id) {
+                            za5Var.e = tonconnectsession2;
                         }
                     }
                 }
-                mn6Var.x(false);
-                break;
-            case 20:
-                ((sn6) this.b).n((String) this.c, (String) this.d, (String) this.e);
-                break;
-            case 21:
-                sn6 sn6Var = (sn6) this.b;
-                ox8 ox8Var = (ox8) this.c;
-                sm3 sm3Var = (sm3) this.d;
-                TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = (TLRPC.TL_inputStorePaymentAuthCode) this.e;
-                io6 io6Var3 = sn6Var.w;
-                io6Var3.e = true;
-                mj0.h().c(ox8Var.c, new dx(sm3Var, b4));
-                mj0.h().h = new qn6(sm3Var, z8 ? 1 : 0);
-                mj0 h = mj0.h();
-                Activity parentActivity = io6Var3.getParentActivity();
-                i3 = ((e) io6Var3).currentAccount;
-                k5 a2 = k5.a(i3);
-                r37 r37Var = new r37((byte) 7, z7 ? 1 : 0);
-                r37Var.T(ox8Var);
-                h.k(parentActivity, a2, tL_inputStorePaymentAuthCode, Collections.singletonList(r37Var.h()));
-                break;
-            case 22:
-                ho6 ho6Var = (ho6) this.b;
-                TLRPC.TL_error tL_error11 = (TLRPC.TL_error) this.c;
-                TLObject tLObject9 = (TLObject) this.d;
-                String str12 = (String) this.e;
-                ho6Var.N = false;
-                io6 io6Var4 = ho6Var.h0;
-                io6Var4.M1(false, true);
-                if (tL_error11 == null) {
-                    TL_account.Password password = (TL_account.Password) tLObject9;
-                    if (TwoStepVerificationActivity.c0(password, true)) {
-                        Bundle bundle3 = new Bundle();
-                        SerializedData serializedData = new SerializedData(password.getObjectSize());
-                        password.serializeToStream(serializedData);
-                        bundle3.putString("password", Utilities.f(serializedData.toByteArray()));
-                        bundle3.putString("phoneFormated", str12);
-                        io6Var4.L1(6, true, bundle3, false);
-                        break;
-                    } else {
-                        dk.u0(io6Var4.getParentActivity(), fi6.M0(2131743378, "UpdateAppAlert"), true);
-                        break;
-                    }
-                } else {
-                    io6Var4.A1(fi6.M0(2131745710, null), tL_error11.text);
-                    break;
-                }
-            case 23:
-                us6 us6Var = (us6) this.b;
-                boolean[] zArr = (boolean[]) this.c;
-                ArrayList arrayList17 = (ArrayList) this.d;
-                boolean[] zArr2 = (boolean[]) this.e;
-                zArr[0] = true;
-                bm.r(us6Var.R);
-                for (int i16 = 0; i16 < arrayList17.size(); i16++) {
-                    ((TL_stories.StoryItem) arrayList17.get(i16)).pinned = zArr2[i16];
-                }
-                us6Var.getMessagesController().O1().q0(us6Var.e, arrayList17, false);
-                break;
-            case 24:
-                try {
-                    bm.f3(new eb5((MediaController) this.b, (String) this.d, MediaController.getWaveform((String) this.c), (xa7) this.e, (byte) 25));
-                    break;
-                } catch (Exception e4) {
-                    zf4.g(e4, true);
+                tw6Var22.run();
+            }
+        };
+        rv7.f(i).a(r222, i2);
+        tw6Var22.run();
+        final boolean[] zArr22 = {false};
+        final TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr322 = inputtonconnectoauthsessionArr;
+        xr7Var22.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: ha5
+            @Override // android.content.DialogInterface.OnDismissListener
+            public final void onDismiss(DialogInterface dialogInterface) {
+                TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession;
+                rv7.f(i).n(r222, rv7.e4);
+                boolean[] zArr222 = zArr22;
+                if (zArr222[0]) {
                     return;
                 }
-            case 25:
-                a();
+                zArr222[0] = true;
+                if (!z322 || (inputtonconnectoauthsession = inputtonconnectoauthsessionArr322[0]) == null) {
+                    runnable.run();
+                } else {
+                    sa5Var.a(inputtonconnectoauthsession);
+                }
+            }
+        });
+        xr7Var22.show();
+        k.setOnClickListener(new ia5(xr7Var22, (byte) 0));
+        o61Var22.setOnClickListener(new eh3(i722, xr7Var22, (byte) 24));
+        final TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr422 = inputtonconnectoauthsessionArr;
+        i722.setOnClickListener(new View.OnClickListener() { // from class: ja5
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                c cVar2 = D;
+                eb5 eb5Var = cVar2.g;
+                o61 o61Var222 = o61.this;
+                if (o61Var222.R) {
+                    return;
+                }
+                o61Var222.setLoading(true);
+                o61 o61Var3 = o61Var22;
+                byte b = 0;
+                o61Var3.setEnabled(false);
+                ImageView imageView = k;
+                imageView.setEnabled(false);
+                sa5 sa5Var2 = new sa5(o61Var222, o61Var3, imageView, xr7Var22, yxbVar, tw6Var22, (byte) 0);
+                if (!z322) {
+                    eb5Var.getClass();
+                    bm.f3(new oj4((Object) eb5Var, (Object) za5Var, (Object) sa5Var2, (byte) 16));
+                    return;
+                }
+                String y = cVar2.y();
+                byte[] E = cVar2.E();
+                byte[] bArr = E == null ? null : (byte[]) E.clone();
+                xg2 xg2Var = new xg2((Object) inputtonconnectoauthsessionArr422, (Object) sa5Var2, (byte) 21);
+                eb5Var.getClass();
+                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest2 = tL_urlAuthResultRequest;
+                if (!tL_urlAuthResultRequest2.request_wallet || tL_urlAuthResultRequest2.bot == null || TextUtils.isEmpty(tL_urlAuthResultRequest2.domain) || !TLObject.hasFlag(tL_urlAuthResultRequest2.flags, 512) || !TLObject.hasFlag(tL_urlAuthResultRequest2.flags, 1024) || TextUtils.isEmpty(tL_urlAuthResultRequest2.tc_client_id) || y == null || bArr == null) {
+                    xg2Var.a(null, "Missing wallet login request data");
+                    return;
+                }
+                try {
+                    JSONArray put = new JSONArray().put(new JSONObject().put("name", "ton_addr")).put(new JSONObject().put("name", "ton_proof").put("payload", "tc-login:" + tL_urlAuthResultRequest2.bot.id + ":" + tL_urlAuthResultRequest2.tc_client_id + ":" + tL_urlAuthResultRequest2.tc_session_id));
+                    TL_wallet.tonConnectCreateSession tonconnectcreatesession = new TL_wallet.tonConnectCreateSession();
+                    tonconnectcreatesession.dapp_client_id = tL_urlAuthResultRequest2.tc_client_id;
+                    tonconnectcreatesession.manifest_url = o40.l(new StringBuilder("https://"), tL_urlAuthResultRequest2.domain, "/tonconnect-manifest.json");
+                    eb5Var.f.sendRequestTyped(tonconnectcreatesession, new tc(b), new ea5(eb5Var, (Object) xg2Var, (TLObject) tL_urlAuthResultRequest2, y, bArr, (Object) put, (byte) 2));
+                } catch (JSONException e) {
+                    xg2Var.a(null, eb5.h("prepare OAuth request", e));
+                }
+            }
+        });
+        return xr7Var22;
+    }
+
+    public static LinearLayout F(Context context, String str, yxb yxbVar) {
+        LinearLayout i = ps9.i(context, 1);
+        int M = bm.M(16.0f);
+        int i2 = cyb.X5;
+        ShapeDrawable Y = cyb.Y(M, cyb.u0(i2, yxbVar));
+        azb M2 = ezb.M(i2);
+        i.setBackground(Y);
+        ezb.j(i, Y, M2, null, yxbVar);
+        vl5 vl5Var = new vl5(context, yxbVar);
+        vl5Var.setText(str);
+        i.addView(vl5Var, h3f.o(-1, -2));
+        return i;
+    }
+
+    public static void G(String str, JSONObject jSONObject) {
+        H(str, jSONObject);
+        switch (x(TeXSymbolParser.TYPE_ATTR, jSONObject)) {
+            case "binary":
+                String x = x("bytes", jSONObject);
+                if (!x.matches("[A-Za-z0-9+/]*={0,2}") || !Base64.encodeToString(Base64.decode(x, 2), 2).replace("=", "").equals(x.replace("=", ""))) {
+                    gi6.j("Invalid base64 data");
+                    break;
+                }
                 break;
-            case 26:
-                b();
+            case "cell":
+                x("schema", jSONObject);
+                if (!WalletEngine2.isValidCellBoc(x("cell", jSONObject))) {
+                    gi6.j("Invalid data cell");
+                    break;
+                }
                 break;
-            case 27:
-                c();
-                break;
-            case 28:
-                d();
+            case "text":
+                x("text", jSONObject);
                 break;
             default:
-                String str13 = (String) this.b;
-                ArrayList arrayList18 = (ArrayList) this.c;
-                ArrayList arrayList19 = (ArrayList) this.d;
-                s8a s8aVar = (s8a) this.e;
-                ArrayList arrayList20 = new ArrayList();
-                ArrayList arrayList21 = new ArrayList();
-                String lowerCase = str13.toLowerCase();
-                for (int i17 = 0; i17 < arrayList18.size(); i17++) {
-                    if (((TLRPC.TL_messages_stickerSet) arrayList18.get(i17)).keywords != null) {
-                        ArrayList<TLRPC.TL_stickerKeyword> arrayList22 = ((TLRPC.TL_messages_stickerSet) arrayList18.get(i17)).keywords;
-                        for (int i18 = 0; i18 < arrayList22.size(); i18++) {
-                            for (int i19 = 0; i19 < arrayList22.get(i18).keyword.size(); i19++) {
-                                String str14 = arrayList22.get(i18).keyword.get(i19);
-                                if (lowerCase.equals(str14)) {
-                                    arrayList20.add(Long.valueOf(arrayList22.get(i18).document_id));
-                                } else if (lowerCase.contains(str14) || str14.contains(lowerCase)) {
-                                    arrayList21.add(Long.valueOf(arrayList22.get(i18).document_id));
-                                }
-                            }
-                        }
-                    }
-                }
-                for (int i20 = 0; i20 < arrayList19.size(); i20++) {
-                    if ((arrayList19.get(i20) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList19.get(i20)).keywords != null) {
-                        ArrayList<TLRPC.TL_stickerKeyword> arrayList23 = ((TLRPC.TL_stickerSetFullCovered) arrayList19.get(i20)).keywords;
-                        for (int i21 = 0; i21 < arrayList23.size(); i21++) {
-                            for (int i22 = 0; i22 < arrayList23.get(i21).keyword.size(); i22++) {
-                                String str15 = arrayList23.get(i21).keyword.get(i22);
-                                if (lowerCase.equals(str15)) {
-                                    arrayList20.add(Long.valueOf(arrayList23.get(i21).document_id));
-                                } else if (lowerCase.contains(str15) || str15.contains(lowerCase)) {
-                                    arrayList21.add(Long.valueOf(arrayList23.get(i21).document_id));
-                                }
-                            }
-                        }
-                    }
-                }
-                arrayList20.addAll(arrayList21);
-                s8aVar.a(arrayList20);
+                gi6.j("Unknown signing data type");
                 break;
         }
     }
 
-    public /* synthetic */ eb5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
+    public static void H(String str, JSONObject jSONObject) {
+        if (jSONObject.has("network") && !"-239".equals(x("network", jSONObject))) {
+            gi6.j("Wrong network");
+        } else {
+            if (!jSONObject.has("from") || WalletEngine2.sameTonConnectAddress(x("from", jSONObject), str)) {
+                return;
+            }
+            gi6.j("Wrong signer");
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0036, code lost:
+    
+        if (r0.longValue() <= 4294967295L) goto L14;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void I(JSONObject jSONObject, String str, int i) {
+        H(str, jSONObject);
+        if (jSONObject.has("valid_until")) {
+            Object obj = jSONObject.get("valid_until");
+            if (obj instanceof Number) {
+                Number number = (Number) obj;
+                if (number.doubleValue() == number.longValue()) {
+                    if (number.longValue() > i) {
+                    }
+                }
+            }
+            gi6.j("Invalid or expired transaction");
+            return;
+        }
+        if (jSONObject.has("items")) {
+            gi6.j("Structured transactions are not supported");
+            return;
+        }
+        long optLong = jSONObject.optLong("valid_until", 0L);
+        JSONArray jSONArray = jSONObject.getJSONArray("messages");
+        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
+            throw new JSONException("Invalid transaction");
+        }
+        ArrayList arrayList = new ArrayList();
+        int i2 = 0;
+        long j = 0;
+        while (i2 < jSONArray.length()) {
+            cb5 cb5Var = new cb5(jSONArray.getJSONObject(i2));
+            long j2 = cb5Var.e;
+            long j3 = j + j2;
+            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
+                throw new ArithmeticException();
+            }
+            arrayList.add(cb5Var);
+            i2++;
+            j = j3;
+        }
+        DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public static SpannableStringBuilder a(long j) {
+        String s = c.s(j, true);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(s);
+        int indexOf = s.indexOf(46);
+        if (indexOf >= 0) {
+            spannableStringBuilder.setSpan(new RelativeSizeSpan(0.6875f), indexOf, spannableStringBuilder.length(), 33);
+        }
+        if (spannableStringBuilder.length() == 0 || spannableStringBuilder.charAt(spannableStringBuilder.length() - 1) != 'x') {
+            spannableStringBuilder.append((CharSequence) " x");
+        }
+        ip2 ip2Var = new ip2(R.drawable.wallet_gram_small, 2);
+        ip2Var.d = false;
+        ip2Var.c(bm.M(16.0f));
+        spannableStringBuilder.setSpan(ip2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        return spannableStringBuilder;
+    }
+
+    public static LinearLayout b(Context context, CharSequence charSequence, CharSequence charSequence2, SpannableStringBuilder spannableStringBuilder, String str, yxb yxbVar) {
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        linearLayout.setGravity(16);
+        linearLayout.setPadding(bm.M(12.0f), bm.M(5.0f), bm.M(12.0f), bm.M(5.0f));
+        ImageView imageView = new ImageView(context);
+        GradientDrawable gradientDrawable = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{-14899731, -15431455});
+        gradientDrawable.setShape(1);
+        imageView.setBackground(gradientDrawable);
+        imageView.setImageResource(R.drawable.mini_gram_24);
+        imageView.setPadding(bm.M(7.0f), bm.M(7.0f), bm.M(7.0f), bm.M(7.0f));
+        linearLayout.addView(imageView, h3f.q(46, 46, 0.0f, 16, 0, 0, 12, 0));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout2.setGravity(48);
+        TextView textView = new TextView(context);
+        ct8.w(textView, 1, 16.0f);
+        int i = cyb.A6;
+        ezb.X(textView, i, yxbVar);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+        textView.setText(charSequence);
+        LinearLayout.LayoutParams o = h3f.o(-1, -2);
+        o.weight = 0.0f;
+        linearLayout2.addView(textView, o);
+        if (!TextUtils.isEmpty(charSequence2)) {
+            TextView textView2 = new TextView(context);
+            textView2.setTextSize(1, 14.0f);
+            ezb.X(textView2, cyb.t6, yxbVar);
+            textView2.setSingleLine(true);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setText(charSequence2);
+            linearLayout2.addView(textView2, h3f.k(0.0f, 3.0f, 0.0f, 0.0f, -1, -2));
+        }
+        if (!TextUtils.isEmpty(str)) {
+            TextView textView3 = new TextView(context);
+            z97 z97Var = new z97(0, false, false, null);
+            z97Var.x = false;
+            z97Var.w = Integer.valueOf(cyb.u0(cyb.Sl, yxbVar));
+            textView3.setBackground(z97Var);
+            textView3.setPadding(bm.M(19.0f), bm.M(9.0f), bm.M(15.0f), bm.M(8.0f));
+            textView3.setTextSize(1, 15.0f);
+            ezb.X(textView3, i, yxbVar);
+            textView3.setMaxLines(2);
+            textView3.setText(str);
+            linearLayout2.addView(textView3, h3f.k(0.0f, 6.0f, 0.0f, 0.0f, -2, -2));
+        }
+        linearLayout.addView(linearLayout2, h3f.p(0, -2, 1.0f, 16));
+        if (!TextUtils.isEmpty(spannableStringBuilder)) {
+            TextView textView4 = new TextView(context);
+            textView4.setTypeface(bm.o());
+            textView4.setTextSize(1, 14.0f);
+            textView4.setGravity(21);
+            textView4.setText(spannableStringBuilder);
+            if (spannableStringBuilder.toString().startsWith("+")) {
+                i = cyb.dk;
+            }
+            ezb.X(textView4, i, yxbVar);
+            linearLayout.addView(textView4, h3f.q(-2, -2, 0.0f, 16, 8, 0, 0, 0));
+        }
+        return linearLayout;
+    }
+
+    public static JSONObject f(y85 y85Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, byte[] bArr2, int i) {
+        if (tonconnectsession.client_id == null) {
+            gi6.j("Missing registered session key");
+            return null;
+        }
+        JSONObject jSONObject = new JSONObject(WalletEngine2.tonConnectCrypto(y85Var, tonconnectsession, str, bArr, new JSONObject().put("decrypt", Base64.encodeToString(bArr2, 2))).getString("plaintext"));
+        Object obj = jSONObject.get("id");
+        if (!(obj instanceof String) || !((String) obj).matches("[\\x20-\\x7e]{1,100}")) {
+            gi6.j("Request ID must contain 1–100 printable ASCII characters");
+            return null;
+        }
+        try {
+            String string = jSONObject.getString("method");
+            JSONArray jSONArray = jSONObject.getJSONArray("params");
+            if ("disconnect".equals(string)) {
+                if (jSONArray.length() != 0) {
+                    throw new IllegalArgumentException("Disconnect takes no parameters");
+                }
+            } else if ("sendTransaction".equals(string) || "signMessage".equals(string)) {
+                if (jSONArray.length() != 1 || !(jSONArray.get(0) instanceof String)) {
+                    throw new IllegalArgumentException("Expected one JSON transaction parameter");
+                }
+                JSONObject jSONObject2 = new JSONObject(jSONArray.getString(0));
+                I(jSONObject2, str, i);
+                jSONObject.put("transaction", jSONObject2);
+            } else if (!"signData".equals(string)) {
+                jSONObject.put("errorCode", 400).put("errorMessage", "Method is not supported");
+            } else {
+                if (jSONArray.length() != 1 || !(jSONArray.get(0) instanceof String)) {
+                    throw new IllegalArgumentException("Expected one JSON data parameter");
+                }
+                JSONObject jSONObject3 = new JSONObject(jSONArray.getString(0));
+                G(str, jSONObject3);
+                jSONObject.put("data", jSONObject3);
+            }
+        } catch (Exception e) {
+            jSONObject.put("errorCode", 1).put("errorMessage", e.getMessage());
+        }
+        if (tonconnectsession.closed || tonconnectsession.closing || tonconnectsession.pending || tonconnectsession.manifest == null) {
+            jSONObject.put("errorCode", 100).put("errorMessage", "Unknown app");
+        }
+        return jSONObject;
+    }
+
+    public static TextView g(Context context, String str, yxb yxbVar) {
+        TextView textView = new TextView(context);
+        ct8.w(textView, 1, 14.0f);
+        ezb.X(textView, cyb.xi, yxbVar);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) str);
+        textView.setText(spannableStringBuilder);
+        return textView;
+    }
+
+    public static String h(String str, Exception exc) {
+        bg4.e("[gram-wallet] TON Connect ".concat(str), exc);
+        String message = exc.getMessage();
+        return (message == null || message.isEmpty()) ? exc.getClass().getSimpleName() : message;
+    }
+
+    public static SpannableStringBuilder j(long j) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        SpannableString spannableString = new SpannableString("GRAM");
+        spannableString.setSpan(new ip2(R.drawable.wallet_gram_large, 0), 0, spannableString.length(), 33);
+        spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+        spannableStringBuilder.append((CharSequence) c.s(-j, true)).append((CharSequence) " ");
+        int length = spannableStringBuilder.length();
+        spannableStringBuilder.append((CharSequence) hi6.M0(2131749254, null));
+        spannableStringBuilder.setSpan(new ForegroundColorSpan(-9577217), length, spannableStringBuilder.length(), 33);
+        return spannableStringBuilder;
+    }
+
+    public static String k(long j, long j2) {
+        StringBuilder o = ct8.o(j, "tonconnect_reply.", ".");
+        o.append(j2);
+        return o.toString();
+    }
+
+    public static void m(String str, String str2) {
+        if (str2 != null) {
+            bg4.d("[gram-wallet] TON Connect " + str + ": " + str2);
+        }
+    }
+
+    public static String n(String str) {
+        URI create = URI.create(str);
+        if ("https".equalsIgnoreCase(create.getScheme()) && create.getHost() != null) {
+            return create.getHost().toLowerCase(Locale.ROOT);
+        }
+        gi6.j("Manifest URL must use HTTPS and include a host");
+        return null;
+    }
+
+    public static void q(Context context, int i, long j, int i2, yxb yxbVar, nc6 nc6Var) {
+        c D = c.D(i);
+        eb5 eb5Var = D.g;
+        ka5 ka5Var = new ka5(context, i, D, yxbVar, nc6Var);
+        if (eb5Var.h || eb5Var.g != null) {
+            ka5Var.a(null, "A TON Connect request is already open");
+            return;
+        }
+        String string = lj7.s1(eb5Var.a).a4.getString(k(j, i2), null);
+        if (string == null) {
+            eb5Var.h = true;
+            eb5Var.b.E0(new ge7((Object) eb5Var, j, (Object) ka5Var, i2, (byte) 6));
+            return;
+        }
+        eb5Var.h = true;
+        l85 l85Var = new l85(eb5Var, ka5Var, (byte) 4);
+        try {
+            eb5Var.E(j, i2, new JSONObject(string), l85Var);
+        } catch (Exception e) {
+            l85Var.a(h("restore response", e));
+        }
+    }
+
+    public static bb5 r(y85 y85Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, String str2, String str3, String str4, TL_wallet.tonConnectChallenge tonconnectchallenge, int i) {
+        JSONObject jSONObject = new JSONObject(str2);
+        if (!str3.equals(jSONObject.getString("manifestUrl"))) {
+            gi6.j("Manifest URL changed");
+            return null;
+        }
+        String n = n(str3);
+        TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession.manifest;
+        if (tonconnectmanifest != null && n.equals(n(tonconnectmanifest.url))) {
+            return s(y85Var, tonconnectsession, str, bArr, jSONObject.getJSONArray("items"), n, str4, tonconnectchallenge, i);
+        }
+        gi6.j("Manifest domain does not match the connection request");
+        return null;
+    }
+
+    public static bb5 s(y85 y85Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, String str2, String str3, TL_wallet.tonConnectChallenge tonconnectchallenge, int i) {
+        JSONObject jSONObject;
+        String str4;
+        int i2;
+        String str5;
+        String str6;
+        y85 y85Var2 = y85Var;
+        JSONArray jSONArray2 = jSONArray;
+        if (jSONArray2.length() == 0) {
+            gi6.j("Empty connect request");
+            return null;
+        }
+        String str7 = "account";
+        JSONObject put = new JSONObject().put("account", tonconnectchallenge != null);
+        HashSet hashSet = new HashSet();
+        int i3 = 0;
+        while (true) {
+            String str8 = "ton_proof";
+            TL_wallet.walletOwnershipProof walletownershipproof = null;
+            String str9 = "ton_addr";
+            if (i3 >= jSONArray2.length()) {
+                if (!hashSet.contains("ton_addr")) {
+                    gi6.j("Missing ton_addr item");
+                    return null;
+                }
+                if (tonconnectchallenge != null) {
+                    put.put("challenge", Base64.encodeToString(tonconnectchallenge.challenge, 2));
+                }
+                JSONObject jSONObject2 = WalletEngine2.tonConnectCrypto(y85Var2, tonconnectsession, str, bArr, put);
+                if (tonconnectchallenge == null) {
+                    return new bb5(jSONObject2);
+                }
+                if (tonconnectchallenge.event_id < 0) {
+                    gi6.j("Invalid connect event ID");
+                    return null;
+                }
+                JSONArray jSONArray3 = new JSONArray();
+                int i4 = 0;
+                while (i4 < jSONArray2.length()) {
+                    JSONObject jSONObject3 = jSONArray2.getJSONObject(i4);
+                    String string = jSONObject3.getString("name");
+                    if (str9.equals(string)) {
+                        jSONArray3.put(jSONObject2.getJSONObject(str7));
+                        jSONObject = jSONObject2;
+                        str4 = str9;
+                        i2 = i4;
+                        str5 = str7;
+                        str6 = str8;
+                    } else if (str8.equals(string)) {
+                        String string2 = jSONObject3.getString("payload");
+                        str4 = str9;
+                        i2 = i4;
+                        JSONObject jSONObject4 = WalletEngine2.tonConnectCrypto(y85Var2, tonconnectsession, str, bArr, new JSONObject().put("proofDomain", str2).put("proofPayload", string2).put("timestamp", i));
+                        str5 = str7;
+                        TL_wallet.walletOwnershipProof walletownershipproof2 = new TL_wallet.walletOwnershipProof();
+                        walletownershipproof2.timestamp = i;
+                        str6 = str8;
+                        jSONObject = jSONObject2;
+                        walletownershipproof2.signature = Base64.decode(jSONObject4.getString("signature"), 2);
+                        jSONArray3.put(new JSONObject().put("name", string).put("proof", new JSONObject().put("timestamp", i).put("domain", new JSONObject().put("lengthBytes", str2.getBytes(StandardCharsets.UTF_8).length).put("value", str2)).put("payload", string2).put("signature", jSONObject4.getString("signature"))));
+                        walletownershipproof = walletownershipproof2;
+                    } else {
+                        jSONObject = jSONObject2;
+                        str4 = str9;
+                        i2 = i4;
+                        str5 = str7;
+                        str6 = str8;
+                        jSONArray3.put(new JSONObject().put("name", string).put("error", new JSONObject().put("code", 400).put("message", "Method is not supported")));
+                    }
+                    i4 = i2 + 1;
+                    y85Var2 = y85Var;
+                    jSONArray2 = jSONArray;
+                    str9 = str4;
+                    str7 = str5;
+                    str8 = str6;
+                    jSONObject2 = jSONObject;
+                }
+                JSONObject jSONObject5 = jSONObject2;
+                JSONObject put2 = new JSONObject().put("event", "connect").put("id", tonconnectchallenge.event_id).put("payload", new JSONObject().put("items", jSONArray3).put("device", new JSONObject().put("platform", "android").put("appName", "telegram").put("appVersion", o21.c).put("maxProtocolVersion", 2).put("features", new JSONArray().put(new JSONObject().put("name", "SendTransaction").put("maxMessages", rv7.d4)).put(new JSONObject().put("name", "SignMessage").put("maxMessages", rv7.d4)).put(new JSONObject().put("name", "SignData").put("types", new JSONArray().put("text").put("binary").put("cell"))))));
+                if (str3 != null) {
+                    put2.put("response", new JSONObject().put("error", new JSONObject().put("code", 400).put("message", "Embedded request is not supported")));
+                }
+                JSONObject jSONObject6 = WalletEngine2.tonConnectCrypto(y85Var, tonconnectsession, str, bArr, new JSONObject().put("encrypt", put2));
+                jSONObject6.put("challengeAnswer", jSONObject5.getString("challengeAnswer"));
+                bb5 bb5Var = new bb5(jSONObject6);
+                bb5Var.d = walletownershipproof;
+                return bb5Var;
+            }
+            JSONObject jSONObject7 = jSONArray2.getJSONObject(i3);
+            int i5 = i3;
+            if (!hashSet.add(jSONObject7.getString("name"))) {
+                gi6.j("Duplicate connect item");
+                return null;
+            }
+            if ("ton_addr".equals(jSONObject7.getString("name")) && jSONObject7.has("network") && !"-239".equals(jSONObject7.getString("network"))) {
+                gi6.j("Requested network does not match the wallet network");
+                return null;
+            }
+            if ("ton_proof".equals(jSONObject7.getString("name"))) {
+                if (str2.replaceFirst("\\.$", "").equals("telegram.org")) {
+                    gi6.j("The telegram.org proof domain is reserved for wallet import");
+                    return null;
+                }
+                jSONObject7.getString("payload");
+            }
+            i3 = i5 + 1;
+        }
+    }
+
+    public static bb5 t(y85 y85Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, long j) {
+        if (j < 0 || tonconnectsession.client_id == null) {
+            gi6.j("Invalid disconnect session or event ID");
+            return null;
+        }
+        return new bb5(WalletEngine2.tonConnectCrypto(y85Var, tonconnectsession, str, bArr, new JSONObject().put("encrypt", new JSONObject().put("event", "disconnect").put("id", j).put("payload", new JSONObject()))));
+    }
+
+    public static TextView v(Context context, CharSequence charSequence, int i, yxb yxbVar) {
+        TextView textView = new TextView(context);
+        textView.setText(charSequence);
+        textView.setTextSize(1, i);
+        ezb.X(textView, cyb.A6, yxbVar);
+        textView.setGravity(17);
+        return textView;
+    }
+
+    public static boolean w(za5 za5Var) {
+        if (za5Var != null) {
+            try {
+                JSONArray jSONArray = new JSONObject(za5Var.a).getJSONArray("items");
+                for (int i = 0; i < jSONArray.length(); i++) {
+                    if ("ton_proof".equals(jSONArray.getJSONObject(i).optString("name"))) {
+                        return true;
+                    }
+                }
+            } catch (Exception e) {
+                h("read proof request", e);
+            }
+        }
+        return false;
+    }
+
+    public static String x(String str, JSONObject jSONObject) {
+        Object obj = jSONObject.get(str);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        gi6.j(str.concat(" must be a string"));
+        return null;
+    }
+
+    public static String z(TLRPC.TL_error tL_error, String str) {
+        String str2;
+        if (tL_error == null) {
+            str2 = str.concat(" returned an empty or unsuccessful response");
+        } else {
+            str2 = tL_error.text;
+            if (str2 == null) {
+                str2 = "RPC error " + tL_error.code;
+            }
+        }
+        StringBuilder p = ct8.p("[gram-wallet] TON Connect ", str, ": ");
+        p.append(tL_error == null ? "" : ps9.k(new StringBuilder("code="), tL_error.code, " "));
+        p.append(str2);
+        bg4.d(p.toString());
+        return str2;
+    }
+
+    public final boolean A(ab5 ab5Var) {
+        if (ab5Var.q) {
+            return false;
+        }
+        String str = ab5Var.h;
+        c cVar = this.b;
+        return Objects.equals(str, cVar.y()) && Arrays.equals(ab5Var.g, cVar.E());
+    }
+
+    public final void B(ab5 ab5Var, y85 y85Var, xmc xmcVar) {
+        WalletEngine2 walletEngine2 = this.b.b;
+        if (walletEngine2 != null) {
+            boolean A = A(ab5Var);
+            int i = ab5Var.b;
+            TL_wallet.tonConnectSession tonconnectsession = ab5Var.a;
+            if (A && !i(ab5Var)) {
+                String string = lj7.s1(this.a).a4.getString(k(tonconnectsession.id, i).concat(".transfer"), null);
+                if (string == null) {
+                    walletEngine2.prepareTonConnectTransfer(y85Var, ab5Var.f, "ton-connect:" + tonconnectsession.id + ":" + i, new wv0((Object) this, (Object) ab5Var, (Object) y85Var, (Object) xmcVar, (byte) 9));
+                    return;
+                }
+                try {
+                    JSONObject jSONObject = new JSONObject(string);
+                    TL_wallet.sendTransfer sendtransfer = new TL_wallet.sendTransfer();
+                    sendtransfer.user_id = new TLRPC.TL_inputUserEmpty();
+                    sendtransfer.data_normal = Base64.decode(jSONObject.getString("boc"), 2);
+                    sendtransfer.random_id = jSONObject.getLong("randomId");
+                    this.f.sendRequestTyped(sendtransfer, new tc((byte) 0), new xn1(this, xmcVar, ab5Var, y85Var, sendtransfer, (byte) 6));
+                    return;
+                } catch (Exception e) {
+                    xmcVar.a(h("restore transfer", e));
+                    return;
+                }
+            }
+        }
+        y(ab5Var, y85Var, null, 0, "Wallet unavailable or request expired", xmcVar);
+    }
+
+    public final void E(long j, int i, JSONObject jSONObject, xmc xmcVar) {
+        TL_wallet.tonConnectSubmitResponse tonconnectsubmitresponse = new TL_wallet.tonConnectSubmitResponse();
+        tonconnectsubmitresponse.session_id = j;
+        tonconnectsubmitresponse.msg_id = i;
+        tonconnectsubmitresponse.trace_id = jSONObject.optString("traceId", null);
+        tonconnectsubmitresponse.body = Base64.decode(jSONObject.optString("body"), 2);
+        this.f.sendRequestTyped(tonconnectsubmitresponse, new tc((byte) 0), new hh(this, xmcVar, jSONObject, j, i));
+    }
+
+    public final boolean c(za5 za5Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr) {
+        TL_wallet.tonConnectManifest tonconnectmanifest;
+        TL_wallet.tonConnectSession tonconnectsession2 = za5Var.e;
+        if (tonconnectsession2.closed || tonconnectsession2.closing || tonconnectsession2.manifest_error != null || (tonconnectmanifest = tonconnectsession2.manifest) == null || !Objects.equals(tonconnectmanifest.url, tonconnectsession.manifest.url) || !Objects.equals(za5Var.e.manifest.name, tonconnectsession.manifest.name)) {
+            return false;
+        }
+        TLRPC.WebDocument webDocument = za5Var.e.manifest.icon;
+        TLRPC.WebDocument webDocument2 = tonconnectsession.manifest.icon;
+        if ((webDocument != webDocument2 && (webDocument == null || webDocument2 == null || !Objects.equals(webDocument.url, webDocument2.url))) || !Arrays.equals(za5Var.e.nonce, tonconnectsession.nonce)) {
+            return false;
+        }
+        c cVar = this.b;
+        return str.equals(cVar.y()) && Arrays.equals(bArr, cVar.E());
+    }
+
+    public final void d(int i, long j, xmc xmcVar) {
+        long j2 = i;
+        lj7.s1(this.a).a4.edit().remove(k(j, j2)).remove(k(j, j2).concat(".transfer")).apply();
+        ab5 ab5Var = this.g;
+        if (ab5Var != null && ab5Var.a.id == j && ab5Var.b == i) {
+            ab5Var.n = true;
+        }
+        xmcVar.a(null);
+    }
+
+    public final void e(ab5 ab5Var, boolean z, xmc xmcVar) {
+        boolean z2 = ab5Var.m;
+        TL_wallet.tonConnectSession tonconnectsession = ab5Var.a;
+        if (z2) {
+            return;
+        }
+        if (ab5Var.n || i(ab5Var) || !A(ab5Var) || !(z || ab5Var.l >= 0 || "disconnect".equals(ab5Var.e) || ab5Var.p)) {
+            xmcVar.a("Request expired, was processed, or the wallet changed");
+            return;
+        }
+        ab5Var.m = true;
+        rd rdVar = new rd(this, ab5Var, xmcVar, (byte) 24);
+        String string = lj7.s1(this.a).a4.getString(k(tonconnectsession.id, ab5Var.b), null);
+        if (string == null) {
+            this.b.F(true, false, false, new j85(this, rdVar, ab5Var, z, (byte) 1));
+            return;
+        }
+        try {
+            try {
+                E(tonconnectsession.id, ab5Var.b, new JSONObject(string), rdVar);
+            } catch (Exception e) {
+                e = e;
+                rdVar = rdVar;
+                rdVar.a(h("restore response", e));
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+    public final boolean i(ab5 ab5Var) {
+        long currentTime = this.f.getCurrentTime();
+        if (ab5Var.c <= currentTime) {
+            return true;
+        }
+        db5 db5Var = ab5Var.f;
+        if (db5Var == null) {
+            return false;
+        }
+        long j = db5Var.a;
+        return j != 0 && j <= currentTime;
+    }
+
+    public final /* synthetic */ void l(TL_wallet.tonConnectSession tonconnectsession, String str, g82 g82Var) {
+        if (this.c.remove(Long.valueOf(tonconnectsession.id))) {
+            if (str == null) {
+                Collection.-EL.removeIf(this.d, new fa5(tonconnectsession, (byte) 1));
+                this.b.W();
+            }
+            g82Var.a(str);
+        }
+    }
+
+    public final void o(int i, long j) {
+        ab5 ab5Var = this.g;
+        if (ab5Var == null || ab5Var.a.id != j || ab5Var.b != i || ab5Var.m) {
+            return;
+        }
+        ab5Var.n = true;
+        Runnable runnable = ab5Var.r;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final void p(TL_wallet.tonConnectSession tonconnectsession) {
+        TL_wallet.tonConnectManifest tonconnectmanifest;
+        TL_wallet.tonConnectManifest tonconnectmanifest2;
+        TLRPC.WebDocument webDocument;
+        TLRPC.WebDocument webDocument2;
+        fa5 fa5Var = new fa5(tonconnectsession, (byte) 0);
+        ArrayList arrayList = this.d;
+        Collection.-EL.removeIf(arrayList, fa5Var);
+        if (!tonconnectsession.closed) {
+            arrayList.add(tonconnectsession);
+        }
+        ab5 ab5Var = this.g;
+        if (ab5Var != null) {
+            TL_wallet.tonConnectSession tonconnectsession2 = ab5Var.a;
+            if (tonconnectsession2.id == tonconnectsession.id && (tonconnectsession.closed || tonconnectsession.closing || !Objects.equals(tonconnectsession.client_id, tonconnectsession2.client_id) || !Arrays.equals(tonconnectsession.nonce, tonconnectsession2.nonce) || (tonconnectmanifest = tonconnectsession.manifest) == null || (tonconnectmanifest2 = tonconnectsession2.manifest) == null || !Objects.equals(tonconnectmanifest.url, tonconnectmanifest2.url) || !Objects.equals(tonconnectsession.manifest.name, tonconnectsession2.manifest.name) || ((webDocument = tonconnectsession.manifest.icon) != (webDocument2 = tonconnectsession2.manifest.icon) && (webDocument == null || webDocument2 == null || !Objects.equals(webDocument.url, webDocument2.url))))) {
+                ab5Var.q = true;
+                o(ab5Var.b, tonconnectsession.id);
+            }
+        }
+        rv7.f(this.a).k(rv7.e4, this.b, tonconnectsession);
+    }
+
+    public final void u(ab5 ab5Var) {
+        ab5Var.r = null;
+        if (ab5Var.m || this.g != ab5Var) {
+            return;
+        }
+        this.g = null;
+    }
+
+    public final void y(ab5 ab5Var, y85 y85Var, Object obj, int i, String str, xmc xmcVar) {
+        Utilities.e.b(new pu((Object) this, (Object) ab5Var, i, obj, (Object) str, (Object) y85Var, (Object) xmcVar, (byte) 6));
     }
 }

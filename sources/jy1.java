@@ -5,15 +5,15 @@ import android.content.Context;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class jy1 extends i02 {
     public final /* synthetic */ ChatActivityEnterView A0;
     public final /* synthetic */ byte z0 = 0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar) {
-        super(R.drawable.input_done, rxbVar, context, true);
+    public jy1(ChatActivityEnterView chatActivityEnterView, Context context, yxb yxbVar) {
+        super(R.drawable.input_done, yxbVar, context, true);
         this.A0 = chatActivityEnterView;
     }
 
@@ -43,8 +43,8 @@ public final class jy1 extends i02 {
     public final boolean f() {
         switch (this.z0) {
             case 0:
-                yc7 yc7Var = this.A0.M0;
-                if ((yc7Var == null || yc7Var.u0) && this.w <= 0) {
+                bd7 bd7Var = this.A0.M0;
+                if ((bd7Var == null || bd7Var.u0) && this.w <= 0) {
                 }
                 break;
         }
@@ -76,8 +76,8 @@ public final class jy1 extends i02 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, rxb rxbVar) {
-        super(i, rxbVar, activity, true);
+    public jy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, yxb yxbVar) {
+        super(i, yxbVar, activity, true);
         this.A0 = chatActivityEnterView;
     }
 }

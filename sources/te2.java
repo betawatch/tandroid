@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class te2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,12 +17,12 @@ public final /* synthetic */ class te2 implements Runnable {
         ze2 ze2Var = this.b;
         switch (b) {
             case 0:
-                ov7.f(ze2Var.C.a).k(ov7.x2, Long.valueOf(ze2Var.c), Long.valueOf(ze2Var.b.id), Boolean.FALSE);
+                rv7.f(ze2Var.C.a).k(rv7.x2, Long.valueOf(ze2Var.c), Long.valueOf(ze2Var.b.id), Boolean.FALSE);
                 break;
             case 1:
                 ze2Var.E = false;
                 ze2Var.d();
-                ov7.f(ze2Var.C.a).k(ov7.D2, new Object[0]);
+                rv7.f(ze2Var.C.a).k(rv7.D2, new Object[0]);
                 break;
             case 2:
             default:

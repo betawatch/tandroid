@@ -2,84 +2,84 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class in0 implements za4 {
+public final class in0 implements bb4 {
     public final /* synthetic */ byte a;
-    public final zva b;
+    public final cwa b;
 
     public in0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new zva(35152, 2, "image/png");
+                this.b = new cwa(35152, 2, "image/png");
                 break;
             default:
-                this.b = new zva(16973, 2, "image/bmp");
+                this.b = new cwa(16973, 2, "image/bmp");
                 break;
         }
     }
 
-    @Override // za4
-    public final za4 a() {
+    @Override // bb4
+    public final bb4 a() {
         byte b = this.a;
         return this;
     }
 
-    @Override // za4
-    public final int b(ab4 ab4Var, e31 e31Var) {
+    @Override // bb4
+    public final int b(cb4 cb4Var, e31 e31Var) {
         byte b = this.a;
-        zva zvaVar = this.b;
+        cwa cwaVar = this.b;
         switch (b) {
         }
-        return zvaVar.b(ab4Var, e31Var);
+        return cwaVar.b(cb4Var, e31Var);
     }
 
-    @Override // za4
-    public final boolean c(ab4 ab4Var) {
+    @Override // bb4
+    public final boolean c(cb4 cb4Var) {
         byte b = this.a;
-        zva zvaVar = this.b;
+        cwa cwaVar = this.b;
         switch (b) {
         }
-        return zvaVar.c(ab4Var);
+        return cwaVar.c(cb4Var);
     }
 
-    @Override // za4
+    @Override // bb4
     public final void d(long j, long j2) {
         byte b = this.a;
-        zva zvaVar = this.b;
+        cwa cwaVar = this.b;
         switch (b) {
             case 0:
-                zvaVar.d(j, j2);
+                cwaVar.d(j, j2);
                 break;
             default:
-                zvaVar.d(j, j2);
+                cwaVar.d(j, j2);
                 break;
         }
     }
 
-    @Override // za4
+    @Override // bb4
     public final List e() {
         byte b = this.a;
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
-    @Override // za4
-    public final void f(bb4 bb4Var) {
+    @Override // bb4
+    public final void f(db4 db4Var) {
         byte b = this.a;
-        zva zvaVar = this.b;
+        cwa cwaVar = this.b;
         switch (b) {
             case 0:
-                zvaVar.f(bb4Var);
+                cwaVar.f(db4Var);
                 break;
             default:
-                zvaVar.f(bb4Var);
+                cwaVar.f(db4Var);
                 break;
         }
     }
 
-    @Override // za4
+    @Override // bb4
     public final void release() {
         byte b = this.a;
     }

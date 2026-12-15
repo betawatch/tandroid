@@ -5,15 +5,15 @@ import java.lang.annotation.Annotation;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class gb1 implements n36, Serializable {
+public abstract class gb1 implements p36, Serializable {
     public static final Object NO_RECEIVER = fb1.a;
     private final boolean isTopLevel;
     private final String name;
     private final Class owner;
     protected final Object receiver;
-    private transient n36 reflected;
+    private transient p36 reflected;
     private final String signature;
 
     public gb1(Object obj, Class cls, String str, String str2, boolean z) {
@@ -24,32 +24,32 @@ public abstract class gb1 implements n36, Serializable {
         this.isTopLevel = z;
     }
 
-    @Override // n36
+    @Override // p36
     public Object call(Object... objArr) {
         return getReflected().call(objArr);
     }
 
-    @Override // n36
+    @Override // p36
     public Object callBy(Map map) {
         return getReflected().callBy(map);
     }
 
-    public n36 compute() {
-        n36 n36Var = this.reflected;
-        if (n36Var != null) {
-            return n36Var;
+    public p36 compute() {
+        p36 p36Var = this.reflected;
+        if (p36Var != null) {
+            return p36Var;
         }
-        n36 computeReflected = computeReflected();
+        p36 computeReflected = computeReflected();
         this.reflected = computeReflected;
         return computeReflected;
     }
 
-    public n36 computeReflected() {
-        oh9.a.getClass();
+    public p36 computeReflected() {
+        rh9.a.getClass();
         return this;
     }
 
-    @Override // m36
+    @Override // o36
     public List<Annotation> getAnnotations() {
         return getReflected().getAnnotations();
     }
@@ -62,27 +62,27 @@ public abstract class gb1 implements n36, Serializable {
         return this.name;
     }
 
-    public o36 getOwner() {
+    public q36 getOwner() {
         Class cls = this.owner;
         if (cls == null) {
             return null;
         }
         if (!this.isTopLevel) {
-            return oh9.a(cls);
+            return rh9.a(cls);
         }
-        oh9.a.getClass();
-        return new x28(cls);
+        rh9.a.getClass();
+        return new b38(cls);
     }
 
-    @Override // n36
+    @Override // p36
     public List<Object> getParameters() {
         return getReflected().getParameters();
     }
 
-    public abstract n36 getReflected();
+    public abstract p36 getReflected();
 
-    @Override // n36
-    public s36 getReturnType() {
+    @Override // p36
+    public u36 getReturnType() {
         getReflected().getReturnType();
         return null;
     }
@@ -91,27 +91,27 @@ public abstract class gb1 implements n36, Serializable {
         return this.signature;
     }
 
-    @Override // n36
+    @Override // p36
     public List<Object> getTypeParameters() {
         return getReflected().getTypeParameters();
     }
 
-    @Override // n36
-    public t36 getVisibility() {
+    @Override // p36
+    public v36 getVisibility() {
         return getReflected().getVisibility();
     }
 
-    @Override // n36
+    @Override // p36
     public boolean isAbstract() {
         return getReflected().isAbstract();
     }
 
-    @Override // n36
+    @Override // p36
     public boolean isFinal() {
         return getReflected().isFinal();
     }
 
-    @Override // n36
+    @Override // p36
     public boolean isOpen() {
         return getReflected().isOpen();
     }

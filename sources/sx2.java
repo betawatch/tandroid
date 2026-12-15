@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -47,9 +47,9 @@ public final /* synthetic */ class sx2 implements Runnable {
     /* JADX WARN: Removed duplicated region for block: B:45:0x00eb  */
     /* JADX WARN: Removed duplicated region for block: B:48:0x00f8  */
     /* JADX WARN: Removed duplicated region for block: B:9:0x004f  */
-    /* JADX WARN: Type inference failed for: r1v19, types: [sc6] */
+    /* JADX WARN: Type inference failed for: r1v19, types: [uc6] */
     /* JADX WARN: Type inference failed for: r6v2, types: [j$.util.concurrent.ConcurrentHashMap] */
-    /* JADX WARN: Type inference failed for: r7v6, types: [ur3] */
+    /* JADX WARN: Type inference failed for: r7v6, types: [wr3] */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -64,7 +64,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                 final byte b = this.b;
                 final ArrayList arrayList4 = (ArrayList) this.e;
                 by2Var.getMessagesController().k4(arrayList3, b == 1);
-                final ro6 ro6Var = new ro6();
+                final to6 to6Var = new to6();
                 final boolean isEmpty = arrayList4.isEmpty();
                 if (b == 2 && !by2Var.f0.isEmpty()) {
                     int i = 0;
@@ -80,7 +80,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                 for (int i2 = 0; i2 < arrayList4.size(); i2++) {
                     TLRPC.User X1 = by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) arrayList4.get(i2)).user_id));
                     if (X1 != null) {
-                        ro6Var.k(X1.id, X1);
+                        to6Var.k(X1.id, X1);
                     }
                 }
                 Utilities.d.b(new Runnable() { // from class: tx2
@@ -98,7 +98,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                         final by2 by2Var2 = by2.this;
                         ArrayList arrayList6 = by2Var2.x;
                         if (o21.a) {
-                            zf4.b("done loading contacts");
+                            bg4.b("done loading contacts");
                         }
                         final byte b2 = b;
                         ArrayList arrayList7 = arrayList4;
@@ -115,10 +115,10 @@ public final /* synthetic */ class sx2 implements Runnable {
                             while (i6 < size) {
                                 if (i6 == -1) {
                                     j2 = j3;
-                                    r = my6.r(j4, by2Var2.getUserConfig().h);
+                                    r = py6.r(j4, by2Var2.getUserConfig().h);
                                 } else {
                                     j2 = j3;
-                                    r = my6.r(j4, ((TLRPC.TL_contact) arrayList8.get(i6)).user_id);
+                                    r = py6.r(j4, ((TLRPC.TL_contact) arrayList8.get(i6)).user_id);
                                 }
                                 j4 = r;
                                 i6++;
@@ -139,7 +139,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                         final boolean z = false;
                         while (i7 < arrayList7.size()) {
                             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList7.get(i7);
-                            if (ij7.s1(by2Var2.currentAccount).X1(Long.valueOf(tL_contact.user_id)) == null && tL_contact.user_id != by2Var2.getUserConfig().e()) {
+                            if (lj7.s1(by2Var2.currentAccount).X1(Long.valueOf(tL_contact.user_id)) == null && tL_contact.user_id != by2Var2.getUserConfig().e()) {
                                 arrayList7.remove(i7);
                                 i7--;
                                 z = true;
@@ -147,12 +147,12 @@ public final /* synthetic */ class sx2 implements Runnable {
                             i7++;
                         }
                         if (b2 != 1) {
-                            by2Var2.getMessagesStorage().p1(arrayList3, null, true, true);
-                            by2Var2.getMessagesStorage().f1(arrayList7, b2 != 2);
+                            by2Var2.getMessagesStorage().q1(arrayList3, null, true, true);
+                            by2Var2.getMessagesStorage().g1(arrayList7, b2 != 2);
                         }
                         Collator u = by2.u();
-                        ro6 ro6Var2 = ro6Var;
-                        Collections.sort(arrayList7, new ox2(ro6Var2, u, (byte) 1));
+                        to6 to6Var2 = to6Var;
+                        Collections.sort(arrayList7, new ox2(to6Var2, u, (byte) 1));
                         ConcurrentHashMap concurrentHashMap2 = new ConcurrentHashMap(20, 1.0f, 2);
                         final HashMap hashMap3 = new HashMap();
                         final HashMap hashMap4 = new HashMap();
@@ -169,7 +169,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                             TLRPC.TL_contact tL_contact2 = (TLRPC.TL_contact) arrayList7.get(i5);
                             boolean z2 = z;
                             ArrayList arrayList11 = arrayList6;
-                            TLRPC.User user = (TLRPC.User) ro6Var2.f(tL_contact2.user_id);
+                            TLRPC.User user = (TLRPC.User) to6Var2.f(tL_contact2.user_id);
                             if (user == null) {
                                 arrayList5 = arrayList7;
                                 concurrentHashMap = concurrentHashMap2;
@@ -186,7 +186,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                                     i4 = 0;
                                     hashMap.put(user.phone.substring(Math.max(0, r11.length() - 7)), tL_contact2);
                                 }
-                                String k = klc.k(user, true);
+                                String k = rlc.k(user, true);
                                 concurrentHashMap = concurrentHashMap2;
                                 if (k.length() > 1) {
                                     k = k.substring(i4, 1);
@@ -253,7 +253,7 @@ public final /* synthetic */ class sx2 implements Runnable {
                                 }
                                 Utilities.h.b(new rx2(by2Var3, new ArrayList(by2Var3.f0), b4));
                                 by2Var3.N();
-                                by2Var3.getNotificationCenter().k(ov7.N, new Object[0]);
+                                by2Var3.getNotificationCenter().k(rv7.N, new Object[0]);
                                 if (b3 == 1 || z4) {
                                     by2Var3.J(false);
                                 } else {
@@ -277,74 +277,74 @@ public final /* synthetic */ class sx2 implements Runnable {
                 });
                 break;
             case 1:
-                pt5 pt5Var = (pt5) this.c;
+                rt5 rt5Var = (rt5) this.c;
                 String str = (String) this.d;
                 byte b2 = this.b;
                 File file = (File) this.e;
-                ?? r6 = pt5Var.i;
-                HashMap hashMap = pt5Var.g;
-                HashMap hashMap2 = pt5Var.l;
-                nt5 nt5Var = (nt5) hashMap2.get(str);
-                if (nt5Var != null && nt5Var.a != null) {
-                    pt5Var.r(b2, file, nt5Var);
+                ?? r6 = rt5Var.i;
+                HashMap hashMap = rt5Var.g;
+                HashMap hashMap2 = rt5Var.l;
+                pt5 pt5Var = (pt5) hashMap2.get(str);
+                if (pt5Var != null && pt5Var.a != null) {
+                    rt5Var.r(b2, file, pt5Var);
                     hashMap2.remove(str);
                 }
-                dt5 dt5Var = (dt5) hashMap.get(str);
-                if (dt5Var != null) {
-                    ArrayList arrayList5 = dt5Var.v;
+                ft5 ft5Var = (ft5) hashMap.get(str);
+                if (ft5Var != null) {
+                    ArrayList arrayList5 = ft5Var.v;
                     hashMap.remove(str);
-                    pt5Var.h.remove(str);
+                    rt5Var.h.remove(str);
                     ArrayList arrayList6 = new ArrayList();
                     for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                        String str2 = (String) dt5Var.x.get(i3);
-                        String str3 = (String) dt5Var.y.get(i3);
-                        int intValue = ((Integer) dt5Var.z.get(i3)).intValue();
+                        String str2 = (String) ft5Var.x.get(i3);
+                        String str3 = (String) ft5Var.y.get(i3);
+                        int intValue = ((Integer) ft5Var.z.get(i3)).intValue();
                         ImageReceiver imageReceiver = (ImageReceiver) arrayList5.get(i3);
-                        int intValue2 = ((Integer) dt5Var.w.get(i3)).intValue();
-                        dt5 dt5Var2 = (dt5) r6.get(str2);
-                        if (dt5Var2 == null) {
-                            dt5Var2 = new dt5(pt5Var);
-                            dt5Var2.a = dt5Var.a;
-                            dt5Var2.h = dt5Var.h;
-                            dt5Var2.o = dt5Var.o;
-                            dt5Var2.p = file;
-                            dt5Var2.j = dt5Var.j;
-                            dt5Var2.c = dt5Var.c;
-                            dt5Var2.d = str2;
-                            dt5Var2.n = dt5Var.n;
-                            dt5Var2.i = dt5Var.i;
-                            dt5Var2.m = intValue;
-                            dt5Var2.g = dt5Var.g;
-                            dt5Var2.r = dt5Var.r;
-                            dt5Var2.u = new et5(pt5Var, dt5Var2);
-                            dt5Var2.f = str3;
-                            dt5Var2.l = dt5Var.l;
-                            r6.put(str2, dt5Var2);
-                            pt5Var.j.add(pt5.j(str2));
-                            arrayList6.add(dt5Var2.u);
+                        int intValue2 = ((Integer) ft5Var.w.get(i3)).intValue();
+                        ft5 ft5Var2 = (ft5) r6.get(str2);
+                        if (ft5Var2 == null) {
+                            ft5Var2 = new ft5(rt5Var);
+                            ft5Var2.a = ft5Var.a;
+                            ft5Var2.h = ft5Var.h;
+                            ft5Var2.o = ft5Var.o;
+                            ft5Var2.p = file;
+                            ft5Var2.j = ft5Var.j;
+                            ft5Var2.c = ft5Var.c;
+                            ft5Var2.d = str2;
+                            ft5Var2.n = ft5Var.n;
+                            ft5Var2.i = ft5Var.i;
+                            ft5Var2.m = intValue;
+                            ft5Var2.g = ft5Var.g;
+                            ft5Var2.r = ft5Var.r;
+                            ft5Var2.u = new gt5(rt5Var, ft5Var2);
+                            ft5Var2.f = str3;
+                            ft5Var2.l = ft5Var.l;
+                            r6.put(str2, ft5Var2);
+                            rt5Var.j.add(rt5.j(str2));
+                            arrayList6.add(ft5Var2.u);
                         }
-                        dt5Var2.a(imageReceiver, str2, str3, intValue, intValue2);
+                        ft5Var2.a(imageReceiver, str2, str3, intValue, intValue2);
                     }
                     for (int i4 = 0; i4 < arrayList6.size(); i4++) {
-                        et5 et5Var = (et5) arrayList6.get(i4);
-                        dt5 dt5Var3 = et5Var.c;
-                        if (dt5Var3.m == 1) {
-                            pt5Var.q.b(et5Var);
+                        gt5 gt5Var = (gt5) arrayList6.get(i4);
+                        ft5 ft5Var3 = gt5Var.c;
+                        if (ft5Var3.m == 1) {
+                            rt5Var.q.b(gt5Var);
                         } else {
-                            jz2 jz2Var = pt5Var.p;
-                            boolean z = dt5Var3.a;
+                            jz2 jz2Var = rt5Var.p;
+                            boolean z = ft5Var3.a;
                             if (!z) {
                                 jz2Var.getClass();
-                                et5Var = new ur3(z ? 1 : 0, et5Var);
+                                gt5Var = new wr3(z ? 1 : 0, gt5Var);
                             }
-                            ((tr3) jz2Var.b).execute(et5Var);
+                            ((vr3) jz2Var.b).execute(gt5Var);
                         }
                     }
                     break;
                 }
                 break;
             default:
-                ?? r1 = (sc6) this.c;
+                ?? r1 = (uc6) this.c;
                 NotificationsSettingsActivity notificationsSettingsActivity = (NotificationsSettingsActivity) this.d;
                 byte b3 = this.b;
                 String str4 = (String) this.e;

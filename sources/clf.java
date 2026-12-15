@@ -1,38 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class clf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = hlf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ei6.j(ms9.j(i2, "negative size: "));
-                    return;
-                }
-                a = hlf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public enum clf implements kxd {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(rv7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(rv7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(rv7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rv7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(rv7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rv7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(rv7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rv7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rv7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rv7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.A1),
+    c(rv7.e3),
+    d(rv7.f3),
+    e(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(rv7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(rv7.j3),
+    f(rv7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF452(rv7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF465(rv7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF478(rv7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF491(rv7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF504(rv7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF517(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF530(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF543(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF556(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF569(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF582(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF595(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF608(407),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF621(500),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF634(501),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF647(600),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF660(601),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF673(602),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF686(603),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF699(9999);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    clf(int i) {
+        this.a = i;
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : hlf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return hlf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return hlf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        ei6.j(ms9.j(i2, "negative size: "));
-        return null;
+    @Override // kxd
+    public final int zza() {
+        return this.a;
     }
 }

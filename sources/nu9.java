@@ -1,84 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
+import android.graphics.Rect;
+import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class nu9 extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class nu9 implements pwb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ su9 d;
 
-    static {
-        yhc.h(new nu9());
+    public nu9(su9 su9Var, Layout layout, int i, int i2) {
+        this.d = su9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        pu9 pu9Var = (pu9) view;
-        wl0 wl0Var = (wl0) zhcVar.H;
-        oq9 oq9Var = (oq9) zhcVar.I;
-        ru9 ru9Var = pu9Var.w;
-        boolean z2 = true;
-        boolean z3 = pu9Var.a != wl0Var;
-        pu9Var.a = wl0Var;
-        pu9Var.F = oq9Var;
-        pu9Var.E = fi6.a0;
-        pu9Var.c(wl0Var);
-        TL_iv.PageBlock pageBlock = wl0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockTable) {
-            wsb wsbVar = new wsb((TL_iv.pageBlockTable) pageBlock);
-            pu9Var.G = wsbVar;
-            ru9Var.setModel(wsbVar);
-            LinkedHashSet linkedHashSet = pu9Var.I;
-            Objects.requireNonNull(linkedHashSet);
-            ru9Var.setSelectionProvider(new qn9(linkedHashSet, (byte) 9));
-            pu9Var.A();
-            vo9 vo9Var = pu9Var.r;
-            wl0 wl0Var2 = pu9Var.a;
-            if (wl0Var2 != null) {
-                TL_iv.PageBlock pageBlock2 = wl0Var2.b;
-                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                    TL_iv.RichText richText = pageblocktable.title;
-                    if (richText == null) {
-                        richText = new TL_iv.textEmpty();
-                        pageblocktable.title = richText;
-                    }
-                    String l = ev9.l(richText);
-                    SpannableStringBuilder r = ev9.r(pageblocktable.title, null, true);
-                    wl0 wl0Var3 = pu9Var.a;
-                    if (!wl0Var3.s) {
-                        wl0Var3.s = true;
-                        if (r.length() != 0 && (ev9.q(0, r.length(), r) & 1) == 0) {
-                            z2 = false;
-                        }
-                        wl0Var3.r = z2;
-                    }
-                    vo9Var.setAutoBold(pu9Var.a.r);
-                    if (z3 || !String.valueOf(vo9Var.getText()).equals(l)) {
-                        vo9Var.setTextSilently(oy3.m(r, vo9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                        vo9Var.f();
-                    }
-                }
-            }
-            pu9Var.updateColors();
-            pu9Var.x.requestLayout();
+    @Override // pwb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // pwb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // pwb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // pwb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // pwb
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        wl0 wl0Var = this.d.a;
+        if (wl0Var == null) {
+            return "";
         }
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : hv9.r(richText, null, true);
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        pu9 pu9Var = new pu9(context, rxbVar);
-        pu9Var.setBackground(new mp9(vxb.u0(vxb.X5, rxbVar)));
-        return pu9Var;
+    @Override // pwb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // yhc
-    public final boolean f() {
-        return false;
+    @Override // pwb
+    public final int getY() {
+        return this.c;
     }
 }

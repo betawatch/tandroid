@@ -1,51 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class quf extends lmf {
-    public static final quf r = new quf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public abstract class quf {
+    public static nef a;
 
-    public quf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
+    public static synchronized iuf a(wtf wtfVar) {
+        iuf iufVar;
+        synchronized (quf.class) {
+            nef nefVar = a;
+            if (nefVar == null) {
+                nefVar = new nef((byte) 4);
+                a = nefVar;
+            }
+            iufVar = (iuf) nefVar.c(wtfVar);
+        }
+        return iufVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        fhf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // lmf, hod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // hod
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // hod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // hod
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static synchronized iuf b() {
+        iuf a2;
+        synchronized (quf.class) {
+            a2 = a(new wtf());
+        }
+        return a2;
     }
 }

@@ -5,14 +5,14 @@ import android.graphics.Paint;
 import android.widget.LinearLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class yh3 extends wz0 {
     public final xh3 O1;
     public final f81 P1;
-    public final r37 Q1;
+    public final u37 Q1;
     public a81 R1;
-    public final m95[] S1;
+    public final o95[] S1;
     public final dj2[] T1;
     public final LinearLayout U1;
     public final x71 V1;
@@ -24,17 +24,17 @@ public final class yh3 extends wz0 {
     /* JADX WARN: Type inference failed for: r6v0 */
     /* JADX WARN: Type inference failed for: r6v1, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r6v7 */
-    public yh3(l81 l81Var, f81 f81Var, p81 p81Var, r37 r37Var) {
-        super((e) l81Var, false, !p81Var.h(), (rxb) null);
+    public yh3(l81 l81Var, f81 f81Var, p81 p81Var, u37 u37Var) {
+        super((e) l81Var, false, !p81Var.h(), (yxb) null);
         String M0;
         int i;
         String str;
         ?? r6 = 1;
         String str2 = null;
         int i2 = 8;
-        this.S1 = new m95[8];
+        this.S1 = new o95[8];
         this.T1 = new dj2[8];
-        this.Q1 = r37Var;
+        this.Q1 = u37Var;
         this.P1 = f81Var;
         this.X1 = p81Var;
         this.W1 = f81Var.a;
@@ -48,69 +48,69 @@ public final class yh3 extends wz0 {
         LinearLayout linearLayout = new LinearLayout(parentActivity);
         this.U1 = linearLayout;
         linearLayout.setOrientation(1);
-        xh3 xh3Var = new xh3(getContext(), f81Var.a, r37Var);
+        xh3 xh3Var = new xh3(getContext(), f81Var.a, u37Var);
         this.O1 = xh3Var;
-        linearLayout.addView(xh3Var, x2f.t(-2, -2, 1, 0, 16, 0, 16));
+        linearLayout.addView(xh3Var, h3f.t(-2, -2, 1, 0, 16, 0, 16));
         int i3 = 0;
         dj2 dj2Var = null;
         while (i3 < i2) {
             if (i3 == 0) {
-                M0 = fi6.M0(2131748481, str2);
-                i = vxb.Uj;
+                M0 = hi6.M0(2131748481, str2);
+                i = cyb.Uj;
             } else if (i3 == r6) {
-                M0 = fi6.M0(2131748477, str2);
-                i = vxb.Qj;
+                M0 = hi6.M0(2131748477, str2);
+                i = cyb.Qj;
             } else if (i3 == 2) {
-                M0 = fi6.M0(2131748486, str2);
-                i = vxb.Rj;
+                M0 = hi6.M0(2131748486, str2);
+                i = cyb.Rj;
             } else if (i3 == 3) {
-                M0 = fi6.M0(2131748483, str2);
-                i = vxb.Sj;
+                M0 = hi6.M0(2131748483, str2);
+                i = cyb.Sj;
             } else if (i3 == 4) {
-                M0 = fi6.M0(2131748493, str2);
-                i = vxb.Vj;
+                M0 = hi6.M0(2131748493, str2);
+                i = cyb.Vj;
             } else if (i3 == 5) {
-                M0 = fi6.M0(2131748479, str2);
-                i = vxb.Wj;
+                M0 = hi6.M0(2131748479, str2);
+                i = cyb.Wj;
             } else if (i3 == 7) {
-                M0 = fi6.M0(2131748478, str2);
-                i = vxb.Xj;
+                M0 = hi6.M0(2131748478, str2);
+                i = cyb.Xj;
             } else {
-                M0 = fi6.M0(2131748484, str2);
-                i = vxb.Yj;
+                M0 = hi6.M0(2131748484, str2);
+                i = cyb.Yj;
             }
             String str3 = M0;
             int i4 = i;
             g81 g81Var = (g81) f81Var.d.get(i3);
             Activity activity = parentActivity;
             long j = g81Var != null ? g81Var.a : 0L;
-            m95[] m95VarArr = this.S1;
+            o95[] o95VarArr = this.S1;
             if (j > 0) {
-                m95 m95Var = new m95();
+                o95 o95Var = new o95();
                 Paint paint = new Paint((int) r6);
-                m95Var.e = paint;
-                m95Var.b = r6;
-                m95Var.c = false;
+                o95Var.e = paint;
+                o95Var.b = r6;
+                o95Var.c = false;
                 paint.setStyle(Paint.Style.STROKE);
                 paint.setStrokeWidth(bm.M(5.0f));
                 paint.setStrokeCap(Paint.Cap.ROUND);
                 paint.setStrokeJoin(Paint.Join.ROUND);
-                m95VarArr[i3] = m95Var;
-                m95 m95Var2 = this.S1[i3];
-                m95Var2.d = j;
-                m95Var2.a = i4;
+                o95VarArr[i3] = o95Var;
+                o95 o95Var2 = this.S1[i3];
+                o95Var2.d = j;
+                o95Var2.a = i4;
                 parentActivity = activity;
                 dj2 dj2Var2 = new dj2(parentActivity, 4, 21, false, null);
                 dj2Var2.setTag(Integer.valueOf(i3));
-                dj2Var2.setBackgroundDrawable(vxb.K0(false));
-                this.U1.addView(dj2Var2, x2f.o(-1, 50));
+                dj2Var2.setBackgroundDrawable(cyb.K0(false));
+                this.U1.addView(dj2Var2, h3f.o(-1, 50));
                 dj2Var2.e(str3, bm.j0(j, false, false), true, true, false);
                 if (dj2Var2.getTextView() != null) {
-                    xyb.X(dj2Var2.getTextView(), vxb.d5, null);
+                    ezb.X(dj2Var2.getTextView(), cyb.d5, null);
                 } else {
-                    dj2Var2.setTextColor(vxb.v0(null, vxb.d5, false));
+                    dj2Var2.setTextColor(cyb.v0(null, cyb.d5, false));
                 }
-                int i5 = vxb.e7;
+                int i5 = cyb.e7;
                 yi2 yi2Var = dj2Var2.r;
                 if (yi2Var != null) {
                     yi2Var.b(i4, i4, i5);
@@ -122,7 +122,7 @@ public final class yh3 extends wz0 {
             } else {
                 str = str2;
                 parentActivity = activity;
-                m95VarArr[i3] = str;
+                o95VarArr[i3] = str;
                 this.T1[i3] = str;
             }
             i3++;
@@ -134,13 +134,13 @@ public final class yh3 extends wz0 {
             dj2Var.setNeedDivider(false);
         }
         xh3 xh3Var2 = this.O1;
-        m95[] m95VarArr2 = this.S1;
-        xh3Var2.b = m95VarArr2;
+        o95[] o95VarArr2 = this.S1;
+        xh3Var2.b = o95VarArr2;
         xh3Var2.G = p81Var;
         xh3Var2.invalidate();
-        xh3Var2.c = new float[m95VarArr2.length];
-        xh3Var2.d = new float[m95VarArr2.length];
-        xh3Var2.e = new float[m95VarArr2.length];
+        xh3Var2.c = new float[o95VarArr2.length];
+        xh3Var2.d = new float[o95VarArr2.length];
+        xh3Var2.e = new float[o95VarArr2.length];
         xh3Var2.c(false);
         if (xh3Var2.E > 1) {
             xh3Var2.f = 0.0f;
@@ -154,11 +154,11 @@ public final class yh3 extends wz0 {
             x71Var.w = M;
             int i6 = 0;
             while (true) {
-                vsc vscVar = x71Var.n;
-                if (i6 >= vscVar.getViewPages().length) {
+                dtc dtcVar = x71Var.n;
+                if (i6 >= dtcVar.getViewPages().length) {
                     break;
                 }
-                ag9 a = x71Var.a(vscVar.getViewPages()[i6]);
+                dg9 a = x71Var.a(dtcVar.getViewPages()[i6]);
                 if (a != null) {
                     a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
                 }
@@ -166,13 +166,13 @@ public final class yh3 extends wz0 {
             }
         }
         this.V1.setCacheModel(p81Var);
-        this.V1.setDelegate(new r37(this, p81Var, (byte) 21));
+        this.V1.setDelegate(new u37(this, p81Var, (byte) 21));
         qz0 qz0Var = this.p1;
         if (qz0Var != null) {
             qz0Var.setChildLayout(this.V1);
         } else {
             T0();
-            this.U1.addView(this.R1, x2f.r(-1, 72, 80));
+            this.U1.addView(this.R1, h3f.r(-1, 72, 80));
         }
         if (this.R1 != null) {
             this.R1.a(this.O1.a(), true);
@@ -180,7 +180,7 @@ public final class yh3 extends wz0 {
     }
 
     @Override // wz0
-    public final zf9 B0(ag9 ag9Var) {
+    public final cg9 B0(dg9 dg9Var) {
         return new wy0(this, (byte) 1);
     }
 
@@ -190,11 +190,11 @@ public final class yh3 extends wz0 {
     }
 
     @Override // wz0
-    public final void K0(jwa jwaVar) {
+    public final void K0(mwa mwaVar) {
         this.j1.k(new br2(this, (byte) 5));
         if (this.p1 != null) {
             T0();
-            jwaVar.addView(this.R1, x2f.e(-1, 72, 80));
+            mwaVar.addView(this.R1, h3f.e(-1, 72, 80));
         }
     }
 

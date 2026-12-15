@@ -1,35 +1,25 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o9a implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r9a b;
+public final class o9a extends FrameLayout {
+    public FrameLayout a;
+    public mj b;
+    public it8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public /* synthetic */ o9a(r9a r9aVar, byte b) {
-        this.a = b;
-        this.b = r9aVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r9a r9aVar = this.b;
-        switch (b) {
-            case 0:
-                r9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r9aVar.W.i0.invalidate();
-                break;
-            case 1:
-                r9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r9aVar.W.i0.invalidate();
-                break;
-            default:
-                r9aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                r9aVar.W.i0.invalidate();
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(5.0f), bm.M(8.0f), bm.M(5.0f), bm.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), TLObject.FLAG_30));
     }
 }

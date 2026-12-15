@@ -1,67 +1,40 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qrc extends xl5 {
-    public static qrc H;
-    public static final bm2 I = new bm2(29);
-    public final Application G;
+public final class qrc {
+    public static final ArrayList d = new ArrayList();
+    public WeakHashMap a;
+    public SparseArray b;
+    public WeakReference c;
 
-    public qrc(Application application) {
-        super((byte) 29);
-        this.G = application;
-    }
-
-    @Override // xl5, rrc
-    public final orc e(Class cls, x43 x43Var) {
-        x43Var.getClass();
-        if (this.G != null) {
-            return g(cls);
+    public final View a(View view) {
+        int size;
+        WeakHashMap weakHashMap = this.a;
+        if (weakHashMap != null && weakHashMap.containsKey(view)) {
+            if (view instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view;
+                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
+                    View a = a(viewGroup.getChildAt(childCount));
+                    if (a != null) {
+                        return a;
+                    }
+                }
+            }
+            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
+            if (arrayList != null && arrayList.size() - 1 >= 0) {
+                arrayList.get(size).getClass();
+                nfc.e();
+            }
         }
-        Application application = (Application) x43Var.b(I);
-        if (application != null) {
-            return i(cls, application);
-        }
-        if (!cm.class.isAssignableFrom(cls)) {
-            return t1f.a(cls);
-        }
-        ei6.j("CreationExtras must have an application by `APPLICATION_KEY`");
         return null;
-    }
-
-    @Override // xl5
-    public final orc g(Class cls) {
-        Application application = this.G;
-        if (application != null) {
-            return i(cls, application);
-        }
-        gfc.g("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    public final orc i(Class cls, Application application) {
-        if (!cm.class.isAssignableFrom(cls)) {
-            return t1f.a(cls);
-        }
-        try {
-            orc orcVar = (orc) cls.getConstructor(Application.class).newInstance(application);
-            orcVar.getClass();
-            return orcVar;
-        } catch (IllegalAccessException e) {
-            dy9.d("Cannot create an instance of ", cls, e);
-            return null;
-        } catch (InstantiationException e2) {
-            dy9.d("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (NoSuchMethodException e3) {
-            dy9.d("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (InvocationTargetException e4) {
-            dy9.d("Cannot create an instance of ", cls, e4);
-            return null;
-        }
     }
 }

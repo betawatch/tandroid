@@ -6,13 +6,13 @@ import android.os.SystemClock;
 import java.lang.reflect.Method;
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class w50 {
     public boolean A;
     public long B;
     public final pv2 a;
-    public final pqb b;
+    public final wqb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -38,9 +38,9 @@ public final class w50 {
     public long y;
     public long z;
 
-    public w50(pv2 pv2Var, pqb pqbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+    public w50(pv2 pv2Var, wqb wqbVar, AudioTrack audioTrack, int i, int i2, int i3) {
         this.a = pv2Var;
-        this.b = pqbVar;
+        this.b = wqbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -52,9 +52,9 @@ public final class w50 {
         this.h = new k50(audioTrack, pv2Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean N = gmc.N(i);
+        boolean N = nmc.N(i);
         this.g = N;
-        this.f = N ? gmc.Z(sampleRate, i3 / i2) : -9223372036854775807L;
+        this.f = N ? nmc.Z(sampleRate, i3 / i2) : -9223372036854775807L;
         this.q = 0L;
         this.r = 0L;
         this.A = false;
@@ -103,8 +103,8 @@ public final class w50 {
     public final long b(long j) {
         int i = this.t;
         int i2 = this.e;
-        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? gmc.Z(i2, c()) : gmc.Z(i2, a()) : gmc.D(j + this.k, this.i)) - this.n);
-        return this.u != -9223372036854775807L ? Math.min(gmc.Z(i2, this.x), max) : max;
+        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? nmc.Z(i2, c()) : nmc.Z(i2, a()) : nmc.D(j + this.k, this.i)) - this.n);
+        return this.u != -9223372036854775807L ? Math.min(nmc.Z(i2, this.x), max) : max;
     }
 
     public final long c() {
@@ -112,7 +112,7 @@ public final class w50 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + gmc.b0(gmc.D(gmc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+        return this.w + nmc.b0(nmc.D(nmc.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
     }
 
     public final void d(long j) {
@@ -120,14 +120,14 @@ public final class w50 {
         if (j2 == -9223372036854775807L || j < j2) {
             return;
         }
-        long H = gmc.H(j - j2, this.i);
+        long H = nmc.H(j - j2, this.i);
         this.b.getClass();
-        long currentTimeMillis = System.currentTimeMillis() - gmc.i0(H);
+        long currentTimeMillis = System.currentTimeMillis() - nmc.i0(H);
         this.j = -9223372036854775807L;
-        se6 se6Var = ((t50) this.a.a).i;
-        se6Var.getClass();
-        if (Thread.currentThread() == se6Var.a) {
-            se6Var.e(-1, new p50((byte) 0, currentTimeMillis));
+        ue6 ue6Var = ((t50) this.a.a).i;
+        ue6Var.getClass();
+        if (Thread.currentThread() == ue6Var.a) {
+            ue6Var.e(-1, new p50((byte) 0, currentTimeMillis));
         }
     }
 

@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class j22 implements x42 {
     public final /* synthetic */ b32 a;
@@ -26,15 +26,15 @@ public final class j22 implements x42 {
             ((x42) obj).A();
             return;
         }
-        if (obj instanceof o98) {
-            o98 o98Var = (o98) obj;
+        if (obj instanceof r98) {
+            r98 r98Var = (r98) obj;
             try {
                 Intent intent = new Intent("android.intent.action.GET_CONTENT");
                 intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
                 intent.setType("*/*");
-                o98Var.startActivityForResult(intent, 21);
+                r98Var.startActivityForResult(intent, 21);
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
     }
@@ -57,16 +57,16 @@ public final class j22 implements x42 {
             ((x42) obj).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
             return;
         }
-        if (obj instanceof o98) {
-            o98 o98Var = (o98) obj;
+        if (obj instanceof r98) {
+            r98 r98Var = (r98) obj;
             ArrayList arrayList4 = new ArrayList();
             int size = arrayList.size();
             for (int i2 = 0; i2 < size; i2++) {
-                mga mgaVar = new mga();
-                mgaVar.c = (String) arrayList.get(i2);
-                arrayList4.add(mgaVar);
+                pga pgaVar = new pga();
+                pgaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(pgaVar);
             }
-            o98Var.K1(arrayList4);
+            r98Var.K1(arrayList4);
         }
     }
 
@@ -81,8 +81,8 @@ public final class j22 implements x42 {
         e eVar = b32Var.k1;
         if (eVar instanceof gw1) {
             ((gw1) eVar).n(arrayList, z, i, j);
-        } else if (eVar instanceof o98) {
-            ((o98) eVar).K1(arrayList);
+        } else if (eVar instanceof r98) {
+            ((r98) eVar).K1(arrayList);
         }
     }
 }

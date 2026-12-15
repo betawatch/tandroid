@@ -1,41 +1,63 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e78 implements Runnable {
+public final class e78 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q78 b;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public /* synthetic */ e78(q78 q78Var, byte b) {
+    public /* synthetic */ e78(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = q78Var;
+        this.b = passcodeActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        q78 q78Var = this.b;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = q78Var.r;
-                if (!q78Var.Q && q78Var.isAttachedToWindow() && q78Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    bm.H3(editTextBoldCursor);
+                z68 z68Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(z68Var);
+                    z68Var.run();
                     break;
                 }
                 break;
             default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(q78Var.b0, 0.0f);
-                q78Var.T = ofFloat;
-                ofFloat.addUpdateListener(new f78(q78Var, (byte) 0));
-                ofFloat.addListener(new x38(q78Var, (byte) 2));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(f73.h);
-                ofFloat.start();
+                z68 z68Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(z68Var2);
+                    z68Var2.run();
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

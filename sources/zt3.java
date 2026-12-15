@@ -1,50 +1,198 @@
 // default package
 
-import android.R;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class zt3 {
-    public static final int[] a = {R.attr.state_checked};
-    public static final int[] b = new int[0];
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class zt3 {
+    public final int a;
+    public final ArrayList b = new ArrayList();
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public File g;
 
-    public static void a(Drawable drawable) {
-        String name = drawable.getClass().getName();
-        int i = Build.VERSION.SDK_INT;
-        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
+    public zt3(int i) {
+        this.a = i;
+        if (this.e || this.f) {
             return;
         }
-        int[] state = drawable.getState();
-        if (state == null || state.length == 0) {
-            drawable.setState(a);
-        } else {
-            drawable.setState(b);
-        }
-        drawable.setState(state);
+        this.f = true;
+        vt3 vt3Var = new vt3(this, (byte) 0);
+        zl7 a0 = zl7.a0(i);
+        a0.a.b(new pg7((Object) a0, true, (Object) vt3Var, (byte) 17));
     }
 
-    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
-        if (i == 3) {
-            return PorterDuff.Mode.SRC_OVER;
+    public final void a(yt3 yt3Var) {
+        String str;
+        StringBuilder sb;
+        long j;
+        int i = this.a;
+        zl7 a0 = zl7.a0(i);
+        StringBuilder sb2 = new StringBuilder("StoryDraft append ");
+        sb2.append(yt3Var.a);
+        sb2.append(" (edit=");
+        sb2.append(yt3Var.G);
+        if (yt3Var.G) {
+            StringBuilder sb3 = new StringBuilder(", storyId=");
+            sb3.append(yt3Var.H);
+            sb3.append(", ");
+            if (yt3Var.J != 0) {
+                sb = new StringBuilder("documentId=");
+                j = yt3Var.J;
+            } else {
+                sb = new StringBuilder("photoId=");
+                j = yt3Var.K;
+            }
+            sb.append(j);
+            sb3.append(sb.toString());
+            sb3.append(", expireDate=");
+            sb3.append(yt3Var.L);
+            str = sb3.toString();
+        } else {
+            str = "";
         }
-        if (i == 5) {
-            return PorterDuff.Mode.SRC_IN;
+        sb2.append(str);
+        sb2.append(", now=");
+        sb2.append(System.currentTimeMillis());
+        sb2.append(")");
+        bg4.b(sb2.toString());
+        a0.a.b(new xt3(a0, yt3Var, (byte) 1));
+        rv7.f(i).k(rv7.D5, new Object[0]);
+    }
+
+    public final void b(dib dibVar) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(dibVar);
+        c(arrayList);
+    }
+
+    public final void c(ArrayList arrayList) {
+        byte b;
+        String str;
+        StringBuilder sb;
+        long j;
+        if (arrayList != null) {
+            ArrayList arrayList2 = new ArrayList();
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= arrayList.size()) {
+                    break;
+                }
+                dib dibVar = (dib) arrayList.get(i);
+                if (dibVar != null) {
+                    StringBuilder sb2 = new StringBuilder("StoryDraft delete ");
+                    sb2.append(dibVar.b);
+                    sb2.append(" (edit=");
+                    sb2.append(dibVar.g);
+                    if (dibVar.g) {
+                        StringBuilder sb3 = new StringBuilder(", storyId=");
+                        sb3.append(dibVar.f);
+                        sb3.append(", ");
+                        if (dibVar.H != 0) {
+                            sb = new StringBuilder("documentId=");
+                            j = dibVar.H;
+                        } else {
+                            sb = new StringBuilder("photoId=");
+                            j = dibVar.I;
+                        }
+                        sb.append(j);
+                        sb3.append(sb.toString());
+                        sb3.append(", expireDate=");
+                        sb3.append(dibVar.J);
+                        str = sb3.toString();
+                    } else {
+                        str = "";
+                    }
+                    sb2.append(str);
+                    sb2.append(", now=");
+                    sb2.append(System.currentTimeMillis());
+                    sb2.append(")");
+                    bg4.b(sb2.toString());
+                    arrayList2.add(Long.valueOf(dibVar.b));
+                    dibVar.i(true);
+                }
+                i++;
+            }
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.removeAll(arrayList);
+            int i2 = this.a;
+            zl7 a0 = zl7.a0(i2);
+            a0.a.b(new z51(a0, arrayList2, b));
+            rv7.f(i2).k(rv7.D5, new Object[0]);
         }
-        if (i == 9) {
-            return PorterDuff.Mode.SRC_ATOP;
+    }
+
+    public final void d(dib dibVar) {
+        if (dibVar == null) {
+            return;
         }
-        switch (i) {
-            case 14:
-                return PorterDuff.Mode.MULTIPLY;
-            case 15:
-                return PorterDuff.Mode.SCREEN;
-            case 16:
-                return PorterDuff.Mode.ADD;
-            default:
-                return mode;
+        e(dibVar);
+        ArrayList arrayList = this.b;
+        arrayList.remove(dibVar);
+        byte b = 0;
+        if (!dibVar.w) {
+            arrayList.add(0, dibVar);
         }
+        yt3 yt3Var = new yt3(dibVar);
+        int i = this.a;
+        zl7 a0 = zl7.a0(i);
+        a0.a.b(new xt3(a0, yt3Var, b));
+        rv7.f(i).k(rv7.D5, new Object[0]);
+    }
+
+    public final void e(dib dibVar) {
+        if (dibVar == null) {
+            return;
+        }
+        if (dibVar.b == 0) {
+            dibVar.b = Utilities.b.nextLong();
+        }
+        dibVar.d = System.currentTimeMillis();
+        dibVar.c = true;
+        boolean z = dibVar.M;
+        File file = dibVar.L;
+        if (z) {
+            dibVar.L = f(file);
+        } else if (file != null) {
+            File w = dib.w(this.a, dibVar.K ? "mp4" : "jpg");
+            try {
+                bm.E(dibVar.L, w);
+                dibVar.L = f(w);
+                dibVar.M = true;
+            } catch (IOException e) {
+                bg4.g(e, true);
+            }
+        }
+        dibVar.Z0 = f(dibVar.Z0);
+        dibVar.P0 = f(dibVar.P0);
+        dibVar.O0 = f(dibVar.O0);
+    }
+
+    public final File f(File file) {
+        if (file == null) {
+            return null;
+        }
+        if (this.g == null) {
+            File file2 = new File(wf4.A(4), "drafts");
+            this.g = file2;
+            if (!file2.exists()) {
+                this.g.mkdir();
+            }
+        }
+        if (!file.getAbsolutePath().startsWith(this.g.getAbsolutePath())) {
+            File file3 = new File(this.g, file.getName());
+            if (file.renameTo(file3)) {
+                return file3;
+            }
+        }
+        return file;
     }
 }

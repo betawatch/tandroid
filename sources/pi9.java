@@ -1,44 +1,98 @@
 // default package
 
-import android.app.RemoteInput;
-import android.os.Build;
-import android.os.Bundle;
-import java.util.HashSet;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pi9 {
-    public final String a;
-    public final Bundle b;
-    public final HashSet c;
+public final class pi9 extends kv5 {
+    public static final Object[] r;
+    public static final pi9 s;
+    public final transient Object[] d;
+    public final transient int e;
+    public final transient Object[] f;
+    public final transient int h;
+    public final transient int n;
 
-    public pi9(String str, Bundle bundle, HashSet hashSet) {
-        this.a = str;
-        this.b = bundle;
-        this.c = hashSet;
+    static {
+        Object[] objArr = new Object[0];
+        r = objArr;
+        s = new pi9(0, 0, 0, objArr, objArr);
     }
 
-    public static RemoteInput[] a(pi9[] pi9VarArr) {
-        if (pi9VarArr == null) {
-            return null;
-        }
-        RemoteInput[] remoteInputArr = new RemoteInput[pi9VarArr.length];
-        for (int i = 0; i < pi9VarArr.length; i++) {
-            pi9 pi9Var = pi9VarArr[i];
-            pi9Var.getClass();
-            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(pi9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(pi9Var.b);
-            if (Build.VERSION.SDK_INT >= 26) {
-                Iterator it = pi9Var.c.iterator();
-                while (it.hasNext()) {
-                    q10.j(addExtras, (String) it.next());
+    public pi9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        this.d = objArr;
+        this.e = i;
+        this.f = objArr2;
+        this.h = i2;
+        this.n = i3;
+    }
+
+    @Override // su5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        if (obj != null) {
+            Object[] objArr = this.f;
+            if (objArr.length != 0) {
+                int b = mze.b(obj);
+                while (true) {
+                    int i = b & this.h;
+                    Object obj2 = objArr[i];
+                    if (obj2 == null) {
+                        return false;
+                    }
+                    if (obj2.equals(obj)) {
+                        return true;
+                    }
+                    b = i + 1;
                 }
             }
-            if (Build.VERSION.SDK_INT >= 29) {
-                td.t(addExtras);
-            }
-            remoteInputArr[i] = addExtras.build();
         }
-        return remoteInputArr;
+        return false;
+    }
+
+    @Override // kv5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.e;
+    }
+
+    @Override // su5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.d;
+        int i2 = this.n;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
+
+    @Override // su5
+    public final Object[] j() {
+        return this.d;
+    }
+
+    @Override // su5
+    public final int k() {
+        return this.n;
+    }
+
+    @Override // su5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // su5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final bkc iterator() {
+        return h().listIterator(0);
+    }
+
+    @Override // kv5
+    public final yu5 r() {
+        return yu5.o(this.n, this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.n;
     }
 }

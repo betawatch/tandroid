@@ -1,103 +1,113 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.view.WindowManager;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zwc extends sm5 {
-    public final /* synthetic */ byte l1 = 1;
-    public final Object m1;
-    public final Object n1;
+public final class zwc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public zwc(Activity activity) {
-        super(activity, 3);
-        this.m1 = new ab9[2];
-        this.n1 = new int[2];
-        q(true);
-        this.L = Layout.Alignment.ALIGN_NORMAL;
-        this.d = 3200L;
-        this.U = true;
-        this.e = true;
-        n(8.0f, 6.0f, 10.0f, 6.0f);
-        this.v0 = 0.0f;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i = 0;
-        while (i < 2) {
-            ((ab9[]) this.m1)[i] = new ab9(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, bm.M(24.0f), bm.M(24.0f));
-            ((ab9[]) this.m1)[i].setCallback(this);
-            if (i > 0) {
-                spannableStringBuilder.append((CharSequence) "\n");
-            }
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) "x");
-            spannableStringBuilder.setSpan(new ej2(((ab9[]) this.m1)[i]), length, spannableStringBuilder.length(), 33);
-            spannableStringBuilder.append((CharSequence) fi6.M0(i == 0 ? 2131749019 : 2131749020, null));
-            i++;
-        }
-        u(spannableStringBuilder);
+    public /* synthetic */ zwc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // sm5
-    public final void c(Canvas canvas, float f) {
-        switch (this.l1) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
             case 0:
-                Paint paint = (Paint) this.m1;
-                ktc ktcVar = (ktc) this.n1;
-                paint.setShader(ktcVar.b().getShader());
-                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), ktcVar.b().getAlpha()) * f), 31);
-                canvas.drawPath(this.F0, paint);
-                if (ktcVar.e) {
-                    paint.setShader(((Paint) ktcVar.d.a).getShader());
-                    canvas.drawPath(this.F0, paint);
+                ((axc) this.b).c.e();
+                bm.N3(((axc) this.b).a);
+                if (((axc) this.b).getParent() != null) {
+                    WindowManager windowManager = (WindowManager) ((axc) this.b).a.getSystemService("window");
+                    ((axc) this.b).setVisibility(8);
+                    try {
+                        windowManager.removeView((axc) this.b);
+                    } catch (Exception unused) {
+                    }
+                    OrientationHelper.cameraRotationDisabled = false;
+                    break;
                 }
-                canvas.restore();
                 break;
-            default:
-                super.c(canvas, f);
-                break;
-        }
-    }
-
-    @Override // sm5, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.l1) {
-            case 0:
-                ((ktc) this.n1).d(getX(), getY());
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // sm5, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.l1) {
             case 1:
-                ab9[] ab9VarArr = (ab9[]) this.m1;
-                return (ab9VarArr != null && (drawable == ab9VarArr[0] || drawable == ab9VarArr[1])) || super.verifyDrawable(drawable);
+                gxc gxcVar = (gxc) this.b;
+                AnimatorSet animatorSet = gxcVar.R;
+                gxcVar.K = false;
+                gxcVar.U.e = false;
+                if (gxcVar.V && animatorSet != null) {
+                    animatorSet.cancel();
+                    animatorSet.start();
+                }
+                gxcVar.c();
+                break;
+            case 2:
+                ((oxc) this.b).e.setVisibility(8);
+                break;
+            case 3:
+                ((mzc) this.b).o();
+                break;
+            case 4:
+                i1d i1dVar = (i1d) this.b;
+                if (i1dVar.S0 == animator) {
+                    i1dVar.S0 = null;
+                    break;
+                }
+                break;
+            case 5:
+                g1d g1dVar = (g1d) this.b;
+                g1dVar.n = false;
+                g1dVar.r = null;
+                g1dVar.c.setLayerType(0, null);
+                break;
+            case 6:
+                o1d o1dVar = (o1d) this.b;
+                o1dVar.O = 0.0f;
+                o1dVar.P = 0.0f;
+                o1dVar.c0 = null;
+                break;
+            case 7:
+                o2d o2dVar = (o2d) this.b;
+                o2dVar.J = null;
+                o2dVar.j0 = 1.0f;
+                o2dVar.i0 = 0.0f;
+                o2dVar.h0 = 0.0f;
+                o2dVar.b();
+                break;
+            case 8:
+                c4d c4dVar = (c4d) this.b;
+                EditTextBoldCursor editTextBoldCursor = c4dVar.b;
+                if (c4dVar.s == animator) {
+                    c4dVar.s = null;
+                    c4dVar.a.setVisibility(c4dVar.E ? 4 : 0);
+                    editTextBoldCursor.setVisibility(c4dVar.E ? 0 : 4);
+                    if (c4dVar.E && !c4dVar.F) {
+                        editTextBoldCursor.requestFocus();
+                        bm.H3(editTextBoldCursor);
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                s4d s4dVar = (s4d) this.b;
+                s4dVar.n = null;
+                s4dVar.d.setVisibility(s4dVar.x ? 4 : 0);
+                s4dVar.f.setVisibility(s4dVar.y ? 0 : 4);
+                break;
+            case 10:
+                ((k9d) this.b).f0 = null;
+                break;
+            case 11:
+                ((lad) ((pv) this.b).b).c.setVisibility(4);
+                break;
             default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    public zwc(Activity activity, int i, ktc ktcVar, boolean z) {
-        super(activity, i);
-        Paint paint = new Paint(1);
-        this.m1 = paint;
-        this.n1 = ktcVar;
-        ktcVar.a(this);
-        paint.setPathEffect(new CornerPathEffect(this.w));
-        if (z) {
-            j(true);
+                ((qed) this.b).L = null;
+                break;
         }
     }
 }

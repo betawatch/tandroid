@@ -1,15 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class fad {
-    public final h73 a;
-    public final long b;
-    public final long c;
+import java.lang.reflect.InvocationTargetException;
+import org.chromium.support_lib_boundary.WebViewProviderFactoryBoundaryInterface;
 
-    public fad(h73 h73Var, long j, long j2) {
-        this.a = h73Var;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class fad {
+    public static final had a;
+
+    static {
+        had bm2Var;
+        try {
+            bm2Var = new iv8((WebViewProviderFactoryBoundaryInterface) yz0.a(WebViewProviderFactoryBoundaryInterface.class, hef.a()), (byte) 27);
+        } catch (ClassNotFoundException unused) {
+            bm2Var = new bm2((byte) 2);
+        } catch (IllegalAccessException e) {
+            e = e;
+            prb.c(e);
+            return;
+        } catch (NoSuchMethodException e2) {
+            e = e2;
+            prb.c(e);
+            return;
+        } catch (InvocationTargetException e3) {
+            e = e3;
+            prb.c(e);
+            return;
+        }
+        a = bm2Var;
     }
 }

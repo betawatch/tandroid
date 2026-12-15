@@ -1,36 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hhc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mhc b;
-    public final /* synthetic */ byte[] c;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public /* synthetic */ hhc(mhc mhcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = mhcVar;
-        this.c = bArr;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class hhc extends thc {
+    public final /* synthetic */ TwoStepVerificationActivity h0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hhc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.h0 = twoStepVerificationActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        mhc mhcVar = this.b;
-        switch (b) {
-            case 0:
-                mhcVar.n0(bArr);
-                break;
-            default:
-                mhcVar.x0();
-                mhcVar.V = bArr;
-                mhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                mhc mhcVar2 = new mhc(9, mhcVar.U);
-                mhcVar2.K = mhcVar.K;
-                mhcVar2.J = mhcVar.J;
-                mhcVar.presentFragment(mhcVar2, true);
-                break;
-        }
+    @Override // thc
+    public final void C0() {
+        this.h0.J = true;
     }
 }

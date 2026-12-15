@@ -1,32 +1,6 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class bt8 extends ms {
-    public v4b e;
-    public Paint f;
-    public float h;
-
-    @Override // ms, android.view.View
-    public final void draw(Canvas canvas) {
-        int M = bm.M(10.0f);
-        v4b v4bVar = this.e;
-        v4bVar.c.set(bm.M(5.0f), bm.M(5.0f), getMeasuredWidth() - bm.M(5.0f), getMeasuredHeight() - bm.M(5.0f));
-        float f = -M;
-        v4bVar.a.set(f, f, getWidth() + M, getHeight() + M);
-        canvas.save();
-        float f2 = 1.0f - this.h;
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        v4bVar.d(canvas);
-        canvas.restore();
-        invalidate();
-        RectF rectF = bm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), this.f);
-        super.draw(canvas);
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class bt8 extends xy4 {
 }

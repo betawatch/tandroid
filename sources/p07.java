@@ -1,121 +1,352 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.common.api.Scope;
-import j$.util.Objects;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.util.Comparator;
+import android.content.Context;
+import android.media.MediaRoute2Info;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$RouteCallback;
+import android.media.RouteDiscoveryPreference;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Messenger;
+import android.text.TextUtils;
+import android.util.ArrayMap;
+import android.util.ArraySet;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class p07 implements Comparator {
-    public static final p07 b = new p07(0);
-    public static final p07 c = new p07(1);
-    public static final p07 d = new p07(2);
-    public static final /* synthetic */ p07 e = new p07(3);
-    public static final /* synthetic */ p07 f = new p07(12);
-    public static final /* synthetic */ p07 h = new p07(13);
-    public final /* synthetic */ byte a;
+public final class p07 extends f27 {
+    public final k07 E;
+    public final q50 F;
+    public ArrayList G;
+    public final ArrayMap H;
+    public final MediaRouter2 r;
+    public final pd3 s;
+    public final ArrayMap w;
+    public final MediaRouter2$RouteCallback x;
+    public final o07 y;
 
-    public /* synthetic */ p07(byte b2) {
-        this.a = b2;
+    static {
+        Log.isLoggable("MR2Provider", 3);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
-    
-        if (r5 == null) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
-    
-        return -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
-    
-        return 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
-    
-        if (r5 != false) goto L46;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.util.Comparator
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return ((j27) obj).d.compareToIgnoreCase(((j27) obj2).d);
-            case 1:
-                return ((j27) obj).d.compareToIgnoreCase(((j27) obj2).d);
-            case 2:
-                return ((j27) obj).d.compareToIgnoreCase(((j27) obj2).d);
-            case 3:
-                ((djd) obj2).getClass();
-                ((djd) obj).getClass();
-                return 0;
-            case 4:
-                return ((lo2) obj2).b() - ((lo2) obj).b();
-            case 5:
-                ir3 ir3Var = (ir3) obj;
-                ir3 ir3Var2 = (ir3) obj2;
-                int i = ir3Var.a - ir3Var2.a;
-                return i == 0 ? ir3Var.b - ir3Var2.b : i;
-            case 6:
-                Runnable runnable = (Runnable) obj;
-                Runnable runnable2 = (Runnable) obj2;
-                return (runnable2 instanceof ur3 ? ((ur3) runnable2).a : 1) - (runnable instanceof ur3 ? ((ur3) runnable).a : 1);
-            case 7:
-                py4 py4Var = (py4) obj;
-                py4 py4Var2 = (py4) obj2;
-                RecyclerView recyclerView = py4Var.d;
-                if ((recyclerView == null) == (py4Var2.d == null)) {
-                    boolean z = py4Var.a;
-                    if (z == py4Var2.a) {
-                        int i2 = py4Var2.b - py4Var.b;
-                        if (i2 == 0 && (i2 = py4Var.c - py4Var2.c) == 0) {
-                            return 0;
-                        }
-                        return i2;
-                    }
-                }
-                break;
-            case 8:
-                return ((aab) obj).d - ((aab) obj2).d;
-            case 9:
-                InetAddress inetAddress = (InetAddress) obj;
-                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
-                    return inetAddress instanceof Inet6Address ? -1 : 1;
-                }
-                return 0;
-            case 10:
-                return ((bsc) obj).b - ((bsc) obj2).b;
-            case 11:
-                csc cscVar = (csc) ((View) obj).getLayoutParams();
-                csc cscVar2 = (csc) ((View) obj2).getLayoutParams();
-                boolean z2 = cscVar.a;
-                return z2 != cscVar2.a ? z2 ? 1 : -1 : cscVar.e - cscVar2.e;
-            case 12:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            case 13:
-                vb4 vb4Var = (vb4) obj2;
-                vb4 vb4Var2 = (vb4) obj;
-                return !vb4Var2.a.equals(vb4Var.a) ? vb4Var2.a.compareTo(vb4Var.a) : Long.compare(vb4Var2.b(), vb4Var.b());
-            case 14:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
-            default:
-                Map.Entry entry = (Map.Entry) obj;
-                Map.Entry entry2 = (Map.Entry) obj2;
-                Objects.requireNonNull(entry);
-                Objects.requireNonNull(entry2);
-                Comparable comparable = (Comparable) entry.getKey();
-                Comparable comparable2 = (Comparable) entry2.getKey();
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
+    public p07(Context context, pd3 pd3Var) {
+        super(context, null);
+        this.w = new ArrayMap();
+        this.y = new o07(this);
+        this.E = new k07(this);
+        this.G = new ArrayList();
+        this.H = new ArrayMap();
+        this.r = MediaRouter2.getInstance(context);
+        this.s = pd3Var;
+        this.F = new q50(new Handler(Looper.getMainLooper()), (byte) 0);
+        if (Build.VERSION.SDK_INT >= 34) {
+            this.x = new n07(this, (byte) 1);
+        } else {
+            this.x = new n07(this, (byte) 0);
         }
+    }
+
+    public static Messenger n(MediaRouter2.RoutingController routingController) {
+        Bundle controlHints = routingController.getControlHints();
+        if (controlHints == null) {
+            return null;
+        }
+        return (Messenger) controlHints.getParcelable("androidx.mediarouter.media.KEY_MESSENGER");
+    }
+
+    public static String p(e27 e27Var) {
+        MediaRouter2.RoutingController routingController;
+        if ((e27Var instanceof l07) && (routingController = ((l07) e27Var).g) != null) {
+            return routingController.getId();
+        }
+        return null;
+    }
+
+    @Override // f27
+    public final d27 c(String str) {
+        Iterator it = this.w.entrySet().iterator();
+        while (it.hasNext()) {
+            l07 l07Var = (l07) ((Map.Entry) it.next()).getValue();
+            if (TextUtils.equals(str, l07Var.f)) {
+                return l07Var;
+            }
+        }
+        return null;
+    }
+
+    @Override // f27
+    public final e27 d(String str) {
+        return new m07((String) this.H.get(str), null);
+    }
+
+    @Override // f27
+    public final e27 e(String str, String str2) {
+        String str3 = (String) this.H.get(str);
+        for (l07 l07Var : this.w.values()) {
+            if (TextUtils.equals(str2, l07Var.p())) {
+                return new m07(str3, l07Var);
+            }
+        }
+        Log.w("MR2Provider", "Could not find the matching GroupRouteController. routeId=" + str + ", routeGroupId=" + str2);
+        return new m07(str3, null);
+    }
+
+    @Override // f27
+    public final void f(k17 k17Var) {
+        RouteDiscoveryPreference build;
+        String str;
+        int i = o27.c == null ? 0 : o27.c().B;
+        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.x;
+        k07 k07Var = this.E;
+        o07 o07Var = this.y;
+        if (i <= 0) {
+            this.r.unregisterRouteCallback(mediaRouter2$RouteCallback);
+            this.r.unregisterTransferCallback(o07Var);
+            this.r.unregisterControllerCallback(k07Var);
+            return;
+        }
+        q27 q27Var = o27.c().u;
+        boolean z = q27Var == null ? false : q27Var.d;
+        if (k17Var == null) {
+            k17Var = new k17(g27.c, false);
+        }
+        k17Var.a();
+        ArrayList c = k17Var.b.c();
+        if (!z) {
+            c.remove("android.media.intent.category.LIVE_AUDIO");
+        } else if (!c.contains("android.media.intent.category.LIVE_AUDIO")) {
+            c.add("android.media.intent.category.LIVE_AUDIO");
+        }
+        ak2 ak2Var = new ak2();
+        ak2Var.a(c);
+        g27 b = ak2Var.b();
+        boolean b2 = k17Var.b();
+        if (b == null) {
+            gi6.j("selector must not be null");
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putBundle("selector", b.a);
+        bundle.putBoolean("activeScan", b2);
+        MediaRouter2 mediaRouter2 = this.r;
+        b.a();
+        if (b.b.contains(null)) {
+            pf3.c();
+            build = new RouteDiscoveryPreference.Builder(new ArrayList(), false).build();
+        } else {
+            boolean z2 = bundle.getBoolean("activeScan");
+            ArrayList arrayList = new ArrayList();
+            ArrayList c2 = b.c();
+            int size = c2.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = c2.get(i2);
+                i2++;
+                str = (String) obj;
+                str.getClass();
+                switch (str) {
+                    case "android.media.intent.category.REMOTE_PLAYBACK":
+                        str = "android.media.route.feature.REMOTE_PLAYBACK";
+                        break;
+                    case "android.media.intent.category.LIVE_AUDIO":
+                        str = "android.media.route.feature.LIVE_AUDIO";
+                        break;
+                    case "android.media.intent.category.LIVE_VIDEO":
+                        str = "android.media.route.feature.LIVE_VIDEO";
+                        break;
+                }
+                arrayList.add(str);
+            }
+            build = new RouteDiscoveryPreference.Builder(arrayList, z2).build();
+        }
+        q50 q50Var = this.F;
+        mediaRouter2.registerRouteCallback(q50Var, mediaRouter2$RouteCallback, build);
+        this.r.registerTransferCallback(q50Var, o07Var);
+        this.r.registerControllerCallback(q50Var, k07Var);
+    }
+
+    public final MediaRoute2Info o(String str) {
+        if (str == null) {
+            return null;
+        }
+        ArrayList arrayList = this.G;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            MediaRoute2Info g = gi6.g(obj);
+            if (TextUtils.equals(g.getId(), str)) {
+                return g;
+            }
+        }
+        return null;
+    }
+
+    public final void q() {
+        ArrayList arrayList = new ArrayList();
+        ArraySet arraySet = new ArraySet();
+        Iterator<MediaRoute2Info> it = this.r.getRoutes().iterator();
+        while (it.hasNext()) {
+            MediaRoute2Info g = gi6.g(it.next());
+            if (g != null && !arraySet.contains(g) && !g.isSystemRoute()) {
+                arraySet.add(g);
+                arrayList.add(g);
+            }
+        }
+        if (arrayList.equals(this.G)) {
+            return;
+        }
+        this.G = arrayList;
+        ArrayMap arrayMap = this.H;
+        arrayMap.clear();
+        ArrayList arrayList2 = this.G;
+        int size = arrayList2.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            MediaRoute2Info g2 = gi6.g(obj);
+            Bundle extras = g2.getExtras();
+            if (extras == null || extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID") == null) {
+                Log.w("MR2Provider", "Cannot find the original route Id. route=" + g2);
+            } else {
+                arrayMap.put(g2.getId(), extras.getString("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"));
+            }
+        }
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = this.G;
+        int size2 = arrayList4.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList4.get(i3);
+            i3++;
+            MediaRoute2Info g3 = gi6.g(obj2);
+            i17 z = wta.z(g3);
+            if (g3 != null) {
+                arrayList3.add(z);
+            }
+        }
+        ArrayList arrayList5 = new ArrayList();
+        if (!arrayList3.isEmpty()) {
+            int size3 = arrayList3.size();
+            while (i < size3) {
+                Object obj3 = arrayList3.get(i);
+                i++;
+                i17 i17Var = (i17) obj3;
+                if (i17Var == null) {
+                    gi6.j("route must not be null");
+                    return;
+                } else {
+                    if (arrayList5.contains(i17Var)) {
+                        gi6.j("route descriptor already added");
+                        return;
+                    }
+                    arrayList5.add(i17Var);
+                }
+            }
+        }
+        g(new cs4(arrayList5, true));
+    }
+
+    public final void r(MediaRouter2.RoutingController routingController) {
+        h17 h17Var;
+        l07 l07Var = (l07) this.w.get(routingController);
+        if (l07Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No matching routeController found. routingController=" + routingController);
+            return;
+        }
+        List<MediaRoute2Info> selectedRoutes = routingController.getSelectedRoutes();
+        if (selectedRoutes.isEmpty()) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: No selected routes. This may happen when the selected routes become invalid.routingController=" + routingController);
+            return;
+        }
+        ArrayList i = wta.i(selectedRoutes);
+        int i2 = 0;
+        i17 z = wta.z(gi6.g(selectedRoutes.get(0)));
+        Bundle controlHints = routingController.getControlHints();
+        String string = this.a.getString(R.string.mr_dialog_default_group_name);
+        i17 i17Var = null;
+        if (controlHints != null) {
+            try {
+                String string2 = controlHints.getString("androidx.mediarouter.media.KEY_SESSION_NAME");
+                if (!TextUtils.isEmpty(string2)) {
+                    string = string2;
+                }
+                Bundle bundle = controlHints.getBundle("androidx.mediarouter.media.KEY_GROUP_ROUTE");
+                if (bundle != null) {
+                    i17Var = new i17(bundle);
+                }
+            } catch (Exception e) {
+                Log.w("MR2Provider", "Exception while unparceling control hints.", e);
+            }
+        }
+        if (i17Var == null) {
+            h17Var = new h17(routingController.getId(), string);
+            Bundle bundle2 = h17Var.a;
+            bundle2.putInt("connectionState", 2);
+            bundle2.putInt("playbackType", 1);
+        } else {
+            h17Var = new h17(i17Var);
+        }
+        int volume = routingController.getVolume();
+        Bundle bundle3 = h17Var.a;
+        bundle3.putInt("volume", volume);
+        bundle3.putInt("volumeMax", routingController.getVolumeMax());
+        bundle3.putInt("volumeHandling", routingController.getVolumeHandling());
+        h17Var.c.clear();
+        h17Var.a(z.b());
+        ArrayList arrayList = h17Var.b;
+        arrayList.clear();
+        if (!i.isEmpty()) {
+            int size = i.size();
+            while (i2 < size) {
+                Object obj = i.get(i2);
+                i2++;
+                String str = (String) obj;
+                if (TextUtils.isEmpty(str)) {
+                    gi6.j("groupMemberId must not be empty");
+                    return;
+                } else if (!arrayList.contains(str)) {
+                    arrayList.add(str);
+                }
+            }
+        }
+        i17 b = h17Var.b();
+        ArrayList i3 = wta.i(routingController.getSelectableRoutes());
+        ArrayList i4 = wta.i(routingController.getDeselectableRoutes());
+        cs4 cs4Var = (cs4) this.n;
+        if (cs4Var == null) {
+            Log.w("MR2Provider", "setDynamicRouteDescriptors: providerDescriptor is not set.");
+            return;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        List<i17> list = cs4Var.b;
+        if (!list.isEmpty()) {
+            for (i17 i17Var2 : list) {
+                String d = i17Var2.d();
+                arrayList2.add(new c27(i17Var2, i.contains(d) ? 3 : 1, i4.contains(d), i3.contains(d), true));
+            }
+        }
+        l07Var.o = b;
+        l07Var.l(b, arrayList2);
+    }
+
+    public final void s(String str) {
+        MediaRoute2Info o = o(str);
+        if (o != null) {
+            this.r.transferTo(o);
+            return;
+        }
+        Log.w("MR2Provider", "transferTo: Specified route not found. routeId=" + str);
     }
 }

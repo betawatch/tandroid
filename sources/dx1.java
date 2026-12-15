@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -17,7 +17,7 @@ public final /* synthetic */ class dx1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        yc7 yc7Var;
+        bd7 bd7Var;
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         boolean z = this.c;
@@ -43,17 +43,17 @@ public final /* synthetic */ class dx1 implements Runnable {
             default:
                 int i4 = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
-                uw1 uw1Var = chatActivityEnterView2.o6;
+                vw1 vw1Var = chatActivityEnterView2.o6;
                 chatActivityEnterView2.N0 = System.currentTimeMillis();
                 boolean E1 = chatActivityEnterView2.E1(false, 0, 0, 0L, true);
-                if (!z && (yc7Var = chatActivityEnterView2.M0) != null) {
-                    yc7Var.f(!E1);
+                if (!z && (bd7Var = chatActivityEnterView2.M0) != null) {
+                    bd7Var.f(!E1);
                     chatActivityEnterView2.M0 = null;
                     break;
                 } else {
                     chatActivityEnterView2.n6 = !E1;
-                    bm.r(uw1Var);
-                    bm.g3(uw1Var, 500L);
+                    bm.r(vw1Var);
+                    bm.g3(vw1Var, 500L);
                     break;
                 }
                 break;

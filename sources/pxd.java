@@ -1,102 +1,19 @@
 // default package
 
-import java.util.Arrays;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class pxd {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public Object c;
-    public Object d;
+public final class pxd implements fz7 {
+    public static final pxd a = new pxd();
 
-    public /* synthetic */ pxd(String str, byte b) {
-        this.a = b;
-        switch (b) {
-            case 7:
-                pxd pxdVar = new pxd((byte) 1);
-                this.c = pxdVar;
-                this.d = pxdVar;
-                this.b = str;
-                break;
-            default:
-                ym9 ym9Var = new ym9((byte) 29);
-                this.c = ym9Var;
-                this.d = ym9Var;
-                this.b = str;
-                break;
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)), 3)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final void a(int i, String str, String str2) {
-        ((HashMap) this.b).put(str, str2);
-        ((HashMap) this.c).put(str2, str);
-        ((HashMap) this.d).put(str, Integer.valueOf(i));
-    }
-
-    public final String toString() {
-        String str = "";
-        switch (this.a) {
-            case 2:
-                StringBuilder sb = new StringBuilder(32);
-                sb.append((String) this.b);
-                sb.append('{');
-                ym9 ym9Var = (ym9) ((ym9) this.c).d;
-                while (ym9Var != null) {
-                    Object obj = ym9Var.c;
-                    sb.append(str);
-                    String str2 = (String) ym9Var.b;
-                    if (str2 != null) {
-                        sb.append(str2);
-                        sb.append('=');
-                    }
-                    if (obj == null || !obj.getClass().isArray()) {
-                        sb.append(obj);
-                    } else {
-                        sb.append((CharSequence) Arrays.deepToString(new Object[]{obj}), 1, r5.length() - 1);
-                    }
-                    ym9Var = (ym9) ym9Var.d;
-                    str = ", ";
-                }
-                sb.append('}');
-                return sb.toString();
-            case 7:
-                StringBuilder sb2 = new StringBuilder(32);
-                sb2.append((String) this.b);
-                sb2.append('{');
-                pxd pxdVar = (pxd) ((pxd) this.c).d;
-                while (pxdVar != null) {
-                    Object obj2 = pxdVar.c;
-                    sb2.append(str);
-                    String str3 = (String) pxdVar.b;
-                    if (str3 != null) {
-                        sb2.append(str3);
-                        sb2.append('=');
-                    }
-                    if (obj2 == null || !obj2.getClass().isArray()) {
-                        sb2.append(obj2);
-                    } else {
-                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r5.length() - 1);
-                    }
-                    pxdVar = (pxd) pxdVar.d;
-                    str = ", ";
-                }
-                sb2.append('}');
-                return sb2.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public pxd() {
-        this.a = (byte) 0;
-        this.b = new HashMap();
-        this.c = new HashMap();
-        this.d = new HashMap();
-    }
-
-    public /* synthetic */ pxd(byte b) {
-        this.a = b;
+        throw null;
     }
 }

@@ -2,41 +2,81 @@
 
 import android.os.IBinder;
 import android.os.IInterface;
+import android.util.Log;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vgd extends w55 {
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class vgd extends ghd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vgd(wgd wgdVar, fhd fhdVar, mv2 mv2Var) {
+        super(fhdVar);
+        this.c = mv2Var;
+        this.d = wgdVar;
+    }
+
+    @Override // ghd
+    public final void a() {
+        fp5 aufVar;
+        byte b = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((wgd) obj).c.f((mv2) obj2);
+                break;
+            default:
+                zgd zgdVar = (zgd) obj2;
+                sid sidVar = (sid) obj;
+                if (zgdVar.i(0)) {
+                    mv2 mv2Var = sidVar.b;
+                    if (!mv2Var.c()) {
+                        if (zgdVar.x && !mv2Var.b()) {
+                            zgdVar.e();
+                            zgdVar.b();
+                            break;
+                        } else {
+                            zgdVar.f(mv2Var);
+                            break;
+                        }
+                    } else {
+                        djd djdVar = sidVar.c;
+                        j7f.h(djdVar);
+                        mv2 mv2Var2 = djdVar.c;
+                        if (!mv2Var2.c()) {
+                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(mv2Var2)), new Exception());
+                            zgdVar.f(mv2Var2);
+                            break;
+                        } else {
+                            zgdVar.E = true;
+                            IBinder iBinder = djdVar.b;
+                            if (iBinder == null) {
+                                aufVar = null;
+                            } else {
+                                int i = f5.b;
+                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                                aufVar = queryLocalInterface instanceof fp5 ? (fp5) queryLocalInterface : new auf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                            j7f.h(aufVar);
+                            zgdVar.F = aufVar;
+                            zgdVar.G = djdVar.d;
+                            zgdVar.H = djdVar.e;
+                            zgdVar.b();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
-        return queryLocalInterface instanceof fid ? (fid) queryLocalInterface : new fid(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
-    @Override // rh0
-    public final vb4[] f() {
-        return itd.c;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 253600000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.notification.service.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vgd(xgd xgdVar, zgd zgdVar, zgd zgdVar2, sid sidVar) {
+        super(zgdVar);
+        this.c = zgdVar2;
+        this.d = sidVar;
     }
 }

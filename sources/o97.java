@@ -1,163 +1,167 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.view.ViewGroup;
+import android.util.LongSparseArray;
+import java.nio.ByteBuffer;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class o97 extends Drawable {
-    public Paint a;
-    public Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public float g;
-    public float h;
-    public float i;
-    public float j;
-    public float k;
-    public long l;
-    public yd2 m;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class o97 implements x1a {
+    public final f59 a;
+    public final f59 b;
+    public final qq4 c = new qq4((byte) 2);
+    public final nc3 d = new nc3(1, 0);
+    public final LongSparseArray e = new LongSparseArray();
+    public final int f;
+    public byte[] h;
+    public long n;
+    public boolean r;
+    public boolean s;
 
-    public final void a() {
-        Rect bounds = getBounds();
-        float centerX = bounds.centerX();
-        float centerY = bounds.centerY();
-        int i = bounds.left;
-        float f = (i - centerX) * (i - centerX);
-        int i2 = bounds.top;
-        this.g = (float) Math.ceil(Math.sqrt(go4.z(i2, centerY, i2 - centerY, f)));
+    public o97(f59 f59Var, f59 f59Var2, hs4 hs4Var) {
+        this.a = f59Var;
+        this.b = f59Var2;
+        int i = hs4Var.v;
+        this.f = i != -1 ? i + 2 : 18;
+        this.n = -9223372036854775807L;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0049, code lost:
-    
-        if (r7 < 0.0f) goto L18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:47:0x0055, code lost:
-    
-        if (r7 < 0.0f) goto L22;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        float f;
-        yd2 yd2Var;
-        Paint paint = this.a;
-        float f2 = this.d;
-        if (f2 == 1.0f) {
-            Rect bounds = getBounds();
-            Paint paint2 = this.b;
-            if (paint2 != null) {
-                paint = paint2;
-            }
-            canvas.drawRect(bounds, paint);
-        } else if (f2 != 0.0f) {
-            float interpolation = this.e ? f73.h.getInterpolation(f2) : 1.0f - f73.h.getInterpolation(1.0f - f2);
-            Rect bounds2 = getBounds();
-            float centerX = bounds2.centerX();
-            float centerY = bounds2.centerY();
-            float f3 = this.j;
-            if (f3 >= 0.0f) {
-                f = this.k;
-            }
-            f3 = this.h;
-            if (f3 >= 0.0f) {
-                f = this.i;
-            }
-            f = centerY;
-            f3 = centerX;
-            float f4 = 1.0f - interpolation;
-            float z = go4.z(f3, centerX, f4, centerX);
-            float z2 = go4.z(f, centerY, f4, centerY);
-            float f5 = this.g * interpolation;
-            Paint paint3 = this.b;
-            if (paint3 != null) {
-                paint = paint3;
-            }
-            canvas.drawCircle(z, z2, f5, paint);
-        }
-        if (!this.f) {
+    @Override // x1a
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override // x1a
+    public final void b() {
+        this.a.b();
+        if (this.r) {
             return;
         }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        if (j > 20) {
-            j = 17;
-        }
-        this.c = elapsedRealtime;
-        boolean z3 = this.e;
-        float f6 = this.d;
-        if (z3) {
-            float f7 = (j / 240.0f) + f6;
-            this.d = f7;
-            if (f7 >= 1.0f) {
-                this.d = 1.0f;
-                this.h = -1.0f;
-                this.i = -1.0f;
-                this.j = -1.0f;
-                this.k = -1.0f;
-                this.f = false;
-            }
-            yd2Var = this.m;
-            if (yd2Var == null) {
-                yd2Var.invalidate();
-                if (yd2Var.getParent() != null) {
-                    ((ViewGroup) yd2Var.getParent()).invalidate();
-                    return;
+        this.b.b();
+    }
+
+    @Override // x1a
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override // x1a
+    public final int o(long j) {
+        return this.a.o(j);
+    }
+
+    @Override // x1a
+    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
+        byte[] bArr;
+        boolean z;
+        int i2;
+        int i3;
+        int t = this.a.t(qq4Var, nc3Var, i);
+        if (t == -4 && !nc3Var.isEndOfStream() && (i & 4) == 0) {
+            boolean z2 = true;
+            if ((i & 1) == 0 && !this.r) {
+                long j = nc3Var.e;
+                boolean z3 = this.s;
+                byte[] bArr2 = null;
+                LongSparseArray longSparseArray = this.e;
+                if (!z3) {
+                    while (true) {
+                        nc3 nc3Var2 = this.d;
+                        nc3Var2.clear();
+                        f59 f59Var = this.b;
+                        qq4 qq4Var2 = this.c;
+                        int t2 = f59Var.t(qq4Var2, nc3Var2, 0);
+                        if (t2 == -3) {
+                            break;
+                        }
+                        if (t2 != -5) {
+                            if (nc3Var2.isEndOfStream()) {
+                                this.s = z2;
+                                break;
+                            }
+                            long j2 = nc3Var2.e;
+                            long j3 = this.n;
+                            if (j3 != -9223372036854775807L && j2 < j3) {
+                                this.r = z2;
+                                longSparseArray.clear();
+                                this.h = bArr2;
+                            }
+                            this.n = j2;
+                            ByteBuffer byteBuffer = nc3Var2.c;
+                            if (this.r || byteBuffer == null) {
+                                z = z2;
+                            } else {
+                                nc3Var2.e();
+                                hs4 hs4Var = (hs4) qq4Var2.c;
+                                if (hs4Var != null) {
+                                    List list = hs4Var.w;
+                                    z = z2;
+                                    i2 = 0;
+                                    for (int i4 = 0; i4 < list.size(); i4++) {
+                                        i2 += ((byte[]) list.get(i4)).length;
+                                    }
+                                } else {
+                                    z = z2;
+                                    i2 = 0;
+                                }
+                                byte[] bArr3 = new byte[byteBuffer.remaining() + i2];
+                                if (hs4Var != null) {
+                                    List list2 = hs4Var.w;
+                                    i3 = 0;
+                                    for (int i5 = 0; i5 < list2.size(); i5++) {
+                                        byte[] bArr4 = (byte[]) list2.get(i5);
+                                        System.arraycopy(bArr4, 0, bArr3, i3, bArr4.length);
+                                        i3 += bArr4.length;
+                                    }
+                                } else {
+                                    i3 = 0;
+                                }
+                                byteBuffer.get(bArr3, i3, byteBuffer.remaining());
+                                longSparseArray.put(j2, bArr3);
+                                while (longSparseArray.size() > this.f) {
+                                    longSparseArray.removeAt(0);
+                                }
+                            }
+                            if (j2 > j) {
+                                break;
+                            }
+                            z2 = z;
+                            bArr2 = null;
+                        }
+                    }
                 }
-                return;
+                long j4 = nc3Var.e;
+                int size = longSparseArray.size() - 1;
+                while (true) {
+                    if (size < 0) {
+                        bArr = null;
+                        break;
+                    }
+                    if (longSparseArray.keyAt(size) <= j4) {
+                        bArr = (byte[]) longSparseArray.valueAt(size);
+                        break;
+                    }
+                    size--;
+                }
+                if (bArr != null) {
+                    this.h = bArr;
+                }
+                byte[] bArr5 = this.h;
+                if (bArr5 != null) {
+                    int length = bArr5.length;
+                    ByteBuffer byteBuffer2 = nc3Var.f;
+                    if (byteBuffer2 == null || byteBuffer2.capacity() < length) {
+                        nc3Var.f = ByteBuffer.allocate(length);
+                    } else {
+                        nc3Var.f.clear();
+                    }
+                    nc3Var.f.put(bArr5);
+                    nc3Var.addFlag(TLObject.FLAG_28);
+                    return t;
+                }
             }
-            return;
         }
-        float f8 = f6 - (j / 240.0f);
-        this.d = f8;
-        if (f8 <= 0.0f) {
-            this.d = 0.0f;
-            this.h = -1.0f;
-            this.i = -1.0f;
-            this.j = -1.0f;
-            this.k = -1.0f;
-            this.f = false;
-        }
-        yd2Var = this.m;
-        if (yd2Var == null) {
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        super.setBounds(rect);
-        a();
+        return t;
     }
 }

@@ -1,25 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vmb implements r36 {
-    public static final vmb a = new vmb();
-    public static final iv8 b = new iv8("kotlin.String", hv8.f);
+public final class vmb implements yd0 {
+    public final String a;
 
-    @Override // r36
-    public final void b(k40 k40Var, Object obj) {
-        String str = (String) obj;
-        str.getClass();
-        k40Var.k(str);
+    public vmb(String str) {
+        this.a = str;
     }
 
-    @Override // r36
-    public final Object c(ovf ovfVar) {
-        return ovfVar.m();
-    }
-
-    @Override // r36
-    public final lha d() {
-        return b;
+    @Override // yd0
+    public final int getType() {
+        return 1852994675;
     }
 }

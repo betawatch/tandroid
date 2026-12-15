@@ -1,52 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class pmb {
-    public wbc b;
-    public bb4 c;
-    public qz7 d;
-    public long e;
-    public long f;
-    public long g;
-    public byte h;
-    public int i;
-    public long k;
-    public boolean l;
-    public boolean m;
-    public final oz7 a = new oz7();
-    public oq4 j = new oq4((byte) 28);
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public void a(long j) {
-        this.g = j;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class pmb extends omb {
+    public final bkb a;
+    public final TL_stories.TL_mediaAreaSuggestedReaction b;
+    public final rc9 c;
+    public final /* synthetic */ smb d;
+
+    public pmb(smb smbVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction) {
+        this.d = smbVar;
+        bkb bkbVar = new bkb(null);
+        this.a = bkbVar;
+        rc9 rc9Var = new rc9(null);
+        this.c = rc9Var;
+        this.b = tL_mediaAreaSuggestedReaction;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            bkbVar.b(true, false);
+        }
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            bkbVar.a();
+        }
+        rc9Var.i = true;
+        rc9Var.e(xd9.d(tL_mediaAreaSuggestedReaction.reaction));
     }
 
-    public long b(p68 p68Var) {
-        byte[] bArr = p68Var.a;
-        if (bArr[0] != -1) {
-            return -1L;
+    @Override // omb
+    public final void a(Canvas canvas, float f) {
+        rc9 rc9Var = this.c;
+        qm qmVar = rc9Var.b;
+        ImageReceiver imageReceiver = qmVar != null ? qmVar.k : rc9Var.a;
+        if (imageReceiver != null && imageReceiver.D() && imageReceiver.C()) {
+            db9 y = imageReceiver.y();
+            if (y == null || !y.u()) {
+                smb smbVar = this.d;
+                double d = smbVar.b;
+                double d2 = smbVar.d;
+                TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction = this.b;
+                TL_stories.MediaAreaCoordinates mediaAreaCoordinates = tL_mediaAreaSuggestedReaction.coordinates;
+                float f2 = (float) (((mediaAreaCoordinates.x * d2) / 100.0d) + d);
+                double d3 = smbVar.c;
+                double d4 = smbVar.e;
+                float f3 = (float) (((mediaAreaCoordinates.y * d4) / 100.0d) + d3);
+                float f4 = ((float) ((d2 * mediaAreaCoordinates.w) / 100.0d)) / 2.0f;
+                float f5 = ((float) ((d4 * mediaAreaCoordinates.h) / 100.0d)) / 2.0f;
+                bkb bkbVar = this.a;
+                bkbVar.setBounds((int) (f2 - f4), (int) (f3 - f5), (int) (f4 + f2), (int) (f5 + f3));
+                bkbVar.e = (int) (255.0f * f);
+                canvas.save();
+                double d5 = tL_mediaAreaSuggestedReaction.coordinates.rotation;
+                if (d5 != 0.0d) {
+                    canvas.rotate((float) d5, f2, f3);
+                }
+                Rect rect = bm.Q;
+                float height = (bkbVar.getBounds().height() * 0.61f) / 2.0f;
+                rect.set((int) (bkbVar.getBounds().centerX() - height), (int) (bkbVar.getBounds().centerY() - height), (int) (bkbVar.getBounds().centerX() + height), (int) (bkbVar.getBounds().centerY() + height));
+                bkbVar.c(1.0f);
+                bkbVar.draw(canvas);
+                rc9Var.c(rect);
+                rc9Var.h = f;
+                rc9Var.d(bkbVar.a == 1 ? -1 : -16777216);
+                rc9Var.a(canvas);
+                canvas.restore();
+            }
         }
-        int i = (bArr[2] & 255) >> 4;
-        if (i == 6 || i == 7) {
-            p68Var.O(4);
-            p68Var.I();
-        }
-        int b = mwe.b(i, p68Var);
-        p68Var.N(0);
-        return b;
     }
 
-    public abstract boolean c(p68 p68Var, long j, oq4 oq4Var);
+    @Override // omb
+    public final void b(boolean z) {
+        this.c.b(z);
+    }
 
-    public void d(boolean z) {
-        if (z) {
-            this.j = new oq4((byte) 28);
-            this.f = 0L;
-            this.h = (byte) 0;
-        } else {
-            this.h = (byte) 1;
+    @Override // omb
+    public final void c(View view) {
+        rc9 rc9Var = this.c;
+        if (rc9Var.f == view) {
+            return;
         }
-        this.e = -1L;
-        this.g = 0L;
+        if (!rc9Var.g) {
+            rc9Var.f = view;
+            return;
+        }
+        rc9Var.b(false);
+        rc9Var.f = view;
+        rc9Var.b(true);
     }
 }

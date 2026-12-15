@@ -1,38 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class xjf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = rlf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    eqf.b(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                    return;
-                }
-                a = rlf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class xjf extends luf {
+    private static final xjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+
+    static {
+        xjf xjfVar = new xjf();
+        zzb = xjfVar;
+        luf.e(xjf.class, xjfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : rlf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static wjf l() {
+        return (wjf) zzb.j();
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return rlf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static /* synthetic */ void m(xjf xjfVar, int i) {
+        xjfVar.zzd |= 2;
+        xjfVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(xjf xjfVar, int i) {
+        xjfVar.zzd |= 4;
+        xjfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(xjf xjfVar, boolean z) {
+        xjfVar.zzd |= 8;
+        xjfVar.zzh = z;
+    }
+
+    public static /* synthetic */ void p(xjf xjfVar, int i) {
+        xjfVar.zze = i - 1;
+        xjfVar.zzd |= 1;
+    }
+
+    @Override // luf
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return rlf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new iwf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", bm2.x, "zzf", "zzg", "zzh"});
         }
-        eqf.b(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
+        if (i2 == 3) {
+            return new xjf();
+        }
+        if (i2 == 4) {
+            return new wjf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class af2 {
     public TLRPC.GroupCallParticipant a;
@@ -18,7 +18,7 @@ public final class af2 {
         float f = i / i2;
         if (this.c != f) {
             this.c = f;
-            if (sf5.q5 || ze2Var.f.size() % 2 != 1) {
+            if (uf5.q5 || ze2Var.f.size() % 2 != 1) {
                 return;
             }
             ze2Var.D();
@@ -31,7 +31,7 @@ public final class af2 {
         }
         if (obj != null && af2.class == obj.getClass()) {
             af2 af2Var = (af2) obj;
-            if (this.b == af2Var.b && xa7.C1(this.a.peer) == xa7.C1(af2Var.a.peer)) {
+            if (this.b == af2Var.b && ab7.C1(this.a.peer) == ab7.C1(af2Var.a.peer)) {
                 return true;
             }
         }

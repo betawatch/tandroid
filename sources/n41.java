@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class n41 {
     public static final byte[] a = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
@@ -58,21 +58,21 @@ public abstract class n41 {
         return sb.toString();
     }
 
-    public static fi9 b(aw4 aw4Var, ArrayList arrayList) {
-        tu5 p = wu5.p();
+    public static ii9 b(cw4 cw4Var, ArrayList arrayList) {
+        vu5 p = yu5.p();
         for (int i = 0; i < arrayList.size(); i++) {
             Bundle bundle = (Bundle) arrayList.get(i);
             bundle.getClass();
-            p.c(aw4Var.apply(bundle));
+            p.c(cw4Var.apply(bundle));
         }
         return p.f();
     }
 
-    public static ArrayList c(Collection collection, aw4 aw4Var) {
+    public static ArrayList c(Collection collection, cw4 cw4Var) {
         ArrayList arrayList = new ArrayList(collection.size());
         Iterator it = collection.iterator();
         while (it.hasNext()) {
-            arrayList.add((Bundle) aw4Var.apply(it.next()));
+            arrayList.add((Bundle) cw4Var.apply(it.next()));
         }
         return arrayList;
     }

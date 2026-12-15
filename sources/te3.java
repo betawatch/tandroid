@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class te3 {
-    public bh9 a;
-    public bh9 b;
+    public eh9 a;
+    public eh9 b;
     public final int c;
     public final int d;
     public final int e;
     public final int f;
 
-    public te3(bh9 bh9Var, bh9 bh9Var2, int i, int i2, int i3, int i4) {
-        this.a = bh9Var;
-        this.b = bh9Var2;
+    public te3(eh9 eh9Var, eh9 eh9Var2, int i, int i2, int i3, int i4) {
+        this.a = eh9Var;
+        this.b = eh9Var2;
         this.c = i;
         this.d = i2;
         this.e = i3;

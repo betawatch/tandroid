@@ -1,27 +1,99 @@
 // default package
 
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class e3e extends b2e {
-    @Override // b2e
-    public final void a(long j, Object obj) {
-        ((npd) ((uzd) bfe.l(j, obj))).a = false;
+public final class e3e extends dt4 implements v96 {
+    public static final WeakHashMap m0 = new WeakHashMap();
+    public final jn8 l0 = new jn8();
+
+    @Override // dt4
+    public final void A() {
+        this.V = true;
+        jn8 jn8Var = this.l0;
+        jn8Var.a = (byte) 5;
+        Iterator it = ((Map) jn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((r96) it.next()).onDestroy();
+        }
     }
 
-    @Override // b2e
-    public final void b(dyd dydVar, dyd dydVar2, long j) {
-        uzd uzdVar = (uzd) bfe.l(j, dydVar);
-        uzd uzdVar2 = (uzd) bfe.l(j, dydVar2);
-        int size = uzdVar.size();
-        int size2 = uzdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((npd) uzdVar).a) {
-                uzdVar = uzdVar.f(size2 + size);
-            }
-            uzdVar.addAll(uzdVar2);
+    @Override // dt4
+    public final void F() {
+        this.V = true;
+        jn8 jn8Var = this.l0;
+        jn8Var.a = (byte) 3;
+        Iterator it = ((Map) jn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((r96) it.next()).onResume();
         }
-        if (size > 0) {
-            uzdVar2 = uzdVar;
+    }
+
+    @Override // dt4
+    public final void G(Bundle bundle) {
+        this.l0.c(bundle);
+    }
+
+    @Override // dt4
+    public final void H() {
+        this.V = true;
+        jn8 jn8Var = this.l0;
+        jn8Var.a = (byte) 2;
+        Iterator it = ((Map) jn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((r96) it.next()).onStart();
         }
-        bfe.d(j, dydVar, uzdVar2);
+    }
+
+    @Override // dt4
+    public final void I() {
+        this.V = true;
+        jn8 jn8Var = this.l0;
+        jn8Var.a = (byte) 4;
+        Iterator it = ((Map) jn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((r96) it.next()).onStop();
+        }
+    }
+
+    @Override // v96
+    public final void a(String str, r96 r96Var) {
+        this.l0.a(str, r96Var);
+    }
+
+    @Override // v96
+    public final r96 b(Class cls, String str) {
+        return (r96) cls.cast(((Map) this.l0.b).get(str));
+    }
+
+    @Override // dt4
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.l0.b).values().iterator();
+        while (it.hasNext()) {
+            ((r96) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // dt4
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        Iterator it = ((Map) this.l0.b).values().iterator();
+        while (it.hasNext()) {
+            ((r96) it.next()).onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override // dt4
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0.b(bundle);
     }
 }

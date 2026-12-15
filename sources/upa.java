@@ -1,55 +1,26 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class upa extends lg9 {
-    public final /* synthetic */ npa a;
-    public final /* synthetic */ nsa b;
+public final class upa extends ac5 {
+    public final /* synthetic */ qsa Q;
 
-    public upa(nsa nsaVar, npa npaVar) {
-        this.b = nsaVar;
-        this.a = npaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public upa(qsa qsaVar) {
+        super(3);
+        this.Q = qsaVar;
     }
 
-    @Override // lg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
-        npa npaVar = this.a;
-        if (npaVar.h.getAdapter() == this.b.R) {
-            int T = RecyclerView.T(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            opa opaVar = npaVar.x;
-            opaVar.z1();
-            if (T <= opaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = bm.M(2.0f);
-            }
-            rect.right = npaVar.x.C1(T) ? 0 : bm.M(2.0f);
-            return;
+    @Override // ac5, nb6, pg9
+    public final int n0(int i, yj2 yj2Var, bh9 bh9Var) {
+        if (this.Q.r1) {
+            i = 0;
         }
-        if (!(view instanceof qsa)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
-        }
-        qsa qsaVar = (qsa) view;
-        npaVar.h.getClass();
-        int T2 = RecyclerView.T(qsaVar);
-        int i = npaVar.x.J;
-        qsaVar.b0 = T2 < i;
-        int i2 = T2 % i;
-        qsaVar.W = i2 == 0;
-        qsaVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
+        return super.n0(i, yj2Var, bh9Var);
+    }
+
+    @Override // ac5, nb6, pg9
+    public final boolean x0() {
+        return false;
     }
 }

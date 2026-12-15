@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public final class eyc {
-    public static final String b;
-    public final String a;
+    public String a;
+    public long b;
+    public long c = -1;
 
-    static {
-        String str = gmc.a;
-        b = "0";
-    }
-
-    public eyc(String str) {
+    public eyc(String str, long j) {
         this.a = str;
+        this.b = j;
     }
 }

@@ -4,9 +4,9 @@ import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t62 implements qmc {
+public final /* synthetic */ class t62 implements xmc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ boolean c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class t62 implements qmc {
         this.d = i;
     }
 
-    @Override // qmc
+    @Override // xmc
     public final void a(Object obj) {
         byte b = this.a;
         h72 h72Var = this.e;

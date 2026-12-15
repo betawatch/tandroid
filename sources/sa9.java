@@ -1,12 +1,43 @@
 // default package
 
-import android.R;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-/* loaded from: classes.dex */
-public abstract class sa9 {
-    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
-    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
-    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
-    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
-    public static final int[] e = {R.attr.color, R.attr.offset};
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class sa9 extends MetricAffectingSpan implements LineHeightSpan {
+    public ta9 a;
+
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        ta9 ta9Var = this.a;
+        if (ta9Var.b) {
+            int i5 = ta9Var.f ? 7 : 2;
+            if (i <= ta9Var.c) {
+                fontMetricsInt.ascent -= bm.M((ta9Var.n ? 2 : 0) + i5);
+                fontMetricsInt.top -= bm.M((this.a.n ? 2 : 0) + i5);
+            }
+            if (i2 >= this.a.d) {
+                float f = i5;
+                fontMetricsInt.descent = bm.M(f) + fontMetricsInt.descent;
+                fontMetricsInt.bottom = bm.M(f) + fontMetricsInt.bottom;
+            }
+        }
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (textPaint == null) {
+            return;
+        }
+        textPaint.setTextSize(bm.M(this.a.a ? 16.0f : goa.S0 - 2));
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(this.a.a ? 16.0f : goa.S0 - 2));
+        textPaint.setTextScaleX(this.a.a ? 1.1f : 1.0f);
+    }
 }

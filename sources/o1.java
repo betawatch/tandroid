@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -72,19 +72,19 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
             case 11:
                 sj1 sj1Var = (sj1) obj;
                 boolean g = sj1Var.w.g();
-                ab9 ab9Var = sj1Var.K;
+                db9 db9Var = sj1Var.K;
                 if (!g) {
-                    ab9Var.L(86);
+                    db9Var.L(86);
                     sj1Var.h.d();
                     break;
                 } else {
-                    ab9Var.J(0, false, false);
+                    db9Var.J(0, false, false);
                     break;
                 }
             case 12:
                 yd2 yd2Var = (yd2) obj;
                 if (yd2Var != null) {
-                    yd2Var.j3(-1);
+                    yd2Var.k3(-1);
                     break;
                 }
                 break;
@@ -121,19 +121,19 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
             case 18:
                 fb2 fb2Var = (fb2) obj;
                 boolean g2 = fb2Var.s.g();
-                ab9 ab9Var2 = fb2Var.S0;
+                db9 db9Var2 = fb2Var.S0;
                 if (!g2) {
-                    ab9Var2.L(86);
+                    db9Var2.L(86);
                     fb2Var.c0.e.d();
                     break;
                 } else {
-                    ab9Var2.J(0, false, false);
+                    db9Var2.J(0, false, false);
                     break;
                 }
             case 19:
-                vw3 vw3Var = (vw3) obj;
-                vw3Var.c2 = null;
-                vw3Var.requestFocus();
+                xw3 xw3Var = (xw3) obj;
+                xw3Var.c2 = null;
+                xw3Var.requestFocus();
                 break;
             case 20:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj;
@@ -142,71 +142,71 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 externalActionActivity.finish();
                 break;
             case 21:
-                bm.w1((hb4) obj);
+                bm.w1((jb4) obj);
                 break;
             case 22:
                 float[] fArr = FragmentContextView.W0;
                 ((FragmentContextView) obj).c(false);
                 break;
             case 23:
-                qb5 qb5Var = (qb5) obj;
-                if (!qb5Var.e) {
-                    qb5Var.e = true;
-                    f33 f33Var = qb5Var.h;
+                sb5 sb5Var = (sb5) obj;
+                if (!sb5Var.e) {
+                    sb5Var.e = true;
+                    f33 f33Var = sb5Var.h;
                     if (f33Var != null) {
                         f33Var.run();
                     }
-                    if (!qb5Var.f) {
-                        qb5Var.f = true;
-                        qb5Var.b.c();
+                    if (!sb5Var.f) {
+                        sb5Var.f = true;
+                        sb5Var.b.c();
                         break;
                     }
                 }
                 break;
             case 24:
-                ej5 ej5Var = (ej5) obj;
-                boolean g3 = ej5Var.M.g();
-                ab9 ab9Var3 = ej5Var.Q;
+                gj5 gj5Var = (gj5) obj;
+                boolean g3 = gj5Var.M.g();
+                db9 db9Var3 = gj5Var.Q;
                 if (!g3) {
-                    ab9Var3.L(86);
-                    ej5Var.f.d();
+                    db9Var3.L(86);
+                    gj5Var.f.d();
                     break;
                 } else {
-                    ab9Var3.J(0, false, false);
+                    db9Var3.J(0, false, false);
                     break;
                 }
             case 25:
-                za6 za6Var = (za6) obj;
-                za6Var.W1 = false;
-                za6Var.o2.e0 = true;
-                za6Var.v2.invalidate();
-                za6Var.o2.invalidate();
+                bb6 bb6Var = (bb6) obj;
+                bb6Var.W1 = false;
+                bb6Var.o2.e0 = true;
+                bb6Var.v2.invalidate();
+                bb6Var.o2.invalidate();
                 break;
             case 26:
-                vm6 vm6Var = (vm6) obj;
-                ab9 ab9Var4 = vm6Var.K;
-                boolean g4 = vm6Var.N.g();
-                oj1 oj1Var = vm6Var.n;
+                xm6 xm6Var = (xm6) obj;
+                db9 db9Var4 = xm6Var.K;
+                boolean g4 = xm6Var.N.g();
+                oj1 oj1Var = xm6Var.n;
                 if (!g4) {
-                    oj1Var.setAnimation(ab9Var4);
-                    ab9Var4.L(86);
-                    oj1Var.setOnAnimationEndListener(new jl6(vm6Var, (byte) 2));
+                    oj1Var.setAnimation(db9Var4);
+                    db9Var4.L(86);
+                    oj1Var.setOnAnimationEndListener(new ll6(xm6Var, (byte) 2));
                     oj1Var.d();
                     break;
                 } else {
-                    oj1Var.setAnimation(ab9Var4);
-                    ab9Var4.J(0, false, false);
-                    vm6Var.M = true;
+                    oj1Var.setAnimation(db9Var4);
+                    db9Var4.J(0, false, false);
+                    xm6Var.M = true;
                     break;
                 }
             case 27:
-                ((g77) obj).s = null;
+                ((j77) obj).s = null;
                 break;
             case 28:
                 ((vy0) obj).dismiss();
                 break;
             default:
-                ((u8b) obj).run();
+                ((x8b) obj).run();
                 break;
         }
     }

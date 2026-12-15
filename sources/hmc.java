@@ -1,260 +1,181 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.ClipboardManager;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.utils.twidget.z;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class hmc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ imc b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
 
-    public /* synthetic */ hmc(int i, qmc[] qmcVarArr) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = qmcVarArr;
+    public /* synthetic */ hmc(imc imcVar, String str, boolean z, boolean z2, byte b) {
+        this.a = b;
+        this.b = imcVar;
+        this.c = str;
+        this.d = z;
+        this.e = z2;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c3, code lost:
+    
+        if (r3 == false) goto L37;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:79:0x00d3, code lost:
+    
+        if (r0 == false) goto L37;
+     */
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0177 A[LOOP:1: B:29:0x00f8->B:47:0x0177, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0137 A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r8v20 */
+    /* JADX WARN: Type inference failed for: r8v21 */
+    /* JADX WARN: Type inference failed for: r8v8, types: [int] */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        zxc zxcVar;
-        CharSequence text;
-        byte b = this.a;
-        byte b2 = 5;
-        Object[] objArr = 0;
-        byte b3 = 1;
-        int i = this.b;
-        Object obj = this.c;
-        switch (b) {
+        String str;
+        boolean z;
+        boolean z2;
+        switch (this.a) {
             case 0:
-                Utilities.u(i + 1, (qmc[]) obj);
+                imc imcVar = this.b;
+                String str2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                imcVar.getClass();
+                bm.f3(new hmc(imcVar, str2, z3, z4, (byte) 1));
                 break;
             case 1:
-                ((usc) obj).w.D0(i);
-                break;
-            case 2:
-                ouc oucVar = (ouc) obj;
-                oucVar.G.setSignalBarCount(i);
-                ywc ywcVar = oucVar.w;
-                if (i <= 1) {
-                    if (ywcVar.W != 3) {
-                        ywcVar.W = 3;
-                        ValueAnimator ofInt = ValueAnimator.ofInt(ywcVar.I, ov7.d4);
-                        ywcVar.P = ofInt;
-                        ofInt.addUpdateListener(new wwc(ywcVar, (byte) 2));
-                        ywcVar.P.setDuration(500L);
-                        ywcVar.P.start();
-                    }
-                    oucVar.G.c(true);
-                    break;
-                } else {
-                    if (ywcVar.W != 2) {
-                        ywcVar.W = 2;
-                        ywcVar.c();
-                        ValueAnimator valueAnimator = ywcVar.P;
-                        if (valueAnimator != null) {
-                            valueAnimator.removeAllUpdateListeners();
-                            ywcVar.P.cancel();
-                        }
-                        ValueAnimator ofInt2 = ValueAnimator.ofInt(ywcVar.I, 0);
-                        ywcVar.P = ofInt2;
-                        ofInt2.addUpdateListener(new wwc(ywcVar, (byte) 0));
-                        ywcVar.P.setDuration(500L);
-                        ywcVar.P.start();
-                    }
-                    oucVar.G.c(false);
-                    break;
-                }
-            case 3:
-                zxc zxcVar2 = (zxc) obj;
-                wxc wxcVar = zxcVar2.a;
-                if (zxcVar2.s0) {
-                    if (i == 0) {
-                        String trim = wxcVar.n.trim();
-                        if (!trim.isEmpty()) {
-                            zf4.b("VoiceLive: Edit: " + trim.length() + " chars → field");
-                            c cVar = wxcVar.b;
-                            wxcVar.k("edit", true);
-                            ChatActivityEnterView chatActivityEnterView = cVar.a;
-                            int i2 = ChatActivityEnterView.U7;
-                            chatActivityEnterView.K2(trim, null);
-                            break;
-                        }
-                    } else if (i == 1) {
-                        String trim2 = wxcVar.n.trim();
-                        if (!trim2.isEmpty()) {
-                            zf4.b("VoiceLive: Send: " + trim2.length() + " chars as text");
-                            c cVar2 = wxcVar.b;
-                            wxcVar.k("send", true);
-                            ChatActivityEnterView chatActivityEnterView2 = cVar2.a;
-                            int i3 = ChatActivityEnterView.U7;
-                            chatActivityEnterView2.K2(trim2, new uw1(chatActivityEnterView2, (byte) 21));
-                            break;
-                        }
-                    } else if (i != 3) {
-                        if (i != 4) {
-                            if (i == 5) {
-                                c cVar3 = wxcVar.b;
-                                if (wxcVar.c == 2) {
-                                    cVar3.e();
-                                    gw1 gw1Var = cVar3.a.E3;
-                                    if (gw1Var != null) {
-                                        gw1Var.presentFragment(new iya());
-                                        break;
-                                    }
-                                }
-                            } else {
-                                RectF rectF = zxcVar2.i1;
-                                float f = rectF.left;
-                                float f2 = rectF.top;
-                                float f3 = zxcVar2.m1;
-                                new RectF(f, f2 + f3, rectF.right, rectF.bottom + f3);
-                                if (!wxcVar.n.trim().isEmpty() && (zxcVar = wxcVar.h) != null) {
-                                    c cVar4 = wxcVar.b;
-                                    pxc pxcVar = new pxc(wxcVar, b3);
-                                    ChatActivityEnterView chatActivityEnterView3 = cVar4.a;
-                                    if (chatActivityEnterView3.E3 != null) {
-                                        RectF rectF2 = new RectF();
-                                        zxcVar.l(rectF2);
-                                        xxc xxcVar = new xxc(zxcVar, zxcVar.getContext(), b3);
-                                        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams((int) rectF2.width(), (int) rectF2.height());
-                                        layoutParams.gravity = 51;
-                                        layoutParams.leftMargin = (int) (rectF2.left + zxcVar.getLeft());
-                                        layoutParams.topMargin = (int) (rectF2.top + zxcVar.getTop());
-                                        xxcVar.setAlpha(0.0f);
-                                        chatActivityEnterView3.b2.addView(xxcVar, layoutParams);
-                                        xxcVar.post(new sg7((Object) cVar4, (Object) xxcVar, (Object) new vv9((Object) zxcVar, (byte) 20), (Object) pxcVar, (Object) zxcVar, (byte) 21));
-                                        break;
-                                    }
-                                }
-                            }
-                        } else if (wxcVar.h != null && wxcVar.c == 2) {
-                            String[] Q = DictationAsr.Q();
-                            ArrayList arrayList = new ArrayList();
-                            arrayList.add(fi6.M0(2131744896, null));
-                            boolean A = DictationAsr.A();
-                            int i4 = A ? 0 : -1;
-                            for (int i5 = 0; i5 < Q.length; i5++) {
-                                arrayList.add(xp3.t(Q[i5]));
-                                if (!A && i4 < 0 && DictationAsr.E(Q[i5])) {
-                                    i4 = i5 + 1;
-                                }
-                            }
-                            rxc rxcVar = new rxc(wxcVar, Q, b3);
-                            c cVar5 = wxcVar.b;
-                            zxc zxcVar3 = wxcVar.h;
-                            ArrayList x = wxc.x(Q, A, rxcVar);
-                            ChatActivityEnterView chatActivityEnterView4 = cVar5.a;
-                            if (chatActivityEnterView4.E3 != null) {
-                                RectF rectF3 = new RectF();
-                                rectF3.set(zxcVar3.T);
-                                if (!rectF3.isEmpty()) {
-                                    xxc xxcVar2 = new xxc(zxcVar3, zxcVar3.getContext(), objArr == true ? 1 : 0);
-                                    FrameLayout.LayoutParams layoutParams2 = new FrameLayout.LayoutParams((int) rectF3.width(), (int) rectF3.height());
-                                    layoutParams2.gravity = 51;
-                                    layoutParams2.leftMargin = (int) (rectF3.left + zxcVar3.getLeft());
-                                    layoutParams2.topMargin = (int) (rectF3.top + zxcVar3.getTop());
-                                    xxcVar2.setAlpha(0.0f);
-                                    chatActivityEnterView4.b2.addView(xxcVar2, layoutParams2);
-                                    xxcVar2.post(new pu(cVar5, xxcVar2, new pv2(zxcVar3), arrayList, x, i4, rxcVar));
-                                    break;
-                                }
-                            }
-                        }
-                    } else if (wxcVar.c == 3 && wxcVar.h != null && wxcVar.H != null) {
-                        zf4.b("VoiceLive: review: back to the text before the style");
-                        wxcVar.n = wxcVar.H;
-                        wxcVar.H = null;
-                        wxcVar.h.setStyleIcon(null);
-                        wxcVar.h.setStyleLabel(null);
-                        wxcVar.h.r(wxcVar.n);
-                        break;
-                    }
-                }
-                break;
-            case 4:
-                b1d b1dVar = (b1d) obj;
-                bm.f3(new g3c(b1dVar, i, b1d.k(b1dVar.R, i), b2));
-                break;
-            case 5:
-                f2d f2dVar = (f2d) obj;
-                if (f2dVar.r && !f2dVar.y && i == f2dVar.l0) {
-                    f2dVar.postDelayed(f2dVar.m0, 500L);
-                    break;
-                }
-                break;
-            case 6:
-                h3d h3dVar = (h3d) obj;
-                ArrayList arrayList2 = h3dVar.w;
-                try {
-                    ClipboardManager clipboardManager = (ClipboardManager) h3dVar.getParentActivity().getSystemService("clipboard");
-                    if (clipboardManager != null && clipboardManager.getPrimaryClip() != null && clipboardManager.getPrimaryClip().getItemCount() != 0 && (text = clipboardManager.getPrimaryClip().getItemAt(0).getText()) != null) {
-                        String[] split = text.toString().trim().toLowerCase().split("\\s+");
-                        for (int i6 = 0; i < arrayList2.size() && i6 < split.length; i6++) {
-                            ((m5d) arrayList2.get(i)).setText(split[i6]);
-                            i++;
-                        }
-                        h3dVar.e0();
-                        break;
-                    }
-                } catch (Exception unused) {
-                    return;
-                }
-                break;
-            case 7:
-                r4d r4dVar = (r4d) obj;
-                if (!r4dVar.r && i == r4dVar.K) {
-                    r4dVar.M = false;
-                    r4dVar.a.h3.O(true);
-                    break;
-                }
-                break;
-            case 8:
-                b9d b9dVar = (b9d) obj;
-                mpc mpcVar = b9dVar.a;
-                if (i == -1) {
-                    if (mpcVar.c0()) {
-                        mpcVar.f0();
-                        b9dVar.n();
-                    }
-                    b9dVar.K = false;
-                    break;
-                } else if (i == 1) {
-                    if (b9dVar.L) {
-                        b9dVar.L = false;
-                        mpcVar.g0();
-                        break;
-                    }
-                } else if (i != -3 && i == -2 && mpcVar.c0()) {
-                    b9dVar.L = true;
-                    mpcVar.f0();
-                    b9dVar.n();
-                    break;
-                }
+                imc imcVar2 = this.b;
+                String str3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                imcVar2.f.g(str3, true, z5, z6, imcVar2.w.H, 0L, false, 0, 0);
+                sr3 sr3Var = Utilities.g;
+                hmc hmcVar = new hmc(imcVar2, str3, z6, z5, (byte) 2);
+                imcVar2.h = hmcVar;
+                sr3Var.b(hmcVar);
                 break;
             default:
-                try {
-                    ((z) obj).h(i);
+                imc imcVar3 = this.b;
+                String str4 = this.c;
+                boolean z7 = this.d;
+                boolean z8 = this.e;
+                ArrayList arrayList = imcVar3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (lowerCase.length() == 0) {
+                    bm.f3(new fub(imcVar3, new ArrayList(), new ArrayList(), (byte) 12));
                     break;
-                } catch (Exception unused2) {
-                    return;
+                } else {
+                    boolean z9 = false;
+                    String S0 = hi6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.length() == 0) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        String[] strArr2 = new String[3];
+                        boolean z10 = tLObject instanceof TLRPC.User;
+                        if (!z10) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            strArr2[z9 ? 1 : 0] = chat.title.toLowerCase();
+                            str = chat.username;
+                            break;
+                        } else {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            strArr2[z9 ? 1 : 0] = by2.m(z9 ? 1 : 0, user.first_name, user.last_name).toLowerCase();
+                            str = rlc.p(user);
+                            if (rlc.B(user)) {
+                                strArr2[2] = hi6.M0(2131745906, null).toLowerCase();
+                            } else if (rlc.D(user)) {
+                                if (imcVar3.w.H) {
+                                    strArr2[2] = hi6.M0(2131745541, null).toLowerCase();
+                                }
+                                z = z8;
+                                z2 = z7;
+                            } else if (user.bot) {
+                            }
+                            z = z8;
+                            String S02 = hi6.D0().S0(strArr2[z9 ? 1 : 0], true, z9);
+                            strArr2[1] = S02;
+                            if (strArr2[z9 ? 1 : 0].equals(S02)) {
+                                strArr2[1] = null;
+                            }
+                            int i3 = z9 ? 1 : 0;
+                            int i4 = i3;
+                            boolean z11 = z9;
+                            while (i4 < i) {
+                                String str5 = strArr[i4];
+                                int i5 = i3;
+                                for (?? r8 = z11; r8 < 3; r8++) {
+                                    String str6 = strArr2[r8];
+                                    if (str6 != null) {
+                                        if (str6.startsWith(str5)) {
+                                            z2 = z7;
+                                        } else {
+                                            z2 = z7;
+                                            if (ps9.s(" ", str5, str6)) {
+                                            }
+                                        }
+                                        i3 = 1;
+                                        if (i3 == 0 && str != null && str.toLowerCase().startsWith(str5)) {
+                                            i3 = 2;
+                                        }
+                                        if (i3 == 0) {
+                                            if (i3 != 1) {
+                                                arrayList3.add(bm.s0(o40.j("@", str), null, "@" + str5));
+                                            } else if (z10) {
+                                                TLRPC.User user2 = (TLRPC.User) tLObject;
+                                                arrayList3.add(bm.s0(user2.first_name, user2.last_name, str5));
+                                            } else {
+                                                arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str5));
+                                            }
+                                            arrayList2.add(tLObject);
+                                        } else {
+                                            i4++;
+                                            z7 = z2;
+                                            z11 = false;
+                                        }
+                                    } else {
+                                        z2 = z7;
+                                    }
+                                    z7 = z2;
+                                }
+                                z2 = z7;
+                                i3 = i5;
+                                if (i3 == 0) {
+                                    i3 = 2;
+                                }
+                                if (i3 == 0) {
+                                }
+                            }
+                            z2 = z7;
+                        }
+                        i2++;
+                        z8 = z;
+                        z7 = z2;
+                        z9 = false;
+                    }
+                    bm.f3(new fub(imcVar3, arrayList2, arrayList3, (byte) 12));
+                    break;
                 }
         }
-    }
-
-    public /* synthetic */ hmc(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
     }
 }

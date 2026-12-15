@@ -1,66 +1,45 @@
 // default package
 
-import android.os.Bundle;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class d27 {
-    public static final d27 c = new d27(new Bundle(), null);
-    public final Bundle a;
-    public List b;
+public abstract class d27 extends e27 {
+    public final Object a = new Object();
+    public Executor b;
+    public v64 c;
+    public i17 d;
+    public ArrayList e;
 
-    public d27(Bundle bundle, ArrayList arrayList) {
-        this.a = bundle;
-        this.b = arrayList;
-    }
-
-    public static d27 b(Bundle bundle) {
-        if (bundle != null) {
-            return new d27(bundle, null);
-        }
+    public String j() {
         return null;
     }
 
-    public final void a() {
-        if (this.b == null) {
-            ArrayList<String> stringArrayList = this.a.getStringArrayList("controlCategories");
-            this.b = stringArrayList;
-            if (stringArrayList == null || stringArrayList.isEmpty()) {
-                this.b = Collections.EMPTY_LIST;
+    public String k() {
+        return null;
+    }
+
+    public final void l(i17 i17Var, ArrayList arrayList) {
+        if (i17Var == null) {
+            xad.f("groupRoute must not be null");
+            return;
+        }
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new b27(this, this.c, i17Var, arrayList, (byte) 1));
+            } else {
+                this.d = i17Var;
+                this.e = new ArrayList(arrayList);
             }
         }
     }
 
-    public final ArrayList c() {
-        a();
-        return new ArrayList(this.b);
-    }
+    public abstract void m(String str);
 
-    public final boolean d() {
-        a();
-        return this.b.isEmpty();
-    }
+    public abstract void n(String str);
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof d27)) {
-            return false;
-        }
-        d27 d27Var = (d27) obj;
-        a();
-        d27Var.a();
-        return this.b.equals(d27Var.b);
-    }
-
-    public final int hashCode() {
-        a();
-        return this.b.hashCode();
-    }
-
-    public final String toString() {
-        return "MediaRouteSelector{ controlCategories=" + Arrays.toString(c().toArray()) + " }";
-    }
+    public abstract void o(List list);
 }

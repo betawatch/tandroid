@@ -1,101 +1,75 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.PorterDuff;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
-import org.telegram.messenger.Utilities;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class v44 extends ImageView {
-    public int a;
-    public qm b;
-    public boolean c;
-    public bn d;
-    public a44 e;
-    public final st5[] f;
-    public float h;
-    public ValueAnimator n;
+public final class v44 extends FrameLayout implements vxb {
+    public final ImageView a;
+    public final TextView b;
+    public final RadialProgressView c;
+    public boolean d;
+    public final /* synthetic */ o54 e;
 
-    public v44(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public v44(o54 o54Var, Context context) {
         super(context);
-        this.f = new st5[2];
-        setScaleType(ImageView.ScaleType.CENTER);
-        int i = vxb.c6;
-        tv9 V = vxb.V(vxb.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
-        tyb M = xyb.M(i);
-        setBackground(V);
-        xyb.j(this, V, null, M, null);
+        this.e = o54Var;
+        dzb dzbVar = ezb.a;
+        ImageView imageView = new ImageView(getContext());
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.gif_empty);
+        int i = cyb.xf;
+        yxb yxbVar = o54Var.a2;
+        ezb.s(imageView, i, yxbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, h3f.d(-2, -2.0f, 17, 0.0f, 8.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        io4.u(16.0f, 2131747853, 1, textView, null);
+        ezb.X(textView, i, yxbVar);
+        addView(textView, h3f.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 0.0f));
+        RadialProgressView radialProgressView = new RadialProgressView(context, yxbVar);
+        this.c = radialProgressView;
+        radialProgressView.setVisibility(8);
+        radialProgressView.setProgressColor(o54Var.y(cyb.b6));
+        addView(radialProgressView, h3f.e(-2, -2, 17));
     }
 
-    public final void a(ky3 ky3Var, boolean z) {
-        setImageDrawable(ky3Var);
-        this.c = z;
-    }
-
-    public bn getSpan() {
-        return this.d;
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (isPressed()) {
-            float f = this.h;
-            if (f != 1.0f) {
-                float min = (Math.min(40.0f, 1000.0f / bm.r) / 100.0f) + f;
-                this.h = min;
-                this.h = Utilities.i(min, 1.0f, 0.0f);
-                invalidate();
-            }
+    public final void a(boolean z) {
+        if (this.d != z) {
+            this.d = z;
+            this.a.setVisibility(z ? 8 : 0);
+            this.b.setVisibility(z ? 8 : 0);
+            this.c.setVisibility(z ? 0 : 8);
         }
-        float f2 = ((1.0f - this.h) * 0.2f) + 0.8f;
-        canvas.save();
-        canvas.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        super.onDraw(canvas);
-        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.view.View");
-    }
-
-    @Override // android.widget.ImageView, android.view.View
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(!this.d ? (int) (ct8.E(8.0f, r0 - r4.c1, 3) * 1.7f) : this.e.i0.getMeasuredHeight() - bm.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        ValueAnimator valueAnimator;
-        if (isPressed() != z) {
-            super.setPressed(z);
+    @Override // vxb
+    public final void updateColors() {
+        try {
+            this.c.setProgressColor(this.e.y(cyb.b6));
             invalidate();
-            if (z && (valueAnimator = this.n) != null) {
-                valueAnimator.removeAllListeners();
-                this.n.cancel();
-            }
-            if (z) {
-                return;
-            }
-            float f = this.h;
-            if (f != 0.0f) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
-                this.n = ofFloat;
-                ofFloat.addUpdateListener(new h02(this, (byte) 26));
-                this.n.addListener(new zi2(this, (byte) 20));
-                o40.p(5.0f, this.n);
-                this.n.setDuration(350L);
-                this.n.start();
-            }
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
     }
 
-    public void setSpan(bn bnVar) {
-        this.d = bnVar;
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

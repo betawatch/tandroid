@@ -1,23 +1,26 @@
 // default package
 
+import android.content.Context;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class vj8 implements Runnable {
-    public final /* synthetic */ PhotoViewer a;
+public final class vj8 extends peb {
+    public final /* synthetic */ wj8 m2;
 
-    public vj8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vj8(wj8 wj8Var, Context context, Object obj, TLObject tLObject, yxb yxbVar) {
+        super(context, obj, tLObject, yxbVar);
+        this.m2 = wj8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        PhotoViewer photoViewer = this.a;
-        xa7 xa7Var = photoViewer.S4;
-        if (xa7Var == null) {
-            return;
+    @Override // peb, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        PhotoViewer photoViewer = this.m2.b;
+        if (photoViewer.U3 == this) {
+            photoViewer.U3 = null;
         }
-        uf4.H(xa7Var.K1).d0(photoViewer.S4.F0(), true, false);
     }
 }

@@ -1,40 +1,63 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class s47 {
-    public v47 a;
+public final class s47 implements z27 {
+    public final v47 a;
 
-    public s47(String str, int i, int i2) {
-        if (str == null) {
-            oad.f("package shouldn't be null");
-            throw null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            ei6.j("packageName should be nonempty");
-            throw null;
-        }
-        if (Build.VERSION.SDK_INT >= 28) {
-            this.a = new u47(str, i, i2);
-        } else {
-            this.a = new v47(str, i, i2);
-        }
+    public s47(v47 v47Var) {
+        this.a = v47Var;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj instanceof s47) {
-            return this.a.equals(((s47) obj).a);
+        if (obj == null || obj.getClass() != s47.class) {
+            return false;
         }
-        return false;
+        return Objects.equals(this.a, ((s47) obj).a);
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(this.a);
+    }
+
+    @Override // z27
+    public final void e() {
+    }
+
+    @Override // z27
+    public final void b(int i) {
+    }
+
+    @Override // z27
+    public final void a(int i, mia miaVar) {
+    }
+
+    @Override // z27
+    public final void d(int i, j96 j96Var) {
+    }
+
+    @Override // z27
+    public final void f(int i, to8 to8Var) {
+    }
+
+    @Override // z27
+    public final void g(int i, mja mjaVar) {
+    }
+
+    @Override // z27
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // z27
+    public final void h(int i, ep8 ep8Var, to8 to8Var, boolean z, boolean z2) {
+    }
+
+    @Override // z27
+    public final void i(int i, ija ijaVar, boolean z, boolean z2, int i2) {
     }
 }

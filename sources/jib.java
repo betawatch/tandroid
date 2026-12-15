@@ -1,49 +1,46 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class jib extends yhc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class jib extends FrameLayout {
+    private final Path a;
+    public final RectF b;
+    public final /* synthetic */ mib c;
 
-    static {
-        yhc.h(new jib());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jib(mib mibVar, Context context) {
+        super(context);
+        this.c = mibVar;
+        this.a = new Path();
+        this.b = new RectF();
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        kib kibVar = (kib) view;
-        Object obj = zhcVar.H;
-        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
-        View.OnClickListener onClickListener = zhcVar.E;
-        jo joVar = kibVar.e;
-        ImageView imageView = kibVar.b;
-        ImageView imageView2 = kibVar.c;
-        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
-        imageView.setAlpha(z2 ? 1.0f : 0.0f);
-        imageView.setScaleX(z2 ? 1.0f : 0.4f);
-        imageView.setScaleY(z2 ? 1.0f : 0.4f);
-        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
-        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
-        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
-        jo joVar2 = kibVar.d;
-        if (z2) {
-            joVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
-            joVar.c(webPage.description, false, true);
-        } else {
-            joVar2.c(kibVar.h, false, true);
-            joVar.c(kibVar.n, false, true);
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.a);
+        super.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.a.rewind();
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        this.a.addRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), Path.Direction.CW);
+        kib kibVar = this.c.f;
+        if (kibVar != null) {
+            kibVar.setMaxWidth(getMeasuredWidth() - bm.M(32.0f));
         }
-        kibVar.f.setOnClickListener(onClickListener);
-    }
-
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new kib(context);
     }
 }

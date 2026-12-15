@@ -1,59 +1,141 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
-import java.util.logging.Level;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class v1e implements g2e {
-    public static final w86 b = new w86(v1e.class, (byte) 3);
-    public final Object a;
+public final class v1e extends xpd implements g2e, RandomAccess {
+    public final ArrayList b;
 
-    public v1e(Object obj) {
-        this.a = obj;
+    static {
+        new v1e(10).a = false;
+    }
+
+    public v1e(int i) {
+        this(new ArrayList(i));
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // xpd, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof g2e) {
+            collection = ((g2e) collection).c();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
     }
 
     @Override // g2e
-    public final void c(Runnable runnable, Executor executor) {
-        if (executor == null) {
-            oad.f("Executor was null.");
-            return;
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override // xpd, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // e0e
+    public final e0e f(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            id8.h();
+            return null;
         }
-        try {
-            executor.execute(runnable);
-        } catch (Exception e) {
-            b.c().logp(Level.SEVERE, "com.google.common.util.concurrent.ImmediateFuture", "addListener", go4.q("RuntimeException while executing runnable ", runnable.toString(), " with executor ", String.valueOf(executor)), (Throwable) e);
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new v1e(arrayList2);
+    }
+
+    @Override // g2e
+    public final g2e g() {
+        return this.a ? new vee(this) : this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (cge.a.b(r0, 0, r0.length) != false) goto L17;
+     */
+    @Override // java.util.AbstractList, java.util.List
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
         }
+        if (obj instanceof wsd) {
+            wsd wsdVar = (wsd) obj;
+            str = wsdVar.size() == 0 ? "" : new String(wsdVar.b, wsdVar.h(), wsdVar.size(), wyd.a);
+            int h = wsdVar.h();
+            if (!cge.a.b(wsdVar.b, h, wsdVar.size() + h)) {
+                return str;
+            }
+        } else {
+            byte[] bArr = (byte[]) obj;
+            str = new String(bArr, wyd.a);
+        }
+        arrayList.set(i, str);
+        return str;
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        return false;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
+        }
+        if (!(remove instanceof wsd)) {
+            return new String((byte[]) remove, wyd.a);
+        }
+        wsd wsdVar = (wsd) remove;
+        return wsdVar.size() == 0 ? "" : new String(wsdVar.b, wsdVar.h(), wsdVar.size(), wyd.a);
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        timeUnit.getClass();
-        return this.a;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof wsd)) {
+            return new String((byte[]) obj2, wyd.a);
+        }
+        wsd wsdVar = (wsd) obj2;
+        return wsdVar.size() == 0 ? "" : new String(wsdVar.b, wsdVar.h(), wsdVar.size(), wyd.a);
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return false;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return true;
+    public v1e(ArrayList arrayList) {
+        this.b = arrayList;
     }
 
-    public final String toString() {
-        return super.toString() + "[status=SUCCESS, result=[" + this.a.toString() + "]]";
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.a;
+    @Override // xpd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

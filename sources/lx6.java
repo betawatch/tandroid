@@ -1,66 +1,37 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lx6 implements RequestDelegate {
+public final /* synthetic */ class lx6 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ my6 b;
-    public final /* synthetic */ byte c;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ lx6(my6 my6Var, int i, byte b) {
+    public /* synthetic */ lx6(my6 my6Var, ArrayList arrayList, String str, byte b) {
         this.a = b;
         this.b = my6Var;
-        this.c = i;
+        this.c = arrayList;
+        this.d = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = 2;
-        byte b2 = 7;
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        my6 my6Var = this.b;
+        switch (b) {
             case 0:
-                my6 my6Var = this.b;
-                Long[] lArr = my6Var.G0;
-                Long valueOf = Long.valueOf(System.currentTimeMillis() / 1000);
-                byte b3 = this.c;
-                lArr[b3] = valueOf;
-                if (!(tLObject instanceof TL_account.TL_emojiStatusesNotModified)) {
-                    if (tLObject instanceof TL_account.TL_emojiStatuses) {
-                        TL_account.TL_emojiStatuses tL_emojiStatuses = (TL_account.TL_emojiStatuses) tLObject;
-                        my6Var.E0[b3] = tL_emojiStatuses.hash;
-                        my6Var.F0[b3] = tL_emojiStatuses.statuses;
-                        my6Var.getMessagesStorage().a.b(new pf4(my6Var, b3, tL_emojiStatuses, b2));
-                        bm.f3(new lv6(my6Var, b));
-                        break;
-                    }
-                } else {
-                    my6Var.I0[b3] = false;
-                    break;
-                }
+                bm.f3(new lx6(my6Var, arrayList, str, (byte) 2));
                 break;
             case 1:
-                this.b.A1(this.c, tLObject instanceof TLRPC.TL_messages_savedGifs ? ((TLRPC.TL_messages_savedGifs) tLObject).gifs : null, true, 0, true);
+                my6Var.i(str, arrayList);
                 break;
             default:
-                byte b4 = this.c;
-                if (b4 == 3 || b4 == 7) {
-                    if (tLObject instanceof TLRPC.TL_messages_stickers) {
-                        r2 = ((TLRPC.TL_messages_stickers) tLObject).stickers;
-                    }
-                } else if (b4 == 2) {
-                    if (tLObject instanceof TLRPC.TL_messages_favedStickers) {
-                        r2 = ((TLRPC.TL_messages_favedStickers) tLObject).stickers;
-                    }
-                } else if (tLObject instanceof TLRPC.TL_messages_recentStickers) {
-                    r2 = ((TLRPC.TL_messages_recentStickers) tLObject).stickers;
-                }
-                this.b.A1(b4, r2, false, 0, true);
+                my6Var.i(str, arrayList);
                 break;
         }
     }

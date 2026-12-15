@@ -22,7 +22,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class u72 extends ViewGroup {
     public long E;
@@ -74,7 +74,7 @@ public final class u72 extends ViewGroup {
         setWillNotDraw(false);
         lm1 lm1Var = new lm1(v72Var.J, context, true);
         this.a = lm1Var;
-        lm1Var.setCustomText(fi6.M0(2131753945, null));
+        lm1Var.setCustomText(hi6.M0(2131753945, null));
         addView(lm1Var);
     }
 
@@ -91,11 +91,11 @@ public final class u72 extends ViewGroup {
             if (arrayList2.size() != 0) {
                 int size2 = arrayList2.size();
                 for (int i2 = 0; i2 < size2; i2++) {
-                    qu6 qu6Var = (qu6) arrayList2.get(i2);
+                    tu6 tu6Var = (tu6) arrayList2.get(i2);
                     HashMap hashMap = this.c;
-                    if (hashMap.containsKey(qu6Var)) {
-                        Object obj = hashMap.get(qu6Var);
-                        this.f.put(obj, qu6Var);
+                    if (hashMap.containsKey(tu6Var)) {
+                        Object obj = hashMap.get(tu6Var);
+                        this.f.put(obj, tu6Var);
                         this.h.add(obj);
                     } else {
                         int i3 = 0;
@@ -103,7 +103,7 @@ public final class u72 extends ViewGroup {
                             if (i3 < this.e.size()) {
                                 Map.Entry entry = (Map.Entry) this.e.get(i3);
                                 Object value = entry.getValue();
-                                if (value == qu6Var) {
+                                if (value == tu6Var) {
                                     Object key = entry.getKey();
                                     this.f.put(key, value);
                                     this.h.add(key);
@@ -116,7 +116,7 @@ public final class u72 extends ViewGroup {
                                     if (i4 < this.e.size()) {
                                         Map.Entry entry2 = (Map.Entry) this.e.get(i4);
                                         Object value2 = entry2.getValue();
-                                        if ((value2 instanceof qu6) && (str = ((qu6) value2).I) != null && qu6Var != null && str.equals(qu6Var.I)) {
+                                        if ((value2 instanceof tu6) && (str = ((tu6) value2).I) != null && tu6Var != null && str.equals(tu6Var.I)) {
                                             Object key2 = entry2.getKey();
                                             this.f.put(key2, value2);
                                             this.h.add(key2);
@@ -167,9 +167,9 @@ public final class u72 extends ViewGroup {
             ArrayList arrayList2 = ((t72) arrayList.get(i)).h;
             for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                 s72 s72Var = (s72) arrayList2.get(i2);
-                yya yyaVar = s72Var.s;
-                if (yyaVar != null) {
-                    yyaVar.b(s72Var.O.z);
+                bza bzaVar = s72Var.s;
+                if (bzaVar != null) {
+                    bzaVar.b(s72Var.O.z);
                     s72Var.s = null;
                 }
             }
@@ -182,7 +182,7 @@ public final class u72 extends ViewGroup {
         for (int i4 = 0; i4 < size; i4++) {
             Integer num = (Integer) this.h.get(i4);
             num.getClass();
-            arrayList3.add((qu6) this.d.get(num));
+            arrayList3.add((tu6) this.d.get(num));
             if (i4 % 10 == 9 || i4 == i3) {
                 t72 t72Var = new t72(this);
                 t72Var.b(new p72(this.Q, arrayList3), false);
@@ -230,11 +230,11 @@ public final class u72 extends ViewGroup {
         return lm1Var.getMeasuredHeight() + i;
     }
 
-    public final void f(t72 t72Var, qu6 qu6Var, int i) {
+    public final void f(t72 t72Var, tu6 tu6Var, int i) {
         ArrayList arrayList = (ArrayList) t72Var.k.f;
-        arrayList.add(Math.min(arrayList.size(), i), qu6Var);
+        arrayList.add(Math.min(arrayList.size(), i), tu6Var);
         if (((ArrayList) t72Var.k.f).size() == 11) {
-            qu6 qu6Var2 = (qu6) ((ArrayList) t72Var.k.f).get(10);
+            tu6 tu6Var2 = (tu6) ((ArrayList) t72Var.k.f).get(10);
             ((ArrayList) t72Var.k.f).remove(10);
             ArrayList arrayList2 = this.b;
             int indexOf = arrayList2.indexOf(t72Var);
@@ -244,11 +244,11 @@ public final class u72 extends ViewGroup {
                 if (t72Var2 == null) {
                     t72 t72Var3 = new t72(this);
                     ArrayList arrayList3 = new ArrayList();
-                    arrayList3.add(qu6Var2);
+                    arrayList3.add(tu6Var2);
                     t72Var3.b(new p72(this.Q, arrayList3), true);
                     invalidate();
                 } else {
-                    f(t72Var2, qu6Var2, 0);
+                    f(t72Var2, tu6Var2, 0);
                 }
             }
         }
@@ -311,7 +311,7 @@ public final class u72 extends ViewGroup {
             int childCount = x20Var.getChildCount();
             for (int i = 0; i < childCount; i++) {
                 View childAt = x20Var.getChildAt(i);
-                if (childAt instanceof qg8) {
+                if (childAt instanceof tg8) {
                     int T = RecyclerView.T(childAt);
                     boolean z2 = n72Var.f;
                     boolean z3 = n72Var.d;
@@ -321,18 +321,18 @@ public final class u72 extends ViewGroup {
                     if (z3 && chatAttachAlertPhotoLayout.r1 == chatAttachAlertPhotoLayout.s1) {
                         T--;
                     }
-                    qg8 qg8Var = (qg8) childAt;
+                    tg8 tg8Var = (tg8) childAt;
                     if (b32Var.Z1 != 0 || b32Var.I0) {
-                        qg8Var.getCheckBox().setVisibility(8);
+                        tg8Var.getCheckBox().setVisibility(8);
                     }
-                    qu6 y0 = chatAttachAlertPhotoLayout.y0(T);
+                    tu6 y0 = chatAttachAlertPhotoLayout.y0(T);
                     if (y0 != null) {
                         int i2 = y0.C;
-                        qg8Var.g(y0, hashMap2.size() > 1, z3 && chatAttachAlertPhotoLayout.r1 == chatAttachAlertPhotoLayout.s1, T == n72Var.b() - 1, b32Var.o1);
+                        tg8Var.g(y0, hashMap2.size() > 1, z3 && chatAttachAlertPhotoLayout.r1 == chatAttachAlertPhotoLayout.s1, T == n72Var.b() - 1, b32Var.o1);
                         if ((b32Var.k1 instanceof gw1) && b32Var.X2) {
-                            qg8Var.d(arrayList2.indexOf(Integer.valueOf(i2)), hashMap2.containsKey(Integer.valueOf(i2)), false);
+                            tg8Var.d(arrayList2.indexOf(Integer.valueOf(i2)), hashMap2.containsKey(Integer.valueOf(i2)), false);
                         } else {
-                            qg8Var.d(-1, hashMap2.containsKey(Integer.valueOf(i2)), false);
+                            tg8Var.d(-1, hashMap2.containsKey(Integer.valueOf(i2)), false);
                         }
                     }
                 }
@@ -366,7 +366,7 @@ public final class u72 extends ViewGroup {
                 ArrayList arrayList2 = new ArrayList();
                 int min = Math.min(size2, ((ArrayList) t72Var2.k.f).size());
                 for (int i2 = 0; i2 < min; i2++) {
-                    arrayList2.add((qu6) ((ArrayList) t72Var2.k.f).remove(0));
+                    arrayList2.add((tu6) ((ArrayList) t72Var2.k.f).remove(0));
                 }
                 ((ArrayList) t72Var.k.f).addAll(arrayList2);
                 t72Var.b(t72Var.k, true);
@@ -421,7 +421,7 @@ public final class u72 extends ViewGroup {
             }
             ArrayList arrayList3 = t72Var.h;
             int i6 = t72Var.l;
-            w97 w97Var = t72Var.x;
+            z97 z97Var = t72Var.x;
             u72 u72Var = t72Var.z;
             arrayList = arrayList2;
             float interpolation = t72Var.j.getInterpolation(Math.min(1.0f, (SystemClock.elapsedRealtime() - t72Var.c) / 200.0f));
@@ -431,7 +431,7 @@ public final class u72 extends ViewGroup {
             float previewScale = v72Var2.getPreviewScale() * bm.U1(t72Var.f, t72Var.d, interpolation) * u72Var.getWidth();
             boolean z2 = z;
             float previewScale2 = v72Var2.getPreviewScale() * bm.U1(t72Var.g, t72Var.e, interpolation) * groupHeightUnit;
-            if (w97Var != null) {
+            if (z97Var != null) {
                 f2 = 2.0f;
                 t72Var.p = 0.0f;
                 float width = u72Var.getWidth();
@@ -440,9 +440,9 @@ public final class u72 extends ViewGroup {
                 t72Var.o = (Math.max(f7, previewScale) + u72Var.getWidth()) / 2.0f;
                 t72Var.q = Math.max(i6 << 1, previewScale2);
                 t72Var.x.q(0, (int) previewScale, (int) previewScale2, 0, 0, 0, false, false);
-                w97Var.setBounds((int) t72Var.n, (int) t72Var.p, (int) t72Var.o, (int) t72Var.q);
-                w97Var.setAlpha((int) ((t72Var.d <= 0.0f ? 1.0f - interpolation : t72Var.f <= 0.0f ? interpolation : 1.0f) * 255.0f));
-                w97Var.e(canvas, t72Var.y, null);
+                z97Var.setBounds((int) t72Var.n, (int) t72Var.p, (int) t72Var.o, (int) t72Var.q);
+                z97Var.setAlpha((int) ((t72Var.d <= 0.0f ? 1.0f - interpolation : t72Var.f <= 0.0f ? interpolation : 1.0f) * 255.0f));
+                z97Var.e(canvas, t72Var.y, null);
                 t72Var.p += f7;
                 t72Var.n += f7;
                 t72Var.q -= f7;
@@ -470,7 +470,7 @@ public final class u72 extends ViewGroup {
             } else {
                 if (t72Var.u == null || t72Var.v != j) {
                     t72Var.v = j;
-                    t72Var.u = new mub(g9b.c1(false, fi6.H(',', "UnlockPaidContent", (int) j), 0.7f, null), 14.0f, bm.o());
+                    t72Var.u = new tub(j9b.c1(false, hi6.H(',', "UnlockPaidContent", (int) j), 0.7f, null), 14.0f, bm.o());
                 }
                 float M = bm.M(28.0f) + t72Var.u.c;
                 float M2 = bm.M(32.0f);
@@ -483,15 +483,15 @@ public final class u72 extends ViewGroup {
                 i2 = i4;
                 float f12 = t72Var.s;
                 i3 = i5;
-                rectF.set(y, ds1.y(f12, M2, f10, f11), go4.f(f9, M, f10, f8), go4.f(f12, M2, f10, f11));
+                rectF.set(y, ds1.y(f12, M2, f10, f11), io4.f(f9, M, f10, f8), io4.f(f12, M2, f10, f11));
                 paint.setColor(1610612736);
                 float f13 = M2 / f10;
                 canvas.drawRoundRect(rectF, f13, f13, paint);
-                mub mubVar = t72Var.u;
+                tub tubVar = t72Var.u;
                 float M3 = bm.M(14.0f) + (((t72Var.r / f10) + t72Var.n) - (M / f10));
                 float f14 = t72Var.p + (t72Var.s / f10);
                 f = a;
-                mubVar.c(M3, f14, 1.0f, -1, canvas);
+                tubVar.c(M3, f14, 1.0f, -1, canvas);
             }
             if (z2) {
                 invalidate();
@@ -784,7 +784,7 @@ public final class u72 extends ViewGroup {
                                     s72Var3.n = y2;
                                     RectF b3 = s72Var3.b();
                                     s72Var3.o = (float) Math.sqrt(Math.pow(b3.height(), 2.0d) + Math.pow(b3.width(), 2.0d));
-                                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) c4f.a(s72Var3.o * 0.3f, 250.0f, 550.0f));
+                                    ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration((long) m4f.a(s72Var3.o * 0.3f, 250.0f, 550.0f));
                                     duration.setInterpolator(f73.j);
                                     duration.addUpdateListener(new h02(s72Var3, (byte) 5));
                                     duration.addListener(new o91((Object) s72Var3, (byte) 20));
@@ -864,8 +864,8 @@ public final class u72 extends ViewGroup {
                                         if (ChatAttachAlertPhotoLayout.k0()) {
                                         }
                                     } else if (v72Var.getSelectedItemsCount() > 1) {
-                                        qu6 qu6Var = this.G.b;
-                                        int indexOf4 = ((ArrayList) this.F.k.f).indexOf(qu6Var);
+                                        tu6 tu6Var = this.G.b;
+                                        int indexOf4 = ((ArrayList) this.F.k.f).indexOf(tu6Var);
                                         if (indexOf4 >= 0) {
                                             ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = v72Var.e0;
                                             if (chatAttachAlertPhotoLayout != null) {
@@ -876,8 +876,8 @@ public final class u72 extends ViewGroup {
                                                     if (i15 >= size6) {
                                                         break;
                                                     }
-                                                    if (((Map.Entry) arrayList8.get(i15)).getValue() == qu6Var) {
-                                                        this.c.put(qu6Var, ((Map.Entry) arrayList8.get(i15)).getKey());
+                                                    if (((Map.Entry) arrayList8.get(i15)).getValue() == tu6Var) {
+                                                        this.c.put(tu6Var, ((Map.Entry) arrayList8.get(i15)).getKey());
                                                         break;
                                                     }
                                                     i15++;
@@ -890,7 +890,7 @@ public final class u72 extends ViewGroup {
                                             i(v72Var.e0, false);
                                             int i16 = this.P + 1;
                                             this.P = i16;
-                                            v72Var.N.k(0L, 82, qu6Var, null, null, new jv6((Object) this, (Object) t72Var7, (Object) qu6Var, indexOf4, (byte) 15));
+                                            v72Var.N.k(0L, 82, tu6Var, null, null, new mv6((Object) this, (Object) t72Var7, (Object) tu6Var, indexOf4, (byte) 15));
                                             postDelayed(new be((Object) this, i16, (byte) 26), 4000L);
                                         }
                                         ValueAnimator valueAnimator2 = v72Var.a0;

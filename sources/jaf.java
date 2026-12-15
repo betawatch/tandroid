@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class jaf implements cz7 {
-    public static final jaf a = new jaf();
-    public static final pe4 b = new pe4("errorCode", o40.o(c4c.p(nxd.class, new ivd(1))));
-    public static final pe4 c = new pe4("durationMs", o40.o(c4c.p(nxd.class, new ivd(2))));
-    public static final pe4 d = new pe4("subjectSegmenterOptions", o40.o(c4c.p(nxd.class, new ivd(3))));
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        sqf sqfVar = (sqf) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, sqfVar.a);
-        dz7Var.a(c, sqfVar.b);
-        dz7Var.a(d, sqfVar.c);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public abstract class jaf {
+    public static ArrayList a(fzb fzbVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new gzb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, fzbVar, i));
+        }
+        return arrayList;
     }
 }

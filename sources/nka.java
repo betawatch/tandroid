@@ -1,45 +1,21 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import java.io.Serializable;
-import org.telegram.ui.ActionBar.a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class nka {
+    public final p40 a;
+    public final r10 b;
+    public final long c;
+    public final double d;
+    public final double e;
+    public final int f;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nka implements omc, pmc, sz7 {
-    public final /* synthetic */ wka a;
-
-    public /* synthetic */ nka(wka wkaVar) {
-        this.a = wkaVar;
-    }
-
-    @Override // pmc
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.k0(zhcVar, view));
-    }
-
-    @Override // omc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((zhc) obj);
-    }
-
-    @Override // sz7
-    public final edd r1(View view, edd eddVar) {
-        sw5 I0 = bm.I0(eddVar, false);
-        int i = I0.d;
-        wka wkaVar = this.a;
-        wkaVar.e0 = i;
-        int i2 = I0.b;
-        if (wkaVar.Q != null) {
-            int currentActionBarHeight = a.getCurrentActionBarHeight() + i2;
-            ViewGroup.LayoutParams layoutParams = wkaVar.Q.getLayoutParams();
-            if (layoutParams.height != currentActionBarHeight) {
-                layoutParams.height = currentActionBarHeight;
-                wkaVar.Q.setLayoutParams(layoutParams);
-            }
-        }
-        oh0.i(wkaVar.c, i2, i, bm.M(12.0f), wkaVar.f0);
-        return edd.b;
+    public nka(long j, p40 p40Var, r10 r10Var, double d, double d2, int i) {
+        this.c = j;
+        this.a = p40Var;
+        this.b = r10Var;
+        this.d = d;
+        this.e = d2;
+        this.f = i;
     }
 }

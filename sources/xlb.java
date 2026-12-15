@@ -1,281 +1,171 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.view.SurfaceView;
-import android.view.WindowManager;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class xlb implements xe8 {
-    public final /* synthetic */ rfb a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ gmb d;
+public final class xlb implements GestureDetector.OnGestureListener {
+    public final /* synthetic */ nmb a;
 
-    public xlb(gmb gmbVar, rfb rfbVar, ArrayList arrayList, Context context) {
-        this.d = gmbVar;
-        this.a = rfbVar;
-        this.b = arrayList;
-        this.c = context;
+    public xlb(nmb nmbVar) {
+        this.a = nmbVar;
     }
 
-    public final void a(int i, long j) {
-        gmb gmbVar = this.d;
-        if (gmbVar.K == i && gmbVar.J == j) {
-            return;
-        }
-        gmbVar.J = j;
-        gmbVar.K = i;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        nmb nmbVar = this.a;
+        nmbVar.g1 = false;
+        return !nmbVar.v(nmbVar.s, motionEvent.getX(), motionEvent.getY(), false);
     }
 
-    public final void b(boolean z) {
-        gmb gmbVar = this.d;
-        e eVar = gmbVar.f;
-        if (gmbVar.b) {
-            if (gmbVar.c) {
-                return;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        nmb nmbVar = this.a;
+        if (nmbVar.a0 != 0.0f && nmbVar.u1 == null && f2 < -1000.0f && !nmbVar.b0) {
+            nmbVar.b0 = true;
+            try {
+                nmbVar.s.performHapticFeedback(3);
+            } catch (Exception unused) {
             }
-            if (z) {
-                bm.X2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
+            nmbVar.R();
+        }
+        if (nmbVar.f0 != 0.0f) {
+            if (f2 < -1000.0f) {
+                nmbVar.k(true);
+            } else if (f2 > 1000.0f) {
+                nmbVar.k(false);
             } else {
-                bm.Y2(eVar.getParentActivity(), eVar.getClassGuid());
-                return;
+                nmbVar.k(nmbVar.x.f > 0.5f);
             }
         }
-        WindowManager.LayoutParams layoutParams = gmbVar.r;
-        layoutParams.softInputMode = z ? 48 : 16;
-        try {
-            gmbVar.n.updateViewLayout(gmbVar.s, layoutParams);
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
+        nmbVar.g1 = true;
+        return false;
     }
 
-    public final void c(TLRPC.Document document, Uri uri, long j, k40 k40Var) {
-        long j2;
-        fmb fmbVar;
-        gmb gmbVar = this.d;
-        ArrayList arrayList = gmbVar.M0;
-        if (gmbVar.H0 || gmbVar.V < 0.9f) {
-            og6 og6Var = gmbVar.E0;
-            if (og6Var != null) {
-                og6Var.e(0L, null);
-            }
-            ng6 ng6Var = gmbVar.B0;
-            if (ng6Var != null) {
-                if (ng6Var.n) {
-                    ng6Var.d();
-                } else {
-                    ng6Var.h();
-                }
-                gmbVar.B0 = null;
-            }
-            zf4.b("StoryViewer requestPlayer ignored, because closed: " + gmbVar.H0 + ", " + gmbVar.V);
-            k40Var.a = false;
-            k40Var.c = null;
-            k40Var.b = null;
-            return;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float f3;
+        e41 e41Var;
+        nmb nmbVar = this.a;
+        if (!nmbVar.k0) {
+            return false;
         }
-        Uri uri2 = gmbVar.F0;
-        boolean equals = TextUtils.equals(uri2 == null ? null : uri2.toString(), uri == null ? null : uri.toString());
-        if (!equals || (fmbVar = gmbVar.A0) == null) {
-            gmbVar.F0 = uri;
-            og6 og6Var2 = gmbVar.E0;
-            if (og6Var2 != null) {
-                og6Var2.e(0L, null);
+        if (nmbVar.m0) {
+            nmbVar.a0 += f2;
+            float M = bm.M(200.0f);
+            if (nmbVar.a0 > M && !nmbVar.b0) {
+                nmbVar.b0 = true;
+                nmbVar.R();
+                try {
+                    nmbVar.s.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
             }
-            ng6 ng6Var2 = gmbVar.B0;
-            if (ng6Var2 != null) {
-                if (ng6Var2.n) {
-                    ng6Var2.d();
-                } else {
-                    ng6Var2.h();
-                }
-                gmbVar.B0 = null;
+            nmbVar.e0 = Utilities.i(nmbVar.a0 / M, 1.0f, 0.0f);
+            if (nmbVar.o0.getCurrentPeerView() != null) {
+                nmbVar.o0.getCurrentPeerView().invalidate();
             }
-            fmb fmbVar2 = gmbVar.A0;
-            if (fmbVar2 != null) {
-                fmbVar2.release(null);
-                gmbVar.A0 = null;
+            if (nmbVar.a0 < 0.0f) {
+                nmbVar.a0 = 0.0f;
+                nmbVar.m0 = false;
             }
-            k40 k40Var2 = gmbVar.G0;
-            if (k40Var2 != null) {
-                k40Var2.c = null;
-                k40Var2.b = null;
-                k40Var2.a = false;
-                k40Var2.e = null;
-                k40Var2.f = null;
-                k40Var2.d = null;
-                k40Var2.m();
-                gmbVar.G0 = null;
-            }
-            if (uri != null) {
-                gmbVar.G0 = k40Var;
-                int i = 0;
-                while (true) {
-                    if (i >= arrayList.size()) {
-                        break;
-                    }
-                    if (((fmb) arrayList.get(i)).uri.equals(uri)) {
-                        gmbVar.A0 = (fmb) arrayList.remove(i);
-                        break;
-                    }
-                    i++;
-                }
-                fmb fmbVar3 = gmbVar.A0;
-                if (fmbVar3 == null) {
-                    fmbVar3 = new fmb(gmbVar, gmbVar.D0, gmbVar.C0);
-                    gmbVar.A0 = fmbVar3;
-                    fmbVar3.document = document;
-                }
-                fmbVar3.uri = uri;
-                fmbVar3.setSpeed(gmb.B1);
-                k40 k40Var3 = gmbVar.G0;
-                fmb fmbVar4 = gmbVar.A0;
-                k40Var3.c = fmbVar4;
-                k40Var3.a = false;
-                k40Var3.e = gmbVar.z0;
-                k40Var3.f = gmbVar.C0;
-                k40Var3.d = gmbVar.D0;
-                k40Var3.b = null;
-                TLRPC.Document document2 = fmbVar4.document;
-                if (document2 != null) {
-                    fh4.J.put(Long.valueOf(document2.id), 3);
-                } else {
-                    ConcurrentHashMap concurrentHashMap = fh4.I;
-                }
-                uf4.H(gmbVar.h).i(3, gmbVar.A0.document, null, null, null, null);
-                if (j == 0) {
-                    long j3 = gmbVar.t1;
-                    if (j3 != 0) {
-                        gmbVar.G0.a = true;
-                        j2 = j3;
-                        zf4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                        ((fmb) gmbVar.G0.c).start(false, gmbVar.A(), uri, j2, gmb.D1, gmb.B1);
-                        gmbVar.G0.m();
-                    }
-                }
-                j2 = j;
-                zf4.b("StoryViewer requestPlayer: currentPlayerScope.player start " + uri);
-                ((fmb) gmbVar.G0.c).start(false, gmbVar.A(), uri, j2, gmb.D1, gmb.B1);
-                gmbVar.G0.m();
+            return true;
+        }
+        if (nmbVar.d0) {
+            float f4 = nmbVar.f0;
+            if (f4 <= nmbVar.x.c || f2 <= 0.0f) {
+                nmbVar.f0 = f4 + f2;
             } else {
-                zf4.b("StoryViewer requestPlayer: url is null (1)");
+                nmbVar.f0 = (0.05f * f2) + f4;
             }
-        } else if (equals) {
-            gmbVar.G0 = k40Var;
-            k40Var.c = fmbVar;
-            k40Var.b = null;
-            fmbVar.setSpeed(gmb.B1);
-            k40 k40Var4 = gmbVar.G0;
-            k40Var4.a = gmbVar.A0.firstFrameRendered;
-            k40Var4.e = gmbVar.z0;
-            k40Var4.f = gmbVar.C0;
-            k40Var4.d = gmbVar.D0;
-            zf4.b("StoryViewer requestPlayer: same url");
-        }
-        i(false, uri != null);
-        gmbVar.t1 = 0L;
-        gmbVar.U();
-    }
-
-    public final void d(float f) {
-        gmb gmbVar = this.d;
-        if (gmbVar.s0 != f) {
-            gmbVar.s0 = f;
-            gmbVar.w.invalidate();
-        }
-    }
-
-    public final void e() {
-        this.d.m1 = false;
-    }
-
-    public final void f(boolean z) {
-        fmb fmbVar;
-        gmb gmbVar = this.d;
-        if (!gmbVar.f1 && z && gmbVar.l0) {
-            gmbVar.l0 = false;
-            k40 k40Var = gmbVar.G0;
-            if (k40Var != null && (fmbVar = (fmb) k40Var.c) != null) {
-                fmbVar.setSeeking(false);
+            bmb bmbVar = nmbVar.s;
+            e41 e41Var2 = e41.x;
+            if (e41Var2 != null && e41Var2.h == bmbVar) {
+                e41Var2.b();
             }
-            bf8 w = gmbVar.w();
-            if (w != null) {
-                w.invalidate();
+            if (nmbVar.o0.getCurrentPeerView() != null) {
+                nmbVar.o0.getCurrentPeerView().invalidate();
+            }
+            nmbVar.w.invalidate();
+            if (nmbVar.f0 < 0.0f) {
+                nmbVar.f0 = 0.0f;
+                nmbVar.d0 = false;
+            }
+            return true;
+        }
+        if (nmbVar.W > 0.8f) {
+            float f5 = -f2;
+            if ((f5 > 0.0f && nmbVar.X > 0.0f) || (f5 < 0.0f && nmbVar.X < 0.0f)) {
+                f3 = 0.3f;
+                nmbVar.X -= f2 * f3;
+                bmb bmbVar2 = nmbVar.s;
+                e41Var = e41.x;
+                if (e41Var != null && e41Var.h == bmbVar2) {
+                    e41Var.b();
+                }
+                nmbVar.V();
+                return true;
             }
         }
-        gmbVar.f1 = z;
-        gmbVar.U();
-    }
-
-    public final void g(boolean z) {
-        gmb gmbVar = this.d;
-        gmbVar.X0 = z;
-        gmbVar.U();
-    }
-
-    public final void h(Dialog dialog) {
-        this.d.t(dialog);
-    }
-
-    public final void i(boolean z, boolean z2) {
-        gmb gmbVar = this.d;
-        og6 og6Var = gmbVar.E0;
-        if (og6Var != null) {
-            og6Var.setVisibility(z ? 0 : 8);
+        f3 = 0.6f;
+        nmbVar.X -= f2 * f3;
+        bmb bmbVar22 = nmbVar.s;
+        e41Var = e41.x;
+        if (e41Var != null) {
+            e41Var.b();
         }
-        SurfaceView surfaceView = gmbVar.D0;
-        if (surfaceView != null) {
-            surfaceView.setVisibility(z ? 8 : z2 ? 0 : 4);
-        }
-        ylb ylbVar = gmbVar.C0;
-        if (ylbVar != null) {
-            ylbVar.setVisibility(z ? 8 : 0);
-        }
+        nmbVar.V();
+        return true;
     }
 
-    public final void j() {
-        gmb gmbVar = this.d;
-        rfb rfbVar = this.a;
-        if (rfbVar == null) {
-            ArrayList arrayList = new ArrayList(this.b);
-            int indexOf = arrayList.indexOf(Long.valueOf(gmbVar.o0.getCurrentPeerView().getCurrentPeer()));
-            if (indexOf < 0) {
-                gmbVar.o(false);
-                return;
-            }
-            arrayList.remove(indexOf);
-            if (gmbVar.o0.E(true)) {
-                gmbVar.o0.H0 = new i09((Object) this, (Object) arrayList, indexOf, (byte) 24);
-                return;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        ef8 currentPeerView;
+        nmb nmbVar = this.a;
+        if (nmbVar.f0 == 0.0f && nmbVar.g0) {
+            if (nmbVar.y || nmbVar.L0 || nmbVar.m1 || nmbVar.i1 || nmbVar.j1) {
+                dmb dmbVar = nmbVar.o0;
+                if (dmbVar != null && (currentPeerView = dmbVar.getCurrentPeerView()) != null) {
+                    currentPeerView.c0();
+                }
             } else {
-                gmbVar.o(false);
-                return;
+                ef8 w = nmbVar.w();
+                if (w == null || !w.p1.f) {
+                    boolean z = motionEvent.getX() > ((float) nmbVar.w.getMeasuredWidth()) * 0.33f;
+                    ef8 currentPeerView2 = nmbVar.o0.getCurrentPeerView();
+                    if (currentPeerView2 != null && !currentPeerView2.T0(z)) {
+                        if (nmbVar.o0.E(z)) {
+                            dmb dmbVar2 = nmbVar.o0;
+                            dmbVar2.M0 = true;
+                            dmbVar2.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                            aua auaVar = dmbVar2.N0;
+                            bm.r(auaVar);
+                            bm.g3(auaVar, 150L);
+                            return false;
+                        }
+                        if (z) {
+                            nmbVar.o(true);
+                            return false;
+                        }
+                        mmb mmbVar = nmbVar.A0;
+                        if (mmbVar != null) {
+                            mmbVar.loopBack();
+                            return false;
+                        }
+                    }
+                }
             }
         }
-        if (gmbVar.o0.y0 == null) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(gmbVar.o0.y0);
-        int indexOf2 = gmbVar.o0.getCurrentPeerView() == null ? -1 : arrayList2.indexOf(gmbVar.o0.getCurrentPeerView().getCurrentDay());
-        if (indexOf2 < 0) {
-            gmbVar.o(false);
-            return;
-        }
-        arrayList2.remove(indexOf2);
-        if (gmbVar.o0.E(true)) {
-            gmbVar.o0.H0 = new gza((Object) this, (Object) rfbVar, (Object) arrayList2, (byte) 28);
-        } else {
-            gmbVar.o(false);
-        }
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

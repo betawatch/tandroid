@@ -4,9 +4,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fp0 implements qmc {
+public final /* synthetic */ class fp0 implements xmc {
     public final /* synthetic */ jp0 a;
     public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
     public final /* synthetic */ long c;
@@ -21,7 +21,7 @@ public final /* synthetic */ class fp0 implements qmc {
         this.e = prepaidGiveaway;
     }
 
-    @Override // qmc
+    @Override // xmc
     public final void a(Object obj) {
         jp0 jp0Var = this.a;
         jp0Var.dismiss();

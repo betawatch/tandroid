@@ -1,11 +1,27 @@
 // default package
 
-import android.content.DialogInterface;
+import android.os.RemoteException;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class nid extends p96 implements DialogInterface.OnCancelListener {
-    public abstract void a(mv2 mv2Var, int i);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class nid {
+    public final byte a;
 
-    public abstract void b();
+    /* JADX WARN: Multi-variable type inference failed */
+    public nid(int i) {
+        this.a = i;
+    }
+
+    public static Status e(RemoteException remoteException) {
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    }
+
+    public abstract void a(Status status);
+
+    public abstract void b(RuntimeException runtimeException);
+
+    public abstract void c(qgc qgcVar, boolean z);
+
+    public abstract void d(khd khdVar);
 }

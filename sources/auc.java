@@ -1,94 +1,193 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.Iterator;
+import org.webrtc.EglBase;
+import org.webrtc.GlTextureFrameBuffer;
+import org.webrtc.Logging;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class auc implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ouc b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class auc implements VideoSink {
+    public VideoFrame E;
+    public final Object F;
+    public float G;
+    public boolean H;
+    public int I;
+    public final GlTextureFrameBuffer J;
+    public final ztc K;
+    public final ztc L;
+    public boolean a;
+    public final String b;
+    public final Object c;
+    public d1 d;
+    public final ArrayList e;
+    public final Object f;
+    public long h;
+    public long n;
+    public vtc r;
+    public final wwc s;
+    public xuc w;
+    public final Matrix x;
+    public final Object y;
 
-    public /* synthetic */ auc(ouc oucVar, byte b) {
-        this.a = b;
-        this.b = oucVar;
+    public auc(String str) {
+        wwc wwcVar = new wwc();
+        this.c = new Object();
+        this.e = new ArrayList();
+        this.f = new Object();
+        this.x = new Matrix();
+        this.y = new Object();
+        this.F = new Object();
+        this.J = new GlTextureFrameBuffer(6408);
+        this.K = new ztc(this, false);
+        this.L = new ztc(this, true);
+        this.b = str;
+        this.s = wwcVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        VoIPService sharedInstance;
-        byte b = this.a;
-        int i = 1;
-        ouc oucVar = this.b;
-        switch (b) {
-            case 0:
-                if (VoIPService.getSharedInstance() != null) {
-                    bm.r(oucVar.S0);
-                    oucVar.R0 = false;
-                    VoIPService.getSharedInstance().hangUp();
-                    break;
+    public final void a(SurfaceTexture surfaceTexture, boolean z) {
+        if (!z) {
+            this.K.a(surfaceTexture);
+            e(this.K);
+            return;
+        }
+        this.L.a(surfaceTexture);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(this.L);
+            } else {
+                bg4.b("can't create background surface. render thread is null");
+            }
+        }
+    }
+
+    public final void b(EglBase.Context context, int[] iArr, xuc xucVar) {
+        synchronized (this.c) {
+            if (this.d != null) {
+                throw new IllegalStateException(this.b + "Already initialized");
+            }
+            c("Initializing VoIPEglRenderer");
+            this.w = xucVar;
+            this.a = false;
+            HandlerThread handlerThread = new HandlerThread(this.b + "VoIPEglRenderer");
+            handlerThread.start();
+            d1 d1Var = new d1(handlerThread.getLooper(), (Object) new ytc((exb) this), (byte) 14);
+            this.d = d1Var;
+            d1Var.post(new fub((exb) this, context, iArr, (byte) 25));
+            this.d.post(this.K);
+        }
+    }
+
+    public final void c(String str) {
+        Logging.d("VoIPEglRenderer", this.b + str);
+    }
+
+    public final void d(boolean z) {
+        ArrayList arrayList = this.e;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        Matrix matrix = this.x;
+        matrix.reset();
+        matrix.preTranslate(0.5f, 0.5f);
+        matrix.preRotate(this.I);
+        matrix.preScale(this.H ? -1.0f : 1.0f, 1.0f);
+        matrix.preScale(1.0f, -1.0f);
+        matrix.preTranslate(-0.5f, -0.5f);
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            if (it.next() != null) {
+                nfc.e();
+            } else {
+                if (!z) {
+                    throw null;
                 }
-                break;
-            case 1:
-                if (oucVar.n0 && oucVar.m0 && System.currentTimeMillis() - oucVar.K0 > 500) {
-                    bm.r(oucVar.S0);
-                    oucVar.R0 = false;
-                    oucVar.K0 = System.currentTimeMillis();
-                    oucVar.a0.setRelativePosition(oucVar.Z);
-                    oucVar.b0 = true;
-                    oucVar.H0 = true;
-                    oucVar.q0 = oucVar.p0;
-                    oucVar.y();
-                    break;
-                }
-                break;
-            case 2:
-                if (oucVar.H0 && System.currentTimeMillis() - oucVar.K0 > 500) {
-                    bm.r(oucVar.S0);
-                    oucVar.R0 = false;
-                    oucVar.K0 = System.currentTimeMillis();
-                    oucVar.Z.setRelativePosition(oucVar.a0);
-                    oucVar.b0 = false;
-                    oucVar.H0 = false;
-                    oucVar.q0 = oucVar.p0;
-                    oucVar.y();
-                    break;
-                }
-                break;
-            case 3:
-                if (System.currentTimeMillis() - oucVar.K0 >= 500) {
-                    oucVar.K0 = System.currentTimeMillis();
-                    boolean z = oucVar.C0;
-                    if (!z && oucVar.B0) {
-                        oucVar.c(!z);
-                        break;
+                it.remove();
+                throw null;
+            }
+        }
+    }
+
+    public final void e(Runnable runnable) {
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.post(runnable);
+            }
+        }
+    }
+
+    public final void f(kq3 kq3Var, boolean z) {
+        this.K.a(null);
+        synchronized (this.c) {
+            d1 d1Var = this.d;
+            if (d1Var != null) {
+                d1Var.removeCallbacks(this.K);
+                this.d.postAtFrontOfQueue(new wtc(this, z, kq3Var));
+            } else if (kq3Var != null) {
+                kq3Var.run();
+            }
+        }
+    }
+
+    public void g(float f) {
+        long j;
+        c("setFpsReduction: " + f);
+        synchronized (this.f) {
+            long j2 = this.n;
+            if (f <= 0.0f) {
+                j = Long.MAX_VALUE;
+                this.n = Long.MAX_VALUE;
+            } else {
+                j = (long) (1.0E9f / f);
+                this.n = j;
+            }
+            if (j != j2) {
+                this.h = System.nanoTime();
+            }
+        }
+    }
+
+    public final void h(boolean z) {
+        c("setMirrorHorizontally: " + z);
+        synchronized (this.F) {
+            this.H = z;
+        }
+    }
+
+    public final void i(int i) {
+        synchronized (this.F) {
+            this.I = i;
+        }
+    }
+
+    @Override // org.webrtc.VideoSink
+    public void onFrame(VideoFrame videoFrame) {
+        synchronized (this.c) {
+            if (this.d == null) {
+                c("Dropping frame - Not initialized or already released.");
+                return;
+            }
+            synchronized (this.y) {
+                try {
+                    VideoFrame videoFrame2 = this.E;
+                    if (videoFrame2 != null) {
+                        videoFrame2.release();
                     }
+                    this.E = videoFrame;
+                    videoFrame.retain();
+                    this.d.post(new xtc(this, (byte) 0));
+                } catch (Throwable th) {
+                    throw th;
                 }
-                break;
-            case 4:
-                if (System.currentTimeMillis() - oucVar.K0 >= 500) {
-                    oucVar.K0 = System.currentTimeMillis();
-                    if (oucVar.B0) {
-                        oucVar.c(!oucVar.C0);
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                if (oucVar.L.getTag() != null && (sharedInstance = VoIPService.getSharedInstance()) != null) {
-                    oucVar.s();
-                    if (sharedInstance.isBluetoothOn()) {
-                        i = 2;
-                    } else if (sharedInstance.isSpeakerphoneOn()) {
-                        i = 0;
-                    }
-                    sharedInstance.toggleSpeakerphoneOrShowRouteSheet(oucVar.b, false, Integer.valueOf(i));
-                    break;
-                }
-                break;
-            default:
-                oucVar.g();
-                break;
+            }
         }
     }
 }

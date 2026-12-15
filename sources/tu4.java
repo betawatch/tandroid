@@ -1,7 +1,131 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tu4 {
-    public static final tu4 a = new tu4();
+public final class tu4 implements Parcelable {
+    public static final Parcelable.Creator<tu4> CREATOR = new p41((byte) 20);
+    public final int E;
+    public final boolean F;
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final int x;
+    public final String y;
+
+    public tu4(Parcel parcel) {
+        this.a = parcel.readString();
+        this.b = parcel.readString();
+        this.c = parcel.readInt() != 0;
+        this.d = parcel.readInt() != 0;
+        this.e = parcel.readInt();
+        this.f = parcel.readInt();
+        this.h = parcel.readString();
+        this.n = parcel.readInt() != 0;
+        this.r = parcel.readInt() != 0;
+        this.s = parcel.readInt() != 0;
+        this.w = parcel.readInt() != 0;
+        this.x = parcel.readInt();
+        this.y = parcel.readString();
+        this.E = parcel.readInt();
+        this.F = parcel.readInt() != 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("FragmentState{");
+        sb.append(this.a);
+        sb.append(" (");
+        sb.append(this.b);
+        sb.append(")}:");
+        if (this.c) {
+            sb.append(" fromLayout");
+        }
+        if (this.d) {
+            sb.append(" dynamicContainer");
+        }
+        int i = this.f;
+        if (i != 0) {
+            sb.append(" id=0x");
+            sb.append(Integer.toHexString(i));
+        }
+        String str = this.h;
+        if (str != null && !str.isEmpty()) {
+            sb.append(" tag=");
+            sb.append(str);
+        }
+        if (this.n) {
+            sb.append(" retainInstance");
+        }
+        if (this.r) {
+            sb.append(" removing");
+        }
+        if (this.s) {
+            sb.append(" detached");
+        }
+        if (this.w) {
+            sb.append(" hidden");
+        }
+        String str2 = this.y;
+        if (str2 != null) {
+            ct8.A(" targetWho=", str2, " targetRequestCode=", sb);
+            sb.append(this.E);
+        }
+        if (this.F) {
+            sb.append(" userVisibleHint");
+        }
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeString(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
+        parcel.writeInt(this.d ? 1 : 0);
+        parcel.writeInt(this.e);
+        parcel.writeInt(this.f);
+        parcel.writeString(this.h);
+        parcel.writeInt(this.n ? 1 : 0);
+        parcel.writeInt(this.r ? 1 : 0);
+        parcel.writeInt(this.s ? 1 : 0);
+        parcel.writeInt(this.w ? 1 : 0);
+        parcel.writeInt(this.x);
+        parcel.writeString(this.y);
+        parcel.writeInt(this.E);
+        parcel.writeInt(this.F ? 1 : 0);
+    }
+
+    public tu4(dt4 dt4Var) {
+        this.a = dt4Var.getClass().getName();
+        this.b = dt4Var.e;
+        this.c = dt4Var.E;
+        this.d = dt4Var.G;
+        this.e = dt4Var.O;
+        this.f = dt4Var.P;
+        this.h = dt4Var.Q;
+        this.n = dt4Var.T;
+        this.r = dt4Var.x;
+        this.s = dt4Var.S;
+        this.w = dt4Var.R;
+        this.x = dt4Var.d0.ordinal();
+        this.y = dt4Var.n;
+        this.E = dt4Var.r;
+        this.F = dt4Var.Y;
+    }
 }

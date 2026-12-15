@@ -7,7 +7,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class jx extends FrameLayout {
     public final TextView a;
@@ -21,16 +21,16 @@ public final class jx extends FrameLayout {
         setTag(90);
         TextView textView = new TextView(activity);
         this.a = textView;
-        go4.u(12.0f, z ? 2131746560 : 2131746561, 1, textView, null);
+        io4.u(12.0f, z ? 2131746560 : 2131746561, 1, textView, null);
         textView.setGravity(17);
         textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView, x2f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView, h3f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
         TextView textView2 = new TextView(activity);
         this.b = textView2;
         textView2.setTextSize(1, 12.0f);
         textView2.setGravity(19);
         textView2.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
-        addView(textView2, x2f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        addView(textView2, h3f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
     @Override // android.widget.FrameLayout, android.view.View

@@ -1,166 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class zr6 implements zz6, yz6 {
-    public final w57 a;
-    public final long b;
-    public final s37 c;
-    public bi0 d;
-    public zz6 e;
-    public yz6 f;
-    public long h = -9223372036854775807L;
-    public boolean n;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.TextView;
 
-    public zr6(w57 w57Var, s37 s37Var, long j) {
-        this.a = w57Var;
-        this.c = s37Var;
-        this.b = j;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class zr6 extends TextView {
+    public final Matrix a;
+    public LinearGradient b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public long h;
+    public final f86 n;
+    public boolean r;
+    public int s;
+
+    public zr6(Context context) {
+        super(context);
+        this.a = new Matrix();
+        this.n = new f86(this, (byte) 19);
     }
 
-    @Override // yz6
-    public final void a(zz6 zz6Var) {
-        yz6 yz6Var = this.f;
-        String str = gmc.a;
-        yz6Var.a(this);
+    public final void a() {
+        float min = Math.min(bm.M(10.0f) / this.c, 0.49f);
+        int currentTextColor = getCurrentTextColor();
+        int i = 1048575 & currentTextColor;
+        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
+        if (this.d) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        this.b.setLocalMatrix(this.a);
+        invalidate();
     }
 
-    public final void b(w57 w57Var) {
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        int measuredWidth = getMeasuredWidth();
+        int M = bm.M(40.0f);
+        float f = this.f;
+        float f2 = measuredWidth;
+        float a = f < f2 ? m4f.a(f / bm.M(10.0f), 0.0f, 1.0f) : 0.0f;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float M2 = bm.M(10.0f);
+        float f3 = this.c;
+        matrix.postScale(io4.z(1.0f, a, M2 / f3, 1.0f), 1.0f, f3, 0.0f);
+        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
+        matrix.postTranslate(this.f, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        canvas.save();
+        canvas.translate(-this.f, 0.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (measuredWidth > 0) {
+            float f4 = this.f;
+            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
+                float f5 = -this.f;
+                float f6 = M;
+                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
+                this.b.setLocalMatrix(matrix);
+                canvas.save();
+                canvas.translate((-this.f) + f2 + f6, 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+        boolean z2 = ((double) this.f) < 1.0E-4d;
+        long uptimeMillis = SystemClock.uptimeMillis();
         long j = this.h;
-        if (j == -9223372036854775807L) {
-            j = this.b;
+        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
+        this.h = uptimeMillis;
+        boolean z3 = this.d;
+        f86 f86Var = this.n;
+        if ((z3 && this.e) || !z2) {
+            float B = o40.B(min, 1000.0f, bm.M(60.0f), this.f);
+            this.f = B;
+            if (B > measuredWidth + M) {
+                bm.r(f86Var);
+                this.r = false;
+                this.e = false;
+                this.f = 0.0f;
+            }
+            invalidate();
         }
-        bi0 bi0Var = this.d;
-        bi0Var.getClass();
-        zz6 c = bi0Var.c(w57Var, this.c, j);
-        this.e = c;
-        if (this.n) {
-            c.f();
-        }
-        if (this.f != null) {
-            this.e.q(this, j);
-        }
-    }
-
-    @Override // eha
-    public final void c(fha fhaVar) {
-        yz6 yz6Var = this.f;
-        String str = gmc.a;
-        yz6Var.c(this);
-    }
-
-    @Override // fha
-    public final boolean d() {
-        zz6 zz6Var = this.e;
-        return zz6Var != null && zz6Var.d();
-    }
-
-    @Override // zz6
-    public final long e(aa4[] aa4VarArr, boolean[] zArr, u1a[] u1aVarArr, boolean[] zArr2, long j) {
-        long j2 = this.h;
-        if (j2 != -9223372036854775807L && j == this.b) {
-            j = j2;
-        }
-        this.h = -9223372036854775807L;
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.e(aa4VarArr, zArr, u1aVarArr, zArr2, j);
-    }
-
-    @Override // zz6
-    public final void f() {
-        this.n = true;
-        zz6 zz6Var = this.e;
-        if (zz6Var != null) {
-            zz6Var.f();
-        }
-    }
-
-    @Override // fha
-    public final long g() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.g();
-    }
-
-    @Override // zz6
-    public final long h(long j, v7a v7aVar) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.h(j, v7aVar);
-    }
-
-    @Override // zz6
-    public final void k() {
-        zz6 zz6Var = this.e;
-        if (zz6Var != null) {
-            zz6Var.k();
+        if (!this.d || this.e || (z = this.r) || z) {
             return;
         }
-        bi0 bi0Var = this.d;
-        if (bi0Var != null) {
-            bi0Var.k();
+        this.r = true;
+        bm.g3(f86Var, 1500L);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(0, i2);
+        this.c = View.MeasureSpec.getSize(i);
+        this.d = getMeasuredWidth() > this.c - this.s;
+        a();
+    }
+
+    public void setCustomPaddingRight(int i) {
+        this.s = i;
+        boolean z = getMeasuredWidth() > this.c - this.s;
+        this.d = z;
+        if (z) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
         }
+        invalidate();
     }
 
-    @Override // zz6
-    public final long m(long j) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.m(j);
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        bm.r(this.n);
+        this.r = false;
+        this.e = false;
+        this.f = 0.0f;
     }
 
-    @Override // zz6
-    public final void n(long j) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        zz6Var.n(j);
-    }
-
-    @Override // zz6
-    public final long p() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.p();
-    }
-
-    @Override // zz6
-    public final void q(yz6 yz6Var, long j) {
-        this.f = yz6Var;
-        zz6 zz6Var = this.e;
-        if (zz6Var != null) {
-            long j2 = this.h;
-            if (j2 == -9223372036854775807L) {
-                j2 = this.b;
-            }
-            zz6Var.q(this, j2);
-        }
-    }
-
-    @Override // zz6
-    public final tbc s() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.s();
-    }
-
-    @Override // fha
-    public final boolean u(nh6 nh6Var) {
-        zz6 zz6Var = this.e;
-        return zz6Var != null && zz6Var.u(nh6Var);
-    }
-
-    @Override // fha
-    public final long v() {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        return zz6Var.v();
-    }
-
-    @Override // fha
-    public final void w(long j) {
-        zz6 zz6Var = this.e;
-        String str = gmc.a;
-        zz6Var.w(j);
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        a();
     }
 }

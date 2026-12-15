@@ -1,148 +1,188 @@
 // default package
 
 import android.app.Activity;
-import android.view.View;
+import android.content.Context;
 import android.widget.FrameLayout;
-import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class fba extends wz0 implements kv7 {
-    public final ma4 O1;
-    public final o61 P1;
-    public final rfb Q1;
-    public final HashMap R1;
-    public final int S1;
-    public int T1;
-    public kjc U1;
+public final class fba extends wz0 implements nv7 {
+    public final int O1;
+    public final u6b P1;
+    public final HashSet Q1;
+    public final oa4 R1;
+    public final FrameLayout S1;
+    public final o61 T1;
+    public s06 U1;
+    public final i55 V1;
+    public final i55 W1;
+    public rjc X1;
+    public uw5 Y1;
+    public boolean Z1;
+    public int a2;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public fba(e eVar, long j, int i, nt7 nt7Var) {
-        super(r2, eVar, new vz0(r3));
+    public fba(e eVar, long j, int i, u71 u71Var) {
+        super(r3, eVar, new vz0(r4));
         Activity parentActivity = eVar.getParentActivity();
         vz0 vz0Var = new vz0();
-        vz0Var.a = false;
-        vz0Var.c = false;
         vz0Var.f = 2;
+        vz0Var.b = 3;
         vz0Var.g = eVar.getResourceProvider();
-        this.R1 = new HashMap();
-        this.S1 = i;
-        rfb z = ij7.s1(eVar.getCurrentAccount()).O1().z(1, -1, j, true);
-        this.Q1 = z;
-        z.p(30, false);
+        this.Q1 = new HashSet();
+        this.Y1 = uw5.e;
+        Context context = getContext();
+        i55 i55Var = new i55();
+        this.V1 = i55Var;
+        i55Var.a(cyb.u0(cyb.X5, this.H0));
+        tm0 tm0Var = new tm0(i55Var, i55Var, i55Var);
+        i55 i55Var2 = new i55();
+        this.W1 = i55Var2;
+        int i2 = cyb.U6;
+        i55Var2.a(cyb.u0(i2, this.H0));
+        tm0 tm0Var2 = new tm0(i55Var2, i55Var2, i55Var2);
+        this.B1 = false;
         this.A1 = bm.M(12.0f);
-        G();
+        o0(cyb.u0(i2, this.H0));
         O0();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        xyb.h(vxb.b5, this.H0, frameLayout);
-        int i2 = this.s0;
-        frameLayout.setPadding(i2, 0, i2, 0);
-        this.b.addView(frameLayout, x2f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
-        View view = new View(getContext());
-        xyb.h(vxb.X6, this.H0, view);
-        frameLayout.addView(view, x2f.a(-1.0f, 1.0f / bm.p, 55));
+        this.O1 = i;
+        this.P1 = new u6b(this.a, j, true);
+        this.k1.setActionBarMenuOnItemClick(new eba(this, this.k1.x().a(1, R.drawable.ic_ab_other), j));
         o61 o61Var = new o61(this.H0, getContext(), true);
-        this.P1 = o61Var;
-        o61Var.i(fi6.M0(2131744358, null), false, true);
+        this.T1 = o61Var;
+        o61Var.i(hi6.M0(2131750199, null), false, true);
         o61Var.setEnabled(false);
-        o61Var.setOnClickListener(new gy8(this, nt7Var, (byte) 12));
-        frameLayout.addView(o61Var, x2f.d(-1, 48.0f, ov7.D1, 10.0f, (1.0f / bm.p) + 10.0f, 10.0f, 10.0f));
-        getContext();
-        ma4 ma4Var = new ma4(i, false);
-        this.O1 = ma4Var;
-        ma4Var.O = new is1(this, (byte) 16);
-        ag9 ag9Var = this.j1;
+        o61Var.setStateListAnimator(null);
+        o61Var.f();
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.S1 = frameLayout;
         int i3 = this.s0;
-        ag9Var.setPadding(i3, 0, i3, 0);
+        frameLayout.setPadding(i3, 0, i3, 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout2.addView(o61Var, h3f.c(-1.0f, -1));
+        frameLayout2.setOnClickListener(new ky8(this, u71Var, (byte) 10));
+        rm0 c = tm0Var.c(frameLayout2, null, false);
+        c.q(q4e.j(this.H0));
+        c.s(bm.M(28.0f));
+        c.r(bm.M(5.0f));
+        frameLayout2.setBackground(c);
+        r9f.b(frameLayout2, 0.02f, 1.5f);
+        frameLayout.addView(frameLayout2, h3f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        an0 an0Var = new an0(tm0Var2.c(frameLayout, null, false));
+        an0Var.b(bm.M(40.0f), true);
+        an0Var.H = rv7.w3;
+        frameLayout.setBackground(an0Var);
+        this.b.addView(frameLayout, h3f.e(-1, -2, 80));
+        getContext();
+        oa4 oa4Var = new oa4(3, false);
+        this.R1 = oa4Var;
+        oa4Var.O = new is1(this, (byte) 15);
+        this.j1.setPadding(bm.M(9.0f) + this.s0, 0, bm.M(9.0f) + this.s0, 0);
+        this.j1.setClipToPadding(false);
         this.j1.setSelectorType(9);
         this.j1.setSelectorDrawableColor(0);
-        this.j1.setLayoutManager(ma4Var);
-        this.j1.setOnItemClickListener(new dc9(this, (byte) 7));
-        this.j1.setOnItemLongClickListener(new qn9(this, (byte) 25));
-        this.j1.setOnScrollListener(new wo7(this, (byte) 21));
-        this.U1.O(true);
+        this.j1.setLayoutManager(oa4Var);
+        this.j1.setOnItemClickListener(new gc9(this, (byte) 6));
+        this.j1.k(new zo7(this, (byte) 20));
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        this.X1.O(true);
+        rv7.f(this.a).b(this, rv7.J3);
+        T0();
     }
 
     @Override // wz0
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, false, new cr8(this, (byte) 21), this.H0);
-        this.U1 = kjcVar;
-        kjcVar.r = false;
-        return kjcVar;
+    public final cg9 B0(dg9 dg9Var) {
+        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, 0, false, new fr8(this, (byte) 20), this.H0);
+        this.X1 = rjcVar;
+        rjcVar.r = false;
+        return rjcVar;
     }
 
     @Override // wz0
     public final CharSequence E0() {
-        return fi6.M0(2131744358, null);
+        return hi6.M0(2131750198, null);
     }
 
     public final void T0() {
-        ma4 ma4Var = this.O1;
-        int K0 = ma4Var.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(ma4Var.M0() - K0) + 1;
-        rfb rfbVar = this.Q1;
-        if (rfbVar != null) {
-            int i = K0 + abs;
-            int i2 = rfbVar.i();
-            int i3 = this.S1;
-            if (i > i2 - i3) {
-                rfbVar.p(Math.min(100, Math.max(1, i3 / 2) * i3 * i3), false);
-            }
-        }
+        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        uw5 uw5Var = this.Y1;
+        int i = uw5Var.a;
+        int i2 = this.s0;
+        int i3 = uw5Var.c + i2;
+        int i4 = uw5Var.d;
+        this.S1.setPadding(i + i2, 0, i3, i4);
     }
 
-    public final boolean U0(int i, View view) {
-        zhc G;
-        kjc kjcVar = this.U1;
-        if (kjcVar == null || i == 0 || (G = kjcVar.G(i - 1)) == null) {
-            return false;
-        }
-        Object obj = G.H;
-        if (obj instanceof xa7) {
-            xa7 xa7Var = (xa7) obj;
-            int f1 = xa7Var.f1();
-            Integer valueOf = Integer.valueOf(f1);
-            HashMap hashMap = this.R1;
-            if (hashMap.containsKey(valueOf)) {
-                hashMap.remove(Integer.valueOf(f1));
-                G.e = false;
-                ((qsa) view).i(false, true);
-            } else {
-                hashMap.put(Integer.valueOf(f1), xa7Var.l);
-                G.e = true;
-                ((qsa) view).i(true, true);
+    public final boolean U0() {
+        dg9 dg9Var = this.j1;
+        if (dg9Var != null && dg9Var.H) {
+            for (int i = 0; i < dg9Var.getChildCount(); i++) {
+                if (dg9Var.getChildAt(i) instanceof qo4) {
+                    return true;
+                }
             }
-            boolean z = !hashMap.isEmpty();
-            o61 o61Var = this.P1;
-            o61Var.setEnabled(z);
-            o61Var.c(hashMap.size(), true);
         }
-        return true;
+        return false;
     }
 
-    @Override // kv7
+    @Override // vy0
+    public final ndd V(ndd nddVar) {
+        this.Y1 = bm.I0(nddVar, false);
+        T0();
+        return ndd.b;
+    }
+
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ov7.C5 && ((rfb) objArr[0]) == this.Q1) {
-            this.U1.O(false);
-            T0();
+        rjc rjcVar;
+        if (i != rv7.J3 || (rjcVar = this.X1) == null) {
+            return;
+        }
+        rjcVar.O(true);
+        if (U0()) {
+            this.P1.a();
         }
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = this.Q1.o();
-        ov7.f(this.a).b(this, ov7.C5);
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        rv7.f(this.a).n(this, rv7.J3);
+        super.dismiss();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.Q1.z(this.T1);
-        ov7.f(this.a).n(this, ov7.C5);
+    @Override // vy0
+    public final void l0() {
+        super.l0();
+        try {
+            i55 i55Var = this.V1;
+            if (i55Var != null) {
+                i55Var.a(cyb.u0(cyb.X5, this.H0));
+            }
+            i55 i55Var2 = this.W1;
+            if (i55Var2 != null) {
+                i55Var2.a(cyb.u0(cyb.U6, this.H0));
+            }
+            int u0 = cyb.u0(cyb.U6, this.H0);
+            if (this.Z1 && u0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
     }
 }

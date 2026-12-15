@@ -1,12 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class gda {
-    public static final int a = paf.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final vk9 b = new vk9("PERMIT", (byte) 1);
-    public static final vk9 c = new vk9("TAKEN", (byte) 1);
-    public static final vk9 d = new vk9("BROKEN", (byte) 1);
-    public static final vk9 e = new vk9("CANCELLED", (byte) 1);
-    public static final int f = paf.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+public final /* synthetic */ class gda extends sw4 implements gw4 {
+    public static final gda a = new gda(2, jda.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+
+    @Override // gw4
+    public final Object invoke(Object obj, Object obj2) {
+        int i = jda.a;
+        return new kda(((Number) obj).longValue(), (kda) obj2, 0);
+    }
 }

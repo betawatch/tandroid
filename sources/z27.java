@@ -1,25 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class z27 {
-    public static final Object c = new Object();
-    public static final HashMap d = new HashMap();
-    public final a47 a;
-    public v27 b;
+public interface z27 {
+    void a(int i, mia miaVar);
 
-    public z27(Context context, String str, uo8 uo8Var, fi9 fi9Var, fi9 fi9Var2, fi9 fi9Var3, iuf iufVar, Bundle bundle, Bundle bundle2, il0 il0Var) {
-        synchronized (c) {
-            HashMap hashMap = d;
-            if (hashMap.containsKey(str)) {
-                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
-            }
-            hashMap.put(str, this);
-        }
-        this.a = new a47(this, context, str, uo8Var, fi9Var, fi9Var2, fi9Var3, iufVar, bundle, bundle2, il0Var);
-    }
+    void b(int i);
+
+    void c(int i, int i2, int i3);
+
+    void d(int i, j96 j96Var);
+
+    void e();
+
+    void f(int i, to8 to8Var);
+
+    void g(int i, mja mjaVar);
+
+    void h(int i, ep8 ep8Var, to8 to8Var, boolean z, boolean z2);
+
+    void i(int i, ija ijaVar, boolean z, boolean z2, int i2);
 }

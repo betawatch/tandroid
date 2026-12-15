@@ -10,13 +10,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class pw implements Runnable {
     public static final /* synthetic */ pw b = new pw(14);
     public final /* synthetic */ byte a;
 
-    public pw(uz8 uz8Var, int i) {
+    public pw(zz8 zz8Var, int i) {
         this.a = (byte) 1;
     }
 
@@ -31,66 +31,66 @@ public final class pw implements Runnable {
             case 5:
                 return;
             case 6:
-                ArrayList arrayList = sr3.j;
+                ArrayList arrayList = ur3.j;
                 if (arrayList == null || arrayList.isEmpty()) {
-                    sr3.j = null;
+                    ur3.j = null;
                     return;
                 }
-                ArrayList arrayList2 = sr3.j;
-                sr3.j = null;
-                if (sr3.k == null) {
+                ArrayList arrayList2 = ur3.j;
+                ur3.j = null;
+                if (ur3.k == null) {
                     int max = Math.max(1, Runtime.getRuntime().availableProcessors());
-                    sr3 sr3Var = new sr3();
-                    sr3Var.a = new ArrayList(10);
-                    sr3Var.b = new SparseIntArray();
-                    sr3Var.c = new ArrayList(10);
-                    sr3Var.i = new p1(sr3Var, (byte) 26);
-                    sr3Var.d = max;
-                    sr3Var.f = Utilities.b.nextInt();
-                    sr3.k = sr3Var;
+                    ur3 ur3Var = new ur3();
+                    ur3Var.a = new ArrayList(10);
+                    ur3Var.b = new SparseIntArray();
+                    ur3Var.c = new ArrayList(10);
+                    ur3Var.i = new p1(ur3Var, (byte) 26);
+                    ur3Var.d = max;
+                    ur3Var.f = Utilities.b.nextInt();
+                    ur3.k = ur3Var;
                 }
                 Utilities.e.b(new nf(arrayList2, (byte) 4));
                 return;
             case 7:
                 try {
-                    int i = mbc.a;
+                    int i = tbc.a;
                     Trace.beginSection("EmojiCompat.EmojiCompatInitializer.run");
-                    if (f04.j != null) {
-                        f04.a().c();
+                    if (h04.j != null) {
+                        h04.a().c();
                     }
                     Trace.endSection();
                     return;
                 } catch (Throwable th) {
-                    int i2 = mbc.a;
+                    int i2 = tbc.a;
                     Trace.endSection();
                     throw th;
                 }
             case 8:
                 return;
             case 9:
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 return;
             case 10:
                 Utilities.b.nextInt();
-                h75[] h75VarArr = ogb.a;
-                ov7.f(wkc.t0).k(2, 0);
-                bm.g3(ogb.o, 1000L);
+                j75[] j75VarArr = rgb.a;
+                rv7.f(dlc.t0).k(2, 0);
+                bm.g3(rgb.o, 1000L);
                 LaunchActivity.Q().getFragmentView();
                 return;
             case 11:
-                vxb.j = false;
-                vxb.l(false);
+                cyb.j = false;
+                cyb.l(false);
                 return;
             case 12:
-                vxb.k = false;
-                vxb.l(true);
+                cyb.k = false;
+                cyb.l(true);
                 return;
             case 13:
-                fvc fvcVar = fvc.U;
-                if (fvcVar != null) {
-                    evc evcVar = fvcVar.b;
-                    int i3 = evc.h;
-                    bm.r(evcVar.f.O);
+                nvc nvcVar = nvc.U;
+                if (nvcVar != null) {
+                    mvc mvcVar = nvcVar.b;
+                    int i3 = mvc.h;
+                    bm.r(mvcVar.f.O);
                     return;
                 }
                 return;

@@ -1,53 +1,58 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y67 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class y67 extends j77 {
+    public final /* synthetic */ byte E = 1;
+    public final /* synthetic */ Object F;
 
-    public /* synthetic */ y67(g77 g77Var, boolean z, x67 x67Var, String str, boolean z2) {
-        this.d = g77Var;
-        this.b = z;
-        this.e = x67Var;
-        this.f = str;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y67(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
+        super(zv0Var2, frameLayout, j, true);
+        this.F = zv0Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+    @Override // j77
+    public final void f(String str, boolean z, boolean z2) {
+        a aVar;
+        byte b = this.E;
+        Object obj = this.F;
         switch (b) {
             case 0:
-                g77 g77Var = (g77) obj3;
-                g77Var.getClass();
-                bm.f3(new gx6(g77Var, this.b, (x67) obj2, (String) obj, tL_error, tLObject, this.c));
-                break;
+                if (!z2) {
+                    super.f(str, z, z2);
+                    break;
+                } else {
+                    aVar = ((e) ((zv0) obj)).actionBar;
+                    aVar.setSearchFieldText("");
+                    break;
+                }
             default:
-                p4b p4bVar = (p4b) obj3;
-                p4bVar.getClass();
-                bm.f3(new gx6(p4bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                u02 u02Var = (u02) obj;
+                wcb wcbVar = u02Var.M1;
+                if (!this.e.isEmpty()) {
+                    if (!z2) {
+                        super.f(str, z, z2);
+                        break;
+                    } else {
+                        u02Var.r1.L.setText("");
+                        break;
+                    }
+                } else if (wcbVar.getVisibility() != 4) {
+                    wcbVar.setVisibility(4);
+                    break;
+                }
                 break;
         }
     }
 
-    public /* synthetic */ y67(p4b p4bVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = p4bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y67(u02 u02Var, e eVar, my0 my0Var, long j) {
+        super(eVar, my0Var, j, false);
+        this.F = u02Var;
     }
 }

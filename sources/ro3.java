@@ -14,7 +14,7 @@ import android.view.animation.LinearInterpolator;
 import android.view.animation.OvershootInterpolator;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCallback {
     public static final /* synthetic */ int L = 0;
@@ -25,9 +25,9 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
     public final ArrayList I;
     public float J;
     public float K;
-    public final uw4 a;
+    public final ww4 a;
     public final GestureDetector b;
-    public w4b c;
+    public z4b c;
     public ValueAnimator d;
     public boolean e;
     public boolean f;
@@ -50,7 +50,7 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
         setEGLConfigChooser(8, 8, 8, 8, 16, 0);
         getHolder().setFormat(-3);
         setZOrderOnTop(true);
-        this.a = new uw4(context, 1, 4);
+        this.a = new ww4(context, 1, 4);
         setRenderer(new po3(this));
         setRenderMode(0);
         this.b = new GestureDetector(context, new qo3(this, (byte) 0));
@@ -92,9 +92,9 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
 
     public final void c() {
         a();
-        uw4 uw4Var = this.a;
-        float f = uw4Var.d;
-        float f2 = uw4Var.i;
+        ww4 ww4Var = this.a;
+        float f = ww4Var.d;
+        float f2 = ww4Var.i;
         ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
         this.d = ofFloat;
         ofFloat.setDuration(600L);
@@ -102,9 +102,9 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
         this.d.addUpdateListener(new nz1(this, f, f2, (byte) 1));
         this.d.addListener(new zi2(this, (byte) 14));
         this.d.start();
-        w4b w4bVar = this.c;
-        if (w4bVar != null) {
-            w4bVar.b(Math.abs(f + f2));
+        z4b z4bVar = this.c;
+        if (z4bVar != null) {
+            z4bVar.b(Math.abs(f + f2));
         }
     }
 
@@ -251,8 +251,8 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
         this.a.h = max / this.K;
     }
 
-    public void setStarParticlesView(w4b w4bVar) {
-        this.c = w4bVar;
+    public void setStarParticlesView(z4b z4bVar) {
+        this.c = z4bVar;
     }
 
     @Override // android.opengl.GLSurfaceView, android.view.SurfaceHolder.Callback
@@ -285,6 +285,6 @@ public abstract class ro3 extends GLSurfaceView implements Choreographer.FrameCa
             this.I.add(new uv2(runnable, (byte) 1));
             arrayList = new ArrayList(this.I);
         }
-        super.surfaceRedrawNeededAsync(surfaceHolder, new uj3(this, arrayList, (byte) 10));
+        super.surfaceRedrawNeededAsync(surfaceHolder, new vj3(this, arrayList, (byte) 10));
     }
 }

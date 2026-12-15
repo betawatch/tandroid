@@ -6,7 +6,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzdl {
     public zzdl(Context context) {
@@ -47,16 +47,16 @@ public final class zzdl {
                 } else {
                     int read2 = fileInputStream.read();
                     if (read2 != -1) {
-                        ka4 ka4Var = new ka4(8193);
-                        ka4Var.write(read2);
-                        s5e.a(fileInputStream, ka4Var);
-                        int size = ka4Var.size() + i;
+                        ma4 ma4Var = new ma4(8193);
+                        ma4Var.write(read2);
+                        c6e.a(fileInputStream, ma4Var);
+                        int size = ma4Var.size() + i;
                         if (size < 0) {
                             throw new OutOfMemoryError("File " + file + " is too big to fit in memory.");
                         }
-                        byte[] a = ka4Var.a();
+                        byte[] a = ma4Var.a();
                         bArr = Arrays.copyOf(bArr, size);
-                        System.arraycopy(a, 0, bArr, i, ka4Var.size());
+                        System.arraycopy(a, 0, bArr, i, ma4Var.size());
                     }
                 }
             }
@@ -64,7 +64,7 @@ public final class zzdl {
             try {
                 throw th;
             } catch (Throwable th2) {
-                y6e.a(fileInputStream, th);
+                i7e.a(fileInputStream, th);
                 throw th2;
             }
         }
@@ -72,7 +72,7 @@ public final class zzdl {
 
     public static final void zzb(File file, byte[] bArr) {
         if (file.exists() && !file.delete()) {
-            tu3.d("Unable to delete existing encrypted file");
+            vu3.d("Unable to delete existing encrypted file");
             return;
         }
         bArr.getClass();

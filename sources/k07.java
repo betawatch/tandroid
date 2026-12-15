@@ -1,60 +1,18 @@
 // default package
 
-import android.media.MediaRouter2$RouteCallback;
-import java.util.List;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2$ControllerCallback;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class k07 extends MediaRouter2$RouteCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m07 b;
+public final class k07 extends MediaRouter2$ControllerCallback {
+    public final /* synthetic */ p07 a;
 
-    public /* synthetic */ k07(m07 m07Var, byte b) {
-        this.a = b;
-        this.b = m07Var;
+    public k07(p07 p07Var) {
+        this.a = p07Var;
     }
 
-    public final void onRoutesAdded(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesAdded(list);
-                break;
-        }
-    }
-
-    public final void onRoutesChanged(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesChanged(list);
-                break;
-        }
-    }
-
-    public final void onRoutesRemoved(List list) {
-        switch (this.a) {
-            case 0:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesRemoved(list);
-                break;
-        }
-    }
-
-    public final void onRoutesUpdated(List list) {
-        switch (this.a) {
-            case 1:
-                this.b.q();
-                break;
-            default:
-                super.onRoutesUpdated(list);
-                break;
-        }
+    public final void onControllerUpdated(MediaRouter2.RoutingController routingController) {
+        this.a.r(routingController);
     }
 }

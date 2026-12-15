@@ -1,42 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.TextView;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f78 implements ValueAnimator.AnimatorUpdateListener {
+public final class f78 implements ActionMode.Callback {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q78 b;
 
-    public /* synthetic */ f78(q78 q78Var, byte b) {
-        this.a = b;
-        this.b = q78Var;
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
         byte b = this.a;
-        q78 q78Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q78Var.b0 = floatValue;
-                q78Var.h(floatValue);
-                q78Var.setAlpha(q78Var.b0);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b6 b6Var = q78Var.e;
-                b6Var.setScaleX(bm.U1(0.8f, 1.0f, floatValue2));
-                b6Var.setScaleY(bm.U1(0.8f, 1.0f, floatValue2));
-                b6Var.setAlpha(bm.U1(0.0f, 1.0f, floatValue2));
-                TextView textView = q78Var.x;
-                textView.setScaleX(bm.U1(1.0f, 0.9f, floatValue2));
-                textView.setScaleY(bm.U1(1.0f, 0.9f, floatValue2));
-                textView.setAlpha(bm.U1(1.0f, 0.0f, floatValue2));
-                q78Var.s.setAlpha(bm.U1(0.0f, 1.0f, floatValue2));
-                break;
-        }
+        return false;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
+    }
+
+    private final void c(ActionMode actionMode) {
+    }
+
+    private final void d(ActionMode actionMode) {
+    }
+
+    private final void e(ActionMode actionMode) {
     }
 }

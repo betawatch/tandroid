@@ -1,37 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pc5 implements jmc {
+public final /* synthetic */ class pc5 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sf5 b;
+    public final /* synthetic */ uf5 b;
 
-    public /* synthetic */ pc5(sf5 sf5Var, byte b) {
+    public /* synthetic */ pc5(uf5 uf5Var, byte b) {
         this.a = b;
-        this.b = sf5Var;
+        this.b = uf5Var;
     }
 
-    @Override // jmc
-    public final void a(Object obj, Object obj2) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        sf5 sf5Var = this.b;
-        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        uf5 uf5Var = this.b;
         switch (b) {
             case 0:
-                if (updates != null) {
-                    ij7.s1(sf5Var.j1.a).Z3(updates, false);
-                } else {
-                    sf5Var.getClass();
-                }
-                bm.f3(new ic5(sf5Var, (byte) 8));
-                break;
-            default:
-                if (updates != null) {
-                    ij7.s1(sf5Var.j1.a).Z3(updates, false);
+                e S = LaunchActivity.S();
+                if (uf5Var.n2 && (S instanceof gw1)) {
+                    ((gw1) S).fa(true, true);
                     break;
                 }
+                break;
+            case 1:
+                uf5Var.dismiss();
+                break;
+            case 2:
+                uf5Var.g2 = null;
+                break;
+            default:
+                uf5Var.u3 = null;
                 break;
         }
     }

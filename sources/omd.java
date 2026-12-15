@@ -1,41 +1,20 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class omd {
-    public final Context a;
-    public final String b;
-    public final bld c;
-    public final ze1 d;
-    public final yrd e;
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public omd(Context context, ze1 ze1Var, yrd yrdVar) {
-        String s;
-        boolean isEmpty = DesugarCollections.unmodifiableList(ze1Var.b).isEmpty();
-        String str = ze1Var.a;
-        if (isEmpty) {
-            s = a6e.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(ze1Var.b);
-            if (str == null) {
-                ei6.j("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                ei6.j("namespaces cannot be null");
-                throw null;
-            }
-            s = jgc.s(new jgc(str, unmodifiableList));
-        }
-        this.c = new bld(this);
-        this.a = context.getApplicationContext();
-        z6f.f(s);
-        this.b = s;
-        this.d = ze1Var;
-        this.e = yrdVar;
+    public omd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
+
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(d37.o(String.valueOf(obj), "=", String.valueOf(this.c), j4c.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

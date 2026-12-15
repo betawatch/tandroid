@@ -1,18 +1,10 @@
 // default package
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class q2e extends PhantomReference {
-    public final Set a;
-    public final pw b;
-
-    public /* synthetic */ q2e(zk2 zk2Var, ReferenceQueue referenceQueue, Set set, pw pwVar) {
-        super(zk2Var, referenceQueue);
-        this.a = set;
-        this.b = pwVar;
-    }
+public interface q2e extends Future {
+    void c(Runnable runnable, Executor executor);
 }

@@ -1,131 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class lp9 extends ImageView implements oxb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final rxb h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class lp9 implements x42 {
+    public final /* synthetic */ b32 a;
+    public final /* synthetic */ tp9 b;
 
-    public lp9(int i, rxb rxbVar, Context context) {
-        super(context);
-        this.e = (byte) 20;
-        this.f = vxb.X5;
-        this.n = true;
-        this.s = true;
-        this.b = i;
-        this.a = i;
-        this.h = rxbVar;
-        if (i != 0) {
-            setImageResource(i);
-        }
-        setScaleType(ImageView.ScaleType.CENTER);
-        h9f.a(this);
-        updateColors();
+    public lp9(tp9 tp9Var, b32 b32Var) {
+        this.b = tp9Var;
+        this.a = b32Var;
     }
 
-    public final void a() {
-        e(this.a);
-    }
-
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.xi));
-        hashSet.add(Integer.valueOf(vxb.A6));
-        hashSet.add(Integer.valueOf(vxb.c6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (this.s) {
-            this.s = false;
-            updateColors();
+    @Override // x42
+    public final void A() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
     }
 
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
+    @Override // x42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        boolean isEmpty = arrayList.isEmpty();
+        tp9 tp9Var = this.b;
+        if (!isEmpty) {
+            tp9Var.Q.e2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            jr9 jr9Var = tp9Var.Q;
+            ab7 ab7Var = (ab7) arrayList3.get(0);
+            jr9Var.getClass();
+            if (ab7Var != null && ab7Var.F0() != null) {
+                TLRPC.Document F0 = ab7Var.F0();
+                TLRPC.Message message = ab7Var.k;
+                jr9Var.f2(F0, message != null ? message.attachPath : null);
+            }
         }
-        this.f = i;
-        updateColors();
+        this.a.W(true);
     }
 
-    public final void d() {
-        this.c = true;
-        np9 np9Var = new np9(getContext(), this.b);
-        np9Var.d = this.f;
-        np9Var.a(this.d);
-        setImageDrawable(np9Var);
+    @Override // x42
+    public final void T() {
     }
 
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (!this.c) {
-            bm.O3(this, i);
-            return;
-        }
-        np9 np9Var = new np9(getContext(), i);
-        np9Var.d = this.f;
-        np9Var.a(this.d);
-        bm.P3(this, np9Var);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(f73.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof np9) {
-            ((np9) getDrawable()).a(z);
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        boolean z = this.r;
-        rxb rxbVar = this.h;
-        if (!z) {
-            setBackground(vxb.W(vxb.u0(this.f, rxbVar), vxb.u0(vxb.c6, rxbVar), bm.M(this.e), bm.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(vxb.u0(vxb.A6, rxbVar), PorterDuff.Mode.SRC_IN));
-        } else {
-            int v0 = vxb.v0(null, this.s ? vxb.xi : vxb.A6, false);
-            setBackground(vxb.W(vxb.s(vxb.u0(this.f, rxbVar), vxb.p1(0.1f, v0)), vxb.p1(0.1f, v0), bm.M(this.e), bm.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
-        }
+    @Override // x42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

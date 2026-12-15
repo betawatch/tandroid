@@ -1,43 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class pf8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class pf8 implements nv7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ xmc b;
+    public final /* synthetic */ nv7[] c;
 
-    public pf8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+    public pf8(int i, xmc xmcVar, nv7[] nv7VarArr) {
+        this.a = i;
+        this.b = xmcVar;
+        this.c = nv7VarArr;
     }
 
-    public static pf8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new pf8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = rv7.u5;
+        if (i == i3) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int[] iArr = (int[]) objArr[2];
+            if (intValue == this.a) {
+                xmc xmcVar = this.b;
+                if (xmcVar != null) {
+                    xmcVar.a(iArr);
+                }
+                rv7.e().n(this.c[0], i3);
+            }
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = o40.c(f12, f10, f14 * f9, f15);
-        float c2 = o40.c(f9, f13, f11 * f10, f15);
-        return new pf8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
     }
 }

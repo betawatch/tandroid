@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class z48 extends b46 {
-    public final /* synthetic */ rkb m;
+import android.content.DialogInterface;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z48(rkb rkbVar, mlb mlbVar, j85 j85Var) {
-        super(mlbVar, false, j85Var);
-        this.m = rkbVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z48 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r58 b;
+
+    public /* synthetic */ z48(r58 r58Var, byte b) {
+        this.a = b;
+        this.b = r58Var;
     }
 
-    @Override // b46
-    public final void b(boolean z) {
-        super.b(z);
-        if (z) {
-            this.m.J0(false);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        r58 r58Var = this.b;
+        switch (b) {
+            case 0:
+                r58Var.s0(false);
+                break;
+            default:
+                r58Var.s0(false);
+                break;
         }
     }
 }

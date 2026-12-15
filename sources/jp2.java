@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jp2 implements ew4 {
+public final /* synthetic */ class jp2 implements gw4 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ jp2(byte b) {
         this.a = b;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final Object invoke(Object obj, Object obj2) {
         kp2 kp2Var;
         switch (this.a) {
@@ -28,8 +28,8 @@ public final /* synthetic */ class jp2 implements ew4 {
                 d03Var.getClass();
                 b03Var2.getClass();
                 d03 minusKey = d03Var.minusKey(b03Var2.getKey());
-                s54 s54Var = s54.a;
-                if (minusKey == s54Var) {
+                u54 u54Var = u54.a;
+                if (minusKey == u54Var) {
                     return b03Var2;
                 }
                 bm2 bm2Var = bm2.b;
@@ -38,7 +38,7 @@ public final /* synthetic */ class jp2 implements ew4 {
                     kp2Var = new kp2(b03Var2, minusKey);
                 } else {
                     d03 minusKey2 = minusKey.minusKey(bm2Var);
-                    if (minusKey2 == s54Var) {
+                    if (minusKey2 == u54Var) {
                         return new kp2(g03Var, b03Var2);
                     }
                     kp2Var = new kp2(g03Var, new kp2(b03Var2, minusKey2));
@@ -58,10 +58,10 @@ public final /* synthetic */ class jp2 implements ew4 {
                 if (obj == null) {
                     return null;
                 }
-                gfc.e();
+                nfc.e();
                 return null;
             default:
-                return (f1c) obj;
+                return (m1c) obj;
         }
     }
 }

@@ -19,7 +19,7 @@ import android.os.Build;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class gn0 {
     public final cn0 a;
@@ -155,7 +155,7 @@ public final class gn0 {
         if (renderNode.hasDisplayList()) {
             Matrix matrix = this.p;
             matrix.postTranslate(-0.0f, -0.0f);
-            this.h.setAlpha(ov7.d4);
+            this.h.setAlpha(rv7.d4);
             canvas.saveLayer(null, this.h);
             canvas.concat(matrix);
             if (z) {
@@ -220,10 +220,10 @@ public final class gn0 {
         boolean z = this.e;
         Paint paint = z ? this.g : null;
         if (c != null && z) {
-            c.setAlpha((int) go4.y(1.0f, this.f, 255.0f, 1.0f));
+            c.setAlpha((int) io4.y(1.0f, this.f, 255.0f, 1.0f));
         }
         if (paint != null) {
-            paint.setAlpha(ov7.d4);
+            paint.setAlpha(rv7.d4);
         }
         Paint[] paintArr = this.s;
         if (paintArr == null) {

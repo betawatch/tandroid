@@ -2,9 +2,9 @@ package com.google.android.play.core.integrity;
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-abstract class bm extends zfd {
+abstract class bm extends igd {
     final /* synthetic */ bn f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,9 +13,9 @@ abstract class bm extends zfd {
         this.f = bnVar;
     }
 
-    @Override // zfd
+    @Override // igd
     public final void a(Exception exc) {
-        if (!(exc instanceof ped)) {
+        if (!(exc instanceof yed)) {
             super.a(exc);
         } else if (bn.l(this.f)) {
             super.a(new StandardIntegrityException(-2, exc));

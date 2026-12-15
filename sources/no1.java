@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class no1 implements qmc {
+public final /* synthetic */ class no1 implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ long c;
@@ -23,12 +23,12 @@ public final /* synthetic */ class no1 implements qmc {
 
     /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
     /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // qmc
+    @Override // xmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(Object obj) {
-        rxb rxbVar;
+        yxb yxbVar;
         SpannableStringBuilder spannableStringBuilder;
         int size;
         int i;
@@ -44,25 +44,25 @@ public final /* synthetic */ class no1 implements qmc {
                 gw1 gw1Var = wr1Var.b;
                 if (gw1Var.getParentActivity() != null) {
                     Activity parentActivity = gw1Var.getParentActivity();
-                    String M0 = fi6.M0(2131745933, null);
+                    String M0 = hi6.M0(2131745933, null);
                     int i2 = bf2.p0(gw1Var.e) ? 2131745937 : 2131745938;
                     long j = this.b;
-                    SpannableStringBuilder V2 = bm.V2(fi6.a0(null, null, i2, ri3.s(j)));
-                    String H = l.longValue() > 0 ? fi6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = fi6.M0(2131751776, null);
+                    SpannableStringBuilder V2 = bm.V2(hi6.a0(null, null, i2, si3.s(j)));
+                    String H = l.longValue() > 0 ? hi6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
+                    String M02 = hi6.M0(2131751776, null);
                     ep1 ep1Var = new ep1(wr1Var, j, this.c, l, (byte) 1);
-                    rxbVar = ((e) gw1Var).resourceProvider;
-                    dk.f0(parentActivity, M0, V2, H, M02, ep1Var, rxbVar, true);
+                    yxbVar = ((e) gw1Var).resourceProvider;
+                    dk.f0(parentActivity, M0, V2, H, M02, ep1Var, yxbVar, true);
                     break;
                 }
                 break;
             default:
-                n3b n3bVar = (n3b) obj2;
+                q3b q3bVar = (q3b) obj2;
                 ArrayList arrayList = (ArrayList) obj;
-                an anVar = n3bVar.F;
+                an anVar = q3bVar.F;
                 if (this.b == this.c) {
-                    n3bVar.e0 = arrayList;
-                    anVar.animate().alpha(n3bVar.s ? 0.0f : n3bVar.e0 != null ? 1.0f : 0.25f).setInterpolator(f73.h).setDuration(420L).start();
+                    q3bVar.e0 = arrayList;
+                    anVar.animate().alpha(q3bVar.s ? 0.0f : q3bVar.e0 != null ? 1.0f : 0.25f).setInterpolator(f73.h).setDuration(420L).start();
                     ArrayList arrayList2 = new ArrayList();
                     for (int i3 = 0; i3 < arrayList.size(); i3++) {
                         if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
@@ -81,7 +81,7 @@ public final /* synthetic */ class no1 implements qmc {
                                 if (spannableStringBuilder.length() > 0) {
                                     spannableStringBuilder.append((CharSequence) " ");
                                 }
-                                spannableStringBuilder.append((CharSequence) bm.H2(fi6.M0(2131749688, null), false, bm.M(1.0f), bm.M(1.0f)));
+                                spannableStringBuilder.append((CharSequence) bm.H2(hi6.M0(2131749688, null), false, bm.M(1.0f), bm.M(1.0f)));
                                 anVar.setText(spannableStringBuilder);
                                 break;
                             }
@@ -94,7 +94,7 @@ public final /* synthetic */ class no1 implements qmc {
                     }
                     if (spannableStringBuilder.length() > 0) {
                     }
-                    spannableStringBuilder.append((CharSequence) bm.H2(fi6.M0(2131749688, null), false, bm.M(1.0f), bm.M(1.0f)));
+                    spannableStringBuilder.append((CharSequence) bm.H2(hi6.M0(2131749688, null), false, bm.M(1.0f), bm.M(1.0f)));
                     anVar.setText(spannableStringBuilder);
                 }
                 break;

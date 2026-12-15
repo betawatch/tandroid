@@ -1,43 +1,30 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class a8c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a8c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f8c b;
 
-    public a8c(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
-        } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
-        }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            ei6.j(go4.x("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = go4.p(str, "!", str2);
+    public /* synthetic */ a8c(f8c f8cVar, byte b) {
+        this.a = b;
+        this.b = f8cVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof a8c)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f8c f8cVar = this.b;
+        switch (b) {
+            case 0:
+                new rt8((e) f8cVar, 11, false).show();
+                break;
+            default:
+                f8cVar.e.requestFocus();
+                bm.H3(f8cVar.e);
+                break;
         }
-        a8c a8cVar = (a8c) obj;
-        return this.a.equals(a8cVar.a) && this.b.equals(a8cVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

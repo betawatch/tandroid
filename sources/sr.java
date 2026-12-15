@@ -19,27 +19,27 @@ import android.widget.TextView;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class sr extends TextView implements a3c {
-    public final oy4 a;
+public class sr extends TextView implements i3c {
+    public final qy4 a;
     public final pr b;
     public final hr c;
     public iq d;
     public boolean e;
-    public ui9 f;
+    public xi9 f;
     public Future h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public sr(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        y2c.a(context);
+        g3c.a(context);
         this.e = false;
         this.f = null;
-        c1c.a(getContext(), this);
-        oy4 oy4Var = new oy4(this);
-        this.a = oy4Var;
-        oy4Var.h(attributeSet, i);
+        j1c.a(getContext(), this);
+        qy4 qy4Var = new qy4(this);
+        this.a = qy4Var;
+        qy4Var.h(attributeSet, i);
         pr prVar = new pr(this);
         this.b = prVar;
         prVar.f(attributeSet, i);
@@ -63,9 +63,9 @@ public class sr extends TextView implements a3c {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.b();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.b();
         }
         pr prVar = this.b;
         if (prVar != null) {
@@ -75,7 +75,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public int getAutoSizeMaxTextSize() {
-        if (ftc.b) {
+        if (ntc.b) {
             return super.getAutoSizeMaxTextSize();
         }
         pr prVar = this.b;
@@ -87,7 +87,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public int getAutoSizeMinTextSize() {
-        if (ftc.b) {
+        if (ntc.b) {
             return super.getAutoSizeMinTextSize();
         }
         pr prVar = this.b;
@@ -99,7 +99,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public int getAutoSizeStepGranularity() {
-        if (ftc.b) {
+        if (ntc.b) {
             return super.getAutoSizeStepGranularity();
         }
         pr prVar = this.b;
@@ -111,7 +111,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public int[] getAutoSizeTextAvailableSizes() {
-        if (ftc.b) {
+        if (ntc.b) {
             return super.getAutoSizeTextAvailableSizes();
         }
         pr prVar = this.b;
@@ -120,7 +120,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public int getAutoSizeTextType() {
-        if (ftc.b) {
+        if (ntc.b) {
             return super.getAutoSizeTextType() == 1 ? 1 : 0;
         }
         pr prVar = this.b;
@@ -132,7 +132,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return cbf.d(super.getCustomSelectionActionModeCallback());
+        return mbf.d(super.getCustomSelectionActionModeCallback());
     }
 
     @Override // android.widget.TextView
@@ -146,9 +146,9 @@ public class sr extends TextView implements a3c {
     }
 
     public qr getSuperCaller() {
-        ui9 ui9Var = this.f;
-        if (ui9Var != null) {
-            return ui9Var;
+        xi9 xi9Var = this.f;
+        if (xi9Var != null) {
+            return xi9Var;
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 28) {
@@ -157,25 +157,25 @@ public class sr extends TextView implements a3c {
             return rrVar;
         }
         if (i < 26) {
-            return ui9Var;
+            return xi9Var;
         }
-        ui9 ui9Var2 = new ui9(this);
-        this.f = ui9Var2;
-        return ui9Var2;
+        xi9 xi9Var2 = new xi9(this);
+        this.f = xi9Var2;
+        return xi9Var2;
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            return oy4Var.f();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            return qy4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            return oy4Var.g();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            return qy4Var.g();
         }
         return null;
     }
@@ -200,7 +200,7 @@ public class sr extends TextView implements a3c {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                cbf.a(this);
+                mbf.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -218,8 +218,8 @@ public class sr extends TextView implements a3c {
         return textClassifier == null ? gr.a(hrVar.a) : textClassifier;
     }
 
-    public es8 getTextMetricsParamsCompat() {
-        return cbf.a(this);
+    public hs8 getTextMetricsParamsCompat() {
+        return mbf.a(this);
     }
 
     @Override // android.widget.TextView, android.view.View
@@ -227,7 +227,7 @@ public class sr extends TextView implements a3c {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         pr.h(editorInfo, onCreateInputConnection, this);
-        t1e.a(editorInfo, onCreateInputConnection, this);
+        d2e.a(editorInfo, onCreateInputConnection, this);
         return onCreateInputConnection;
     }
 
@@ -235,7 +235,7 @@ public class sr extends TextView implements a3c {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         pr prVar = this.b;
-        if (prVar == null || ftc.b) {
+        if (prVar == null || ntc.b) {
             return;
         }
         prVar.i.a();
@@ -253,7 +253,7 @@ public class sr extends TextView implements a3c {
                 if (Build.VERSION.SDK_INT >= 29) {
                     throw null;
                 }
-                cbf.a(this);
+                mbf.a(this);
                 throw null;
             } catch (InterruptedException | ExecutionException unused) {
             }
@@ -267,7 +267,7 @@ public class sr extends TextView implements a3c {
         pr prVar = this.b;
         if (prVar != null) {
             zr zrVar = prVar.i;
-            if (ftc.b || !zrVar.f()) {
+            if (ntc.b || !zrVar.f()) {
                 return;
             }
             zrVar.a();
@@ -282,7 +282,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithConfiguration(int i, int i2, int i3, int i4) {
-        if (ftc.b) {
+        if (ntc.b) {
             super.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
             return;
         }
@@ -294,7 +294,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public final void setAutoSizeTextTypeUniformWithPresetSizes(int[] iArr, int i) {
-        if (ftc.b) {
+        if (ntc.b) {
             super.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
             return;
         }
@@ -306,7 +306,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public void setAutoSizeTextTypeWithDefaults(int i) {
-        if (ftc.b) {
+        if (ntc.b) {
             super.setAutoSizeTextTypeWithDefaults(i);
             return;
         }
@@ -319,18 +319,18 @@ public class sr extends TextView implements a3c {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.i();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.j(i);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.j(i);
         }
     }
 
@@ -355,7 +355,7 @@ public class sr extends TextView implements a3c {
     @Override // android.widget.TextView
     public final void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
-        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? u1e.a(context, i) : null, i2 != 0 ? u1e.a(context, i2) : null, i3 != 0 ? u1e.a(context, i3) : null, i4 != 0 ? u1e.a(context, i4) : null);
+        setCompoundDrawablesRelativeWithIntrinsicBounds(i != 0 ? e2e.a(context, i) : null, i2 != 0 ? e2e.a(context, i2) : null, i3 != 0 ? e2e.a(context, i3) : null, i4 != 0 ? e2e.a(context, i4) : null);
         pr prVar = this.b;
         if (prVar != null) {
             prVar.b();
@@ -365,7 +365,7 @@ public class sr extends TextView implements a3c {
     @Override // android.widget.TextView
     public final void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         Context context = getContext();
-        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? u1e.a(context, i) : null, i2 != 0 ? u1e.a(context, i2) : null, i3 != 0 ? u1e.a(context, i3) : null, i4 != 0 ? u1e.a(context, i4) : null);
+        setCompoundDrawablesWithIntrinsicBounds(i != 0 ? e2e.a(context, i) : null, i2 != 0 ? e2e.a(context, i2) : null, i3 != 0 ? e2e.a(context, i3) : null, i4 != 0 ? e2e.a(context, i4) : null);
         pr prVar = this.b;
         if (prVar != null) {
             prVar.b();
@@ -374,7 +374,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(cbf.e(callback, this));
+        super.setCustomSelectionActionModeCallback(mbf.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -383,7 +383,7 @@ public class sr extends TextView implements a3c {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((zue) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((jve) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     @Override // android.widget.TextView
@@ -391,23 +391,23 @@ public class sr extends TextView implements a3c {
         if (Build.VERSION.SDK_INT >= 28) {
             getSuperCaller().G(i);
         } else {
-            cbf.b(this, i);
+            mbf.b(this, i);
         }
     }
 
     @Override // android.widget.TextView
     public void setLastBaselineToBottomHeight(int i) {
         if (Build.VERSION.SDK_INT >= 28) {
-            getSuperCaller().x(i);
+            getSuperCaller().y(i);
         } else {
-            cbf.c(this, i);
+            mbf.c(this, i);
         }
     }
 
     @Override // android.widget.TextView
     public void setLineHeight(int i) {
         if (i < 0) {
-            fd8.h();
+            id8.h();
             return;
         }
         if (i != getPaint().getFontMetricsInt(null)) {
@@ -415,36 +415,36 @@ public class sr extends TextView implements a3c {
         }
     }
 
-    public void setPrecomputedText(fs8 fs8Var) {
+    public void setPrecomputedText(is8 is8Var) {
         if (Build.VERSION.SDK_INT >= 29) {
             throw null;
         }
-        cbf.a(this);
+        mbf.a(this);
         throw null;
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.p(colorStateList);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.q(mode);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.q(mode);
         }
     }
 
-    @Override // a3c
+    @Override // i3c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pr prVar = this.b;
         prVar.l(colorStateList);
         prVar.b();
     }
 
-    @Override // a3c
+    @Override // i3c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pr prVar = this.b;
         prVar.m(mode);
@@ -470,16 +470,16 @@ public class sr extends TextView implements a3c {
         }
     }
 
-    public void setTextFuture(Future<fs8> future) {
+    public void setTextFuture(Future<is8> future) {
         this.h = future;
         if (future != null) {
             requestLayout();
         }
     }
 
-    public void setTextMetricsParamsCompat(es8 es8Var) {
+    public void setTextMetricsParamsCompat(hs8 hs8Var) {
         TextDirectionHeuristic textDirectionHeuristic;
-        TextDirectionHeuristic textDirectionHeuristic2 = es8Var.b;
+        TextDirectionHeuristic textDirectionHeuristic2 = hs8Var.b;
         TextDirectionHeuristic textDirectionHeuristic3 = TextDirectionHeuristics.FIRSTSTRONG_RTL;
         int i = 1;
         if (textDirectionHeuristic2 != textDirectionHeuristic3 && textDirectionHeuristic2 != (textDirectionHeuristic = TextDirectionHeuristics.FIRSTSTRONG_LTR)) {
@@ -498,14 +498,14 @@ public class sr extends TextView implements a3c {
             }
         }
         setTextDirection(i);
-        getPaint().set(es8Var.a);
-        setBreakStrategy(es8Var.c);
-        setHyphenationFrequency(es8Var.d);
+        getPaint().set(hs8Var.a);
+        setBreakStrategy(hs8Var.c);
+        setHyphenationFrequency(hs8Var.d);
     }
 
     @Override // android.widget.TextView
     public final void setTextSize(int i, float f) {
-        boolean z = ftc.b;
+        boolean z = ntc.b;
         if (z) {
             super.setTextSize(i, f);
             return;
@@ -530,9 +530,9 @@ public class sr extends TextView implements a3c {
             typeface2 = null;
         } else {
             Context context = getContext();
-            wcf wcfVar = phc.a;
+            gdf gdfVar = whc.a;
             if (context == null) {
-                ei6.j("Context cannot be null");
+                gi6.j("Context cannot be null");
                 return;
             }
             typeface2 = Typeface.create(typeface, i);

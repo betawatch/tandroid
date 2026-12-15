@@ -1,30 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class m25 extends yhc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class m25 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    static {
-        yhc.h(new m25());
+    public m25(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(bm.q1("fonts/rmono.ttf"));
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(cyb.p1(0.08f, i));
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        zba zbaVar = (zba) view;
-        zbaVar.setUser((TLRPC.User) zhcVar.H);
-        zbaVar.c(zhcVar.e, false);
-        zbaVar.setDivider(z);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - bm.M(9.5f), f + measureText + bm.M(8.0f), bm.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int p1 = cyb.p1(0.0f, color);
+            float M = f + bm.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
+        }
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + bm.M(4.0f), zu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        zba zbaVar = new zba(context, false, true, rxbVar, false);
-        zbaVar.setCellBackgroundVisible(false);
-        return zbaVar;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
+        }
+        return bm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

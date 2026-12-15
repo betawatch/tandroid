@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class df3 implements gpb {
+public final /* synthetic */ class df3 implements npb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,16 +11,16 @@ public final /* synthetic */ class df3 implements gpb {
         this.b = obj;
     }
 
-    @Override // gpb
+    @Override // npb
     public final Object get() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 try {
-                    return (v57) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (y57) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    gja.l(e);
+                    jja.l(e);
                     return null;
                 }
             case 1:
@@ -30,7 +30,7 @@ public final /* synthetic */ class df3 implements gpb {
             case 3:
                 return (kf3) obj;
             default:
-                return (i0a) obj;
+                return (l0a) obj;
         }
     }
 }

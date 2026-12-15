@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class x8e implements cz7 {
-    public static final x8e a = new x8e();
-
-    static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
-    }
-
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public final class x8e extends ued implements ple {
+    public final u2e Z(hz7 hz7Var, g2f g2fVar) {
+        u2e u2eVar;
+        Parcel R = R();
+        int i = mwd.a;
+        R.writeStrongBinder(hz7Var);
+        R.writeInt(1);
+        g2fVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            u2eVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            u2eVar = queryLocalInterface instanceof u2e ? (u2e) queryLocalInterface : new u2e(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
         }
-        throw null;
+        T.recycle();
+        return u2eVar;
     }
 }

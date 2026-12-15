@@ -1,59 +1,50 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.R;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class bu3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cu3 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class bu3 {
+    public static final int[] a = {R.attr.state_checked};
+    public static final int[] b = new int[0];
 
-    public /* synthetic */ bu3(cu3 cu3Var, byte b) {
-        this.a = b;
-        this.b = cu3Var;
+    public static void a(Drawable drawable) {
+        String name = drawable.getClass().getName();
+        int i = Build.VERSION.SDK_INT;
+        if (i < 29 || i >= 31 || !"android.graphics.drawable.ColorStateListDrawable".equals(name)) {
+            return;
+        }
+        int[] state = drawable.getState();
+        if (state == null || state.length == 0) {
+            drawable.setState(a);
+        } else {
+            drawable.setState(b);
+        }
+        drawable.setState(state);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cu3 cu3Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    int i = cu3Var.x + 0;
-                    Bitmap bitmap = cu3Var.b;
-                    if (bitmap == null || bitmap.getWidth() != cu3Var.y || cu3Var.b.getHeight() != i) {
-                        Bitmap bitmap2 = cu3Var.b;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                        }
-                        cu3Var.b = Bitmap.createBitmap(cu3Var.y, i, Bitmap.Config.ARGB_8888);
-                        cu3Var.c = new Canvas(cu3Var.b);
-                    }
-                    cu3Var.b.eraseColor(0);
-                    cu3Var.c.save();
-                    cu3Var.c.translate(0.0f, 0);
-                    cu3Var.c(cu3Var.c);
-                    cu3Var.c.restore();
-                    cu3Var.b.prepareToDraw();
-                } catch (Exception e) {
-                    zf4.g(e, true);
-                    cu3Var.F = true;
-                }
-                bm.f3(cu3Var.I);
-                break;
+    public static PorterDuff.Mode b(int i, PorterDuff.Mode mode) {
+        if (i == 3) {
+            return PorterDuff.Mode.SRC_OVER;
+        }
+        if (i == 5) {
+            return PorterDuff.Mode.SRC_IN;
+        }
+        if (i == 9) {
+            return PorterDuff.Mode.SRC_ATOP;
+        }
+        switch (i) {
+            case 14:
+                return PorterDuff.Mode.MULTIPLY;
+            case 15:
+                return PorterDuff.Mode.SCREEN;
+            case 16:
+                return PorterDuff.Mode.ADD;
             default:
-                cu3Var.f = false;
-                cu3Var.g();
-                if (!cu3Var.a) {
-                    cu3Var.j();
-                    break;
-                } else if (cu3Var.w == cu3Var.K) {
-                    cu3Var.H = true;
-                    break;
-                }
-                break;
+                return mode;
         }
     }
 }

@@ -1,35 +1,83 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class wa8 implements mb8 {
-    public final /* synthetic */ p a;
+public final class wa8 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ int[] d;
 
-    public wa8(p pVar) {
-        this.a = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wa8(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
-    @Override // mb8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = bm.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+            }
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
+                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
+                    }
+                }
+            }
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
+            }
+        }
+        this.a = false;
+        super.onMeasure(i, i2);
     }
 
-    @Override // mb8
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.J0 = tL_payments_validateRequestedInfo;
-        pVar.I0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override // mb8
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override // mb8
-    public final void b() {
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,124 +1,298 @@
 // default package
 
+import android.media.SoundPool;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.util.Pair;
 import android.util.SparseArray;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Calendar;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class dx7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mx7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ px7 b;
 
-    public /* synthetic */ dx7(mx7 mx7Var, long j, int i, byte b) {
+    public /* synthetic */ dx7(px7 px7Var, byte b) {
         this.a = b;
-        this.b = mx7Var;
-        this.c = j;
-        this.d = i;
+        this.b = px7Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00ce  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x010e  */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        boolean z;
-        int i;
-        boolean z2;
         byte b = this.a;
-        byte b2 = 2;
-        int i2 = this.d;
-        long j = this.c;
-        mx7 mx7Var = this.b;
-        byte b3 = 1;
+        boolean z = false;
+        boolean z2 = false;
+        final byte b2 = 1;
+        px7 px7Var = this.b;
         switch (b) {
             case 0:
-                ro6 ro6Var = mx7Var.c;
-                ArrayList arrayList = mx7Var.a;
-                ro6 ro6Var2 = mx7Var.F;
-                lx7 lx7Var = (lx7) ro6Var2.f(j);
-                if (lx7Var != null) {
-                    HashMap hashMap = lx7Var.c;
-                    hashMap.remove(Integer.valueOf(i2));
-                    if (hashMap.isEmpty()) {
-                        ro6Var2.l(j);
-                        mx7Var.E.remove(lx7Var);
-                        wl7 messagesStorage = mx7Var.getMessagesStorage();
-                        messagesStorage.a.b(new xk7(messagesStorage, j, b2));
-                        z = true;
-                        i = 0;
-                        while (i < arrayList.size()) {
-                            xa7 xa7Var = (xa7) arrayList.get(i);
-                            if (xa7Var != null && xa7Var.N && xa7Var.f1() == i2) {
-                                arrayList.remove(i);
-                                i--;
-                                SparseArray sparseArray = (SparseArray) ro6Var.f(xa7.B0(xa7Var.k));
-                                if (sparseArray != null) {
-                                    sparseArray.remove(xa7Var.f1());
-                                    if (sparseArray.size() <= 0) {
-                                        ro6Var.l(xa7.B0(xa7Var.k));
-                                    }
-                                }
-                                z = true;
-                            }
-                            i++;
-                        }
-                        if (!z) {
-                            mx7Var.Z(false);
-                            break;
-                        }
-                    } else {
-                        wl7 messagesStorage2 = mx7Var.getMessagesStorage();
-                        messagesStorage2.a.b(new cl7(messagesStorage2, lx7Var, b3));
+                ArrayList arrayList = px7Var.a;
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ab7 ab7Var = (ab7) arrayList.get(i);
+                    long B0 = ab7.B0(ab7Var.k);
+                    TLRPC.Message message = ab7Var.k;
+                    if ((!message.mentioned || !(message.action instanceof TLRPC.TL_messageActionPinMessage)) && !si3.B(B0) && (ab7Var.k.peer_id.channel_id == 0 || ab7Var.B4())) {
+                        arrayList2.add(0, ab7Var);
                     }
                 }
-                z = false;
-                i = 0;
-                while (i < arrayList.size()) {
+                if (!arrayList2.isEmpty() && !bm.q2(false) && !goa.B) {
+                    bm.f3(new fx7(px7Var, arrayList2, z2 ? 1 : 0));
+                    break;
                 }
-                if (!z) {
+                break;
+            case 1:
+                int i2 = Calendar.getInstance().get(11);
+                if (i2 < 11 || i2 > 22) {
+                    px7Var.R();
+                    break;
+                } else {
+                    px7.m0.b(px7Var.e0, null);
+                    px7Var.Z(true);
+                    break;
+                }
+                break;
+            case 2:
+                px7Var.z();
+                break;
+            case 3:
+                try {
+                    if (Math.abs(SystemClock.elapsedRealtime() - px7Var.X) > 100) {
+                        px7Var.X = SystemClock.elapsedRealtime();
+                        if (px7Var.Y == null) {
+                            SoundPool soundPool = new SoundPool(3, 1, 0);
+                            px7Var.Y = soundPool;
+                            final boolean z3 = z ? 1 : 0;
+                            soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: lx7
+                                @Override // android.media.SoundPool.OnLoadCompleteListener
+                                public final void onLoadComplete(SoundPool soundPool2, int i3, int i4) {
+                                    switch (z3) {
+                                        case 0:
+                                            if (i4 == 0) {
+                                                try {
+                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    break;
+                                                } catch (Exception e) {
+                                                    bg4.g(e, true);
+                                                    return;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            if (i4 == 0) {
+                                                try {
+                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    break;
+                                                } catch (Exception e2) {
+                                                    bg4.g(e2, true);
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                        }
+                        int i3 = px7Var.a0;
+                        if (i3 == 0 && !px7Var.c0) {
+                            px7Var.c0 = true;
+                            i3 = px7Var.Y.load(a.b, R.raw.sound_out, 1);
+                            px7Var.a0 = i3;
+                        }
+                        int i4 = i3;
+                        if (i4 != 0) {
+                            try {
+                                px7Var.Y.play(i4, 1.0f, 1.0f, 1, 0, 1.0f);
+                                break;
+                            } catch (Exception e) {
+                                bg4.g(e, true);
+                                return;
+                            }
+                        }
+                    }
+                } catch (Exception e2) {
+                    bg4.g(e2, true);
+                    return;
+                }
+                break;
+            case 4:
+                px7Var.Z(false);
+                break;
+            case 5:
+                px7Var.getClass();
+                if (Math.abs(SystemClock.elapsedRealtime()) > 500) {
+                    try {
+                        if (px7Var.Y == null) {
+                            SoundPool soundPool2 = new SoundPool(3, 1, 0);
+                            px7Var.Y = soundPool2;
+                            soundPool2.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: lx7
+                                @Override // android.media.SoundPool.OnLoadCompleteListener
+                                public final void onLoadComplete(SoundPool soundPool22, int i32, int i42) {
+                                    switch (b2) {
+                                        case 0:
+                                            if (i42 == 0) {
+                                                try {
+                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    break;
+                                                } catch (Exception e3) {
+                                                    bg4.g(e3, true);
+                                                    return;
+                                                }
+                                            }
+                                            break;
+                                        default:
+                                            if (i42 == 0) {
+                                                try {
+                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
+                                                    break;
+                                                } catch (Exception e22) {
+                                                    bg4.g(e22, true);
+                                                }
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                        }
+                        int i5 = px7Var.Z;
+                        if (i5 == 0 && !px7Var.b0) {
+                            px7Var.b0 = true;
+                            i5 = px7Var.Y.load(a.b, R.raw.sound_in, 1);
+                            px7Var.Z = i5;
+                        }
+                        int i6 = i5;
+                        if (i6 != 0) {
+                            try {
+                                px7Var.Y.play(i6, 1.0f, 1.0f, 1, 0, 1.0f);
+                                break;
+                            } catch (Exception e3) {
+                                bg4.g(e3, true);
+                                return;
+                            }
+                        }
+                    } catch (Exception e4) {
+                        bg4.g(e4, true);
+                        return;
+                    }
+                }
+                break;
+            case 6:
+                to6 to6Var = px7Var.c;
+                ArrayList arrayList3 = px7Var.a;
+                int i7 = 0;
+                boolean z4 = false;
+                while (i7 < arrayList3.size()) {
+                    ab7 ab7Var2 = (ab7) arrayList3.get(i7);
+                    if (ab7Var2 != null && ab7Var2.J) {
+                        arrayList3.remove(i7);
+                        i7--;
+                        SparseArray sparseArray = (SparseArray) to6Var.f(ab7.B0(ab7Var2.k));
+                        if (sparseArray != null) {
+                            sparseArray.remove(ab7Var2.f1());
+                            if (sparseArray.size() <= 0) {
+                                to6Var.l(ab7.B0(ab7Var2.k));
+                            }
+                        }
+                        z4 = true;
+                    }
+                    i7++;
+                    z4 = z4;
+                }
+                zl7 messagesStorage = px7Var.getMessagesStorage();
+                messagesStorage.a.b(new xj7(messagesStorage, (byte) 18));
+                if (z4) {
+                    px7Var.Z(false);
+                    break;
+                }
+                break;
+            case 7:
+                px7Var.A();
+                break;
+            case 8:
+                ArrayList arrayList4 = px7Var.E;
+                boolean isEmpty = arrayList4.isEmpty();
+                arrayList4.clear();
+                px7Var.F.b();
+                zl7 messagesStorage2 = px7Var.getMessagesStorage();
+                messagesStorage2.a.b(new xj7(messagesStorage2, (byte) 17));
+                if (!isEmpty) {
+                    px7Var.Z(false);
+                    break;
+                }
+                break;
+            case 9:
+                to6 to6Var2 = px7Var.h;
+                px7.m0.b(px7Var.e0, null);
+                px7Var.n.b();
+                for (int i8 = 0; i8 < to6Var2.m(); i8++) {
+                    px7.m0.b(((Integer) to6Var2.n(i8)).intValue(), null);
+                }
+                to6Var2.b();
+                break;
+            case 10:
+                px7Var.S(px7Var.t());
+                break;
+            case 11:
+                ArrayList arrayList5 = px7Var.E;
+                long currentTimeMillis = System.currentTimeMillis();
+                int i9 = 0;
+                boolean z5 = false;
+                while (i9 < arrayList5.size()) {
+                    ox7 ox7Var = (ox7) arrayList5.get(i9);
+                    Iterator it = ox7Var.c.entrySet().iterator();
+                    while (it.hasNext()) {
+                        if (currentTimeMillis >= ((Long) ((Pair) ((Map.Entry) it.next()).getValue()).second).longValue()) {
+                            it.remove();
+                            z5 = true;
+                        }
+                    }
+                    if (z5) {
+                        if (ox7Var.c.isEmpty()) {
+                            zl7 messagesStorage3 = px7Var.getMessagesStorage();
+                            messagesStorage3.a.b(new bl7(messagesStorage3, ox7Var.a, b2));
+                            arrayList5.remove(i9);
+                            i9--;
+                        } else {
+                            zl7 messagesStorage4 = px7Var.getMessagesStorage();
+                            messagesStorage4.a.b(new fl7(messagesStorage4, ox7Var, (byte) 2));
+                        }
+                    }
+                    i9++;
+                    z5 = z5;
+                }
+                if (z5) {
+                    px7Var.Z(false);
+                }
+                px7Var.d0();
+                break;
+            case 12:
+                PowerManager.WakeLock wakeLock = px7Var.W;
+                ArrayList arrayList6 = px7Var.b;
+                if (o21.a) {
+                    bg4.b("delay reached");
+                }
+                if (!arrayList6.isEmpty()) {
+                    px7Var.Z(true);
+                    arrayList6.clear();
+                }
+                try {
+                    if (wakeLock.isHeld()) {
+                        wakeLock.release();
+                        break;
+                    }
+                } catch (Exception e5) {
+                    bg4.g(e5, true);
+                    return;
                 }
                 break;
             default:
-                ro6 ro6Var3 = mx7Var.c;
-                ArrayList arrayList2 = mx7Var.a;
-                ro6 ro6Var4 = mx7Var.F;
-                lx7 lx7Var2 = (lx7) ro6Var4.f(j);
-                if (lx7Var2 != null) {
-                    ro6Var4.l(j);
-                    mx7Var.E.remove(lx7Var2);
-                    wl7 messagesStorage3 = mx7Var.getMessagesStorage();
-                    messagesStorage3.a.b(new xk7(messagesStorage3, j, b2));
-                    z2 = true;
-                } else {
-                    z2 = false;
-                }
-                int i3 = 0;
-                while (i3 < arrayList2.size()) {
-                    xa7 xa7Var2 = (xa7) arrayList2.get(i3);
-                    if (xa7Var2 != null && xa7Var2.N && xa7Var2.f1() <= i2) {
-                        arrayList2.remove(i3);
-                        i3--;
-                        SparseArray sparseArray2 = (SparseArray) ro6Var3.f(xa7.B0(xa7Var2.k));
-                        if (sparseArray2 != null) {
-                            sparseArray2.remove(xa7Var2.f1());
-                            if (sparseArray2.size() <= 0) {
-                                ro6Var3.l(xa7.B0(xa7Var2.k));
-                            }
-                        }
-                        z2 = true;
-                    }
-                    i3++;
-                }
-                if (z2) {
-                    mx7Var.Z(false);
-                    mx7Var.d0();
-                    break;
-                }
+                px7Var.getNotificationCenter().a(px7Var, rv7.a2);
                 break;
         }
     }

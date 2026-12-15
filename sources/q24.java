@@ -1,36 +1,32 @@
 // default package
 
-import android.graphics.Rect;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class q24 extends lg9 {
-    public final /* synthetic */ m54 a;
+public final class q24 extends FrameLayout {
+    public final /* synthetic */ o54 a;
 
-    public q24(m54 m54Var) {
-        this.a = m54Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q24(o54 o54Var, Context context) {
+        super(context);
+        this.a = o54Var;
     }
 
-    @Override // lg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
-        int T = RecyclerView.T(view);
-        m54 m54Var = this.a;
-        fg9 adapter = m54Var.i0.getAdapter();
-        r44 r44Var = m54Var.o0;
-        if (adapter == r44Var && T == r44Var.J) {
-            rect.set(0, 0, 0, 0);
-            return;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        o54 o54Var = this.a;
+        t24 t24Var = o54Var.p0;
+        if (view != o54Var.i0) {
+            return super.drawChild(canvas, view, j);
         }
-        if (T == 0) {
-            r44Var.getClass();
-        }
-        rect.left = 0;
-        rect.bottom = 0;
-        rect.top = bm.M(2.0f);
-        s44 s44Var = m54Var.j0;
-        r44Var.getClass();
-        rect.right = s44Var.C1(T) ? 0 : bm.M(2.0f);
+        canvas.save();
+        canvas.clipRect(0.0f, t24Var.getY() + t24Var.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
     }
 }

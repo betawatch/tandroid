@@ -1,108 +1,138 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.a;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class st8 {
-    public static st8 j;
-    public final rt8 a;
-    public final Paint b;
-    public Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public qt8 f;
-    public qt8 g;
-    public final qt8 h;
-    public int i;
+public class st8 extends FrameLayout {
+    public final vva a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public nu8 f;
+    public om h;
+    public Drawable n;
 
-    public st8() {
-        rt8 rt8Var = new rt8(vxb.uk, vxb.vk, vxb.wk, vxb.xk, null);
-        this.a = rt8Var;
-        rt8 rt8Var2 = new rt8(vxb.Ok, vxb.Pk, -1, -1, null);
-        this.b = rt8Var.f;
-        this.e = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        this.f = c(a.b.getDrawable(R.drawable.msg_settings_premium), rt8Var);
-        this.h = c(a.b.getDrawable(R.drawable.msg_settings_premium), rt8Var2);
-        this.g = c(a.b.getDrawable(R.drawable.msg_premium_normal), rt8Var);
-        this.d = a.b.getDrawable(R.drawable.msg_premium_liststar).mutate();
-        rt8Var.a();
-        b();
+    public st8(Context context, yxb yxbVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        vva vvaVar = new vva(context);
+        this.a = vvaVar;
+        vvaVar.setTypeface(bm.o());
+        vvaVar.setTextSize(15);
+        ezb.W(vvaVar, cyb.A6, yxbVar);
+        linearLayout.addView(vvaVar, h3f.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        ezb.X(textView, cyb.s6, yxbVar);
+        textView.setLineSpacing(bm.M(2.0f), 1.0f);
+        linearLayout.addView(textView, h3f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, h3f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, h3f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        ezb.s(imageView2, cyb.G6, yxbVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, h3f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
     }
 
-    public static qt8 c(Drawable drawable, rt8 rt8Var) {
-        if (drawable == null) {
-            return null;
+    public final void a(nu8 nu8Var, boolean z) {
+        boolean p = dlc.h(dlc.t0).p();
+        ImageView imageView = this.d;
+        if (p && nu8Var.a == 12 && nu8Var.b == R.drawable.filled_premium_status2) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new om(bm.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
+            }
+            Long i = rlc.i(dlc.h(dlc.t0).f());
+            b(i == null ? 0L : i.longValue(), false);
+        } else {
+            imageView.setVisibility(0);
+            om omVar = this.h;
+            if (omVar != null) {
+                omVar.b();
+                this.h = null;
+            }
         }
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int minimumHeight = drawable.getMinimumHeight();
-        Bitmap createBitmap = Bitmap.createBitmap(intrinsicWidth, minimumHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        drawable.setBounds(0, 0, intrinsicWidth, minimumHeight);
-        drawable.draw(canvas);
-        rt8Var.f.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        rt8Var.d(0, -intrinsicWidth, 0, intrinsicWidth, 0.0f, minimumHeight);
-        canvas.drawRect(0.0f, 0.0f, intrinsicWidth, minimumHeight, rt8Var.f);
-        rt8Var.f.setXfermode(null);
-        int[] iArr = rt8Var.l;
-        qt8 qt8Var = new qt8(a.b.getResources(), createBitmap);
-        qt8Var.b = drawable;
-        int[] iArr2 = new int[iArr.length];
-        qt8Var.a = iArr2;
-        System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
-        return qt8Var;
+        this.f = nu8Var;
+        this.a.l(nu8Var.c, false);
+        this.b.setText(nu8Var.d);
+        this.c.setImageResource(nu8Var.b);
+        this.e = z;
     }
 
-    public static st8 d() {
-        st8 st8Var = j;
-        if (st8Var != null) {
-            return st8Var;
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new om(bm.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
         }
-        st8 st8Var2 = new st8();
-        j = st8Var2;
-        return st8Var2;
-    }
-
-    public final qt8 a(qt8 qt8Var) {
-        rt8 rt8Var = this.a;
-        int[] iArr = rt8Var.l;
-        int i = iArr[0];
-        int[] iArr2 = qt8Var.a;
-        return (i == iArr2[0] && iArr[1] == iArr2[1] && iArr[2] == iArr2[2] && iArr[3] == iArr2[3]) ? qt8Var : c(qt8Var.b, rt8Var);
-    }
-
-    public final void b() {
-        int i = vxb.t9;
-        if (vxb.v0(null, i, false) != this.i) {
-            this.i = vxb.v0(null, i, false);
-            this.e.setColorFilter(new PorterDuffColorFilter(this.i, PorterDuff.Mode.MULTIPLY));
+        if (j != 0) {
+            this.h.j(j, z);
+            return;
         }
-        this.f = a(this.f);
-        this.g = a(this.g);
+        if (this.n == null) {
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_prolfilestar).mutate();
+            this.n = mutate;
+            ezb.x(this, mutate, cyb.p6, null, PorterDuff.Mode.SRC_IN);
+        }
+        this.h.g(this.n, z);
     }
 
-    public final Paint e() {
-        if (!ij7.s1(wkc.t0).N3()) {
-            return this.b;
-        }
-        Paint paint = this.c;
-        if (paint == null) {
-            paint = new Paint(1);
-            this.c = paint;
-        }
-        paint.setColor(vxb.v0(null, vxb.xi, false));
-        return this.c;
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - bm.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + this.h.s) / 2);
     }
 
-    public final void f(float f, float f2, int i, int i2) {
-        this.a.d(0, f, 0, i, f2, i2);
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(cyb.v0(null, cyb.p6, false)));
+            this.h.draw(canvas);
+        }
+        if (this.e) {
+            canvas.drawRect(bm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), cyb.h0);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        om omVar = this.h;
+        if (omVar != null) {
+            omVar.a();
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        om omVar = this.h;
+        if (omVar != null) {
+            omVar.b();
+        }
+        super.onDetachedFromWindow();
     }
 }

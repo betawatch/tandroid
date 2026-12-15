@@ -1,47 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fxa implements fm7 {
-    public final float a;
-    public final short b;
+public final class fxa implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final /* synthetic */ dxa d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fxa(float f, int i) {
-        this.a = f;
-        this.b = i;
+    public fxa(dxa dxaVar) {
+        this.d = dxaVar;
     }
 
-    @Override // fm7
-    public final fs4 a() {
-        return null;
-    }
-
-    @Override // fm7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it != null) {
+            return it;
         }
-        if (obj == null || fxa.class != obj.getClass()) {
-            return false;
+        Iterator it2 = this.d.b.entrySet().iterator();
+        this.c = it2;
+        return it2;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        dxa dxaVar = this.d;
+        return i < dxaVar.a.size() || (!dxaVar.b.isEmpty() && a().hasNext());
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        dxa dxaVar = this.d;
+        return i < dxaVar.a.size() ? (Map.Entry) dxaVar.a.get(this.a) : (Map.Entry) a().next();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.b) {
+            prb.b("remove() was called before next()");
+            return;
         }
-        fxa fxaVar = (fxa) obj;
-        return this.a == fxaVar.a && this.b == fxaVar.b;
-    }
-
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // fm7
-    public final void b(nz6 nz6Var) {
+        this.b = false;
+        int i = dxa.f;
+        dxa dxaVar = this.d;
+        dxaVar.c();
+        if (this.a >= dxaVar.a.size()) {
+            a().remove();
+            return;
+        }
+        int i2 = this.a;
+        this.a = i2 - 1;
+        dxaVar.i(i2);
     }
 }

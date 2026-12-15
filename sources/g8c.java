@@ -1,31 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class g8c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s8c b;
-    public final /* synthetic */ long c;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ g8c(s8c s8cVar, long j, byte b) {
-        this.a = b;
-        this.b = s8cVar;
-        this.c = j;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class g8c extends FrameLayout implements vxb {
+    public boolean a;
+    public mf0 b;
+    public TextView c;
+    public TextView d;
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.W8));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        s8c s8cVar = this.b;
-        switch (b) {
-            case 0:
-                s8cVar.c.put(j, 0);
-                s8cVar.getNotificationCenter().k(ov7.v5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                s8cVar.n(0, j, false);
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, cyb.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
+    }
+
+    @Override // vxb
+    public final void updateColors() {
+        mf0 mf0Var = this.b;
+        if (mf0Var != null) {
+            try {
+                if (mf0Var.getImageReceiver() == null || !(mf0Var.getImageReceiver().t() instanceof ns4)) {
+                    return;
+                }
+                ((ns4) mf0Var.getImageReceiver().t()).a(cyb.v0(null, cyb.W8, false));
+                mf0Var.invalidate();
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
         }
     }
 }

@@ -1,195 +1,213 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Debug;
-import android.util.Log;
+import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.utils.twidget.WidgetEngineService;
-import org.telegram.utils.twidget.z;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dxa implements Runnable {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class dxa extends AbstractMap {
+    public static final /* synthetic */ int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile lt d;
+    public Map e;
 
-    public /* synthetic */ dxa(byte b) {
-        this.a = b;
+    public static dxa g() {
+        dxa dxaVar = new dxa();
+        dxaVar.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        dxaVar.b = map;
+        dxaVar.e = map;
+        return dxaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        e d0;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                return;
-            case 1:
-                e S = LaunchActivity.S();
-                if ((S instanceof isc) && (d0 = ((isc) S).d0()) != null) {
-                    S = d0;
-                }
-                e41 Q = (S != null ? m41.b0(S) : m41.Y()).Q(R.raw.ic_delete, 36, fi6.M0(2131750165, null));
-                Q.u = true;
-                Q.j();
-                return;
-            case 2:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    z0d z0dVar = new z0d();
-                    s3d s3dVar = z0dVar.o0;
-                    if (s3dVar != null) {
-                        s3dVar.b(false);
-                    }
-                    if (z0dVar.l0) {
-                        z0dVar.N0 = false;
-                        z0dVar.k0 = 1;
-                        rs1 rs1Var = z0dVar.x0;
-                        if (rs1Var != null) {
-                            rs1Var.setPosition(1);
-                        }
-                    } else {
-                        z0dVar.N0 = true;
-                    }
-                    S2.presentFragment(z0dVar);
-                    return;
-                }
-                return;
-            case 3:
-                gy0.E.a();
-                return;
-            case 4:
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    S3.presentFragment(new g9b());
-                    return;
-                }
-                return;
-            case 5:
-                ov7.f(wkc.t0).m(ov7.v3, new Object[0]);
-                return;
-            case 6:
-                ij7.e1().edit().putInt("storydualhint", ij7.e1().getInt("storydualhint", 0) + 1).apply();
-                return;
-            case 7:
-                aqb.y = null;
-                return;
-            case 8:
-                SharedPreferences.Editor edit = ij7.e1().edit();
-                exb.f = Boolean.TRUE;
-                edit.putBoolean("nothanos", true).apply();
-                return;
-            case 9:
-                SharedPreferences.Editor edit2 = ij7.e1().edit();
-                exb.f = Boolean.TRUE;
-                edit2.putBoolean("nothanos", true).apply();
-                return;
-            case 10:
-                vxb.N = false;
-                vxb.B(false);
-                return;
-            case 11:
-                tcc.W = null;
-                HashMap hashMap = tcc.V;
-                ArrayList arrayList = new ArrayList(hashMap.values());
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    tcc.B((xa7) obj);
-                }
-                hashMap.clear();
-                return;
-            case 12:
-                if (VoIPService.getSharedState() != null) {
-                    VoIPService.getSharedState().acceptIncomingCall();
-                    return;
-                }
-                return;
-            case 13:
-                fvc.b();
-                return;
-            case 14:
-                gvc.b();
-                return;
-            case 15:
-                VoIPPreNotificationService.lambda$dismiss$5();
-                return;
-            case 16:
-                VoIPService.lambda$startConferenceGroupCall$38();
-                return;
-            case 17:
-                VoIPService.lambda$startOutgoingCall$6();
-                return;
-            case 18:
-                VoIPService.lambda$startGroupCall$27();
-                return;
-            case 19:
-                VoIPService.lambda$onDestroy$94();
-                return;
-            case 20:
-                VoIPService.lambda$configureDeviceForCall$107();
-                return;
-            case 21:
-                VoIPService.lambda$acceptIncomingCall$97();
-                return;
-            case 22:
-                PhotoViewer.r0().A(false, false);
-                return;
-            case 23:
-                return;
-            case 24:
-                break;
-            case 25:
-                ebd.i();
-                return;
-            default:
-                if (z.a()) {
-                    ebd.f.clear();
-                    Iterator it = ebd.a.values().iterator();
-                    while (it.hasNext()) {
-                        kbd kbdVar = ((bbd) it.next()).v;
-                        if (kbdVar != null && kbdVar.e != null) {
-                            kbdVar.n();
-                        }
-                    }
-                    return;
-                }
-                return;
-        }
-        while (true) {
-            try {
-                synchronized (atd.a) {
-                    while (atd.b == 0) {
-                        atd.a.wait();
-                    }
-                }
-                long nativeHeapAllocatedSize = Debug.getNativeHeapAllocatedSize();
-                if (nativeHeapAllocatedSize > 419430400) {
-                    Log.e("WidgetEngine", "native heap " + (nativeHeapAllocatedSize >> 20) + " MB, over 400 MB: the engine stops");
-                    WidgetEngineService.exitNow(1);
-                }
-                Thread.sleep(500L);
-            } catch (InterruptedException unused) {
-                return;
+    public final int b(Comparable comparable) {
+        int i;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((exa) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            }
+            if (compareTo == 0) {
+                return i2;
             }
         }
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((exa) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else {
+                if (compareTo2 <= 0) {
+                    return i4;
+                }
+                i3 = i4 + 1;
+            }
+        }
+        i = i3 + 1;
+        return -i;
     }
 
-    public /* synthetic */ dxa(Object obj, byte b) {
-        this.a = b;
+    public final void c() {
+        if (this.c) {
+            xad.b();
+        }
     }
 
-    private final void a() {
+    @Override // java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (this.b.isEmpty()) {
+            return;
+        }
+        this.b.clear();
     }
 
-    private final void b() {
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        return b(comparable) >= 0 || this.b.containsKey(comparable);
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        return this.b.isEmpty() ? Collections.EMPTY_SET : this.b.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new lt(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof dxa)) {
+            return super.equals(obj);
+        }
+        dxa dxaVar = (dxa) obj;
+        int size = size();
+        if (size == dxaVar.size()) {
+            int size2 = this.a.size();
+            if (size2 != dxaVar.a.size()) {
+                return ((AbstractSet) entrySet()).equals(dxaVar.entrySet());
+            }
+            for (int i = 0; i < size2; i++) {
+                if (d(i).equals(dxaVar.d(i))) {
+                }
+            }
+            if (size2 != size) {
+                return this.b.equals(dxaVar.b);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        return b >= 0 ? ((exa) this.a.get(b)).b : this.b.get(comparable);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    /* renamed from: h, reason: merged with bridge method [inline-methods] */
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((exa) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            exa exaVar = (exa) this.a.remove(15);
+            f().put(exaVar.a, exaVar.b);
+        }
+        this.a.add(i, new exa(this, comparable, obj));
+        return null;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((exa) this.a.get(i2)).hashCode();
+        }
+        return this.b.size() > 0 ? this.b.hashCode() + i : i;
+    }
+
+    public final Object i(int i) {
+        c();
+        Object obj = ((exa) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new exa(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

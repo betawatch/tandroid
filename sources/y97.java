@@ -1,51 +1,22 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.graphics.Path;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y97 extends View {
-    public final ArrayList a;
-    public final int b;
-    public final ViewGroup c;
-    public final d86 d;
+public final class y97 {
+    Path a = new Path();
+    public final Rect b = new Rect();
+    public boolean c;
+    public boolean d;
 
-    public y97(ViewGroup viewGroup, int i) {
-        super(viewGroup.getContext());
-        this.a = new ArrayList();
-        this.d = new d86(this, (byte) 29);
-        this.c = viewGroup;
-        this.b = i;
-    }
-
-    public final void a() {
-        ArrayList arrayList = this.a;
-        boolean isEmpty = arrayList.isEmpty();
-        d86 d86Var = this.d;
-        int i = this.b;
-        if (isEmpty && getVisibility() != 8) {
-            ov7.f(i).e.remove(d86Var);
-            ov7.f(i).d(d86Var);
-        } else {
-            if (arrayList.isEmpty() || getVisibility() == 0) {
-                return;
-            }
-            ov7.f(i).e.remove(d86Var);
-            setVisibility(0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (arrayList.isEmpty()) {
-            return;
-        }
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((x97) arrayList.get(i)).a(canvas);
-        }
+    public final boolean a(Rect rect, boolean z, boolean z2) {
+        Rect rect2 = this.b;
+        boolean z3 = (!rect2.isEmpty() && rect2.top == rect.top && rect2.bottom == rect.bottom && rect2.right == rect.right && rect2.left == rect.left && this.c == z2 && this.d == z && z2 && z) ? false : true;
+        this.c = z2;
+        this.d = z;
+        rect2.set(rect);
+        return z3;
     }
 }

@@ -1,115 +1,187 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.GradientDrawable;
-import android.text.Editable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class e4d extends EditTextBoldCursor {
-    public final gn N1;
-    public final gn O1;
-    public float P1;
-    public float Q1;
-    public final /* synthetic */ i4d R1;
+public final class e4d extends e {
+    public final ArrayList a;
+    public ScrollView b;
+    public ImageView c;
+    public LinearLayout d;
+    public o61 e;
+    public Runnable f;
+    public boolean h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e4d(i4d i4dVar, Context context) {
-        super(context);
-        this.R1 = i4dVar;
-        this.N1 = new gn(180L, this, f73.h);
-        this.O1 = new gn(320L, this, i4d.T);
-        this.P1 = 1.0f;
+    public e4d() {
+        super(null);
+        this.a = new ArrayList();
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void n(Canvas canvas, GradientDrawable gradientDrawable) {
-        gradientDrawable.setCornerRadius(bm.O(1.5f));
-        int lineBaseline = getLayout().getLineBaseline(0);
-        Rect bounds = gradientDrawable.getBounds();
-        float f = lineBaseline;
-        int round = Math.round(((bounds.top - lineBaseline) * this.P1) + f);
-        int round2 = Math.round(((bounds.bottom - lineBaseline) * this.P1) + f);
-        int i = bounds.left;
-        int width = bounds.width();
-        if (this.Q1 > 0.0f) {
-            float f2 = i;
-            i = Math.round((((((((getWidth() + getScrollX()) - getCompoundPaddingLeft()) - getCompoundPaddingRight()) - getPaint().measureText("0")) - width) - f2) * this.Q1) + f2);
+    public final void a0() {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() == 12 || arrayList.size() == 24) {
+            p5d p5dVar = new p5d(arrayList, new z2d(this, (byte) 2));
+            p5dVar.setCurrentAccount(this.currentAccount);
+            presentFragment(p5dVar);
         }
-        gradientDrawable.setBounds(i, round, width + i, round2);
-        gradientDrawable.draw(canvas);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0082  */
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, zw3, android.widget.TextView, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        float lineLeft;
-        int size;
-        Editable text = getText();
-        int max = Math.max(TextUtils.indexOf((CharSequence) text, '.'), TextUtils.indexOf((CharSequence) text, ','));
-        int i = 0;
-        this.P1 = this.N1.e(false, (max < 0 || getSelectionStart() <= max) ? 1.0f : 0.6363636f);
-        this.Q1 = this.O1.d(length() == 0);
-        super.onDraw(canvas);
-        i4d i4dVar = this.R1;
-        if (i4dVar.J >= 1.0f) {
-            return;
-        }
-        TextPaint paint = getPaint();
-        float textSize = paint.getTextSize();
-        float compoundPaddingLeft = getCompoundPaddingLeft();
-        if (length() != 0) {
-            if (getLayout() != null) {
-                lineLeft = getLayout().getLineLeft(0);
+    public final void b0() {
+        LinearLayout linearLayout = this.d;
+        if (linearLayout != null) {
+            linearLayout.removeAllViews();
+            Context context = this.d.getContext();
+            ArrayList arrayList = this.a;
+            boolean z = true;
+            int size = (arrayList.size() + 1) / 2;
+            this.d.addView(x3d.k0(0, size, this.resourceProvider, context, arrayList), h3f.p(0, -2, 1.0f, 48));
+            this.d.addView(new View(context), h3f.o(10, 0));
+            this.d.addView(x3d.k0(size, arrayList.size(), this.resourceProvider, context, arrayList), h3f.p(0, -2, 1.0f, 48));
+            o61 o61Var = this.e;
+            if (o61Var != null) {
+                if (arrayList.size() != 12 && arrayList.size() != 24) {
+                    z = false;
+                }
+                o61Var.setEnabled(z);
             }
-            float f = compoundPaddingLeft;
-            int baseline = getBaseline();
-            ArrayList arrayList = i4dVar.M;
-            size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                g4d g4dVar = (g4d) obj;
-                paint.setTextSize(g4dVar.b ? (28.0f * textSize) / 44.0f : textSize);
-                g4dVar.c.b(canvas, paint, g4dVar.a, f, baseline);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        final byte b = 0;
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setOccupyStatusBar(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        ezb.h(cyb.X5, this.resourceProvider, frameLayout);
+        this.fragmentView = frameLayout;
+        ScrollView scrollView = new ScrollView(context);
+        this.b = scrollView;
+        final byte b2 = 1;
+        scrollView.setFillViewport(true);
+        this.b.setVerticalScrollBarEnabled(false);
+        this.b.setClipToPadding(false);
+        this.b.setPadding(0, bm.M(96.0f), 0, 0);
+        frameLayout.addView(this.b, h3f.c(-1.0f, -1));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(bm.M(36.0f), 0, bm.M(36.0f), bm.M(24.0f));
+        linearLayout.setClipToPadding(false);
+        this.b.addView(linearLayout, new FrameLayout.LayoutParams(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        ImageView imageView2 = this.c;
+        int i = cyb.A6;
+        ezb.s(imageView2, i, this.resourceProvider, PorterDuff.Mode.SRC_IN);
+        this.c.setImageResource(R.drawable.ic_ab_close);
+        ImageView imageView3 = this.c;
+        int i2 = cyb.c6;
+        ezb.R(imageView3, cyb.c0(cyb.u0(i2, this.resourceProvider), 3, -1), null, ezb.M(i2), this.resourceProvider);
+        this.c.setOnClickListener(new View.OnClickListener(this) { // from class: d4d
+            public final /* synthetic */ e4d b;
+
+            {
+                this.b = this;
             }
-            paint.setTextSize(textSize);
-        }
-        lineLeft = getScrollX() + i4dVar.O;
-        compoundPaddingLeft += lineLeft;
-        float f2 = compoundPaddingLeft;
-        int baseline2 = getBaseline();
-        ArrayList arrayList2 = i4dVar.M;
-        size = arrayList2.size();
-        while (i < size) {
-        }
-        paint.setTextSize(textSize);
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                e4d e4dVar = this.b;
+                switch (b3) {
+                    case 0:
+                        e4dVar.finishFragment();
+                        break;
+                    default:
+                        e4dVar.a0();
+                        break;
+                }
+            }
+        });
+        frameLayout.addView(this.c, h3f.d(48, 48.0f, 51, 4.0f, 12.0f, 0.0f, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        mf0Var.setAspectFit(true);
+        mf0Var.getImageReceiver().d = bm.u0();
+        py6.d0(bm.u0()).f2(mf0Var, "RestrictedEmoji", "📝", "100_100");
+        mf0Var.getImageReceiver().N(1);
+        linearLayout.addView(mf0Var, h3f.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, 20.0f);
+        textView.setTypeface(bm.o());
+        textView.setGravity(1);
+        ezb.X(textView, i, this.resourceProvider);
+        textView.setText(hi6.M0(this.h ? 2131742699 : 2131742622, null));
+        TextView m = ct8.m(linearLayout, textView, h3f.t(-1, -2, 1, 32, 0, 32, 10), context);
+        m.setTextSize(1, 14.0f);
+        m.setGravity(1);
+        ezb.X(m, cyb.t6, this.resourceProvider);
+        m.setText(hi6.M0(this.h ? 2131742698 : 2131742621, null));
+        linearLayout.addView(m, h3f.t(-1, -2, 1, 32, 0, 32, 8));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.d = linearLayout2;
+        linearLayout2.setOrientation(0);
+        this.d.setGravity(1);
+        linearLayout.addView(this.d, h3f.t(-1, -2, 1, 4, 24, 4, 0));
+        linearLayout.addView(new View(context), h3f.l(1.0f, -1, 0));
+        o61 o61Var = new o61(this.resourceProvider, context, true);
+        this.e = o61Var;
+        o61Var.f();
+        this.e.setText(hi6.M0(2131742707, null));
+        this.e.setOnClickListener(new View.OnClickListener(this) { // from class: d4d
+            public final /* synthetic */ e4d b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                e4d e4dVar = this.b;
+                switch (b3) {
+                    case 0:
+                        e4dVar.finishFragment();
+                        break;
+                    default:
+                        e4dVar.a0();
+                        break;
+                }
+            }
+        });
+        linearLayout.addView(this.e, h3f.t(-1, 48, 1, 0, 24, 0, 0));
+        b0();
+        return this.fragmentView;
     }
 
-    @Override // zw3, android.widget.TextView
-    public final void onSelectionChanged(int i, int i2) {
-        super.onSelectionChanged(i, i2);
-        if (i != i2) {
-            this.R1.b();
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getActionMasked() == 0) {
-            this.R1.b();
-            this.O1.a(length() == 0);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        ScrollView scrollView = this.b;
+        if (scrollView != null) {
+            scrollView.setPadding(i, bm.M(96.0f) + i2, i3, i4);
         }
-        return super.onTouchEvent(motionEvent);
+        ImageView imageView = this.c;
+        if (imageView != null) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) imageView.getLayoutParams();
+            layoutParams.leftMargin = bm.M(4.0f) + i;
+            layoutParams.topMargin = bm.M(12.0f) + i2;
+            this.c.setLayoutParams(layoutParams);
+        }
     }
 }

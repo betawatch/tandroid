@@ -1,130 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class xha {
-    public static final zk6 b = new zk6("Session", null);
-    public final qpd a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class xha {
+    public final Paint[] a = new Paint[ct8.G(3).length];
+    public yxb b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
 
-    public xha(Context context, String str, String str2) {
-        qpd qpdVar;
-        try {
-            qpdVar = dmd.b(context).b0(str, str2, new bld(this));
-        } catch (RemoteException | ln7 e) {
-            dmd.a.a(e, "Unable to call %s on %s.", "newSessionImpl", ymd.class.getSimpleName());
-            qpdVar = null;
-        }
-        this.a = qpdVar;
-    }
-
-    public final String a() {
-        z6f.e("Must be called from the main thread.");
-        qpd qpdVar = this.a;
-        if (qpdVar != null) {
-            try {
-                dpd dpdVar = (dpd) qpdVar;
-                Parcel T = dpdVar.T(dpdVar.R(), 3);
-                String readString = T.readString();
-                T.recycle();
-                return readString;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionId", qpd.class.getSimpleName());
+    public xha(yxb yxbVar) {
+        int i = 0;
+        while (true) {
+            Paint[] paintArr = this.a;
+            if (i >= paintArr.length) {
+                this.b = yxbVar;
+                return;
+            } else {
+                paintArr[i] = new Paint(5);
+                i++;
             }
         }
-        return null;
     }
 
-    public final boolean b() {
-        z6f.e("Must be called from the main thread.");
-        qpd qpdVar = this.a;
-        if (qpdVar != null) {
-            try {
-                dpd dpdVar = (dpd) qpdVar;
-                Parcel T = dpdVar.T(dpdVar.R(), 5);
-                int i = qvd.a;
-                boolean z = T.readInt() != 0;
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnected", qpd.class.getSimpleName());
-            }
+    public final void a(Paint paint, float f) {
+        vha L0 = cyb.L0(this.b);
+        float f2 = this.c;
+        if (f2 <= 0.0f) {
+            f2 = bm.q.x;
         }
-        return false;
-    }
-
-    public final boolean c() {
-        z6f.e("Must be called from the main thread.");
-        qpd qpdVar = this.a;
-        if (qpdVar != null) {
-            try {
-                dpd dpdVar = (dpd) qpdVar;
-                Parcel T = dpdVar.T(dpdVar.R(), 6);
-                int i = qvd.a;
-                boolean z = T.readInt() != 0;
-                T.recycle();
-                return z;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "isConnecting", qpd.class.getSimpleName());
-            }
+        float f3 = f2;
+        float f4 = this.d;
+        if (f4 <= 0.0f) {
+            f4 = bm.q.y;
         }
-        return false;
-    }
-
-    public final void d(int i) {
-        qpd qpdVar = this.a;
-        if (qpdVar == null) {
+        float f5 = f4;
+        float f6 = this.e;
+        float f7 = this.f;
+        h55 h55Var = L0.e;
+        uha i = L0.i(1);
+        if (!vha.d(i)) {
+            i.c.t(paint, f3, f5, f6, f7, f);
             return;
         }
-        try {
-            dpd dpdVar = (dpd) qpdVar;
-            Parcel R = dpdVar.R();
-            R.writeInt(i);
-            dpdVar.V(R, 13);
-        } catch (RemoteException e) {
-            b.a(e, "Unable to call %s on %s.", "notifySessionEnded", qpd.class.getSimpleName());
+        h55Var.c(i.i);
+        g55 g55Var = i.h;
+        if (g55Var == null) {
+            g55Var = h55.x;
         }
+        h55Var.d = g55Var;
+        L0.e.t(paint, f3, f5, f6, f7, f * i.k);
     }
 
-    public final int e() {
-        z6f.e("Must be called from the main thread.");
-        qpd qpdVar = this.a;
-        if (qpdVar != null) {
-            try {
-                dpd dpdVar = (dpd) qpdVar;
-                Parcel T = dpdVar.T(dpdVar.R(), 17);
-                int readInt = T.readInt();
-                T.recycle();
-                if (readInt >= 211100000) {
-                    dpd dpdVar2 = (dpd) qpdVar;
-                    Parcel T2 = dpdVar2.T(dpdVar2.R(), 18);
-                    int readInt2 = T2.readInt();
-                    T2.recycle();
-                    return readInt2;
-                }
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getSessionStartType", qpd.class.getSimpleName());
-            }
+    public final Paint b(float f, int i) {
+        Paint paint = this.a[ct8.F(i)];
+        vha L0 = cyb.L0(this.b);
+        float f2 = this.c;
+        if (f2 <= 0.0f) {
+            f2 = bm.q.x;
         }
-        return 0;
+        float f3 = f2;
+        float f4 = this.d;
+        if (f4 <= 0.0f) {
+            f4 = bm.q.y;
+        }
+        L0.a(i, paint, f3, f4, this.e, this.f, f);
+        return paint;
     }
 
-    public final hr5 f() {
-        qpd qpdVar = this.a;
-        if (qpdVar != null) {
-            try {
-                dpd dpdVar = (dpd) qpdVar;
-                Parcel T = dpdVar.T(dpdVar.R(), 1);
-                hr5 T2 = ez7.T(T.readStrongBinder());
-                T.recycle();
-                return T2;
-            } catch (RemoteException e) {
-                b.a(e, "Unable to call %s on %s.", "getWrappedObject", qpd.class.getSimpleName());
-            }
-        }
-        return null;
+    public final void c(float f, float f2, float f3, float f4) {
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f4;
     }
 }

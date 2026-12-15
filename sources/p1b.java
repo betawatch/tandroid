@@ -1,158 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class p1b implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ p4b b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ long h;
-    public final /* synthetic */ Object n;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ v6b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public /* synthetic */ p1b(p4b p4bVar, de deVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
-        this.b = p4bVar;
-        this.n = deVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.h = j3;
-        this.f = tL_error;
+    public /* synthetic */ p1b(v6b v6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+        this.a = b;
+        this.b = v6bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = 1;
-        switch (this.a) {
+        byte b = this.a;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        v6b v6bVar = this.b;
+        switch (b) {
             case 0:
-                p4b p4bVar = this.b;
-                de deVar = (de) this.n;
-                TLObject tLObject = this.c;
-                long j = this.d;
-                long j2 = this.e;
-                long j3 = this.h;
-                TLRPC.TL_error tL_error = this.f;
-                p4bVar.getClass();
-                deVar.b(400L);
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
-                        if (tL_error == null) {
-                            p4bVar.j().t(fi6.M0(2131743437, null), null).k(false);
-                            break;
-                        } else {
-                            p4bVar.j().t(m41.W(tL_error.text), null).k(false);
-                            break;
-                        }
-                    } else {
-                        p4bVar.dismiss();
-                        a7b.v(p4bVar.a, false).M(j);
-                        if (j < 0) {
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", -j);
-                            bundle.putBoolean("start_from_monetization", true);
-                            pbb pbbVar = new pbb(bundle);
-                            tu0.g(p4bVar.a).h(j, true);
-                            tu0.g(p4bVar.a).l(j);
-                            pbbVar.whenFullyVisible(new d0b(pbbVar, j3, (byte) 2));
-                            S.presentFragment(pbbVar);
-                            break;
-                        } else {
-                            TLRPC.UserFull Y1 = ij7.s1(p4bVar.a).Y1(j2);
-                            if (Y1 != null) {
-                                int max = Math.max(0, Y1.stargifts_count - 1);
-                                Y1.stargifts_count = max;
-                                if (max <= 0) {
-                                    Y1.flags2 &= -257;
-                                }
-                            }
-                            a7b.v(p4bVar.a, false).L();
-                            a7b.v(p4bVar.a, false).Q(true);
-                            if (!(S instanceof g9b)) {
-                                g9b g9bVar = new g9b();
-                                g9bVar.whenFullyVisible(new d0b(g9bVar, j3, (byte) 1));
-                                S.presentFragment(g9bVar);
-                                break;
-                            } else {
-                                m41.b0(S).I(R.raw.stars_topup, fi6.M0(2131750170, null), fi6.H(',', "Gift2Converted", (int) j3)).k(true);
-                                break;
-                            }
-                        }
-                    }
+                if (v6bVar instanceof xl9) {
+                    ((xl9) v6bVar).s(tL_starGiftUnique);
+                    break;
                 }
                 break;
             default:
-                p4b p4bVar2 = this.b;
-                TLObject tLObject2 = this.c;
-                long j4 = this.d;
-                long j5 = this.e;
-                qmc qmcVar = (qmc) this.n;
-                TLRPC.TL_error tL_error2 = this.f;
-                long j6 = this.h;
-                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
-                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
-                        if (!ij7.s1(p4bVar2.a).j5()) {
-                            p4bVar2.b2.setLoading(false);
-                            a7b.d0(p4bVar2.getContext(), p4bVar2.H0);
-                            break;
-                        } else {
-                            a7b v = a7b.v(p4bVar2.a, false);
-                            w40 w40Var = new w40(p4bVar2, j6, j4, qmcVar, (byte) 15);
-                            v.e = false;
-                            v.n(w40Var, false, true);
-                            v.e = true;
-                            break;
-                        }
-                    } else {
-                        qmcVar.a(tL_error2);
-                        p4bVar2.j().g0(tL_error2, false);
-                        break;
-                    }
-                } else {
-                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
-                    ij7.s1(p4bVar2.a).k4(tL_payments_paymentResult.updates.users, false);
-                    ij7.s1(p4bVar2.a).d4(tL_payments_paymentResult.updates.chats, false);
-                    a7b.v(p4bVar2.a, false).Q(false);
-                    a7b.v(p4bVar2.a, false).M(j4);
-                    a7b.v(p4bVar2.a, false).M(j5);
-                    a7b.v(p4bVar2.a, false).L();
-                    qmcVar.a(null);
-                    e S2 = LaunchActivity.S();
-                    if (S2 != null) {
-                        if (j4 < 0 || j5 < 0) {
-                            e41 I = m41.b0(S2).I(R.raw.forward, fi6.M0(2131749834, null), bm.V2(fi6.a0(null, null, 2131749835, p4bVar2.o1(), ri3.s(j4))));
-                            I.u = true;
-                            I.j();
-                        } else {
-                            gw1 da = gw1.da(j4);
-                            da.whenFullyVisible(new z1b(p4bVar2, da, j4, (byte) 1));
-                            S2.presentFragment(da);
-                        }
-                    }
-                    Utilities.d.b(new d2b(p4bVar2, tL_payments_paymentResult, b));
+                if (v6bVar instanceof xl9) {
+                    ((xl9) v6bVar).s(tL_starGiftUnique);
                     break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ p1b(p4b p4bVar, TLObject tLObject, long j, long j2, qmc qmcVar, TLRPC.TL_error tL_error, long j3) {
-        this.b = p4bVar;
-        this.c = tLObject;
-        this.d = j;
-        this.e = j2;
-        this.n = qmcVar;
-        this.f = tL_error;
-        this.h = j3;
     }
 }

@@ -3,7 +3,7 @@
 import java.io.IOException;
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class wj2 extends InputStream {
     public final ca3 a;
@@ -15,7 +15,7 @@ public final class wj2 extends InputStream {
         try {
             this.c = ca3Var.open(ia3Var);
         } catch (IOException e) {
-            irb.c(e);
+            prb.c(e);
             throw null;
         }
     }

@@ -2,9 +2,9 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class az extends ccd {
+public final class az extends lcd {
     public final /* synthetic */ hz g;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,22 +13,22 @@ public final class az extends ccd {
         this.g = hzVar;
     }
 
-    @Override // ccd
-    public final void b(pcd pcdVar) {
-        if ((pcdVar.a.c() & 8) != 0) {
+    @Override // lcd
+    public final void b(ycd ycdVar) {
+        if ((ycdVar.a.c() & 8) != 0) {
             hz hzVar = this.g;
             hzVar.U = false;
             hzVar.b.removeCallbacks(hzVar.V);
         }
-        super.b(pcdVar);
+        super.b(ycdVar);
     }
 
-    @Override // ccd
-    public final void c(pcd pcdVar) {
+    @Override // lcd
+    public final void c(ycd ycdVar) {
         hz hzVar = this.g;
         yy yyVar = hzVar.V;
         ez ezVar = hzVar.b;
-        if (Build.VERSION.SDK_INT < 30 || (pcdVar.a.c() & 8) == 0) {
+        if (Build.VERSION.SDK_INT < 30 || (ycdVar.a.c() & 8) == 0) {
             return;
         }
         hzVar.U = true;
@@ -36,14 +36,14 @@ public final class az extends ccd {
         ezVar.postDelayed(yyVar, 150L);
     }
 
-    @Override // ccd
-    public final jgc e(pcd pcdVar, jgc jgcVar) {
-        if ((pcdVar.a.c() & 8) != 0) {
+    @Override // lcd
+    public final eza e(ycd ycdVar, eza ezaVar) {
+        if ((ycdVar.a.c() & 8) != 0) {
             hz hzVar = this.g;
             hzVar.U = false;
             hzVar.b.removeCallbacks(hzVar.V);
         }
-        super.e(pcdVar, jgcVar);
-        return jgcVar;
+        super.e(ycdVar, ezaVar);
+        return ezaVar;
     }
 }

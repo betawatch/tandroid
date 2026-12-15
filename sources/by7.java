@@ -1,93 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import android.os.Parcelable;
-import android.util.SparseArray;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class by7 extends d6 {
-    public final /* synthetic */ Context a;
-    public final /* synthetic */ ey7 b;
+public final /* synthetic */ class by7 implements Runnable {
+    public final /* synthetic */ NotificationsSettingsActivity a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ cx7 d;
+    public final /* synthetic */ int e;
 
-    public by7(ey7 ey7Var, Context context) {
-        this.b = ey7Var;
-        this.a = context;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ by7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, cx7 cx7Var, int i2) {
+        this.a = notificationsSettingsActivity;
+        this.b = i;
+        this.c = z;
+        this.d = cx7Var;
+        this.e = i2;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        yua yuaVar;
-        ey7 ey7Var = this.b;
-        rxb rxbVar = ey7Var.f;
-        SparseArray sparseArray = ey7Var.J;
-        if (i == -1) {
-            yuaVar = ((e) ey7Var).simpleActionBar;
-            if (yuaVar.M()) {
-                ey7Var.e0();
-                return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
+        notificationsSettingsActivity.getClass();
+        byte b = this.b;
+        boolean z = this.c;
+        if (b == 3) {
+            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit.remove("EnableAllStories");
             } else {
-                ey7Var.finishFragment();
-                return;
+                edit.putBoolean("EnableAllStories", true);
             }
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, ey7Var.getParentActivity());
-            String G = fi6.G(sparseArray.size(), "DeleteTones", new Object[0]);
-            de deVar = alertDialog$Builder.a;
-            deVar.S = G;
-            deVar.U = bm.V2(fi6.G(sparseArray.size(), "DeleteTonesMessage", new Object[0]));
-            alertDialog$Builder.g(fi6.M0(2131752564, null), new ms7((byte) 7));
-            alertDialog$Builder.j(fi6.M0(2131751557, null), new rs6(this, (byte) 22));
-            TextView textView = (TextView) alertDialog$Builder.o().d(-1);
-            if (textView != null) {
-                xyb.X(textView, vxb.k7, rxbVar);
-                return;
-            }
-            return;
-        }
-        if (i == 2) {
-            int size = sparseArray.size();
-            Context context = this.a;
-            if (size == 1) {
-                Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent.setAction("android.intent.action.SEND");
-                cy7 cy7Var = (cy7) sparseArray.valueAt(0);
-                i3 = ((e) ey7Var).currentAccount;
-                Uri a = cy7Var.a(i3);
-                if (a != null) {
-                    intent.putExtra("android.intent.extra.STREAM", a);
-                    context.startActivity(intent);
-                }
+            edit.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+        } else if (b == 4 || b == 5) {
+            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
+            if (z) {
+                edit2.putBoolean("EnableReactionsMessages", false);
+                edit2.putBoolean("EnableReactionsStories", false);
             } else {
-                Intent intent2 = new Intent(context, (Class<?>) LaunchActivity.class);
-                intent2.setAction("android.intent.action.SEND_MULTIPLE");
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-                for (int i4 = 0; i4 < sparseArray.size(); i4++) {
-                    cy7 cy7Var2 = (cy7) sparseArray.valueAt(i4);
-                    i2 = ((e) ey7Var).currentAccount;
-                    Uri a2 = cy7Var2.a(i2);
-                    if (a2 != null) {
-                        arrayList.add(a2);
-                    }
-                }
-                if (!arrayList.isEmpty()) {
-                    intent2.putParcelableArrayListExtra("android.intent.extra.STREAM", arrayList);
-                    context.startActivity(intent2);
-                }
+                edit2.putBoolean("EnableReactionsMessages", true);
+                edit2.putBoolean("EnableReactionsStories", true);
             }
-            ey7Var.e0();
-            ey7Var.j0();
-            ey7Var.e.f();
+            edit2.apply();
+            notificationsSettingsActivity.getNotificationsController().b0(b);
+            notificationsSettingsActivity.getNotificationsController().g(b);
+        } else {
+            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
         }
+        this.d.e.b(0, !z, true);
+        notificationsSettingsActivity.c.g(this.e);
     }
 }

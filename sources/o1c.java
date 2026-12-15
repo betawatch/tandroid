@@ -1,46 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Handler;
+import android.os.Looper;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class o1c {
-    public static final n1c Companion = new n1c();
-    public final long a;
-    public final long b;
-    public final long c;
+public abstract class o1c {
+    public static final Handler a = new Handler(Looper.getMainLooper());
 
-    public /* synthetic */ o1c(int i, long j, long j2, long j3) {
-        if (1 != (i & 1)) {
-            v6f.a(i, 1, m1c.a.d());
-            throw null;
-        }
-        this.a = j;
-        this.b = (i & 2) == 0 ? j * 1000 : j2;
-        if ((i & 4) == 0) {
-            this.c = j / 1000;
+    public static void a(Runnable runnable) {
+        if (Looper.getMainLooper() == Looper.myLooper()) {
+            runnable.run();
         } else {
-            this.c = j3;
+            a.post(runnable);
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof o1c) && this.a == ((o1c) obj).a;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public o1c(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
     }
 }

@@ -1,28 +1,48 @@
 // default package
 
-import android.os.Bundle;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mle extends wjd {
-    public final /* synthetic */ rh0 g;
+public final class mle extends c4 {
+    public static final Parcelable.Creator<mle> CREATOR = new hee(19);
+    public final v7f[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mle(rh0 rh0Var, int i, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.g = rh0Var;
+    public mle(v7f[] v7fVarArr, String str, boolean z, Account account) {
+        this.a = v7fVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    @Override // wjd
-    public final boolean a() {
-        this.g.o.a(mv2.f);
-        return true;
+    public final boolean equals(Object obj) {
+        if (obj instanceof mle) {
+            mle mleVar = (mle) obj;
+            if (h6f.a(this.b, mleVar.b) && h6f.a(Boolean.valueOf(this.c), Boolean.valueOf(mleVar.c)) && h6f.a(this.d, mleVar.d) && Arrays.equals(this.a, mleVar.a)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // wjd
-    public final void b(mv2 mv2Var) {
-        rh0 rh0Var = this.g;
-        rh0Var.o.a(mv2Var);
-        rh0Var.s(mv2Var);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.o(parcel, 1, this.a, i);
+        m9f.l(parcel, 2, this.b);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        m9f.k(parcel, 4, this.d, i);
+        m9f.s(parcel, r);
     }
 }

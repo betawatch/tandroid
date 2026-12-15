@@ -1,47 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class dpe extends buf {
-    private static final dpe zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
-
-    static {
-        dpe dpeVar = new dpe();
-        zzb = dpeVar;
-        buf.e(dpe.class, dpeVar);
+public abstract class dpe {
+    public static final d03 a(d03 d03Var, d03 d03Var2, boolean z) {
+        Boolean bool = Boolean.FALSE;
+        boolean booleanValue = ((Boolean) d03Var.fold(bool, new jp2((byte) 2))).booleanValue();
+        boolean booleanValue2 = ((Boolean) d03Var2.fold(bool, new jp2((byte) 2))).booleanValue();
+        if (!booleanValue && !booleanValue2) {
+            return d03Var.plus(d03Var2);
+        }
+        jp2 jp2Var = new jp2((byte) 3);
+        u54 u54Var = u54.a;
+        d03 d03Var3 = (d03) d03Var.fold(u54Var, jp2Var);
+        Object obj = d03Var2;
+        if (booleanValue2) {
+            obj = d03Var2.fold(u54Var, new jp2((byte) 4));
+        }
+        return d03Var3.plus((d03) obj);
     }
 
-    @Override // buf
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static final d03 b(l03 l03Var, d03 d03Var) {
+        d03 a = a(l03Var.c(), d03Var, true);
+        mf3 mf3Var = as3.a;
+        return (a == mf3Var || a.get(bm2.b) != null) ? a : a.plus(mf3Var);
+    }
+
+    public static final djc c(qz2 qz2Var, d03 d03Var, Object obj) {
+        djc djcVar = null;
+        if ((qz2Var instanceof n03) && d03Var.get(ejc.a) != null) {
+            n03 n03Var = (n03) qz2Var;
+            while (true) {
+                if ((n03Var instanceof yr3) || (n03Var = n03Var.getCallerFrame()) == null) {
+                    break;
+                }
+                if (n03Var instanceof djc) {
+                    djcVar = (djc) n03Var;
+                    break;
+                }
+            }
+            if (djcVar != null) {
+                djcVar.T(d03Var, obj);
+            }
         }
-        if (i2 == 2) {
-            return new yvf(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", ohf.h, "zzh", ukf.h, "zzi", kle.e, "zzj", ktf.f, "zzk", iuf.n, "zzl", en7.f, "zzm", "zzn", "zzo", "zzp"});
-        }
-        if (i2 == 3) {
-            return new dpe();
-        }
-        if (i2 == 4) {
-            return new boe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return djcVar;
     }
 }

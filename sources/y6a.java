@@ -1,65 +1,54 @@
 // default package
 
-import org.telegram.messenger.MediaController;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y6a implements Runnable {
+public final class y6a extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d7a b;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    public /* synthetic */ y6a(d7a d7aVar, byte b) {
+    public /* synthetic */ y6a(SecretMediaViewer secretMediaViewer, byte b) {
         this.a = b;
-        this.b = d7aVar;
+        this.b = secretMediaViewer;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        d7a d7aVar = this.b;
+        SecretMediaViewer secretMediaViewer = this.b;
         switch (b) {
             case 0:
-                y6a y6aVar = d7aVar.a0;
-                if (d7aVar.x != null) {
-                    d7aVar.b0 = r1.S() / d7aVar.x.U();
-                    c7a c7aVar = d7aVar.O;
-                    if (c7aVar != null) {
-                        c7aVar.Jc = (d7aVar.x.U() - d7aVar.x.S()) / 1000;
-                        d7aVar.O.a4();
-                        s7a seekBarWaveform = d7aVar.O.getSeekBarWaveform();
-                        if (seekBarWaveform != null) {
-                            float f = d7aVar.b0;
-                            seekBarWaveform.J = true;
-                            seekBarWaveform.K = f;
-                            yd2 yd2Var = seekBarWaveform.n;
-                            if (yd2Var != null) {
-                                yd2Var.invalidate();
-                            }
-                        }
-                    }
-                    if (d7aVar.x.c0()) {
-                        bm.r(y6aVar);
-                        bm.g3(y6aVar, 16L);
-                        break;
-                    }
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    break;
                 }
                 break;
             case 1:
-                d7aVar.c();
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    break;
+                }
                 break;
             case 2:
-                d7aVar.b();
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
                 break;
             default:
-                if (d7aVar.d == null) {
-                    bm.f3(new y6a(d7aVar, (byte) 2));
-                    yd2 yd2Var2 = d7aVar.P;
-                    if (yd2Var2 != null) {
-                        yd2Var2.setVisibility(0);
-                        d7aVar.P.invalidate();
-                    }
-                }
-                MediaController.y().D0();
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
                 break;
         }
     }

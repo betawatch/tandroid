@@ -1,6 +1,201 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.text.SpannableString;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface ix3 {
+public final class ix3 implements p44 {
+    public final /* synthetic */ lx3 a;
+
+    public ix3(lx3 lx3Var) {
+        this.a = lx3Var;
+    }
+
+    @Override // p44
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // p44
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // p44
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // p44
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // p44
+    public final int f() {
+        return 0;
+    }
+
+    @Override // p44
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // p44
+    public final void j(int i) {
+        lx3 lx3Var = this.a;
+        if (lx3Var.b()) {
+            lx3Var.y = i != 0;
+            lx3Var.C();
+            mwa mwaVar = lx3Var.f;
+            if (mwaVar != null) {
+                mwaVar.K();
+            }
+        }
+    }
+
+    @Override // p44
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // p44
+    public final boolean l() {
+        ex3 ex3Var = this.a.a;
+        if (ex3Var.length() == 0) {
+            return false;
+        }
+        ex3Var.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // p44
+    public final void m(String str) {
+        ex3 ex3Var = this.a.a;
+        int selectionEnd = ex3Var.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = qy3.m(str, ex3Var.getPaint().getFontMetricsInt(), false, null, 0);
+            ex3Var.setText(ex3Var.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            ex3Var.setSelection(length, length);
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override // p44
+    public final void n() {
+        lx3 lx3Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, lx3Var.M, lx3Var.getContext());
+        String M0 = hi6.M0(2131752027, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = hi6.M0(2131752028, null);
+        alertDialog$Builder.j(hi6.M0(2131752058, null), new gx3(this, (byte) 0));
+        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+        e eVar = lx3Var.h;
+        if (eVar != null) {
+            eVar.showDialog(deVar);
+        } else {
+            alertDialog$Builder.o();
+        }
+    }
+
+    @Override // p44
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // p44
+    public final void p() {
+        e eVar = this.a.h;
+        if (eVar == null) {
+            new rt8((e) new zv0(this, (byte) 2), 11, false).show();
+        } else {
+            eVar.showDialog(new rt8(eVar, 11, false));
+        }
+    }
+
+    @Override // p44
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        lx3 lx3Var = this.a;
+        ex3 ex3Var = lx3Var.a;
+        int selectionEnd = ex3Var.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            bn bnVar = document != null ? new bn(document, ex3Var.getPaint().getFontMetricsInt()) : new bn(j, ex3Var.getPaint().getFontMetricsInt());
+            bnVar.cacheType = lx3Var.d.c;
+            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+            ex3Var.setText(ex3Var.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            ex3Var.setSelection(length, length);
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override // p44
+    public final boolean z() {
+        return this.a.y;
+    }
+
+    @Override // p44
+    public final void g(kgc kgcVar) {
+    }
+
+    @Override // p44
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // p44
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // p44
+    public final void r(int i) {
+    }
+
+    @Override // p44
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // p44
+    public final void t() {
+    }
+
+    @Override // p44
+    public final void v() {
+    }
+
+    @Override // p44
+    public final void y(long j) {
+    }
+
+    @Override // p44
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // p44
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // p44
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // p44
+    public final void x(View view, TLRPC.Document document, String str, Object obj, wa7 wa7Var, boolean z, int i) {
+    }
 }

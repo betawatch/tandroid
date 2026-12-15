@@ -1,203 +1,97 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableString;
+import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class v8b extends wz0 implements kv7 {
-    public final long O1;
-    public final ms0 P1;
-    public final FrameLayout Q1;
-    public final on4 R1;
-    public Runnable S1;
-    public final TLRPC.InputPeer T1;
-    public final boolean U1;
-    public kjc V1;
-    public boolean W1;
+public final class v8b extends FrameLayout {
+    public final yxb a;
+    public final Drawable b;
+    public final Drawable c;
+    public final TextView d;
+    public final jo e;
+    public SpannableString f;
+    public boolean h;
+    public int n;
+    public final gn r;
 
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0103, code lost:
-    
-        if ((r8.startsWith("LOC_ERR") ? null : r8) != null) goto L35;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public v8b(Context context, rxb rxbVar, long j, int i, String str, Runnable runnable, long j2) {
-        super(context, null, false, false, rxbVar);
-        String str2;
-        this.q1 = 0.2f;
-        this.S1 = runnable;
-        TLRPC.InputPeer j1 = j2 == 0 ? null : ij7.s1(this.a).j1(j2);
-        this.T1 = j1;
-        byte b = 0;
-        boolean j3 = (j1 == null || !ij7.s1(a7b.v(this.a, false).a).n4.u0.f) ? true : mj0.h().j();
-        this.U1 = j3;
-        G();
-        ag9 ag9Var = this.j1;
-        int i2 = this.s0;
-        ag9Var.setPadding(i2, 0, i2, 0);
-        this.j1.setOnItemClickListener(new dc9(this, (byte) 14));
-        this.j1.y1();
-        ve3 ve3Var = new ve3();
-        ve3Var.m = false;
-        ve3Var.C = false;
-        ve3Var.o(f73.h);
-        ve3Var.n(350L);
-        this.j1.setItemAnimator(ve3Var);
-        p0(vxb.c5);
-        this.O1 = j;
-        ms0 ms0Var = new ms0(this.a, rxbVar, context);
-        TextView textView = (TextView) ms0Var.e;
-        this.P1 = ms0Var;
-        ((TextView) ms0Var.b).setText(fi6.G((int) Math.max(0L, j - a7b.v(this.a, false).m().amount), "StarsNeededTitle", new Object[0]));
-        if (i == 1) {
-            str2 = "StarsNeededTextBuySubscription";
-        } else {
-            String str3 = "StarsNeededTextKeepSubscription";
-            if (i != 2) {
-                if (i == 7) {
-                    str2 = "StarsNeededTextKeepBotSubscription";
-                } else if (i == 8) {
-                    str2 = "StarsNeededTextKeepBizSubscription";
-                } else if (i != 3) {
-                    if (i == 4) {
-                        str2 = "StarsNeededTextLink";
-                        if (str == null) {
-                            str3 = "StarsNeededTextLink";
-                        } else {
-                            str3 = "StarsNeededTextLink_" + str.toLowerCase();
-                        }
-                        String N0 = fi6.N0(str3);
-                    } else {
-                        str2 = i == 5 ? "StarsNeededTextReactions" : i == 6 ? "StarsNeededTextGift" : i == 12 ? "StarsNeededTextGiftChannel" : i == 13 ? "StarsNeededTextPrivateMessage" : i == 10 ? "StarsNeededTextGiftUpgrade" : i == 11 ? "StarsNeededTextGiftTransfer" : i == 9 ? "StarsNeededBizText" : i == 14 ? "StarsNeededTextGiftBuyResale" : i == 15 ? "StarsNeededTextSearch" : i == 16 ? "StarsNeededRemoveGiftDescription" : i == 17 ? "StarsNeededLiveComments" : "StarsNeededText";
-                    }
-                }
+    public v8b(Context context, yxb yxbVar) {
+        super(context);
+        this.r = new gn(this, 0L, 500L, f73.h);
+        this.a = yxbVar;
+        Drawable e = o40.e(context, R.drawable.star_small_outline);
+        this.b = e;
+        ezb.x(this, e, cyb.b5, yxbVar, PorterDuff.Mode.SRC_IN);
+        this.c = o40.e(context, R.drawable.star_small_inner);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.d = textView;
+        ct8.w(textView, 1, 15.0f);
+        ezb.X(textView, cyb.A6, yxbVar);
+        addView(textView, h3f.i(-2.0f, -2.0f, 8388627, 48.0f, 0.0f, 0.0f, 0.0f));
+        jo joVar = new jo(context, false, false, false);
+        this.e = joVar;
+        joVar.setTextSize(bm.M(15.0f));
+        ezb.U(joVar, cyb.t6, yxbVar);
+        joVar.setGravity(hi6.a0 ? 3 : 5);
+        addView(joVar, h3f.i(-2.0f, 21.0f, 8388629, 0.0f, 0.0f, 19.0f, 0.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float e = this.r.e(false, this.n);
+        float f = hi6.a0 ? -1.0f : 1.0f;
+        float M = bm.M(24.0f);
+        float M2 = bm.M(24.0f);
+        float M3 = bm.M(2.5f);
+        float width = hi6.a0 ? (getWidth() - bm.M(19.0f)) - M : bm.M(19.0f);
+        int ceil = (int) Math.ceil(e);
+        while (true) {
+            ceil--;
+            if (ceil < 0) {
+                break;
             }
-            str2 = str3;
+            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
+            float f2 = (((ceil - 1) - (1.0f - i)) * M3 * f) + width;
+            float measuredHeight = (getMeasuredHeight() - M2) / 2.0f;
+            int i2 = (int) f2;
+            int i3 = (int) measuredHeight;
+            int i4 = (int) (f2 + M);
+            int i5 = (int) (measuredHeight + M2);
+            Drawable drawable = this.b;
+            drawable.setBounds(i2, i3, i4, i5);
+            int i6 = (int) (i * 255.0f);
+            drawable.setAlpha(i6);
+            drawable.draw(canvas);
+            Drawable drawable2 = this.c;
+            drawable2.setBounds(i2, i3, i4, i5);
+            drawable2.setAlpha(i6);
+            drawable2.draw(canvas);
         }
-        if (TextUtils.isEmpty(str2)) {
-            textView.setText("");
-        } else {
-            String a0 = fi6.a0(str2, null, 0, str);
-            a0 = a0.startsWith("LOC_ERR") ? null : a0;
-            textView.setText(bm.V2(a0 == null ? fi6.N0(str2) : a0));
-            textView.setMaxWidth(sm5.a(textView.getText(), textView.getPaint()));
-        }
-        this.k1.setTitle(E0());
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.Q1 = frameLayout;
-        dd6 dd6Var = new dd6(context, rxbVar);
-        frameLayout.setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
-        dd6Var.setTextSize(1, 12.0f);
-        xyb.X(dd6Var, vxb.v6, rxbVar);
-        xyb.G(dd6Var, vxb.Rc, rxbVar);
-        if (j3) {
-            dd6Var.setText(bm.Q2(fi6.M0(2131744527, null), -1, 0, new u8b(this, b), null));
-        } else {
-            dd6Var.setText(bm.V2(fi6.M0(2131744609, null)));
-        }
-        dd6Var.setGravity(17);
-        dd6Var.setMaxWidth(sm5.a(dd6Var.getText(), dd6Var.getPaint()));
-        frameLayout.addView(dd6Var, x2f.e(-2, -1, 17));
-        xyb.h(vxb.b5, rxbVar, frameLayout);
-        on4 on4Var = new on4(getContext());
-        this.R1 = on4Var;
-        this.b.addView(on4Var, x2f.c(-1.0f, -1));
-        kjc kjcVar = this.V1;
-        if (kjcVar != null) {
-            kjcVar.O(false);
+        if (this.h) {
+            yxb yxbVar = this.a;
+            Paint c = yxbVar != null ? yxbVar.c("paintDivider") : null;
+            if (c == null) {
+                c = cyb.h0;
+            }
+            canvas.drawRect(hi6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (hi6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight(), c);
         }
     }
 
-    @Override // wz0
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(this.j1, getContext(), this.a, 0, true, new cr8(this, (byte) 28), this.H0);
-        this.V1 = kjcVar;
-        return kjcVar;
-    }
-
-    @Override // vy0
-    public final void E() {
-        super.E();
-        ov7.f(this.a).n(this, ov7.y3);
-        ov7.f(this.a).n(this, ov7.B3);
-    }
-
-    @Override // wz0
-    public final CharSequence E0() {
-        ms0 ms0Var = this.P1;
-        if (ms0Var == null) {
-            return null;
-        }
-        return ((TextView) ms0Var.b).getText();
-    }
-
-    @Override // kv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Runnable runnable;
-        if (i == ov7.y3 || i == ov7.B3) {
-            kjc kjcVar = this.V1;
-            if (kjcVar != null) {
-                kjcVar.O(true);
-            }
-            long j = a7b.v(this.a, false).m().amount;
-            TextView textView = (TextView) this.P1.b;
-            long j2 = this.O1;
-            textView.setText(fi6.H(',', "StarsNeededTitle", (int) (j2 - j)));
-            sz0 sz0Var = this.k1;
-            if (sz0Var != null) {
-                sz0Var.setTitle(E0());
-            }
-            if (j < j2 || (runnable = this.S1) == null) {
-                return;
-            }
-            runnable.run();
-            this.S1 = null;
-            dismiss();
-        }
-    }
-
-    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        ms0 ms0Var = this.P1;
-        if (ms0Var != null) {
-            ((ex4) ms0Var.c).setPaused(true);
-        }
-    }
-
-    @Override // vy0, android.app.Dialog
-    public final void show() {
-        ws1 ws1Var;
-        if (!this.U1) {
-            zu2.u(null, 2131747039, new m41(x21.a(getContext()), this.H0), R.raw.stars_topup, 36);
-            return;
-        }
-        if (a7b.v(this.a, false).m().amount >= this.O1) {
-            Runnable runnable = this.S1;
-            if (runnable != null) {
-                runnable.run();
-                this.S1 = null;
-                return;
-            }
-            return;
-        }
-        e Q = LaunchActivity.Q();
-        if (Q instanceof gw1) {
-            gw1 gw1Var = (gw1) Q;
-            if (gw1Var.U7() && (ws1Var = gw1Var.a0) != null) {
-                ws1Var.V();
-            }
-        }
-        super.show();
-        ov7.f(this.a).b(this, ov7.y3);
-        ov7.f(this.a).b(this, ov7.B3);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
     }
 }

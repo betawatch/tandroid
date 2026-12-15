@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v77 implements nv3 {
-    @Override // nv3
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+public final class v77 {
+    public final TLRPC.Document a;
+    public final Object b;
+
+    public v77(Object obj, TLRPC.Document document) {
+        this.a = document;
+        this.b = obj;
     }
 }

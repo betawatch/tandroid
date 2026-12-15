@@ -1,60 +1,37 @@
 // default package
 
+import android.graphics.Canvas;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rx1 implements nmc {
+public final /* synthetic */ class rx1 implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
-    public final /* synthetic */ long c;
 
-    public /* synthetic */ rx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+    public /* synthetic */ rx1(ChatActivityEnterView chatActivityEnterView, byte b) {
         this.a = b;
         this.b = chatActivityEnterView;
-        this.c = j;
     }
 
-    @Override // nmc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+    @Override // xmc
+    public final void a(Object obj) {
         byte b = this.a;
-        long j = this.c;
+        ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                Integer num = (Integer) obj2;
-                Integer num2 = (Integer) obj3;
-                Boolean bool = (Boolean) obj4;
                 int i = ChatActivityEnterView.U7;
-                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.w0((Canvas) obj, false);
+                break;
+            case 1:
                 chatActivityEnterView.B1((TL_iv.RichMessage) obj);
-                if (!chatActivityEnterView.c() || num.intValue() != 0) {
-                    chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
-                    break;
-                } else {
-                    dk.I(chatActivityEnterView.D3, j, new py1(chatActivityEnterView), chatActivityEnterView.K4);
-                    break;
-                }
                 break;
             default:
-                Integer num3 = (Integer) obj2;
-                Integer num4 = (Integer) obj3;
-                Boolean bool2 = (Boolean) obj4;
+                CharSequence charSequence = (CharSequence) obj;
                 int i2 = ChatActivityEnterView.U7;
-                ChatActivityEnterView chatActivityEnterView2 = this.b;
-                chatActivityEnterView2.F0.setText((CharSequence) obj);
-                if (chatActivityEnterView2.O2 == null) {
-                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
-                        chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
-                        break;
-                    } else {
-                        dk.I(chatActivityEnterView2.D3, j, new my1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
-                        break;
-                    }
-                } else {
-                    chatActivityEnterView2.v0();
-                    break;
-                }
+                chatActivityEnterView.F0.setText(charSequence);
+                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
                 break;
         }
     }

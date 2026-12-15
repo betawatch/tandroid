@@ -3,19 +3,19 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ja1 implements omc, pmc, sz7 {
+public final /* synthetic */ class ja1 implements vmc, wmc, vz7 {
     public final /* synthetic */ wa1 a;
 
     public /* synthetic */ ja1(wa1 wa1Var) {
         this.a = wa1Var;
     }
 
-    @Override // pmc
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+    @Override // wmc
+    public final Boolean i(gic gicVar, View view, Integer num, Float f, Float f2) {
         boolean z;
-        Object obj = zhcVar.H;
+        Object obj = gicVar.H;
         if (obj instanceof ta1) {
             this.a.b0(((ta1) obj).c, (sa1) view);
             z = true;
@@ -25,13 +25,13 @@ public final /* synthetic */ class ja1 implements omc, pmc, sz7 {
         return Boolean.valueOf(z);
     }
 
-    @Override // omc
+    @Override // vmc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.k0((zhc) obj, (View) obj2);
+        this.a.k0((gic) obj, (View) obj2);
     }
 
-    @Override // sz7
-    public final edd r1(View view, edd eddVar) {
-        return this.a.onInsetsInternal(view, eddVar);
+    @Override // vz7
+    public final ndd r1(View view, ndd nddVar) {
+        return this.a.onInsetsInternal(view, nddVar);
     }
 }

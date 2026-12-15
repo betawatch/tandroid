@@ -1,37 +1,17 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class otd extends fqd {
-    public final transient utd h;
-    public final transient rtd n;
+public abstract class otd {
+    public static final xb4 a;
+    public static final xb4[] b;
 
-    public otd(utd utdVar, rtd rtdVar) {
-        super((byte) 0);
-        this.h = utdVar;
-        this.n = rtdVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // hod
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        xb4 xb4Var = new xb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        xb4 xb4Var2 = new xb4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        xb4 xb4Var3 = new xb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        xb4 xb4Var4 = new xb4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = xb4Var4;
+        b = new xb4[]{xb4Var, xb4Var2, xb4Var3, xb4Var4, new xb4("fpnv_test_sessions", -1, 1L, true), new xb4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

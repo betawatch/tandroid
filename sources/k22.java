@@ -11,9 +11,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class k22 extends jwa {
+public final class k22 extends mwa {
     public int U;
     public boolean V;
     public float W;
@@ -27,7 +27,7 @@ public final class k22 extends jwa {
         this.a0 = new Paint();
     }
 
-    @Override // jwa
+    @Override // mwa
     public final int J() {
         gz gzVar = this.b0.T;
         int max = Math.max(0, gzVar.g - gzVar.e);
@@ -40,9 +40,9 @@ public final class k22 extends jwa {
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         b32 b32Var;
-        rxb rxbVar;
+        yxb yxbVar;
         float f;
-        rxb rxbVar2;
+        yxb yxbVar2;
         int max;
         int measuredHeight;
         int i;
@@ -52,7 +52,7 @@ public final class k22 extends jwa {
         b32 b32Var2 = this.b0;
         int i4 = b32Var2.w;
         rm0 rm0Var = b32Var2.J1;
-        rxb rxbVar3 = b32Var2.a;
+        yxb yxbVar3 = b32Var2.a;
         if (b32Var2.H1 != null) {
             iz izVar = b32Var2.f3;
             if (izVar.x) {
@@ -74,7 +74,7 @@ public final class k22 extends jwa {
             wy wyVar = b32Var.b4;
             iz izVar2 = b32Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int u0 = vxb.u0(vxb.rj, rxbVar3);
+            int u0 = cyb.u0(cyb.rj, yxbVar3);
             RectF rectF2 = b32Var.q4 ? b32Var.o4 : null;
             RectF rectF3 = wyVar.e;
             int i5 = wyVar.b;
@@ -86,15 +86,15 @@ public final class k22 extends jwa {
                 i2 = u0;
                 i3 = round;
                 i = i5;
-                rxbVar = rxbVar3;
+                yxbVar = yxbVar3;
                 rectF = rectF3;
             } else {
-                float v = ms9.v(45.0f, izVar2.e, i5);
+                float v = ps9.v(45.0f, izVar2.e, i5);
                 float f4 = round - i5;
                 float f5 = measuredWidth;
                 i = i5;
                 RectF rectF4 = rectF2;
-                rxbVar = rxbVar3;
+                yxbVar = yxbVar3;
                 rectF = rectF3;
                 i2 = u0;
                 i3 = round;
@@ -116,13 +116,13 @@ public final class k22 extends jwa {
         } else {
             canvas2 = canvas;
             b32Var = b32Var2;
-            rxbVar = rxbVar3;
+            yxbVar = yxbVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
         if (rm0Var != null && b32Var.H.w > 0) {
-            jx3 j0 = b32Var.j0();
-            m54 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
+            lx3 j0 = b32Var.j0();
+            o54 emojiView = (j0 == null || !j0.e) ? null : j0.getEmojiView();
             if (emojiView != null && ((!emojiView.isLaidOut() || emojiView.getHeight() <= 0) && (measuredHeight = (int) (getMeasuredHeight() - b32Var.a0)) < getMeasuredHeight())) {
                 canvas2.save();
                 rm0Var.setBounds(i4, measuredHeight, getMeasuredWidth() - i4, getMeasuredHeight());
@@ -137,13 +137,13 @@ public final class k22 extends jwa {
         }
         int i7 = 0;
         while (i7 < 2) {
-            jx3 jx3Var = i7 == 0 ? b32Var.N1 : b32Var.Y1;
-            m54 emojiView2 = jx3Var != null ? jx3Var.getEmojiView() : null;
+            lx3 lx3Var = i7 == 0 ? b32Var.N1 : b32Var.Y1;
+            o54 emojiView2 = lx3Var != null ? lx3Var.getEmojiView() : null;
             if (emojiView2 == null || emojiView2.getVisibility() != 0 || (max = Math.max(getMeasuredHeight() - i6, (int) emojiView2.getY())) >= getMeasuredHeight()) {
-                rxbVar2 = rxbVar;
+                yxbVar2 = yxbVar;
             } else {
-                rxbVar2 = rxbVar;
-                int p1 = vxb.p1(bm.S0(i6), vxb.u0(vxb.tf, rxbVar2));
+                yxbVar2 = yxbVar;
+                int p1 = cyb.p1(bm.S0(i6), cyb.u0(cyb.tf, yxbVar2));
                 Paint paint2 = this.a0;
                 paint2.setColor(p1);
                 canvas2.save();
@@ -154,7 +154,7 @@ public final class k22 extends jwa {
             }
             i7++;
             canvas2 = canvas;
-            rxbVar = rxbVar2;
+            yxbVar = yxbVar2;
         }
     }
 
@@ -162,7 +162,7 @@ public final class k22 extends jwa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         b32 b32Var = this.b0;
         int i = b32Var.w;
-        yua yuaVar = b32Var.h2;
+        bva bvaVar = b32Var.h2;
         iz izVar = b32Var.f3;
         rm0 rm0Var = b32Var.J1;
         if (view instanceof p22) {
@@ -178,8 +178,8 @@ public final class k22 extends jwa {
             canvas.restore();
             return drawChild;
         }
-        if (view != b32Var.g2 && view != yuaVar) {
-            if (!(view instanceof m54) || rm0Var == null) {
+        if (view != b32Var.g2 && view != bvaVar) {
+            if (!(view instanceof o54) || rm0Var == null) {
                 return super.drawChild(canvas, view, j);
             }
             canvas.save();
@@ -194,7 +194,7 @@ public final class k22 extends jwa {
         if (alpha <= 0.0f) {
             return false;
         }
-        if (alpha >= 1.0f || view == yuaVar) {
+        if (alpha >= 1.0f || view == bvaVar) {
             return super.drawChild(canvas, view, j);
         }
         canvas.save();
@@ -207,7 +207,7 @@ public final class k22 extends jwa {
     @Override // android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         b32 b32Var = this.b0;
-        if (!b32Var.H1.v(motionEvent)) {
+        if (!b32Var.H1.w(motionEvent)) {
             if (motionEvent.getAction() == 0 && b32Var.f3.b[0] != 0) {
                 if (b32Var.n(getX() + motionEvent.getX(), getY() + motionEvent.getY())) {
                     if (b32Var.H1.A()) {
@@ -227,7 +227,7 @@ public final class k22 extends jwa {
     /* JADX WARN: Removed duplicated region for block: B:74:0x00eb  */
     /* JADX WARN: Removed duplicated region for block: B:85:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:92:0x00b4  */
-    @Override // jwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // mwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -278,7 +278,7 @@ public final class k22 extends jwa {
                 if (i16 == -1) {
                     i16 = 51;
                 }
-                int i17 = i16 & ov7.w1;
+                int i17 = i16 & rv7.w1;
                 int i18 = i16 & 7;
                 if (i18 == 1) {
                     i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -604,7 +604,7 @@ public final class k22 extends jwa {
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         b32 b32Var = this.b0;
-        if (b32Var.H1.v(motionEvent)) {
+        if (b32Var.H1.w(motionEvent)) {
             return true;
         }
         return !b32Var.N && super.onTouchEvent(motionEvent);
@@ -646,7 +646,7 @@ public final class k22 extends jwa {
         }
         super.setTranslationY(f + b32Var.E1);
         if (b32Var.E != 1) {
-            b32Var.H1.u();
+            b32Var.H1.v();
         }
     }
 

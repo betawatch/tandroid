@@ -17,9 +17,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y73 extends FrameLayout implements oxb {
+public final class y73 extends FrameLayout implements vxb {
     public final Drawable a;
     public final Rect b;
     public final Paint c;
@@ -56,13 +56,13 @@ public final class y73 extends FrameLayout implements oxb {
         rect.right = M;
         rect.top = M;
         rect.left = M;
-        int i = vxb.Ee;
-        rxb rxbVar = z73Var.t;
-        xyb.x(this, mutate, i, rxbVar, PorterDuff.Mode.MULTIPLY);
+        int i = cyb.Ee;
+        yxb yxbVar = z73Var.t;
+        ezb.x(this, mutate, i, yxbVar, PorterDuff.Mode.MULTIPLY);
         if (z73Var.z == 2) {
             paint.setColor(hp2.f(0.13f, -16777216, -1));
         } else {
-            paint.setColor(vxb.u0(vxb.A8, rxbVar));
+            paint.setColor(cyb.u0(cyb.A8, yxbVar));
         }
     }
 
@@ -83,9 +83,9 @@ public final class y73 extends FrameLayout implements oxb {
         float f3;
         RectF rectF2;
         byte b2;
-        gd9 gd9Var;
+        jd9 jd9Var;
         byte b3;
-        gd9 gd9Var2;
+        jd9 jd9Var2;
         byte b4;
         float f4;
         hm hmVar;
@@ -96,7 +96,7 @@ public final class y73 extends FrameLayout implements oxb {
         HashMap hashMap2;
         RectF rectF3;
         RectF rectF4;
-        gd9 gd9Var3;
+        jd9 jd9Var3;
         RectF rectF5;
         RectF rectF6;
         float f5;
@@ -104,7 +104,7 @@ public final class y73 extends FrameLayout implements oxb {
         float f7;
         float f8;
         float f9;
-        gd9 gd9Var4;
+        jd9 jd9Var4;
         RectF rectF7;
         hm hmVar2;
         int[] iArr;
@@ -120,7 +120,7 @@ public final class y73 extends FrameLayout implements oxb {
         float f17;
         float f18;
         float f19;
-        ud9 ud9Var;
+        xd9 xd9Var;
         byte b7;
         float f20;
         Canvas canvas2 = canvas;
@@ -129,29 +129,29 @@ public final class y73 extends FrameLayout implements oxb {
         byte b8 = z73Var.z;
         RectF rectF9 = z73Var.i;
         v73 v73Var = z73Var.m;
-        gd9 gd9Var5 = z73Var.n;
+        jd9 jd9Var5 = z73Var.n;
         if (z73Var.l) {
             float i4 = Utilities.i(z73Var.j, 1.0f, 0.0f);
             RectF rectF10 = bm.P;
             rectF10.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             if (b8 == 4) {
-                rectF8.set(gd9Var5.x);
+                rectF8.set(jd9Var5.x);
                 rectF8.offset(z73Var.g, z73Var.h);
             }
             bm.Y1(z73Var.j, rectF8, rectF10, rectF9);
             float U1 = bm.U1(z73Var.e, bm.M(b8 == 5 ? 20.0f : 8.0f), z73Var.j);
             HashMap hashMap3 = this.e;
             hashMap3.clear();
-            if (b8 == 1 || (gd9Var5.getDelegate() != null && gd9Var5.getDelegate().x())) {
+            if (b8 == 1 || (jd9Var5.getDelegate() != null && jd9Var5.getDelegate().y())) {
                 f = 1.0f;
-                fd9 delegate = gd9Var5.getDelegate();
+                id9 delegate = jd9Var5.getDelegate();
                 float x = getX();
                 y73 y73Var = z73Var.a;
                 z = true;
                 hashMap = hashMap3;
                 b = 4;
                 f2 = 255.0f;
-                delegate.t(canvas, rectF9, U1, x, b8 == 1 ? y73Var.getY() - bm.m : y73Var.getY() + z73Var.c.getY(), ov7.d4, true);
+                delegate.t(canvas, rectF9, U1, x, b8 == 1 ? y73Var.getY() - bm.m : y73Var.getY() + z73Var.c.getY(), rv7.d4, true);
                 canvas2 = canvas;
                 rectF = rectF9;
             } else {
@@ -183,10 +183,10 @@ public final class y73 extends FrameLayout implements oxb {
                 f2 = 255.0f;
                 z = true;
             }
-            if (gd9Var5.S0 != null) {
+            if (jd9Var5.S0 != null) {
                 canvas2.save();
                 float f21 = rectF.left;
-                float y = gd9Var5.S0.getY() + rectF.top;
+                float y = jd9Var5.S0.getY() + rectF.top;
                 if (b8 == 3 || b8 == b) {
                     b7 = 5;
                 } else {
@@ -197,19 +197,19 @@ public final class y73 extends FrameLayout implements oxb {
                         rectF2 = rectF8;
                         f3 = U1;
                         b2 = b7;
-                        canvas2.saveLayerAlpha(0.0f, 0.0f, gd9Var5.S0.getMeasuredWidth(), gd9Var5.S0.getMeasuredHeight(), (int) ((f - z73Var.j) * gd9Var5.S0.getAlpha() * f2), 31);
-                        gd9Var5.S0.draw(canvas2);
+                        canvas2.saveLayerAlpha(0.0f, 0.0f, jd9Var5.S0.getMeasuredWidth(), jd9Var5.S0.getMeasuredHeight(), (int) ((f - z73Var.j) * jd9Var5.S0.getAlpha() * f2), 31);
+                        jd9Var5.S0.draw(canvas2);
                         canvas2.restore();
                         canvas2.restore();
                     }
                 }
-                f20 = gd9Var5.x.top;
+                f20 = jd9Var5.x.top;
                 canvas2.translate(f21, y - f20);
                 rectF2 = rectF8;
                 f3 = U1;
                 b2 = b7;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, gd9Var5.S0.getMeasuredWidth(), gd9Var5.S0.getMeasuredHeight(), (int) ((f - z73Var.j) * gd9Var5.S0.getAlpha() * f2), 31);
-                gd9Var5.S0.draw(canvas2);
+                canvas2.saveLayerAlpha(0.0f, 0.0f, jd9Var5.S0.getMeasuredWidth(), jd9Var5.S0.getMeasuredHeight(), (int) ((f - z73Var.j) * jd9Var5.S0.getAlpha() * f2), 31);
+                jd9Var5.S0.draw(canvas2);
                 canvas2.restore();
                 canvas2.restore();
             } else {
@@ -217,20 +217,20 @@ public final class y73 extends FrameLayout implements oxb {
                 rectF2 = rectF8;
                 b2 = 5;
             }
-            float width = (rectF.width() - gd9Var5.x.width()) + (rectF.left - gd9Var5.x.left);
+            float width = (rectF.width() - jd9Var5.x.width()) + (rectF.left - jd9Var5.x.left);
             if (z73Var.j > 0.05f || b8 == b2) {
                 canvas2.save();
-                canvas2.translate(width, (rectF.height() - gd9Var5.x.height()) + (rectF.top - gd9Var5.x.top));
-                float max = (Math.max(0.25f, Math.min(gd9Var5.w, f)) - 0.25f) / 0.75f;
+                canvas2.translate(width, (rectF.height() - jd9Var5.x.height()) + (rectF.top - jd9Var5.x.top));
+                float max = (Math.max(0.25f, Math.min(jd9Var5.w, f)) - 0.25f) / 0.75f;
                 Canvas canvas3 = canvas2;
-                gd9Var5.c(gd9Var5.F * max, max, gd9Var5.G * max, gd9Var5.N0 == b2 ? ov7.d4 : (int) go4.y(1.0f, gd9Var5.x0, Utilities.i(gd9Var5.x0 / 0.2f, 1.0f, 0.0f), f2), canvas3);
-                gd9Var = gd9Var5;
+                jd9Var5.c(jd9Var5.F * max, max, jd9Var5.G * max, jd9Var5.N0 == b2 ? rv7.d4 : (int) io4.y(1.0f, jd9Var5.x0, Utilities.i(jd9Var5.x0 / 0.2f, 1.0f, 0.0f), f2), canvas3);
+                jd9Var = jd9Var5;
                 canvas2 = canvas3;
                 canvas2.restore();
                 b3 = 5;
             } else {
                 b3 = b2;
-                gd9Var = gd9Var5;
+                jd9Var = jd9Var5;
             }
             if (b8 == b3) {
                 this.w.rewind();
@@ -243,17 +243,17 @@ public final class y73 extends FrameLayout implements oxb {
             this.n = 1.0f;
             this.r = 0.0f;
             this.s = 0.0f;
-            if (gd9Var != null) {
+            if (jd9Var != null) {
                 for (int childCount = v73Var.i0.getChildCount() - 1; childCount >= 0; childCount--) {
-                    if (v73Var.i0.getChildAt(childCount) instanceof r9a) {
-                        r9a r9aVar = (r9a) v73Var.i0.getChildAt(childCount);
-                        if (r9aVar.E && (ud9Var = r9aVar.y) != null) {
-                            hashMap.put(ud9Var, r9aVar);
+                    if (v73Var.i0.getChildAt(childCount) instanceof u9a) {
+                        u9a u9aVar = (u9a) v73Var.i0.getChildAt(childCount);
+                        if (u9aVar.E && (xd9Var = u9aVar.y) != null) {
+                            hashMap.put(xd9Var, u9aVar);
                         }
                     }
                 }
                 int save = canvas2.save();
-                canvas2.translate(rectF.left, go4.z(1.0f, z73Var.j, gd9Var.d() + gd9Var.getTopOffset(), rectF.top));
+                canvas2.translate(rectF.left, io4.z(1.0f, z73Var.j, jd9Var.d() + jd9Var.getTopOffset(), rectF.top));
                 float max2 = Math.max(1.0f - (v73Var.j0.getVisibility() == 0 ? v73Var.j0.getAlpha() : 0.0f), 1.0f - z73Var.j);
                 if (max2 != 1.0f) {
                     canvas2.saveLayerAlpha(0.0f, 0.0f, rectF.width(), rectF.height(), (int) (max2 * 255.0f), 31);
@@ -276,8 +276,8 @@ public final class y73 extends FrameLayout implements oxb {
                 }
                 int i7 = -1;
                 int i8 = -1;
-                while (i8 < gd9Var.b.getChildCount()) {
-                    View childAt = i8 == i7 ? gd9Var.A0 : gd9Var.b.getChildAt(i8);
+                while (i8 < jd9Var.b.getChildCount()) {
+                    View childAt = i8 == i7 ? jd9Var.A0 : jd9Var.b.getChildAt(i8);
                     if (childAt.getLeft() < 0 || childAt.getVisibility() == 8) {
                         i = i8;
                         b5 = b8;
@@ -286,32 +286,32 @@ public final class y73 extends FrameLayout implements oxb {
                         hashMap2 = hashMap;
                         rectF3 = rectF2;
                         rectF4 = rectF;
-                        gd9Var3 = gd9Var;
+                        jd9Var3 = jd9Var;
                     } else {
                         canvas2.save();
-                        if (childAt instanceof ed9) {
-                            ed9 ed9Var = (ed9) childAt;
-                            dd9 dd9Var = ed9Var.a;
-                            dd9 dd9Var2 = ed9Var.b;
-                            tt8 tt8Var = ed9Var.f;
-                            if (tt8Var != null) {
-                                tt8Var.setAlpha(1.0f - z73Var.j);
+                        if (childAt instanceof hd9) {
+                            hd9 hd9Var = (hd9) childAt;
+                            gd9 gd9Var = hd9Var.a;
+                            gd9 gd9Var2 = hd9Var.b;
+                            wt8 wt8Var = hd9Var.f;
+                            if (wt8Var != null) {
+                                wt8Var.setAlpha(1.0f - z73Var.j);
                             }
-                            r9a r9aVar2 = (r9a) hashMap.get(ed9Var.e);
-                            if (r9aVar2 != null) {
+                            u9a u9aVar2 = (u9a) hashMap.get(hd9Var.e);
+                            if (u9aVar2 != null) {
                                 float x3 = childAt.getX();
                                 float y3 = childAt.getY();
                                 if (i8 == -1) {
-                                    x3 -= gd9Var.b.getX();
-                                    f10 = y3 - gd9Var.b.getY();
+                                    x3 -= jd9Var.b.getX();
+                                    f10 = y3 - jd9Var.b.getY();
                                 } else {
                                     f10 = y3;
                                 }
                                 i = i8;
-                                float x4 = ((v73Var.i0.getX() + (v73Var.getX() + r9aVar2.getX())) - dd9Var2.getX()) - bm.M(1.0f);
-                                float y4 = (v73Var.i0.getY() + (v73Var.h0.getY() + (v73Var.getY() + r9aVar2.getY()))) - dd9Var2.getY();
-                                float measuredWidth = r9aVar2.getMeasuredWidth();
-                                if (r9aVar2.M) {
+                                float x4 = ((v73Var.i0.getX() + (v73Var.getX() + u9aVar2.getX())) - gd9Var2.getX()) - bm.M(1.0f);
+                                float y4 = (v73Var.i0.getY() + (v73Var.h0.getY() + (v73Var.getY() + u9aVar2.getY()))) - gd9Var2.getY();
+                                float measuredWidth = u9aVar2.getMeasuredWidth();
+                                if (u9aVar2.M) {
                                     b6 = 4;
                                 } else {
                                     b6 = 4;
@@ -324,15 +324,15 @@ public final class y73 extends FrameLayout implements oxb {
                                         float f24 = x3;
                                         float U13 = bm.U1(f10, f23, z73Var.j);
                                         float f25 = f10;
-                                        float measuredWidth2 = measuredWidth / dd9Var2.getMeasuredWidth();
+                                        float measuredWidth2 = measuredWidth / gd9Var2.getMeasuredWidth();
                                         i3 = save;
                                         rectF5 = rectF;
                                         f9 = bm.U1(1.0f, measuredWidth2, z73Var.j);
-                                        if (ed9Var.E != 0) {
+                                        if (hd9Var.E != 0) {
                                             f14 = bm.M(6.0f);
                                             f16 = f14;
                                             f15 = 0.0f;
-                                        } else if (ed9Var.x) {
+                                        } else if (hd9Var.x) {
                                             f14 = bm.M(6.0f);
                                             f15 = f14;
                                             f16 = f15;
@@ -381,7 +381,7 @@ public final class y73 extends FrameLayout implements oxb {
                                     f11 = x4;
                                     f12 = measuredWidth;
                                 }
-                                float f26 = r9aVar2.M ? 0.95f * f12 : f12;
+                                float f26 = u9aVar2.M ? 0.95f * f12 : f12;
                                 float f27 = (measuredWidth - f26) / f4;
                                 measuredWidth = f26;
                                 f13 = f11 + f27;
@@ -393,11 +393,11 @@ public final class y73 extends FrameLayout implements oxb {
                                 float f242 = x3;
                                 float U132 = bm.U1(f10, f232, z73Var.j);
                                 float f252 = f10;
-                                float measuredWidth22 = measuredWidth / dd9Var2.getMeasuredWidth();
+                                float measuredWidth22 = measuredWidth / gd9Var2.getMeasuredWidth();
                                 i3 = save;
                                 rectF5 = rectF;
                                 f9 = bm.U1(1.0f, measuredWidth22, z73Var.j);
-                                if (ed9Var.E != 0) {
+                                if (hd9Var.E != 0) {
                                 }
                                 f17 = 0.0f;
                                 canvas2.translate(U122, U132);
@@ -417,37 +417,37 @@ public final class y73 extends FrameLayout implements oxb {
                                 i3 = save;
                                 hashMap2 = hashMap;
                                 rectF6 = rectF2;
-                                canvas2.translate(dd9Var2.getX() + childAt.getX(), dd9Var2.getY() + childAt.getY());
+                                canvas2.translate(gd9Var2.getX() + childAt.getX(), gd9Var2.getY() + childAt.getY());
                                 f5 = 0.0f;
                                 f6 = 0.0f;
                                 f7 = 0.0f;
                                 f8 = 0.0f;
                                 f9 = 1.0f;
                             }
-                            if (r9aVar2 != null) {
-                                if (r9aVar2.M) {
-                                    float measuredWidth3 = ed9Var.getMeasuredWidth() / f4;
-                                    float measuredHeight = ed9Var.getMeasuredHeight() / f4;
-                                    float measuredWidth4 = ed9Var.getMeasuredWidth() - bm.M(f4);
-                                    float U14 = bm.U1(measuredWidth4, (r9aVar2.getMeasuredWidth() - bm.M(f4)) / f9, z73Var.j);
+                            if (u9aVar2 != null) {
+                                if (u9aVar2.M) {
+                                    float measuredWidth3 = hd9Var.getMeasuredWidth() / f4;
+                                    float measuredHeight = hd9Var.getMeasuredHeight() / f4;
+                                    float measuredWidth4 = hd9Var.getMeasuredWidth() - bm.M(f4);
+                                    float U14 = bm.U1(measuredWidth4, (u9aVar2.getMeasuredWidth() - bm.M(f4)) / f9, z73Var.j);
                                     RectF rectF11 = bm.P;
                                     float f28 = U14 / f4;
                                     rectF7 = rectF6;
-                                    gd9Var4 = gd9Var;
+                                    jd9Var4 = jd9Var;
                                     rectF11.set(measuredWidth3 - f28, measuredHeight - f28, measuredWidth3 + f28, measuredHeight + f28);
                                     float U15 = bm.U1(measuredWidth4 / f4, bm.M(4.0f), z73Var.j);
                                     canvas2.drawRoundRect(rectF11, U15, U15, v73Var.M);
                                 } else {
-                                    gd9Var4 = gd9Var;
+                                    jd9Var4 = jd9Var;
                                     rectF7 = rectF6;
                                 }
-                                ed9Var.y = false;
+                                hd9Var.y = false;
                                 if (f5 == 0.0f) {
-                                    ed9Var.draw(canvas2);
+                                    hd9Var.draw(canvas2);
                                 } else {
-                                    ImageReceiver imageReceiver = dd9Var2.getImageReceiver();
-                                    ed9Var.a();
-                                    qm qmVar = dd9Var2.e;
+                                    ImageReceiver imageReceiver = gd9Var2.getImageReceiver();
+                                    hd9Var.a();
+                                    qm qmVar = gd9Var2.e;
                                     if (qmVar != null && (hmVar3 = qmVar.k) != null) {
                                         imageReceiver = hmVar3;
                                     }
@@ -462,40 +462,40 @@ public final class y73 extends FrameLayout implements oxb {
                                         i9++;
                                     }
                                     imageReceiver.r0((int) bm.U1(f6, 0.0f, z73Var.j), (int) bm.U1(f7, 0.0f, z73Var.j), (int) bm.U1(f8, 0.0f, z73Var.j), (int) bm.U1(f5, 0.0f, z73Var.j));
-                                    ed9Var.draw(canvas2);
+                                    hd9Var.draw(canvas2);
                                     imageReceiver.s0(iArr);
                                 }
                                 boolean z3 = z;
-                                ed9Var.y = z3;
-                                if (!r9aVar2.b) {
-                                    r9aVar2.b = z3;
-                                    r9aVar2.invalidate();
+                                hd9Var.y = z3;
+                                if (!u9aVar2.b) {
+                                    u9aVar2.b = z3;
+                                    u9aVar2.invalidate();
                                 }
                             } else {
-                                gd9Var4 = gd9Var;
+                                jd9Var4 = jd9Var;
                                 rectF7 = rectF6;
-                                if (ed9Var.r && dd9Var2.getImageReceiver().y() == null) {
-                                    float alpha = dd9Var.getImageReceiver().getAlpha();
-                                    dd9Var.getImageReceiver().setAlpha((1.0f - i4) * alpha);
-                                    dd9Var.draw(canvas2);
-                                    dd9Var.getImageReceiver().setAlpha(alpha);
+                                if (hd9Var.r && gd9Var2.getImageReceiver().y() == null) {
+                                    float alpha = gd9Var.getImageReceiver().getAlpha();
+                                    gd9Var.getImageReceiver().setAlpha((1.0f - i4) * alpha);
+                                    gd9Var.draw(canvas2);
+                                    gd9Var.getImageReceiver().setAlpha(alpha);
                                 } else {
-                                    ed9Var.a();
-                                    ImageReceiver imageReceiver2 = dd9Var2.getImageReceiver();
-                                    qm qmVar2 = dd9Var2.e;
+                                    hd9Var.a();
+                                    ImageReceiver imageReceiver2 = gd9Var2.getImageReceiver();
+                                    qm qmVar2 = gd9Var2.e;
                                     if (qmVar2 != null && (hmVar2 = qmVar2.k) != null) {
                                         imageReceiver2 = hmVar2;
                                     }
                                     float alpha2 = imageReceiver2.getAlpha();
                                     imageReceiver2.setAlpha((1.0f - i4) * alpha2);
-                                    dd9Var2.draw(canvas2);
+                                    gd9Var2.draw(canvas2);
                                     imageReceiver2.setAlpha(alpha2);
                                 }
                             }
-                            if (dd9Var2.getVisibility() != 0) {
+                            if (gd9Var2.getVisibility() != 0) {
                                 invalidate();
                             }
-                            gd9Var3 = gd9Var4;
+                            jd9Var3 = jd9Var4;
                             rectF4 = rectF5;
                             rectF3 = rectF7;
                             i2 = -1;
@@ -505,10 +505,10 @@ public final class y73 extends FrameLayout implements oxb {
                             b5 = b8;
                             i3 = save;
                             hashMap2 = hashMap;
-                            gd9Var3 = gd9Var;
+                            jd9Var3 = jd9Var;
                             rectF3 = rectF2;
                             rectF4 = rectF12;
-                            canvas2.translate((rectF12.width() + childAt.getX()) - gd9Var3.x.width(), (childAt.getY() + rectF3.top) - rectF4.top);
+                            canvas2.translate((rectF12.width() + childAt.getX()) - jd9Var3.x.width(), (childAt.getY() + rectF3.top) - rectF4.top);
                             i2 = -1;
                             canvas2.saveLayerAlpha(0.0f, 0.0f, childAt.getMeasuredWidth(), childAt.getMeasuredHeight(), (int) ((1.0f - i4) * 255.0f), 31);
                             float f29 = 1.0f - z73Var.j;
@@ -519,7 +519,7 @@ public final class y73 extends FrameLayout implements oxb {
                         canvas2.restore();
                     }
                     i8 = i + 1;
-                    gd9Var = gd9Var3;
+                    jd9Var = jd9Var3;
                     rectF2 = rectF3;
                     rectF = rectF4;
                     i7 = i2;
@@ -528,11 +528,11 @@ public final class y73 extends FrameLayout implements oxb {
                     save = i3;
                     z = true;
                 }
-                gd9Var2 = gd9Var;
+                jd9Var2 = jd9Var;
                 b4 = b8;
                 canvas2.restoreToCount(save);
             } else {
-                gd9Var2 = gd9Var;
+                jd9Var2 = jd9Var;
                 b4 = b8;
                 f4 = 2.0f;
             }
@@ -540,51 +540,51 @@ public final class y73 extends FrameLayout implements oxb {
             int i10 = z73Var.G;
             if (i10 < 5) {
                 if (i10 == 3) {
-                    gd9Var2.setSkipDraw(true);
+                    jd9Var2.setSkipDraw(true);
                 }
                 z73Var.G++;
             }
             Paint paint2 = v73Var.Z1;
-            f9a f9aVar = v73Var.i0;
+            i9a i9aVar = v73Var.i0;
             ImageReceiver imageReceiver3 = v73Var.W0;
             if (v73Var.T0 != null) {
                 imageReceiver3.p0(this);
-                r9a r9aVar3 = v73Var.T0;
-                if (r9aVar3 != null) {
+                u9a u9aVar3 = v73Var.T0;
+                if (u9aVar3 != null) {
                     float f30 = v73Var.V0;
                     if (f30 != 1.0f && !v73Var.U0 && v73Var.i1) {
                         float f31 = f30 + 0.010666667f;
                         v73Var.V0 = f31;
                         if (f31 >= 1.0f) {
                             v73Var.V0 = 1.0f;
-                            haa haaVar = v73Var.I;
-                            if (haaVar != null) {
-                                boolean z4 = r9aVar3.s;
-                                gd9 gd9Var6 = (gd9) ((pv2) haaVar).a;
+                            kaa kaaVar = v73Var.I;
+                            if (kaaVar != null) {
+                                boolean z4 = u9aVar3.s;
+                                jd9 jd9Var6 = (jd9) ((pv2) kaaVar).a;
                                 if (z4) {
-                                    gd9Var6.i(r9aVar3, r9aVar3.y, true);
+                                    jd9Var6.i(u9aVar3, u9aVar3.y, true);
                                 } else {
-                                    long j = r9aVar3.e.documentId;
-                                    ud9 ud9Var2 = new ud9();
-                                    ud9Var2.g = j;
-                                    ud9Var2.h = j;
-                                    gd9Var6.i(r9aVar3, ud9Var2, true);
+                                    long j = u9aVar3.e.documentId;
+                                    xd9 xd9Var2 = new xd9();
+                                    xd9Var2.g = j;
+                                    xd9Var2.h = j;
+                                    jd9Var6.i(u9aVar3, xd9Var2, true);
                                 }
                             }
                         }
-                        r9a r9aVar4 = v73Var.T0;
+                        u9a u9aVar4 = v73Var.T0;
                         f30 = v73Var.V0;
-                        r9aVar4.H = f30;
+                        u9aVar4.H = f30;
                     }
                     float f32 = (f30 * f4) + 1.0f;
                     canvas2.save();
-                    canvas2.translate(v73Var.T0.getX() + f9aVar.getX(), v73Var.T0.getY() + f9aVar.getY() + v73Var.h0.getY());
-                    paint2.setColor(vxb.u0(vxb.A8, v73Var.a1));
+                    canvas2.translate(v73Var.T0.getX() + i9aVar.getX(), v73Var.T0.getY() + i9aVar.getY() + v73Var.h0.getY());
+                    paint2.setColor(cyb.u0(cyb.A8, v73Var.a1));
                     canvas2.drawRect(0.0f, 0.0f, v73Var.T0.getMeasuredWidth(), v73Var.T0.getMeasuredHeight(), paint2);
                     canvas2.scale(f32, f32, v73Var.T0.getMeasuredWidth() / f4, v73Var.T0.getMeasuredHeight());
-                    r9a r9aVar5 = v73Var.T0;
-                    if (!r9aVar5.s) {
-                        imageReceiver3 = r9aVar5.r;
+                    u9a u9aVar5 = v73Var.T0;
+                    if (!u9aVar5.s) {
+                        imageReceiver3 = u9aVar5.r;
                     }
                     qm qmVar3 = v73Var.X0;
                     if (qmVar3 != null && (hmVar = qmVar3.k) != null && hmVar.B()) {
@@ -604,10 +604,10 @@ public final class y73 extends FrameLayout implements oxb {
             if (z73Var.y != null) {
                 invalidate();
             }
-            Runnable runnable = yo5.c;
+            Runnable runnable = ap5.c;
             if (runnable != null) {
                 runnable.run();
-                yo5.c = null;
+                ap5.c = null;
             }
         }
     }
@@ -616,8 +616,8 @@ public final class y73 extends FrameLayout implements oxb {
     public final void invalidate() {
         super.invalidate();
         z73 z73Var = this.x;
-        gd9 gd9Var = z73Var.n;
-        if (z73Var.z == 1 || !(gd9Var == null || gd9Var.getDelegate() == null || !gd9Var.getDelegate().x())) {
+        jd9 jd9Var = z73Var.n;
+        if (z73Var.z == 1 || !(jd9Var == null || jd9Var.getDelegate() == null || !jd9Var.getDelegate().y())) {
             z73Var.m.g0.invalidate();
         }
     }
@@ -633,10 +633,10 @@ public final class y73 extends FrameLayout implements oxb {
         int M;
         int M2;
         z73 z73Var = this.x;
-        gd9 gd9Var = z73Var.n;
+        jd9 jd9Var = z73Var.n;
         byte b = z73Var.z;
         if (b == 1 || b == 2 || b == 4) {
-            measuredWidth = gd9Var.getMeasuredWidth();
+            measuredWidth = jd9Var.getMeasuredWidth();
         } else if (b == 5) {
             measuredWidth = bm.M(12.0f) + (bm.M(36.0f) << 3);
         } else {
@@ -647,7 +647,7 @@ public final class y73 extends FrameLayout implements oxb {
             }
         }
         if (b != 4) {
-            if (gd9Var.G0) {
+            if (jd9Var.G0) {
                 int ceil = (int) Math.ceil(z73Var.p.size() / 8.0f);
                 if (ceil <= 8) {
                     i3 = bm.M(8.0f) + (bm.M(36.0f) * ceil);
@@ -671,7 +671,7 @@ public final class y73 extends FrameLayout implements oxb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         Paint paint;
         try {
@@ -679,14 +679,14 @@ public final class y73 extends FrameLayout implements oxb {
             if (z73Var.z == 2 || (paint = this.c) == null) {
                 return;
             }
-            paint.setColor(vxb.u0(vxb.A8, z73Var.t));
+            paint.setColor(cyb.u0(cyb.A8, z73Var.t));
             invalidate();
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

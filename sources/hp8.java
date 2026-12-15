@@ -1,30 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hp8 extends ss4 {
-    public final z1c f;
+public final class hp8 extends h2c {
+    public static final Object j = new Object();
+    public final kz6 e;
+    public final boolean f;
+    public final boolean g;
+    public final ez6 h;
+    public final long i;
 
-    public hp8(a2c a2cVar) {
-        super(a2cVar);
-        this.f = new z1c();
+    public hp8(ip8 ip8Var) {
+        this.e = ip8Var.u();
+        this.f = ip8Var.c0();
+        this.g = ip8Var.u0();
+        this.h = ip8Var.P0() ? ez6.f : null;
+        this.i = nmc.T(ip8Var.z());
     }
 
-    @Override // ss4, a2c
-    public final x1c f(int i, x1c x1cVar, boolean z) {
-        a2c a2cVar = this.e;
-        x1c f = a2cVar.f(i, x1cVar, z);
-        if (!a2cVar.m(f.c, this.f, 0L).a()) {
-            f.f = true;
-            return f;
-        }
-        Object obj = x1cVar.a;
-        Object obj2 = x1cVar.b;
-        int i2 = x1cVar.c;
-        long j = x1cVar.d;
-        long j2 = x1cVar.e;
+    @Override // h2c
+    public final int b(Object obj) {
+        return j != obj ? -1 : 0;
+    }
+
+    @Override // h2c
+    public final e2c f(int i, e2c e2cVar, boolean z) {
         ha haVar = ha.c;
-        f.h(obj, obj2, i2, j, j2, true);
-        return f;
+        Object obj = j;
+        e2cVar.h(obj, obj, 0, this.i, 0L, false);
+        return e2cVar;
+    }
+
+    @Override // h2c
+    public final int h() {
+        return 1;
+    }
+
+    @Override // h2c
+    public final Object l(int i) {
+        return j;
+    }
+
+    @Override // h2c
+    public final g2c m(int i, g2c g2cVar, long j2) {
+        g2cVar.b(j, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, this.f, this.g, this.h, 0L, this.i, 0, 0, 0L);
+        g2cVar.j = false;
+        return g2cVar;
+    }
+
+    @Override // h2c
+    public final int o() {
+        return 1;
     }
 }

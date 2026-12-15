@@ -6,22 +6,22 @@ import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class w92 extends mf0 {
     public final v92 H;
     public final /* synthetic */ e I;
     public final /* synthetic */ boolean J;
-    public final /* synthetic */ rxb K;
+    public final /* synthetic */ yxb K;
     public final /* synthetic */ aa2 L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w92(aa2 aa2Var, Context context, e eVar, boolean z, rxb rxbVar) {
+    public w92(aa2 aa2Var, Context context, e eVar, boolean z, yxb yxbVar) {
         super(context);
         this.L = aa2Var;
         this.I = eVar;
         this.J = z;
-        this.K = rxbVar;
+        this.K = yxbVar;
         this.H = new v92(this);
     }
 
@@ -47,9 +47,9 @@ public final class w92 extends mf0 {
             j = gw1Var.a();
         } else {
             e eVar = this.I;
-            j = eVar instanceof s9c ? -((s9c) eVar).a : 0L;
+            j = eVar instanceof z9c ? -((z9c) eVar).a : 0L;
         }
-        ogb.h(j, canvas, this.a, v92Var);
+        rgb.h(j, canvas, this.a, v92Var);
     }
 
     @Override // android.view.View
@@ -58,8 +58,8 @@ public final class w92 extends mf0 {
         if (!this.J || !getImageReceiver().E()) {
             accessibilityNodeInfo.setVisibleToUser(false);
         } else {
-            accessibilityNodeInfo.setText(fi6.M0(2131754793, null));
-            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, fi6.M0(2131747459, null)));
+            accessibilityNodeInfo.setText(hi6.M0(2131754793, null));
+            accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, hi6.M0(2131747459, null)));
         }
     }
 

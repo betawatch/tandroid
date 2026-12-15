@@ -1,57 +1,22 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fi9 extends wu5 {
-    public static final fi9 e = new fi9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class fi9 {
+    public ri9 a;
+    public ri9 b;
+    public qe6 c;
+    public xb4[] d;
+    public boolean e;
+    public short f;
 
-    public fi9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        a7f.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // wu5, qu5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // qu5
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override // qu5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // qu5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // qu5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final qq4 a() {
+        boolean z = false;
+        j7f.a("Must set register function", this.a != null);
+        j7f.a("Must set unregister function", this.b != null);
+        j7f.a("Must set holder", this.c != null);
+        oe6 oe6Var = this.c.b;
+        j7f.i(oe6Var, "Key must not be null");
+        return new qq4(new xhd(this, this.c, this.d, this.e, this.f), new eza(this, oe6Var, z, (byte) 10), (byte) 20);
     }
 }

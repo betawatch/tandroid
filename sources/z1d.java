@@ -1,28 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class z1d implements ov3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f2d b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
 
-    public /* synthetic */ z1d(f2d f2dVar, byte b) {
-        this.a = b;
-        this.b = f2dVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class z1d extends FrameLayout {
+    public final /* synthetic */ c2d a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z1d(c2d c2dVar, Context context) {
+        super(context);
+        this.a = c2dVar;
     }
 
-    @Override // ov3
-    public final void a(jza jzaVar, float f, float f2) {
-        byte b = this.a;
-        f2d f2dVar = this.b;
-        switch (b) {
-            case 0:
-                f2dVar.c.setScaleX(f);
-                f2dVar.c.setScaleY(f);
-                break;
-            default:
-                f2dVar.Q = f2;
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(-getLeft(), -getTop());
+        v4d v4dVar = this.a.j;
+        v4dVar.c(canvas);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        if (v4dVar.d()) {
+            postInvalidateOnAnimation();
         }
     }
 }

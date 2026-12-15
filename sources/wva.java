@@ -1,26 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class wva extends rz2 {
-    public gq7 a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ yva d;
-    public int e;
+public final class wva extends f4c {
+    public final short c;
+    public final short d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wva(yva yvaVar, qz2 qz2Var) {
-        super(qz2Var);
-        this.d = yvaVar;
+    public wva(f4c f4cVar, int i, int i2) {
+        super(f4cVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(null, this);
+    @Override // f4c
+    public final void a(al0 al0Var, byte[] bArr) {
+        al0Var.b(this.c, this.d);
+    }
+
+    public final String toString() {
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

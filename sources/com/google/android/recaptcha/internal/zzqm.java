@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class zzqm implements Iterable, Serializable {
     public static final zzqm zzb = new zzqk(zzsv.zzb);
@@ -21,14 +21,14 @@ public abstract class zzqm implements Iterable, Serializable {
             return i4;
         }
         if (i < 0) {
-            tu3.g(go4.n(i, "Beginning index: ", " < 0"));
+            vu3.g(io4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         if (i2 < i) {
-            tu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
+            vu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
             return 0;
         }
-        tu3.g(o40.i(i2, i3, "End index: ", " >= "));
+        vu3.g(o40.i(i2, i3, "End index: ", " >= "));
         return 0;
     }
 

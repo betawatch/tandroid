@@ -5,15 +5,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class be0 implements za4 {
-    public final p68 a;
+public final class be0 implements bb4 {
+    public final s68 a;
     public final ae0 b;
     public final boolean c;
-    public final ktf d;
+    public final utf d;
     public byte e;
-    public bb4 f;
+    public db4 f;
     public ce0 g;
     public long h;
     public ek2[] i;
@@ -25,12 +25,12 @@ public final class be0 implements za4 {
     public int o;
     public boolean p;
 
-    public be0(int i, ktf ktfVar) {
-        this.d = ktfVar;
+    public be0(int i, utf utfVar) {
+        this.d = utfVar;
         this.c = (i & 1) == 0;
-        this.a = new p68(12);
+        this.a = new s68(12);
         this.b = new ae0();
-        this.f = new ukf((byte) 22);
+        this.f = new elf((byte) 22);
         this.i = new ek2[0];
         this.m = -1L;
         this.n = -1L;
@@ -43,11 +43,11 @@ public final class be0 implements za4 {
     /* JADX WARN: Removed duplicated region for block: B:179:0x03ad  */
     /* JADX WARN: Removed duplicated region for block: B:64:0x010d  */
     /* JADX WARN: Removed duplicated region for block: B:66:0x0114  */
-    @Override // za4
+    @Override // bb4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(ab4 ab4Var, e31 e31Var) {
+    public final int b(cb4 cb4Var, e31 e31Var) {
         boolean z;
         ek2 ek2Var;
         int i;
@@ -58,7 +58,7 @@ public final class be0 implements za4 {
         long j2 = this.j;
         int i4 = 0;
         if (j2 != -1) {
-            long j3 = ((yd3) ab4Var).d;
+            long j3 = ((yd3) cb4Var).d;
             if (j2 < j3 || j2 > 262144 + j3) {
                 e31Var.a = j2;
                 z = true;
@@ -71,84 +71,84 @@ public final class be0 implements za4 {
                 ek2 ek2Var3 = null;
                 ae0 ae0Var = this.b;
                 int i6 = 2;
-                p68 p68Var = this.a;
+                s68 s68Var = this.a;
                 switch (b) {
                     case 0:
-                        if (!c(ab4Var)) {
-                            throw s68.a("AVI Header List not found", null);
+                        if (!c(cb4Var)) {
+                            throw v68.a("AVI Header List not found", null);
                         }
-                        ((yd3) ab4Var).l(12, false);
+                        ((yd3) cb4Var).l(12, false);
                         this.e = (byte) 1;
                         return 0;
                     case 1:
-                        ((yd3) ab4Var).d(p68Var.a, 0, 12, false);
-                        p68Var.N(0);
-                        ae0Var.a = p68Var.o();
-                        ae0Var.b = p68Var.o();
+                        ((yd3) cb4Var).d(s68Var.a, 0, 12, false);
+                        s68Var.N(0);
+                        ae0Var.a = s68Var.o();
+                        ae0Var.b = s68Var.o();
                         ae0Var.c = 0;
                         if (ae0Var.a != 1414744396) {
-                            throw s68.a("LIST expected, found: " + ae0Var.a, null);
+                            throw v68.a("LIST expected, found: " + ae0Var.a, null);
                         }
-                        int o = p68Var.o();
+                        int o = s68Var.o();
                         ae0Var.c = o;
                         if (o == 1819436136) {
                             this.l = ae0Var.b;
                             this.e = (byte) 2;
                             return 0;
                         }
-                        throw s68.a("hdrl expected, found: " + ae0Var.c, null);
+                        throw v68.a("hdrl expected, found: " + ae0Var.c, null);
                     case 2:
                         int i7 = this.l - 4;
-                        p68 p68Var2 = new p68(i7);
-                        ((yd3) ab4Var).d(p68Var2.a, 0, i7, false);
-                        td6 b2 = td6.b(1819436136, p68Var2);
+                        s68 s68Var2 = new s68(i7);
+                        ((yd3) cb4Var).d(s68Var2.a, 0, i7, false);
+                        vd6 b2 = vd6.b(1819436136, s68Var2);
                         int i8 = b2.b;
                         if (i8 != 1819436136) {
-                            throw s68.a("Unexpected header list type " + i8, null);
+                            throw v68.a("Unexpected header list type " + i8, null);
                         }
                         ce0 ce0Var = (ce0) b2.a(ce0.class);
                         if (ce0Var == null) {
-                            throw s68.a("AviHeader not found", null);
+                            throw v68.a("AviHeader not found", null);
                         }
                         this.g = ce0Var;
                         this.h = ce0Var.c * ce0Var.a;
                         ArrayList arrayList = new ArrayList();
-                        uu5 listIterator = b2.a.listIterator(0);
+                        wu5 listIterator = b2.a.listIterator(0);
                         int i9 = 0;
                         while (listIterator.hasNext()) {
                             yd0 yd0Var = (yd0) listIterator.next();
                             if (yd0Var.getType() == 1819440243) {
-                                td6 td6Var = (td6) yd0Var;
+                                vd6 vd6Var = (vd6) yd0Var;
                                 int i10 = i9 + 1;
-                                de0 de0Var = (de0) td6Var.a(de0.class);
-                                mmb mmbVar = (mmb) td6Var.a(mmb.class);
+                                de0 de0Var = (de0) vd6Var.a(de0.class);
+                                tmb tmbVar = (tmb) vd6Var.a(tmb.class);
                                 if (de0Var == null) {
-                                    zpd.f("AviExtractor", "Missing Stream Header");
-                                } else if (mmbVar == null) {
-                                    zpd.f("AviExtractor", "Missing Stream Format");
+                                    jqd.f("AviExtractor", "Missing Stream Header");
+                                } else if (tmbVar == null) {
+                                    jqd.f("AviExtractor", "Missing Stream Format");
                                 } else {
                                     long j4 = de0Var.c;
-                                    String str = gmc.a;
-                                    long b0 = gmc.b0(de0Var.d, de0Var.b * 1000000, j4, RoundingMode.DOWN);
-                                    fs4 fs4Var = mmbVar.a;
-                                    es4 a = fs4Var.a();
+                                    String str = nmc.a;
+                                    long b0 = nmc.b0(de0Var.d, de0Var.b * 1000000, j4, RoundingMode.DOWN);
+                                    hs4 hs4Var = tmbVar.a;
+                                    gs4 a = hs4Var.a();
                                     a.a = Integer.toString(i9);
                                     int i11 = de0Var.e;
                                     if (i11 != 0) {
                                         a.t = i11;
                                     }
-                                    omb ombVar = (omb) td6Var.a(omb.class);
-                                    if (ombVar != null) {
-                                        a.b = ombVar.a;
+                                    vmb vmbVar = (vmb) vd6Var.a(vmb.class);
+                                    if (vmbVar != null) {
+                                        a.b = vmbVar.a;
                                     }
-                                    int h = qm7.h(fs4Var.t);
+                                    int h = tm7.h(hs4Var.t);
                                     if (h == 1 || h == i6) {
-                                        wbc m0 = this.f.m0(i9, h);
-                                        fs4 fs4Var2 = new fs4(a);
-                                        m0.g(fs4Var2);
+                                        dcc m0 = this.f.m0(i9, h);
+                                        hs4 hs4Var2 = new hs4(a);
+                                        m0.g(hs4Var2);
                                         m0.d(b0);
                                         this.h = Math.max(this.h, b0);
-                                        ek2Var = new ek2(i9, de0Var, m0, qm7.a(fs4Var2.t, fs4Var2.l));
+                                        ek2Var = new ek2(i9, de0Var, m0, tm7.a(hs4Var2.t, hs4Var2.l));
                                         if (ek2Var != null) {
                                             arrayList.add(ek2Var);
                                         }
@@ -172,21 +172,21 @@ public final class be0 implements za4 {
                         long j5 = this.m;
                         if (j5 != -1) {
                             i = 16;
-                            if (((yd3) ab4Var).d != j5) {
+                            if (((yd3) cb4Var).d != j5) {
                                 this.j = j5;
                                 return 0;
                             }
                         } else {
                             i = 16;
                         }
-                        ((yd3) ab4Var).f(p68Var.a, 0, 12, false);
-                        yd3 yd3Var = (yd3) ab4Var;
+                        ((yd3) cb4Var).f(s68Var.a, 0, 12, false);
+                        yd3 yd3Var = (yd3) cb4Var;
                         yd3Var.f = 0;
-                        p68Var.N(0);
-                        ae0Var.a = p68Var.o();
-                        ae0Var.b = p68Var.o();
+                        s68Var.N(0);
+                        ae0Var.a = s68Var.o();
+                        ae0Var.b = s68Var.o();
                         ae0Var.c = 0;
-                        int o2 = p68Var.o();
+                        int o2 = s68Var.o();
                         int i13 = ae0Var.a;
                         if (i13 == 1179011410) {
                             yd3Var.l(12, false);
@@ -214,35 +214,35 @@ public final class be0 implements za4 {
                         this.e = (byte) 6;
                         return 0;
                     case 4:
-                        ((yd3) ab4Var).d(p68Var.a, 0, 8, false);
-                        p68Var.N(0);
-                        int o3 = p68Var.o();
-                        int o4 = p68Var.o();
+                        ((yd3) cb4Var).d(s68Var.a, 0, 8, false);
+                        s68Var.N(0);
+                        int o3 = s68Var.o();
+                        int o4 = s68Var.o();
                         if (o3 != 829973609) {
-                            this.j = ((yd3) ab4Var).d + o4;
+                            this.j = ((yd3) cb4Var).d + o4;
                             return 0;
                         }
                         this.e = (byte) 5;
                         this.o = o4;
                         return 0;
                     case 5:
-                        p68 p68Var3 = new p68(this.o);
-                        ((yd3) ab4Var).d(p68Var3.a, 0, this.o, false);
-                        if (p68Var3.a() < 16) {
+                        s68 s68Var3 = new s68(this.o);
+                        ((yd3) cb4Var).d(s68Var3.a, 0, this.o, false);
+                        if (s68Var3.a() < 16) {
                             j = 0;
                         } else {
-                            int i14 = p68Var3.b;
-                            p68Var3.O(8);
-                            long o5 = p68Var3.o();
+                            int i14 = s68Var3.b;
+                            s68Var3.O(8);
+                            long o5 = s68Var3.o();
                             long j7 = this.m;
                             j = o5 > j7 ? 0L : j7 + 8;
-                            p68Var3.N(i14);
+                            s68Var3.N(i14);
                         }
-                        while (p68Var3.a() >= 16) {
-                            int o6 = p68Var3.o();
-                            int o7 = p68Var3.o();
-                            long o8 = p68Var3.o() + j;
-                            p68Var3.O(i5);
+                        while (s68Var3.a() >= 16) {
+                            int o6 = s68Var3.o();
+                            int o7 = s68Var3.o();
+                            long o8 = s68Var3.o() + j;
+                            s68Var3.O(i5);
                             ek2[] ek2VarArr = this.i;
                             int length = ek2VarArr.length;
                             while (true) {
@@ -287,31 +287,31 @@ public final class be0 implements za4 {
                         }
                         this.p = true;
                         int length2 = this.i.length;
-                        bb4 bb4Var = this.f;
+                        db4 db4Var = this.f;
                         long j8 = this.h;
                         if (length2 == 0) {
-                            bb4Var.w0(new zd0(j8));
+                            db4Var.w0(new zd0(j8));
                         } else {
-                            bb4Var.w0(new zd0(this, j8, (byte) 0));
+                            db4Var.w0(new zd0(this, j8, (byte) 0));
                         }
                         this.e = (byte) 6;
                         this.j = this.m;
                         return 0;
                     case 6:
-                        if (((yd3) ab4Var).d >= this.n) {
+                        if (((yd3) cb4Var).d >= this.n) {
                             return -1;
                         }
                         ek2 ek2Var5 = this.k;
                         if (ek2Var5 != null) {
-                            wbc wbcVar = ek2Var5.b;
+                            dcc dccVar = ek2Var5.b;
                             int i17 = ek2Var5.i;
-                            int f = i17 - wbcVar.f(ab4Var, i17, false);
+                            int f = i17 - dccVar.f(cb4Var, i17, false);
                             ek2Var5.i = f;
                             boolean z3 = f == 0;
                             if (z3) {
                                 if (ek2Var5.h > 0) {
                                     int i18 = ek2Var5.j;
-                                    wbcVar.a((ek2Var5.e * i18) / ek2Var5.g, (ek2Var5.f || Arrays.binarySearch(ek2Var5.o, i18) >= 0) ? 1 : 0, ek2Var5.h, 0, null);
+                                    dccVar.a((ek2Var5.e * i18) / ek2Var5.g, (ek2Var5.f || Arrays.binarySearch(ek2Var5.o, i18) >= 0) ? 1 : 0, ek2Var5.h, 0, null);
                                 }
                                 ek2Var5.j++;
                             }
@@ -320,20 +320,20 @@ public final class be0 implements za4 {
                             }
                             return 0;
                         }
-                        yd3 yd3Var2 = (yd3) ab4Var;
+                        yd3 yd3Var2 = (yd3) cb4Var;
                         if ((yd3Var2.d & 1) == 1) {
                             yd3Var2.l(1, false);
                         }
-                        yd3Var2.f(p68Var.a, 0, 12, false);
-                        p68Var.N(0);
-                        int o9 = p68Var.o();
+                        yd3Var2.f(s68Var.a, 0, 12, false);
+                        s68Var.N(0);
+                        int o9 = s68Var.o();
                         if (o9 == 1414744396) {
-                            p68Var.N(8);
-                            yd3Var2.l(p68Var.o() == 1769369453 ? 12 : 8, false);
+                            s68Var.N(8);
+                            yd3Var2.l(s68Var.o() == 1769369453 ? 12 : 8, false);
                             yd3Var2.f = 0;
                             return 0;
                         }
-                        int o10 = p68Var.o();
+                        int o10 = s68Var.o();
                         if (o9 == 1263424842) {
                             this.j = yd3Var2.d + o10 + 8;
                             return 0;
@@ -357,11 +357,11 @@ public final class be0 implements za4 {
                         }
                         break;
                     default:
-                        e95.i();
+                        g95.i();
                         return 0;
                 }
             } else {
-                ((yd3) ab4Var).l((int) (j2 - j3), false);
+                ((yd3) cb4Var).l((int) (j2 - j3), false);
             }
         }
         z = false;
@@ -370,21 +370,21 @@ public final class be0 implements za4 {
         }
     }
 
-    @Override // za4
-    public final boolean c(ab4 ab4Var) {
-        p68 p68Var = this.a;
-        ((yd3) ab4Var).f(p68Var.a, 0, 12, false);
-        p68Var.N(0);
-        if (p68Var.o() == 1179011410) {
-            p68Var.O(4);
-            if (p68Var.o() == 541677121) {
+    @Override // bb4
+    public final boolean c(cb4 cb4Var) {
+        s68 s68Var = this.a;
+        ((yd3) cb4Var).f(s68Var.a, 0, 12, false);
+        s68Var.N(0);
+        if (s68Var.o() == 1179011410) {
+            s68Var.O(4);
+            if (s68Var.o() == 541677121) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // za4
+    @Override // bb4
     public final void d(long j, long j2) {
         this.j = -1L;
         this.k = null;
@@ -392,7 +392,7 @@ public final class be0 implements za4 {
             if (ek2Var.l == 0) {
                 ek2Var.j = 0;
             } else {
-                ek2Var.j = ek2Var.o[gmc.f(ek2Var.n, j, true)];
+                ek2Var.j = ek2Var.o[nmc.f(ek2Var.n, j, true)];
             }
         }
         if (j != 0) {
@@ -404,28 +404,28 @@ public final class be0 implements za4 {
         }
     }
 
-    @Override // za4
+    @Override // bb4
     public final List e() {
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
+        wu5 wu5Var = yu5.b;
+        return ii9.e;
     }
 
-    @Override // za4
-    public final void f(bb4 bb4Var) {
+    @Override // bb4
+    public final void f(db4 db4Var) {
         this.e = (byte) 0;
         if (this.c) {
-            bb4Var = new tl4(bb4Var, this.d);
+            db4Var = new vl4(db4Var, this.d);
         }
-        this.f = bb4Var;
+        this.f = db4Var;
         this.j = -1L;
     }
 
-    @Override // za4
-    public final za4 a() {
+    @Override // bb4
+    public final bb4 a() {
         return this;
     }
 
-    @Override // za4
+    @Override // bb4
     public final void release() {
     }
 }

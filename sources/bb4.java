@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.List;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public interface bb4 {
-    public static final ohf v = new ohf((byte) 19);
+    bb4 a();
 
-    void C();
+    int b(cb4 cb4Var, e31 e31Var);
 
-    wbc m0(int i, int i2);
+    boolean c(cb4 cb4Var);
 
-    void w0(u7a u7aVar);
+    void d(long j, long j2);
+
+    List e();
+
+    void f(db4 db4Var);
+
+    void release();
 }

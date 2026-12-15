@@ -6,10 +6,10 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ys1 extends sw1 {
-    public tv9 e;
+    public wv9 e;
     public int f;
     public final /* synthetic */ boolean h;
     public final /* synthetic */ gw1 n;
@@ -24,13 +24,13 @@ public final class ys1 extends sw1 {
     @Override // sw1
     public final void d() {
         try {
-            int themedColor = this.n.getThemedColor(vxb.gf);
+            int themedColor = this.n.getThemedColor(cyb.gf);
             if (this.e != null) {
                 Drawable background = getBackground();
                 Drawable drawable = this.e;
                 if (background == drawable) {
                     if (themedColor != this.f) {
-                        vxb.F1(drawable, 436207615 & themedColor, true);
+                        cyb.F1(drawable, 436207615 & themedColor, true);
                     }
                     if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
                         getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
@@ -42,7 +42,7 @@ public final class ys1 extends sw1 {
                     return;
                 }
             }
-            tv9 T = vxb.T(bm.M(19.0f), themedColor & 436207615, this.h ? bm.M(4.0f) : 0, bm.M(3.0f), 0, bm.M(3.0f));
+            wv9 T = cyb.T(bm.M(19.0f), themedColor & 436207615, this.h ? bm.M(4.0f) : 0, bm.M(3.0f), 0, bm.M(3.0f));
             this.e = T;
             setBackground(T);
             if (getImageView() != null) {
@@ -52,7 +52,7 @@ public final class ys1 extends sw1 {
             if (getTextView() != null) {
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

@@ -2,9 +2,9 @@
 
 import android.os.Looper;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class e1 implements ds4 {
+public final class e1 implements fs4 {
     public final Thread c;
     public final vc d;
     public volatile boolean e;
@@ -25,7 +25,7 @@ public final class e1 implements ds4 {
         thread.start();
     }
 
-    @Override // ds4
+    @Override // fs4
     public final void a() {
         synchronized (this.a) {
             this.f++;
@@ -35,7 +35,7 @@ public final class e1 implements ds4 {
         this.c.interrupt();
     }
 
-    @Override // ds4
+    @Override // fs4
     public final void b() {
         synchronized (this.a) {
             this.f++;

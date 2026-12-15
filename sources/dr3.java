@@ -1,80 +1,33 @@
 // default package
 
-import android.graphics.LinearGradient;
+import android.graphics.Color;
+import android.os.SystemClock;
 import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public final class dr3 extends CharacterStyle implements UpdateAppearance {
-    public final /* synthetic */ byte a;
-    public final Object b;
+    public final long a;
+    public long b;
+    public final int c;
+    public final int d;
+    public boolean e;
 
-    public /* synthetic */ dr3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dr3(long j, int i, int i2) {
+        this.a = j;
+        this.c = i;
+        this.d = i2;
     }
 
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
-        float z;
-        float z2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                er3 er3Var = (er3) obj;
-                LinearGradient linearGradient = er3Var.k;
-                if (linearGradient != null && er3Var.m > 0.0f) {
-                    textPaint.setShader(linearGradient);
-                    textPaint.setColor(-1);
-                    break;
-                }
-                break;
-            case 1:
-                lxc lxcVar = (lxc) obj;
-                float f = (nxc.T3 - lxcVar.c) / 360.0f;
-                if (f <= 0.0f) {
-                    z = lxcVar.d;
-                } else if (f >= 1.0f) {
-                    z = 1.0f;
-                } else {
-                    float f2 = lxcVar.d;
-                    z = go4.z(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
-                }
-                float max = Math.max(0.0f, Math.min(1.0f, (((nxc.T3 - lxcVar.c) / 1500.0f) - 0.2f) / 0.8f));
-                float z3 = c4c.z(max, 2.0f, 3.0f, max * max);
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(hp2.f(z3, nxc.U3, nxc.V3));
-                textPaint.setAlpha((int) (alpha * z));
-                float f3 = nxc.W3;
-                if (f3 > 0.0f && z3 < 1.0f) {
-                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, vxb.p1((1.0f - z3) * 0.55f * z, nxc.U3));
-                    break;
-                }
-                break;
-            default:
-                yxc yxcVar = (yxc) obj;
-                float f4 = (zxc.e2 - yxcVar.c) / 360.0f;
-                if (f4 <= 0.0f) {
-                    z2 = yxcVar.d;
-                } else if (f4 >= 1.0f) {
-                    z2 = 1.0f;
-                } else {
-                    float f5 = yxcVar.d;
-                    z2 = go4.z(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
-                }
-                float b2 = zxc.b((((zxc.e2 - yxcVar.c) / 1900.0f) - 0.2f) / 0.8f);
-                float z4 = c4c.z(b2, 2.0f, 3.0f, b2 * b2);
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(hp2.f(z4, zxc.a2, zxc.b2));
-                textPaint.setAlpha((int) (alpha2 * z2));
-                if (z4 < 1.0f) {
-                    textPaint.setShadowLayer(zxc.c2, 0.0f, 0.0f, vxb.p1((1.0f - z4) * 0.55f * z2, zxc.a2));
-                    break;
-                }
-                break;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        textPaint.setColor(hp2.f(gr3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
+        if (this.b > 0) {
+            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
+            textPaint.setAlpha((int) (Color.alpha(r2) * ds1.i(max, max, max, 1.0f)));
         }
     }
 }

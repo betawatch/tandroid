@@ -1,185 +1,96 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PointF;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import java.lang.reflect.Array;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ky9 extends e74 {
-    public float A0;
-    private final Path B0;
-    public boolean C0;
-    public boolean D0;
-    public final gn E0;
-    public final int s0;
-    public boolean t0;
-    public final gn u0;
-    public final ewa v0;
-    public final TextureView w0;
-    public final Bitmap x0;
-    public final Rect y0;
-    public final Rect z0;
+public abstract class ky9 {
+    public static final String[] a = {"round_video_switch_back_to_front_ms", "round_video_switch_front_to_back_ms"};
+    public static final int[][] b = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 2, 8);
+    public static final int[] c = new int[2];
+    public static final int[] d = new int[2];
+    public static boolean e;
 
-    public ky9(Context context, PointF pointF, ewa ewaVar, String str) {
-        super(context, pointF);
-        this.s0 = -1;
-        this.t0 = false;
-        Rect rect = new Rect();
-        this.y0 = rect;
-        this.z0 = new Rect();
-        this.A0 = 1.0f;
-        this.B0 = new Path();
-        this.C0 = true;
-        this.D0 = true;
-        f73 f73Var = f73.h;
-        this.E0 = new gn(this, 0L, 350L, f73Var);
-        new Paint(1).setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        setRotation(0.0f);
-        setScale(1.0f);
-        this.v0 = ewaVar;
-        Bitmap decodeFile = BitmapFactory.decodeFile(str);
-        this.x0 = decodeFile;
-        if (decodeFile != null) {
-            this.A0 = decodeFile.getWidth() / decodeFile.getHeight();
-            rect.set(0, 0, decodeFile.getWidth(), decodeFile.getHeight());
+    public static int a(int i) {
+        int i2 = c[i];
+        if (i2 == 0) {
+            return i == 0 ? 680 : 630;
         }
-        TextureView textureView = new TextureView(context);
-        this.w0 = textureView;
-        addView(textureView, x2f.c(-1.0f, -1));
-        this.u0 = new gn(this, 0L, 500L, f73Var);
-        k();
-        setWillNotDraw(false);
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            i3 += b[i][i4];
+        }
+        return Math.round(i3 / i2);
     }
 
-    @Override // e74
-    public final d74 a() {
-        return new qc9(this, getContext());
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        Rect rect;
-        Bitmap bitmap;
-        if (!this.C0) {
-            return false;
+    public static void b() {
+        int[] iArr = c;
+        if (e) {
+            return;
         }
-        if (view != this.w0) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        float d = this.u0.d(this.t0);
-        canvas.scale(1.0f - (d * 2.0f), 1.0f, getMeasuredWidth() / 2.0f, 0.0f);
-        canvas.skew(0.0f, go4.y(1.0f, d, 4.0f * d, 0.25f));
-        float d2 = this.E0.d(this.D0);
-        float width = (view.getWidth() / 2.0f) + view.getX();
-        float height = (view.getHeight() / 2.0f) + view.getY();
-        float min = Math.min(view.getWidth() / 2.0f, view.getHeight() / 2.0f);
-        Rect rect2 = this.y0;
-        Rect rect3 = this.z0;
-        Bitmap bitmap2 = this.x0;
-        if (d2 < 1.0f) {
-            bitmap = bitmap2;
-            rect = rect3;
-            canvas.saveLayerAlpha(view.getX(), view.getY(), view.getX() + view.getWidth(), view.getY() + view.getHeight(), 128, 31);
-            this.B0.rewind();
-            this.B0.addCircle(width, height, min, Path.Direction.CW);
-            canvas.clipPath(this.B0);
-            if (bitmap != null) {
-                rect.set(0, 0, view.getWidth(), view.getHeight());
-                canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
+        e = true;
+        SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
+        int i = 0;
+        while (true) {
+            String[] strArr = a;
+            if (i >= 2) {
+                return;
             }
-            super.drawChild(canvas, view, j);
-            canvas.restore();
-        } else {
-            rect = rect3;
-            bitmap = bitmap2;
-        }
-        canvas.save();
-        this.B0.rewind();
-        this.B0.addCircle(width, height, min * d2, Path.Direction.CW);
-        canvas.clipPath(this.B0);
-        if (bitmap != null) {
-            rect.set(0, 0, view.getWidth(), view.getHeight());
-            canvas.drawBitmap(bitmap, rect2, rect, (Paint) null);
-        }
-        boolean drawChild = ((getParent() instanceof x64) && ((x64) getParent()).a) ? true : super.drawChild(canvas, view, j);
-        canvas.restore();
-        canvas.restore();
-        return drawChild;
-    }
-
-    public int getAnchor() {
-        return this.s0;
-    }
-
-    public ewa getBaseSize() {
-        return this.v0;
-    }
-
-    @Override // e74
-    public xe9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new xe9();
-        }
-        float scaleX = viewGroup.getScaleX();
-        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float e = ms9.e(M, 2.0f, getPositionX(), scaleX);
-        return new xe9(e, ms9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
-    }
-
-    @Override // e74
-    public final void k() {
-        ewa ewaVar = this.v0;
-        float f = ewaVar.a / 2.0f;
-        float f2 = ewaVar.b / 2.0f;
-        setX(getPositionX() - f);
-        setY(getPositionY() - f2);
-        m();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            int measuredHeight = ((i4 - i2) - textureView.getMeasuredHeight()) / 2;
-            int measuredWidth = ((i3 - i) - textureView.getMeasuredWidth()) / 2;
-            textureView.layout(measuredWidth, measuredHeight, textureView.getMeasuredWidth() + measuredWidth, textureView.getMeasuredHeight() + measuredHeight);
+            String string = sharedPreferences.getString(strArr[i], null);
+            if (string != null && !string.isEmpty()) {
+                String[] split = string.split(",");
+                for (int max = Math.max(0, split.length - 8); max < split.length; max++) {
+                    try {
+                        int max2 = Math.max(rv7.d3, Math.min(2000, Integer.parseInt(split[max])));
+                        int[] iArr2 = b[i];
+                        int i2 = iArr[i];
+                        iArr[i] = i2 + 1;
+                        iArr2[i2] = max2;
+                    } catch (NumberFormatException unused) {
+                    }
+                }
+                d[i] = iArr[i] % 8;
+            }
+            i++;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        ewa ewaVar = this.v0;
-        int i3 = (int) ewaVar.a;
-        int i4 = (int) ewaVar.b;
-        TextureView textureView = this.w0;
-        if (textureView != null) {
-            float f = this.A0;
-            int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(f >= 1.0f ? (int) (f * i4) : i3, TLObject.FLAG_30);
-            float f2 = this.A0;
-            textureView.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(f2 >= 1.0f ? i4 : (int) (i3 / f2), TLObject.FLAG_30));
+    public static void c(int i) {
+        int i2 = c[i];
+        int i3 = i2 == 8 ? d[i] : 0;
+        StringBuilder sb = new StringBuilder(i2 * 5);
+        for (int i4 = 0; i4 < i2; i4++) {
+            if (i4 > 0) {
+                sb.append(',');
+            }
+            sb.append(b[i][(i3 + i4) % 8]);
         }
-        setMeasuredDimension(i3, i4);
+        a.b.getSharedPreferences("mainconfig", 0).edit().putString(a[i], sb.toString()).apply();
     }
 
-    public void setDraw(boolean z) {
-        if (this.C0 != z) {
-            this.C0 = z;
-            invalidate();
+    public static synchronized int d(yx9 yx9Var, yx9 yx9Var2, int i) {
+        int a2;
+        synchronized (ky9.class) {
+            b();
+            if (yx9Var == yx9Var2) {
+                throw new IllegalArgumentException("Camera switch direction must change");
+            }
+            int i2 = yx9Var == yx9.b ? 0 : 1;
+            int max = Math.max(rv7.d3, Math.min(2000, i));
+            int[] iArr = b[i2];
+            int[] iArr2 = d;
+            iArr[iArr2[i2]] = max;
+            iArr2[i2] = (iArr2[i2] + 1) % 8;
+            int[] iArr3 = c;
+            int i3 = iArr3[i2];
+            if (i3 < 8) {
+                iArr3[i2] = i3 + 1;
+            }
+            c(i2);
+            a2 = a(i2);
         }
+        return a2;
     }
 }

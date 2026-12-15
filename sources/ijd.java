@@ -2,91 +2,40 @@
 
 import android.content.Context;
 import android.content.Intent;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Scope;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Set;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ijd extends w55 {
-    public final GoogleSignInOptions F;
+public final class ijd extends c65 {
+    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new ay5(8), new yo());
+    public final String l;
 
-    public ijd(Context context, Looper looper, eh4 eh4Var, GoogleSignInOptions googleSignInOptions, d65 d65Var, e65 e65Var) {
-        super(91, eh4Var, d65Var, e65Var, context, looper);
-        w65 w65Var;
-        Set<Scope> set = (Set) eh4Var.c;
-        if (googleSignInOptions != null) {
-            w65Var = new w65();
-            w65Var.a = new HashSet();
-            w65Var.h = new HashMap();
-            w65Var.a = new HashSet(googleSignInOptions.b);
-            w65Var.b = googleSignInOptions.e;
-            w65Var.c = googleSignInOptions.f;
-            w65Var.d = googleSignInOptions.d;
-            w65Var.e = googleSignInOptions.h;
-            w65Var.f = googleSignInOptions.c;
-            w65Var.g = googleSignInOptions.n;
-            w65Var.h = GoogleSignInOptions.c(googleSignInOptions.r);
-            w65Var.i = googleSignInOptions.s;
-        } else {
-            w65Var = new w65();
-            w65Var.a = new HashSet();
-            w65Var.h = new HashMap();
-        }
-        w65Var.i = bjd.a();
-        if (!set.isEmpty()) {
-            for (Scope scope : set) {
-                HashSet hashSet = w65Var.a;
-                hashSet.add(scope);
-                hashSet.addAll(Arrays.asList(new Scope[0]));
-            }
-        }
-        HashSet hashSet2 = w65Var.a;
-        if (hashSet2.contains(GoogleSignInOptions.F)) {
-            Scope scope2 = GoogleSignInOptions.E;
-            if (hashSet2.contains(scope2)) {
-                hashSet2.remove(scope2);
-            }
-        }
-        if (w65Var.d && (w65Var.f == null || !hashSet2.isEmpty())) {
-            hashSet2.add(GoogleSignInOptions.y);
-        }
-        this.F = new GoogleSignInOptions(3, new ArrayList(hashSet2), w65Var.f, w65Var.d, w65Var.b, w65Var.c, w65Var.e, w65Var.g, w65Var.h, w65Var.i);
+    public ijd(Context context, ckd ckdVar) {
+        super(context, m, ckdVar, b65.c);
+        this.l = kjd.a();
     }
 
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public static jua f(Intent intent) {
+        Status status = Status.h;
+        if (intent == null) {
+            throw new bp(status);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.signin.internal.ISignInService");
-        return queryLocalInterface instanceof sjd ? (sjd) queryLocalInterface : new sjd(iBinder, "com.google.android.gms.auth.api.signin.internal.ISignInService", (byte) 2);
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.signin.internal.ISignInService";
-    }
-
-    @Override // rh0
-    public final Intent m() {
-        return qjd.a(this.h, this.F);
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.signin.service.START";
+        Parcelable.Creator<Status> creator = Status.CREATOR;
+        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+        Status status2 = (Status) (byteArrayExtra == null ? null : n9f.a(byteArrayExtra, creator));
+        if (status2 == null) {
+            throw new bp(Status.r);
+        }
+        if (!status2.b()) {
+            throw new bp(status2);
+        }
+        Parcelable.Creator<jua> creator2 = jua.CREATOR;
+        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+        jua juaVar = (jua) (byteArrayExtra2 != null ? n9f.a(byteArrayExtra2, creator2) : null);
+        if (juaVar != null) {
+            return juaVar;
+        }
+        throw new bp(status);
     }
 }

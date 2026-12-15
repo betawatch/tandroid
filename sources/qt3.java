@@ -1,270 +1,151 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.RecordingCanvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
-import java.util.ArrayList;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class qt3 {
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final byte d;
-    public boolean e;
-    public final RenderNode[] f;
-    public long g;
-    public final RectF h = new RectF();
-    public final lob i = new lob();
-    public final ArrayList j = new ArrayList();
-    public int k;
-    public int l;
-    public Rect m;
+    public final RenderNode a = iw1.k();
+    public final RenderNode[] b;
+    public final RenderNode[] c;
+    public final boolean d;
+    public byte e;
+    public byte f;
+    public float g;
+    public float h;
+    public long i;
+    public final /* synthetic */ st3 j;
 
-    public qt3(boolean z) {
-        boolean e = we6.e(262144);
-        this.a = e;
-        this.c = true;
-        this.d = (e || z) ? (byte) 1 : (byte) 8;
-        this.b = z;
-        this.f = new RenderNode[e ? 2 : 1];
-        int i = 0;
-        while (true) {
-            RenderNode[] renderNodeArr = this.f;
-            if (i >= renderNodeArr.length) {
-                return;
+    public qt3(st3 st3Var, String str, int i, boolean z) {
+        this.j = st3Var;
+        int i2 = i + 1;
+        this.b = new RenderNode[i2];
+        for (int i3 = 0; i3 < i2; i3++) {
+            RenderNode[] renderNodeArr = this.b;
+            iw1.l();
+            renderNodeArr[i3] = iw1.d(str + "_down_" + i);
+        }
+        if (i > 0 || z) {
+            this.c = new RenderNode[i2];
+            for (int i4 = 0; i4 < i2; i4++) {
+                this.c[i4] = iw1.k();
             }
-            renderNodeArr[i] = iw1.k();
-            i++;
-        }
-    }
-
-    public static float a(float f, float f2) {
-        float f3 = (f > 0.0f ? (f * 0.57735f) + 0.5f : 0.0f) / f2;
-        return Math.max(1.0f, f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f);
-    }
-
-    public final void b(Canvas canvas, int i) {
-        if (!canvas.isHardwareAccelerated()) {
-            irb.a();
-            return;
-        }
-        boolean z = this.a;
-        if (!z && this.c) {
-            canvas.drawRenderNode(this.f[0]);
-            return;
-        }
-        if (i == -2) {
-            canvas.drawRenderNode(this.f[!z ? 1 : 0]);
-        } else if (i == -4) {
-            canvas.drawRenderNode(this.f[0]);
-        } else if (i == -3) {
-            canvas.drawRenderNode(this.f[1]);
-        }
-    }
-
-    public final void c(Canvas canvas, int i) {
-        int i2;
-        boolean z = this.a;
-        if (!z && this.c) {
-            i2 = 0;
-        } else if (i == -2) {
-            i2 = !z ? 1 : 0;
-        } else if (i == -4) {
-            i2 = 3;
-        } else if (i != -3) {
-            return;
         } else {
-            i2 = 1;
+            this.c = this.b;
         }
-        for (int i3 = 0; i3 < this.k; i3++) {
-            pt3 pt3Var = (pt3) this.j.get(i3);
-            Rect rect = pt3Var.d;
-            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
-                canvas.save();
-                Rect rect2 = pt3Var.d;
-                canvas.translate(rect2.left, rect2.top);
-                RenderNode d = d(i2, i3);
-                if (!d.hasDisplayList()) {
-                    this.e = true;
-                }
-                canvas.drawRenderNode(d);
-                canvas.restore();
+        this.d = this.c == this.b;
+        this.f = (byte) 1;
+        this.e = (byte) 1;
+    }
+
+    public final void a(RenderNode renderNode) {
+        boolean z;
+        int i;
+        int width = renderNode.getWidth();
+        int height = renderNode.getHeight();
+        float f = width;
+        st3 st3Var = this.j;
+        int round = Math.round((st3Var.d * f) / this.e);
+        float f2 = height;
+        byte b = st3Var.d;
+        int round2 = Math.round((b * f2) / this.f);
+        float f3 = round;
+        float f4 = f3 / f;
+        float f5 = round2;
+        float f6 = f5 / f2;
+        float f7 = b;
+        float f8 = (f * f7) / f3;
+        float f9 = (f2 * f7) / f5;
+        long r = py6.r(py6.r(py6.r(py6.r(py6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        boolean z2 = (this.a.hasDisplayList() && this.b[0].hasDisplayList()) ? false : true;
+        int i2 = 0;
+        while (true) {
+            int length = this.b.length;
+            z = this.d;
+            if (i2 >= length) {
+                break;
             }
+            z2 |= !r15[i2].hasDisplayList();
+            if (!z) {
+                z2 |= !this.c[i2].hasDisplayList();
+            }
+            i2++;
         }
-    }
-
-    public final RenderNode d(int i, int i2) {
-        ot3 ot3Var;
-        pt3 pt3Var = (pt3) this.j.get(i2);
-        if (!this.a || (ot3Var = pt3Var.c) == null) {
-            return pt3Var.b.c[Math.min(i, r2.length - 1)];
+        if (this.i == r && !z2) {
+            return;
         }
-        if (i == 3) {
-            return ot3Var.c[0];
-        }
-        if (i != 0) {
-            return pt3Var.b.c[0];
-        }
-        return ot3Var.c[r2.length - 1];
-    }
-
-    public final void e(fp5 fp5Var, int i, int i2) {
+        this.i = r;
         int i3 = 0;
+        this.a.setPosition(0, 0, width, height);
+        this.a.beginRecording(width, height).drawRenderNode(renderNode);
+        this.a.endRecording();
+        this.b[0].setPosition(0, 0, round, round2);
+        RecordingCanvas beginRecording = this.b[0].beginRecording(round, round2);
+        beginRecording.scale(f4, f6);
+        beginRecording.drawRenderNode(this.a);
+        this.b[0].endRecording();
         int i4 = 0;
         while (true) {
-            int i5 = this.k;
-            ArrayList arrayList = this.j;
-            if (i3 < i5) {
-                pt3 pt3Var = (pt3) arrayList.get(i3);
-                Rect rect = pt3Var.d;
-                RectF rectF = this.h;
-                rectF.set(rect);
-                lob lobVar = this.i;
-                lobVar.a = 0L;
-                lobVar.b = false;
-                fp5Var.a(lobVar, rectF);
-                boolean z = lobVar.b;
-                long j = z ? -1L : lobVar.a;
-                if (z || pt3Var.e != j || !pt3Var.a.hasDisplayList()) {
-                    pt3Var.e = j;
-                    if (this.m != null) {
-                        irb.a();
-                        return;
-                    }
-                    pt3 pt3Var2 = (pt3) arrayList.get(i3);
-                    Rect rect2 = pt3Var2.d;
-                    this.m = rect2;
-                    this.l = i3;
-                    int width = rect2.width();
-                    byte b = this.d;
-                    int i6 = width / b;
-                    int height = rect2.height() / b;
-                    pt3Var2.a.setPosition(0, 0, i6, height);
-                    RecordingCanvas beginRecording = pt3Var2.a.beginRecording(i6, height);
-                    float f = 1.0f / b;
-                    beginRecording.scale(f, f);
-                    beginRecording.save();
-                    beginRecording.translate(-rect.left, -rect.top);
-                    fp5Var.e(beginRecording, rectF);
-                    beginRecording.restore();
-                    if (this.m == null) {
-                        irb.a();
-                        return;
-                    }
-                    pt3 pt3Var3 = (pt3) arrayList.get(this.l);
-                    pt3Var3.a.endRecording();
-                    ot3 ot3Var = pt3Var3.b;
-                    ot3 ot3Var2 = pt3Var3.c;
-                    RenderNode renderNode = pt3Var3.a;
-                    if (ot3Var2 != null) {
-                        ot3Var2.a(renderNode);
-                        ot3Var.a(ot3Var2.c[0]);
-                    } else {
-                        ot3Var.a(renderNode);
-                    }
-                    this.m = null;
-                    i4++;
-                }
-                i3++;
+            RenderNode[] renderNodeArr = this.b;
+            if (i4 >= renderNodeArr.length) {
+                return;
+            }
+            renderNodeArr[i4].setPosition(i3, i3, round, round2);
+            RecordingCanvas beginRecording2 = this.b[i4].beginRecording(round, round2);
+            if (i4 > 0) {
+                beginRecording2.drawRenderNode(this.b[i3]);
             } else {
-                if (i4 <= 0) {
-                    return;
-                }
-                long r = my6.r(my6.r(0L, i), i2);
-                int i7 = 0;
-                boolean z2 = false;
-                while (true) {
-                    RenderNode[] renderNodeArr = this.f;
-                    if (i7 >= renderNodeArr.length) {
-                        break;
-                    }
-                    RenderNode renderNode2 = renderNodeArr[i7];
-                    r = my6.r(r, renderNode2.getUniqueId());
-                    for (int i8 = 0; i8 < this.k; i8++) {
-                        pt3 pt3Var4 = (pt3) arrayList.get(i8);
-                        RenderNode d = d(i7, i8);
-                        Rect rect3 = pt3Var4.d;
-                        r = my6.r(my6.r(my6.r(my6.r(my6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
-                    }
-                    if (!renderNode2.hasDisplayList()) {
-                        z2 = true;
-                    }
-                    i7++;
-                }
-                if (r == this.g && !z2) {
-                    return;
-                }
-                this.g = r;
-                int i9 = 0;
-                while (true) {
-                    RenderNode[] renderNodeArr2 = this.f;
-                    if (i9 >= renderNodeArr2.length) {
-                        return;
-                    }
-                    RenderNode renderNode3 = renderNodeArr2[i9];
-                    renderNode3.setPosition(0, 0, i, i2);
-                    RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
-                    for (int i10 = 0; i10 < this.k; i10++) {
-                        pt3 pt3Var5 = (pt3) arrayList.get(i10);
-                        beginRecording2.save();
-                        Rect rect4 = pt3Var5.d;
-                        beginRecording2.translate(rect4.left, rect4.top);
-                        beginRecording2.drawRenderNode(d(i9, i10));
-                        beginRecording2.restore();
-                    }
-                    renderNode3.endRecording();
-                    i9++;
-                }
+                beginRecording2.scale(f4, f6);
+                beginRecording2.drawRenderNode(this.a);
+            }
+            this.b[i4].endRecording();
+            if (z) {
+                this.b[i4].setScaleX(f8);
+                this.b[i4].setScaleY(f9);
+                this.b[i4].setPivotX(0.0f);
+                this.b[i4].setPivotY(0.0f);
+                i = 0;
+            } else {
+                i = 0;
+                this.c[i4].setPosition(0, 0, width, height);
+                RecordingCanvas beginRecording3 = this.c[i4].beginRecording(width, height);
+                beginRecording3.scale(f8, f9);
+                beginRecording3.drawRenderNode(this.b[i4]);
+                this.c[i4].endRecording();
+            }
+            i4++;
+            i3 = i;
+        }
+    }
+
+    public final void b(float f, float f2) {
+        byte b = this.e;
+        float f3 = b >= 2 ? (this.g + f) % b : 0.0f;
+        this.g = f3;
+        byte b2 = this.f;
+        this.h = b2 >= 2 ? (this.h + f2) % b2 : 0.0f;
+        if (this.j.b) {
+            this.a.setTranslationX(f3);
+            this.a.setTranslationY(this.h);
+            for (RenderNode renderNode : this.c) {
+                renderNode.setTranslationX(-this.g);
+                renderNode.setTranslationY(-this.h);
             }
         }
     }
 
-    public final void f(float f, float f2) {
-        for (int i = 0; i < this.k; i++) {
-            pt3 pt3Var = (pt3) this.j.get(i);
-            pt3Var.b.b(f, f2);
-            ot3 ot3Var = pt3Var.c;
-            if (ot3Var != null) {
-                ot3Var.b(f, f2);
-            }
-        }
+    public final void c(float f) {
+        this.b[0].setRenderEffect(RenderEffect.createBlurEffect(st3.a(f, this.e), st3.a(f, this.f), Shader.TileMode.CLAMP));
     }
 
-    public final void g(int i, ArrayList arrayList) {
-        ArrayList arrayList2;
-        this.k = i;
-        while (true) {
-            int i2 = this.k;
-            arrayList2 = this.j;
-            if (i2 <= arrayList2.size()) {
-                break;
-            } else {
-                arrayList2.add(new pt3(this));
-            }
-        }
-        for (int i3 = 0; i3 < this.k; i3++) {
-            ((pt3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
-        }
+    public final void d(float f, RenderEffect renderEffect) {
+        this.b[0].setRenderEffect(RenderEffect.createChainEffect(RenderEffect.createBlurEffect(st3.a(f, this.e), st3.a(f, this.f), Shader.TileMode.CLAMP), renderEffect));
     }
 
-    public final void h(t45 t45Var) {
-        ArrayList arrayList;
-        this.k = t45Var.b;
-        while (true) {
-            int i = this.k;
-            arrayList = this.j;
-            if (i <= arrayList.size()) {
-                break;
-            } else {
-                arrayList.add(new pt3(this));
-            }
-        }
-        for (int i2 = 0; i2 < this.k; i2++) {
-            ((pt3) arrayList.get(i2)).a(t45Var.c(i2));
-        }
+    public final void e(RenderEffect renderEffect) {
+        this.b[1].setRenderEffect(renderEffect);
     }
 }

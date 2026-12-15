@@ -1,46 +1,42 @@
 // default package
 
-import java.io.File;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class yg4 extends l56 implements ov4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class yg4 {
+    public final int a;
+    public final TLRPC.Document b;
+    public final String c;
+    public final ab7 d;
+    public final String e;
+    public boolean f;
+    public boolean g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yg4(Object obj, byte b) {
-        super(0);
-        this.b = b;
-        this.c = obj;
+    public yg4(int i, ab7 ab7Var, TLRPC.Document document, String str) {
+        this.a = i;
+        this.d = ab7Var;
+        this.b = document;
+        this.c = str;
+        this.e = TextUtils.isEmpty(str) ? wf4.s(null, document) : str;
+        a();
     }
 
-    @Override // ov4
-    public final Object invoke() {
-        switch (this.b) {
-            case 0:
-                Object obj = zg4.e;
-                File file = (File) this.c;
-                synchronized (obj) {
-                    zg4.d.remove(file.getAbsolutePath());
-                }
-                return fjc.a;
-            case 1:
-                ((rk5) this.c).dispose();
-                return fjc.a;
-            case 2:
-                File file2 = (File) ((ps8) this.c).invoke();
-                String name = file2.getName();
-                name.getClass();
-                int lastIndexOf = name.lastIndexOf(46, name.length() - 1);
-                if ((lastIndexOf != -1 ? name.substring(lastIndexOf + 1, name.length()) : "").equals("preferences_pb")) {
-                    File absoluteFile = file2.getAbsoluteFile();
-                    absoluteFile.getClass();
-                    return absoluteFile;
-                }
-                throw new IllegalStateException(("File extension for file: " + file2 + " does not match required extension for Preferences file: preferences_pb").toString());
-            default:
-                return csd.c((trc) this.c);
+    public final void a() {
+        boolean z = false;
+        String str = this.c;
+        boolean u = str != null ? ds1.u(str) : false;
+        int i = this.a;
+        if (!u) {
+            wf4.H(i);
+            u = wf4.K(this.b).exists();
         }
+        this.f = u;
+        String str2 = this.e;
+        if (!TextUtils.isEmpty(str2) && wf4.H(i).U(str2)) {
+            z = true;
+        }
+        this.g = z;
     }
 }

@@ -1,99 +1,231 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class es6 {
-    public static final es6 j = new es6(1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final es6 k = new es6(0.0d, 1.0d, -1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final es6 l = new es6(-1.0d, 0.0d, 0.0d, -1.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public static final es6 m = new es6(0.0d, -1.0d, 1.0d, 0.0d, 0.0d, 0.0d, 1.0d, 0.0d, 0.0d);
-    public final double a;
-    public final double b;
-    public final double c;
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final double h;
-    public final double i;
+public final class es6 extends ied {
+    public final boolean l;
+    public final g2c m;
+    public final e2c n;
+    public cs6 o;
+    public bs6 p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
 
-    public es6(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
-        this.a = d5;
-        this.b = d6;
-        this.c = d7;
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = d8;
-        this.i = d9;
-    }
-
-    public static es6 a(ByteBuffer byteBuffer) {
-        double d = w0f.d(byteBuffer);
-        double d2 = w0f.d(byteBuffer);
-        double c = w0f.c(byteBuffer);
-        return new es6(d, d2, w0f.d(byteBuffer), w0f.d(byteBuffer), c, w0f.c(byteBuffer), w0f.c(byteBuffer), w0f.d(byteBuffer), w0f.d(byteBuffer));
-    }
-
-    public final void b(ByteBuffer byteBuffer) {
-        x0f.b(byteBuffer, this.d);
-        x0f.b(byteBuffer, this.e);
-        x0f.a(byteBuffer, this.a);
-        x0f.b(byteBuffer, this.f);
-        x0f.b(byteBuffer, this.g);
-        x0f.a(byteBuffer, this.b);
-        x0f.b(byteBuffer, this.h);
-        x0f.b(byteBuffer, this.i);
-        x0f.a(byteBuffer, this.c);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public es6(bi0 bi0Var, boolean z) {
+        super(bi0Var);
+        this.l = z && bi0Var.j();
+        this.m = new g2c();
+        this.n = new e2c();
+        h2c h = bi0Var.h();
+        if (h == null) {
+            this.o = new cs6(new ds6(bi0Var.i()), g2c.p, cs6.h);
+        } else {
+            this.o = new cs6(h, null, null);
+            this.s = true;
         }
-        if (obj == null || es6.class != obj.getClass()) {
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:12:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x00c9  */
+    @Override // ied
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void A(h2c h2cVar) {
+        long j;
+        cs6 cs6Var;
+        bs6 bs6Var;
+        Object obj;
+        z57 a;
+        cs6 cs6Var2;
+        if (this.r) {
+            cs6 cs6Var3 = this.o;
+            this.o = new cs6(h2cVar, cs6Var3.f, cs6Var3.g);
+            bs6 bs6Var2 = this.p;
+            if (bs6Var2 != null) {
+                D(bs6Var2.h);
+            }
+        } else if (h2cVar.p()) {
+            if (this.s) {
+                cs6 cs6Var4 = this.o;
+                cs6Var2 = new cs6(h2cVar, cs6Var4.f, cs6Var4.g);
+            } else {
+                cs6Var2 = new cs6(h2cVar, g2c.p, cs6.h);
+            }
+            this.o = cs6Var2;
+        } else {
+            g2c g2cVar = this.m;
+            h2cVar.n(0, g2cVar);
+            long j2 = g2cVar.k;
+            Object obj2 = g2cVar.a;
+            bs6 bs6Var3 = this.p;
+            e2c e2cVar = this.n;
+            if (bs6Var3 != null) {
+                long j3 = bs6Var3.b;
+                this.o.g(bs6Var3.a.a, e2cVar);
+                long j4 = e2cVar.e + j3;
+                this.o.m(0, g2cVar, 0L);
+                if (j4 != g2cVar.k) {
+                    j = j4;
+                    Pair i = h2cVar.i(g2cVar, e2cVar, 0, j);
+                    Object obj3 = i.first;
+                    long longValue = ((Long) i.second).longValue();
+                    if (this.s) {
+                        cs6Var = new cs6(h2cVar, obj2, obj3);
+                    } else {
+                        cs6 cs6Var5 = this.o;
+                        cs6Var = new cs6(h2cVar, cs6Var5.f, cs6Var5.g);
+                    }
+                    this.o = cs6Var;
+                    bs6Var = this.p;
+                    if (bs6Var != null && D(longValue)) {
+                        z57 z57Var = bs6Var.a;
+                        obj = z57Var.a;
+                        if (this.o.g != null && obj.equals(cs6.h)) {
+                            obj = this.o.g;
+                        }
+                        a = z57Var.a(obj);
+                        this.s = true;
+                        this.r = true;
+                        n(this.o);
+                        if (a != null) {
+                            bs6 bs6Var4 = this.p;
+                            bs6Var4.getClass();
+                            bs6Var4.b(a);
+                            return;
+                        }
+                        return;
+                    }
+                }
+            }
+            j = j2;
+            Pair i2 = h2cVar.i(g2cVar, e2cVar, 0, j);
+            Object obj32 = i2.first;
+            long longValue2 = ((Long) i2.second).longValue();
+            if (this.s) {
+            }
+            this.o = cs6Var;
+            bs6Var = this.p;
+            if (bs6Var != null) {
+                z57 z57Var2 = bs6Var.a;
+                obj = z57Var2.a;
+                if (this.o.g != null) {
+                    obj = this.o.g;
+                }
+                a = z57Var2.a(obj);
+                this.s = true;
+                this.r = true;
+                n(this.o);
+                if (a != null) {
+                }
+            }
+        }
+        a = null;
+        this.s = true;
+        this.r = true;
+        n(this.o);
+        if (a != null) {
+        }
+    }
+
+    @Override // ied
+    public final void B() {
+        if (this.l) {
+            return;
+        }
+        this.q = true;
+        y(null, this.k);
+    }
+
+    @Override // bi0
+    /* renamed from: C, reason: merged with bridge method [inline-methods] */
+    public final bs6 c(z57 z57Var, v37 v37Var, long j) {
+        bs6 bs6Var = new bs6(z57Var, v37Var, j);
+        k7f.p(bs6Var.d == null);
+        bi0 bi0Var = this.k;
+        bs6Var.d = bi0Var;
+        if (!this.r) {
+            this.p = bs6Var;
+            if (!this.q) {
+                this.q = true;
+                y(null, bi0Var);
+            }
+            return bs6Var;
+        }
+        Object obj = z57Var.a;
+        if (this.o.g != null && obj.equals(cs6.h)) {
+            obj = this.o.g;
+        }
+        bs6Var.b(z57Var.a(obj));
+        return bs6Var;
+    }
+
+    public final boolean D(long j) {
+        bs6 bs6Var = this.p;
+        int b = this.o.b(bs6Var.a.a);
+        if (b == -1) {
             return false;
         }
-        es6 es6Var = (es6) obj;
-        return Double.compare(es6Var.d, this.d) == 0 && Double.compare(es6Var.e, this.e) == 0 && Double.compare(es6Var.f, this.f) == 0 && Double.compare(es6Var.g, this.g) == 0 && Double.compare(es6Var.h, this.h) == 0 && Double.compare(es6Var.i, this.i) == 0 && Double.compare(es6Var.a, this.a) == 0 && Double.compare(es6Var.b, this.b) == 0 && Double.compare(es6Var.c, this.c) == 0;
+        cs6 cs6Var = this.o;
+        e2c e2cVar = this.n;
+        cs6Var.f(b, e2cVar, false);
+        long j2 = e2cVar.d;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            j = Math.max(0L, j2 - 1);
+        }
+        bs6Var.h = j;
+        return true;
     }
 
-    public final int hashCode() {
-        long doubleToLongBits = Double.doubleToLongBits(this.a);
-        long doubleToLongBits2 = Double.doubleToLongBits(this.b);
-        int i = (((int) (doubleToLongBits ^ (doubleToLongBits >>> 32))) * 31) + ((int) (doubleToLongBits2 ^ (doubleToLongBits2 >>> 32)));
-        long doubleToLongBits3 = Double.doubleToLongBits(this.c);
-        int i2 = (i * 31) + ((int) (doubleToLongBits3 ^ (doubleToLongBits3 >>> 32)));
-        long doubleToLongBits4 = Double.doubleToLongBits(this.d);
-        int i3 = (i2 * 31) + ((int) (doubleToLongBits4 ^ (doubleToLongBits4 >>> 32)));
-        long doubleToLongBits5 = Double.doubleToLongBits(this.e);
-        int i4 = (i3 * 31) + ((int) (doubleToLongBits5 ^ (doubleToLongBits5 >>> 32)));
-        long doubleToLongBits6 = Double.doubleToLongBits(this.f);
-        int i5 = (i4 * 31) + ((int) (doubleToLongBits6 ^ (doubleToLongBits6 >>> 32)));
-        long doubleToLongBits7 = Double.doubleToLongBits(this.g);
-        int i6 = (i5 * 31) + ((int) (doubleToLongBits7 ^ (doubleToLongBits7 >>> 32)));
-        long doubleToLongBits8 = Double.doubleToLongBits(this.h);
-        int i7 = (i6 * 31) + ((int) (doubleToLongBits8 ^ (doubleToLongBits8 >>> 32)));
-        long doubleToLongBits9 = Double.doubleToLongBits(this.i);
-        return (i7 * 31) + ((int) (doubleToLongBits9 ^ (doubleToLongBits9 >>> 32)));
+    @Override // ied, bi0
+    public final boolean a(kz6 kz6Var) {
+        return this.k.a(kz6Var);
     }
 
-    public final String toString() {
-        if (equals(j)) {
-            return "Rotate 0°";
+    @Override // bi0
+    public final void o(c07 c07Var) {
+        bs6 bs6Var = (bs6) c07Var;
+        if (bs6Var.e != null) {
+            bi0 bi0Var = bs6Var.d;
+            bi0Var.getClass();
+            bi0Var.o(bs6Var.e);
         }
-        if (equals(k)) {
-            return "Rotate 90°";
+        if (c07Var == this.p) {
+            this.p = null;
         }
-        if (equals(l)) {
-            return "Rotate 180°";
+    }
+
+    @Override // st2, bi0
+    public final void q() {
+        this.r = false;
+        this.q = false;
+        super.q();
+    }
+
+    @Override // ied, bi0
+    public final void t(kz6 kz6Var) {
+        if (this.s) {
+            cs6 cs6Var = this.o;
+            h2c h2cVar = cs6Var.e;
+            this.o = new cs6(h2cVar instanceof t2c ? new t2c(((t2c) h2cVar).e, kz6Var) : new t2c(h2cVar, kz6Var), cs6Var.f, cs6Var.g);
+        } else {
+            this.o = new cs6(new ds6(kz6Var), g2c.p, cs6.h);
         }
-        if (equals(m)) {
-            return "Rotate 270°";
+        this.k.t(kz6Var);
+    }
+
+    @Override // ied
+    public final z57 z(z57 z57Var) {
+        Object obj = z57Var.a;
+        Object obj2 = this.o.g;
+        if (obj2 != null && obj2.equals(obj)) {
+            obj = cs6.h;
         }
-        return "Matrix{u=" + this.a + ", v=" + this.b + ", w=" + this.c + ", a=" + this.d + ", b=" + this.e + ", c=" + this.f + ", d=" + this.g + ", tx=" + this.h + ", ty=" + this.i + '}';
+        return z57Var.a(obj);
     }
 }

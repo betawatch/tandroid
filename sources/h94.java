@@ -1,38 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class h94 implements pe6, p57 {
+public final /* synthetic */ class h94 implements re6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ q94 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ h94(int i, to8 to8Var, to8 to8Var2) {
-        this.a = i;
-        this.b = to8Var;
-        this.c = to8Var2;
+    public /* synthetic */ h94(q94 q94Var, byte b) {
+        this.a = b;
+        this.b = q94Var;
     }
 
-    @Override // p57
-    public final void a(x27 x27Var, int i) {
-        ((t57) this.b).S(x27Var, i, this.a, (q57) this.c);
-    }
-
-    @Override // pe6
+    @Override // re6
     public final void invoke(Object obj) {
-        to8 to8Var = (to8) this.b;
-        to8 to8Var2 = (to8) this.c;
-        so8 so8Var = (so8) obj;
         byte b = this.a;
-        so8Var.h(b);
-        so8Var.A(b, to8Var, to8Var2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ h94(t57 t57Var, int i, q57 q57Var) {
-        this.b = t57Var;
-        this.a = i;
-        this.c = q57Var;
+        q94 q94Var = this.b;
+        vo8 vo8Var = (vo8) obj;
+        switch (b) {
+            case 2:
+                vo8Var.K(q94Var.P);
+                break;
+            default:
+                vo8Var.C(q94Var.R);
+                break;
+        }
     }
 }

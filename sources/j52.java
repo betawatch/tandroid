@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j52 implements Runnable {
     public final /* synthetic */ byte a;
@@ -31,7 +31,7 @@ public final /* synthetic */ class j52 implements Runnable {
                 EditTextBoldCursor editTextBoldCursor = u52Var.h0;
                 b32 b32Var = u52Var.d;
                 if (!u52Var.W && !u52Var.Y0 && !b32Var.N && u52Var.W0 && u52Var.e1 == null && editTextBoldCursor.hasFocus() && u52Var.isShown()) {
-                    b32Var.v(editTextBoldCursor);
+                    b32Var.w(editTextBoldCursor);
                     break;
                 }
                 break;
@@ -45,12 +45,12 @@ public final /* synthetic */ class j52 implements Runnable {
                 if (!u52Var.W) {
                     float f = u52Var.y0;
                     if (f < 1.0f && u52Var.x0 == null) {
-                        jza jzaVar = new jza(new so4(f));
-                        u52Var.x0 = jzaVar;
-                        kza kzaVar = new kza(1.0f);
-                        kzaVar.a(0.55f);
-                        kzaVar.b(65.0f);
-                        jzaVar.m = kzaVar;
+                        mza mzaVar = new mza(new uo4(f));
+                        u52Var.x0 = mzaVar;
+                        nza nzaVar = new nza(1.0f);
+                        nzaVar.a(0.55f);
+                        nzaVar.b(65.0f);
+                        mzaVar.m = nzaVar;
                         u52Var.x0.f(0.001f);
                         u52Var.x0.b(new p20(u52Var, (byte) 3));
                         u52Var.x0.a(new qx0(u52Var, (byte) 5));

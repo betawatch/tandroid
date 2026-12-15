@@ -1,21 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class hg9 {
-    public abstract void a();
+import androidx.recyclerview.widget.RecyclerView;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class hg9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ RecyclerView b;
+
+    public /* synthetic */ hg9(RecyclerView recyclerView, byte b) {
+        this.a = b;
+        this.b = recyclerView;
     }
 
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
-    }
-
-    public void e(int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        RecyclerView recyclerView = this.b;
+        switch (b) {
+            case 0:
+                if (recyclerView.J && !recyclerView.isLayoutRequested()) {
+                    if (!recyclerView.H) {
+                        recyclerView.requestLayout();
+                        break;
+                    } else if (!recyclerView.M) {
+                        recyclerView.r();
+                        break;
+                    } else {
+                        recyclerView.L = true;
+                        break;
+                    }
+                }
+                break;
+            default:
+                ng9 ng9Var = recyclerView.d0;
+                if (ng9Var != null) {
+                    ng9Var.m();
+                }
+                recyclerView.B0 = false;
+                break;
+        }
     }
 }

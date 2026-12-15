@@ -1,45 +1,17 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qj5 implements TextWatcher {
-    public final /* synthetic */ rj5 a;
+public final class qj5 {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet b;
+    public final /* synthetic */ wj5 c;
 
-    public qj5(rj5 rj5Var) {
-        this.a = rj5Var;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String trim = editable.toString().trim();
-        rj5 rj5Var = this.a;
-        uj5 uj5Var = rj5Var.h;
-        if (rj5Var.c != 0) {
-            uj5Var.getConnectionsManager().cancelRequest(rj5Var.c, true);
-            rj5Var.c = 0;
-        }
-        pj5 pj5Var = rj5Var.d;
-        if (pj5Var != null) {
-            bm.r(pj5Var);
-        }
-        rj5Var.e = null;
-        if (trim.isEmpty()) {
-            uj5Var.j0(null);
-            return;
-        }
-        pj5 pj5Var2 = new pj5(this, trim, (byte) 1);
-        rj5Var.d = pj5Var2;
-        bm.g3(pj5Var2, 300L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    public qj5(wj5 wj5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.c = wj5Var;
+        this.a = z;
+        this.b = tL_messages_stickerSet;
     }
 }

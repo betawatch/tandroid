@@ -1,40 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class dxd {
-    public static final /* synthetic */ int[] a;
-    public static final /* synthetic */ int[] b;
+public final class dxd implements fz7 {
+    public static final dxd a = new dxd();
 
     static {
-        int[] iArr = new int[o0e.values().length];
-        b = iArr;
-        try {
-            iArr[o0e.r.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            b[o0e.w.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            int[] iArr2 = b;
-            o0e o0eVar = o0e.b;
-            iArr2[6] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        int[] iArr3 = new int[zs8.G(4).length];
-        a = iArr3;
-        try {
-            iArr3[3] = 1;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[1] = 2;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[0] = 3;
-        } catch (NoSuchFieldError unused6) {
-        }
+        throw null;
     }
 }

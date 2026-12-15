@@ -1,87 +1,54 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class z6f {
-    public static void a(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        ei6.j(str);
-    }
+public final class z6f extends p6f {
+    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
 
-    public static void b(boolean z) {
-        if (z) {
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // p6f
+    public final void a(d3f d3fVar, d3f d3fVar2, long j) {
+        ArrayList arrayList;
+        List list = (List) zff.l(d3fVar2, j);
+        int size = list.size();
+        List list2 = (List) zff.l(d3fVar, j);
+        if (list2.isEmpty()) {
+            list2 = list2 instanceof u6f ? new f6f(size) : ((list2 instanceof obf) && (list2 instanceof a5f)) ? ((a5f) list2).zza(size) : new ArrayList(size);
+            zff.d(j, d3fVar, list2);
+        } else {
+            if (c.isAssignableFrom(list2.getClass())) {
+                ArrayList arrayList2 = new ArrayList(list2.size() + size);
+                arrayList2.addAll(list2);
+                zff.d(j, d3fVar, arrayList2);
+                arrayList = arrayList2;
+            } else if (list2 instanceof kff) {
+                kff kffVar = (kff) list2;
+                f6f f6fVar = new f6f(kffVar.a.size() + size);
+                f6fVar.addAll(kffVar);
+                zff.d(j, d3fVar, f6fVar);
+                arrayList = f6fVar;
+            } else if ((list2 instanceof obf) && (list2 instanceof a5f)) {
+                a5f a5fVar = (a5f) list2;
+                if (!a5fVar.zza()) {
+                    list2 = a5fVar.zza(list2.size() + size);
+                    zff.d(j, d3fVar, list2);
+                }
+            }
+            list2 = arrayList;
         }
-        fd8.h();
-    }
-
-    public static void c(boolean z, String str, Object... objArr) {
-        if (!z) {
-            throw new IllegalArgumentException(String.format(str, objArr));
+        int size2 = list2.size();
+        int size3 = list.size();
+        if (size2 > 0 && size3 > 0) {
+            list2.addAll(list);
         }
-    }
-
-    public static void d(Handler handler) {
-        Looper myLooper = Looper.myLooper();
-        if (myLooper != handler.getLooper()) {
-            String name = myLooper != null ? myLooper.getThread().getName() : "null current looper";
-            String name2 = handler.getLooper().getThread().getName();
-            StringBuilder sb = new StringBuilder(String.valueOf(name).length() + String.valueOf(name2).length() + 35 + 1);
-            a37.u(sb, "Must be called on ", name2, " thread, but got ", name);
-            gfc.i(sb, ".");
+        if (size2 > 0) {
+            list = list2;
         }
-    }
-
-    public static void e(String str) {
-        if (Looper.getMainLooper() == Looper.myLooper()) {
-            return;
-        }
-        irb.b(str);
-    }
-
-    public static void f(String str) {
-        if (TextUtils.isEmpty(str)) {
-            ei6.j("Given String is empty or null");
-        }
-    }
-
-    public static void g(String str, String str2) {
-        if (TextUtils.isEmpty(str)) {
-            ei6.j(str2);
-        }
-    }
-
-    public static void h(Object obj) {
-        if (obj != null) {
-            return;
-        }
-        oad.f("null reference");
-    }
-
-    public static void i(Object obj, String str) {
-        if (obj != null) {
-            return;
-        }
-        oad.f(str);
-    }
-
-    public static void j(String str, boolean z) {
-        if (z) {
-            return;
-        }
-        irb.b(str);
-    }
-
-    public static void k(boolean z) {
-        if (z) {
-            return;
-        }
-        irb.a();
+        zff.d(j, d3fVar, list);
     }
 }

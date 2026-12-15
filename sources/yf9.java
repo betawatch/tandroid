@@ -1,32 +1,195 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.util.SparseIntArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yf9 {
-    public static final yf9 a;
-    public static final yf9 b;
-    public static final /* synthetic */ yf9[] c;
+public abstract class yf9 extends lf9 {
+    public SparseIntArray c;
+    public SparseIntArray d;
+    public SparseIntArray e;
+    public int f;
+    public int h;
+    public final ArrayList n = new ArrayList();
 
-    /* JADX INFO: Fake field, exist only in values array */
-    yf9 EF0;
-
-    static {
-        yf9 yf9Var = new yf9("FULL_BACKGROUND", 0);
-        yf9 yf9Var2 = new yf9("SECTION_COLOR_BACKGROUND", 1);
-        yf9 yf9Var3 = new yf9("OPTIMIZED_BACKGROUND", 2);
-        a = yf9Var3;
-        yf9 yf9Var4 = new yf9("DRAW_VERTICES", 3);
-        b = yf9Var4;
-        c = new yf9[]{yf9Var, yf9Var2, yf9Var3, yf9Var4};
+    public yf9() {
+        L();
     }
 
-    public static yf9 valueOf(String str) {
-        return (yf9) Enum.valueOf(yf9.class, str);
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        int b = eh9Var.b();
+        return V(S(b), Q(b), eh9Var);
     }
 
-    public static yf9[] values() {
-        return (yf9[]) c.clone();
+    public final void L() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray == null) {
+            this.d = new SparseIntArray();
+            this.c = new SparseIntArray();
+            this.e = new SparseIntArray();
+        } else {
+            sparseIntArray.clear();
+            this.c.clear();
+            this.e.clear();
+        }
+        this.h = -1;
+        this.f = -1;
+    }
+
+    public abstract int M(int i);
+
+    public int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
+    }
+
+    public Object O(int i, int i2) {
+        return null;
+    }
+
+    public int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
+        }
+        return i == 2 ? 2 : 0;
+    }
+
+    public final int Q(int i) {
+        int i2 = this.c.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                int i6 = i - i5;
+                this.c.put(i, i6);
+                return i6;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public int R() {
+        return 3;
+    }
+
+    public final int S(int i) {
+        int i2 = this.d.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                this.d.put(i, i4);
+                return i4;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public View T(int i, View view) {
+        return null;
+    }
+
+    public final int U(int i) {
+        int i2 = this.e.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int M = M(i);
+        this.e.put(i, M);
+        return M;
+    }
+
+    public boolean V(int i, int i2, eh9 eh9Var) {
+        int i3 = eh9Var.f;
+        return i3 == 1 || i3 == 4;
+    }
+
+    public abstract void W(int i, int i2, eh9 eh9Var);
+
+    public final void X(boolean z) {
+        ArrayList arrayList = this.n;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        L();
+        arrayList.clear();
+        int i = this.f;
+        if (i < 0) {
+            i = R();
+            this.f = i;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            int U = U(i2);
+            for (int i3 = 0; i3 < U; i3++) {
+                arrayList.add(Integer.valueOf(N(i2, i3)));
+            }
+        }
+        if (z) {
+            q68.a(new z62(this, arrayList2, (byte) 5), true).c(this);
+        } else {
+            super.f();
+        }
+    }
+
+    @Override // ig9
+    public final int b() {
+        int i = this.h;
+        if (i >= 0) {
+            return i;
+        }
+        int i2 = 0;
+        this.h = 0;
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        while (true) {
+            int i4 = this.h;
+            if (i2 >= i3) {
+                return i4;
+            }
+            this.h = U(i2) + i4;
+            i2++;
+        }
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        return P(S(i), Q(i));
+    }
+
+    @Override // ig9
+    public void f() {
+        X(false);
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        W(S(i), Q(i), eh9Var);
     }
 }

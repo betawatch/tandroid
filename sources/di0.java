@@ -5,9 +5,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class di0 extends et4 {
+public abstract class di0 extends gt4 {
     public int P = -1;
 
     public final boolean w(int i, String[] strArr, int[] iArr) {
@@ -20,21 +20,21 @@ public abstract class di0 extends et4 {
         boolean z = iArr.length > 0 && iArr[0] == 0;
         if (i == 104) {
             if (!z) {
-                y(R.raw.permission_request_camera, fi6.M0(2131742839, null));
+                y(R.raw.permission_request_camera, hi6.M0(2131742839, null));
                 return true;
             }
-            sf5 sf5Var = sf5.o5;
-            if (sf5Var != null) {
-                sf5Var.n1.callOnClick();
+            uf5 uf5Var = uf5.o5;
+            if (uf5Var != null) {
+                uf5Var.n1.callOnClick();
                 return true;
             }
         } else {
             if (i == 4 || i == 151) {
                 if (z) {
-                    pt5.z().e(null);
+                    rt5.z().e(null);
                     return true;
                 }
-                y(R.raw.permission_request_folder, i == 151 ? fi6.M0(2131746943, null) : fi6.M0(2131746941, null));
+                y(R.raw.permission_request_folder, i == 151 ? hi6.M0(2131746943, null) : hi6.M0(2131746941, null));
                 return true;
             }
             if (i == 5) {
@@ -42,7 +42,7 @@ public abstract class di0 extends et4 {
                     by2.r(this.P).l();
                     return true;
                 }
-                y(R.raw.permission_request_contacts, fi6.M0(2131746948, null));
+                y(R.raw.permission_request_contacts, hi6.M0(2131746948, null));
                 return false;
             }
             if (i == 3 || i == 150) {
@@ -57,27 +57,27 @@ public abstract class di0 extends et4 {
                     }
                 }
                 if (i == 150 && (!z2 || !z3)) {
-                    y(R.raw.permission_request_camera, fi6.M0(2131746951, null));
+                    y(R.raw.permission_request_camera, hi6.M0(2131746951, null));
                     return true;
                 }
                 if (!z2) {
-                    y(R.raw.permission_request_microphone, fi6.M0(2131746953, null));
+                    y(R.raw.permission_request_microphone, hi6.M0(2131746953, null));
                     return true;
                 }
                 if (!z3) {
-                    y(R.raw.permission_request_camera, fi6.M0(2131746950, null));
+                    y(R.raw.permission_request_camera, hi6.M0(2131746950, null));
                     return true;
                 }
-                if (doa.u0) {
+                if (goa.u0) {
                     CameraController.getInstance().initCamera(null);
                 }
                 return false;
             }
             if (i != 18 && i != 19 && i != 20 && i != 22) {
-                int i3 = ov7.B4;
-                int i4 = ov7.A4;
+                int i3 = rv7.B4;
+                int i4 = rv7.A4;
                 if (i == 2) {
-                    ov7 e = ov7.e();
+                    rv7 e = rv7.e();
                     if (z) {
                         i3 = i4;
                     }
@@ -85,7 +85,7 @@ public abstract class di0 extends et4 {
                     return true;
                 }
                 if (i == 211) {
-                    ov7 e2 = ov7.e();
+                    rv7 e2 = rv7.e();
                     if (z) {
                         i3 = i4;
                     }
@@ -93,7 +93,7 @@ public abstract class di0 extends et4 {
                     return true;
                 }
             } else if (!z) {
-                y(R.raw.permission_request_camera, fi6.M0(2131746950, null));
+                y(R.raw.permission_request_camera, hi6.M0(2131746950, null));
             }
         }
         return true;
@@ -101,14 +101,14 @@ public abstract class di0 extends et4 {
 
     public final de x(int i, String str) {
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this);
-        int i2 = vxb.F5;
-        alertDialog$Builder.l(i, 72, vxb.v0(null, i2, false), null);
+        int i2 = cyb.F5;
+        alertDialog$Builder.l(i, 72, cyb.v0(null, i2, false), null);
         alertDialog$Builder.m(i2, null);
         SpannableStringBuilder V2 = bm.V2(str);
         de deVar = alertDialog$Builder.a;
         deVar.U = V2;
-        alertDialog$Builder.j(fi6.M0(2131746942, null), new mh0(this, (byte) 1));
-        alertDialog$Builder.g(fi6.M0(2131751731, null), null);
+        alertDialog$Builder.j(hi6.M0(2131746942, null), new mh0(this, (byte) 1));
+        alertDialog$Builder.g(hi6.M0(2131751731, null), null);
         return deVar;
     }
 

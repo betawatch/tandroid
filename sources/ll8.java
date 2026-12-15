@@ -1,219 +1,59 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import java.util.ArrayList;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ll8 extends hza {
-    public final hwb V;
-    public ArrayList W;
-    public boolean a0;
-    public Layout b0;
-    public xm c0;
-    public boolean d0;
-    public lh6 e0;
-    public Layout f0;
-    private Path g0;
+public final class ll8 extends scb {
+    private final Path t0;
+    public boolean u0;
+    public final gn v0;
+    public final /* synthetic */ PhotoViewer w0;
 
-    public ll8(Context context, jl8 jl8Var, hwb hwbVar, final jmc jmcVar, final lmc lmcVar) {
-        super(context);
-        final byte b = 0;
-        setClearLinkOnLongPress(false);
-        setDisablePaddingsOffsetY(false);
-        this.G = new cd6(this) { // from class: kl8
-            public final /* synthetic */ ll8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // cd6
-            public final void a(ClickableSpan clickableSpan) {
-                byte b2 = b;
-                Object obj = jmcVar;
-                ll8 ll8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        ((jmc) obj).a(clickableSpan, ll8Var);
-                        break;
-                    default:
-                        ((lmc) obj).a(clickableSpan, ll8Var, new dl8(ll8Var, (byte) 1));
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.H = new cd6(this) { // from class: kl8
-            public final /* synthetic */ ll8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // cd6
-            public final void a(ClickableSpan clickableSpan) {
-                byte b22 = b2;
-                Object obj = lmcVar;
-                ll8 ll8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        ((jmc) obj).a(clickableSpan, ll8Var);
-                        break;
-                    default:
-                        ((lmc) obj).a(clickableSpan, ll8Var, new dl8(ll8Var, (byte) 1));
-                        break;
-                }
-            }
-        };
-        this.V = hwbVar;
-        mdf.a(this, 16.0f, 8.0f, 16.0f, 8.0f);
-        setLinkTextColor(-8796932);
-        setTextColor(-1);
-        setHighlightColor(872415231);
-        setGravity(x2f.y() | 16);
-        setTextSize(1, 16.0f);
-        setOnClickListener(new zb7(jl8Var, (byte) 19));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ll8(PhotoViewer photoViewer) {
+        super(photoViewer.o5, photoViewer.F, photoViewer.w2, photoViewer.c0);
+        this.w0 = photoViewer;
+        this.t0 = new Path();
+        this.v0 = new gn(this, 0L, 420L, f73.h);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0091  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.d0) {
-            Layout layout = getLayout();
-            Path path = this.g0;
-            if (path != null) {
-                if (this.f0 != layout) {
-                    path.rewind();
-                }
-                if (this.e0 == null) {
-                    lh6 lh6Var = new lh6();
-                    this.e0 = lh6Var;
-                    lh6Var.m(this.g0);
-                    this.e0.k(4.0f);
-                    this.e0.h(vxb.p1(0.3f, -1), vxb.p1(0.1f, -1), vxb.p1(0.2f, -1), vxb.p1(0.7f, -1));
-                    this.e0.setCallback(this);
-                }
-                this.e0.setBounds(0, 0, getWidth(), getHeight());
-                this.e0.draw(canvas);
-            } else {
-                this.g0 = new Path();
-            }
-            if (layout != null) {
-                float M = bm.M(16.0f);
-                float M2 = bm.M(8.0f);
-                float f = 0.0f;
-                int i = 0;
-                while (i < layout.getLineCount()) {
-                    float f2 = M / 3.0f;
-                    float lineLeft = layout.getLineLeft(i) - f2;
-                    float lineRight = layout.getLineRight(i) + f2;
-                    if (i == 0) {
-                        f = layout.getLineTop(i) - (M2 / 3.0f);
-                    }
-                    float lineBottom = layout.getLineBottom(i);
-                    float f3 = i >= layout.getLineCount() + (-1) ? (M2 / 3.0f) + lineBottom : lineBottom;
-                    this.g0.addRect(getPaddingLeft() + lineLeft, getPaddingTop() + f, getPaddingLeft() + lineRight, getPaddingTop() + f3, Path.Direction.CW);
-                    i++;
-                    f = f3;
-                }
-            }
-            this.f0 = layout;
-            if (this.e0 == null) {
-            }
-            this.e0.setBounds(0, 0, getWidth(), getHeight());
-            this.e0.draw(canvas);
+    public final void m(boolean z, boolean z2) {
+        this.u0 = z;
+        if (!z2) {
+            this.v0.f(z, true);
         }
-        if (this.d0) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ov7.H2, 31);
-        }
-        if (this.W != null && this.a0) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            for (int i2 = 0; i2 < this.W.size(); i2++) {
-                ma9 ma9Var = (ma9) this.W.get(i2);
-                int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-                int M3 = this.a0 ? bm.M(32.0f) : 0;
-                getPaint();
-                ma9Var.a(canvas, width + M3, -1);
-            }
-            canvas.restore();
-        }
-        super.dispatchDraw(canvas);
-        if (this.d0) {
-            canvas.restore();
-        }
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        canvas.clipRect(0.0f, getScrollY(), getWidth() - getPaddingRight(), (getScrollY() + getHeight()) - (getPaddingBottom() * 0.75f));
-        bn.drawAnimatedEmojis(canvas, getLayout(), this.c0, 0.0f, this.b, 0.0f, 0.0f, 0.0f, 1.0f);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        bn.release(this, this.c0);
-        this.W = qa9.g(null, this.W);
-    }
-
-    @Override // hza, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        hwb hwbVar = this.V;
-        if (hwbVar != null && hwbVar.w()) {
-            canvas.save();
-            canvas.translate(getPaddingLeft(), getPaddingTop());
-            if (getStaticTextLayout() != null && hwbVar.p0 == this) {
-                hwbVar.V(canvas);
-            }
-            canvas.restore();
-        }
-        super.onDraw(canvas);
-        if (this.b0 != getLayout()) {
-            this.c0 = bn.update(0, this, this.c0, getLayout());
-            this.W = qa9.g(getLayout(), this.W);
-            boolean z = getLayout() != null && (getLayout().getText() instanceof Spanned) && ((pa9[]) ((Spanned) getLayout().getText()).getSpans(0, getLayout().getText().length(), pa9.class)).length > 0;
-            this.a0 = z;
-            mdf.a(this, 16.0f, 8.0f, (z ? 32 : 0) + 16, 8.0f);
-            this.b0 = getLayout();
-        }
-    }
-
-    @Override // hza, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        this.c0 = bn.update(0, this, this.c0, getLayout());
-        this.W = qa9.g(getLayout(), this.W);
-    }
-
-    public void setLoading(boolean z) {
-        if (this.d0 == z) {
-            return;
-        }
-        this.d0 = z;
         invalidate();
     }
 
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        boolean z2 = z != isPressed();
-        super.setPressed(z);
-        if (z2) {
-            invalidate();
+    @Override // scb, o61, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        this.t0.rewind();
+        this.t0.addRoundRect(this.n0, bm.M(this.r0), bm.M(this.r0), Path.Direction.CW);
+        canvas.clipPath(this.t0);
+        canvas.translate(-getX(), -getY());
+        PhotoViewer photoViewer = this.w0;
+        if (this == photoViewer.u5 || this == photoViewer.v5) {
+            canvas.translate(-photoViewer.t5.getX(), -photoViewer.t5.getY());
         }
+        photoViewer.Q(canvas, this.m0, -13948117, 855638016, false, true, false);
+        float d = this.v0.d(this.u0);
+        if (d > 0.0f) {
+            canvas.drawColor(cyb.p1(d, -1));
+        }
+        setTextColor(hp2.f(d, -1, -16777216));
+        canvas.restore();
+        super.onDraw(canvas);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.e0 || super.verifyDrawable(drawable);
+    @Override // android.view.View
+    public final void onDrawForeground(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.t0);
+        super.onDrawForeground(canvas);
+        canvas.restore();
     }
 }

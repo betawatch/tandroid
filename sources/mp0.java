@@ -2,18 +2,18 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class mp0 extends zp6 {
+public final class mp0 extends bq6 {
     public final /* synthetic */ byte n;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mp0(Context context, rxb rxbVar, byte b) {
-        super(context, rxbVar);
+    public /* synthetic */ mp0(Context context, yxb yxbVar, byte b) {
+        super(context, yxbVar);
         this.n = b;
     }
 
-    @Override // zp6
+    @Override // bq6
     public final int getFullHeight() {
         switch (this.n) {
         }

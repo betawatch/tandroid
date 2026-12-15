@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class gz0 {
     public boolean A;
@@ -20,7 +20,7 @@ public class gz0 {
     public o J;
     public ft0 K;
     public boolean L;
-    public z9d a;
+    public iad a;
     public uw0 b;
     public m c;
     public Object d;
@@ -59,15 +59,15 @@ public class gz0 {
                 oVar.p();
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? fi6.M0(2131742383, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? hi6.M0(2131742383, null) : this.E;
         }
-        z9d z9dVar = this.a;
-        return z9dVar == null ? "" : z9dVar.g == 6 ? z9dVar.e : klc.r(ij7.s1(z9dVar.a).X1(Long.valueOf(this.a.c)));
+        iad iadVar = this.a;
+        return iadVar == null ? "" : iadVar.g == 6 ? iadVar.e : rlc.r(lj7.s1(iadVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

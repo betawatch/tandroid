@@ -1,63 +1,157 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class db8 implements mb8 {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ p b;
+public final class db8 extends WebViewClient {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ p c;
 
-    public db8(p pVar, Runnable runnable) {
-        this.b = pVar;
-        this.a = runnable;
+    public /* synthetic */ db8(p pVar, Context context, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = context;
     }
 
-    @Override // mb8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        String str3;
-        p pVar = this.b;
-        pVar.z0 = tL_paymentSavedCredentialsCard;
-        pVar.x0 = str;
-        pVar.V0 = z;
-        pVar.y0 = str2;
-        pVar.K0 = tL_inputPaymentCredentialsGooglePay;
-        avb[] avbVarArr = pVar.Z;
-        avb avbVar = avbVarArr[0];
-        if (avbVar != null) {
-            avbVar.setVisibility(0);
-            avb avbVar2 = avbVarArr[0];
-            String str4 = pVar.y0;
-            if (str4 == null || str4.length() <= 1) {
-                str3 = pVar.y0;
-            } else {
-                str3 = pVar.y0.substring(0, 1).toUpperCase() + pVar.y0.substring(1);
-            }
-            avbVar2.b(R.drawable.msg_payment_card, str3, fi6.M0(2131747056, null), true);
-            avb avbVar3 = avbVarArr[1];
-            if (avbVar3 != null) {
-                avbVar3.setVisibility(0);
-            }
+    @Override // android.webkit.WebViewClient
+    public final void onPageFinished(WebView webView, String str) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.O0(true, false);
+                pVar.R0();
+                break;
+            default:
+                super.onPageFinished(webView, str);
+                pVar.A0 = false;
+                pVar.O0(true, false);
+                pVar.R0();
+                break;
         }
-        Runnable runnable = this.a;
-        if (runnable != null) {
-            runnable.run();
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    if (bm.N1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = hi6.M0(2131752063, null);
+                        deVar.U = bm.Q2(hi6.M0(2131752064, null), -1, 0, new i38(this, (byte) 10), null);
+                        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                        alertDialog$Builder.o();
+                        break;
+                    }
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return false;
+                }
+                break;
+            default:
+                try {
+                    if (bm.N1(pVar.getParentActivity())) {
+                        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, pVar.Z0, pVar.getParentActivity());
+                        de deVar2 = alertDialog$Builder2.a;
+                        deVar2.S = hi6.M0(2131752063, null);
+                        deVar2.U = bm.Q2(hi6.M0(2131752064, null), -1, 0, new i38(this, (byte) 12), null);
+                        alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
+                        alertDialog$Builder2.o();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    bg4.g(e2, true);
+                    return false;
+                }
+                break;
         }
         return false;
     }
 
-    @Override // mb8
-    public final void a(TL_account.Password password) {
-    }
-
-    @Override // mb8
-    public final void b() {
-    }
-
-    @Override // mb8
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0081, code lost:
+    
+        r8 = super.shouldOverrideUrlLoading(r13, r14);
+     */
+    @Override // android.webkit.WebViewClient
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        Uri parse;
+        byte b = this.a;
+        Context context = this.b;
+        boolean z = true;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    Uri parse2 = Uri.parse(str);
+                    if ("t.me".equals(parse2.getHost())) {
+                        pVar.j0();
+                    } else if (!p.i1.contains(parse2.getScheme())) {
+                        if (p.h1.contains(parse2.getScheme())) {
+                            return false;
+                        }
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse2), rv7.n3);
+                            }
+                        } catch (ActivityNotFoundException unused) {
+                            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = pVar.q0;
+                            deVar.U = hi6.M0(2131747071, null);
+                            alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                            alertDialog$Builder.o();
+                        }
+                    }
+                    return true;
+                } catch (Exception unused2) {
+                    return false;
+                }
+            default:
+                pVar.E = !str.equals(pVar.y);
+                try {
+                    parse = Uri.parse(str);
+                } catch (Exception unused3) {
+                    z = super.shouldOverrideUrlLoading(webView, str);
+                }
+                if ("t.me".equals(parse.getHost())) {
+                    pVar.j0();
+                } else if (!p.i1.contains(parse.getScheme())) {
+                    if (!p.h1.contains(parse.getScheme())) {
+                        try {
+                            if (pVar.getParentActivity() != null) {
+                                pVar.getParentActivity().startActivityForResult(new Intent("android.intent.action.VIEW", parse), rv7.n3);
+                            }
+                        } catch (ActivityNotFoundException unused4) {
+                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(context);
+                            de deVar2 = alertDialog$Builder2.a;
+                            deVar2.S = pVar.q0;
+                            deVar2.U = hi6.M0(2131747071, null);
+                            alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
+                            alertDialog$Builder2.o();
+                        }
+                    }
+                    z = super.shouldOverrideUrlLoading(webView, str);
+                }
+                return z;
+        }
     }
 }

@@ -1,29 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class jo9 extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class jo9 implements pwb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ lo9 d;
 
-    static {
-        yhc.h(new jo9());
+    public jo9(lo9 lo9Var, Layout layout, int i, int i2) {
+        this.d = lo9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        ((ko9) view).c = (wl0) zhcVar.H;
+    @Override // pwb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new ko9(context, rxbVar);
+    @Override // pwb
+    public final Rect c() {
+        return null;
     }
 
-    @Override // yhc
-    public final boolean f() {
-        return false;
+    @Override // pwb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // pwb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // pwb
+    public final CharSequence getText() {
+        wl0 wl0Var = this.d.f;
+        if (wl0Var == null) {
+            return "";
+        }
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? hv9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+    }
+
+    @Override // pwb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // pwb
+    public final int getY() {
+        return this.c;
     }
 }

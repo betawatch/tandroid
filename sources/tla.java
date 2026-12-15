@@ -1,48 +1,30 @@
 // default package
 
-import android.graphics.Color;
-import android.opengl.GLES20;
-import java.util.HashMap;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class tla implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ula b;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class tla {
-    public int a;
-    public HashMap b;
-
-    public static void a(int i, int i2) {
-        GLES20.glUniform4f(i, Color.red(i2) / 255.0f, Color.green(i2) / 255.0f, Color.blue(i2) / 255.0f, Color.alpha(i2) / 255.0f);
+    public /* synthetic */ tla(ula ulaVar, byte b) {
+        this.a = b;
+        this.b = ulaVar;
     }
 
-    public static l99 b(int i, String str) {
-        int glCreateShader = GLES20.glCreateShader(i);
-        GLES20.glShaderSource(glCreateShader, str);
-        GLES20.glCompileShader(glCreateShader);
-        int[] iArr = new int[1];
-        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-        if (iArr[0] == 0 && o21.a) {
-            zf4.d(GLES20.glGetShaderInfoLog(glCreateShader));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ula ulaVar = this.b;
+        switch (b) {
+            case 0:
+                if (ulaVar.x) {
+                    ulaVar.d();
+                    break;
+                }
+                break;
+            default:
+                ulaVar.invalidateSelf();
+                break;
         }
-        int i2 = iArr[0];
-        l99 l99Var = new l99((byte) 5);
-        l99Var.b = glCreateShader;
-        l99Var.c = i2;
-        return l99Var;
-    }
-
-    public static void c(int i, int i2, int i3) {
-        if (i != 0) {
-            GLES20.glDeleteShader(i);
-        }
-        if (i2 != 0) {
-            GLES20.glDeleteShader(i2);
-        }
-        if (i3 != 0) {
-            GLES20.glDeleteProgram(i);
-        }
-    }
-
-    public final int d(String str) {
-        return ((Integer) this.b.get(str)).intValue();
     }
 }

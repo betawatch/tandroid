@@ -1,64 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zja implements yb1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final /* synthetic */ SessionsActivity c;
+public final class zja extends UndoView {
+    public final /* synthetic */ SessionsActivity k0;
 
-    public zja(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zja(SessionsActivity sessionsActivity, Context context) {
+        super(context);
+        this.k0 = sessionsActivity;
     }
 
-    @Override // yb1
-    public final void I(String str) {
-        TLObject tLObject = this.a;
-        byte b = 0;
-        if (!(tLObject instanceof TLRPC.TL_authorization)) {
-            if (this.b != null) {
-                bm.f3(new yja(this, b));
-                return;
-            }
-            return;
+    @Override // org.telegram.ui.Components.UndoView
+    public final void d(int i, boolean z) {
+        int i2;
+        if (!z && getCurrentInfoObject() != null) {
+            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
+            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
+            resetauthorization.hash = tL_authorization.hash;
+            i2 = ((e) this.k0).currentAccount;
+            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new cs7(this, tL_authorization, (byte) 21));
         }
-        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-        boolean z = tL_authorization.password_pending;
-        SessionsActivity sessionsActivity = this.c;
-        if (z) {
-            sessionsActivity.e.add(0, tL_authorization);
-            sessionsActivity.V = 4;
-            sessionsActivity.q0(false);
-        } else {
-            sessionsActivity.d.add(0, tL_authorization);
-        }
-        sessionsActivity.s0();
-        sessionsActivity.a.f();
-        sessionsActivity.r.m(0L, this.a, 11);
-    }
-
-    @Override // yb1
-    public final String c1() {
-        return null;
-    }
-
-    @Override // yb1
-    public final boolean h0(String str, rb1 rb1Var) {
-        this.a = null;
-        this.b = null;
-        bm.g3(new aq9((Object) this, (Object) str, (Object) rb1Var, (byte) 22), 750L);
-        return true;
-    }
-
-    @Override // yb1
-    public final void P1(oo7 oo7Var) {
-    }
-
-    @Override // yb1
-    public final void onDismiss() {
+        super.d(i, z);
     }
 }

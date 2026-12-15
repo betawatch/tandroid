@@ -1,32 +1,121 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class r99 implements omc, pmc {
-    public final /* synthetic */ w99 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class r99 implements Closeable {
+    public static final Logger h = Logger.getLogger(r99.class.getName());
+    public final RandomAccessFile a;
+    public final int b;
+    public final int c;
+    public final o99 d;
+    public final o99 e;
+    public final byte[] f = new byte[16];
 
-    public /* synthetic */ r99(w99 w99Var) {
-        this.a = w99Var;
-    }
-
-    @Override // pmc
-    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
-        boolean z = false;
-        if (zhcVar.a == 16) {
-            Object obj = zhcVar.H;
-            if (!(obj instanceof z99) || !((z99) obj).g) {
-                this.a.j0(zhcVar, view);
-                z = true;
+    public r99(File file) {
+        if (!file.exists()) {
+            File file2 = new File(file.getPath() + ".tmp");
+            RandomAccessFile randomAccessFile = new RandomAccessFile(file2, "rwd");
+            try {
+                randomAccessFile.setLength(4096L);
+                randomAccessFile.seek(0L);
+                byte[] bArr = new byte[16];
+                int[] iArr = {TLObject.FLAG_12, 0, 0, 0};
+                int i = 0;
+                for (int i2 = 0; i2 < 4; i2++) {
+                    int i3 = iArr[i2];
+                    bArr[i] = (byte) (i3 >> 24);
+                    bArr[i + 1] = (byte) (i3 >> 16);
+                    bArr[i + 2] = (byte) (i3 >> 8);
+                    bArr[i + 3] = (byte) i3;
+                    i += 4;
+                }
+                randomAccessFile.write(bArr);
+                randomAccessFile.close();
+                if (!file2.renameTo(file)) {
+                    vu3.d("Rename failed!");
+                    throw null;
+                }
+            } catch (Throwable th) {
+                randomAccessFile.close();
+                throw th;
             }
         }
-        return Boolean.valueOf(z);
+        RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "rwd");
+        this.a = randomAccessFile2;
+        randomAccessFile2.seek(0L);
+        byte[] bArr2 = this.f;
+        randomAccessFile2.readFully(bArr2);
+        int c = c(0, bArr2);
+        this.b = c;
+        if (c <= randomAccessFile2.length()) {
+            this.c = c(4, bArr2);
+            int c2 = c(8, bArr2);
+            int c3 = c(12, bArr2);
+            this.d = b(c2);
+            this.e = b(c3);
+            return;
+        }
+        throw new IOException("File is truncated. Expected length: " + this.b + ", Actual length: " + randomAccessFile2.length());
     }
 
-    @Override // omc
-    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.h0((zhc) obj, (View) obj2);
+    public static int c(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
+    }
+
+    public final synchronized void a(q99 q99Var) {
+        int i = this.d.b;
+        for (int i2 = 0; i2 < this.c; i2++) {
+            o99 b = b(i);
+            q99Var.a(new p99(this, b), b.c);
+            i = d(b.b + 4 + b.c);
+        }
+    }
+
+    public final o99 b(int i) {
+        if (i == 0) {
+            return o99.d;
+        }
+        RandomAccessFile randomAccessFile = this.a;
+        randomAccessFile.seek(i);
+        return new o99(i, randomAccessFile.readInt(), (byte) 0);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final synchronized void close() {
+        this.a.close();
+    }
+
+    public final int d(int i) {
+        int i2 = this.b;
+        return i < i2 ? i : (i + 16) - i2;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(r99.class.getSimpleName());
+        sb.append("[fileLength=");
+        sb.append(this.b);
+        sb.append(", size=");
+        sb.append(this.c);
+        sb.append(", first=");
+        sb.append(this.d);
+        sb.append(", last=");
+        sb.append(this.e);
+        sb.append(", element lengths=[");
+        try {
+            a(new w41((Object) sb, (byte) 10));
+        } catch (IOException e) {
+            h.log(Level.WARNING, "read error", (Throwable) e);
+        }
+        sb.append("]]");
+        return sb.toString();
     }
 }

@@ -1,40 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class gbf {
-    public static final Object a(long j, ew4 ew4Var, qz2 qz2Var) {
-        Object js2Var;
-        Object C;
-        if (j <= 0) {
-            throw new m2c("Timed out immediately", null);
+    public static final Object a(Task task, vw5 vw5Var) {
+        if (!task.isComplete()) {
+            jc1 jc1Var = new jc1(1, d1f.a(vw5Var));
+            jc1Var.s();
+            task.addOnCompleteListener(mr3.b, new zz8(jc1Var, (byte) 18));
+            return jc1Var.q();
         }
-        n2c n2cVar = new n2c(j, qz2Var);
-        i1f.c(n2cVar, true, new cs3(yse.b(n2cVar.e.getContext()).a(n2cVar.f, n2cVar, n2cVar.d)));
-        try {
-            ohc.a(2, ew4Var);
-            js2Var = ew4Var.invoke(n2cVar, n2cVar);
-        } catch (Throwable th) {
-            js2Var = new js2(th, false);
+        Exception exception = task.getException();
+        if (exception != null) {
+            throw exception;
         }
-        Object obj = m03.a;
-        if (js2Var == obj || (C = n2cVar.C(js2Var)) == upd.b) {
-            return obj;
+        if (!task.isCanceled()) {
+            return task.getResult();
         }
-        if (C instanceof js2) {
-            Throwable th2 = ((js2) C).a;
-            if (!(th2 instanceof m2c)) {
-                throw th2;
-            }
-            if (((m2c) th2).a != n2cVar) {
-                throw th2;
-            }
-            if (js2Var instanceof js2) {
-                throw ((js2) js2Var).a;
-            }
-        } else {
-            js2Var = upd.a(C);
-        }
-        return js2Var;
+        throw new CancellationException("Task " + task + " was cancelled normally.");
     }
 }

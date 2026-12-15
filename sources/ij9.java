@@ -1,44 +1,37 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ij9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jj9 b;
+    public final /* synthetic */ oj9 b;
 
-    public /* synthetic */ ij9(jj9 jj9Var, byte b) {
+    public /* synthetic */ ij9(oj9 oj9Var, byte b) {
         this.a = b;
-        this.b = jj9Var;
+        this.b = oj9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        jj9 jj9Var = this.b;
+        oj9 oj9Var = this.b;
         switch (b) {
             case 0:
-                dd7 dd7Var = jj9Var.x;
-                ij9 ij9Var = jj9Var.s;
-                if (ij9Var != null) {
-                    jj9Var.cancelRunnable(ij9Var);
-                    jj9Var.s = null;
-                }
-                jj9Var.cancelRunnable(dd7Var);
-                jj9Var.postRunnable(dd7Var);
-                break;
-            case 1:
-                jj9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
+                nj9 nj9Var = oj9Var.a;
+                if (nj9Var != null) {
+                    nj9Var.u();
                     break;
                 }
                 break;
+            case 1:
+                oj9Var.c.a(oj9Var.r);
+                mj9 mj9Var = oj9Var.d;
+                mj9Var.getClass();
+                mj9Var.postRunnable(new lj9(mj9Var, (byte) 1));
+                oj9Var.d = null;
+                break;
             default:
-                jj9Var.s = null;
-                jj9Var.x.run();
+                oj9Var.c.q(oj9Var.y);
                 break;
         }
     }

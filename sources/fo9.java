@@ -1,142 +1,91 @@
 // default package
 
-import android.text.Editable;
 import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class fo9 implements uo9 {
-    public final /* synthetic */ io9 a;
+public final class fo9 {
+    public static ArrayList d;
+    public final int a;
+    public final String b;
+    public final List c;
 
-    public fo9(io9 io9Var) {
-        this.a = io9Var;
+    public fo9(int i, String str, String... strArr) {
+        this.a = i;
+        this.b = str;
+        this.c = Arrays.asList(strArr);
     }
 
-    @Override // uo9
-    public final void F1(vo9 vo9Var) {
-        wl0 wl0Var;
-        gr9 gr9Var;
-        ArrayList arrayList;
-        int indexOf;
-        io9 io9Var = this.a;
-        pq9 pq9Var = io9Var.h;
-        if (pq9Var == null || (wl0Var = io9Var.f) == null || (indexOf = (arrayList = (gr9Var = pq9Var.a).u3).indexOf(wl0Var)) < 0) {
-            return;
+    public static ArrayList a(String str) {
+        String trim = str == null ? "" : str.trim();
+        if (trim.startsWith("/")) {
+            trim = trim.substring(1);
         }
-        TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) wl0Var.b;
-        if (!pageblockdetails.open) {
-            pageblockdetails.open = true;
-            gr9Var.h3.O(true);
+        String lowerCase = trim.toLowerCase();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = d;
+        if (arrayList2 == null) {
+            ArrayList arrayList3 = new ArrayList();
+            d = arrayList3;
+            arrayList3.add(new fo9(R.drawable.iv_h1, hi6.M0(2131754015, null), "#", "/h1", "/header", "/title", "/heading"));
+            d.add(new fo9(R.drawable.iv_h2, hi6.M0(2131754014, null), "##", "/h2"));
+            d.add(new fo9(R.drawable.iv_h3, hi6.M0(2131754013, null), "###", "/h3"));
+            d.add(new fo9(R.drawable.iv_h4, hi6.M0(2131754012, null), "####", "/h4"));
+            d.add(new fo9(R.drawable.iv_h5, hi6.M0(2131754011, null), "#####", "/h5"));
+            d.add(new fo9(R.drawable.iv_h6, hi6.M0(2131754010, null), "######", "/h6"));
+            d.add(new fo9(R.drawable.iv_quote, hi6.M0(2131753981, null), "|", "/quote"));
+            d.add(new fo9(R.drawable.iv_pullquote, hi6.M0(2131753982, null), "/pullquote"));
+            d.add(new fo9(R.drawable.iv_code, hi6.M0(2131754040, null), "```", "/code", "/pre", "/preformatted"));
+            d.add(new fo9(R.drawable.iv_footer, hi6.M0(2131754017, null), "/footer"));
+            d.add(new fo9(R.drawable.iv_list, hi6.M0(2131754036, null), "-", "/list"));
+            d.add(new fo9(R.drawable.iv_ordered_list, hi6.M0(2131754033, null), "1."));
+            d.add(new fo9(R.drawable.iv_todo, hi6.M0(2131753989, null), "[]", "/todo", "/checklist"));
+            d.add(new fo9(R.drawable.iv_details, hi6.M0(2131754031, null), ">", "/toggle", "/details"));
+            d.add(new fo9(R.drawable.iv_button, hi6.M0(2131745650, null), "/button"));
+            d.add(new fo9(R.drawable.iv_table, hi6.M0(2131754032, null), "/table"));
+            d.add(new fo9(R.drawable.iv_math, hi6.M0(2131754034, null), "/math", "/latex", "/expression"));
+            d.add(new fo9(R.drawable.iv_divider, hi6.M0(2131754038, null), "---"));
+            d.add(new fo9(R.drawable.iv_media, hi6.M0(2131754037, null), "/image", "/pic", "/picture", "/photo", "/img", "/media"));
+            d.add(new fo9(R.drawable.iv_media, hi6.M0(2131754030, null), "/video", "/vid", "/media"));
+            d.add(new fo9(R.drawable.iv_audio, hi6.M0(2131754039, null), "/audio", "/music", "/media"));
+            d.add(new fo9(R.drawable.iv_location, hi6.M0(2131754035, null), "/map", "/location", "/venue"));
+            arrayList2 = d;
         }
-        int i = indexOf + 1;
-        if (i >= arrayList.size() || ((wl0) arrayList.get(i)).i || gr9.A3((wl0) arrayList.get(i))) {
-            return;
-        }
-        gr9Var.post(new bq9(gr9Var, (wl0) arrayList.get(i), (byte) 25));
-    }
-
-    @Override // uo9
-    public final void I(vo9 vo9Var, int i, int i2) {
-        pq9 pq9Var;
-        yvb textSelectionHelper;
-        io9 io9Var = this.a;
-        if (io9Var.n || i == i2 || (pq9Var = io9Var.h) == null || (textSelectionHelper = pq9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (textSelectionHelper.w() && textSelectionHelper.W == io9Var) {
-            return;
-        }
-        io9Var.post(new q01((Object) this, (Object) vo9Var, i2, (Object) textSelectionHelper, i, (byte) 3));
-    }
-
-    @Override // uo9
-    public final boolean O1(boolean z) {
-        return false;
-    }
-
-    @Override // uo9
-    public final boolean U(vo9 vo9Var) {
-        return false;
-    }
-
-    @Override // uo9
-    public final void U0(CharSequence charSequence) {
-        pq9 pq9Var = this.a.h;
-        if (pq9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
-        }
-        pq9Var.a.B4(charSequence.toString());
-    }
-
-    @Override // uo9
-    public final void d(vo9 vo9Var) {
-        pq9 pq9Var = this.a.h;
-        if (pq9Var != null) {
-            gr9 gr9Var = pq9Var.a;
-            gr9Var.p4(vo9Var);
-            gr9Var.q3.r(vo9Var, true);
-        }
-    }
-
-    @Override // uo9
-    public final boolean l() {
-        io9 io9Var = this.a;
-        pq9 pq9Var = io9Var.h;
-        if (pq9Var == null || io9Var.f == null) {
-            return false;
-        }
-        return pq9Var.a.c5();
-    }
-
-    @Override // uo9
-    public final void l1(Editable editable) {
-        io9 io9Var = this.a;
-        wl0 wl0Var = io9Var.f;
-        if (wl0Var != null) {
-            wl0Var.s = true;
-            wl0Var.r = io9Var.d.r2;
-        }
-        if (wl0Var != null) {
-            TL_iv.PageBlock pageBlock = wl0Var.b;
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) pageBlock).title = ev9.f(editable);
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList2.get(i);
+            i++;
+            fo9 fo9Var = (fo9) obj;
+            if (!lowerCase.isEmpty()) {
+                String[] split = fo9Var.b.toLowerCase().split(" ");
+                int length = split.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length) {
+                        Iterator it = fo9Var.c.iterator();
+                        while (it.hasNext()) {
+                            String lowerCase2 = ((String) it.next()).toLowerCase();
+                            if (lowerCase2.startsWith("/")) {
+                                lowerCase2 = lowerCase2.substring(1);
+                            }
+                            if (lowerCase2.startsWith(lowerCase)) {
+                            }
+                        }
+                    } else {
+                        if (split[i2].startsWith(lowerCase)) {
+                            break;
+                        }
+                        i2++;
+                    }
+                }
             }
+            arrayList.add(fo9Var);
         }
-        pq9 pq9Var = io9Var.h;
-        if (pq9Var == null || io9Var.f == null) {
-            return;
-        }
-        gr9 gr9Var = pq9Var.a;
-        tp9 tp9Var = gr9Var.S3;
-        if (tp9Var != null) {
-            tp9Var.g();
-        }
-        gr9Var.q3.onContentChanged();
-    }
-
-    @Override // uo9
-    public final boolean s0(vo9 vo9Var) {
-        io9 io9Var = this.a;
-        if (io9Var.h == null || io9Var.f == null || vo9Var.length() != 0) {
-            return false;
-        }
-        io9Var.h.a(io9Var.f);
-        return true;
-    }
-
-    @Override // uo9
-    public final void v0() {
-        wl0 wl0Var;
-        io9 io9Var = this.a;
-        pq9 pq9Var = io9Var.h;
-        if (pq9Var == null || (wl0Var = io9Var.f) == null) {
-            return;
-        }
-        pq9Var.a(wl0Var);
-    }
-
-    @Override // uo9
-    public final void z(int i, int i2) {
+        return arrayList;
     }
 }

@@ -2,87 +2,106 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class d1d extends View {
-    public boolean a;
-    public final /* synthetic */ f1d b;
+public final class d1d extends FrameLayout implements vxb {
+    public final yxb a;
+    public final x0 b;
+    public final TextView[] c;
+    public int d;
+    public boolean e;
+    public final gn f;
+    public final Paint h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d1d(f1d f1dVar, Context context) {
+    public d1d(Context context, CharSequence[] charSequenceArr, q3d q3dVar, yxb yxbVar) {
         super(context);
-        this.b = f1dVar;
+        this.d = 0;
+        this.e = false;
+        this.h = new Paint(1);
+        this.a = yxbVar;
+        x0 x0Var = new x0(this, context, yxbVar);
+        this.b = x0Var;
+        this.f = new gn(new c1d(this, (byte) 0), 420L, f73.h);
+        x0Var.setOrientation(0);
+        x0Var.setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
+        this.c = new TextView[charSequenceArr.length];
+        int i = 0;
+        while (i < charSequenceArr.length) {
+            TextView textView = new TextView(context);
+            textView.setPadding(bm.M(12.0f), bm.M(6.0f), bm.M(12.0f), bm.M(6.0f));
+            textView.setTypeface(bm.o());
+            textView.setTextSize(1, 14.0f);
+            textView.setText(charSequenceArr[i]);
+            textView.setOnClickListener(new ue((Object) this, (Object) q3dVar, i, (byte) 21));
+            r9f.a(textView);
+            this.b.addView(textView, h3f.q(-2, -2, 0.0f, 19, i == 0 ? 0 : 3, 0, 0, 0));
+            this.c[i] = textView;
+            i++;
+        }
+        addView(this.b, h3f.e(-2, -2, 17));
+        updateColors();
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int save = canvas.save();
-        float f = 336.0f;
-        float f2 = 205.0f;
-        canvas.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-        f1d f1dVar = this.b;
-        b1d b1dVar = f1dVar.b;
+    public final void a() {
         int i = 0;
-        if (b1dVar != null) {
-            b1dVar.g(canvas, !f1dVar.a && this.a);
-        }
-        b1d b1dVar2 = f1dVar.b;
-        if (b1dVar2 != null && !f1dVar.a) {
-            b1dVar2.f(canvas);
-        }
-        b1d b1dVar3 = f1dVar.b;
-        if (b1dVar3 != null) {
-            RectF rectF = b1dVar3.g;
-            Paint paint = b1dVar3.d;
-            double radians = Math.toRadians((b1dVar3.T * 3.6d) - (b1dVar3.S * 3.2d)) - 2.0420352248333655d;
-            float cos = (float) Math.cos(radians);
-            float sin = (float) Math.sin(radians);
-            float abs = ((Math.abs(sin) * 205.0f) + (Math.abs(cos) * 336.0f)) * 0.5f;
-            while (true) {
-                float f3 = 0.8f;
-                if (i >= 3) {
-                    break;
-                }
-                if (i == 0) {
-                    f3 = 0.66f;
-                } else if (i != 1) {
-                    f3 = 0.92f;
-                }
-                float f4 = i == 0 ? 0.4f : i == 1 ? 0.24f : 0.1f;
-                float f5 = f;
-                float f6 = f2;
-                int rgb = Color.rgb(Math.round(Color.red(b1dVar3.g0) * f3), Math.round(Color.green(b1dVar3.g0) * f3), Math.round(Color.blue(b1dVar3.g0) * f3));
-                int f7 = hp2.f(0.45f, b1dVar3.g0, b1dVar3.h0);
-                int f8 = hp2.f(f4, b1dVar3.h0, -1);
-                float f9 = cos * abs;
-                float f10 = sin * abs;
-                paint.setShader(new LinearGradient(168.0f - f9, 102.5f - f10, f9 + 168.0f, f10 + 102.5f, new int[]{rgb, rgb, f7, f8, f8}, new float[]{0.0f, 0.32f, 0.53f, 0.76f, 1.0f}, Shader.TileMode.CLAMP));
-                float f11 = i == 0 ? 0.3f : i == 1 ? 0.88f : 1.47f;
-                paint.setStrokeWidth(i == 0 ? 0.6f : i == 1 ? 1.0f : 0.43f);
-                rectF.set(f11, f11, f5 - f11, f6 - f11);
-                float f12 = 25.2f - f11;
-                canvas.drawRoundRect(rectF, f12, f12, paint);
-                i++;
-                f = f5;
-                f2 = f6;
+        float e = this.f.e(false, this.d);
+        while (true) {
+            TextView[] textViewArr = this.c;
+            if (i >= textViewArr.length) {
+                this.b.invalidate();
+                return;
             }
-            float c = b1d.c(((float) Math.sin(Math.toRadians(b1dVar3.T))) * 1.7f);
-            float c2 = b1d.c((-((float) Math.sin(Math.toRadians(b1dVar3.T)))) * 1.7f);
-            int f13 = hp2.f(0.38f, b1dVar3.h0, -1);
-            paint.setShader(new LinearGradient(0.0f, 102.5f, 336.0f, 102.5f, new int[]{b1d.a(c2 * 0.8f, f13), b1d.a(c2 * 0.38f, f13), b1d.a(0.0f, f13), b1d.a(0.0f, f13), b1d.a(0.38f * c, f13), b1d.a(c * 0.8f, f13)}, new float[]{0.0f, 0.15f, 0.34f, 0.66f, 0.85f, 1.0f}, Shader.TileMode.CLAMP));
-            paint.setStrokeWidth(1.05f);
-            rectF.set(0.95f, 0.95f, 335.05f, 204.05f);
-            canvas.drawRoundRect(rectF, 24.25f, 24.25f, paint);
-            paint.setShader(null);
+            float l = Utilities.l(1.0f - Math.abs(e - i));
+            TextView textView = textViewArr[i];
+            int i2 = cyb.t6;
+            yxb yxbVar = this.a;
+            textView.setTextColor(hp2.f(l, cyb.u0(i2, yxbVar), cyb.u0(cyb.xi, yxbVar)));
+            i++;
         }
-        canvas.restoreToCount(save);
+    }
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.t6));
+        hashSet.add(Integer.valueOf(cyb.xi));
+        hashSet.add(Integer.valueOf(cyb.X5));
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        x0 x0Var;
+        if (this.e && view == (x0Var = this.b)) {
+            float O = bm.O(1.67f);
+            float O2 = bm.O(0.67f);
+            Paint paint = this.h;
+            paint.setShadowLayer(O, 0.0f, O2, 520093696);
+            paint.setColor(cyb.u0(cyb.X5, this.a));
+            RectF rectF = bm.P;
+            rectF.set(x0Var.getX(), x0Var.getY(), x0Var.getX() + x0Var.getWidth(), x0Var.getY() + x0Var.getHeight());
+            canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), paint);
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    public void setSelected(int i) {
+        if (this.d == i) {
+            return;
+        }
+        this.d = i;
+        a();
+    }
+
+    @Override // vxb
+    public final void updateColors() {
+        a();
+        this.b.setBackground(this.e ? null : cyb.Y(bm.M(18.0f), cyb.u0(cyb.X5, this.a)));
     }
 }

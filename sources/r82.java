@@ -5,9 +5,9 @@ import android.content.Context;
 import android.view.ActionMode;
 import android.view.Menu;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class r82 extends qq8 {
+public final class r82 extends tq8 {
     public final /* synthetic */ t82 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -16,7 +16,7 @@ public final class r82 extends qq8 {
         this.G = t82Var;
     }
 
-    @Override // qq8
+    @Override // tq8
     public final void h(a00 a00Var, ActionMode actionMode) {
         if (a00Var.isFocused() && a00Var.hasSelection()) {
             Menu menu = actionMode.getMenu();
@@ -26,21 +26,21 @@ public final class r82 extends qq8 {
         }
     }
 
-    @Override // qq8
+    @Override // tq8
     public final void j(boolean z) {
         v82 v82Var = (v82) this.G.e;
         f73 f73Var = v82.E1;
         v82Var.q0(this, z);
     }
 
-    @Override // qq8
-    public final void k(qq8 qq8Var) {
+    @Override // tq8
+    public final void k(tq8 tq8Var) {
         v82 v82Var = (v82) this.G.e;
         f73 f73Var = v82.E1;
-        v82Var.r0(qq8Var);
+        v82Var.r0(tq8Var);
     }
 
-    @Override // qq8
+    @Override // tq8
     public final void l(a00 a00Var) {
         ((v82) this.G.e).d.A0(a00Var, true);
     }

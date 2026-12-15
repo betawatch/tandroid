@@ -1,111 +1,92 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.nio.ByteBuffer;
+import java.util.UUID;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum e8f implements gzd {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(ov7.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(ov7.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(ov7.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(ov7.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(ov7.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(ov7.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(ov7.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
-
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    e8f(int i) {
-        this.a = i;
+public abstract class e8f {
+    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
+        int length = (bArr != null ? bArr.length : 0) + 32;
+        if (uuidArr != null) {
+            length += (uuidArr.length << 4) + 4;
+        }
+        ByteBuffer allocate = ByteBuffer.allocate(length);
+        allocate.putInt(length);
+        allocate.putInt(1886614376);
+        allocate.putInt(uuidArr != null ? 16777216 : 0);
+        allocate.putLong(uuid.getMostSignificantBits());
+        allocate.putLong(uuid.getLeastSignificantBits());
+        if (uuidArr != null) {
+            allocate.putInt(uuidArr.length);
+            for (UUID uuid2 : uuidArr) {
+                allocate.putLong(uuid2.getMostSignificantBits());
+                allocate.putLong(uuid2.getLeastSignificantBits());
+            }
+        }
+        if (bArr == null || bArr.length == 0) {
+            allocate.putInt(0);
+        } else {
+            allocate.putInt(bArr.length);
+            allocate.put(bArr);
+        }
+        return allocate.array();
     }
 
-    @Override // gzd
-    public final int zza() {
-        return this.a;
+    public static x69 b(byte[] bArr) {
+        UUID[] uuidArr;
+        s68 s68Var = new s68(bArr);
+        if (s68Var.c < 32) {
+            return null;
+        }
+        s68Var.N(0);
+        int a = s68Var.a();
+        int m = s68Var.m();
+        if (m != a) {
+            jqd.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
+            return null;
+        }
+        int m2 = s68Var.m();
+        if (m2 != 1886614376) {
+            ct8.q(m2, "Atom type is not pssh: ", "PsshAtomUtil");
+            return null;
+        }
+        int e = i01.e(s68Var.m());
+        if (e > 1) {
+            ct8.q(e, "Unsupported pssh version: ", "PsshAtomUtil");
+            return null;
+        }
+        UUID uuid = new UUID(s68Var.u(), s68Var.u());
+        if (e == 1) {
+            int E = s68Var.E();
+            uuidArr = new UUID[E];
+            for (int i = 0; i < E; i++) {
+                uuidArr[i] = new UUID(s68Var.u(), s68Var.u());
+            }
+        } else {
+            uuidArr = null;
+        }
+        int E2 = s68Var.E();
+        int a2 = s68Var.a();
+        if (E2 == a2) {
+            byte[] bArr2 = new byte[E2];
+            s68Var.k(0, E2, bArr2);
+            return new x69(uuid, e, bArr2, uuidArr);
+        }
+        jqd.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
+        return null;
+    }
+
+    public static byte[] c(UUID uuid, byte[] bArr) {
+        x69 b = b(bArr);
+        if (b == null) {
+            return null;
+        }
+        UUID uuid2 = (UUID) b.c;
+        if (uuid.equals(uuid2)) {
+            return b.b;
+        }
+        jqd.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
+        return null;
     }
 }

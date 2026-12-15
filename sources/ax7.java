@@ -1,299 +1,217 @@
 // default package
 
-import android.media.SoundPool;
-import android.os.PowerManager;
-import android.os.SystemClock;
-import android.util.Pair;
-import android.util.SparseArray;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.a;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ax7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mx7 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ax7 extends vy0 implements nv7 {
+    public final zw7 h1;
+    public final gb9 i1;
+    public xmc j1;
 
-    public /* synthetic */ ax7(mx7 mx7Var, byte b) {
-        this.a = b;
-        this.b = mx7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public ax7(Context context, boolean z, xmc xmcVar) {
+        super(context, false);
+        this.j1 = xmcVar;
+        final byte b = 1;
+        LinearLayout i = ps9.i(context, 1);
+        FrameLayout frameLayout = new FrameLayout(context);
+        gb9 gb9Var = new gb9(context);
+        this.i1 = gb9Var;
+        gb9Var.setScaleType(ImageView.ScaleType.CENTER);
+        gb9Var.f(R.raw.silent_unmute, 46, 46, null);
+        gb9Var.d();
+        int M = bm.M(72.0f);
+        int i2 = cyb.xi;
+        ShapeDrawable H = cyb.H(M, cyb.v0(null, i2, false));
+        azb M2 = ezb.M(i2);
+        gb9Var.setBackground(H);
+        ezb.j(gb9Var, H, M2, null, null);
+        frameLayout.addView(gb9Var, h3f.e(72, 72, 17));
+        zw7 zw7Var = new zw7(context);
+        this.h1 = zw7Var;
+        frameLayout.addView(zw7Var, h3f.d(64, 32.0f, 49, 29.0f, 16.0f, 0.0f, 0.0f));
+        zw7Var.a(0);
+        final Object[] objArr = 0 == true ? 1 : 0;
+        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: yw7
+            public final /* synthetic */ ax7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr;
+                ax7 ax7Var = this.b;
+                switch (b2) {
+                    case 0:
+                        gb9 gb9Var2 = ax7Var.i1;
+                        if (!gb9Var2.b()) {
+                            gb9Var2.setProgress(0.0f);
+                            gb9Var2.d();
+                            break;
+                        }
+                        break;
+                    default:
+                        xmc xmcVar2 = ax7Var.j1;
+                        if (xmcVar2 != null) {
+                            xmcVar2.a(Boolean.TRUE);
+                            ax7Var.j1 = null;
+                        }
+                        ax7Var.dismiss();
+                        break;
+                }
+            }
+        });
+        i.addView(frameLayout, h3f.o(-1, rv7.u1));
+        TextView textView = new TextView(context);
+        int i3 = cyb.d5;
+        ezb.X(textView, i3, null);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 20.0f);
+        textView.setGravity(1);
+        textView.setText(hi6.M0(2131747528, null));
+        textView.setPadding(bm.M(30.0f), 0, bm.M(30.0f), 0);
+        i.addView(textView, h3f.o(-1, -2));
+        TextView textView2 = new TextView(context);
+        ezb.X(textView2, i3, null);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        textView2.setText(hi6.M0(2131747529, null));
+        textView2.setPadding(bm.M(30.0f), bm.M(10.0f), bm.M(30.0f), bm.M(21.0f));
+        i.addView(textView2, h3f.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_message_s, context, hi6.M0(2131747532, null)), h3f.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_members_list2, context, hi6.M0(2131747531, null)), h3f.o(-1, -2));
+        i.addView(new b6(R.drawable.msg_customize_s, context, hi6.M0(2131747530, null)), h3f.o(-1, -2));
+        this.N = i;
+        I(cyb.b5);
+        TextView textView3 = new TextView(context);
+        textView3.setText(hi6.M0(z ? 2131747526 : 2131747527, null));
+        textView3.setGravity(17);
+        textView3.setTypeface(bm.o());
+        textView3.setTextSize(1, 14.0f);
+        ezb.X(textView3, cyb.Bi, null);
+        wv9 e = uxb.e(cyb.v0(null, i2, false), 24.0f);
+        azb M3 = ezb.M(i2);
+        azb e2 = ezb.e(i2);
+        textView3.setBackground(e);
+        ezb.j(textView3, e, M3, e2, null);
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: yw7
+            public final /* synthetic */ ax7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                ax7 ax7Var = this.b;
+                switch (b2) {
+                    case 0:
+                        gb9 gb9Var2 = ax7Var.i1;
+                        if (!gb9Var2.b()) {
+                            gb9Var2.setProgress(0.0f);
+                            gb9Var2.d();
+                            break;
+                        }
+                        break;
+                    default:
+                        xmc xmcVar2 = ax7Var.j1;
+                        if (xmcVar2 != null) {
+                            xmcVar2.a(Boolean.TRUE);
+                            ax7Var.j1 = null;
+                        }
+                        ax7Var.dismiss();
+                        break;
+                }
+            }
+        });
+        i.addView(textView3, h3f.k(14.0f, 14.0f, 14.0f, 10.0f, -1, 48));
+        for (int i4 = 0; i4 < 4; i4++) {
+            try {
+                rv7.f(i4).b(this, 2);
+            } catch (Exception unused) {
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = false;
-        final byte b2 = 1;
-        mx7 mx7Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = mx7Var.a;
-                ArrayList arrayList2 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    xa7 xa7Var = (xa7) arrayList.get(i);
-                    long B0 = xa7.B0(xa7Var.k);
-                    TLRPC.Message message = xa7Var.k;
-                    if ((!message.mentioned || !(message.action instanceof TLRPC.TL_messageActionPinMessage)) && !ri3.B(B0) && (xa7Var.k.peer_id.channel_id == 0 || xa7Var.B4())) {
-                        arrayList2.add(0, xa7Var);
-                    }
+    public static void y0() {
+        long j = lj7.e1().getLong("askNotificationsDuration", 86400000L);
+        long currentTimeMillis = System.currentTimeMillis() + j;
+        long j2 = 259200000;
+        if (j >= 259200000) {
+            j2 = 604800000;
+            if (j >= 604800000) {
+                j2 = 2592000000L;
+            }
+        }
+        lj7.e1().edit().putLong("askNotificationsAfter", currentTimeMillis).putLong("askNotificationsDuration", j2).apply();
+    }
+
+    public static boolean z0(Activity activity) {
+        if (activity.checkSelfPermission("android.permission.POST_NOTIFICATIONS") == 0) {
+            return false;
+        }
+        long j = lj7.e1().getLong("askNotificationsAfter", -1L);
+        if (j != -2) {
+            return j < 0 || System.currentTimeMillis() >= j;
+        }
+        return false;
+    }
+
+    @Override // nv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == 2) {
+            int intValue = ((Integer) objArr[0]).intValue();
+            int i3 = lj7.w5;
+            if ((intValue & 256) >= 0) {
+                int i4 = 0;
+                for (int i5 = 0; i5 < 4; i5++) {
+                    i4 += zl7.a0(i5).L;
                 }
-                if (!arrayList2.isEmpty() && !bm.q2(false) && !doa.B) {
-                    bm.f3(new cx7(mx7Var, arrayList2, z2 ? 1 : 0));
-                    break;
-                }
-                break;
-            case 1:
-                int i2 = Calendar.getInstance().get(11);
-                if (i2 < 11 || i2 > 22) {
-                    mx7Var.R();
-                    break;
-                } else {
-                    mx7.m0.b(mx7Var.e0, null);
-                    mx7Var.Z(true);
-                    break;
-                }
-                break;
-            case 2:
-                mx7Var.z();
-                break;
-            case 3:
-                try {
-                    if (Math.abs(SystemClock.elapsedRealtime() - mx7Var.X) > 100) {
-                        mx7Var.X = SystemClock.elapsedRealtime();
-                        if (mx7Var.Y == null) {
-                            SoundPool soundPool = new SoundPool(3, 1, 0);
-                            mx7Var.Y = soundPool;
-                            final boolean z3 = z ? 1 : 0;
-                            soundPool.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: ix7
-                                @Override // android.media.SoundPool.OnLoadCompleteListener
-                                public final void onLoadComplete(SoundPool soundPool2, int i3, int i4) {
-                                    switch (z3) {
-                                        case 0:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e) {
-                                                    zf4.g(e, true);
-                                                    return;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            if (i4 == 0) {
-                                                try {
-                                                    soundPool2.play(i3, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e2) {
-                                                    zf4.g(e2, true);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                        }
-                        int i3 = mx7Var.a0;
-                        if (i3 == 0 && !mx7Var.c0) {
-                            mx7Var.c0 = true;
-                            i3 = mx7Var.Y.load(a.b, R.raw.sound_out, 1);
-                            mx7Var.a0 = i3;
-                        }
-                        int i4 = i3;
-                        if (i4 != 0) {
-                            try {
-                                mx7Var.Y.play(i4, 1.0f, 1.0f, 1, 0, 1.0f);
-                                break;
-                            } catch (Exception e) {
-                                zf4.g(e, true);
-                                return;
-                            }
-                        }
-                    }
-                } catch (Exception e2) {
-                    zf4.g(e2, true);
-                    return;
-                }
-                break;
-            case 4:
-                mx7Var.Z(false);
-                break;
-            case 5:
-                mx7Var.getClass();
-                if (Math.abs(SystemClock.elapsedRealtime()) > 500) {
-                    try {
-                        if (mx7Var.Y == null) {
-                            SoundPool soundPool2 = new SoundPool(3, 1, 0);
-                            mx7Var.Y = soundPool2;
-                            soundPool2.setOnLoadCompleteListener(new SoundPool.OnLoadCompleteListener() { // from class: ix7
-                                @Override // android.media.SoundPool.OnLoadCompleteListener
-                                public final void onLoadComplete(SoundPool soundPool22, int i32, int i42) {
-                                    switch (b2) {
-                                        case 0:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e3) {
-                                                    zf4.g(e3, true);
-                                                    return;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            if (i42 == 0) {
-                                                try {
-                                                    soundPool22.play(i32, 1.0f, 1.0f, 1, 0, 1.0f);
-                                                    break;
-                                                } catch (Exception e22) {
-                                                    zf4.g(e22, true);
-                                                }
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
-                        }
-                        int i5 = mx7Var.Z;
-                        if (i5 == 0 && !mx7Var.b0) {
-                            mx7Var.b0 = true;
-                            i5 = mx7Var.Y.load(a.b, R.raw.sound_in, 1);
-                            mx7Var.Z = i5;
-                        }
-                        int i6 = i5;
-                        if (i6 != 0) {
-                            try {
-                                mx7Var.Y.play(i6, 1.0f, 1.0f, 1, 0, 1.0f);
-                                break;
-                            } catch (Exception e3) {
-                                zf4.g(e3, true);
-                                return;
-                            }
-                        }
-                    } catch (Exception e4) {
-                        zf4.g(e4, true);
+                if (this.h1.a(i4)) {
+                    gb9 gb9Var = this.i1;
+                    if (gb9Var.b()) {
                         return;
                     }
+                    gb9Var.setProgress(0.0f);
+                    gb9Var.d();
                 }
-                break;
-            case 6:
-                ro6 ro6Var = mx7Var.c;
-                ArrayList arrayList3 = mx7Var.a;
-                int i7 = 0;
-                boolean z4 = false;
-                while (i7 < arrayList3.size()) {
-                    xa7 xa7Var2 = (xa7) arrayList3.get(i7);
-                    if (xa7Var2 != null && xa7Var2.J) {
-                        arrayList3.remove(i7);
-                        i7--;
-                        SparseArray sparseArray = (SparseArray) ro6Var.f(xa7.B0(xa7Var2.k));
-                        if (sparseArray != null) {
-                            sparseArray.remove(xa7Var2.f1());
-                            if (sparseArray.size() <= 0) {
-                                ro6Var.l(xa7.B0(xa7Var2.k));
-                            }
-                        }
-                        z4 = true;
-                    }
-                    i7++;
-                    z4 = z4;
-                }
-                wl7 messagesStorage = mx7Var.getMessagesStorage();
-                messagesStorage.a.b(new uj7(messagesStorage, (byte) 17));
-                if (z4) {
-                    mx7Var.Z(false);
-                    break;
-                }
-                break;
-            case 7:
-                mx7Var.A();
-                break;
-            case 8:
-                ArrayList arrayList4 = mx7Var.E;
-                boolean isEmpty = arrayList4.isEmpty();
-                arrayList4.clear();
-                mx7Var.F.b();
-                wl7 messagesStorage2 = mx7Var.getMessagesStorage();
-                messagesStorage2.a.b(new uj7(messagesStorage2, (byte) 16));
-                if (!isEmpty) {
-                    mx7Var.Z(false);
-                    break;
-                }
-                break;
-            case 9:
-                ro6 ro6Var2 = mx7Var.h;
-                mx7.m0.b(mx7Var.e0, null);
-                mx7Var.n.b();
-                for (int i8 = 0; i8 < ro6Var2.m(); i8++) {
-                    mx7.m0.b(((Integer) ro6Var2.n(i8)).intValue(), null);
-                }
-                ro6Var2.b();
-                break;
-            case 10:
-                mx7Var.S(mx7Var.t());
-                break;
-            case 11:
-                ArrayList arrayList5 = mx7Var.E;
-                long currentTimeMillis = System.currentTimeMillis();
-                int i9 = 0;
-                boolean z5 = false;
-                while (i9 < arrayList5.size()) {
-                    lx7 lx7Var = (lx7) arrayList5.get(i9);
-                    Iterator it = lx7Var.c.entrySet().iterator();
-                    while (it.hasNext()) {
-                        if (currentTimeMillis >= ((Long) ((Pair) ((Map.Entry) it.next()).getValue()).second).longValue()) {
-                            it.remove();
-                            z5 = true;
-                        }
-                    }
-                    if (z5) {
-                        if (lx7Var.c.isEmpty()) {
-                            wl7 messagesStorage3 = mx7Var.getMessagesStorage();
-                            messagesStorage3.a.b(new xk7(messagesStorage3, lx7Var.a, (byte) 2));
-                            arrayList5.remove(i9);
-                            i9--;
-                        } else {
-                            wl7 messagesStorage4 = mx7Var.getMessagesStorage();
-                            messagesStorage4.a.b(new cl7(messagesStorage4, lx7Var, b2));
-                        }
-                    }
-                    i9++;
-                    z5 = z5;
-                }
-                if (z5) {
-                    mx7Var.Z(false);
-                }
-                mx7Var.d0();
-                break;
-            case 12:
-                PowerManager.WakeLock wakeLock = mx7Var.W;
-                ArrayList arrayList6 = mx7Var.b;
-                if (o21.a) {
-                    zf4.b("delay reached");
-                }
-                if (!arrayList6.isEmpty()) {
-                    mx7Var.Z(true);
-                    arrayList6.clear();
-                }
-                try {
-                    if (wakeLock.isHeld()) {
-                        wakeLock.release();
-                        break;
-                    }
-                } catch (Exception e5) {
-                    zf4.g(e5, true);
-                    return;
-                }
-                break;
-            default:
-                mx7Var.getNotificationCenter().a(mx7Var, ov7.a2);
-                break;
+            }
         }
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        xmc xmcVar = this.j1;
+        if (xmcVar != null) {
+            xmcVar.a(Boolean.FALSE);
+            this.j1 = null;
+            y0();
+        }
+        for (int i = 0; i < 4; i++) {
+            try {
+                rv7.f(i).n(this, 2);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        System.currentTimeMillis();
     }
 }

@@ -1,49 +1,72 @@
 // default package
 
-import android.net.Uri;
-import java.util.Map;
-import org.telegram.messenger.secretmedia.ExtendedDefaultDataSource;
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ipc implements ca3 {
-    public final ExtendedDefaultDataSource a;
-    public final long b;
+public final class ipc {
+    public final Context a;
+    public boolean b;
+    public fpc c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public ipc(ExtendedDefaultDataSource extendedDefaultDataSource, long j) {
-        this.a = extendedDefaultDataSource;
-        this.b = j;
+    public ipc(Context context) {
+        this.a = context;
     }
 
-    @Override // ca3
-    public final void addTransferListener(ucc uccVar) {
-        this.a.addTransferListener(uccVar);
+    public final void a() {
+        Surface surface;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
+            return;
+        }
+        this.g = 0.0f;
+        wta.x(this.e, 0.0f);
     }
 
-    @Override // ca3
-    public final void close() {
-        this.a.close();
+    public final void b() {
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
     }
 
-    @Override // ca3
-    public final Map getResponseHeaders() {
-        return this.a.getResponseHeaders();
-    }
-
-    @Override // ca3
-    public final Uri getUri() {
-        return this.a.getUri();
-    }
-
-    @Override // ca3
-    public final long open(ia3 ia3Var) {
-        ha3 a = ia3Var.a();
-        a.e = ia3Var.e + this.b;
-        return this.a.open(a.a());
-    }
-
-    @Override // u93
-    public final int read(byte[] bArr, int i, int i2) {
-        return this.a.read(bArr, i, i2);
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
+            return;
+        }
+        if (this.d) {
+            float f2 = this.f;
+            if (f2 != -1.0f) {
+                f = f2 * this.h;
+                if (z && this.g == f) {
+                    return;
+                }
+                this.g = f;
+                wta.x(this.e, f);
+            }
+        }
+        f = 0.0f;
+        if (z) {
+        }
+        this.g = f;
+        wta.x(this.e, f);
     }
 }

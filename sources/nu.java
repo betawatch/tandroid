@@ -3,9 +3,9 @@
 import android.net.Uri;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nu implements imc {
+public final /* synthetic */ class nu implements pmc {
     public final /* synthetic */ o a;
     public final /* synthetic */ String b;
     public final /* synthetic */ boolean[] c;
@@ -18,7 +18,7 @@ public final /* synthetic */ class nu implements imc {
         this.d = suVar;
     }
 
-    @Override // imc
+    @Override // pmc
     public final Object run() {
         String str = this.b;
         if (!v11.g(Uri.parse(str), false, this.c)) {

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qje implements cz7 {
-    public static final qje a = new qje();
+public enum qje {
+    b(Void.class),
+    c(Integer.class),
+    d(Long.class),
+    e(Float.class),
+    f(Double.class),
+    h(Boolean.class),
+    n(String.class),
+    r(qae.class),
+    s(Integer.class),
+    w(Object.class);
+
+    public final Class a;
 
     static {
-        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+        qae qaeVar = qae.c;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    qje(Class cls) {
+        this.a = cls;
     }
 }

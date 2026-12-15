@@ -1,65 +1,39 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class mt3 implements it3 {
+    public long a;
+    public long b;
+    public final String c;
+    public final /* synthetic */ nt3 d;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class mt3 {
-    public static double a;
-    public static long b;
-    public static final int[] c = new int[0];
-    public static final long[] d = new long[0];
-    public static final Object[] e = new Object[0];
-
-    public static final int a(int i, int i2, int[] iArr) {
-        iArr.getClass();
-        int i3 = i - 1;
-        int i4 = 0;
-        while (i4 <= i3) {
-            int i5 = (i4 + i3) >>> 1;
-            int i6 = iArr[i5];
-            if (i6 < i2) {
-                i4 = i5 + 1;
-            } else {
-                if (i6 <= i2) {
-                    return i5;
-                }
-                i3 = i5 - 1;
-            }
-        }
-        return ~i4;
+    public mt3(nt3 nt3Var, String str) {
+        this.d = nt3Var;
+        this.c = str;
     }
 
-    public static final int b(long[] jArr, int i, long j) {
-        jArr.getClass();
-        int i2 = i - 1;
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) >>> 1;
-            long j2 = jArr[i4];
-            if (j2 < j) {
-                i3 = i4 + 1;
-            } else {
-                if (j2 <= j) {
-                    return i4;
-                }
-                i2 = i4 - 1;
-            }
-        }
-        return ~i3;
+    @Override // it3
+    public final int getObserverTag() {
+        return 0;
     }
 
-    public static synchronized long c() {
-        synchronized (mt3.class) {
-            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
-                return gd3.d(a.b).b();
-            }
-            return (long) a;
-        }
+    @Override // it3
+    public final void i(long j, long j2) {
+        this.b = j;
+        this.a = j2;
+        this.d.b();
     }
 
-    public static boolean d() {
-        return c() >= 3000000;
+    @Override // it3
+    public final void C(boolean z) {
+    }
+
+    @Override // it3
+    public final void O(String str) {
+    }
+
+    @Override // it3
+    public final void m(long j, long j2) {
     }
 }

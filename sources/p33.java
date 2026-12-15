@@ -4,7 +4,7 @@ import android.app.PendingIntent;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class p33 extends c4 {
     public static final Parcelable.Creator<p33> CREATOR = new p41((byte) 10);
@@ -15,7 +15,7 @@ public final class p33 extends c4 {
         this.a = pendingIntent;
         this.b = v33Var;
         if (pendingIntent == null && v33Var == null) {
-            ei6.j("pendingIntent or createCredentialResponse must be specified.");
+            gi6.j("pendingIntent or createCredentialResponse must be specified.");
             throw null;
         }
     }
@@ -23,9 +23,9 @@ public final class p33 extends c4 {
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = c9f.r(parcel, 20293);
-        c9f.k(parcel, 1, this.a, i);
-        c9f.k(parcel, 2, this.b, i);
-        c9f.s(parcel, r);
+        int r = m9f.r(parcel, 20293);
+        m9f.k(parcel, 1, this.a, i);
+        m9f.k(parcel, 2, this.b, i);
+        m9f.s(parcel, r);
     }
 }

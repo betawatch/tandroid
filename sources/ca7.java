@@ -1,129 +1,194 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.telephony.TelephonyManager;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.messenger.MusicPlayerService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.video.OldVideoPlayerRewinder;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.NotificationsSettingsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ca7 extends yd2 {
-    public final gn0 je;
-    public final float[] ke;
-    private final Path le;
-    public final Paint me;
-    public final Rect ne;
-    public final RectF oe;
-    public final /* synthetic */ da7 pe;
+public final /* synthetic */ class ca7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ca7(da7 da7Var, Context context, int i, fa7 fa7Var) {
-        super(context, i, false, null, fa7Var);
-        this.pe = da7Var;
-        this.je = new gn0(da7Var.d, this, 10, false);
-        this.ke = new float[8];
-        this.le = new Path();
-        Paint paint = new Paint();
-        this.me = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.ne = new Rect();
-        this.oe = new RectF();
+    public /* synthetic */ ca7(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // yd2
-    public final Paint Z1(float f, int i) {
-        if (i == 1) {
-            this.pe.h.x0 = true;
-            Paint c = this.je.c(f);
-            if (c != null) {
-                return c;
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        String d;
+        TelephonyManager telephonyManager;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                i58 i58Var = (i58) obj;
+                i58Var.z0 = true;
+                i58Var.s();
+                return;
+            case 1:
+                ((wb7) ((ha7) obj).T).n.f();
+                return;
+            case 2:
+                ((fc7) obj).a();
+                return;
+            case 3:
+                bm.H3(((od7) obj).l1);
+                return;
+            case 4:
+                ((oo1) obj).run();
+                return;
+            case 5:
+                pfb pfbVar = ((pj7) obj).E;
+                if (pfbVar != null) {
+                    pfbVar.p(3, true);
+                    return;
+                }
+                return;
+            case 6:
+                ((ah2) obj).a(null);
+                return;
+            case 7:
+                ((zn7) obj).invalidateSelf();
+                return;
+            case 8:
+                qkb qkbVar = (qkb) obj;
+                if (qkbVar.J) {
+                    qkbVar.J = false;
+                    qkbVar.invalidate();
+                    return;
+                }
+                return;
+            case 9:
+                ((MusicPlayerService) obj).stopSelf();
+                return;
+            case 10:
+                ((gq7) obj).invalidateSelf();
+                return;
+            case 11:
+                wr7 wr7Var = (wr7) obj;
+                fd3 fd3Var = (fd3) wr7Var.a.get();
+                if (fd3Var != null) {
+                    int h = wr7Var.c.h();
+                    gd3 gd3Var = fd3Var.a;
+                    synchronized (gd3Var) {
+                        int i = gd3Var.n;
+                        if (i == 0 || gd3Var.e) {
+                            if (i != h || gd3Var.o == null) {
+                                gd3Var.n = h;
+                                if (h == 1 || h == 0 || h == 8) {
+                                    return;
+                                }
+                                if (gd3Var.o == null) {
+                                    Context context = gd3Var.a;
+                                    String str = nmc.a;
+                                    if (context != null && (telephonyManager = (TelephonyManager) context.getSystemService("phone")) != null) {
+                                        String networkCountryIso = telephonyManager.getNetworkCountryIso();
+                                        if (!TextUtils.isEmpty(networkCountryIso)) {
+                                            d = p2e.d(networkCountryIso);
+                                            gd3Var.o = d;
+                                        }
+                                    }
+                                    d = p2e.d(Locale.getDefault().getCountry());
+                                    gd3Var.o = d;
+                                }
+                                gd3Var.l = gd3Var.c(h);
+                                gd3Var.d.getClass();
+                                long elapsedRealtime = SystemClock.elapsedRealtime();
+                                gd3Var.e(gd3Var.i, gd3Var.g > 0 ? (int) (elapsedRealtime - gd3Var.h) : 0, gd3Var.l);
+                                gd3Var.h = elapsedRealtime;
+                                gd3Var.i = 0L;
+                                gd3Var.k = 0L;
+                                gd3Var.j = 0L;
+                                wwa wwaVar = gd3Var.f;
+                                wwaVar.a.clear();
+                                wwaVar.c = -1;
+                                wwaVar.d = 0;
+                                wwaVar.e = 0;
+                                return;
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                }
+                return;
+            case 12:
+                bm.H3(((es7) ((pd3) obj).b).F1);
+                return;
+            case 13:
+                ((kt7) obj).requestLayout();
+                return;
+            case 14:
+                ((ViewGroup) obj).setVisibility(8);
+                return;
+            case 15:
+                ((it7) obj).k.setVisibility(4);
+                return;
+            case 16:
+                ((bm3) obj).jumpDrawablesToCurrentState();
+                return;
+            case 17:
+                st7 st7Var = (st7) obj;
+                st7Var.y = null;
+                st7Var.g0(true);
+                return;
+            case 18:
+                ((xt7) obj).a(Boolean.FALSE);
+                return;
+            case 19:
+                ((fd6) obj).setLoading(null);
+                return;
+            case 20:
+                ((su7) obj).c();
+                return;
+            case 21:
+                ((tv0) obj).a("");
+                return;
+            case 22:
+                try {
+                    a.b.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", (String) null, (Bundle) obj);
+                    return;
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return;
+                }
+            case 23:
+                ((NotificationsSettingsActivity) obj).B0();
+                return;
+            case 24:
+                rv7.f(((dy7) obj).a).k(45, new Object[0]);
+                return;
+            case 25:
+                ((ea2) obj).Y();
+                return;
+            case 26:
+                ((OldVideoPlayerRewinder) obj).lambda$incrementRewindCount$0();
+                return;
+            case 27:
+                ((y18) obj).run();
+                return;
+            case 28:
+                EditTextBoldCursor editTextBoldCursor = ((b28) obj).j1;
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
+                return;
+            default:
+                i28 i28Var = (i28) obj;
+                i28Var.a.h3.O(true);
+                i28Var.b0(true);
+                return;
         }
-        return this.N.b(f, i);
-    }
-
-    @Override // yd2
-    public final boolean k1(Canvas canvas) {
-        v10 v10Var;
-        float[] fArr;
-        ImageReceiver photoImage = getPhotoImage();
-        da7 da7Var = this.pe;
-        f58 f58Var = da7Var.h;
-        if (!da7Var.f || photoImage == null || (((v10Var = da7Var.e) == null || !v10Var.g || !v10Var.d || !f58Var.z0) && !f58Var.w0 && (f58Var.y0 == null || !f58Var.O0.j0))) {
-            return super.k1(canvas);
-        }
-        int i = 0;
-        while (true) {
-            int[] iArr = photoImage.X0;
-            int length = iArr.length;
-            fArr = this.ke;
-            if (i >= length) {
-                break;
-            }
-            int i2 = i << 1;
-            float f = iArr[i];
-            fArr[i2] = f;
-            fArr[i2 + 1] = f;
-            i++;
-        }
-        RectF rectF = bm.P;
-        rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
-        this.le.rewind();
-        this.le.addRoundRect(rectF, fArr, Path.Direction.CW);
-        TextureView textureView = f58Var.y0;
-        if (textureView == null || !f58Var.O0.j0) {
-            canvas.drawPath(this.le, this.me);
-            return true;
-        }
-        Bitmap bitmap = textureView.getBitmap();
-        if (bitmap == null) {
-            return super.k1(canvas);
-        }
-        canvas.save();
-        canvas.clipPath(this.le);
-        canvas.translate(-getX(), -getY());
-        float max = Math.max(photoImage.N0 / f58Var.A0, photoImage.O0 / f58Var.B0);
-        canvas.translate(photoImage.r() - ((f58Var.A0 * max) / 2.0f), photoImage.s() - ((f58Var.B0 * max) / 2.0f));
-        canvas.scale((f58Var.A0 / f58Var.y0.getWidth()) * max, (f58Var.B0 / f58Var.y0.getHeight()) * max);
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        Rect rect = this.ne;
-        rect.set(0, 0, width, height);
-        float width2 = f58Var.y0.getWidth();
-        float height2 = f58Var.y0.getHeight();
-        RectF rectF2 = this.oe;
-        rectF2.set(0.0f, 0.0f, width2, height2);
-        canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
-        canvas.restore();
-        return true;
-    }
-
-    @Override // yd2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        da7 da7Var = this.pe;
-        v10 v10Var = da7Var.e;
-        if ((v10Var != null && v10Var.g && v10Var.d) || da7Var.h.w0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ov7.d4, 31);
-        } else {
-            canvas2 = canvas;
-            canvas2.save();
-        }
-        c1(canvas2);
-        canvas2.restore();
-    }
-
-    @Override // yd2, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
     }
 }

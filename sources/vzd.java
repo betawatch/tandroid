@@ -1,22 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vzd extends g2f {
-    public final /* synthetic */ TaskCompletionSource b;
+public final class vzd implements fz7 {
+    public static final vzd a = new vzd();
 
-    public vzd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
     }
 
-    @Override // m7f
-    public final void t(dle dleVar) {
-        taf.a(dleVar.a, Boolean.TRUE, this.b);
-    }
-
-    @Override // m7f
-    public final void zze() {
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

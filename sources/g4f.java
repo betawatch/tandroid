@@ -1,43 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class g4f {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
+    public static int a(cl0 cl0Var, boolean z) {
+        int i = cl0Var.b;
+        int i2 = cl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
         }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
+        byte[][] bArr = (byte[][]) cl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
+                if (b2 == b) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b = b2;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
         }
-    }
-
-    public static String b(Integer num) {
-        if (num == null) {
-            return null;
-        }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
-        }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
-        }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
-        }
-        if (intValue != 3) {
-            return null;
-        }
-        return "REPEAT_ALL_AND_SHUFFLE";
+        return i3;
     }
 }

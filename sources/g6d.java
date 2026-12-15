@@ -1,9 +1,16 @@
 // default package
 
-import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public interface g6d {
-    void H(Canvas canvas, u5d u5dVar);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class g6d {
+    public final RectF a;
+    public final Matrix b;
+
+    public g6d(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
+    }
 }

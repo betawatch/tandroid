@@ -1,36 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class h84 {
-    public final double a;
-    public final g84 b = new g84(9.0d);
-    public final g84 c = new g84(3.0d);
-    public final g84 d = new g84(9.0d);
+public enum h84 implements qy7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1);
 
-    public h84(double d) {
-        this.a = d;
+    public final boolean a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    h84(int i) {
+        this.a = i;
     }
 
-    public final double a() {
-        g84 g84Var = this.c;
-        return g84Var.c >= 0.001d ? Math.min(g84Var.a(), this.b.a()) : this.a;
-    }
-
-    public final double b() {
-        g84 g84Var = this.d;
-        if (g84Var.c >= 0.001d) {
-            return g84Var.a();
-        }
-        return 100.0d;
-    }
-
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
+    @Override // qy7
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

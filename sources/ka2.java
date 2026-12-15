@@ -5,9 +5,9 @@ import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ka2 implements qmc {
+public final /* synthetic */ class ka2 implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ra2 b;
 
@@ -16,9 +16,9 @@ public final /* synthetic */ class ka2 implements qmc {
         this.b = ra2Var;
     }
 
-    @Override // qmc
+    @Override // xmc
     public final void a(Object obj) {
-        tub tubVar;
+        avb avbVar;
         byte b = this.a;
         ra2 ra2Var = this.b;
         switch (b) {
@@ -40,8 +40,8 @@ public final /* synthetic */ class ka2 implements qmc {
                             ra2Var.I.remove(Long.valueOf(bnVar.documentId));
                             ra2Var.J.remove(Long.valueOf(bnVar.documentId));
                             ra2Var.b.A(Long.valueOf(bnVar.documentId));
-                            if (bnVar.documentId == -1 && (tubVar = ra2Var.r) != null) {
-                                tubVar.setChecked(false);
+                            if (bnVar.documentId == -1 && (avbVar = ra2Var.r) != null) {
+                                avbVar.setChecked(false);
                                 ra2Var.h.setMaxLength(ra2Var.O);
                             }
                             if (bool.booleanValue()) {
@@ -50,7 +50,7 @@ public final /* synthetic */ class ka2 implements qmc {
                                 bm.g3(ja2Var, 350L);
                                 break;
                             } else {
-                                bnVar.setRemoved(new ml7((Object) ra2Var, (Object) bnVar, editTextSelectionEnd, (byte) 17));
+                                bnVar.setRemoved(new pl7((Object) ra2Var, (Object) bnVar, editTextSelectionEnd, (byte) 17));
                                 ra2Var.d0(bnVar);
                                 ra2Var.f0(false);
                                 break;

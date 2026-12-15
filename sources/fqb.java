@@ -1,308 +1,709 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import org.xml.sax.Attributes;
+import org.xml.sax.helpers.DefaultHandler;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class fqb extends FrameLayout implements oxb {
-    public int E;
-    public final db9[] F;
-    public float G;
-    public float H;
-    public int I;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class fqb extends DefaultHandler {
+    public final HashMap E;
+    public boolean F;
+    public boolean G;
+    public StringBuilder H;
+    public boolean I;
     public int J;
-    public int K;
-    public u8b L;
-    public int a;
-    public final Paint b;
-    public final Paint c;
-    public final Paint d;
-    public final Paint e;
-    public final RectF f;
-    public final eqb h;
-    public final String[] n;
-    public final int[] r;
-    public final ab9[] s;
-    public final ab9[] w;
-    public final int[] x;
-    public final int[] y;
+    public ArrayList K;
+    public Canvas a;
+    public Bitmap b;
+    public final hqb c;
+    public final int d;
+    public final int e;
+    public float f;
+    public final Paint h;
+    public final RectF n;
+    public final RectF r;
+    public final Integer s;
+    public final float w;
+    public final int x;
+    public boolean y;
 
-    public fqb(Context context, int i) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.c = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        Paint paint3 = new Paint(1);
-        this.e = paint3;
-        this.f = new RectF();
-        this.n = new String[]{fi6.M0(2131743871, null), fi6.M0(2131743870, null), fi6.M0(2131743875, null), fi6.M0(2131743872, null), fi6.M0(2131743874, null), fi6.M0(2131743873, null)};
-        this.r = new int[]{r7, r7, r7, r7, vxb.S5, vxb.X8};
-        this.s = new ab9[6];
-        this.w = new ab9[6];
-        this.x = new int[6];
-        this.y = new int[6];
-        this.F = new db9[2];
-        this.H = 1.0f;
-        int i2 = vxb.W8;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setStrokeWidth(bm.M(1.0f));
-        paint2.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeWidth(bm.M(5.0f));
-        paint3.setStyle(style);
-        paint3.setStrokeCap(cap);
-        paint3.setStrokeWidth(bm.M(2.0f));
-        eqb eqbVar = new eqb(this, context);
-        this.h = eqbVar;
-        this.a = vxb.v0(null, vxb.d5, false);
-        eqbVar.setMinValue(0);
-        eqbVar.setDrawDividers(false);
-        boolean isEmpty = ij7.s1(i).I0.isEmpty();
-        eqbVar.setMaxValue(isEmpty ? 4 : 5);
-        eqbVar.setAllItemsCount(!isEmpty ? 6 : 5);
-        eqbVar.setWrapSelectorWheel(true);
-        eqbVar.setFormatter(new dqb(this));
-        eqbVar.setOnValueChangedListener(new dqb(this));
-        eqbVar.setImportantForAccessibility(2);
-        eqbVar.setValue(doa.m(i));
-        addView(eqbVar, x2f.d(ov7.P1, -1.0f, 5, 21.0f, 0.0f, 21.0f, 0.0f));
-        setWillNotDraw(false);
-        this.E = 0;
-        for (int i3 = 0; i3 < 2; i3++) {
-            this.F[i3] = new db9(context);
-            addView(this.F[i3], x2f.d(28, 28.0f, 21, 0.0f, 0.0f, 184.0f, 0.0f));
+    public fqb(int i, int i2, Integer num, boolean z, float f, int i3) {
+        this.f = 1.0f;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.r = new RectF();
+        this.w = 1.0f;
+        this.y = false;
+        this.E = new HashMap();
+        this.I = false;
+        this.J = 0;
+        this.w = f;
+        this.d = i;
+        this.e = i2;
+        this.s = num;
+        this.x = i3;
+        if (z) {
+            this.c = new hqb();
         }
-        ab9 a = a(this.h.getValue());
-        if (a != null) {
-            this.F[0].setImageDrawable(a);
-            a.I(a.e[0] - 1);
-        }
-        bm.W3(this.F[0], true, 0.5f, true, false);
-        bm.W3(this.F[1], false, 0.5f, true, false);
-        this.G = this.h.getValue() != 5 ? 0.0f : 1.0f;
-        this.K = this.h.getValue();
     }
 
-    public final ab9 a(int i) {
-        ab9[] ab9VarArr = this.s;
-        if (ab9VarArr[i] == null) {
-            ab9VarArr[i] = new ab9(i != 1 ? i != 2 ? i != 3 ? i != 4 ? i != 5 ? R.raw.swipe_pin : R.raw.swipe_disabled : R.raw.swipe_delete : R.raw.swipe_mute : R.raw.chats_archive : R.raw.swipe_read, bm.M(28.0f), bm.M(28.0f), true, null);
-            c(i);
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0031  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(qq4 qq4Var, Integer num, boolean z) {
+        Float valueOf;
+        Paint paint = this.h;
+        Integer num2 = this.s;
+        if (num2 != null) {
+            paint.setColor(num2.intValue());
+        } else {
+            paint.setColor((num.intValue() & 16777215) | (-16777216));
         }
-        return ab9VarArr[i];
+        String s = qq4Var.s("opacity");
+        Float f = null;
+        if (s != null) {
+            try {
+                valueOf = Float.valueOf(Float.parseFloat(s));
+            } catch (NumberFormatException unused) {
+            }
+            if (valueOf == null) {
+                String s2 = qq4Var.s(z ? "fill-opacity" : "stroke-opacity");
+                if (s2 != null) {
+                    try {
+                        f = Float.valueOf(Float.parseFloat(s2));
+                    } catch (NumberFormatException unused2) {
+                    }
+                }
+                valueOf = f;
+            }
+            if (valueOf != null) {
+                paint.setAlpha(rv7.d4);
+                return;
+            } else {
+                paint.setAlpha((int) (valueOf.floatValue() * 255.0f));
+                return;
+            }
+        }
+        valueOf = null;
+        if (valueOf == null) {
+        }
+        if (valueOf != null) {
+        }
     }
 
-    public final void b() {
-        int value;
-        if (this.L != null || this.K == (value = this.h.getValue())) {
+    public final boolean b(qq4 qq4Var) {
+        if (!"none".equals(qq4Var.s("display"))) {
+            String s = qq4Var.s("fill");
+            if (s != null && s.startsWith("url(#")) {
+                s.substring(5, s.length() - 1);
+                return false;
+            }
+            Integer v = qq4Var.v("fill");
+            Paint paint = this.h;
+            if (v != null) {
+                a(qq4Var, v, true);
+                paint.setStyle(Paint.Style.FILL);
+                return true;
+            }
+            if (qq4Var.s("fill") == null && qq4Var.s("stroke") == null) {
+                paint.setStyle(Paint.Style.FILL);
+                Integer num = this.s;
+                if (num != null) {
+                    paint.setColor(num.intValue());
+                    return true;
+                }
+                paint.setColor(-16777216);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0074  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(qq4 qq4Var) {
+        Integer v;
+        Float valueOf;
+        String s;
+        String s2;
+        if ("none".equals(qq4Var.s("display")) || (v = qq4Var.v("stroke")) == null) {
+            return false;
+        }
+        a(qq4Var, v, false);
+        String s3 = qq4Var.s("stroke-width");
+        if (s3 != null) {
+            try {
+                valueOf = Float.valueOf(Float.parseFloat(s3));
+            } catch (NumberFormatException unused) {
+            }
+            Paint paint = this.h;
+            if (valueOf != null) {
+                paint.setStrokeWidth(valueOf.floatValue());
+            }
+            s = qq4Var.s("stroke-linecap");
+            if (!"round".equals(s)) {
+                paint.setStrokeCap(Paint.Cap.ROUND);
+            } else if ("square".equals(s)) {
+                paint.setStrokeCap(Paint.Cap.SQUARE);
+            } else if ("butt".equals(s)) {
+                paint.setStrokeCap(Paint.Cap.BUTT);
+            }
+            s2 = qq4Var.s("stroke-linejoin");
+            if (!"miter".equals(s2)) {
+                paint.setStrokeJoin(Paint.Join.MITER);
+            } else if ("round".equals(s2)) {
+                paint.setStrokeJoin(Paint.Join.ROUND);
+            } else if ("bevel".equals(s2)) {
+                paint.setStrokeJoin(Paint.Join.BEVEL);
+            }
+            paint.setStyle(Paint.Style.STROKE);
+            return true;
+        }
+        valueOf = null;
+        Paint paint2 = this.h;
+        if (valueOf != null) {
+        }
+        s = qq4Var.s("stroke-linecap");
+        if (!"round".equals(s)) {
+        }
+        s2 = qq4Var.s("stroke-linejoin");
+        if (!"miter".equals(s2)) {
+        }
+        paint2.setStyle(Paint.Style.STROKE);
+        return true;
+    }
+
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void characters(char[] cArr, int i, int i2) {
+        StringBuilder sb = this.H;
+        if (sb != null) {
+            sb.append(cArr, i, i2);
+        }
+    }
+
+    public final Bitmap d() {
+        return this.b;
+    }
+
+    public final List e() {
+        return this.K;
+    }
+
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void endElement(String str, String str2, String str3) {
+        int indexOf;
+        if (this.I) {
+            int i = this.J - 1;
+            this.J = i;
+            if (i == 0) {
+                this.I = false;
+            }
             return;
         }
-        this.K = value;
-        int i = (this.E + 1) % 2;
-        ab9 a = a(value);
-        db9[] db9VarArr = this.F;
-        if (a != null) {
-            if (db9VarArr[i].getVisibility() != 0) {
-                a.J(0, false, false);
-            }
-            db9VarArr[i].setAnimation(a);
-            db9VarArr[i].d();
-        } else {
-            db9VarArr[i].a();
-        }
-        bm.W3(db9VarArr[this.E], false, 0.5f, true, true);
-        bm.W3(db9VarArr[i], true, 0.5f, true, true);
-        this.E = i;
-        u8b u8bVar = new u8b(this, (byte) 27);
-        this.L = u8bVar;
-        bm.g3(u8bVar, 150L);
-    }
-
-    public final void c(int i) {
-        ab9[] ab9VarArr = this.s;
-        if (ab9VarArr[i] != null) {
-            int f = hp2.f(0.9f, vxb.v0(null, vxb.X5, false), vxb.v0(null, vxb.W8, false));
-            int i2 = vxb.Y8;
-            int v0 = vxb.v0(null, i2, false);
-            ab9 ab9Var = ab9VarArr[i];
-            ab9[] ab9VarArr2 = this.w;
-            ab9 ab9Var2 = ab9VarArr2[i];
-            int[] iArr = this.y;
-            int[] iArr2 = this.x;
-            if (ab9Var == ab9Var2 && v0 == iArr2[i] && f == iArr[i]) {
-                return;
-            }
-            ab9VarArr2[i] = ab9Var;
-            iArr2[i] = v0;
-            iArr[i] = f;
-            if (i != 2) {
-                xyb.x(this, ab9VarArr[i], i2, null, PorterDuff.Mode.SRC_IN);
-                return;
-            }
-            ab9VarArr[i].M(f, "Arrow");
-            ab9VarArr[i].M(v0, "Box2");
-            ab9VarArr[i].M(v0, "Box1");
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        super.onDraw(canvas);
-        eqb eqbVar = this.h;
-        boolean z = eqbVar.getValue() == 5;
-        float f2 = this.G;
-        db9[] db9VarArr = this.F;
-        if (z) {
-            if (f2 != 1.0f) {
-                float f3 = f2 + 0.053333335f;
-                this.G = f3;
-                if (f3 > 1.0f) {
-                    this.G = 1.0f;
-                } else {
-                    db9VarArr[0].invalidate();
-                    db9VarArr[1].invalidate();
-                    invalidate();
+        str2.getClass();
+        switch (str2) {
+            case "g":
+            case "defs":
+            case "clipPath":
+                this.G = false;
+                break;
+            case "style":
+                StringBuilder sb = this.H;
+                if (sb != null) {
+                    String[] split = sb.toString().split("\\}");
+                    for (int i2 = 0; i2 < split.length; i2++) {
+                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
+                        split[i2] = replace;
+                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
+                            this.E.put(split[i2].substring(1, indexOf).trim(), new gqb(split[i2].substring(indexOf + 1)));
+                        }
+                    }
+                    this.H = null;
+                    break;
                 }
-            }
-        } else if (f2 != 0.0f) {
-            float f4 = f2 - 0.053333335f;
-            this.G = f4;
-            if (f4 < 0.0f) {
-                this.G = 0.0f;
+                break;
+        }
+    }
+
+    public final void f() {
+        if (this.y) {
+            hqb hqbVar = this.c;
+            if (hqbVar == null) {
+                this.a.restore();
             } else {
-                db9VarArr[0].invalidate();
-                db9VarArr[1].invalidate();
-                invalidate();
+                int[] iArr = hqb.u;
+                hqbVar.a.add(null);
             }
         }
-        int i = vxb.G6;
-        int v0 = vxb.v0(null, i, false);
-        Paint paint = this.b;
-        paint.setColor(v0);
-        int v02 = vxb.v0(null, i, false);
-        Paint paint2 = this.d;
-        paint2.setColor(v02);
-        int C = zs8.C(16.0f, bm.M(21.0f) + bm.M(132.0f), getMeasuredWidth());
-        int M = bm.M(21.0f);
-        int E = zs8.E(48.0f, getMeasuredHeight(), 2);
-        float f5 = M;
-        float f6 = E;
-        float measuredHeight = getMeasuredHeight() - E;
-        RectF rectF = this.f;
-        rectF.set(f5, f6, C, measuredHeight);
-        int i2 = this.J;
-        int[] iArr = this.r;
-        if (i2 < 0) {
-            this.J = iArr[eqbVar.getValue()];
-            this.H = 1.0f;
-            this.I = hp2.f(0.9f, vxb.v0(null, vxb.X5, false), vxb.v0(null, this.J, false));
-            f = 1.0f;
-        } else {
-            f = 1.0f;
-            if (iArr[eqbVar.getValue()] != this.J) {
-                this.I = hp2.f(this.H, this.I, hp2.f(0.9f, vxb.v0(null, vxb.X5, false), vxb.v0(null, this.J, false)));
-                this.H = 0.0f;
-                this.J = iArr[eqbVar.getValue()];
-            }
-        }
-        float f7 = this.H;
-        if (f7 != f) {
-            float f8 = f7 + 0.16f;
-            this.H = f8;
-            if (f8 > f) {
-                this.H = f;
+    }
+
+    public final void g(Attributes attributes) {
+        String k = iqb.k("transform", attributes);
+        boolean z = k != null;
+        this.y = z;
+        if (z) {
+            Matrix n = iqb.n(k);
+            hqb hqbVar = this.c;
+            if (hqbVar != null) {
+                int[] iArr = hqb.u;
+                hqbVar.a.add(n);
             } else {
-                invalidate();
+                this.a.save();
+                this.a.concat(n);
             }
         }
-        int i3 = this.I;
-        int i4 = vxb.X5;
-        int f9 = hp2.f(this.H, i3, hp2.f(0.9f, vxb.v0(null, i4, false), vxb.v0(null, this.J, false)));
-        Paint paint3 = this.c;
-        paint3.setColor(f9);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint3);
-        paint3.setColor(vxb.v0(null, i4, false));
-        paint3.setAlpha(ov7.d4);
-        rectF.set(f5, f6, C - bm.M(58.0f), getMeasuredHeight() - E);
-        rectF.inset(-bm.M(1.0f), -bm.M(1.0f));
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint3);
-        paint.setAlpha(31);
-        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
-        canvas.save();
-        canvas.clipRect(rectF);
-        paint3.setColor(vxb.v0(null, i, false));
-        paint3.setAlpha(60);
-        canvas.drawCircle(rectF.left + 0.0f, rectF.centerY(), bm.M(15.0f), paint3);
-        float centerY = rectF.centerY() - bm.M(6.0f);
-        paint2.setAlpha(57);
-        canvas.drawLine(rectF.left + bm.M(23.0f) + 0.0f, centerY, rectF.right - bm.M(68.0f), centerY, paint2);
-        float centerY2 = rectF.centerY() + bm.M(6.0f);
-        canvas.drawLine(rectF.left + bm.M(23.0f) + 0.0f, centerY2, rectF.right - bm.M(23.0f), centerY2, paint2);
-        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
-        if (accessibilityEvent.getEventType() == 1) {
-            eqb eqbVar = this.h;
-            int value = eqbVar.getValue() + 1;
-            if (value > eqbVar.getMaxValue() || value < 0) {
-                value = 0;
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x022c  */
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        g6d g6dVar;
+        wq7 wq7Var;
+        String k;
+        float min;
+        Paint paint;
+        char c;
+        Float valueOf = Float.valueOf(0.0f);
+        if (!"g".equals(str3) || this.I) {
+            if (this.I) {
+                this.J++;
+                if ("rect".equals(str3)) {
+                    float f = this.f;
+                    try {
+                        float parseFloat = Float.parseFloat(attributes.getValue("x"));
+                        float parseFloat2 = Float.parseFloat(attributes.getValue("y"));
+                        RectF rectF = new RectF(parseFloat, parseFloat2, Float.parseFloat(attributes.getValue("width")) + parseFloat, Float.parseFloat(attributes.getValue("height")) + parseFloat2);
+                        Matrix n = iqb.n(attributes.getValue("transform"));
+                        n.postScale(f, f);
+                        g6dVar = new g6d(rectF, n);
+                    } catch (Exception e) {
+                        bg4.g(e, true);
+                        g6dVar = null;
+                    }
+                    if (g6dVar != null) {
+                        ArrayList arrayList = this.K;
+                        if (arrayList == null) {
+                            arrayList = new ArrayList();
+                            this.K = arrayList;
+                        }
+                        arrayList.add(g6dVar);
+                        return;
+                    }
+                    return;
+                }
+                return;
             }
-            setContentDescription(this.n[value]);
-            eqbVar.a(true);
+        } else if ("GiftPatterns".equals(attributes.getValue("id"))) {
+            this.I = true;
+            this.J = 1;
+        }
+        if (!this.G || str2.equals("style")) {
+            str2.getClass();
+            char c2 = 65535;
+            switch (str2.hashCode()) {
+                case -1656480802:
+                    if (str2.equals("ellipse")) {
+                        c2 = 0;
+                        break;
+                    }
+                    break;
+                case -1360216880:
+                    if (str2.equals("circle")) {
+                        c2 = 1;
+                        break;
+                    }
+                    break;
+                case -397519558:
+                    if (str2.equals("polygon")) {
+                        c2 = 2;
+                        break;
+                    }
+                    break;
+                case rv7.n1 /* 103 */:
+                    if (str2.equals("g")) {
+                        c2 = 3;
+                        break;
+                    }
+                    break;
+                case 114276:
+                    if (str2.equals("svg")) {
+                        c = 4;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3079438:
+                    if (str2.equals("defs")) {
+                        c = 5;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3321844:
+                    if (str2.equals("line")) {
+                        c = 6;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3433509:
+                    if (str2.equals("path")) {
+                        c = 7;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3496420:
+                    if (str2.equals("rect")) {
+                        c = '\b';
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 109780401:
+                    if (str2.equals("style")) {
+                        c = '\t';
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 561938880:
+                    if (str2.equals("polyline")) {
+                        c = '\n';
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 917656469:
+                    if (str2.equals("clipPath")) {
+                        c = 11;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+            }
+            HashMap hashMap = this.E;
+            hqb hqbVar = this.c;
+            Paint paint2 = this.h;
+            switch (c2) {
+                case 0:
+                    Float j = iqb.j("cx", attributes);
+                    Float j2 = iqb.j("cy", attributes);
+                    Float j3 = iqb.j("rx", attributes);
+                    Float j4 = iqb.j("ry", attributes);
+                    if (j != null && j2 != null && j3 != null && j4 != null) {
+                        g(attributes);
+                        qq4 qq4Var = new qq4(attributes, hashMap);
+                        float floatValue = j.floatValue() - j3.floatValue();
+                        float floatValue2 = j2.floatValue() - j4.floatValue();
+                        float floatValue3 = j3.floatValue() + j.floatValue();
+                        float floatValue4 = j4.floatValue() + j2.floatValue();
+                        RectF rectF2 = this.n;
+                        rectF2.set(floatValue, floatValue2, floatValue3, floatValue4);
+                        if (b(qq4Var)) {
+                            if (hqbVar != null) {
+                                cqb cqbVar = new cqb(rectF2);
+                                int[] iArr = hqb.u;
+                                hqbVar.a(cqbVar, paint2);
+                            } else {
+                                this.a.drawOval(rectF2, paint2);
+                            }
+                        }
+                        if (c(qq4Var)) {
+                            if (hqbVar != null) {
+                                cqb cqbVar2 = new cqb(rectF2);
+                                int[] iArr2 = hqb.u;
+                                hqbVar.a(cqbVar2, paint2);
+                            } else {
+                                this.a.drawOval(rectF2, paint2);
+                            }
+                        }
+                        f();
+                        break;
+                    }
+                    break;
+                case 1:
+                    Float j5 = iqb.j("cx", attributes);
+                    Float j6 = iqb.j("cy", attributes);
+                    Float j7 = iqb.j("r", attributes);
+                    if (j5 != null && j6 != null && j7 != null) {
+                        g(attributes);
+                        qq4 qq4Var2 = new qq4(attributes, hashMap);
+                        if (b(qq4Var2)) {
+                            if (hqbVar != null) {
+                                aqb aqbVar = new aqb(j5.floatValue(), j6.floatValue(), j7.floatValue());
+                                int[] iArr3 = hqb.u;
+                                hqbVar.a(aqbVar, paint2);
+                            } else {
+                                this.a.drawCircle(j5.floatValue(), j6.floatValue(), j7.floatValue(), paint2);
+                            }
+                        }
+                        if (c(qq4Var2)) {
+                            if (hqbVar != null) {
+                                aqb aqbVar2 = new aqb(j5.floatValue(), j6.floatValue(), j7.floatValue());
+                                int[] iArr4 = hqb.u;
+                                hqbVar.a(aqbVar2, paint2);
+                            } else {
+                                this.a.drawCircle(j5.floatValue(), j6.floatValue(), j7.floatValue(), paint2);
+                            }
+                        }
+                        f();
+                        break;
+                    }
+                    break;
+                case 2:
+                case '\n':
+                    int length = attributes.getLength();
+                    int i = 0;
+                    while (true) {
+                        if (i >= length) {
+                            wq7Var = null;
+                        } else if (attributes.getLocalName(i).equals("points")) {
+                            wq7Var = iqb.m(attributes.getValue(i));
+                        } else {
+                            i++;
+                        }
+                    }
+                    if (wq7Var != null) {
+                        Path path = new Path();
+                        ArrayList arrayList2 = wq7Var.b;
+                        if (arrayList2.size() > 1) {
+                            g(attributes);
+                            qq4 qq4Var3 = new qq4(attributes, hashMap);
+                            path.moveTo(((Float) arrayList2.get(0)).floatValue(), ((Float) arrayList2.get(1)).floatValue());
+                            for (int i2 = 2; i2 < arrayList2.size(); i2 += 2) {
+                                path.lineTo(((Float) arrayList2.get(i2)).floatValue(), ((Float) arrayList2.get(i2 + 1)).floatValue());
+                            }
+                            if (str2.equals("polygon")) {
+                                path.close();
+                            }
+                            if (b(qq4Var3)) {
+                                if (hqbVar != null) {
+                                    int[] iArr5 = hqb.u;
+                                    hqbVar.a(path, paint2);
+                                } else {
+                                    this.a.drawPath(path, paint2);
+                                }
+                            }
+                            if (c(qq4Var3)) {
+                                if (hqbVar != null) {
+                                    int[] iArr6 = hqb.u;
+                                    hqbVar.a(path, paint2);
+                                } else {
+                                    this.a.drawPath(path, paint2);
+                                }
+                            }
+                            f();
+                            break;
+                        }
+                    }
+                    break;
+                case 3:
+                    if ("bounds".equalsIgnoreCase(iqb.k("id", attributes))) {
+                        this.G = true;
+                        break;
+                    }
+                    break;
+                case 4:
+                    Float j8 = iqb.j("width", attributes);
+                    Float j9 = iqb.j("height", attributes);
+                    if ((j8 == null || j9 == null) && (k = iqb.k("viewBox", attributes)) != null) {
+                        String[] split = k.split(" ");
+                        Float valueOf2 = Float.valueOf(Float.parseFloat(split[2]));
+                        j9 = Float.valueOf(Float.parseFloat(split[3]));
+                        j8 = valueOf2;
+                    }
+                    int i3 = this.e;
+                    int i4 = this.d;
+                    if (j8 == null || j9 == null) {
+                        j8 = Float.valueOf(i4);
+                        j9 = Float.valueOf(i3);
+                    }
+                    int ceil = (int) Math.ceil(j8.floatValue());
+                    int ceil2 = (int) Math.ceil(j9.floatValue());
+                    if (ceil != 0 && ceil2 != 0) {
+                        if (i4 == 0 || i3 == 0) {
+                            i4 = ceil;
+                            i3 = ceil2;
+                        } else {
+                            if (this.x == 2) {
+                                min = i4 / ceil;
+                                this.f = min;
+                            } else {
+                                min = Math.min(i4 / ceil, i3 / ceil2);
+                                this.f = min;
+                            }
+                            i4 = (int) (ceil * min);
+                            i3 = (int) (ceil2 * min);
+                        }
+                    }
+                    if (hqbVar == null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(i4, i3, this.F ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
+                        this.b = createBitmap;
+                        createBitmap.eraseColor(0);
+                        Canvas canvas = new Canvas(this.b);
+                        this.a = canvas;
+                        float f2 = this.f;
+                        if (f2 != 0.0f) {
+                            float f3 = this.w * f2;
+                            canvas.scale(f3, f3);
+                            break;
+                        }
+                    } else {
+                        hqbVar.e = i4;
+                        hqbVar.f = i3;
+                        break;
+                    }
+                    break;
+                case 5:
+                case 11:
+                    this.G = true;
+                    break;
+                case 6:
+                    Float j10 = iqb.j("x1", attributes);
+                    Float j11 = iqb.j("x2", attributes);
+                    Float j12 = iqb.j("y1", attributes);
+                    Float j13 = iqb.j("y2", attributes);
+                    if (c(new qq4(attributes, hashMap))) {
+                        g(attributes);
+                        if (hqbVar != null) {
+                            float floatValue5 = j10.floatValue();
+                            float floatValue6 = j12.floatValue();
+                            float floatValue7 = j11.floatValue();
+                            float floatValue8 = j13.floatValue();
+                            bqb bqbVar = new bqb();
+                            bqbVar.a = floatValue5;
+                            bqbVar.b = floatValue6;
+                            bqbVar.c = floatValue7;
+                            bqbVar.d = floatValue8;
+                            int[] iArr7 = hqb.u;
+                            hqbVar.a(bqbVar, paint2);
+                        } else {
+                            this.a.drawLine(j10.floatValue(), j12.floatValue(), j11.floatValue(), j13.floatValue(), paint2);
+                        }
+                        f();
+                        break;
+                    }
+                    break;
+                case 7:
+                    Path b = iqb.b(iqb.k("d", attributes));
+                    g(attributes);
+                    qq4 qq4Var4 = new qq4(attributes, hashMap);
+                    if (b(qq4Var4)) {
+                        if (hqbVar != null) {
+                            int[] iArr8 = hqb.u;
+                            hqbVar.a(b, paint2);
+                        } else {
+                            this.a.drawPath(b, paint2);
+                        }
+                    }
+                    if (c(qq4Var4)) {
+                        if (hqbVar != null) {
+                            int[] iArr9 = hqb.u;
+                            hqbVar.a(b, paint2);
+                        } else {
+                            this.a.drawPath(b, paint2);
+                        }
+                    }
+                    f();
+                    break;
+                case '\b':
+                    Float j14 = iqb.j("x", attributes);
+                    if (j14 == null) {
+                        j14 = valueOf;
+                    }
+                    Float j15 = iqb.j("y", attributes);
+                    if (j15 != null) {
+                        valueOf = j15;
+                    }
+                    Float j16 = iqb.j("width", attributes);
+                    Float j17 = iqb.j("height", attributes);
+                    Float j18 = iqb.j("rx", attributes);
+                    g(attributes);
+                    qq4 qq4Var5 = new qq4(attributes, hashMap);
+                    boolean b2 = b(qq4Var5);
+                    RectF rectF3 = this.r;
+                    if (b2) {
+                        if (hqbVar == null) {
+                            if (j18 == null) {
+                                this.a.drawRect(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue(), paint2);
+                                paint = paint2;
+                                if (c(qq4Var5)) {
+                                    if (hqbVar != null) {
+                                        if (j18 != null) {
+                                            eqb eqbVar = new eqb(new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue()), j18.floatValue());
+                                            int[] iArr10 = hqb.u;
+                                            hqbVar.a(eqbVar, paint);
+                                        } else {
+                                            RectF rectF4 = new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                                            int[] iArr11 = hqb.u;
+                                            hqbVar.a(rectF4, paint);
+                                        }
+                                    } else if (j18 != null) {
+                                        rectF3.set(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                                        this.a.drawRoundRect(rectF3, j18.floatValue(), j18.floatValue(), paint);
+                                    } else {
+                                        this.a.drawRect(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue(), paint);
+                                    }
+                                }
+                                f();
+                                break;
+                            } else {
+                                rectF3.set(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                                this.a.drawRoundRect(rectF3, j18.floatValue(), j18.floatValue(), paint2);
+                            }
+                        } else if (j18 != null) {
+                            eqb eqbVar2 = new eqb(new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue()), j18.floatValue());
+                            int[] iArr12 = hqb.u;
+                            hqbVar.a(eqbVar2, paint2);
+                        } else {
+                            RectF rectF5 = new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                            int[] iArr13 = hqb.u;
+                            hqbVar.a(rectF5, paint2);
+                        }
+                    }
+                    paint = paint2;
+                    if (c(qq4Var5)) {
+                    }
+                    f();
+                case '\t':
+                    this.H = new StringBuilder();
+                    break;
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setEnabled(true);
-        accessibilityNodeInfo.setContentDescription(this.n[this.h.getValue()]);
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, null));
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void endDocument() {
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(102.0f), TLObject.FLAG_30));
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void startDocument() {
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        super.setBackgroundColor(i);
-        updateColors();
-        int v0 = vxb.v0(null, vxb.d5, false);
-        this.a = v0;
-        eqb eqbVar = this.h;
-        eqbVar.setTextColor(v0);
-        eqbVar.invalidate();
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        for (int i = 0; i < this.s.length; i++) {
-            c(i);
-        }
-    }
-
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
+    public fqb(int i, int i2, Integer num, boolean z) {
+        this(i, i2, num, z, 1.0f, 1);
     }
 }

@@ -1,101 +1,52 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import android.widget.LinearLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class yka extends spb implements ew4 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ala c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class yka extends LinearLayout implements vxb {
+    public final yxb a;
+    public final fd6 b;
+    public final fd6 c;
+    public final o61 d;
+    public final o61 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yka(ala alaVar, qz2 qz2Var, byte b) {
-        super(2, qz2Var);
-        this.a = b;
-        this.c = alaVar;
+    public yka(Context context, yxb yxbVar) {
+        super(context);
+        this.a = yxbVar;
+        setOrientation(1);
+        int i = cyb.A6;
+        fd6 a = kbf.a(context, 15.0f, i, true, yxbVar);
+        this.b = a;
+        a.setGravity(17);
+        addView(a, h3f.t(-1, -2, 55, 32, 20, 32, 0));
+        fd6 a2 = kbf.a(context, 13.0f, i, false, yxbVar);
+        this.c = a2;
+        a2.setGravity(17);
+        addView(a2, h3f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        o61 i2 = j4c.i(24, yxbVar, context, true);
+        this.d = i2;
+        o61 i3 = j4c.i(24, yxbVar, context, true);
+        this.e = i3;
+        linearLayout.addView(i2, h3f.q(0, 42, 1.0f, rv7.w1, 0, 0, 12, 0));
+        linearLayout.addView(i3, h3f.q(0, 42, 1.0f, rv7.w1, 0, 0, 0, 0));
+        addView(linearLayout, h3f.t(-1, -2, 55, 24, 18, 24, 16));
     }
 
-    @Override // yg0
-    public final qz2 create(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        ala alaVar = this.c;
-        switch (b) {
-            case 0:
-                return new yka(alaVar, qz2Var, (byte) 0);
-            default:
-                return new yka(alaVar, qz2Var, (byte) 1);
-        }
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(cyb.A6));
     }
 
-    @Override // ew4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fjc fjcVar = fjc.a;
-        l03 l03Var = (l03) obj;
-        qz2 qz2Var = (qz2) obj2;
-        switch (b) {
-        }
-        return ((yka) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        ala alaVar = this.c;
-        m03 m03Var = m03.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    q8f.b(obj);
-                    hq4 data = alaVar.b.getData();
-                    final AtomicReference atomicReference = alaVar.c;
-                    iq4 iq4Var = new iq4() { // from class: xka
-                        @Override // iq4
-                        public final Object c(Object obj2, qz2 qz2Var) {
-                            atomicReference.set((nia) obj2);
-                            return fjc.a;
-                        }
-
-                        public final boolean equals(Object obj2) {
-                            if ((obj2 instanceof iq4) && (obj2 instanceof xka)) {
-                                return new ja(atomicReference).equals(new ja(atomicReference));
-                            }
-                            return false;
-                        }
-
-                        public final int hashCode() {
-                            return ((((((((((AtomicReference.class.hashCode() + ((atomicReference != null ? r1.hashCode() : 0) * 31)) * 31) + 113762) * 31) - 869290769) * 31) + 1237) * 31) + 2) * 31) + 2;
-                        }
-                    };
-                    this.b = true;
-                    if (data.g(iq4Var, this) == m03Var) {
-                        return m03Var;
-                    }
-                } else {
-                    if (!z) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    q8f.b(obj);
-                }
-                return fjc.a;
-            default:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        q8f.b(obj);
-                        return obj;
-                    }
-                    irb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                q8f.b(obj);
-                hq4 data2 = alaVar.b.getData();
-                this.b = true;
-                Object a = uxe.a(data2, this);
-                return a == m03Var ? m03Var : a;
-        }
+    @Override // vxb
+    public final void updateColors() {
+        int i = cyb.A6;
+        yxb yxbVar = this.a;
+        this.b.setTextColor(cyb.u0(i, yxbVar));
+        this.c.setTextColor(cyb.u0(i, yxbVar));
     }
 }

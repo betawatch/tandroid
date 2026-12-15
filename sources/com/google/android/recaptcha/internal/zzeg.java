@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzeg extends spb implements ew4 {
+final class zzeg extends zpb implements gw4 {
     final /* synthetic */ zzeq zza;
     final /* synthetic */ String zzb;
 
@@ -18,16 +18,16 @@ final class zzeg extends spb implements ew4 {
         return new zzeg(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzeg) create((zzgr) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzeg) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        q8f.b(obj);
+        a9f.b(obj);
         zzeq zzeqVar = this.zza;
-        if (by5.a(zzeqVar.zzc(), this.zzb)) {
+        if (dy5.a(zzeqVar.zzc(), this.zzb)) {
             return zzeqVar;
         }
         throw new zzcg(zzce.zzd, zzcd.zzam, null, null, 12, null);

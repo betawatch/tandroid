@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class wh2 extends lb6 {
+public final class wh2 extends nb6 {
     public final /* synthetic */ byte I;
     public final /* synthetic */ Object J;
 
@@ -18,58 +18,58 @@ public final class wh2 extends lb6 {
         this.J = viewGroup;
     }
 
-    @Override // mg9
-    public final void R(yj2 yj2Var, yg9 yg9Var, v4 v4Var) {
+    @Override // pg9
+    public final void R(yj2 yj2Var, bh9 bh9Var, v4 v4Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 2:
-                super.R(yj2Var, yg9Var, v4Var);
-                if (!((pl4) obj).isEnabled()) {
+                super.R(yj2Var, bh9Var, v4Var);
+                if (!((rl4) obj).isEnabled()) {
                     v4Var.p(false);
                     break;
                 }
                 break;
             case 9:
-                super.R(yj2Var, yg9Var, v4Var);
-                if (((usc) obj).W) {
+                super.R(yj2Var, bh9Var, v4Var);
+                if (((ctc) obj).W) {
                     v4Var.p(false);
                     break;
                 }
                 break;
             default:
-                super.R(yj2Var, yg9Var, v4Var);
+                super.R(yj2Var, bh9Var, v4Var);
                 break;
         }
     }
 
-    @Override // lb6
-    public final int V0(yg9 yg9Var) {
+    @Override // nb6
+    public final int V0(bh9 bh9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 7:
-                if (!((pjc) obj).j3) {
+                if (!((wjc) obj).j3) {
                     break;
                 } else {
                     break;
                 }
             case 8:
-                if (!((yac) obj).j3) {
+                if (!((fbc) obj).j3) {
                     break;
                 } else {
                     break;
                 }
         }
-        return super.V0(yg9Var);
+        return super.V0(bh9Var);
     }
 
-    @Override // lb6
+    @Override // nb6
     public final void j1(boolean z) {
         switch (this.I) {
             case 3:
                 super.j1(z);
-                ((d87) this.J).b.setTranslationY(bm.M(6.0f) * (z ? -1 : 1));
+                ((g87) this.J).b.setTranslationY(bm.M(6.0f) * (z ? -1 : 1));
                 break;
             default:
                 super.j1(z);
@@ -77,70 +77,70 @@ public final class wh2 extends lb6 {
         }
     }
 
-    @Override // lb6, mg9
-    public final int l0(int i, yj2 yj2Var, yg9 yg9Var) {
+    @Override // nb6, pg9
+    public final int l0(int i, yj2 yj2Var, bh9 bh9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 1:
-                if (((dk4) obj).K.k()) {
+                if (((fk4) obj).K.k()) {
                     i = 0;
                 }
-                return super.l0(i, yj2Var, yg9Var);
+                return super.l0(i, yj2Var, bh9Var);
             case 4:
-                gd9 gd9Var = (gd9) obj;
-                tc9 tc9Var = gd9Var.b;
-                if (i < 0 && gd9Var.C0 != 0.0f) {
-                    float pullingLeftProgress = gd9Var.getPullingLeftProgress();
-                    gd9Var.C0 += i;
-                    if ((pullingLeftProgress > 1.0f) != (gd9Var.getPullingLeftProgress() > 1.0f)) {
+                jd9 jd9Var = (jd9) obj;
+                wc9 wc9Var = jd9Var.b;
+                if (i < 0 && jd9Var.C0 != 0.0f) {
+                    float pullingLeftProgress = jd9Var.getPullingLeftProgress();
+                    jd9Var.C0 += i;
+                    if ((pullingLeftProgress > 1.0f) != (jd9Var.getPullingLeftProgress() > 1.0f)) {
                         try {
-                            tc9Var.performHapticFeedback(3);
+                            wc9Var.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
-                    float f = gd9Var.C0;
+                    float f = jd9Var.C0;
                     if (f < 0.0f) {
                         i = (int) f;
-                        gd9Var.C0 = 0.0f;
+                        jd9Var.C0 = 0.0f;
                     } else {
                         i = 0;
                     }
-                    j7a j7aVar = gd9Var.T;
-                    if (j7aVar != null) {
-                        j7aVar.invalidate();
+                    m7a m7aVar = jd9Var.T;
+                    if (m7aVar != null) {
+                        m7aVar.invalidate();
                     }
-                    tc9Var.invalidate();
+                    wc9Var.invalidate();
                 }
-                int l0 = super.l0(i, yj2Var, yg9Var);
-                if (i > 0 && l0 == 0 && tc9Var.getScrollState() == 1 && gd9Var.n()) {
-                    ValueAnimator valueAnimator = gd9Var.z0;
+                int l0 = super.l0(i, yj2Var, bh9Var);
+                if (i > 0 && l0 == 0 && wc9Var.getScrollState() == 1 && jd9Var.n()) {
+                    ValueAnimator valueAnimator = jd9Var.z0;
                     if (valueAnimator != null) {
                         valueAnimator.removeAllListeners();
-                        gd9Var.z0.cancel();
+                        jd9Var.z0.cancel();
                     }
-                    float pullingLeftProgress2 = gd9Var.getPullingLeftProgress();
-                    gd9Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + gd9Var.C0;
-                    if ((pullingLeftProgress2 > 1.0f) != (gd9Var.getPullingLeftProgress() > 1.0f)) {
+                    float pullingLeftProgress2 = jd9Var.getPullingLeftProgress();
+                    jd9Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + jd9Var.C0;
+                    if ((pullingLeftProgress2 > 1.0f) != (jd9Var.getPullingLeftProgress() > 1.0f)) {
                         try {
-                            tc9Var.performHapticFeedback(3);
+                            wc9Var.performHapticFeedback(3);
                         } catch (Exception unused2) {
                         }
                     }
-                    j7a j7aVar2 = gd9Var.T;
-                    if (j7aVar2 != null) {
-                        j7aVar2.invalidate();
+                    m7a m7aVar2 = jd9Var.T;
+                    if (m7aVar2 != null) {
+                        m7aVar2.invalidate();
                     }
-                    tc9Var.invalidate();
+                    wc9Var.invalidate();
                 }
                 return l0;
             default:
-                return super.l0(i, yj2Var, yg9Var);
+                return super.l0(i, yj2Var, bh9Var);
         }
     }
 
-    @Override // lb6, mg9
-    public final int n0(int i, yj2 yj2Var, yg9 yg9Var) {
+    @Override // nb6, pg9
+    public final int n0(int i, yj2 yj2Var, bh9 bh9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
@@ -151,19 +151,19 @@ public final class wh2 extends lb6 {
                 }
                 break;
             case 5:
-                eua euaVar = (eua) obj;
-                if (i > 0 && euaVar.O != null) {
+                hua huaVar = (hua) obj;
+                if (i > 0 && huaVar.O != null) {
                     int i2 = 0;
                     while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((euaVar.getHeight() - euaVar.V) * 0.5f)));
-                        float p = euaVar.p();
+                        int min = Math.min(i - i2, Math.max(1, Math.round((huaVar.getHeight() - huaVar.V) * 0.5f)));
+                        float p = huaVar.p();
                         if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - euaVar.V)));
+                            min = Math.min(min, Math.max(0, Math.round(p - huaVar.V)));
                         }
                         if (min == 0) {
                             break;
                         } else {
-                            int n0 = super.n0(min, yj2Var, yg9Var);
+                            int n0 = super.n0(min, yj2Var, bh9Var);
                             i2 += n0;
                             if (n0 < min) {
                                 break;
@@ -176,29 +176,29 @@ public final class wh2 extends lb6 {
                 }
                 break;
         }
-        return super.n0(i, yj2Var, yg9Var);
+        return super.n0(i, yj2Var, bh9Var);
     }
 
-    @Override // mg9
-    public final void u0(RecyclerView recyclerView, yg9 yg9Var, int i) {
+    @Override // pg9
+    public final void u0(RecyclerView recyclerView, bh9 bh9Var, int i) {
         switch (this.I) {
             case 1:
-                wj4 wj4Var = new wj4(this, recyclerView.getContext());
-                wj4Var.a = i;
-                v0(wj4Var);
+                yj4 yj4Var = new yj4(this, recyclerView.getContext());
+                yj4Var.a = i;
+                v0(yj4Var);
                 break;
             case 9:
-                psc pscVar = new psc(this, recyclerView.getContext());
-                pscVar.a = i;
-                v0(pscVar);
+                xsc xscVar = new xsc(this, recyclerView.getContext());
+                xscVar.a = i;
+                v0(xscVar);
                 break;
             default:
-                super.u0(recyclerView, yg9Var, i);
+                super.u0(recyclerView, bh9Var, i);
                 break;
         }
     }
 
-    @Override // lb6, mg9
+    @Override // nb6, pg9
     public final boolean x0() {
         switch (this.I) {
             case 1:
@@ -214,14 +214,14 @@ public final class wh2 extends lb6 {
         }
     }
 
-    @Override // lb6
-    public final void y0(yg9 yg9Var, int[] iArr) {
+    @Override // nb6
+    public final void y0(bh9 bh9Var, int[] iArr) {
         switch (this.I) {
             case 6:
                 iArr[1] = ((StickersActivity) this.J).a.getHeight();
                 break;
             default:
-                super.y0(yg9Var, iArr);
+                super.y0(bh9Var, iArr);
                 break;
         }
     }
@@ -239,9 +239,9 @@ public final class wh2 extends lb6 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wh2(pjc pjcVar, int i) {
+    public wh2(wjc wjcVar, int i) {
         super(i, false);
         this.I = (byte) 7;
-        this.J = pjcVar;
+        this.J = wjcVar;
     }
 }

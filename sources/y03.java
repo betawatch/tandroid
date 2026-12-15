@@ -17,9 +17,9 @@ import java.util.Iterator;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y03 extends vf9 {
+public final class y03 extends yf9 {
     public final Context r;
     public final HashMap s = new HashMap();
     public final ArrayList w = new ArrayList();
@@ -70,11 +70,11 @@ public final class y03 extends vf9 {
                 bufferedReader.close();
                 open.close();
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
         if (Build.VERSION.SDK_INT >= 24) {
-            Collator collator = Collator.getInstance(fi6.D0().y != null ? fi6.D0().y : Locale.getDefault());
+            Collator collator = Collator.getInstance(hi6.D0().y != null ? hi6.D0().y : Locale.getDefault());
             Objects.requireNonNull(collator);
             waVar = new to0(collator, (byte) 0);
         } else {
@@ -87,7 +87,7 @@ public final class y03 extends vf9 {
         }
     }
 
-    @Override // if9
+    @Override // lf9
     public final String F(int i) {
         int S = S(i);
         ArrayList arrayList = this.w;
@@ -97,54 +97,54 @@ public final class y03 extends vf9 {
         return (String) arrayList.get(S);
     }
 
-    @Override // if9
-    public final void G(ag9 ag9Var, float f, int[] iArr) {
+    @Override // lf9
+    public final void G(dg9 dg9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final int M(int i) {
         ArrayList arrayList = this.w;
         int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
         return i != arrayList.size() + (-1) ? size + 1 : size;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final int P(int i, int i2) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size() ? 0 : 1;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final int R() {
         return this.w.size();
     }
 
-    @Override // vf9
+    @Override // yf9
     public final View T(int i, View view) {
         return null;
     }
 
-    @Override // vf9
-    public final boolean V(int i, int i2, bh9 bh9Var) {
+    @Override // yf9
+    public final boolean V(int i, int i2, eh9 eh9Var) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size();
     }
 
-    @Override // vf9
-    public final void W(int i, int i2, bh9 bh9Var) {
-        if (bh9Var.f == 0) {
+    @Override // yf9
+    public final void W(int i, int i2, eh9 eh9Var) {
+        if (eh9Var.f == 0) {
             x03 x03Var = (x03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            nwb nwbVar = (nwb) bh9Var.a;
+            uwb uwbVar = (uwb) eh9Var.a;
             String str = null;
-            CharSequence m = oy3.m(b13.b0(x03Var), nwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = qy3.m(b13.b0(x03Var), uwbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
             if (this.x.h) {
                 str = "+" + x03Var.c;
             }
-            nwbVar.c(m, str, false, false);
+            uwbVar.c(m, str, false, false);
         }
     }
 
-    @Override // vf9
+    @Override // yf9
     /* renamed from: Y, reason: merged with bridge method [inline-methods] */
     public final x03 O(int i, int i2) {
         if (i >= 0) {
@@ -159,16 +159,16 @@ public final class y03 extends vf9 {
         return null;
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
         View a0;
         Context context = this.r;
         if (i != 0) {
-            a0 = new es3(context, null);
+            a0 = new gs3(context, null);
             a0.setPadding(bm.M(24.0f), bm.M(8.0f), bm.M(24.0f), bm.M(8.0f));
         } else {
             a0 = b13.a0(context);
         }
-        return new kf9(a0);
+        return new nf9(a0);
     }
 }

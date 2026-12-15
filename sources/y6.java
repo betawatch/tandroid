@@ -5,7 +5,7 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y6 implements View.OnKeyListener {
     public final /* synthetic */ byte a;
@@ -50,27 +50,27 @@ public final /* synthetic */ class y6 implements View.OnKeyListener {
                 }
                 break;
             case 3:
-                a04 a04Var = (a04) obj;
-                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && a04Var.isShowing()) {
-                    a04Var.dismiss();
+                c04 c04Var = (c04) obj;
+                if (i == 82 && keyEvent.getRepeatCount() == 0 && keyEvent.getAction() == 1 && c04Var.isShowing()) {
+                    c04Var.dismiss();
                     break;
                 }
                 break;
             case 4:
-                o98 o98Var = (o98) obj;
-                if (i == 67 && o98Var.Z[2].length() == 0) {
-                    o98Var.Z[1].requestFocus();
-                    EditTextBoldCursor editTextBoldCursor3 = o98Var.Z[1];
+                r98 r98Var = (r98) obj;
+                if (i == 67 && r98Var.Z[2].length() == 0) {
+                    r98Var.Z[1].requestFocus();
+                    EditTextBoldCursor editTextBoldCursor3 = r98Var.Z[1];
                     editTextBoldCursor3.setSelection(editTextBoldCursor3.length());
-                    o98Var.Z[1].dispatchKeyEvent(keyEvent);
+                    r98Var.Z[1].dispatchKeyEvent(keyEvent);
                     break;
                 }
                 break;
             default:
-                kq8 kq8Var = (kq8) obj;
+                nq8 nq8Var = (nq8) obj;
                 EditTextBoldCursor editTextBoldCursor4 = (EditTextBoldCursor) view;
                 if (i == 67 && keyEvent.getAction() == 0 && editTextBoldCursor4.length() == 0) {
-                    ImageView imageView2 = kq8Var.f;
+                    ImageView imageView2 = nq8Var.f;
                     if (imageView2 != null) {
                         imageView2.callOnClick();
                     }

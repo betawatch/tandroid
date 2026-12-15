@@ -1,24 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class u16 extends jc1 {
-    public final d26 r;
-
-    public u16(qz2 qz2Var, d26 d26Var) {
-        super(1, qz2Var);
-        this.r = d26Var;
-    }
-
-    @Override // jc1
-    public final Throwable p(d26 d26Var) {
-        Throwable c;
-        Object v = this.r.v();
-        return (!(v instanceof w16) || (c = ((w16) v).c()) == null) ? v instanceof js2 ? ((js2) v).a : d26Var.getCancellationException() : c;
-    }
-
-    @Override // jc1
-    public final String y() {
-        return "AwaitContinuation";
+public final /* synthetic */ class u16 extends sw4 implements sv4 {
+    @Override // sv4
+    public final Object invoke(Object obj) {
+        ((v16) this.receiver).l((Throwable) obj);
+        return mjc.a;
     }
 }

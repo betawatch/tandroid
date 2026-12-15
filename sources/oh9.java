@@ -1,24 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class oh9 {
-    public static final ph9 a;
+public final class oh9 implements Serializable {
+    public Object a;
 
-    static {
-        ph9 ph9Var = null;
-        try {
-            ph9Var = (ph9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
-        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
-        }
-        if (ph9Var == null) {
-            ph9Var = new ph9();
-        }
-        a = ph9Var;
-    }
-
-    public static uk2 a(Class cls) {
-        a.getClass();
-        return new uk2(cls);
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

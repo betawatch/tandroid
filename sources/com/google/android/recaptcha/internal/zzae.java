@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzae extends spb implements ew4 {
+final class zzae extends zpb implements gw4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzhk zzc;
@@ -26,9 +26,9 @@ final class zzae extends spb implements ew4 {
         return new zzae(this.zzc, this.zzd, this.zze, this.zzf, qz2Var);
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzae) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzae) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0034, code lost:
@@ -52,7 +52,7 @@ final class zzae extends spb implements ew4 {
         int i = this.zzb;
         m03 m03Var = m03.a;
         if (i == 0) {
-            q8f.b(obj);
+            a9f.b(obj);
             zzhkVar = this.zzc;
             zzar zzarVar = this.zzd;
             String str = this.zze;
@@ -61,12 +61,12 @@ final class zzae extends spb implements ew4 {
             obj = zzarVar.zzc(str, this);
         } else {
             if (i != 1) {
-                q8f.b(obj);
+                a9f.b(obj);
                 this.zzf.add((zzat) obj);
-                return fjc.a;
+                return mjc.a;
             }
             zzhkVar = (zzhk) this.zza;
-            q8f.b(obj);
+            a9f.b(obj);
         }
         this.zza = null;
         this.zzb = 2;

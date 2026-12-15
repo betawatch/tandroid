@@ -1,67 +1,90 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class z77 extends ol8 {
-    public final /* synthetic */ d87 a;
+public final class z77 extends oa4 {
+    public final hwa X;
+    public final /* synthetic */ g87 Y;
 
-    public z77(d87 d87Var) {
-        this.a = d87Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z77(g87 g87Var) {
+        super(100, false);
+        this.Y = g87Var;
+        this.X = new hwa();
     }
 
-    @Override // ol8, ul8
-    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
-        if (i >= 0) {
-            d87 d87Var = this.a;
-            if (i < d87Var.R.size()) {
-                d87Var.y.f((TLRPC.BotInlineResult) d87Var.R.get(i), z, i2);
-            }
+    @Override // oa4
+    public final hwa B1(int i) {
+        TLRPC.PhotoSize x;
+        w77 w77Var = this.Y.f;
+        hwa hwaVar = this.X;
+        int i2 = 0;
+        hwaVar.c = false;
+        if (i == 0) {
+            hwaVar.a = this.m;
+            hwaVar.b = r0.e.h;
+            hwaVar.c = true;
+            return hwaVar;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
-    @Override // ol8, ul8
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        ImageReceiver imageReceiver;
-        if (i >= 0) {
-            d87 d87Var = this.a;
-            if (i < d87Var.R.size()) {
-                int childCount = d87Var.getListView().getChildCount();
-                Object obj = d87Var.R.get(i);
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = d87Var.getListView().getChildAt(i2);
-                    if (childAt instanceof mz2) {
-                        mz2 mz2Var = (mz2) childAt;
-                        if (mz2Var.getResult() == obj) {
-                            imageReceiver = mz2Var.getPhotoImage();
-                            if (imageReceiver == null) {
-                                int[] iArr = new int[2];
-                                childAt.getLocationInWindow(iArr);
-                                vl8 vl8Var = new vl8();
-                                vl8Var.b = iArr[0];
-                                vl8Var.c = iArr[1];
-                                vl8Var.d = d87Var.getListView();
-                                vl8Var.a = imageReceiver;
-                                vl8Var.e = imageReceiver.p();
-                                vl8Var.h = imageReceiver.z();
-                                return vl8Var;
-                            }
-                        }
+        int i3 = i - 1;
+        if (w77Var.I() == null && w77Var.V == null) {
+            i = i3;
+        }
+        hwaVar.a = 0.0f;
+        hwaVar.b = 0.0f;
+        Object J = w77Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize x2 = wf4.x(document.thumbs, 90, false, null, false);
+                hwaVar.a = x2 != null ? x2.w : 100.0f;
+                hwaVar.b = x2 != null ? x2.h : 100.0f;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        hwaVar.a = documentAttribute.w;
+                        hwaVar.b = documentAttribute.h;
+                        return hwaVar;
                     }
-                    imageReceiver = null;
-                    if (imageReceiver == null) {
+                    i2++;
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        hwaVar.a = documentAttribute2.w;
+                        hwaVar.b = documentAttribute2.h;
+                        return hwaVar;
                     }
+                    i2++;
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if ((documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        hwaVar.a = documentAttribute3.w;
+                        hwaVar.b = documentAttribute3.h;
+                        return hwaVar;
+                    }
+                    i2++;
+                }
+            } else {
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (x = wf4.x(photo.sizes, bm.a1(false), false, null, false)) != null) {
+                    hwaVar.a = x.w;
+                    hwaVar.b = x.h;
                 }
             }
         }
-        return null;
+        return hwaVar;
+    }
+
+    @Override // pg9
+    public final int z() {
+        w77 w77Var = this.Y.f;
+        return (w77Var.I() == null && w77Var.V == null) ? A() : A() - 1;
     }
 }

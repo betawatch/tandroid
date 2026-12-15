@@ -1,46 +1,38 @@
 // default package
 
-import java.util.Random;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class gyc extends ql0 {
-    public final void g(float f, float f2) {
-        if (!we6.e(this.r)) {
-            return;
-        }
-        int i = 0;
-        while (true) {
-            float f3 = i;
-            float f4 = this.n;
-            if (f3 >= f4) {
-                return;
-            }
-            float[] fArr = this.i;
-            float f5 = fArr[i];
-            float[] fArr2 = this.j;
-            float f6 = fArr2[i];
-            float f7 = (f6 * f * 8.2f * 1.0f) + (0.8f * f6) + f5;
-            fArr[i] = f7;
-            if (f7 >= 1.0f) {
-                fArr[i] = 0.0f;
-                float[] fArr3 = this.g;
-                this.e[i] = fArr3[i];
-                float[] fArr4 = this.h;
-                this.f[i] = fArr4[i];
-                if (f2 < 1.0f) {
-                    float f8 = 360.0f / f4;
-                    float f9 = this.b;
-                    float f10 = this.a;
-                    Random random = this.m;
-                    fArr3[i] = (Math.abs((random.nextInt() % 100.0f) / 100.0f) * (f9 - f10) * f2) + f10;
-                    fArr4[i] = ((((random.nextInt() * f2) % 100.0f) / 100.0f) * 0.05f * f8) + (f8 * f3);
-                    fArr2[i] = (float) (((Math.abs(random.nextInt() % 100.0f) / 100.0f) * 0.003d) + 0.017d);
-                } else {
-                    c(fArr3, fArr4, i);
-                }
-            }
-            i++;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class gyc extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iyc b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gyc(iyc iycVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = iycVar;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        iyc iycVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = bm.P;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                iycVar.j(canvas, rectF, iycVar.j0 ? -1 : iycVar.k0, 1.0f);
+                break;
+            default:
+                RectF rectF2 = bm.P;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                iycVar.e(canvas, rectF2, iycVar.j0 ? -1 : iycVar.k0, 1.0f);
+                break;
         }
     }
 }

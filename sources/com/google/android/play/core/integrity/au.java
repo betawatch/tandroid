@@ -1,17 +1,17 @@
 package com.google.android.play.core.integrity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class au implements yed {
-    private final cfd a;
-    private final cfd b;
+public final class au implements hfd {
+    private final lfd a;
+    private final lfd b;
 
-    public au(cfd cfdVar, cfd cfdVar2) {
-        this.a = cfdVar;
-        this.b = cfdVar2;
+    public au(lfd lfdVar, lfd lfdVar2) {
+        this.a = lfdVar;
+        this.b = lfdVar2;
     }
 
-    @Override // cfd
+    @Override // lfd
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public final at a() {
         return new at(this.a, this.b);

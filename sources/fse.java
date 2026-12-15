@@ -1,19 +1,23 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class fse {
-    public static final byte[] a;
+public final class fse implements fz7 {
+    public static final fse a = new fse();
+    public static final re4 b = new re4("inferenceCommonLogEvent", o40.o(j4c.q(c0e.class, new uyd(1))));
+    public static final re4 c = new re4("options", o40.o(j4c.q(c0e.class, new uyd(2))));
+    public static final re4 d = new re4("imageInfo", o40.o(j4c.q(c0e.class, new uyd(3))));
+    public static final re4 e = new re4("labelCount", o40.o(j4c.q(c0e.class, new uyd(4))));
+    public static final re4 f = new re4("highestConfidence", o40.o(j4c.q(c0e.class, new uyd(5))));
 
-    static {
-        Charset.forName("US-ASCII");
-        Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        a = bArr;
-        ByteBuffer.wrap(bArr);
+    @Override // l64
+    public final void a(Object obj, Object obj2) {
+        gcf gcfVar = (gcf) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, gcfVar.a);
+        gz7Var.a(c, gcfVar.b);
+        gz7Var.a(d, gcfVar.c);
+        gz7Var.a(e, null);
+        gz7Var.a(f, null);
     }
 }

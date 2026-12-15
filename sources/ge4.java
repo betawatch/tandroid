@@ -1,148 +1,117 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public final class ge4 {
-    public final zd4 a;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int k;
-    public ee4 l;
-    public final ArrayList b = new ArrayList();
-    public final HashMap c = new HashMap();
-    public final ty3 d = new ty3((Object) this, (byte) 18);
-    public int j = 100;
+    public final long a;
+    public final long b;
+    public final long c;
+    public final int d;
+    public final String e;
+    public final ee4 f;
+    public String g;
+    public String h;
+    public Integer i;
+    public final int j;
+    public long k;
+    public int l;
 
-    public ge4(zd4 zd4Var) {
-        this.a = zd4Var;
+    public ge4(long j, long j2, int i, String str, String str2, String str3, ee4 ee4Var, int i2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.d = i;
+        this.g = str;
+        this.h = str2;
+        this.e = str3;
+        this.f = ee4Var;
+        this.j = i2;
+        this.c = j3;
     }
 
-    public final void a(int i, int i2, ArrayList arrayList) {
-        if (i == this.k && this.f) {
-            this.f = false;
-            int size = arrayList.size();
-            HashMap hashMap = this.c;
-            ArrayList arrayList2 = this.b;
-            if (i2 == -1 || i2 == -2) {
-                arrayList2.subList(0, size).clear();
-                int size2 = arrayList.size();
-                int i3 = 0;
-                while (i3 < size2) {
-                    Object obj = arrayList.get(i3);
-                    i3++;
-                    hashMap.remove(Long.valueOf(((ee4) obj).c));
-                }
-                c();
-                this.j = 100;
-                this.i = 0;
-                if (arrayList2.isEmpty()) {
-                    return;
-                }
-                d(0L);
-                return;
+    public static ge4 a(String str) {
+        ee4 ee4Var;
+        String[] split = str.split("\t");
+        Long valueOf = split[6].equals("null") ? null : Long.valueOf(split[6]);
+        long parseLong = Long.parseLong(split[0]);
+        long parseLong2 = Long.parseLong(split[1]);
+        int parseInt = Integer.parseInt(split[2]);
+        String str2 = split[3];
+        String str3 = split[4];
+        String str4 = str3.equals("null") ? null : str3;
+        String str5 = split[5];
+        if (valueOf == null && split[8].equals("null")) {
+            ee4Var = null;
+        } else {
+            int parseInt2 = Integer.parseInt(split[7]);
+            String str6 = split[8];
+            if (str6.equals("null")) {
+                str6 = null;
             }
-            if (i2 >= 0) {
-                d(Math.max(i2 * 1000, 2000L));
-                return;
-            }
-            if (i2 == -3) {
-                if (size > 1) {
-                    this.j = size / 2;
-                    d(0L);
-                    return;
-                }
-                ee4 ee4Var = (ee4) arrayList2.remove(0);
-                Integer num = (Integer) hashMap.remove(Long.valueOf(ee4Var.c));
-                int intValue = num == null ? 1 : num.intValue() + 1;
-                if (intValue < 3) {
-                    arrayList2.add(ee4Var);
-                    hashMap.put(Long.valueOf(ee4Var.c), Integer.valueOf(intValue));
-                }
-                c();
-                this.j = 100;
-                int size3 = arrayList2.size();
-                int i4 = 0;
-                while (i4 < size3) {
-                    Object obj2 = arrayList2.get(i4);
-                    i4++;
-                    if (!hashMap.containsKey(Long.valueOf(((ee4) obj2).c))) {
-                        d(0L);
-                        return;
-                    }
-                }
-            }
-            if (i2 != -5) {
-                this.i = Math.min(this.i + 1, 8);
-            }
-            this.h = i2 == -3;
-            d(i2 != -5 ? 2000 << (this.i - 1) : 2000L);
+            ee4Var = new ee4(valueOf, parseInt2, str6);
         }
+        ge4 ge4Var = new ge4(parseLong, parseLong2, parseInt, str2, str4, str5, ee4Var, Integer.parseInt(split[10]), Long.parseLong(split[11]));
+        ge4Var.i = split[9].equals("null") ? null : Integer.valueOf(split[9]);
+        ge4Var.k = Long.parseLong(split[12]);
+        ge4Var.l = Integer.parseInt(split[13]);
+        return ge4Var;
     }
 
-    public final void b() {
-        zd4 zd4Var = this.a;
-        if (this.e) {
-            return;
-        }
-        this.e = true;
-        ArrayList arrayList = new ArrayList();
-        String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + zd4Var.a, "").split("\n");
-        int length = split.length;
-        boolean z = false;
-        for (int i = 0; i < length; i++) {
-            String trim = split[i].trim();
-            if (!trim.isEmpty()) {
-                try {
-                    boolean startsWith = trim.startsWith("~");
-                    if (startsWith) {
-                        trim = trim.substring(1);
-                    }
-                    arrayList.add(ee4.a(trim));
-                    z |= startsWith;
-                } catch (RuntimeException unused) {
-                    z = true;
-                }
-            }
-        }
-        this.b.addAll(0, arrayList);
-        if (z) {
-            c();
-        }
-    }
-
-    public final void c() {
+    public final String b() {
+        String str;
         StringBuilder sb = new StringBuilder();
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            sb.append(((ee4) obj).b());
-            sb.append('\n');
+        sb.append(this.a);
+        sb.append("\t");
+        sb.append(this.b);
+        sb.append("\t");
+        sb.append(this.d);
+        sb.append("\t");
+        sb.append(this.g);
+        sb.append("\t");
+        sb.append(this.h);
+        sb.append("\t");
+        sb.append(this.e);
+        sb.append("\t");
+        ee4 ee4Var = this.f;
+        if (ee4Var == null) {
+            str = "null\t0\tnull";
+        } else {
+            str = ee4Var.a + "\t" + ee4Var.b + "\t" + ee4Var.c;
         }
-        if (this.l != null) {
-            sb.append('~');
-            sb.append(this.l.b());
-            sb.append('\n');
-        }
-        zd4 zd4Var = this.a;
-        String sb2 = sb.toString();
-        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + zd4Var.a, sb2).apply();
+        sb.append(str);
+        sb.append("\t");
+        sb.append(this.i);
+        sb.append("\t");
+        sb.append(this.j);
+        sb.append("\t");
+        sb.append(this.c);
+        sb.append("\t");
+        sb.append(this.k);
+        sb.append("\t");
+        sb.append(this.l);
+        return sb.toString();
     }
 
-    public final void d(long j) {
-        if (this.g || this.f) {
-            return;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.g);
+        String str = "";
+        sb.append(this.h != null ? o40.l(new StringBuilder("("), this.h, ")") : "");
+        sb.append(" ");
+        sb.append(-this.a);
+        sb.append(":");
+        sb.append(this.d);
+        sb.append(" ");
+        sb.append(this.e);
+        sb.append(" ");
+        Object obj = this.f;
+        if (obj == null) {
+            obj = "-#0 -";
         }
-        this.g = true;
-        be4.e.postRunnable(this.d, j);
+        sb.append(obj);
+        if (this.i != null) {
+            str = " " + this.i + "ms";
+        }
+        sb.append(str);
+        return sb.toString();
     }
 }

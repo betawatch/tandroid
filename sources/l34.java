@@ -1,16 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class l34 extends gw1 {
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ws1 ws1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (ws1Var = this.a0) == null) {
-            return;
+public final class l34 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ o54 c;
+
+    public /* synthetic */ l34(o54 o54Var, boolean z, byte b) {
+        this.a = b;
+        this.c = o54Var;
+        this.b = z;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        o54 o54Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    o54Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    o54Var.E.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        ws1Var.g2();
-        this.a0.postDelayed(new ty3(this, (byte) 6), 100L);
     }
 }

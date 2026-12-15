@@ -1,40 +1,41 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v25 implements qmc {
+public final /* synthetic */ class v25 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+    public final /* synthetic */ p35 b;
+    public final /* synthetic */ xmc c;
 
-    public /* synthetic */ v25(e eVar, byte b) {
+    public /* synthetic */ v25(p35 p35Var, xmc xmcVar, byte b) {
         this.a = b;
-        this.b = eVar;
+        this.b = p35Var;
+        this.c = xmcVar;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        e eVar = this.b;
+        xmc xmcVar = this.c;
+        p35 p35Var = this.b;
         switch (b) {
             case 0:
-                kh0 kh0Var = new kh0();
-                kh0Var.a = true;
-                eVar.showAsSheet((e) obj, kh0Var);
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
+                }
+                p35Var.dismiss();
+                break;
+            case 1:
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
+                }
+                p35Var.dismiss();
                 break;
             default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
-                        break;
-                    } else {
-                        bm.f3(new in6((byte) 17));
-                        break;
-                    }
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
                 }
+                p35Var.dismiss();
                 break;
         }
     }

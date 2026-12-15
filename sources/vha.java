@@ -1,242 +1,169 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.text.StaticLayout;
-import java.util.ArrayList;
-import java.util.Stack;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.os.Build;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class vha {
-    public final lm1 a;
-    public StaticLayout b;
-    public int c;
-    public int d;
-    public int e;
+    public final uha[] a = new uha[ct8.G(3).length];
+    public final Rect b;
+    public final Rect c;
+    public final PorterDuffXfermode d;
+    public final h55 e;
     public int f;
     public int g;
-    public boolean j;
-    public xm k;
-    public int n;
-    public int o;
-    public final ArrayList h = new ArrayList();
-    public final Stack i = new Stack();
-    private final Path l = new Path();
-    public boolean m = true;
-    public final ArrayList p = new ArrayList();
-    public final ArrayList q = new ArrayList();
-    public final RectF r = new RectF();
+    public Bitmap h;
+    public float i;
+    public int j;
 
-    public vha(lm1 lm1Var) {
-        this.a = lm1Var;
-    }
-
-    public final boolean a(int i, int i2) {
-        RectF rectF;
-        ArrayList arrayList;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        ArrayList arrayList2;
-        float f;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        if (!this.m) {
-            return false;
-        }
-        this.m = false;
-        this.n = i;
-        this.o = 0;
-        int M = bm.M(4.0f);
-        StaticLayout staticLayout = this.b;
-        ArrayList arrayList3 = this.p;
-        arrayList3.clear();
-        int lineCount = staticLayout == null ? 0 : staticLayout.getLineCount();
-        int M2 = bm.M(11.0f);
-        int M3 = bm.M(8.0f);
-        int i11 = 0;
-        for (int i12 = 0; i12 < lineCount; i12 = go4.g(i11, i12, 1, arrayList3)) {
-            int ceil = (int) Math.ceil(staticLayout.getLineWidth(i12));
-            if (i12 == 0 || (i10 = i11 - ceil) <= 0 || i10 > (M2 * 1.5f) + M3) {
-                i11 = ceil;
-            }
-        }
-        for (int i13 = lineCount - 2; i13 >= 0; i13--) {
-            int intValue = ((Integer) arrayList3.get(i13)).intValue();
-            int i14 = i11 - intValue;
-            if (i14 <= 0 || i14 > (M2 * 1.5f) + M3) {
-                i11 = intValue;
-            }
-            arrayList3.set(i13, Integer.valueOf(i11));
-        }
-        int M4 = bm.M(3.0f);
-        int M5 = bm.M(6.0f);
-        int i15 = M2 - M4;
-        ArrayList arrayList4 = this.q;
-        arrayList4.clear();
-        this.l.reset();
-        float f2 = i2;
-        this.l.moveTo(f2, M);
-        int i16 = 0;
-        int i17 = 0;
+    public vha() {
+        int i = 0;
         while (true) {
-            rectF = this.r;
-            if (i16 >= lineCount) {
-                break;
+            uha[] uhaVarArr = this.a;
+            if (i >= uhaVarArr.length) {
+                this.b = new Rect();
+                this.c = new Rect();
+                this.d = new PorterDuffXfermode(PorterDuff.Mode.SRC);
+                this.e = new h55();
+                this.f = rv7.E1;
+                this.i = 1.0f;
+                xn7.o0.put(new tha(this), Boolean.TRUE);
+                return;
             }
-            float f3 = f2;
-            int intValue2 = ((Integer) arrayList3.get(i16)).intValue();
-            int lineBottom = staticLayout.getLineBottom(i16);
-            StaticLayout staticLayout2 = staticLayout;
-            int i18 = lineCount - 1;
-            if (i16 < i18) {
-                i5 = lineCount;
-                i6 = ((Integer) arrayList3.get(i16 + 1)).intValue();
-            } else {
-                i5 = lineCount;
-                i6 = 0;
-            }
-            int i19 = lineBottom - i17;
-            if (i16 == 0 || intValue2 > i11) {
-                i19 = bm.M(3.0f) + i19;
-            }
-            if (i16 == i18 || intValue2 > i6) {
-                i19 = bm.M(3.0f) + i19;
-            }
-            int i20 = M3;
-            float f4 = (intValue2 / 2.0f) + f3;
-            int i21 = (i16 == i18 || intValue2 >= i6 || i16 == 0 || intValue2 >= i11) ? i20 : M5;
-            if (i16 == 0 || intValue2 > i11) {
-                arrayList2 = arrayList3;
-                f = f4;
-                i7 = M5;
-                i8 = i19;
-                rectF.set((f - M4) - M2, M, f + i15, (M2 << 1) + M);
-                d();
-                this.l.arcTo(rectF, -90.0f, 90.0f);
-            } else if (intValue2 < i11) {
-                f = f4;
-                float f5 = f + i15;
-                i7 = M5;
-                i8 = i19;
-                arrayList2 = arrayList3;
-                rectF.set(f5, M, (i21 << 1) + f5, r15 + M);
-                d();
-                this.l.arcTo(rectF, -90.0f, -90.0f);
-            } else {
-                arrayList2 = arrayList3;
-                f = f4;
-                i7 = M5;
-                i8 = i19;
-            }
-            M += i8;
-            if (i16 == i18 || intValue2 >= i6) {
-                i9 = i8;
-            } else {
-                M -= bm.M(3.0f);
-                i9 = i8 - bm.M(3.0f);
-            }
-            if (i16 != 0 && intValue2 < i11) {
-                M -= bm.M(3.0f);
-                i9 -= bm.M(3.0f);
-            }
-            arrayList4.add(Integer.valueOf(i9));
-            if (i16 == i18 || intValue2 > i6) {
-                rectF.set((f - M4) - M2, M - (M2 << 1), f + i15, M);
-                d();
-                this.l.arcTo(rectF, 0.0f, 90.0f);
-            } else if (intValue2 < i6) {
-                float f6 = f + i15;
-                rectF.set(f6, M - r4, (i21 << 1) + f6, M);
-                d();
-                this.l.arcTo(rectF, 180.0f, -90.0f);
-            }
-            i16++;
-            i11 = intValue2;
-            i17 = lineBottom;
-            f2 = f3;
-            staticLayout = staticLayout2;
-            lineCount = i5;
-            M3 = i20;
-            M5 = i7;
-            arrayList3 = arrayList2;
-        }
-        ArrayList arrayList5 = arrayList3;
-        int i22 = M3;
-        int i23 = M5;
-        int i24 = lineCount - 1;
-        int i25 = i24;
-        while (i25 >= 0) {
-            if (i25 != 0) {
-                arrayList = arrayList5;
-                i3 = ((Integer) arrayList.get(i25 - 1)).intValue();
-            } else {
-                arrayList = arrayList5;
-                i3 = 0;
-            }
-            int intValue3 = ((Integer) arrayList.get(i25)).intValue();
-            int intValue4 = i25 != i24 ? ((Integer) arrayList.get(i25 + 1)).intValue() : 0;
-            float f7 = i2 - (intValue3 / 2);
-            int i26 = (i25 == i24 || intValue3 >= intValue4 || i25 == 0 || intValue3 >= i3) ? i22 : i23;
-            if (i25 == i24 || intValue3 > intValue4) {
-                arrayList5 = arrayList;
-                i4 = i24;
-                rectF.set(f7 - i15, M - (M2 << 1), M4 + f7 + M2, M);
-                d();
-                this.l.arcTo(rectF, 90.0f, 90.0f);
-            } else if (intValue3 < intValue4) {
-                float f8 = f7 - i15;
-                arrayList5 = arrayList;
-                i4 = i24;
-                rectF.set(f8 - (i26 << 1), M - r15, f8, M);
-                d();
-                this.l.arcTo(rectF, 90.0f, -90.0f);
-            } else {
-                arrayList5 = arrayList;
-                i4 = i24;
-            }
-            M -= ((Integer) arrayList4.get(i25)).intValue();
-            if (i25 == 0 || intValue3 > i3) {
-                rectF.set(f7 - i15, M, f7 + M4 + M2, (M2 << 1) + M);
-                d();
-                this.l.arcTo(rectF, 180.0f, 90.0f);
-            } else if (intValue3 < i3) {
-                float f9 = f7 - i15;
-                rectF.set(f9 - (i26 << 1), M, f9, r12 + M);
-                d();
-                this.l.arcTo(rectF, 0.0f, -90.0f);
-            }
-            i25--;
-            i24 = i4;
-        }
-        this.l.close();
-        return true;
-    }
-
-    public final void b(Canvas canvas, Paint paint, Paint paint2) {
-        canvas.drawPath(this.l, paint);
-        if (paint2 != null) {
-            canvas.drawPath(this.l, paint2);
+            uhaVarArr[i] = new uha();
+            i++;
         }
     }
 
-    public final void c(RectF rectF, float f) {
-        this.l.rewind();
-        this.l.addRoundRect(rectF, f, f, Path.Direction.CW);
-        this.n = (int) rectF.left;
-        this.o = (int) Math.ceil(rectF.right);
+    public static boolean d(uha uhaVar) {
+        Bitmap bitmap;
+        return (!uhaVar.j || (bitmap = uhaVar.i) == null || bitmap.isRecycled()) ? false : true;
     }
 
-    public final void d() {
-        float f = this.n;
-        RectF rectF = this.r;
-        this.n = (int) Math.min(f, rectF.left);
-        this.o = (int) Math.max(this.o, rectF.right);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void a(int i, Paint paint, float f, float f2, float f3, float f4, float f5) {
+        h55 h55Var;
+        int i2;
+        uha i3 = i(i);
+        boolean d = d(i3);
+        h55 h55Var2 = i3.b;
+        i55 i55Var = i3.c;
+        i55 i55Var2 = i3.d;
+        if (d) {
+            b(i3);
+            h55Var = h55Var2;
+        } else if (i3 == this.a[2] || (i2 = this.g) == 0) {
+            h55Var = i55Var;
+        } else {
+            i55Var2.a(hp2.k(i2, i55Var.b));
+            h55Var = i55Var2;
+        }
+        h55Var.t(paint, f, f2, f3, f4, h55Var == h55Var2 ? i3.k * f5 : f5);
+    }
+
+    public final void b(uha uhaVar) {
+        Bitmap bitmap;
+        Bitmap bitmap2 = uhaVar.i;
+        Paint paint = uhaVar.e;
+        int generationId = bitmap2.getGenerationId();
+        int i = uhaVar.l;
+        int i2 = this.j;
+        if (i == i2 && uhaVar.m == generationId && uhaVar.n != null) {
+            return;
+        }
+        uhaVar.l = i2;
+        uhaVar.m = generationId;
+        float min = Math.min(1.0f, this.f / Math.max(bitmap2.getWidth(), bitmap2.getHeight()));
+        int max = Math.max(1, Math.round(bitmap2.getWidth() * min));
+        int max2 = Math.max(1, Math.round(bitmap2.getHeight() * min));
+        Bitmap bitmap3 = uhaVar.n;
+        if (bitmap3 == null || bitmap3.getWidth() != max || uhaVar.n.getHeight() != max2) {
+            uhaVar.n = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+            uhaVar.o = new Canvas(uhaVar.n);
+            uhaVar.b.c(uhaVar.n);
+        }
+        Rect rect = this.c;
+        rect.set(0, 0, max, max2);
+        paint.setAlpha(rv7.d4);
+        paint.setXfermode(this.d);
+        Bitmap bitmap4 = this.h;
+        Bitmap bitmap5 = (bitmap4 == null || bitmap4.isRecycled() || ((bitmap = this.h) != null && Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE)) ? null : this.h;
+        Rect rect2 = this.b;
+        if (bitmap5 != null) {
+            rect2.set(0, 0, bitmap5.getWidth(), bitmap5.getHeight());
+            uhaVar.o.drawBitmap(bitmap5, rect2, rect, paint);
+            paint.setXfermode(null);
+            paint.setAlpha(Math.round(this.i * 255.0f));
+        }
+        rect2.set(0, 0, bitmap2.getWidth(), bitmap2.getHeight());
+        uhaVar.o.drawBitmap(bitmap2, rect2, rect, paint);
+        paint.setXfermode(null);
+        int i3 = this.g;
+        if (i3 == 0 || uhaVar == this.a[2]) {
+            return;
+        }
+        uhaVar.o.drawColor(i3);
+    }
+
+    public final Paint c(int i) {
+        Paint paint = i(i).f;
+        Point point = bm.q;
+        a(i, paint, point.x, point.y, 0.0f, 0.0f, 1.0f);
+        return paint;
+    }
+
+    public final boolean e() {
+        return d(this.a[0]);
+    }
+
+    public final void f(int i, ColorMatrix colorMatrix, int i2) {
+        uha i3 = i(i);
+        float[] array = colorMatrix != null ? colorMatrix.getArray() : null;
+        i3.k = i2 / 255.0f;
+        if (Arrays.equals(array, i3.a)) {
+            return;
+        }
+        i3.a = array != null ? (float[]) array.clone() : null;
+        i3.j = colorMatrix != null;
+        i3.e.setColorFilter(colorMatrix != null ? new ColorMatrixColorFilter(colorMatrix) : null);
+        i3.l = -1;
+    }
+
+    public final void g(int i, Bitmap bitmap, g55 g55Var) {
+        uha i2 = i(i);
+        i2.h = g55Var;
+        h55 h55Var = i2.b;
+        if (g55Var == null) {
+            g55Var = h55.x;
+        }
+        h55Var.d = g55Var;
+        if (i2.g != bitmap) {
+            i2.g = bitmap;
+            if (bitmap != null && Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
+                bitmap = bitmap.copy(Bitmap.Config.ARGB_8888, false);
+            }
+            i2.i = bitmap;
+            i2.l = -1;
+        }
+    }
+
+    public final void h(Bitmap bitmap, g55 g55Var) {
+        for (int i : ct8.G(3)) {
+            g(i, bitmap, g55Var);
+        }
+    }
+
+    public final uha i(int i) {
+        return this.a[ct8.F(i)];
     }
 }

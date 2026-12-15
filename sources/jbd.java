@@ -1,37 +1,27 @@
 // default package
 
-import org.telegram.utils.twidget.z;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jbd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kbd b;
+public final class jbd implements rb5 {
+    public final /* synthetic */ kbd a;
+    public final /* synthetic */ tbd b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ byte[] d;
 
-    public /* synthetic */ jbd(kbd kbdVar, byte b) {
-        this.a = b;
-        this.b = kbdVar;
+    public jbd(kbd kbdVar, tbd tbdVar, long j, byte[] bArr) {
+        this.a = kbdVar;
+        this.b = tbdVar;
+        this.c = j;
+        this.d = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kbd kbdVar = this.b;
-        switch (b) {
-            case 0:
-                z zVar = kbdVar.e;
-                if (zVar != null) {
-                    zVar.f(kbdVar.w);
-                    break;
-                }
-                break;
-            default:
-                z zVar2 = kbdVar.e;
-                if (zVar2 != null) {
-                    zVar2.f(kbdVar.w);
-                    break;
-                }
-                break;
-        }
+    @Override // rb5
+    public final void a() {
+        this.b.b(5, null, this.c);
+    }
+
+    @Override // rb5
+    public final void b() {
+        this.b.b(3, null, this.c);
     }
 }

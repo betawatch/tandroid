@@ -1,105 +1,157 @@
 // default package
 
-import android.media.session.PlaybackState;
-import android.os.Bundle;
-import java.util.List;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.AnimationUtils;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class go8 {
-    public static void a(PlaybackState.Builder builder, PlaybackState.CustomAction customAction) {
-        builder.addCustomAction(customAction);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class go8 extends Drawable {
+    public final Paint a;
+    public final int b;
+    public boolean c;
+    public float d;
+    public long e;
+    public View f;
+    public int g = rv7.d4;
+    public float h = 300.0f;
+
+    public go8(int i) {
+        this.b = bm.M(i);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
     }
 
-    public static PlaybackState.CustomAction b(PlaybackState.CustomAction.Builder builder) {
-        return builder.build();
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = AnimationUtils.currentAnimationTimeMillis();
+            invalidateSelf();
+        }
     }
 
-    public static PlaybackState c(PlaybackState.Builder builder) {
-        return builder.build();
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x009e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x00e3  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0067  */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        int i;
+        Canvas canvas2;
+        fa8 fa8Var;
+        long currentAnimationTimeMillis = AnimationUtils.currentAnimationTimeMillis();
+        long j = currentAnimationTimeMillis - this.e;
+        this.e = currentAnimationTimeMillis;
+        if (j > 18) {
+            j = 16;
+        }
+        boolean z = this.c;
+        if (z) {
+            float f = this.d;
+            if (f < 1.0f) {
+                float f2 = (j / this.h) + f;
+                this.d = f2;
+                if (f2 >= 1.0f) {
+                    this.d = 1.0f;
+                } else {
+                    View view = this.f;
+                    if (view != null) {
+                        view.invalidate();
+                    }
+                    invalidateSelf();
+                }
+                Rect bounds = getBounds();
+                i = this.g;
+                if (i != 255) {
+                    canvas.save();
+                    canvas2 = canvas;
+                } else {
+                    canvas2 = canvas;
+                    canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, i, 31);
+                }
+                canvas2.translate(io4.z(1.0f, this.d, bm.M(1.0f), bounds.centerX()), bounds.centerY());
+                float f3 = this.d * 500.0f;
+                float interpolation = f3 >= 100.0f ? f73.j.getInterpolation(f3 / 100.0f) * (-5.0f) : f3 < 484.0f ? (f73.j.getInterpolation((f3 - 100.0f) / 384.0f) * 95.0f) - 5.0f : 90.0f;
+                int i2 = this.b;
+                canvas2.scale((i2 * 1.45f) / bm.M(28.0f), (i2 * 1.5f) / bm.M(28.0f));
+                canvas2.rotate(interpolation);
+                fa8Var = cyb.r3;
+                if (fa8Var != null) {
+                    Paint paint = this.a;
+                    fa8Var.b(canvas2, paint, f3);
+                    canvas2.scale(1.0f, -1.0f);
+                    cyb.r3.b(canvas2, paint, f3);
+                }
+                canvas2.restore();
+            }
+        }
+        if (!z) {
+            float f4 = this.d;
+            if (f4 > 0.0f) {
+                float f5 = f4 - (j / this.h);
+                this.d = f5;
+                if (f5 <= 0.0f) {
+                    this.d = 0.0f;
+                } else {
+                    View view2 = this.f;
+                    if (view2 != null) {
+                        view2.invalidate();
+                    }
+                    invalidateSelf();
+                }
+            }
+        }
+        Rect bounds2 = getBounds();
+        i = this.g;
+        if (i != 255) {
+        }
+        canvas2.translate(io4.z(1.0f, this.d, bm.M(1.0f), bounds2.centerX()), bounds2.centerY());
+        float f32 = this.d * 500.0f;
+        if (f32 >= 100.0f) {
+        }
+        int i22 = this.b;
+        canvas2.scale((i22 * 1.45f) / bm.M(28.0f), (i22 * 1.5f) / bm.M(28.0f));
+        canvas2.rotate(interpolation);
+        fa8Var = cyb.r3;
+        if (fa8Var != null) {
+        }
+        canvas2.restore();
     }
 
-    public static PlaybackState.Builder d() {
-        return new PlaybackState.Builder();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.b;
     }
 
-    public static PlaybackState.CustomAction.Builder e(String str, CharSequence charSequence, int i) {
-        return new PlaybackState.CustomAction.Builder(str, charSequence, i);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.b;
     }
 
-    public static String f(PlaybackState.CustomAction customAction) {
-        return customAction.getAction();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static long g(PlaybackState playbackState) {
-        return playbackState.getActions();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
     }
 
-    public static long h(PlaybackState playbackState) {
-        return playbackState.getActiveQueueItemId();
-    }
-
-    public static long i(PlaybackState playbackState) {
-        return playbackState.getBufferedPosition();
-    }
-
-    public static List<PlaybackState.CustomAction> j(PlaybackState playbackState) {
-        return playbackState.getCustomActions();
-    }
-
-    public static CharSequence k(PlaybackState playbackState) {
-        return playbackState.getErrorMessage();
-    }
-
-    public static Bundle l(PlaybackState.CustomAction customAction) {
-        return customAction.getExtras();
-    }
-
-    public static int m(PlaybackState.CustomAction customAction) {
-        return customAction.getIcon();
-    }
-
-    public static long n(PlaybackState playbackState) {
-        return playbackState.getLastPositionUpdateTime();
-    }
-
-    public static CharSequence o(PlaybackState.CustomAction customAction) {
-        return customAction.getName();
-    }
-
-    public static float p(PlaybackState playbackState) {
-        return playbackState.getPlaybackSpeed();
-    }
-
-    public static long q(PlaybackState playbackState) {
-        return playbackState.getPosition();
-    }
-
-    public static int r(PlaybackState playbackState) {
-        return playbackState.getState();
-    }
-
-    public static void s(PlaybackState.Builder builder, long j) {
-        builder.setActions(j);
-    }
-
-    public static void t(PlaybackState.Builder builder, long j) {
-        builder.setActiveQueueItemId(j);
-    }
-
-    public static void u(PlaybackState.Builder builder, long j) {
-        builder.setBufferedPosition(j);
-    }
-
-    public static void v(PlaybackState.Builder builder, CharSequence charSequence) {
-        builder.setErrorMessage(charSequence);
-    }
-
-    public static void w(PlaybackState.CustomAction.Builder builder, Bundle bundle) {
-        builder.setExtras(bundle);
-    }
-
-    public static void x(PlaybackState.Builder builder, int i, long j, float f, long j2) {
-        builder.setState(i, j, f, j2);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

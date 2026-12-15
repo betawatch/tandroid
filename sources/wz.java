@@ -8,7 +8,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wz implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -31,11 +31,11 @@ public final /* synthetic */ class wz implements View.OnClickListener {
                 e00 e00Var = (e00) obj;
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if (!klc.C(j)) {
+                    if (!rlc.C(j)) {
                         Bundle bundle = new Bundle();
                         if (j > 0) {
                             bundle.putLong("user_id", j);
-                            if (j == wkc.h(e00Var.a).e()) {
+                            if (j == dlc.h(e00Var.a).e()) {
                                 bundle.putBoolean("my_profile", true);
                             }
                         } else {
@@ -52,46 +52,46 @@ public final /* synthetic */ class wz implements View.OnClickListener {
                 e00Var.dismiss();
                 break;
             case 1:
-                nm3 nm3Var = (nm3) obj;
-                ij7 messagesController = nm3Var.getMessagesController();
+                om3 om3Var = (om3) obj;
+                lj7 messagesController = om3Var.getMessagesController();
                 long j2 = this.b;
                 boolean p2 = messagesController.p2(j2, 0L, null);
                 if (p2) {
-                    nm3Var.getNotificationsController().T(j2, 4, 0L);
+                    om3Var.getNotificationsController().T(j2, 4, 0L);
                 } else {
-                    nm3Var.getNotificationsController().T(j2, 3, 0L);
+                    om3Var.getNotificationsController().T(j2, 3, 0L);
                 }
-                m41.A(nm3Var, !p2, null).j();
-                nm3Var.finishPreviewFragment();
+                m41.A(om3Var, !p2, null).j();
+                om3Var.finishPreviewFragment();
                 break;
             case 2:
-                n35 n35Var = (n35) obj;
+                p35 p35Var = (p35) obj;
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    n35Var.dismiss();
+                    p35Var.dismiss();
                     S2.presentFragment(ProfileActivity.b3(j));
                     break;
                 }
                 break;
             case 3:
-                t26 t26Var = (t26) obj;
-                t26Var.dismiss();
+                v26 v26Var = (v26) obj;
+                v26Var.dismiss();
                 TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = t26Var.i1;
-                ConnectionsManager.getInstance(t26Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new wz4((Object) t26Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
+                tL_messages_importChatInvite.hash = v26Var.i1;
+                ConnectionsManager.getInstance(v26Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new yz4((Object) v26Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
                 break;
             case 4:
-                bf8 bf8Var = (bf8) obj;
+                ef8 ef8Var = (ef8) obj;
                 Bundle bundle2 = new Bundle();
                 if (j >= 0) {
                     bundle2.putLong("user_id", j);
                 } else {
                     bundle2.putLong("chat_id", -j);
                 }
-                bf8Var.k0.L(new ProfileActivity(bundle2, null));
+                ef8Var.k0.L(new ProfileActivity(bundle2, null));
                 break;
             default:
-                ((oe9) obj).f.a(Long.valueOf(j));
+                ((re9) obj).f.a(Long.valueOf(j));
                 break;
         }
     }

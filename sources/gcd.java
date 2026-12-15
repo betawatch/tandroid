@@ -1,51 +1,13 @@
 // default package
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class gcd extends dtc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ icd b;
-
-    public /* synthetic */ gcd(icd icdVar, byte b) {
-        this.a = b;
-        this.b = icdVar;
-    }
-
-    @Override // ctc
-    public final void c() {
-        View view;
-        byte b = this.a;
-        icd icdVar = this.b;
-        switch (b) {
-            case 0:
-                if (icdVar.o && (view = icdVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    icdVar.d.setTranslationY(0.0f);
-                }
-                icdVar.d.setVisibility(8);
-                icdVar.d.setTransitioning(false);
-                icdVar.s = null;
-                vj2 vj2Var = icdVar.k;
-                if (vj2Var != null) {
-                    vj2Var.A(icdVar.j);
-                    icdVar.j = null;
-                    icdVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = icdVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = jrc.a;
-                    zqc.c(actionBarOverlayLayout);
-                    break;
-                }
-                break;
-            default:
-                icdVar.s = null;
-                icdVar.d.requestLayout();
-                break;
-        }
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class gcd {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

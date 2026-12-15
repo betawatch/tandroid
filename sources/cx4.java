@@ -1,39 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cx4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dx4 b;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 
-    public /* synthetic */ cx4(dx4 dx4Var, byte b) {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class cx4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gx4 b;
+
+    public /* synthetic */ cx4(gx4 gx4Var, byte b) {
         this.a = b;
-        this.b = dx4Var;
+        this.b = gx4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        ValueAnimator valueAnimator;
         byte b = this.a;
-        dx4 dx4Var = this.b;
+        gx4 gx4Var = this.b;
         switch (b) {
             case 0:
-                if (dx4Var.d.K == dx4Var) {
-                    dx4Var.d.a0 = false;
-                    dx4Var.d.b0 = null;
-                    dx4Var.d.h();
+                AnimatorSet animatorSet = gx4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = gx4Var.d0) != null && valueAnimator.isRunning())) {
+                    gx4Var.j(gx4Var.M);
+                    break;
+                } else {
+                    gx4Var.n();
                     break;
                 }
                 break;
             default:
-                if (dx4Var.d.K == dx4Var && !dx4Var.b) {
-                    dx4Var.d.a0 = true;
-                    Runnable runnable = dx4Var.d.b0;
-                    dx4Var.d.b0 = null;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
+                gx4Var.l();
                 break;
         }
     }

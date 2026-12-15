@@ -1,270 +1,126 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.io.Serializable;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ntf {
-    public static final Logger e = Logger.getLogger(ntf.class.getName());
-    public static final boolean f = mwf.e;
-    public hle a;
+public class ntf implements Iterable, Serializable {
+    public static final ntf c = new ntf(uuf.b);
+    public int a = 0;
     public final byte[] b;
-    public final int c;
-    public int d;
 
-    public ntf(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) < 0) {
-            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
-        }
+    static {
+        int i = dtf.a;
+    }
+
+    public ntf(byte[] bArr) {
+        bArr.getClass();
         this.b = bArr;
-        this.d = 0;
-        this.c = i;
     }
 
-    public static int m(int i) {
-        if (i >= 0) {
-            return o(i);
+    public static void k(int i) {
+        if ((47 | (i - 47)) >= 0) {
+            return;
         }
-        return 10;
+        vu3.g(ps9.j(i, "End index: 47 >= "));
     }
 
-    public static int n(String str) {
-        int length;
-        try {
-            length = owf.c(str);
-        } catch (nwf unused) {
-            length = str.getBytes(kuf.a).length;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return o(length) + length;
-    }
-
-    public static int o(int i) {
-        if ((i & (-128)) == 0) {
-            return 1;
-        }
-        if ((i & (-16384)) == 0) {
-            return 2;
-        }
-        if (((-2097152) & i) == 0) {
-            return 3;
-        }
-        return (i & (-268435456)) == 0 ? 4 : 5;
-    }
-
-    public static int p(long j) {
-        int i;
-        if (((-128) & j) == 0) {
-            return 1;
-        }
-        if (j < 0) {
-            return 10;
-        }
-        if (((-34359738368L) & j) != 0) {
-            j >>>= 28;
-            i = 6;
-        } else {
-            i = 2;
-        }
-        if (((-2097152) & j) != 0) {
-            j >>>= 14;
-            i += 2;
-        }
-        return (j & (-16384)) != 0 ? i + 1 : i;
-    }
-
-    public final void a(byte b) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            this.d = i + 1;
-            bArr[i] = b;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void b(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
-        }
-    }
-
-    public final void c(int i, dtf dtfVar) {
-        j((i << 3) | 2);
-        j(dtfVar.j());
-        b(dtfVar.j(), dtfVar.b);
-    }
-
-    public final void d(int i, int i2) {
-        j((i << 3) | 5);
-        e(i2);
-    }
-
-    public final void e(int i) {
-        try {
-            byte[] bArr = this.b;
-            int i2 = this.d;
-            int i3 = i2 + 1;
-            this.d = i3;
-            bArr[i2] = (byte) (i & ov7.d4);
-            int i4 = i2 + 2;
-            this.d = i4;
-            bArr[i3] = (byte) ((i >> 8) & ov7.d4);
-            int i5 = i2 + 3;
-            this.d = i5;
-            bArr[i4] = (byte) ((i >> 16) & ov7.d4);
-            this.d = i2 + 4;
-            bArr[i5] = (byte) ((i >> 24) & ov7.d4);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void f(int i, long j) {
-        j((i << 3) | 1);
-        g(j);
-    }
-
-    public final void g(long j) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            int i2 = i + 1;
-            this.d = i2;
-            bArr[i] = (byte) (((int) j) & ov7.d4);
-            int i3 = i + 2;
-            this.d = i3;
-            bArr[i2] = (byte) (((int) (j >> 8)) & ov7.d4);
-            int i4 = i + 3;
-            this.d = i4;
-            bArr[i3] = (byte) (((int) (j >> 16)) & ov7.d4);
-            int i5 = i + 4;
-            this.d = i5;
-            bArr[i4] = (byte) (((int) (j >> 24)) & ov7.d4);
-            int i6 = i + 5;
-            this.d = i6;
-            bArr[i5] = (byte) (((int) (j >> 32)) & ov7.d4);
-            int i7 = i + 6;
-            this.d = i7;
-            bArr[i6] = (byte) (((int) (j >> 40)) & ov7.d4);
-            int i8 = i + 7;
-            this.d = i8;
-            bArr[i7] = (byte) (((int) (j >> 48)) & ov7.d4);
-            this.d = i + 8;
-            bArr[i8] = (byte) (((int) (j >> 56)) & ov7.d4);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void h(int i, String str) {
-        j((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int o = o(str.length() * 3);
-            int o2 = o(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (o2 != o) {
-                j(owf.c(str));
-                int i4 = this.d;
-                this.d = owf.b(str, bArr, i4, i3 - i4);
-            } else {
-                int i5 = i2 + o2;
-                this.d = i5;
-                int b = owf.b(str, bArr, i5, i3 - i5);
-                this.d = i2;
-                j((b - i2) - o2);
-                this.d = b;
+        if ((obj instanceof ntf) && j() == ((ntf) obj).j()) {
+            if (j() == 0) {
+                return true;
             }
-        } catch (IndexOutOfBoundsException e2) {
-            throw new in2(e2);
-        } catch (nwf e3) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(kuf.a);
-            try {
-                int length = bytes.length;
-                j(length);
-                b(length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new in2(e4);
+            if (!(obj instanceof ntf)) {
+                return obj.equals(this);
             }
-        }
-    }
-
-    public final void i(int i, int i2) {
-        j((i << 3) | i2);
-    }
-
-    public final void j(int i) {
-        while (true) {
-            int i2 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) i;
-                    return;
-                } else {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) ((i & ov7.K1) | 128);
-                    i >>>= 7;
+            ntf ntfVar = (ntf) obj;
+            int i = this.a;
+            int i2 = ntfVar.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int j = j();
+                if (j > ntfVar.j()) {
+                    oqf.a(j, j());
+                    return false;
                 }
-            } catch (IndexOutOfBoundsException e2) {
-                throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-            }
-        }
-    }
-
-    public final void k(int i, long j) {
-        j(i << 3);
-        l(j);
-    }
-
-    public final void l(long j) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i = this.c;
-        if (!z || i - this.d < 10) {
-            while (true) {
-                long j2 = j & (-128);
-                try {
-                    int i2 = this.d;
-                    if (j2 == 0) {
-                        this.d = i2 + 1;
-                        bArr[i2] = (byte) j;
-                        return;
-                    } else {
-                        this.d = i2 + 1;
-                        bArr[i2] = (byte) ((((int) j) & ov7.K1) | 128);
-                        j >>>= 7;
+                if (j > ntfVar.j()) {
+                    gi6.j(o40.i(j, ntfVar.j(), "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = ntfVar.b;
+                int i3 = 0;
+                int i4 = 0;
+                while (i3 < j) {
+                    if (this.b[i3] == bArr[i4]) {
+                        i3++;
+                        i4++;
                     }
-                } catch (IndexOutOfBoundsException e2) {
-                    throw new in2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
                 }
-            }
-        } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i3 = (int) j;
-                int i4 = this.d;
-                if (j3 == 0) {
-                    this.d = i4 + 1;
-                    mwf.c.u(bArr, mwf.f + i4, (byte) i3);
-                    return;
-                } else {
-                    this.d = i4 + 1;
-                    mwf.c.u(bArr, mwf.f + i4, (byte) ((i3 & ov7.K1) | 128));
-                    j >>>= 7;
-                }
+                return true;
             }
         }
+        return false;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int j = j();
+        Charset charset = uuf.a;
+        int i2 = j;
+        for (int i3 = 0; i3 < j; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new w61(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = zlf.a(this);
+        } else {
+            k(j());
+            byte[] bArr = this.b;
+            jtf jtfVar = new jtf(bArr);
+            k(bArr.length);
+            concat = zlf.a(jtfVar).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return o40.l(sb, concat, "\">");
     }
 }

@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class gpe {
-    public static final void a(d03 d03Var, Throwable th) {
-        try {
-            yk ykVar = (yk) d03Var.get(xl5.b);
-            if (ykVar != null) {
-                ykVar.c(th);
-            } else {
-                yoe.a(d03Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                kve.a(runtimeException, th);
-                th = runtimeException;
-            }
-            yoe.a(d03Var, th);
+public final class gpe implements fz7 {
+    public static final gpe a = new gpe();
+
+    static {
+        j4c.y(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, j4c.t(j4c.p(xxd.class, new svd(1)), 2)), 3)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

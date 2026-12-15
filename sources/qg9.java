@@ -1,14 +1,66 @@
 // default package
 
-import android.view.MotionEvent;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.AttributeSet;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface qg9 {
-    void a(RecyclerView recyclerView, MotionEvent motionEvent);
+public class qg9 extends ViewGroup.MarginLayoutParams {
+    public eh9 a;
+    public final Rect b;
+    public boolean c;
+    public boolean d;
 
-    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+    public qg9(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
 
-    void c(boolean z);
+    public final int a() {
+        eh9 eh9Var = this.a;
+        if (eh9Var == null) {
+            return -1;
+        }
+        return eh9Var.b();
+    }
+
+    public final int b() {
+        eh9 eh9Var = this.a;
+        if (eh9Var == null) {
+            return -1;
+        }
+        return eh9Var.c();
+    }
+
+    public qg9(int i, int i2) {
+        super(i, i2);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public qg9(ViewGroup.MarginLayoutParams marginLayoutParams) {
+        super(marginLayoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public qg9(ViewGroup.LayoutParams layoutParams) {
+        super(layoutParams);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
+
+    public qg9(qg9 qg9Var) {
+        super((ViewGroup.LayoutParams) qg9Var);
+        this.b = new Rect();
+        this.c = true;
+        this.d = false;
+    }
 }

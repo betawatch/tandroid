@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ns2 extends c4 {
-    public static final Parcelable.Creator<ns2> CREATOR = new pvd(6);
+    public static final Parcelable.Creator<ns2> CREATOR = new zvd(6);
     public final int a;
     public final int b;
     public final int c;
@@ -55,15 +55,15 @@ public final class ns2 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        c9f.q(parcel, 2, 4);
+        m9f.q(parcel, 2, 4);
         parcel.writeInt(this.b);
-        c9f.q(parcel, 3, 4);
+        m9f.q(parcel, 3, 4);
         parcel.writeInt(this.c);
-        c9f.q(parcel, 4, 4);
+        m9f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        c9f.s(parcel, r);
+        m9f.s(parcel, r);
     }
 }

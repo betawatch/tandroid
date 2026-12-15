@@ -1,24 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class lz6 {
-    public final byte a;
-    public final int b;
-    public final fs4 c;
-    public final int d;
-    public final Object e;
-    public final long f;
-    public final long g;
+import java.util.HashSet;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lz6(int i, int i2, fs4 fs4Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = fs4Var;
-        this.d = i3;
-        this.e = obj;
-        this.f = j;
-        this.g = j2;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class lz6 {
+    public static final HashSet a = new HashSet();
+    public static String b = "media3.common";
+
+    public static synchronized void a(String str) {
+        synchronized (lz6.class) {
+            if (a.add(str)) {
+                b += ", " + str;
+            }
+        }
+    }
+
+    public static synchronized String b() {
+        String str;
+        synchronized (lz6.class) {
+            str = b;
+        }
+        return str;
     }
 }

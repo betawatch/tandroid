@@ -1,30 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jzc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z0d b;
+public final class jzc extends m35 {
+    public final /* synthetic */ li2 E;
 
-    public /* synthetic */ jzc(z0d z0dVar, byte b) {
-        this.a = b;
-        this.b = z0dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jzc(li2 li2Var, li2 li2Var2) {
+        super(li2Var, 1.0f);
+        this.E = li2Var2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        z0d z0dVar = this.b;
-        switch (b) {
-            case 0:
-                z0dVar.T0(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                z0dVar.Q0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z0dVar.c1();
-                break;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.E.invalidate();
     }
 }

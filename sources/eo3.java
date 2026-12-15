@@ -2,18 +2,18 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class eo3 extends m4a {
-    public final /* synthetic */ z5a t;
+public final class eo3 extends p4a {
+    public final /* synthetic */ c6a t;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eo3(z5a z5aVar) {
+    public eo3(c6a c6aVar) {
         super(false);
-        this.t = z5aVar;
+        this.t = c6aVar;
     }
 
-    @Override // m4a
+    @Override // p4a
     public final boolean d(TLObject tLObject) {
         return this.t.F(tLObject);
     }

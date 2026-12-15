@@ -8,9 +8,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fe implements sz7, dua {
+public final /* synthetic */ class fe implements vz7, gua {
     public final /* synthetic */ byte a;
     public final /* synthetic */ FrameLayout b;
 
@@ -19,32 +19,32 @@ public final /* synthetic */ class fe implements sz7, dua {
         this.b = frameLayout;
     }
 
-    @Override // dua
+    @Override // gua
     public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
         FrameLayout frameLayout = this.b;
         switch (b) {
             case 1:
-                ag9 ag9Var = (ag9) recyclerView;
-                em0.a(ag9Var, canvas, rectF, ag9Var, frameLayout);
+                dg9 dg9Var = (dg9) recyclerView;
+                em0.a(dg9Var, canvas, rectF, dg9Var, frameLayout);
                 break;
             default:
-                ag9 ag9Var2 = (ag9) recyclerView;
-                em0.a(ag9Var2, canvas, rectF, ag9Var2, frameLayout);
+                dg9 dg9Var2 = (dg9) recyclerView;
+                em0.a(dg9Var2, canvas, rectF, dg9Var2, frameLayout);
                 break;
         }
     }
 
-    @Override // sz7
-    public final edd r1(View view, edd eddVar) {
+    @Override // vz7
+    public final ndd r1(View view, ndd nddVar) {
         Rect rect = new Rect();
         int i = Build.VERSION.SDK_INT;
-        bdd bddVar = eddVar.a;
+        kdd kddVar = nddVar.a;
         if (i >= 30) {
-            sw5 f = bddVar.f(527);
+            uw5 f = kddVar.f(527);
             rect.set(f.a, f.b, f.c, f.d);
         } else {
-            rect.set(bddVar.i().a, bddVar.i().b, bddVar.i().c, bddVar.i().d);
+            rect.set(kddVar.i().a, kddVar.i().b, kddVar.i().c, kddVar.i().d);
         }
         int i2 = rect.left;
         int i3 = rect.top;
@@ -53,6 +53,6 @@ public final /* synthetic */ class fe implements sz7, dua {
         FrameLayout frameLayout = this.b;
         frameLayout.setPadding(i2, i3, i4, i5);
         frameLayout.requestLayout();
-        return eddVar;
+        return nddVar;
     }
 }

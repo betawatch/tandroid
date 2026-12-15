@@ -1,26 +1,62 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class vv5 implements c8a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final uv5 d;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class vv5 {
-    public long a;
-    public float b;
-    public float c;
-    public boolean d;
-    public float e;
-    public final RectF f = new RectF();
-    public int g;
-    public final Paint h;
-    public final int i;
+    public vv5(long j, long j2, long j3) {
+        this.d = new uv5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = m5f.a(j3 - j2, j);
+    }
 
-    public vv5(int i) {
-        this.i = i;
-        Paint paint = new Paint(1);
-        this.h = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+    @Override // c8a
+    public final long a() {
+        return this.b;
+    }
+
+    @Override // c8a
+    public final long b() {
+        return this.a;
+    }
+
+    @Override // c8a
+    public final long c(long j) {
+        uv5 uv5Var = this.d;
+        qd qdVar = uv5Var.b;
+        if (qdVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return qdVar.g0(nmc.c(uv5Var.a, j));
+    }
+
+    @Override // x7a
+    public final boolean d() {
+        return this.d.d();
+    }
+
+    @Override // x7a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // x7a
+    public final w7a f(long j) {
+        return this.d.f(j);
+    }
+
+    @Override // c8a
+    public final int g() {
+        return this.c;
+    }
+
+    @Override // x7a
+    public final long h() {
+        return this.d.c;
     }
 }

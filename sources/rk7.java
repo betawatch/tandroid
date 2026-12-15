@@ -12,18 +12,18 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rk7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wl7 b;
+    public final /* synthetic */ zl7 b;
     public final /* synthetic */ long c;
     public final /* synthetic */ long d;
     public final /* synthetic */ int e;
 
-    public /* synthetic */ rk7(wl7 wl7Var, long j, int i, long j2) {
+    public /* synthetic */ rk7(zl7 zl7Var, long j, int i, long j2) {
         this.a = (byte) 2;
-        this.b = wl7Var;
+        this.b = zl7Var;
         this.c = j;
         this.e = i;
         this.d = j2;
@@ -54,8 +54,8 @@ public final /* synthetic */ class rk7 implements Runnable {
         SQLitePreparedStatement executeFast;
         boolean z2;
         boolean z3;
-        wl7 wl7Var = this.b;
-        wl7Var.getClass();
+        zl7 zl7Var = this.b;
+        zl7Var.getClass();
         try {
             try {
                 SparseArray sparseArray = new SparseArray();
@@ -66,7 +66,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                     if (i2 >= 2) {
                         break;
                     }
-                    SQLiteDatabase sQLiteDatabase3 = wl7Var.b;
+                    SQLiteDatabase sQLiteDatabase3 = zl7Var.b;
                     int i3 = this.e;
                     if (i3 != 0) {
                         if (i2 == 0) {
@@ -89,7 +89,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                     if (byteBufferValue != 0) {
                                         TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r3), r3);
                                         if (TLdeserialize != null) {
-                                            TLdeserialize.readAttachPath(byteBufferValue, wl7Var.getUserConfig().n);
+                                            TLdeserialize.readAttachPath(byteBufferValue, zl7Var.getUserConfig().n);
                                             TLRPC.TL_messageReactions tL_messageReactions = TLdeserialize.reactions;
                                             if (tL_messageReactions == null || tL_messageReactions.recent_reactions == null) {
                                                 z3 = false;
@@ -100,7 +100,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                                 while (i4 < TLdeserialize.reactions.recent_reactions.size()) {
                                                     TLRPC.MessagePeerReaction messagePeerReaction = TLdeserialize.reactions.recent_reactions.get(i4);
                                                     boolean z5 = true;
-                                                    if (xa7.C1(messagePeerReaction.peer_id) == this.d) {
+                                                    if (ab7.C1(messagePeerReaction.peer_id) == this.d) {
                                                         try {
                                                             TLdeserialize.reactions.recent_reactions.remove(i4);
                                                             i4--;
@@ -110,7 +110,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                                                     TLRPC.ReactionCount reactionCount = TLdeserialize.reactions.results.get(i5);
                                                                     z2 = z5;
                                                                     try {
-                                                                        if (xd9.d(messagePeerReaction.reaction, reactionCount.reaction)) {
+                                                                        if (ae9.d(messagePeerReaction.reaction, reactionCount.reaction)) {
                                                                             int i6 = reactionCount.count - 1;
                                                                             reactionCount.count = i6;
                                                                             if (i6 <= 0) {
@@ -126,8 +126,8 @@ public final /* synthetic */ class rk7 implements Runnable {
                                                                         z = z2;
                                                                         sQLitePreparedStatement = null;
                                                                         try {
-                                                                            wl7Var.p(e, z);
-                                                                            sQLiteDatabase2 = wl7Var.b;
+                                                                            zl7Var.p(e, z);
+                                                                            sQLiteDatabase2 = zl7Var.b;
                                                                             if (sQLiteDatabase2 != null) {
                                                                                 sQLiteDatabase2.commitTransaction();
                                                                             }
@@ -141,7 +141,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                                                             return;
                                                                         } catch (Throwable th) {
                                                                             th = th;
-                                                                            sQLiteDatabase = wl7Var.b;
+                                                                            sQLiteDatabase = zl7Var.b;
                                                                             if (sQLiteDatabase != null) {
                                                                             }
                                                                             if (sQLiteCursor != null) {
@@ -178,14 +178,14 @@ public final /* synthetic */ class rk7 implements Runnable {
                             boolean z6 = true;
                             sQLiteCursor2.dispose();
                             if (!arrayList.isEmpty()) {
-                                wl7Var.b.beginTransaction();
+                                zl7Var.b.beginTransaction();
                                 int size = arrayList.size();
                                 int i7 = 0;
                                 while (i7 < size) {
                                     Object obj = arrayList.get(i7);
                                     i7++;
                                     TLRPC.Message message = (TLRPC.Message) obj;
-                                    SQLiteDatabase sQLiteDatabase4 = wl7Var.b;
+                                    SQLiteDatabase sQLiteDatabase4 = zl7Var.b;
                                     if (i2 == 0) {
                                         try {
                                             executeFast = sQLiteDatabase4.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
@@ -194,8 +194,8 @@ public final /* synthetic */ class rk7 implements Runnable {
                                             z = z6;
                                             sQLiteCursor = null;
                                             sQLitePreparedStatement = null;
-                                            wl7Var.p(e, z);
-                                            sQLiteDatabase2 = wl7Var.b;
+                                            zl7Var.p(e, z);
+                                            sQLiteDatabase2 = zl7Var.b;
                                             if (sQLiteDatabase2 != null) {
                                             }
                                             if (sQLiteCursor != null) {
@@ -208,7 +208,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                     }
                                     SQLitePreparedStatement sQLitePreparedStatement2 = executeFast;
                                     try {
-                                        xa7.u5(message);
+                                        ab7.u5(message);
                                         NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
                                         message.serializeToStream(nativeByteBuffer);
                                         sQLitePreparedStatement2.requery();
@@ -224,8 +224,8 @@ public final /* synthetic */ class rk7 implements Runnable {
                                         sQLitePreparedStatement = sQLitePreparedStatement2;
                                         z = true;
                                         sQLiteCursor = null;
-                                        wl7Var.p(e, z);
-                                        sQLiteDatabase2 = wl7Var.b;
+                                        zl7Var.p(e, z);
+                                        sQLiteDatabase2 = zl7Var.b;
                                         if (sQLiteDatabase2 != null) {
                                         }
                                         if (sQLiteCursor != null) {
@@ -236,7 +236,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                         th = th2;
                                         sQLitePreparedStatement = sQLitePreparedStatement2;
                                         sQLiteCursor = null;
-                                        sQLiteDatabase = wl7Var.b;
+                                        sQLiteDatabase = zl7Var.b;
                                         if (sQLiteDatabase != null) {
                                         }
                                         if (sQLiteCursor != null) {
@@ -246,7 +246,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                         throw th;
                                     }
                                 }
-                                wl7Var.b.commitTransaction();
+                                zl7Var.b.commitTransaction();
                             }
                             i2++;
                             i = 0;
@@ -254,7 +254,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                             th = th3;
                             sQLiteCursor = sQLiteCursor2;
                             sQLitePreparedStatement = null;
-                            sQLiteDatabase = wl7Var.b;
+                            sQLiteDatabase = zl7Var.b;
                             if (sQLiteDatabase != null) {
                                 sQLiteDatabase.commitTransaction();
                             }
@@ -272,8 +272,8 @@ public final /* synthetic */ class rk7 implements Runnable {
                         z = true;
                     }
                 }
-                bm.f3(new ew6((Object) wl7Var, (Object) sparseArray, j, (byte) 20));
-                SQLiteDatabase sQLiteDatabase5 = wl7Var.b;
+                bm.f3(new hw6((Object) zl7Var, (Object) sparseArray, j, (byte) 20));
+                SQLiteDatabase sQLiteDatabase5 = zl7Var.b;
                 if (sQLiteDatabase5 != null) {
                     sQLiteDatabase5.commitTransaction();
                 }
@@ -325,15 +325,15 @@ public final /* synthetic */ class rk7 implements Runnable {
         long j = this.c;
         long j2 = this.d;
         int i = this.e;
-        wl7 wl7Var = this.b;
+        zl7 zl7Var = this.b;
         switch (b) {
             case 0:
                 long j3 = this.c;
                 try {
-                    SQLiteDatabase sQLiteDatabase = wl7Var.b;
+                    SQLiteDatabase sQLiteDatabase = zl7Var.b;
                     Locale locale = Locale.US;
                     sQLiteDatabase.executeFast("UPDATE messages_v2 SET read_state = read_state | 2 WHERE mid = " + i + " AND uid = " + j3).stepThis().dispose();
-                    SQLiteDatabase sQLiteDatabase2 = wl7Var.b;
+                    SQLiteDatabase sQLiteDatabase2 = zl7Var.b;
                     StringBuilder sb = new StringBuilder("SELECT unread_count_i FROM dialogs WHERE did = ");
                     sb.append(j2);
                     ?? queryFinalized = sQLiteDatabase2.queryFinalized(sb.toString(), new Object[0]);
@@ -347,7 +347,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                     r12 = queryFinalized;
                                     z = true;
                                     try {
-                                        wl7Var.p(e, z);
+                                        zl7Var.p(e, z);
                                         if (r12 != 0) {
                                             r12.dispose();
                                             return;
@@ -365,19 +365,19 @@ public final /* synthetic */ class rk7 implements Runnable {
                                 max = 0;
                             }
                             queryFinalized.dispose();
-                            wl7Var.b.executeFast("UPDATE dialogs SET unread_count_i = " + max + " WHERE did = " + j2).stepThis().dispose();
+                            zl7Var.b.executeFast("UPDATE dialogs SET unread_count_i = " + max + " WHERE did = " + j2).stepThis().dispose();
                             LongSparseIntArray longSparseIntArray3 = new LongSparseIntArray(1);
                             longSparseIntArray3.put(j2, max);
                             if (max == 0) {
                                 longSparseIntArray = null;
                                 try {
-                                    wl7Var.a2(null, longSparseIntArray3, true);
+                                    zl7Var.b2(null, longSparseIntArray3, true);
                                 } catch (Exception e2) {
                                     e = e2;
                                     longSparseIntArray2 = longSparseIntArray;
                                     z = true;
                                     r12 = longSparseIntArray2;
-                                    wl7Var.p(e, z);
+                                    zl7Var.p(e, z);
                                     if (r12 != 0) {
                                     }
                                 } catch (Throwable th2) {
@@ -390,10 +390,10 @@ public final /* synthetic */ class rk7 implements Runnable {
                             } else {
                                 longSparseIntArray = null;
                             }
-                            wl7Var.getMessagesController().S3(longSparseIntArray, longSparseIntArray3);
-                            wl7Var.b.executeFast("UPDATE messages_topics SET read_state = read_state | 2 WHERE mid = " + i + " AND uid = " + j3).stepThis().dispose();
+                            zl7Var.getMessagesController().S3(longSparseIntArray, longSparseIntArray3);
+                            zl7Var.b.executeFast("UPDATE messages_topics SET read_state = read_state | 2 WHERE mid = " + i + " AND uid = " + j3).stepThis().dispose();
                             ?? r8 = 0;
-                            ?? queryFinalized2 = wl7Var.b.queryFinalized("SELECT data FROM messages_topics WHERE mid = " + i + " AND uid = " + j3, new Object[0]);
+                            ?? queryFinalized2 = zl7Var.b.queryFinalized("SELECT data FROM messages_topics WHERE mid = " + i + " AND uid = " + j3, new Object[0]);
                             long j4 = 0;
                             while (queryFinalized2.next()) {
                                 try {
@@ -401,7 +401,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                     if (byteBufferValue != 0) {
                                         TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r8), r8);
                                         byteBufferValue.reuse();
-                                        j4 = xa7.a2(wl7Var.currentAccount, TLdeserialize, wl7Var.Z(j3));
+                                        j4 = ab7.a2(zl7Var.currentAccount, TLdeserialize, zl7Var.Z(j3));
                                     }
                                     r8 = 0;
                                 } catch (Exception e3) {
@@ -409,7 +409,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                                     longSparseIntArray2 = queryFinalized2;
                                     z = true;
                                     r12 = longSparseIntArray2;
-                                    wl7Var.p(e, z);
+                                    zl7Var.p(e, z);
                                     if (r12 != 0) {
                                     }
                                 } catch (Throwable th3) {
@@ -422,15 +422,15 @@ public final /* synthetic */ class rk7 implements Runnable {
                             }
                             queryFinalized2.dispose();
                             if (j4 != 0) {
-                                SQLiteDatabase sQLiteDatabase3 = wl7Var.b;
+                                SQLiteDatabase sQLiteDatabase3 = zl7Var.b;
                                 Locale locale2 = Locale.US;
                                 queryFinalized2 = sQLiteDatabase3.queryFinalized("SELECT unread_mentions FROM topics WHERE did = " + j2 + " AND topic_id = " + j4, new Object[0]);
                                 int max2 = queryFinalized2.next() ? Math.max(0, queryFinalized2.intValue(0) - 1) : 0;
                                 queryFinalized2.dispose();
-                                wl7Var.b.executeFast("UPDATE topics SET unread_mentions = " + max2 + " WHERE did = " + j3 + " AND topic_id = " + j4).stepThis().dispose();
-                                s8c s8cVar = wl7Var.getMessagesController().j4;
-                                s8cVar.getClass();
-                                bm.f3(new u40((zg0) s8cVar, j3, j4, max2, (byte) 5));
+                                zl7Var.b.executeFast("UPDATE topics SET unread_mentions = " + max2 + " WHERE did = " + j3 + " AND topic_id = " + j4).stepThis().dispose();
+                                z8c z8cVar = zl7Var.getMessagesController().j4;
+                                z8cVar.getClass();
+                                bm.f3(new u40((zg0) z8cVar, j3, j4, max2, (byte) 5));
                                 return;
                             }
                             return;
@@ -451,20 +451,20 @@ public final /* synthetic */ class rk7 implements Runnable {
                 }
             case 1:
                 try {
-                    SQLiteDatabase sQLiteDatabase4 = wl7Var.b;
+                    SQLiteDatabase sQLiteDatabase4 = zl7Var.b;
                     if (j != 0) {
                         Locale locale3 = Locale.US;
                         sQLiteDatabase4.executeFast("UPDATE topics SET unread_mentions = " + i + " WHERE did = " + j2 + " AND topic_id = " + j).stepThis().dispose();
-                        p8c p8cVar = new p8c();
-                        p8cVar.b = j2;
-                        p8cVar.c = j;
-                        p8cVar.j = true;
-                        p8cVar.d = i;
-                        p8cVar.e = -1;
-                        s8c s8cVar2 = wl7Var.getMessagesController().j4;
-                        List singletonList = Collections.singletonList(p8cVar);
-                        s8cVar2.getClass();
-                        bm.f3(new ch2(s8cVar2, singletonList, (byte) 13));
+                        w8c w8cVar = new w8c();
+                        w8cVar.b = j2;
+                        w8cVar.c = j;
+                        w8cVar.j = true;
+                        w8cVar.d = i;
+                        w8cVar.e = -1;
+                        z8c z8cVar2 = zl7Var.getMessagesController().j4;
+                        List singletonList = Collections.singletonList(w8cVar);
+                        z8cVar2.getClass();
+                        bm.f3(new ch2(z8cVar2, singletonList, (byte) 13));
                         return;
                     }
                     SQLiteCursor queryFinalized3 = sQLiteDatabase4.queryFinalized("SELECT unread_count_i FROM dialogs WHERE did = " + j2, new Object[0]);
@@ -475,18 +475,18 @@ public final /* synthetic */ class rk7 implements Runnable {
                             return;
                         }
                         if (i == 0) {
-                            SQLiteDatabase sQLiteDatabase5 = wl7Var.b;
+                            SQLiteDatabase sQLiteDatabase5 = zl7Var.b;
                             Locale locale4 = Locale.US;
                             sQLiteDatabase5.executeFast("UPDATE messages_v2 SET read_state = read_state | 2 WHERE uid = " + j2 + " AND mention = 1 AND read_state IN(0, 1)").stepThis().dispose();
                         }
-                        SQLiteDatabase sQLiteDatabase6 = wl7Var.b;
+                        SQLiteDatabase sQLiteDatabase6 = zl7Var.b;
                         Locale locale5 = Locale.US;
                         sQLiteDatabase6.executeFast("UPDATE dialogs SET unread_count_i = " + i + " WHERE did = " + j2).stepThis().dispose();
                         LongSparseIntArray longSparseIntArray4 = new LongSparseIntArray(1);
                         longSparseIntArray4.put(j2, i);
-                        wl7Var.getMessagesController().S3(null, longSparseIntArray4);
+                        zl7Var.getMessagesController().S3(null, longSparseIntArray4);
                         if (i == 0) {
-                            wl7Var.a2(null, longSparseIntArray4, true);
+                            zl7Var.b2(null, longSparseIntArray4, true);
                             return;
                         }
                         return;
@@ -494,7 +494,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                         e = e6;
                         sQLiteCursor = queryFinalized3;
                         try {
-                            wl7Var.p(e, true);
+                            zl7Var.p(e, true);
                             if (sQLiteCursor != null) {
                                 sQLiteCursor.dispose();
                                 return;
@@ -522,14 +522,14 @@ public final /* synthetic */ class rk7 implements Runnable {
                     sQLiteCursor = null;
                 }
             case 2:
-                wl7Var.getMessagesController().J0(this.c, this.e, this.d, null);
+                zl7Var.getMessagesController().J0(this.c, this.e, this.d, null);
                 return;
             case 3:
-                wl7Var.getMessagesController().o0(this.c, this.e, this.d);
+                zl7Var.getMessagesController().o0(this.c, this.e, this.d);
                 return;
             case 4:
                 try {
-                    sQLitePreparedStatement = wl7Var.b.executeFast("UPDATE messages_topics SET topic_id = ? WHERE uid = ? AND mid = ?");
+                    sQLitePreparedStatement = zl7Var.b.executeFast("UPDATE messages_topics SET topic_id = ? WHERE uid = ? AND mid = ?");
                     try {
                         try {
                             sQLitePreparedStatement.requery();
@@ -541,7 +541,7 @@ public final /* synthetic */ class rk7 implements Runnable {
                             return;
                         } catch (Exception e8) {
                             e = e8;
-                            wl7Var.p(e, true);
+                            zl7Var.p(e, true);
                             if (sQLitePreparedStatement != null) {
                                 sQLitePreparedStatement.dispose();
                                 return;
@@ -569,25 +569,25 @@ public final /* synthetic */ class rk7 implements Runnable {
                 a();
                 return;
             case 6:
-                this.b.Q0("poll_votes_mentions", "poll_votes_mentions_topics", this.c, this.d, this.e, false);
+                this.b.R0("poll_votes_mentions", "poll_votes_mentions_topics", this.c, this.d, this.e, false);
                 return;
             default:
-                this.b.Q0("reaction_mentions", "reaction_mentions_topics", this.c, this.d, this.e, true);
+                this.b.R0("reaction_mentions", "reaction_mentions_topics", this.c, this.d, this.e, true);
                 return;
         }
     }
 
-    public /* synthetic */ rk7(wl7 wl7Var, int i, long j, long j2, byte b) {
+    public /* synthetic */ rk7(zl7 zl7Var, int i, long j, long j2, byte b) {
         this.a = b;
-        this.b = wl7Var;
+        this.b = zl7Var;
         this.e = i;
         this.c = j;
         this.d = j2;
     }
 
-    public /* synthetic */ rk7(wl7 wl7Var, long j, long j2, int i, byte b) {
+    public /* synthetic */ rk7(zl7 zl7Var, long j, long j2, int i, byte b) {
         this.a = b;
-        this.b = wl7Var;
+        this.b = zl7Var;
         this.c = j;
         this.d = j2;
         this.e = i;

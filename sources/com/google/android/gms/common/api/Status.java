@@ -10,9 +10,9 @@ import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class Status extends c4 implements an9, ReflectedParcelable {
+public final class Status extends c4 implements dn9, ReflectedParcelable {
     public final int a;
     public final String b;
     public final PendingIntent c;
@@ -22,7 +22,7 @@ public final class Status extends c4 implements an9, ReflectedParcelable {
     public static final Status h = new Status(8, null, null, null);
     public static final Status n = new Status(15, null, null, null);
     public static final Status r = new Status(16, null, null, null);
-    public static final Parcelable.Creator<Status> CREATOR = new y4e(19);
+    public static final Parcelable.Creator<Status> CREATOR = new i5e(19);
 
     public Status(int i, String str, PendingIntent pendingIntent, mv2 mv2Var) {
         this.a = i;
@@ -39,7 +39,7 @@ public final class Status extends c4 implements an9, ReflectedParcelable {
         PendingIntent pendingIntent = this.c;
         if (pendingIntent != null) {
             Bundle bundle = Build.VERSION.SDK_INT >= 34 ? ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(1).toBundle() : null;
-            z6f.h(pendingIntent);
+            j7f.h(pendingIntent);
             activity.startIntentSenderForResult(pendingIntent.getIntentSender(), i, null, 0, 0, 0, bundle);
         }
     }
@@ -49,7 +49,7 @@ public final class Status extends c4 implements an9, ReflectedParcelable {
             return false;
         }
         Status status = (Status) obj;
-        return this.a == status.a && x5f.a(this.b, status.b) && x5f.a(this.c, status.c) && x5f.a(this.d, status.d);
+        return this.a == status.a && h6f.a(this.b, status.b) && h6f.a(this.c, status.c) && h6f.a(this.d, status.d);
     }
 
     public final int hashCode() {
@@ -57,28 +57,28 @@ public final class Status extends c4 implements an9, ReflectedParcelable {
     }
 
     public final String toString() {
-        vt4 vt4Var = new vt4(this);
+        xt4 xt4Var = new xt4(this);
         String str = this.b;
         if (str == null) {
-            str = y8e.a(this.a);
+            str = i9e.a(this.a);
         }
-        vt4Var.e(str, "statusCode");
-        vt4Var.e(this.c, "resolution");
-        return vt4Var.toString();
+        xt4Var.e(str, "statusCode");
+        xt4Var.e(this.c, "resolution");
+        return xt4Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r2 = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
+        int r2 = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        c9f.l(parcel, 2, this.b);
-        c9f.k(parcel, 3, this.c, i);
-        c9f.k(parcel, 4, this.d, i);
-        c9f.s(parcel, r2);
+        m9f.l(parcel, 2, this.b);
+        m9f.k(parcel, 3, this.c, i);
+        m9f.k(parcel, 4, this.d, i);
+        m9f.s(parcel, r2);
     }
 
-    @Override // an9
+    @Override // dn9
     public final Status a() {
         return this;
     }

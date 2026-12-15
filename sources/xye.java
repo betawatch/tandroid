@@ -1,42 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public abstract class xye {
-    public static ne4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        z6f.h(googleSignInOptions);
-        return new ne4(context, y50.a, googleSignInOptions, new z55(new ktf((byte) 13), Looper.getMainLooper()));
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
     }
 
-    public static Task b(Intent intent) {
-        y65 y65Var;
-        GoogleSignInAccount googleSignInAccount;
-        vi0 vi0Var = qjd.a;
-        Status status = Status.h;
-        if (intent == null) {
-            y65Var = new y65(null, status);
-        } else {
-            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
-            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
-            if (googleSignInAccount2 == null) {
-                if (status2 != null) {
-                    status = status2;
+    public static boolean b(String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return true;
+        }
+        if (str != null) {
+            Locale locale = Locale.ROOT;
+            String lowerCase = str.toLowerCase(locale);
+            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
+            if (trim.isEmpty()) {
+                return true;
+            }
+            for (int i = 0; i < lowerCase.length(); i++) {
+                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
+                    return true;
                 }
-                y65Var = new y65(null, status);
-            } else {
-                y65Var = new y65(googleSignInAccount2, Status.e);
             }
         }
-        Status status3 = y65Var.a;
-        return (!status3.b() || (googleSignInAccount = y65Var.b) == null) ? Tasks.forException(p1e.a(status3)) : Tasks.forResult(googleSignInAccount);
+        return false;
     }
 }

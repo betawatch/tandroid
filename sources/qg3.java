@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class qg3 {
     public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
@@ -8,8 +8,8 @@ public abstract class qg3 {
     public static final int[] c = {48000, 44100, 32000};
     public static final int[] d = {24000, 22050, ce1.AUDIO_CONTENT_SAMPLING_RATE};
     public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
-    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, ov7.w1, 128, ov7.p2, ov7.V2, ov7.A3, 256, ov7.q5, 384, 448, 512, 576, 640};
-    public static final int[] g = {69, 87, ov7.o1, ov7.F1, ov7.U1, ov7.D2, ov7.l3, ov7.R3, ov7.A4, ov7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
+    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, rv7.w1, 128, rv7.p2, rv7.V2, rv7.A3, 256, rv7.q5, 384, 448, 512, 576, 640};
+    public static final int[] g = {69, 87, rv7.o1, rv7.F1, rv7.U1, rv7.D2, rv7.l3, rv7.R3, rv7.A4, rv7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
     public static int a(int i, int i2) {
         int i3 = i2 / 2;
@@ -123,15 +123,15 @@ public abstract class qg3 {
                 i3 = i;
                 return qdVar.o0(iArr, i2) + i3;
             case 14:
-                i3 = ov7.M1;
+                i3 = rv7.M1;
                 i2 = 6;
                 return qdVar.o0(iArr, i2) + i3;
             case 15:
-                i3 = ov7.W2;
+                i3 = rv7.W2;
                 i2 = 6;
                 return qdVar.o0(iArr, i2) + i3;
             case 16:
-                i3 = ov7.f4;
+                i3 = rv7.f4;
                 i2 = 7;
                 return qdVar.o0(iArr, i2) + i3;
             case 17:
@@ -192,7 +192,7 @@ public abstract class qg3 {
     }
 
     public static void d(qd qdVar, int[] iArr, ir[] irVarArr) {
-        int o0 = qdVar.o0(iArr, 5) + ov7.f4;
+        int o0 = qdVar.o0(iArr, 5) + rv7.f4;
         int o02 = qdVar.o0(iArr, 5) + 1;
         int o03 = qdVar.o0(iArr, 4) + 4;
         int[] iArr2 = new int[19];
@@ -214,93 +214,93 @@ public abstract class qg3 {
         int i2;
         int i3 = 1;
         switch (i) {
-            case ov7.f4 /* 257 */:
-            case ov7.g4 /* 258 */:
-            case ov7.h4 /* 259 */:
-            case ov7.i4 /* 260 */:
-            case ov7.j4 /* 261 */:
-            case ov7.k4 /* 262 */:
-            case ov7.l4 /* 263 */:
-            case ov7.m4 /* 264 */:
+            case rv7.f4 /* 257 */:
+            case rv7.g4 /* 258 */:
+            case rv7.h4 /* 259 */:
+            case rv7.i4 /* 260 */:
+            case rv7.j4 /* 261 */:
+            case rv7.k4 /* 262 */:
+            case rv7.l4 /* 263 */:
+            case rv7.m4 /* 264 */:
                 return i - 254;
-            case ov7.n4 /* 265 */:
+            case rv7.n4 /* 265 */:
                 i2 = 11;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.o4 /* 266 */:
+            case rv7.o4 /* 266 */:
                 i2 = 13;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.p4 /* 267 */:
+            case rv7.p4 /* 267 */:
                 i2 = 15;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.q4 /* 268 */:
+            case rv7.q4 /* 268 */:
                 i2 = 17;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.r4 /* 269 */:
+            case rv7.r4 /* 269 */:
                 i2 = 19;
                 i3 = 2;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.s4 /* 270 */:
+            case rv7.s4 /* 270 */:
                 i2 = 23;
                 i3 = 2;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.t4 /* 271 */:
+            case rv7.t4 /* 271 */:
                 i2 = 27;
                 i3 = 2;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.u4 /* 272 */:
+            case rv7.u4 /* 272 */:
                 i2 = 31;
                 i3 = 2;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.v4 /* 273 */:
+            case rv7.v4 /* 273 */:
                 i2 = 35;
                 i3 = 3;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.w4 /* 274 */:
+            case rv7.w4 /* 274 */:
                 i2 = 43;
                 i3 = 3;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.x4 /* 275 */:
+            case rv7.x4 /* 275 */:
                 i2 = 51;
                 i3 = 3;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.y4 /* 276 */:
+            case rv7.y4 /* 276 */:
                 i2 = 59;
                 i3 = 3;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.z4 /* 277 */:
+            case rv7.z4 /* 277 */:
                 i2 = 67;
                 i3 = 4;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.A4 /* 278 */:
+            case rv7.A4 /* 278 */:
                 i2 = 83;
                 i3 = 4;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.B4 /* 279 */:
+            case rv7.B4 /* 279 */:
                 i2 = 99;
                 i3 = 4;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.C4 /* 280 */:
-                i2 = ov7.z1;
+            case rv7.C4 /* 280 */:
+                i2 = rv7.z1;
                 i3 = 4;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.D4 /* 281 */:
-                i2 = ov7.O1;
+            case rv7.D4 /* 281 */:
+                i2 = rv7.O1;
                 i3 = 5;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.E4 /* 282 */:
-                i2 = ov7.s2;
+            case rv7.E4 /* 282 */:
+                i2 = rv7.s2;
                 i3 = 5;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.F4 /* 283 */:
-                i2 = ov7.Y2;
+            case rv7.F4 /* 283 */:
+                i2 = rv7.Y2;
                 i3 = 5;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.G4 /* 284 */:
-                i2 = ov7.D3;
+            case rv7.G4 /* 284 */:
+                i2 = rv7.D3;
                 i3 = 5;
                 return qdVar.o0(iArr, i3) + i2;
-            case ov7.H4 /* 285 */:
-                return ov7.g4;
+            case rv7.H4 /* 285 */:
+                return rv7.g4;
             default:
                 throw new e50(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", qg3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
         }

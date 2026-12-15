@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class y80 {
     public short a;
@@ -18,9 +18,9 @@ public final class y80 {
         }
         long j2 = this.f;
         if (j2 < 0 || j < j2) {
-            return ke6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+            return me6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
         }
         float f = this.g;
-        return (ke6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        return (me6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

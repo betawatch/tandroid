@@ -1,42 +1,38 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
+import java.util.Iterator;
+import java.util.Set;
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class knd extends qld {
-    public final Object i;
-    public String j;
-    public mqe k;
+public abstract class knd extends afd implements Set, j$.util.Set {
+    public transient kmd n;
 
-    public knd(ym9 ym9Var, String str, mqe mqeVar) {
-        super(ym9Var, str, mqeVar);
-        this.i = new Object();
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
     }
 
-    @Override // qld
-    public final Object d(String str) {
-        mqe mqeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    mqe g = mqe.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                mqeVar = this.k;
-            }
-            return mqeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
+        return i;
     }
 }

@@ -3,34 +3,34 @@
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class jn2 {
     public static final Logger f = Logger.getLogger(jn2.class.getName());
-    public static final boolean g = ckc.e;
-    public ui9 a;
+    public static final boolean g = jkc.e;
+    public xi9 a;
     public final byte[] b;
     public final int c;
     public int d;
-    public final mic e;
+    public final tic e;
 
-    public jn2(mic micVar, int i) {
+    public jn2(tic ticVar, int i) {
         if (i < 0) {
-            ei6.j("bufferSize must be >= 0");
+            gi6.j("bufferSize must be >= 0");
             throw null;
         }
         int max = Math.max(i, 20);
         this.b = new byte[max];
         this.c = max;
-        this.e = micVar;
+        this.e = ticVar;
     }
 
     public static int f(String str) {
         int length;
         try {
-            length = fmc.a(str);
-        } catch (emc unused) {
-            length = str.getBytes(wx5.a).length;
+            length = mmc.a(str);
+        } catch (lmc unused) {
+            length = str.getBytes(yx5.a).length;
         }
         return h(length) + length;
     }
@@ -77,17 +77,17 @@ public final class jn2 {
         int i2 = this.d;
         int i3 = i2 + 1;
         this.d = i3;
-        byte b = (byte) (i & ov7.d4);
+        byte b = (byte) (i & rv7.d4);
         byte[] bArr = this.b;
         bArr[i2] = b;
         int i4 = i2 + 2;
         this.d = i4;
-        bArr[i3] = (byte) ((i >> 8) & ov7.d4);
+        bArr[i3] = (byte) ((i >> 8) & rv7.d4);
         int i5 = i2 + 3;
         this.d = i5;
-        bArr[i4] = (byte) ((i >> 16) & ov7.d4);
+        bArr[i4] = (byte) ((i >> 16) & rv7.d4);
         this.d = i2 + 4;
-        bArr[i5] = (byte) ((i >> 24) & ov7.d4);
+        bArr[i5] = (byte) ((i >> 24) & rv7.d4);
     }
 
     public final void b(long j) {
@@ -107,15 +107,15 @@ public final class jn2 {
         bArr[i4] = (byte) ((j >> 24) & 255);
         int i6 = i + 5;
         this.d = i6;
-        bArr[i5] = (byte) (((int) (j >> 32)) & ov7.d4);
+        bArr[i5] = (byte) (((int) (j >> 32)) & rv7.d4);
         int i7 = i + 6;
         this.d = i7;
-        bArr[i6] = (byte) (((int) (j >> 40)) & ov7.d4);
+        bArr[i6] = (byte) (((int) (j >> 40)) & rv7.d4);
         int i8 = i + 7;
         this.d = i8;
-        bArr[i7] = (byte) (((int) (j >> 48)) & ov7.d4);
+        bArr[i7] = (byte) (((int) (j >> 48)) & rv7.d4);
         this.d = i + 8;
-        bArr[i8] = (byte) (((int) (j >> 56)) & ov7.d4);
+        bArr[i8] = (byte) (((int) (j >> 56)) & rv7.d4);
     }
 
     public final void c(int i, int i2) {
@@ -131,11 +131,11 @@ public final class jn2 {
                 int i3 = this.d;
                 if (i2 == 0) {
                     this.d = i3 + 1;
-                    ckc.j(bArr, i3, (byte) i);
+                    jkc.j(bArr, i3, (byte) i);
                     return;
                 } else {
                     this.d = i3 + 1;
-                    ckc.j(bArr, i3, (byte) ((i | 128) & ov7.d4));
+                    jkc.j(bArr, i3, (byte) ((i | 128) & rv7.d4));
                     i >>>= 7;
                 }
             }
@@ -149,7 +149,7 @@ public final class jn2 {
                     return;
                 } else {
                     this.d = i5 + 1;
-                    bArr[i5] = (byte) ((i | 128) & ov7.d4);
+                    bArr[i5] = (byte) ((i | 128) & rv7.d4);
                     i >>>= 7;
                 }
             }
@@ -165,11 +165,11 @@ public final class jn2 {
                 int i = this.d;
                 if (j2 == 0) {
                     this.d = i + 1;
-                    ckc.j(bArr, i, (byte) j);
+                    jkc.j(bArr, i, (byte) j);
                     return;
                 } else {
                     this.d = i + 1;
-                    ckc.j(bArr, i, (byte) ((((int) j) | 128) & ov7.d4));
+                    jkc.j(bArr, i, (byte) ((((int) j) | 128) & rv7.d4));
                     j >>>= 7;
                 }
             }
@@ -183,7 +183,7 @@ public final class jn2 {
                     return;
                 } else {
                     this.d = i2 + 1;
-                    bArr[i2] = (byte) ((((int) j) | 128) & ov7.d4);
+                    bArr[i2] = (byte) ((((int) j) | 128) & rv7.d4);
                     j >>>= 7;
                 }
             }
@@ -296,10 +296,10 @@ public final class jn2 {
         m(bArr, i, i2);
     }
 
-    public final void x(int i, p3 p3Var, z2a z2aVar) {
+    public final void x(int i, p3 p3Var, c3a c3aVar) {
         A(i, 2);
-        C(p3Var.a(z2aVar));
-        z2aVar.i(p3Var, this.a);
+        C(p3Var.a(c3aVar));
+        c3aVar.i(p3Var, this.a);
     }
 
     public final void y(int i, String str) {
@@ -315,7 +315,7 @@ public final class jn2 {
             int i2 = this.c;
             if (i > i2) {
                 byte[] bArr = new byte[length];
-                int b = fmc.a.b(str, bArr, 0, length);
+                int b = mmc.a.b(str, bArr, 0, length);
                 C(b);
                 m(bArr, 0, b);
                 return;
@@ -330,24 +330,24 @@ public final class jn2 {
                 if (h2 == h) {
                     int i4 = i3 + h2;
                     this.d = i4;
-                    int b2 = fmc.a.b(str, bArr2, i4, i2 - i4);
+                    int b2 = mmc.a.b(str, bArr2, i4, i2 - i4);
                     this.d = i3;
                     d((b2 - i3) - h2);
                     this.d = b2;
                 } else {
-                    int a = fmc.a(str);
+                    int a = mmc.a(str);
                     d(a);
-                    this.d = fmc.a.b(str, bArr2, this.d, a);
+                    this.d = mmc.a.b(str, bArr2, this.d, a);
                 }
-            } catch (emc e) {
+            } catch (ArrayIndexOutOfBoundsException e) {
+                throw new in2(e);
+            } catch (lmc e2) {
                 this.d = i3;
-                throw e;
-            } catch (ArrayIndexOutOfBoundsException e2) {
-                throw new in2(e2);
+                throw e2;
             }
-        } catch (emc e3) {
+        } catch (lmc e3) {
             f.log(Level.WARNING, "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(wx5.a);
+            byte[] bytes = str.getBytes(yx5.a);
             try {
                 C(bytes.length);
                 w(0, bytes.length, bytes);

@@ -1,26 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qpe extends c4 {
-    public static final Parcelable.Creator<qpe> CREATOR = new xde((byte) 16);
-    public final int a;
-    public final String b;
-
-    public qpe(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.l(parcel, 3, this.b);
-        c9f.s(parcel, r);
+public abstract class qpe {
+    public static final void a(d03 d03Var, Throwable th) {
+        try {
+            yk ykVar = (yk) d03Var.get(zl5.b);
+            if (ykVar != null) {
+                ykVar.c(th);
+            } else {
+                ipe.a(d03Var, th);
+            }
+        } catch (Throwable th2) {
+            if (th != th2) {
+                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
+                uve.a(runtimeException, th);
+                th = runtimeException;
+            }
+            ipe.a(d03Var, th);
+        }
     }
 }

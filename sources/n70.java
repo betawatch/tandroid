@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class n70 implements cz7 {
+public final class n70 implements fz7 {
     public static final n70 a = new n70();
-    public static final pe4 b = pe4.c("threads");
-    public static final pe4 c = pe4.c("exception");
-    public static final pe4 d = pe4.c("appExitInfo");
-    public static final pe4 e = pe4.c("profilingManagerInfo");
-    public static final pe4 f = pe4.c("signal");
-    public static final pe4 g = pe4.c("binaries");
+    public static final re4 b = re4.c("threads");
+    public static final re4 c = re4.c("exception");
+    public static final re4 d = re4.c("appExitInfo");
+    public static final re4 e = re4.c("profilingManagerInfo");
+    public static final re4 f = re4.c("signal");
+    public static final re4 g = re4.c("binaries");
 
-    @Override // j64
+    @Override // l64
     public final void a(Object obj, Object obj2) {
         g23 g23Var = (g23) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, ((fa0) g23Var).a);
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, ((fa0) g23Var).a);
         fa0 fa0Var = (fa0) g23Var;
-        dz7Var.a(c, fa0Var.b);
-        dz7Var.a(d, fa0Var.c);
-        dz7Var.a(e, fa0Var.d);
-        dz7Var.a(f, fa0Var.e);
-        dz7Var.a(g, fa0Var.f);
+        gz7Var.a(c, fa0Var.b);
+        gz7Var.a(d, fa0Var.c);
+        gz7Var.a(e, fa0Var.d);
+        gz7Var.a(f, fa0Var.e);
+        gz7Var.a(g, fa0Var.f);
     }
 }

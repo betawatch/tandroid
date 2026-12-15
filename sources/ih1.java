@@ -53,21 +53,21 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ih1 extends e implements kv7 {
+public final class ih1 extends e implements nv7 {
     public static int R0 = 10;
-    public static final int[] S0 = {ov7.V, ov7.r, ov7.s, ov7.C, ov7.I0};
+    public static final int[] S0 = {rv7.V, rv7.r, rv7.s, rv7.C, rv7.I0};
     public final HashMap A0;
     public HashMap B0;
     public boolean C0;
     public final xg1 D0;
-    public h27 E;
+    public k27 E;
     public ah1 E0;
     public fh1 F;
     public final ArrayList F0;
     public TextView G;
-    public final ro6 G0;
+    public final to6 G0;
     public nw1 H;
     public vg1 H0;
     public FrameLayout I;
@@ -96,15 +96,15 @@ public final class ih1 extends e implements kv7 {
     public boolean W;
     public q02 X;
     public gh1 Y;
-    public xa7 Z;
-    public final l55 a;
+    public ab7 Z;
+    public final n55 a;
     public TLRPC.ChannelParticipant a0;
     public final tm0 b;
     public FrameLayout b0;
     public final tm0 c;
     public ImageView c0;
-    public final qt3 d;
-    public sva d0;
+    public final st3 d;
+    public vva d0;
     public final int e;
     public kd e0;
     public final TLRPC.Chat f;
@@ -116,9 +116,9 @@ public final class ih1 extends e implements kv7 {
     public int j0;
     public boolean k0;
     public boolean l0;
-    public final ro6 m0;
+    public final to6 m0;
     public FrameLayout n;
-    public final ro6 n0;
+    public final to6 n0;
     public final HashMap o0;
     public final ArrayList p0;
     public final ArrayList q0;
@@ -134,7 +134,7 @@ public final class ih1 extends e implements kv7 {
     public UndoView x;
     public String x0;
     public ys y;
-    public ro6 y0;
+    public to6 y0;
     public final qo z0;
 
     public ih1(TLRPC.Chat chat) {
@@ -145,8 +145,8 @@ public final class ih1 extends e implements kv7 {
         this.j0 = 0;
         this.k0 = true;
         this.l0 = false;
-        this.m0 = new ro6();
-        this.n0 = new ro6();
+        this.m0 = new to6();
+        this.n0 = new to6();
         this.o0 = new HashMap();
         this.p0 = new ArrayList();
         this.q0 = new ArrayList();
@@ -157,50 +157,50 @@ public final class ih1 extends e implements kv7 {
         this.A0 = new HashMap();
         this.D0 = new xg1(this);
         this.F0 = new ArrayList();
-        this.G0 = new ro6();
+        this.G0 = new to6();
         this.I0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
         this.M0 = new hh1(this);
         this.O0 = -1;
         this.Q0 = new RectF();
-        j45 j45Var = this.glassEngine;
-        j45Var.a = new og1(this);
-        l55 l55Var = new l55();
-        this.a = l55Var;
-        tm0 tm0Var = new tm0(l55Var, l55Var, l55Var);
+        l45 l45Var = this.glassEngine;
+        l45Var.a = new og1(this);
+        n55 n55Var = new n55();
+        this.a = n55Var;
+        tm0 tm0Var = new tm0(n55Var, n55Var, n55Var);
         this.b = tm0Var;
-        tm0Var.j = j45Var;
-        if (Build.VERSION.SDK_INT < 31 || !doa.f()) {
+        tm0Var.j = l45Var;
+        if (Build.VERSION.SDK_INT < 31 || !goa.f()) {
             this.d = null;
             this.e = 0;
-            tm0 tm0Var2 = new tm0(l55Var, l55Var, l55Var);
+            tm0 tm0Var2 = new tm0(n55Var, n55Var, n55Var);
             this.c = tm0Var2;
             tm0Var2.j = this.glassEngine;
         } else {
-            qt3 qt3Var = new qt3(false);
-            this.d = qt3Var;
-            this.glassEngine.a(qt3Var);
-            k55 k55Var = new k55(l55Var);
-            k55Var.d = qt3Var;
-            k55Var.e = -3;
-            k55Var.f = l55Var;
-            if (we6.e(262144)) {
-                k55 k55Var2 = new k55(l55Var);
-                k55Var2.d = qt3Var;
-                k55Var2.e = -2;
-                k55Var2.f = l55Var;
-                tm0 tm0Var3 = new tm0(k55Var2, k55Var2, k55Var2);
+            st3 st3Var = new st3(false);
+            this.d = st3Var;
+            this.glassEngine.a(st3Var);
+            m55 m55Var = new m55(n55Var);
+            m55Var.d = st3Var;
+            m55Var.e = -3;
+            m55Var.f = n55Var;
+            if (ye6.e(262144)) {
+                m55 m55Var2 = new m55(n55Var);
+                m55Var2.d = st3Var;
+                m55Var2.e = -2;
+                m55Var2.f = n55Var;
+                tm0 tm0Var3 = new tm0(m55Var2, m55Var2, m55Var2);
                 this.c = tm0Var3;
                 tm0Var3.j = this.glassEngine;
-                int M = we6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
+                int M = ye6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
                 tm0Var3.d = M;
                 tm0Var3.e = M;
                 tm0Var3.k = true;
                 this.e = 0;
             } else {
-                tm0 tm0Var4 = new tm0(k55Var, k55Var, k55Var);
+                tm0 tm0Var4 = new tm0(m55Var, m55Var, m55Var);
                 this.c = tm0Var4;
                 tm0Var4.j = this.glassEngine;
-                int M2 = we6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
+                int M2 = ye6.e(262144) ? bm.M(8.0f) : bm.M(48.0f);
                 tm0Var4.d = M2;
                 tm0Var4.e = M2;
                 this.e = bm.M(48.0f);
@@ -209,44 +209,44 @@ public final class ih1 extends e implements kv7 {
         this.f = chat;
     }
 
-    public static h19 Q0(CharSequence charSequence) {
+    public static k19 Q0(CharSequence charSequence) {
         if (!(charSequence instanceof Spannable)) {
             return null;
         }
         for (ip2 ip2Var : (ip2[]) ((Spannable) charSequence).getSpans(0, charSequence.length(), ip2.class)) {
             if (ip2Var != null) {
                 Drawable drawable = ip2Var.c;
-                if (drawable instanceof h19) {
-                    return (h19) drawable;
+                if (drawable instanceof k19) {
+                    return (k19) drawable;
                 }
             }
         }
         return null;
     }
 
-    public static void e1(int i, xa7 xa7Var) {
-        if (xa7Var == null) {
+    public static void e1(int i, ab7 ab7Var) {
+        if (ab7Var == null) {
             return;
         }
         if (i <= 0) {
-            TLRPC.ReplyMarkup replyMarkup = xa7Var.k.reply_markup;
+            TLRPC.ReplyMarkup replyMarkup = ab7Var.k.reply_markup;
             if (replyMarkup instanceof TLRPC.TL_replyInlineMarkup) {
                 ((TLRPC.TL_replyInlineMarkup) replyMarkup).rows.clear();
             }
-            TLRPC.ReplyMarkup replyMarkup2 = xa7Var.k.reply_markup;
+            TLRPC.ReplyMarkup replyMarkup2 = ab7Var.k.reply_markup;
             if (replyMarkup2 instanceof TLRPC.TL_replyKeyboardMarkup) {
                 ((TLRPC.TL_replyKeyboardMarkup) replyMarkup2).rows.clear();
             }
         } else {
             TLRPC.TL_replyInlineMarkup tL_replyInlineMarkup = new TLRPC.TL_replyInlineMarkup();
-            xa7Var.k.reply_markup = tL_replyInlineMarkup;
+            ab7Var.k.reply_markup = tL_replyInlineMarkup;
             TL_keyboard.TL_keyboardInlineButtonRow tL_keyboardInlineButtonRow = new TL_keyboard.TL_keyboardInlineButtonRow();
             tL_replyInlineMarkup.rows.add(tL_keyboardInlineButtonRow);
             TL_keyboard.TL_keyboardInlineButton tL_keyboardInlineButton = new TL_keyboard.TL_keyboardInlineButton();
-            tL_keyboardInlineButton.text = fi6.G(i, "EventLogExpandMore", new Object[0]);
+            tL_keyboardInlineButton.text = hi6.G(i, "EventLogExpandMore", new Object[0]);
             tL_keyboardInlineButtonRow.buttons.add(tL_keyboardInlineButton);
         }
-        xa7Var.m5();
+        ab7Var.m5();
     }
 
     public static CharSequence g1(SpannableStringBuilder spannableStringBuilder) {
@@ -258,46 +258,46 @@ public final class ih1 extends e implements kv7 {
         return spannableStringBuilder;
     }
 
-    public final xa7 J0(long j, long j2, ArrayList arrayList, boolean z, boolean z2) {
-        xa7 xa7Var;
+    public final ab7 J0(long j, long j2, ArrayList arrayList, boolean z, boolean z2) {
+        ab7 ab7Var;
         byte b = 0;
         int i = 0;
         while (true) {
             ArrayList arrayList2 = this.q0;
             if (i >= arrayList2.size()) {
-                xa7Var = null;
+                ab7Var = null;
                 break;
             }
-            xa7Var = (xa7) arrayList2.get(i);
-            if (xa7Var != null && xa7Var.U == bc2.b && xa7Var.J0 == j) {
+            ab7Var = (ab7) arrayList2.get(i);
+            if (ab7Var != null && ab7Var.U == bc2.b && ab7Var.J0 == j) {
                 break;
             }
             i++;
         }
-        if (xa7Var == null) {
+        if (ab7Var == null) {
             TLRPC.TL_message tL_message = new TLRPC.TL_message();
             tL_message.dialog_id = -this.f.id;
             tL_message.id = -1;
             try {
-                tL_message.date = ((xa7) arrayList.get(0)).k.date;
+                tL_message.date = ((ab7) arrayList.get(0)).k.date;
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
-            xa7Var = new xa7(this.currentAccount, tL_message, false, false);
+            ab7Var = new ab7(this.currentAccount, tL_message, false, false);
         }
         TLRPC.User X1 = getMessagesController().X1(Long.valueOf(j2));
-        xa7Var.U = bc2.b;
+        ab7Var.U = bc2.b;
         if (!z2 || arrayList.size() <= 1) {
-            xa7Var.J0 = -1L;
+            ab7Var.J0 = -1L;
         } else {
-            xa7Var.J0 = j;
+            ab7Var.J0 = j;
         }
         byte b2 = 2;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(xa7.H5(fi6.G(arrayList.size(), z2 ? "EventLogDeletedMultipleMessagesToExpand" : "EventLogDeletedMultipleMessages", TextUtils.join(", ", Collection.-EL.stream(arrayList).map(new h10(b2)).distinct().map(new pg1(this, b)).filter(new yh(b2)).limit(4L).toArray())), "un1", X1));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ab7.H5(hi6.G(arrayList.size(), z2 ? "EventLogDeletedMultipleMessagesToExpand" : "EventLogDeletedMultipleMessages", TextUtils.join(", ", Collection.-EL.stream(arrayList).map(new h10(b2)).distinct().map(new pg1(this, b)).filter(new yh(b2)).limit(4L).toArray())), "un1", X1));
         if (z2 && arrayList.size() > 1) {
-            h19 Q0 = Q0(xa7Var.v);
+            k19 Q0 = Q0(ab7Var.v);
             if (Q0 == null) {
-                Q0 = new h19(fi6.M0(z ? 2131750995 : 2131750994, null));
+                Q0 = new k19(hi6.M0(z ? 2131750995 : 2131750994, null));
                 Typeface o = bm.o();
                 io ioVar = Q0.a;
                 ioVar.x(o);
@@ -308,26 +308,26 @@ public final class ih1 extends e implements kv7 {
                 }
                 Q0.a(503316480);
             } else {
-                Q0.a.t(fi6.M0(z ? 2131750995 : 2131750994, null), false, true);
+                Q0.a.t(hi6.M0(z ? 2131750995 : 2131750994, null), false, true);
             }
             Q0.setBounds(0, 0, Q0.getIntrinsicWidth(), bm.M(17.33f));
             spannableStringBuilder.append((CharSequence) " S");
             spannableStringBuilder.setSpan(new ip2(0, Q0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
         }
-        xa7Var.v = spannableStringBuilder;
-        xa7 xa7Var2 = arrayList.size() > 0 ? (xa7) o40.h(1, arrayList) : null;
-        if (xa7Var2 != null) {
-            long j3 = xa7Var2.T;
-            ro6 ro6Var = this.G0;
-            if (!ro6Var.d(j3)) {
-                long j4 = xa7Var2.T;
+        ab7Var.v = spannableStringBuilder;
+        ab7 ab7Var2 = arrayList.size() > 0 ? (ab7) o40.h(1, arrayList) : null;
+        if (ab7Var2 != null) {
+            long j3 = ab7Var2.T;
+            to6 to6Var = this.G0;
+            if (!to6Var.d(j3)) {
+                long j4 = ab7Var2.T;
                 int i2 = R0;
                 R0 = i2 + 1;
-                ro6Var.k(j4, Integer.valueOf(i2));
+                to6Var.k(j4, Integer.valueOf(i2));
             }
-            xa7Var.m1 = ((Integer) ro6Var.f(xa7Var2.T)).intValue();
+            ab7Var.m1 = ((Integer) to6Var.f(ab7Var2.T)).intValue();
         }
-        return xa7Var;
+        return ab7Var;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
@@ -352,7 +352,7 @@ public final class ih1 extends e implements kv7 {
                 break;
             }
             TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) this.v0.get(i);
-            if (xa7.C1(channelParticipant.peer) != j) {
+            if (ab7.C1(channelParticipant.peer) != j) {
                 i++;
             } else if (!channelParticipant.can_edit) {
                 return;
@@ -360,19 +360,19 @@ public final class ih1 extends e implements kv7 {
         }
     }
 
-    public final void L0(xa7 xa7Var) {
+    public final void L0(ab7 ab7Var) {
         if (getParentActivity() == null) {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-        String M0 = fi6.M0(R.string.AppName, null);
+        String M0 = hi6.M0(R.string.AppName, null);
         de deVar = alertDialog$Builder.a;
         deVar.S = M0;
-        alertDialog$Builder.j(fi6.M0(2131747473, null), null);
-        if (xa7Var.D == 3) {
-            deVar.U = fi6.M0(2131747824, null);
+        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+        if (ab7Var.D == 3) {
+            deVar.U = hi6.M0(2131747824, null);
         } else {
-            deVar.U = fi6.a0(null, null, 2131747851, xa7Var.F0().mime_type);
+            deVar.U = hi6.a0(null, null, 2131747851, ab7Var.F0().mime_type);
         }
         showDialog(deVar);
     }
@@ -394,7 +394,7 @@ public final class ih1 extends e implements kv7 {
 
     /* JADX WARN: Code restructure failed: missing block: B:220:0x018c, code lost:
     
-        if (my6.d0(r1.currentAccount).D0(r10.id, true) == false) goto L89;
+        if (py6.d0(r1.currentAccount).D0(r10.id, true) == false) goto L89;
      */
     /* JADX WARN: Code restructure failed: missing block: B:221:0x01a5, code lost:
     
@@ -402,7 +402,7 @@ public final class ih1 extends e implements kv7 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:225:0x01a3, code lost:
     
-        if (my6.d0(r1.currentAccount).O.containsKey(r10.short_name) == false) goto L89;
+        if (py6.d0(r1.currentAccount).O.containsKey(r10.short_name) == false) goto L89;
      */
     /* JADX WARN: Removed duplicated region for block: B:11:0x01be  */
     /* JADX WARN: Removed duplicated region for block: B:150:? A[RETURN, SYNTHETIC] */
@@ -429,7 +429,7 @@ public final class ih1 extends e implements kv7 {
         Integer valueOf3 = Integer.valueOf(R.drawable.msg_gallery);
         Integer valueOf4 = Integer.valueOf(R.drawable.msg_download);
         Integer valueOf5 = Integer.valueOf(R.drawable.msg_share);
-        xa7 messageObject = view instanceof yd2 ? ((yd2) view).getMessageObject() : view instanceof lm1 ? ((lm1) view).getMessageObject() : null;
+        ab7 messageObject = view instanceof yd2 ? ((yd2) view).getMessageObject() : view instanceof lm1 ? ((lm1) view).getMessageObject() : null;
         if (messageObject == null) {
             return false;
         }
@@ -443,11 +443,11 @@ public final class ih1 extends e implements kv7 {
                     c = 1;
                 }
             } else {
-                if (xa7.T4(messageObject.k)) {
+                if (ab7.T4(messageObject.k)) {
                     num = 5;
                 } else if (messageObject.u4() || messageObject.L2()) {
                     num = 5;
-                    TLRPC.InputStickerSet k1 = xa7.k1(messageObject.k);
+                    TLRPC.InputStickerSet k1 = ab7.k1(messageObject.k);
                     if (k1 instanceof TLRPC.TL_inputStickerSetID) {
                         num2 = 10;
                     } else {
@@ -474,19 +474,19 @@ public final class ih1 extends e implements kv7 {
                             c = 2;
                         }
                     }
-                    if ((messageObject.k.media instanceof TLRPC.TL_messageMediaPhoto) || messageObject.F0() != null || messageObject.K3() || xa7.N4(messageObject.k)) {
+                    if ((messageObject.k.media instanceof TLRPC.TL_messageMediaPhoto) || messageObject.F0() != null || messageObject.K3() || ab7.N4(messageObject.k)) {
                         String str3 = messageObject.k.attachPath;
                         boolean z3 = (str3 == null || str3.length() == 0 || !new File(messageObject.k.attachPath).exists()) ? false : true;
                         if (z3) {
                             num = 5;
                             z = z3;
                         } else {
-                            uf4 fileLoader = ih1Var.getFileLoader();
+                            wf4 fileLoader = ih1Var.getFileLoader();
                             z = z3;
                             TLRPC.Message message2 = messageObject.k;
                             fileLoader.getClass();
                             num = 5;
-                            if (uf4.O(message2, false, true).exists()) {
+                            if (wf4.O(message2, false, true).exists()) {
                                 z = true;
                             }
                         }
@@ -520,7 +520,7 @@ public final class ih1 extends e implements kv7 {
             ArrayList arrayList = new ArrayList();
             ArrayList arrayList2 = new ArrayList();
             ArrayList arrayList3 = new ArrayList();
-            xa7 xa7Var = messageObject;
+            ab7 ab7Var = messageObject;
             TLRPC.Chat chat = ih1Var.f;
             if (chat == null || tL_channelAdminLogEvent2 == null) {
                 num3 = valueOf4;
@@ -530,9 +530,9 @@ public final class ih1 extends e implements kv7 {
                 if (channelAdminLogEventAction instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoinByInvite) {
                     TLRPC.TL_channelAdminLogEventActionParticipantJoinByInvite tL_channelAdminLogEventActionParticipantJoinByInvite = (TLRPC.TL_channelAdminLogEventActionParticipantJoinByInvite) channelAdminLogEventAction;
                     if (tL_channelAdminLogEventActionParticipantJoinByInvite.invite != null) {
-                        jz5 jz5Var = new jz5(getParentActivity(), tL_channelAdminLogEventActionParticipantJoinByInvite.invite, getMessagesController().N0(chat.id), null, this, chat.id, false, bf2.V(chat));
-                        jz5Var.a2 = false;
-                        jz5Var.show();
+                        lz5 lz5Var = new lz5(getParentActivity(), tL_channelAdminLogEventActionParticipantJoinByInvite.invite, getMessagesController().N0(chat.id), null, this, chat.id, false, bf2.V(chat));
+                        lz5Var.a2 = false;
+                        lz5Var.show();
                         return true;
                     }
                 }
@@ -546,13 +546,13 @@ public final class ih1 extends e implements kv7 {
                     if (view instanceof lm1) {
                         SpannableString spannableString = new SpannableString(">");
                         Drawable mutate = ih1Var.getParentActivity().getResources().getDrawable(R.drawable.attach_arrow_right).mutate();
-                        mutate.setColorFilter(new PorterDuffColorFilter(ih1Var.getThemedColor(vxb.pj), PorterDuff.Mode.MULTIPLY));
+                        mutate.setColorFilter(new PorterDuffColorFilter(ih1Var.getThemedColor(cyb.pj), PorterDuff.Mode.MULTIPLY));
                         mutate.setBounds(0, 0, bm.M(10.0f), bm.M(10.0f));
                         spannableString.setSpan(new ImageSpan(mutate, 2), 0, spannableString.length(), 33);
                         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                        spannableStringBuilder.append((CharSequence) fi6.M0(2131750954, null)).append((CharSequence) "\u2009").append((CharSequence) spannableString).append((CharSequence) "\u2009").append((CharSequence) fi6.M0(2131752486, null));
+                        spannableStringBuilder.append((CharSequence) hi6.M0(2131750954, null)).append((CharSequence) "\u2009").append((CharSequence) spannableString).append((CharSequence) "\u2009").append((CharSequence) hi6.M0(2131752486, null));
                         spannableStringBuilder.setSpan(new j41(ih1Var, (byte) 2), 0, spannableStringBuilder.length(), 33);
-                        e41 I = m41.b0(ih1Var).I(R.raw.msg_antispam, fi6.M0(2131752429, null), bm.J2(fi6.M0(2131752430, null), spannableStringBuilder, "%s"));
+                        e41 I = m41.b0(ih1Var).I(R.raw.msg_antispam, hi6.M0(2131752429, null), bm.J2(hi6.M0(2131752430, null), spannableStringBuilder, "%s"));
                         I.j = 5000;
                         I.j();
                         return true;
@@ -568,8 +568,8 @@ public final class ih1 extends e implements kv7 {
                 tL_channelAdminLogEvent = tL_channelAdminLogEvent2;
                 num4 = 4;
             }
-            xa7 xa7Var2 = ih1Var.Z;
-            if (xa7Var2.D == 0 || xa7Var2.z != null) {
+            ab7 ab7Var2 = ih1Var.Z;
+            if (ab7Var2.D == 0 || ab7Var2.z != null) {
                 o40.u(null, 2131751726, arrayList, arrayList3, valueOf2);
                 arrayList2.add(3);
             }
@@ -585,15 +585,15 @@ public final class ih1 extends e implements kv7 {
                         }
                         TLRPC.InputStickerSet inputStickerSet2 = inputStickerSet;
                         if (inputStickerSet2 != null) {
-                            showDialog(new meb(getParentActivity(), this, inputStickerSet2, null, null, null));
+                            showDialog(new peb(getParentActivity(), this, inputStickerSet2, null, null, null));
                             return true;
                         }
                     } else if (channelAdminLogEventAction2 instanceof TLRPC.TL_channelAdminLogEventActionChangeEmojiStickerSet) {
-                        uj5 uj5Var = new uj5(chat.id, 0);
+                        wj5 wj5Var = new wj5(chat.id, 0);
                         TLRPC.ChatFull N0 = ih1Var.getMessagesController().N0(chat.id);
                         if (N0 != null) {
-                            uj5Var.k0(N0);
-                            ih1Var.presentFragment(uj5Var);
+                            wj5Var.k0(N0);
+                            ih1Var.presentFragment(wj5Var);
                         }
                     } else if ((channelAdminLogEventAction2 instanceof TLRPC.TL_channelAdminLogEventActionChangeHistoryTTL) && bf2.y(13, chat)) {
                         jl2 jl2Var = new jl2(ih1Var.getParentActivity(), chat);
@@ -603,7 +603,7 @@ public final class ih1 extends e implements kv7 {
                 }
             } else if (c == 3) {
                 TLRPC.MessageMedia messageMedia = ih1Var.Z.k.media;
-                if ((messageMedia instanceof TLRPC.TL_messageMediaWebPage) && xa7.O3(messageMedia.webpage.document)) {
+                if ((messageMedia instanceof TLRPC.TL_messageMediaWebPage) && ab7.O3(messageMedia.webpage.document)) {
                     o40.u(null, 2131745570, arrayList, arrayList3, valueOf);
                     arrayList2.add(11);
                 }
@@ -613,10 +613,10 @@ public final class ih1 extends e implements kv7 {
                 if (c == 5) {
                     o40.t(null, 2131754202, arrayList, R.drawable.msg_language, arrayList3);
                     arrayList2.add(num);
-                    arrayList.add(fi6.M0(2131745571, null));
+                    arrayList.add(hi6.M0(2131745571, null));
                     arrayList3.add(num6);
                     arrayList2.add(num5);
-                    arrayList.add(fi6.M0(2131745093, null));
+                    arrayList.add(hi6.M0(2131745093, null));
                     arrayList3.add(valueOf5);
                     arrayList2.add(6);
                 } else {
@@ -624,50 +624,50 @@ public final class ih1 extends e implements kv7 {
                     if (c == '\n') {
                         o40.t(null, 2131754200, arrayList, R.drawable.msg_theme, arrayList3);
                         arrayList2.add(num7);
-                        arrayList.add(fi6.M0(2131745571, null));
+                        arrayList.add(hi6.M0(2131745571, null));
                         arrayList3.add(num6);
                         arrayList2.add(num5);
-                        arrayList.add(fi6.M0(2131745093, null));
+                        arrayList.add(hi6.M0(2131745093, null));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else if (c == 6) {
                         o40.u(null, 2131745569, arrayList, arrayList3, valueOf3);
                         arrayList2.add(7);
-                        arrayList.add(fi6.M0(2131745571, null));
+                        arrayList.add(hi6.M0(2131745571, null));
                         arrayList3.add(num6);
                         arrayList2.add(num5);
-                        arrayList.add(fi6.M0(2131745093, null));
+                        arrayList.add(hi6.M0(2131745093, null));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else if (c == 7) {
                         TLRPC.Message message3 = ih1Var.Z.k;
-                        if (xa7.o1(message3) == null || !xa7.G3(xa7.o1(message3).document)) {
-                            arrayList.add(fi6.M0(2131754362, null));
+                        if (ab7.o1(message3) == null || !ab7.G3(ab7.o1(message3).document)) {
+                            arrayList.add(hi6.M0(2131754362, null));
                         } else {
-                            arrayList.add(fi6.M0(2131754364, null));
+                            arrayList.add(hi6.M0(2131754364, null));
                         }
                         arrayList3.add(Integer.valueOf(R.drawable.msg_sticker));
                         arrayList2.add(9);
                     } else if (c == '\b') {
                         long j = ih1Var.Z.k.media.user_id;
-                        TLRPC.User X12 = j != 0 ? ij7.s1(ih1Var.currentAccount).X1(Long.valueOf(j)) : null;
-                        if (X12 != null && X12.id != wkc.h(ih1Var.currentAccount).e() && by2.r(ih1Var.currentAccount).g0.get(Long.valueOf(X12.id)) == null) {
+                        TLRPC.User X12 = j != 0 ? lj7.s1(ih1Var.currentAccount).X1(Long.valueOf(j)) : null;
+                        if (X12 != null && X12.id != dlc.h(ih1Var.currentAccount).e() && by2.r(ih1Var.currentAccount).g0.get(Long.valueOf(X12.id)) == null) {
                             o40.t(null, 2131754437, arrayList, R.drawable.msg_addcontact, arrayList3);
                             arrayList2.add(15);
                         }
                         if (!TextUtils.isEmpty(ih1Var.Z.k.media.phone_number)) {
                             o40.u(null, 2131751726, arrayList, arrayList3, valueOf2);
                             arrayList2.add(16);
-                            arrayList.add(fi6.M0(2131752609, null));
+                            arrayList.add(hi6.M0(2131752609, null));
                             arrayList3.add(Integer.valueOf(R.drawable.msg_calls));
                             arrayList2.add(17);
                         }
                     }
                 }
-            } else if (xa7.N4(ih1Var.Z.k)) {
+            } else if (ab7.N4(ih1Var.Z.k)) {
                 o40.u(null, 2131745569, arrayList, arrayList3, valueOf3);
                 arrayList2.add(num4);
-                arrayList.add(fi6.M0(2131745093, null));
+                arrayList.add(hi6.M0(2131745093, null));
                 arrayList3.add(valueOf5);
                 arrayList2.add(6);
             } else {
@@ -675,14 +675,14 @@ public final class ih1 extends e implements kv7 {
                 if (ih1Var.Z.K3()) {
                     o40.u(null, 2131745551, arrayList, arrayList3, num3);
                     arrayList2.add(num2);
-                    arrayList.add(fi6.M0(2131745093, null));
+                    arrayList.add(hi6.M0(2131745093, null));
                     arrayList3.add(valueOf5);
                     arrayList2.add(6);
                 } else {
                     Integer num9 = num2;
                     Integer num10 = num3;
                     if (ih1Var.Z.F0() != null) {
-                        if (xa7.O3(ih1Var.Z.F0())) {
+                        if (ab7.O3(ih1Var.Z.F0())) {
                             str2 = null;
                             o40.u(null, 2131745570, arrayList, arrayList3, valueOf);
                             arrayList2.add(11);
@@ -691,7 +691,7 @@ public final class ih1 extends e implements kv7 {
                         }
                         o40.u(str2, 2131745571, arrayList, arrayList3, num10);
                         arrayList2.add(num9);
-                        arrayList.add(fi6.M0(2131745093, str2));
+                        arrayList.add(hi6.M0(2131745093, str2));
                         arrayList3.add(valueOf5);
                         arrayList2.add(6);
                     } else {
@@ -704,7 +704,7 @@ public final class ih1 extends e implements kv7 {
             qg1 qg1Var = new qg1(ih1Var, arrayList2, arrayList, arrayList3, view, f, f2);
             if (bf2.w(2, chat) && tL_channelAdminLogEvent4 != null) {
                 TLRPC.ChannelAdminLogEventAction channelAdminLogEventAction3 = tL_channelAdminLogEvent4.action;
-                if (((channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionEditMessage) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoin) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoinByInvite) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoinByRequest)) && (message = xa7Var.k) != null && message.from_id != null && (X1 = ih1Var.getMessagesController().X1(Long.valueOf(ih1Var.Z.k.from_id.user_id))) != null && !klc.D(X1)) {
+                if (((channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionEditMessage) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoin) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoinByInvite) || (channelAdminLogEventAction3 instanceof TLRPC.TL_channelAdminLogEventActionParticipantJoinByRequest)) && (message = ab7Var.k) != null && message.from_id != null && (X1 = ih1Var.getMessagesController().X1(Long.valueOf(ih1Var.Z.k.from_id.user_id))) != null && !rlc.D(X1)) {
                     ih1Var.getMessagesController().K0(chat, X1, new qv0(ih1Var, arrayList, arrayList3, arrayList2, qg1Var, (byte) 2));
                     return true;
                 }
@@ -735,12 +735,12 @@ public final class ih1 extends e implements kv7 {
             this.f0 = gyVar;
             gyVar.setBackgroundColor(0);
             if (z) {
-                this.e0.addView(this.f0, x2f.c(-1.0f, -1));
+                this.e0.addView(this.f0, h3f.c(-1.0f, -1));
             }
             TextureView textureView = new TextureView(getParentActivity());
             this.g0 = textureView;
             textureView.setOpaque(false);
-            this.f0.addView(this.g0, x2f.c(-1.0f, -1));
+            this.f0.addView(this.g0, h3f.c(-1.0f, -1));
         }
         if (this.e0.getParent() == null) {
             gh1 gh1Var = this.Y;
@@ -769,62 +769,62 @@ public final class ih1 extends e implements kv7 {
                 arrayList5.addAll(arrayList2);
                 return;
             }
-            xa7 xa7Var = (xa7) arrayList4.get(i);
-            long j = (xa7Var == null || (tL_channelAdminLogEvent2 = xa7Var.L1) == null || !(tL_channelAdminLogEvent2.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) ? 0L : tL_channelAdminLogEvent2.user_id;
-            if (xa7Var.m1 <= 0) {
+            ab7 ab7Var = (ab7) arrayList4.get(i);
+            long j = (ab7Var == null || (tL_channelAdminLogEvent2 = ab7Var.L1) == null || !(tL_channelAdminLogEvent2.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) ? 0L : tL_channelAdminLogEvent2.user_id;
+            if (ab7Var.m1 <= 0) {
                 int i2 = R0;
                 R0 = i2 + 1;
-                xa7Var.m1 = i2;
+                ab7Var.m1 = i2;
             }
             int i3 = i + 1;
-            xa7 xa7Var2 = i3 < arrayList4.size() ? (xa7) arrayList4.get(i3) : null;
-            long j2 = (xa7Var2 == null || (tL_channelAdminLogEvent = xa7Var2.L1) == null || !(tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) ? 0L : tL_channelAdminLogEvent.user_id;
+            ab7 ab7Var2 = i3 < arrayList4.size() ? (ab7) arrayList4.get(i3) : null;
+            long j2 = (ab7Var2 == null || (tL_channelAdminLogEvent = ab7Var2.L1) == null || !(tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) ? 0L : tL_channelAdminLogEvent.user_id;
             if (j != 0) {
-                arrayList3.add(xa7Var);
+                arrayList3.add(ab7Var);
             } else {
-                arrayList2.add(xa7Var);
+                arrayList2.add(ab7Var);
             }
             if (j == j2 || arrayList3.isEmpty()) {
                 arrayList = arrayList3;
             } else {
-                TLRPC.ReplyMarkup replyMarkup = xa7Var.k.reply_markup;
+                TLRPC.ReplyMarkup replyMarkup = ab7Var.k.reply_markup;
                 boolean z = (replyMarkup instanceof TLRPC.TL_replyInlineMarkup) && !((TLRPC.TL_replyInlineMarkup) replyMarkup).rows.isEmpty();
                 int size = arrayList2.size();
                 ArrayList arrayList6 = new ArrayList();
-                for (int size2 = arrayList3.size() - 1; size2 >= 0 && ((xa7) arrayList3.get(size2)).U == bc2.b; size2--) {
-                    arrayList6.add((xa7) arrayList3.remove(size2));
+                for (int size2 = arrayList3.size() - 1; size2 >= 0 && ((ab7) arrayList3.get(size2)).U == bc2.b; size2--) {
+                    arrayList6.add((ab7) arrayList3.remove(size2));
                 }
                 if (arrayList3.isEmpty()) {
                     arrayList = arrayList3;
                 } else {
-                    xa7 xa7Var3 = (xa7) o40.h(1, arrayList3);
+                    ab7 ab7Var3 = (ab7) o40.h(1, arrayList3);
                     boolean z2 = TextUtils.isEmpty(this.x0) && arrayList3.size() > 3;
-                    Long valueOf = Long.valueOf(xa7Var3.T);
+                    Long valueOf = Long.valueOf(ab7Var3.T);
                     HashSet hashSet = this.r0;
                     if (hashSet.contains(valueOf) || !z2) {
                         for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                            e1(0, (xa7) arrayList3.get(i4));
+                            e1(0, (ab7) arrayList3.get(i4));
                         }
                         arrayList2.addAll(arrayList3);
                     } else {
-                        e1(arrayList3.size() - 1, xa7Var3);
-                        arrayList2.add(xa7Var3);
+                        e1(arrayList3.size() - 1, ab7Var3);
+                        arrayList2.add(ab7Var3);
                     }
-                    TLRPC.ReplyMarkup replyMarkup2 = xa7Var3.k.reply_markup;
+                    TLRPC.ReplyMarkup replyMarkup2 = ab7Var3.k.reply_markup;
                     if (z != ((replyMarkup2 instanceof TLRPC.TL_replyInlineMarkup) && !((TLRPC.TL_replyInlineMarkup) replyMarkup2).rows.isEmpty())) {
-                        xa7Var3.M1 = true;
+                        ab7Var3.M1 = true;
                         this.F.g((z ? arrayList3.size() - 1 : 0) + size);
                         this.F.g(size + (z ? arrayList3.size() - 1 : 0) + 1);
                     }
-                    long j3 = xa7Var.T;
-                    xa7 J0 = J0(j3, xa7Var.L1.user_id, arrayList3, hashSet.contains(Long.valueOf(j3)), z2);
+                    long j3 = ab7Var.T;
+                    ab7 J0 = J0(j3, ab7Var.L1.user_id, arrayList3, hashSet.contains(Long.valueOf(j3)), z2);
                     arrayList = arrayList3;
                     arrayList2.add(J0);
                 }
                 if (!arrayList6.isEmpty()) {
-                    xa7 xa7Var4 = (xa7) o40.h(1, arrayList6);
+                    ab7 ab7Var4 = (ab7) o40.h(1, arrayList6);
                     arrayList2.addAll(arrayList6);
-                    arrayList2.add(J0(xa7Var4.T, xa7Var4.L1.user_id, arrayList6, true, false));
+                    arrayList2.add(J0(ab7Var4.T, ab7Var4.L1.user_id, arrayList6, true, false));
                 }
                 arrayList.clear();
             }
@@ -859,18 +859,18 @@ public final class ih1 extends e implements kv7 {
     }
 
     public final void S0(int i) {
-        qt3 qt3Var;
-        if (Build.VERSION.SDK_INT < 31 || (qt3Var = this.d) == null) {
+        st3 st3Var;
+        if (Build.VERSION.SDK_INT < 31 || (st3Var = this.d) == null) {
             return;
         }
-        if (z3e.a(i, 4)) {
-            t45 e = this.glassEngine.e();
+        if (j4e.a(i, 4)) {
+            v45 e = this.glassEngine.e();
             e.b(this.w.getY(), this.Y.getWidth(), this.w.getY() + this.w.getHeight());
-            qt3Var.h(e);
+            st3Var.h(e);
         }
         gh1 gh1Var = this.Y;
         Objects.requireNonNull(gh1Var);
-        qt3Var.e(new jc0(gh1Var, (byte) 3), this.Y.getWidth(), this.Y.getHeight());
+        st3Var.e(new jc0(gh1Var, (byte) 3), this.Y.getWidth(), this.Y.getHeight());
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:131:0x036a, code lost:
@@ -878,7 +878,7 @@ public final class ih1 extends e implements kv7 {
         if (r0.exists() == false) goto L127;
      */
     /* JADX WARN: Type inference failed for: r8v0 */
-    /* JADX WARN: Type inference failed for: r8v1, types: [org.telegram.tgnet.TLRPC$ChannelParticipant, xa7] */
+    /* JADX WARN: Type inference failed for: r8v1, types: [ab7, org.telegram.tgnet.TLRPC$ChannelParticipant] */
     /* JADX WARN: Type inference failed for: r8v10 */
     /* JADX WARN: Type inference failed for: r8v11 */
     /* JADX WARN: Type inference failed for: r8v12 */
@@ -919,8 +919,8 @@ public final class ih1 extends e implements kv7 {
         if (vg1Var != null) {
             vg1Var.dismiss();
         }
-        xa7 xa7Var = this.Z;
-        if (xa7Var != null) {
+        ab7 ab7Var = this.Z;
+        if (ab7Var != null) {
             ?? r8 = 0;
             r8 = 0;
             r8 = 0;
@@ -948,15 +948,15 @@ public final class ih1 extends e implements kv7 {
             r8 = 0;
             if (intValue != 3) {
                 if (intValue == 4) {
-                    String str = xa7Var.k.attachPath;
+                    String str = ab7Var.k.attachPath;
                     if (str != null && str.length() > 0 && !ds1.u(str)) {
                         str = null;
                     }
                     if (str == null || str.length() == 0) {
-                        uf4 fileLoader = getFileLoader();
+                        wf4 fileLoader = getFileLoader();
                         TLRPC.Message message = this.Z.k;
                         fileLoader.getClass();
-                        str = uf4.O(message, false, true).toString();
+                        str = wf4.O(message, false, true).toString();
                     }
                     int i2 = this.Z.D;
                     if (i2 == 3 || i2 == 1) {
@@ -970,16 +970,16 @@ public final class ih1 extends e implements kv7 {
                         r8 = 0;
                     }
                 } else if (intValue == 5) {
-                    String str2 = xa7Var.k.attachPath;
+                    String str2 = ab7Var.k.attachPath;
                     if (str2 != null && str2.length() != 0) {
                         file = new File(this.Z.k.attachPath);
                     }
                     file = null;
                     if (file == null) {
-                        uf4 fileLoader2 = getFileLoader();
+                        wf4 fileLoader2 = getFileLoader();
                         TLRPC.Message message2 = this.Z.k;
                         fileLoader2.getClass();
-                        File O = uf4.O(message2, false, true);
+                        File O = wf4.O(message2, false, true);
                         if (O.exists()) {
                             file = O;
                         }
@@ -991,9 +991,9 @@ public final class ih1 extends e implements kv7 {
                                 if (ysVar.M0() < this.y.A() - 1) {
                                     int K0 = this.y.K0();
                                     this.i0 = K0;
-                                    kf9 kf9Var = (kf9) this.w.M(K0);
-                                    if (kf9Var != null) {
-                                        this.j0 = kf9Var.a.getTop();
+                                    nf9 nf9Var = (nf9) this.w.M(K0);
+                                    if (nf9Var != null) {
+                                        this.j0 = nf9Var.a.getTop();
                                     } else {
                                         this.i0 = -1;
                                     }
@@ -1001,9 +1001,9 @@ public final class ih1 extends e implements kv7 {
                                     this.i0 = -1;
                                 }
                             }
-                            uxb r = vxb.r(file, this.Z.J0(), null, true);
+                            byb r = cyb.r(file, this.Z.J0(), null, true);
                             if (r != null) {
-                                presentFragment(new p0c(r));
+                                presentFragment(new w0c(r));
                             } else {
                                 this.i0 = -1;
                                 if (getParentActivity() == null) {
@@ -1012,14 +1012,14 @@ public final class ih1 extends e implements kv7 {
                                     return;
                                 }
                                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                                String M02 = fi6.M0(R.string.AppName, null);
+                                String M02 = hi6.M0(R.string.AppName, null);
                                 de deVar = alertDialog$Builder.a;
                                 deVar.S = M02;
-                                deVar.U = fi6.M0(2131748921, null);
-                                alertDialog$Builder.j(fi6.M0(2131747473, null), null);
+                                deVar.U = hi6.M0(2131748921, null);
+                                alertDialog$Builder.j(hi6.M0(2131747473, null), null);
                                 showDialog(deVar);
                             }
-                        } else if (fi6.D0().e(file, this.currentAccount)) {
+                        } else if (hi6.D0().e(file, this.currentAccount)) {
                             presentFragment(new LanguageSelectActivity());
                         } else {
                             if (getParentActivity() == null) {
@@ -1028,24 +1028,24 @@ public final class ih1 extends e implements kv7 {
                                 return;
                             }
                             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                            String M03 = fi6.M0(R.string.AppName, null);
+                            String M03 = hi6.M0(R.string.AppName, null);
                             de deVar2 = alertDialog$Builder2.a;
                             deVar2.S = M03;
-                            deVar2.U = fi6.M0(2131748922, null);
-                            alertDialog$Builder2.j(fi6.M0(2131747473, null), null);
+                            deVar2.U = hi6.M0(2131748922, null);
+                            alertDialog$Builder2.j(hi6.M0(2131747473, null), null);
                             showDialog(deVar2);
                         }
                     }
                 } else if (intValue == 6) {
-                    String str3 = xa7Var.k.attachPath;
+                    String str3 = ab7Var.k.attachPath;
                     if (str3 != null && str3.length() > 0 && !ds1.u(str3)) {
                         str3 = null;
                     }
                     if (str3 == null || str3.length() == 0) {
-                        uf4 fileLoader3 = getFileLoader();
+                        wf4 fileLoader3 = getFileLoader();
                         TLRPC.Message message3 = this.Z.k;
                         fileLoader3.getClass();
-                        str3 = uf4.O(message3, false, true).toString();
+                        str3 = wf4.O(message3, false, true).toString();
                     }
                     Intent intent = new Intent("android.intent.action.SEND");
                     intent.setType(this.Z.F0().mime_type);
@@ -1062,18 +1062,18 @@ public final class ih1 extends e implements kv7 {
                         intent.putExtra("android.intent.extra.STREAM", Uri.fromFile(new File(str3)));
                     }
                     try {
-                        getParentActivity().startActivityForResult(Intent.createChooser(intent, fi6.M0(2131745093, null)), 500);
+                        getParentActivity().startActivityForResult(Intent.createChooser(intent, hi6.M0(2131745093, null)), 500);
                     } catch (Exception unused2) {
                     }
                 } else if (intValue != 7) {
                     byte b = 2;
                     switch (intValue) {
                         case 9:
-                            showDialog(new meb(getParentActivity(), this, xa7.k1(this.Z.k), null, null, null));
+                            showDialog(new peb(getParentActivity(), this, ab7.k1(this.Z.k), null, null, null));
                             break;
                         case 10:
                             if ((Build.VERSION.SDK_INT > 28 && !o21.b) || getParentActivity().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0) {
-                                String C = uf4.C(this.Z.F0());
+                                String C = wf4.C(this.Z.F0());
                                 if (TextUtils.isEmpty(C)) {
                                     C = this.Z.T0();
                                 }
@@ -1083,10 +1083,10 @@ public final class ih1 extends e implements kv7 {
                                     str5 = null;
                                 }
                                 if (str5 == null || str5.length() == 0) {
-                                    uf4 fileLoader4 = getFileLoader();
+                                    wf4 fileLoader4 = getFileLoader();
                                     TLRPC.Message message4 = this.Z.k;
                                     fileLoader4.getClass();
-                                    str5 = uf4.O(message4, false, true).toString();
+                                    str5 = wf4.O(message4, false, true).toString();
                                 }
                                 MediaController.b0(str5, getParentActivity(), this.Z.K3() ? 3 : 2, str4, this.Z.F0() != null ? this.Z.F0().mime_type : "", null);
                                 break;
@@ -1098,7 +1098,7 @@ public final class ih1 extends e implements kv7 {
                             }
                             break;
                         case 11:
-                            ij7.s1(this.currentAccount).F4(this.Z, xa7Var.F0());
+                            lj7.s1(this.currentAccount).F4(this.Z, ab7Var.F0());
                             break;
                         default:
                             switch (intValue) {
@@ -1110,8 +1110,8 @@ public final class ih1 extends e implements kv7 {
                                     presentFragment(new tw2(bundle));
                                     break;
                                 case 16:
-                                    bm.g(xa7Var.k.media.phone_number);
-                                    m41.b0(this).i(fi6.M0(2131746937, null)).j();
+                                    bm.g(ab7Var.k.media.phone_number);
+                                    m41.b0(this).i(hi6.M0(2131746937, null)).j();
                                     break;
                                 case 17:
                                     try {
@@ -1120,7 +1120,7 @@ public final class ih1 extends e implements kv7 {
                                         getParentActivity().startActivityForResult(intent2, 500);
                                         break;
                                     } catch (Exception e) {
-                                        zf4.g(e, true);
+                                        bg4.g(e, true);
                                         break;
                                     }
                                 default:
@@ -1128,7 +1128,7 @@ public final class ih1 extends e implements kv7 {
                                     switch (intValue) {
                                         case 33:
                                             if (this.a0 != null) {
-                                                TLRPC.User X12 = getMessagesController().X1(Long.valueOf(ri3.n(this.a0.peer)));
+                                                TLRPC.User X12 = getMessagesController().X1(Long.valueOf(si3.n(this.a0.peer)));
                                                 TLRPC.ChannelParticipant channelParticipant = this.a0;
                                                 if (channelParticipant.banned_rights == null) {
                                                     channelParticipant.banned_rights = new TLRPC.TL_chatBannedRights();
@@ -1170,15 +1170,15 @@ public final class ih1 extends e implements kv7 {
                             }
                     }
                 } else {
-                    String str6 = xa7Var.k.attachPath;
+                    String str6 = ab7Var.k.attachPath;
                     if (str6 != null && str6.length() > 0 && !ds1.u(str6)) {
                         str6 = null;
                     }
                     if (str6 == null || str6.length() == 0) {
-                        uf4 fileLoader5 = getFileLoader();
+                        wf4 fileLoader5 = getFileLoader();
                         TLRPC.Message message5 = this.Z.k;
                         fileLoader5.getClass();
-                        str6 = uf4.O(message5, false, true).toString();
+                        str6 = wf4.O(message5, false, true).toString();
                     }
                     if ((Build.VERSION.SDK_INT <= 28 || o21.b) && getParentActivity().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
                         getParentActivity().requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 4);
@@ -1190,24 +1190,24 @@ public final class ih1 extends e implements kv7 {
                 }
             } else {
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                long a1 = xa7Var.a1();
+                long a1 = ab7Var.a1();
                 if (0 != a1) {
                     if (a1 > 0) {
-                        TLRPC.User X13 = ij7.s1(this.currentAccount).X1(Long.valueOf(a1));
+                        TLRPC.User X13 = lj7.s1(this.currentAccount).X1(Long.valueOf(a1));
                         if (X13 != null) {
                             spannableStringBuilder.append((CharSequence) by2.m(0, X13.first_name, X13.last_name)).append((CharSequence) ":\n");
                         }
-                    } else if (a1 < 0 && (M0 = ij7.s1(this.currentAccount).M0(Long.valueOf(-a1))) != null) {
+                    } else if (a1 < 0 && (M0 = lj7.s1(this.currentAccount).M0(Long.valueOf(-a1))) != null) {
                         spannableStringBuilder.append((CharSequence) M0.title).append((CharSequence) ":\n");
                     }
                 }
-                if (TextUtils.isEmpty(xa7Var.v)) {
-                    spannableStringBuilder.append((CharSequence) xa7Var.k.message);
+                if (TextUtils.isEmpty(ab7Var.v)) {
+                    spannableStringBuilder.append((CharSequence) ab7Var.k.message);
                 } else {
-                    spannableStringBuilder.append(xa7Var.v);
+                    spannableStringBuilder.append(ab7Var.v);
                 }
                 bm.g(spannableStringBuilder);
-                m41.b0(this).i(fi6.M0(2131748307, null)).j();
+                m41.b0(this).i(hi6.M0(2131748307, null)).j();
             }
             this.Z = r8;
             this.a0 = r8;
@@ -1224,18 +1224,18 @@ public final class ih1 extends e implements kv7 {
         actionBarPopupWindow$ActionBarPopupWindowLayout.setMinimumWidth(bm.M(200.0f));
         Rect rect = new Rect();
         getParentActivity().getResources().getDrawable(R.drawable.popup_fixed_alert).mutate().getPadding(rect);
-        xyb.h(vxb.A8, getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
+        ezb.h(cyb.A8, getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
         int size = arrayList2.size();
         int i2 = 0;
         while (i2 < size) {
             if (arrayList4.get(i2) == null) {
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(new l8(getParentActivity(), getResourceProvider()), x2f.o(-1, 8));
+                actionBarPopupWindow$ActionBarPopupWindowLayout.a(new l8(getParentActivity(), getResourceProvider()), h3f.o(-1, 8));
             } else {
                 c8 c8Var = new c8(0, getResourceProvider(), getParentActivity(), i2 == 0, i2 == size + (-1));
                 c8Var.setMinimumWidth(bm.M(200.0f));
                 c8Var.k((CharSequence) arrayList2.get(i2), ((Integer) arrayList3.get(i2)).intValue(), null);
                 if (((Integer) arrayList4.get(i2)).intValue() == 35) {
-                    c8Var.d(getThemedColor(vxb.k7), getThemedColor(vxb.j7));
+                    c8Var.d(getThemedColor(cyb.k7), getThemedColor(cyb.j7));
                 }
                 Integer num = (Integer) arrayList4.get(i2);
                 actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
@@ -1245,7 +1245,7 @@ public final class ih1 extends e implements kv7 {
             arrayList4 = arrayList;
         }
         ug1 ug1Var = new ug1(this, this.Y.getContext(), (byte) 0);
-        ug1Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, x2f.u(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        ug1Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout, h3f.u(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
         ug1Var.setPopupWindowLayout(actionBarPopupWindow$ActionBarPopupWindowLayout);
         vg1 vg1Var = new vg1(this, ug1Var);
         this.H0 = vg1Var;
@@ -1331,12 +1331,12 @@ public final class ih1 extends e implements kv7 {
         byte b;
         TLRPC.Message message;
         TLRPC.MessageReplyHeader messageReplyHeader;
-        xa7 xa7Var;
+        ab7 ab7Var;
         int i = 0;
         this.E0.N = false;
         b1(false);
-        ij7.s1(this.currentAccount).k4(tL_channels_adminLogResults.users, false);
-        ij7.s1(this.currentAccount).d4(tL_channels_adminLogResults.chats, false);
+        lj7.s1(this.currentAccount).k4(tL_channels_adminLogResults.users, false);
+        lj7.s1(this.currentAccount).d4(tL_channels_adminLogResults.chats, false);
         ArrayList arrayList = this.p0;
         int i2 = 0;
         boolean z = false;
@@ -1347,8 +1347,8 @@ public final class ih1 extends e implements kv7 {
             }
             TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = tL_channels_adminLogResults.events.get(i2);
             long j = tL_channelAdminLogEvent.id;
-            ro6 ro6Var = this.m0;
-            if (ro6Var.h(j) < 0) {
+            to6 to6Var = this.m0;
+            if (to6Var.h(j) < 0) {
                 TLRPC.ChannelAdminLogEventAction channelAdminLogEventAction = tL_channelAdminLogEvent.action;
                 if (channelAdminLogEventAction instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
                     TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin tL_channelAdminLogEventActionParticipantToggleAdmin = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) channelAdminLogEventAction;
@@ -1356,9 +1356,9 @@ public final class ih1 extends e implements kv7 {
                     }
                 }
                 this.P = Math.min(this.P, tL_channelAdminLogEvent.id);
-                xa7 xa7Var2 = new xa7(this.currentAccount, tL_channelAdminLogEvent, arrayList, this.o0, this.f, this.U, false);
-                if (xa7Var2.U != bc2.y) {
-                    ro6Var.k(tL_channelAdminLogEvent.id, xa7Var2);
+                ab7 ab7Var2 = new ab7(this.currentAccount, tL_channelAdminLogEvent, arrayList, this.o0, this.f, this.U, false);
+                if (ab7Var2.U != bc2.y) {
+                    to6Var.k(tL_channelAdminLogEvent.id, ab7Var2);
                 }
                 z = true;
             }
@@ -1367,35 +1367,35 @@ public final class ih1 extends e implements kv7 {
         arrayList.size();
         ArrayList arrayList2 = new ArrayList();
         for (int size = arrayList.size(); size < arrayList.size(); size++) {
-            xa7 xa7Var3 = (xa7) arrayList.get(size);
-            if (xa7Var3 != null && xa7Var3.U != bc2.a && xa7Var3.M1() >= 0) {
-                this.n0.k(xa7Var3.M1(), xa7Var3);
+            ab7 ab7Var3 = (ab7) arrayList.get(size);
+            if (ab7Var3 != null && ab7Var3.U != bc2.a && ab7Var3.M1() >= 0) {
+                this.n0.k(ab7Var3.M1(), ab7Var3);
             }
-            if (xa7Var3 != null && (message = xa7Var3.k) != null && (messageReplyHeader = message.reply_to) != null) {
+            if (ab7Var3 != null && (message = ab7Var3.k) != null && (messageReplyHeader = message.reply_to) != null) {
                 if (messageReplyHeader.reply_to_peer_id == null) {
                     int i3 = 0;
                     while (true) {
                         if (i3 >= arrayList.size()) {
-                            xa7Var = null;
+                            ab7Var = null;
                             break;
                         }
                         if (size != i3) {
-                            xa7Var = (xa7) arrayList.get(i3);
-                            if (xa7Var.U != bc2.b && xa7Var.M1() == messageReplyHeader.reply_to_msg_id) {
+                            ab7Var = (ab7) arrayList.get(i3);
+                            if (ab7Var.U != bc2.b && ab7Var.M1() == messageReplyHeader.reply_to_msg_id) {
                                 break;
                             }
                         }
                         i3++;
                     }
-                    if (xa7Var != null) {
-                        xa7Var3.C = xa7Var;
+                    if (ab7Var != null) {
+                        ab7Var3.C = ab7Var;
                     }
                 }
-                arrayList2.add(xa7Var3);
+                arrayList2.add(ab7Var3);
             }
         }
         if (!arrayList2.isEmpty()) {
-            my6.d0(this.currentAccount).Z0(arrayList2, -this.f.id, 0, 0L, new rg1(this, b), getClassGuid(), null);
+            py6.d0(this.currentAccount).Z0(arrayList2, -this.f.id, 0, 0L, new rg1(this, b), getClassGuid(), null);
         }
         P0();
         this.t0 = false;
@@ -1422,16 +1422,16 @@ public final class ih1 extends e implements kv7 {
         this.u0 = false;
         this.E0.N = false;
         b1(false);
-        ij7.s1(this.currentAccount).k4(tL_channels_adminLogResults.users, false);
-        ij7.s1(this.currentAccount).d4(tL_channels_adminLogResults.chats, false);
+        lj7.s1(this.currentAccount).k4(tL_channels_adminLogResults.users, false);
+        lj7.s1(this.currentAccount).d4(tL_channels_adminLogResults.chats, false);
         ArrayList arrayList = new ArrayList();
         HashMap hashMap = new HashMap();
         boolean z = false;
         for (int i = 0; i < tL_channels_adminLogResults.events.size(); i++) {
             TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent2 = tL_channels_adminLogResults.events.get(i);
             long j = tL_channelAdminLogEvent2.id;
-            ro6 ro6Var = this.m0;
-            if (ro6Var.h(j) < 0) {
+            to6 to6Var = this.m0;
+            if (to6Var.h(j) < 0) {
                 TLRPC.ChannelAdminLogEventAction channelAdminLogEventAction = tL_channelAdminLogEvent2.action;
                 if (channelAdminLogEventAction instanceof TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) {
                     TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin tL_channelAdminLogEventActionParticipantToggleAdmin = (TLRPC.TL_channelAdminLogEventActionParticipantToggleAdmin) channelAdminLogEventAction;
@@ -1439,10 +1439,10 @@ public final class ih1 extends e implements kv7 {
                     }
                 }
                 this.P = Math.min(this.P, tL_channelAdminLogEvent2.id);
-                xa7 xa7Var = new xa7(this.currentAccount, tL_channelAdminLogEvent2, arrayList, hashMap, this.f, this.U, false);
-                if (xa7Var.U != bc2.y && (((tL_channelAdminLogEvent = xa7Var.L1) == null || !(tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) && !ro6Var.d(tL_channelAdminLogEvent2.id))) {
-                    this.p0.add(0, xa7Var);
-                    ro6Var.k(tL_channelAdminLogEvent2.id, xa7Var);
+                ab7 ab7Var = new ab7(this.currentAccount, tL_channelAdminLogEvent2, arrayList, hashMap, this.f, this.U, false);
+                if (ab7Var.U != bc2.y && (((tL_channelAdminLogEvent = ab7Var.L1) == null || !(tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionDeleteMessage)) && !to6Var.d(tL_channelAdminLogEvent2.id))) {
+                    this.p0.add(0, ab7Var);
+                    to6Var.k(tL_channelAdminLogEvent2.id, ab7Var);
                     z = true;
                 }
             }
@@ -1475,7 +1475,7 @@ public final class ih1 extends e implements kv7 {
         }
         this.t0 = true;
         TLRPC.TL_channels_getAdminLog tL_channels_getAdminLog = new TLRPC.TL_channels_getAdminLog();
-        tL_channels_getAdminLog.channel = ij7.i1(this.f);
+        tL_channels_getAdminLog.channel = lj7.i1(this.f);
         tL_channels_getAdminLog.q = this.x0;
         tL_channels_getAdminLog.limit = 50;
         if (z || arrayList.isEmpty()) {
@@ -1492,7 +1492,7 @@ public final class ih1 extends e implements kv7 {
         if (this.y0 != null) {
             tL_channels_getAdminLog.flags |= 2;
             for (int i = 0; i < this.y0.m(); i++) {
-                tL_channels_getAdminLog.admins.add(ij7.s1(this.currentAccount).q1((TLRPC.User) this.y0.n(i)));
+                tL_channels_getAdminLog.admins.add(lj7.s1(this.currentAccount).q1((TLRPC.User) this.y0.n(i)));
             }
         }
         h1();
@@ -1516,7 +1516,7 @@ public final class ih1 extends e implements kv7 {
         }
         this.u0 = true;
         TLRPC.TL_channels_getAdminLog tL_channels_getAdminLog = new TLRPC.TL_channels_getAdminLog();
-        tL_channels_getAdminLog.channel = ij7.i1(this.f);
+        tL_channels_getAdminLog.channel = lj7.i1(this.f);
         tL_channels_getAdminLog.q = this.x0;
         tL_channels_getAdminLog.limit = 10;
         tL_channels_getAdminLog.max_id = 0L;
@@ -1530,7 +1530,7 @@ public final class ih1 extends e implements kv7 {
         if (this.y0 != null) {
             tL_channels_getAdminLog.flags |= 2;
             for (int i = 0; i < this.y0.m(); i++) {
-                tL_channels_getAdminLog.admins.add(ij7.s1(this.currentAccount).q1((TLRPC.User) this.y0.n(i)));
+                tL_channels_getAdminLog.admins.add(lj7.s1(this.currentAccount).q1((TLRPC.User) this.y0.n(i)));
             }
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getAdminLog, new ng1(this, b));
@@ -1539,160 +1539,160 @@ public final class ih1 extends e implements kv7 {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(vxb.qj));
-        hashSet.add(Integer.valueOf(vxb.pj));
-        hashSet.add(Integer.valueOf(vxb.oj));
-        hashSet.add(Integer.valueOf(vxb.qf));
-        hashSet.add(Integer.valueOf(vxb.pf));
-        hashSet.add(Integer.valueOf(vxb.Ac));
-        hashSet.add(Integer.valueOf(vxb.bf));
-        hashSet.add(Integer.valueOf(vxb.Cc));
-        hashSet.add(Integer.valueOf(vxb.Bc));
-        hashSet.add(Integer.valueOf(vxb.df));
-        hashSet.add(Integer.valueOf(vxb.cf));
-        hashSet.add(Integer.valueOf(vxb.gd));
-        hashSet.add(Integer.valueOf(vxb.Ue));
-        hashSet.add(Integer.valueOf(vxb.fd));
-        hashSet.add(Integer.valueOf(vxb.Te));
-        hashSet.add(Integer.valueOf(vxb.Bb));
-        hashSet.add(Integer.valueOf(vxb.zc));
-        hashSet.add(Integer.valueOf(vxb.Ab));
-        hashSet.add(Integer.valueOf(vxb.yc));
-        hashSet.add(Integer.valueOf(vxb.Lb));
-        hashSet.add(Integer.valueOf(vxb.Fd));
-        hashSet.add(Integer.valueOf(vxb.ve));
-        hashSet.add(Integer.valueOf(vxb.wc));
-        hashSet.add(Integer.valueOf(vxb.ue));
-        hashSet.add(Integer.valueOf(vxb.vc));
-        hashSet.add(Integer.valueOf(vxb.te));
-        hashSet.add(Integer.valueOf(vxb.uc));
-        hashSet.add(Integer.valueOf(vxb.se));
-        hashSet.add(Integer.valueOf(vxb.tc));
-        hashSet.add(Integer.valueOf(vxb.re));
-        hashSet.add(Integer.valueOf(vxb.sc));
-        hashSet.add(Integer.valueOf(vxb.qe));
-        hashSet.add(Integer.valueOf(vxb.rc));
-        hashSet.add(Integer.valueOf(vxb.pe));
-        hashSet.add(Integer.valueOf(vxb.qc));
-        hashSet.add(Integer.valueOf(vxb.oe));
-        hashSet.add(Integer.valueOf(vxb.pc));
-        hashSet.add(Integer.valueOf(vxb.ne));
-        hashSet.add(Integer.valueOf(vxb.oc));
-        hashSet.add(Integer.valueOf(vxb.me));
-        hashSet.add(Integer.valueOf(vxb.nc));
-        hashSet.add(Integer.valueOf(vxb.le));
-        hashSet.add(Integer.valueOf(vxb.mc));
-        hashSet.add(Integer.valueOf(vxb.ke));
-        hashSet.add(Integer.valueOf(vxb.lc));
-        hashSet.add(Integer.valueOf(vxb.je));
-        hashSet.add(Integer.valueOf(vxb.kc));
-        hashSet.add(Integer.valueOf(vxb.ge));
-        hashSet.add(Integer.valueOf(vxb.ie));
-        hashSet.add(Integer.valueOf(vxb.he));
-        hashSet.add(Integer.valueOf(vxb.fe));
-        hashSet.add(Integer.valueOf(vxb.gc));
-        hashSet.add(Integer.valueOf(vxb.ee));
-        hashSet.add(Integer.valueOf(vxb.fc));
-        hashSet.add(Integer.valueOf(vxb.de));
-        hashSet.add(Integer.valueOf(vxb.ec));
-        hashSet.add(Integer.valueOf(vxb.ce));
-        hashSet.add(Integer.valueOf(vxb.Wb));
-        hashSet.add(Integer.valueOf(vxb.ae));
-        hashSet.add(Integer.valueOf(vxb.Yb));
-        hashSet.add(Integer.valueOf(vxb.Zd));
-        hashSet.add(Integer.valueOf(vxb.dc));
-        hashSet.add(Integer.valueOf(vxb.Yd));
-        hashSet.add(Integer.valueOf(vxb.Vd));
-        hashSet.add(Integer.valueOf(vxb.cc));
-        hashSet.add(Integer.valueOf(vxb.Ud));
-        hashSet.add(Integer.valueOf(vxb.bc));
-        hashSet.add(Integer.valueOf(vxb.Td));
-        hashSet.add(Integer.valueOf(vxb.Sd));
-        hashSet.add(Integer.valueOf(vxb.Sb));
-        hashSet.add(Integer.valueOf(vxb.Od));
-        hashSet.add(Integer.valueOf(vxb.Rb));
-        hashSet.add(Integer.valueOf(vxb.Nd));
-        hashSet.add(Integer.valueOf(vxb.Md));
-        hashSet.add(Integer.valueOf(vxb.Qb));
-        hashSet.add(Integer.valueOf(vxb.Ld));
-        hashSet.add(Integer.valueOf(vxb.Pb));
-        hashSet.add(Integer.valueOf(vxb.Kd));
-        hashSet.add(Integer.valueOf(vxb.Ob));
-        hashSet.add(Integer.valueOf(vxb.Jd));
-        hashSet.add(Integer.valueOf(vxb.Id));
-        hashSet.add(Integer.valueOf(vxb.Gd));
-        hashSet.add(Integer.valueOf(vxb.Cd));
-        hashSet.add(Integer.valueOf(vxb.Kb));
-        hashSet.add(Integer.valueOf(vxb.Bd));
-        hashSet.add(Integer.valueOf(vxb.Jb));
-        hashSet.add(Integer.valueOf(vxb.zd));
-        hashSet.add(Integer.valueOf(vxb.yd));
-        hashSet.add(Integer.valueOf(vxb.xd));
-        hashSet.add(Integer.valueOf(vxb.wd));
-        hashSet.add(Integer.valueOf(vxb.Ib));
-        hashSet.add(Integer.valueOf(vxb.vd));
-        hashSet.add(Integer.valueOf(vxb.ud));
-        hashSet.add(Integer.valueOf(vxb.td));
-        hashSet.add(Integer.valueOf(vxb.rd));
-        hashSet.add(Integer.valueOf(vxb.qd));
-        hashSet.add(Integer.valueOf(vxb.ka));
-        hashSet.add(Integer.valueOf(vxb.l7));
-        hashSet.add(Integer.valueOf(vxb.tb));
-        hashSet.add(Integer.valueOf(vxb.pd));
-        hashSet.add(Integer.valueOf(vxb.od));
-        hashSet.add(Integer.valueOf(vxb.Hb));
-        hashSet.add(Integer.valueOf(vxb.Gb));
-        hashSet.add(Integer.valueOf(vxb.nd));
-        hashSet.add(Integer.valueOf(vxb.md));
-        hashSet.add(Integer.valueOf(vxb.ld));
-        hashSet.add(Integer.valueOf(vxb.Fb));
-        hashSet.add(Integer.valueOf(vxb.Eb));
-        hashSet.add(Integer.valueOf(vxb.kd));
-        hashSet.add(Integer.valueOf(vxb.jd));
-        hashSet.add(Integer.valueOf(vxb.id));
-        hashSet.add(Integer.valueOf(vxb.Db));
-        hashSet.add(Integer.valueOf(vxb.Cb));
-        hashSet.add(Integer.valueOf(vxb.dd));
-        hashSet.add(Integer.valueOf(vxb.xb));
-        hashSet.add(Integer.valueOf(vxb.wb));
-        hashSet.add(Integer.valueOf(vxb.vb));
-        hashSet.add(Integer.valueOf(vxb.ub));
-        hashSet.add(Integer.valueOf(vxb.Sc));
-        hashSet.add(Integer.valueOf(vxb.Rc));
-        hashSet.add(Integer.valueOf(vxb.Qc));
-        hashSet.add(Integer.valueOf(vxb.Pc));
-        hashSet.add(Integer.valueOf(vxb.Xc));
-        hashSet.add(Integer.valueOf(vxb.Wc));
-        hashSet.add(Integer.valueOf(vxb.Vc));
-        hashSet.add(Integer.valueOf(vxb.Uc));
-        hashSet.add(Integer.valueOf(vxb.mb));
-        hashSet.add(Integer.valueOf(vxb.qb));
-        hashSet.add(Integer.valueOf(vxb.pb));
-        hashSet.add(Integer.valueOf(vxb.ob));
-        hashSet.add(Integer.valueOf(vxb.lb));
-        hashSet.add(Integer.valueOf(vxb.nb));
-        hashSet.add(Integer.valueOf(vxb.na));
-        hashSet.add(Integer.valueOf(vxb.Oc));
-        hashSet.add(Integer.valueOf(vxb.la));
-        hashSet.add(Integer.valueOf(vxb.i8));
-        hashSet.add(Integer.valueOf(vxb.h8));
-        hashSet.add(Integer.valueOf(vxb.g8));
-        hashSet.add(Integer.valueOf(vxb.f8));
-        hashSet.add(Integer.valueOf(vxb.e8));
-        hashSet.add(Integer.valueOf(vxb.d8));
-        hashSet.add(Integer.valueOf(vxb.c8));
-        hashSet.add(Integer.valueOf(vxb.O7));
-        hashSet.add(Integer.valueOf(vxb.N7));
-        hashSet.add(Integer.valueOf(vxb.M7));
-        hashSet.add(Integer.valueOf(vxb.L7));
-        hashSet.add(Integer.valueOf(vxb.K7));
-        hashSet.add(Integer.valueOf(vxb.J7));
-        hashSet.add(Integer.valueOf(vxb.I7));
-        hashSet.add(Integer.valueOf(vxb.D7));
-        hashSet.add(Integer.valueOf(vxb.n8));
-        hashSet.add(Integer.valueOf(vxb.v8));
-        hashSet.add(Integer.valueOf(vxb.p8));
-        hashSet.add(Integer.valueOf(vxb.m8));
+        hashSet.add(Integer.valueOf(cyb.qj));
+        hashSet.add(Integer.valueOf(cyb.pj));
+        hashSet.add(Integer.valueOf(cyb.oj));
+        hashSet.add(Integer.valueOf(cyb.qf));
+        hashSet.add(Integer.valueOf(cyb.pf));
+        hashSet.add(Integer.valueOf(cyb.Ac));
+        hashSet.add(Integer.valueOf(cyb.bf));
+        hashSet.add(Integer.valueOf(cyb.Cc));
+        hashSet.add(Integer.valueOf(cyb.Bc));
+        hashSet.add(Integer.valueOf(cyb.df));
+        hashSet.add(Integer.valueOf(cyb.cf));
+        hashSet.add(Integer.valueOf(cyb.gd));
+        hashSet.add(Integer.valueOf(cyb.Ue));
+        hashSet.add(Integer.valueOf(cyb.fd));
+        hashSet.add(Integer.valueOf(cyb.Te));
+        hashSet.add(Integer.valueOf(cyb.Bb));
+        hashSet.add(Integer.valueOf(cyb.zc));
+        hashSet.add(Integer.valueOf(cyb.Ab));
+        hashSet.add(Integer.valueOf(cyb.yc));
+        hashSet.add(Integer.valueOf(cyb.Lb));
+        hashSet.add(Integer.valueOf(cyb.Fd));
+        hashSet.add(Integer.valueOf(cyb.ve));
+        hashSet.add(Integer.valueOf(cyb.wc));
+        hashSet.add(Integer.valueOf(cyb.ue));
+        hashSet.add(Integer.valueOf(cyb.vc));
+        hashSet.add(Integer.valueOf(cyb.te));
+        hashSet.add(Integer.valueOf(cyb.uc));
+        hashSet.add(Integer.valueOf(cyb.se));
+        hashSet.add(Integer.valueOf(cyb.tc));
+        hashSet.add(Integer.valueOf(cyb.re));
+        hashSet.add(Integer.valueOf(cyb.sc));
+        hashSet.add(Integer.valueOf(cyb.qe));
+        hashSet.add(Integer.valueOf(cyb.rc));
+        hashSet.add(Integer.valueOf(cyb.pe));
+        hashSet.add(Integer.valueOf(cyb.qc));
+        hashSet.add(Integer.valueOf(cyb.oe));
+        hashSet.add(Integer.valueOf(cyb.pc));
+        hashSet.add(Integer.valueOf(cyb.ne));
+        hashSet.add(Integer.valueOf(cyb.oc));
+        hashSet.add(Integer.valueOf(cyb.me));
+        hashSet.add(Integer.valueOf(cyb.nc));
+        hashSet.add(Integer.valueOf(cyb.le));
+        hashSet.add(Integer.valueOf(cyb.mc));
+        hashSet.add(Integer.valueOf(cyb.ke));
+        hashSet.add(Integer.valueOf(cyb.lc));
+        hashSet.add(Integer.valueOf(cyb.je));
+        hashSet.add(Integer.valueOf(cyb.kc));
+        hashSet.add(Integer.valueOf(cyb.ge));
+        hashSet.add(Integer.valueOf(cyb.ie));
+        hashSet.add(Integer.valueOf(cyb.he));
+        hashSet.add(Integer.valueOf(cyb.fe));
+        hashSet.add(Integer.valueOf(cyb.gc));
+        hashSet.add(Integer.valueOf(cyb.ee));
+        hashSet.add(Integer.valueOf(cyb.fc));
+        hashSet.add(Integer.valueOf(cyb.de));
+        hashSet.add(Integer.valueOf(cyb.ec));
+        hashSet.add(Integer.valueOf(cyb.ce));
+        hashSet.add(Integer.valueOf(cyb.Wb));
+        hashSet.add(Integer.valueOf(cyb.ae));
+        hashSet.add(Integer.valueOf(cyb.Yb));
+        hashSet.add(Integer.valueOf(cyb.Zd));
+        hashSet.add(Integer.valueOf(cyb.dc));
+        hashSet.add(Integer.valueOf(cyb.Yd));
+        hashSet.add(Integer.valueOf(cyb.Vd));
+        hashSet.add(Integer.valueOf(cyb.cc));
+        hashSet.add(Integer.valueOf(cyb.Ud));
+        hashSet.add(Integer.valueOf(cyb.bc));
+        hashSet.add(Integer.valueOf(cyb.Td));
+        hashSet.add(Integer.valueOf(cyb.Sd));
+        hashSet.add(Integer.valueOf(cyb.Sb));
+        hashSet.add(Integer.valueOf(cyb.Od));
+        hashSet.add(Integer.valueOf(cyb.Rb));
+        hashSet.add(Integer.valueOf(cyb.Nd));
+        hashSet.add(Integer.valueOf(cyb.Md));
+        hashSet.add(Integer.valueOf(cyb.Qb));
+        hashSet.add(Integer.valueOf(cyb.Ld));
+        hashSet.add(Integer.valueOf(cyb.Pb));
+        hashSet.add(Integer.valueOf(cyb.Kd));
+        hashSet.add(Integer.valueOf(cyb.Ob));
+        hashSet.add(Integer.valueOf(cyb.Jd));
+        hashSet.add(Integer.valueOf(cyb.Id));
+        hashSet.add(Integer.valueOf(cyb.Gd));
+        hashSet.add(Integer.valueOf(cyb.Cd));
+        hashSet.add(Integer.valueOf(cyb.Kb));
+        hashSet.add(Integer.valueOf(cyb.Bd));
+        hashSet.add(Integer.valueOf(cyb.Jb));
+        hashSet.add(Integer.valueOf(cyb.zd));
+        hashSet.add(Integer.valueOf(cyb.yd));
+        hashSet.add(Integer.valueOf(cyb.xd));
+        hashSet.add(Integer.valueOf(cyb.wd));
+        hashSet.add(Integer.valueOf(cyb.Ib));
+        hashSet.add(Integer.valueOf(cyb.vd));
+        hashSet.add(Integer.valueOf(cyb.ud));
+        hashSet.add(Integer.valueOf(cyb.td));
+        hashSet.add(Integer.valueOf(cyb.rd));
+        hashSet.add(Integer.valueOf(cyb.qd));
+        hashSet.add(Integer.valueOf(cyb.ka));
+        hashSet.add(Integer.valueOf(cyb.l7));
+        hashSet.add(Integer.valueOf(cyb.tb));
+        hashSet.add(Integer.valueOf(cyb.pd));
+        hashSet.add(Integer.valueOf(cyb.od));
+        hashSet.add(Integer.valueOf(cyb.Hb));
+        hashSet.add(Integer.valueOf(cyb.Gb));
+        hashSet.add(Integer.valueOf(cyb.nd));
+        hashSet.add(Integer.valueOf(cyb.md));
+        hashSet.add(Integer.valueOf(cyb.ld));
+        hashSet.add(Integer.valueOf(cyb.Fb));
+        hashSet.add(Integer.valueOf(cyb.Eb));
+        hashSet.add(Integer.valueOf(cyb.kd));
+        hashSet.add(Integer.valueOf(cyb.jd));
+        hashSet.add(Integer.valueOf(cyb.id));
+        hashSet.add(Integer.valueOf(cyb.Db));
+        hashSet.add(Integer.valueOf(cyb.Cb));
+        hashSet.add(Integer.valueOf(cyb.dd));
+        hashSet.add(Integer.valueOf(cyb.xb));
+        hashSet.add(Integer.valueOf(cyb.wb));
+        hashSet.add(Integer.valueOf(cyb.vb));
+        hashSet.add(Integer.valueOf(cyb.ub));
+        hashSet.add(Integer.valueOf(cyb.Sc));
+        hashSet.add(Integer.valueOf(cyb.Rc));
+        hashSet.add(Integer.valueOf(cyb.Qc));
+        hashSet.add(Integer.valueOf(cyb.Pc));
+        hashSet.add(Integer.valueOf(cyb.Xc));
+        hashSet.add(Integer.valueOf(cyb.Wc));
+        hashSet.add(Integer.valueOf(cyb.Vc));
+        hashSet.add(Integer.valueOf(cyb.Uc));
+        hashSet.add(Integer.valueOf(cyb.mb));
+        hashSet.add(Integer.valueOf(cyb.qb));
+        hashSet.add(Integer.valueOf(cyb.pb));
+        hashSet.add(Integer.valueOf(cyb.ob));
+        hashSet.add(Integer.valueOf(cyb.lb));
+        hashSet.add(Integer.valueOf(cyb.nb));
+        hashSet.add(Integer.valueOf(cyb.na));
+        hashSet.add(Integer.valueOf(cyb.Oc));
+        hashSet.add(Integer.valueOf(cyb.la));
+        hashSet.add(Integer.valueOf(cyb.i8));
+        hashSet.add(Integer.valueOf(cyb.h8));
+        hashSet.add(Integer.valueOf(cyb.g8));
+        hashSet.add(Integer.valueOf(cyb.f8));
+        hashSet.add(Integer.valueOf(cyb.e8));
+        hashSet.add(Integer.valueOf(cyb.d8));
+        hashSet.add(Integer.valueOf(cyb.c8));
+        hashSet.add(Integer.valueOf(cyb.O7));
+        hashSet.add(Integer.valueOf(cyb.N7));
+        hashSet.add(Integer.valueOf(cyb.M7));
+        hashSet.add(Integer.valueOf(cyb.L7));
+        hashSet.add(Integer.valueOf(cyb.K7));
+        hashSet.add(Integer.valueOf(cyb.J7));
+        hashSet.add(Integer.valueOf(cyb.I7));
+        hashSet.add(Integer.valueOf(cyb.D7));
+        hashSet.add(Integer.valueOf(cyb.n8));
+        hashSet.add(Integer.valueOf(cyb.v8));
+        hashSet.add(Integer.valueOf(cyb.p8));
+        hashSet.add(Integer.valueOf(cyb.m8));
     }
 
     public final void b1(boolean z) {
@@ -1731,7 +1731,7 @@ public final class ih1 extends e implements kv7 {
         }
     }
 
-    public final int c1(xa7 xa7Var) {
+    public final int c1(ab7 ab7Var) {
         yd2 yd2Var = this.K0;
         if (yd2Var != null) {
             yd2Var.Rd = 0;
@@ -1752,7 +1752,7 @@ public final class ih1 extends e implements kv7 {
         this.V = false;
         final byte b2 = 1;
         this.hasOwnBackground = true;
-        vxb.G(context, false);
+        cyb.G(context, false);
         this.actionBar.setAddToContainer(false);
         this.actionBar.setCastShadows(false);
         this.actionBar.setBackground(null);
@@ -1771,32 +1771,32 @@ public final class ih1 extends e implements kv7 {
         }
         aa2Var.m0 = true;
         this.J.setOccupyStatusBar(!bm.R1());
-        this.actionBar.addView(this.J, 0, x2f.d(-2, -1.0f, 51, 54.0f, 0.0f, 52.0f, 0.0f));
+        this.actionBar.addView(this.J, 0, h3f.d(-2, -1.0f, 51, 54.0f, 0.0f, 52.0f, 0.0f));
         t7 a = this.actionBar.x().a(0, R.drawable.outline_header_search);
         a.N();
         a.I = new y20(this, b2);
         this.O = a;
-        a.setSearchFieldHint(fi6.M0(2131745476, null));
+        a.setSearchFieldHint(hi6.M0(2131745476, null));
         this.O.setSearchPaddingStart(7);
         this.J.setEnabled(false);
         aa2 aa2Var2 = this.J;
         TLRPC.Chat chat = this.f;
         aa2Var2.setTitle(chat.title);
-        this.J.setSubtitle(fi6.M0(2131751033, null));
+        this.J.setSubtitle(hi6.M0(2131751033, null));
         this.J.setChatAvatar(chat);
         zg1 zg1Var = new zg1(this, context);
         this.fragmentView = zg1Var;
         this.Y = zg1Var;
         zg1Var.setOccupyStatusBar(!bm.R1());
-        this.Y.P(vxb.p0());
+        this.Y.P(cyb.p0());
         org.telegram.ui.ActionBar.a aVar = this.actionBar;
-        zm0 o = g4e.o(this.resourceProvider);
+        zm0 o = q4e.o(this.resourceProvider);
         tm0 tm0Var = this.c;
         aVar.T(tm0Var, o, false);
         FrameLayout frameLayout = new FrameLayout(context);
         this.I = frameLayout;
         frameLayout.setVisibility(4);
-        this.Y.addView(this.I, x2f.e(-1, -2, 17));
+        this.Y.addView(this.I, h3f.e(-1, -2, 17));
         this.I.setOnTouchListener(new s8((byte) 22));
         LinearLayout linearLayout = new LinearLayout(context);
         this.K = linearLayout;
@@ -1808,20 +1808,20 @@ public final class ih1 extends e implements kv7 {
         this.L.setImageResource(R.drawable.large_log_actions);
         this.L.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         this.L.setVisibility(8);
-        this.K.addView(this.L, x2f.t(54, 54, 17, 16, 20, 16, -4));
+        this.K.addView(this.L, h3f.t(54, 54, 17, 16, 20, 16, -4));
         this.M = new ac(context, (byte) 14);
-        this.K.setBackground(vxb.e0(bm.M(12.0f), this.M, this.Y, null));
+        this.K.setBackground(cyb.e0(bm.M(12.0f), this.M, this.Y, null));
         this.M.setTextSize(1, 14.0f);
         this.M.setGravity(17);
         ac acVar = this.M;
-        int i2 = vxb.Tc;
-        xyb.X(acVar, i2, null);
+        int i2 = cyb.Tc;
+        ezb.X(acVar, i2, null);
         this.M.setPadding(bm.M(8.0f), bm.M(5.0f), bm.M(8.0f), bm.M(5.0f));
-        this.K.addView(this.M, x2f.t(-2, -2, 17, 0, 0, 0, 0));
-        this.I.addView(this.K, x2f.d(-2, -2.0f, 17, 20.0f, 0.0f, 20.0f, 0.0f));
+        this.K.addView(this.M, h3f.t(-2, -2, 17, 0, 0, 0, 0));
+        this.I.addView(this.K, h3f.d(-2, -2.0f, 17, 20.0f, 0.0f, 20.0f, 0.0f));
         cv cvVar = new cv((byte) 5, context, (Object) this);
         this.w = cvVar;
-        cvVar.setOnItemClickListener(new ui9(this));
+        cvVar.setOnItemClickListener(new xi9(this));
         this.w.setTag(1);
         this.w.setVerticalScrollBarEnabled(true);
         cv cvVar2 = this.w;
@@ -1844,11 +1844,11 @@ public final class ih1 extends e implements kv7 {
         ysVar.i1(1);
         this.y.k1(true);
         this.w.setLayoutManager(this.y);
-        h27 h27Var = new h27(this.w, this.y);
-        this.E = h27Var;
-        h27Var.h = new og1(this);
-        h27Var.i = this.M0;
-        this.Y.addView(this.w, x2f.c(-1.0f, -1));
+        k27 k27Var = new k27(this.w, this.y);
+        this.E = k27Var;
+        k27Var.h = new og1(this);
+        k27Var.i = this.M0;
+        this.Y.addView(this.w, h3f.c(-1.0f, -1));
         this.w.setOnScrollListener(new y(this));
         this.glassEngine.b(this.w);
         int i5 = this.i0;
@@ -1863,29 +1863,29 @@ public final class ih1 extends e implements kv7 {
         this.X.setFadeHeightTop(bm.M(60.0f));
         this.X.setFadeZoneBottom(bm.M(7.0f) + bm.M(44.0f) + bm.M(9.0f) + bm.n);
         this.X.setFadeHeightBottom(bm.M(60.0f));
-        this.Y.addView(this.X, x2f.c(-1.0f, -1));
+        this.Y.addView(this.X, h3f.c(-1.0f, -1));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
         frameLayout2.setVisibility(4);
-        this.Y.addView(this.n, x2f.e(-1, -1, 51));
+        this.Y.addView(this.n, h3f.e(-1, -1, 51));
         View view = new View(context);
         this.r = view;
-        view.setBackground(vxb.e0(bm.M(18.0f), this.r, this.Y, null));
-        this.n.addView(this.r, x2f.e(36, 36, 17));
+        view.setBackground(cyb.e0(bm.M(18.0f), this.r, this.Y, null));
+        this.n.addView(this.r, h3f.e(36, 36, 17));
         RadialProgressView radialProgressView = new RadialProgressView(context, null);
         this.s = radialProgressView;
         radialProgressView.setSize(bm.M(28.0f));
-        this.s.setProgressColor(vxb.v0(null, i2, false));
-        this.n.addView(this.s, x2f.e(32, 32, 17));
+        this.s.setProgressColor(cyb.v0(null, i2, false));
+        this.n.addView(this.s, h3f.e(32, 32, 17));
         lm1 lm1Var = new lm1(context);
         this.N = lm1Var;
         lm1Var.setAlpha(0.0f);
         final byte b3 = 2;
         this.N.setImportantForAccessibility(2);
-        this.Y.addView(this.N, x2f.d(-2, -2.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        this.Y.addView(this.N, h3f.d(-2, -2.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
         this.Y.addView(this.actionBar);
-        rxb rxbVar = this.resourceProvider;
-        nw1 nw1Var = new nw1(context, rxbVar, g4e.b(rxbVar), tm0Var);
+        yxb yxbVar = this.resourceProvider;
+        nw1 nw1Var = new nw1(context, yxbVar, q4e.b(yxbVar), tm0Var);
         this.H = nw1Var;
         nw1Var.setTotalVisibilityFactor(1.0f);
         this.H.setTranslationY(-bm.n);
@@ -1893,9 +1893,9 @@ public final class ih1 extends e implements kv7 {
         nw1 nw1Var2 = this.H;
         rm0 c = nw1Var2.n.c(nw1Var2, null, false);
         c.q(nw1Var2.r);
-        zs8.s(c, bm.M(22.0f), 6.0f);
+        ct8.s(c, bm.M(22.0f), 6.0f);
         nw1Var2.w = c;
-        this.Y.addView(this.H, x2f.d(-1, 56.0f, 80, 54.0f, 0.0f, 0.0f, 3.0f));
+        this.Y.addView(this.H, h3f.d(-1, 56.0f, 80, 54.0f, 0.0f, 0.0f, 3.0f));
         TextView textView = new TextView(context);
         this.G = textView;
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: sg1
@@ -1924,12 +1924,12 @@ public final class ih1 extends e implements kv7 {
                         boolean z = ih1Var.f.megagroup;
                         de deVar = alertDialog$Builder.a;
                         if (z) {
-                            deVar.U = bm.V2(fi6.M0(2131750936, null));
+                            deVar.U = bm.V2(hi6.M0(2131750936, null));
                         } else {
-                            deVar.U = bm.V2(fi6.M0(2131750935, null));
+                            deVar.U = bm.V2(hi6.M0(2131750935, null));
                         }
-                        alertDialog$Builder.j(fi6.M0(2131747473, null), null);
-                        deVar.S = fi6.M0(2131750934, null);
+                        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                        deVar.S = hi6.M0(2131750934, null);
                         ih1Var.showDialog(deVar);
                         break;
                     default:
@@ -1944,10 +1944,10 @@ public final class ih1 extends e implements kv7 {
         });
         this.G.setTextSize(1, 15.0f);
         this.G.setTypeface(bm.o());
-        xyb.X(this.G, vxb.mf, null);
-        this.G.setText(fi6.M0(2131745623, null));
+        ezb.X(this.G, cyb.mf, null);
+        this.G.setText(hi6.M0(2131745623, null));
         this.G.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
-        this.H.getContainer().addView(this.G, x2f.e(-2, -2, 17));
+        this.H.getContainer().addView(this.G, h3f.e(-2, -2, 17));
         this.H.f.add(this.G);
         this.H.d(false);
         this.H.b[4] = new View.OnClickListener(this) { // from class: sg1
@@ -1976,12 +1976,12 @@ public final class ih1 extends e implements kv7 {
                         boolean z = ih1Var.f.megagroup;
                         de deVar = alertDialog$Builder.a;
                         if (z) {
-                            deVar.U = bm.V2(fi6.M0(2131750936, null));
+                            deVar.U = bm.V2(hi6.M0(2131750936, null));
                         } else {
-                            deVar.U = bm.V2(fi6.M0(2131750935, null));
+                            deVar.U = bm.V2(hi6.M0(2131750935, null));
                         }
-                        alertDialog$Builder.j(fi6.M0(2131747473, null), null);
-                        deVar.S = fi6.M0(2131750934, null);
+                        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                        deVar.S = hi6.M0(2131750934, null);
                         ih1Var.showDialog(deVar);
                         break;
                     default:
@@ -2002,13 +2002,13 @@ public final class ih1 extends e implements kv7 {
         this.b0.setFocusableInTouchMode(true);
         this.b0.setClickable(true);
         this.b0.setPadding(0, bm.M(3.0f), 0, 0);
-        this.Y.addView(this.b0, x2f.e(-1, 51, 80));
+        this.Y.addView(this.b0, h3f.e(-1, 51, 80));
         ImageView imageView2 = new ImageView(context);
         this.c0 = imageView2;
         imageView2.setScaleType(scaleType);
         this.c0.setImageResource(R.drawable.msg_calendar);
-        xyb.s(this.c0, vxb.jf, null, PorterDuff.Mode.MULTIPLY);
-        this.b0.addView(this.c0, x2f.e(48, 48, 53));
+        ezb.s(this.c0, cyb.jf, null, PorterDuff.Mode.MULTIPLY);
+        this.b0.addView(this.c0, h3f.e(48, 48, 53));
         this.c0.setOnClickListener(new View.OnClickListener(this) { // from class: sg1
             public final /* synthetic */ ih1 b;
 
@@ -2035,12 +2035,12 @@ public final class ih1 extends e implements kv7 {
                         boolean z = ih1Var.f.megagroup;
                         de deVar = alertDialog$Builder.a;
                         if (z) {
-                            deVar.U = bm.V2(fi6.M0(2131750936, null));
+                            deVar.U = bm.V2(hi6.M0(2131750936, null));
                         } else {
-                            deVar.U = bm.V2(fi6.M0(2131750935, null));
+                            deVar.U = bm.V2(hi6.M0(2131750935, null));
                         }
-                        alertDialog$Builder.j(fi6.M0(2131747473, null), null);
-                        deVar.S = fi6.M0(2131750934, null);
+                        alertDialog$Builder.j(hi6.M0(2131747473, null), null);
+                        deVar.S = hi6.M0(2131750934, null);
                         ih1Var.showDialog(deVar);
                         break;
                     default:
@@ -2053,12 +2053,12 @@ public final class ih1 extends e implements kv7 {
                 }
             }
         });
-        sva svaVar = new sva(context);
-        this.d0 = svaVar;
-        xyb.W(svaVar, vxb.kf, null);
+        vva vvaVar = new vva(context);
+        this.d0 = vvaVar;
+        ezb.W(vvaVar, cyb.kf, null);
         this.d0.setTextSize(15);
         this.d0.setTypeface(bm.o());
-        this.b0.addView(this.d0, x2f.d(-1, -2.0f, 19, 108.0f, 0.0f, 0.0f, 0.0f));
+        this.b0.addView(this.d0, h3f.d(-1, -2.0f, 19, 108.0f, 0.0f, 0.0f, 0.0f));
         this.F.D(true);
         if (this.t0 && this.p0.isEmpty()) {
             bm.W3(this.n, true, 0.3f, true, true);
@@ -2073,7 +2073,7 @@ public final class ih1 extends e implements kv7 {
         UndoView undoView = new UndoView(context);
         this.x = undoView;
         undoView.setAdditionalTranslationY(bm.M(51.0f));
-        this.Y.addView(this.x, x2f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
+        this.Y.addView(this.x, h3f.d(-1, -2.0f, 83, 8.0f, 0.0f, 8.0f, 8.0f));
         h1();
         return this.fragmentView;
     }
@@ -2085,12 +2085,12 @@ public final class ih1 extends e implements kv7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void d1(xa7 xa7Var) {
+    public final void d1(ab7 ab7Var) {
         int i;
         int i2;
         int indexOf;
         int q0;
-        xa7 messageObject;
+        ab7 messageObject;
         ArrayList arrayList = this.q0;
         if (arrayList.size() > 0) {
             int M0 = this.y.M0();
@@ -2098,12 +2098,12 @@ public final class ih1 extends e implements kv7 {
                 fh1 fh1Var = this.F;
                 int i3 = fh1Var.f;
                 if (K0 >= i3 && K0 < fh1Var.h) {
-                    xa7 xa7Var2 = (xa7) arrayList.get(K0 - i3);
-                    if (xa7Var2.U != bc2.b && xa7Var2.M1() != 0 && !xa7Var2.s4()) {
+                    ab7 ab7Var2 = (ab7) arrayList.get(K0 - i3);
+                    if (ab7Var2.U != bc2.b && ab7Var2.M1() != 0 && !ab7Var2.s4()) {
                         i2 = K0 - this.F.f;
-                        i = (xa7Var2.M1() < xa7Var.M1() ? 1 : 0) ^ 1;
+                        i = (ab7Var2.M1() < ab7Var.M1() ? 1 : 0) ^ 1;
                         this.E.b = i;
-                        indexOf = arrayList.indexOf(xa7Var);
+                        indexOf = arrayList.indexOf(ab7Var);
                         if (indexOf == -1) {
                             if (i2 > 0) {
                                 i = i2 > indexOf ? 0 : 1;
@@ -2115,8 +2115,8 @@ public final class ih1 extends e implements kv7 {
                                 this.J0 = null;
                             }
                             this.I0 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            this.I0 = xa7Var.M1();
-                            int indexOf2 = arrayList.indexOf(xa7Var) + this.F.f;
+                            this.I0 = ab7Var.M1();
+                            int indexOf2 = arrayList.indexOf(ab7Var) + this.F.f;
                             j1();
                             int childCount = this.w.getChildCount();
                             int i4 = 0;
@@ -2127,8 +2127,8 @@ public final class ih1 extends e implements kv7 {
                                 }
                                 View childAt = this.w.getChildAt(i4);
                                 if (childAt instanceof yd2) {
-                                    xa7 messageObject2 = ((yd2) childAt).getMessageObject();
-                                    if (messageObject2 != null && messageObject2.M1() == xa7Var.M1()) {
+                                    ab7 messageObject2 = ((yd2) childAt).getMessageObject();
+                                    if (messageObject2 != null && messageObject2.M1() == ab7Var.M1()) {
                                         childAt.sendAccessibilityEvent(8);
                                         c1(messageObject2);
                                         z = true;
@@ -2150,7 +2150,7 @@ public final class ih1 extends e implements kv7 {
                                         }
                                     }
                                 } else {
-                                    if ((childAt instanceof lm1) && (messageObject = ((lm1) childAt).getMessageObject()) != null && messageObject.M1() == xa7Var.M1()) {
+                                    if ((childAt instanceof lm1) && (messageObject = ((lm1) childAt).getMessageObject()) != null && messageObject.M1() == ab7Var.M1()) {
                                         childAt.sendAccessibilityEvent(8);
                                         z = true;
                                     }
@@ -2172,19 +2172,19 @@ public final class ih1 extends e implements kv7 {
                                 TLRPC.Chat chat = this.f;
                                 yd2Var.i6 = chat != null;
                                 yd2Var.n6 = bf2.T(chat) && chat.megagroup;
-                                q0 = this.K0.q0(xa7Var, null, false);
+                                q0 = this.K0.q0(ab7Var, null, false);
                             }
                             int max = Math.max(-bm.M(2.0f), (this.w.getMeasuredHeight() - q0) / 2);
-                            c1(xa7Var);
+                            c1(ab7Var);
                             hh1 hh1Var = this.M0;
-                            hh1Var.a = xa7Var;
+                            hh1Var.a = ab7Var;
                             hh1Var.e = max;
-                            h27 h27Var = this.E;
-                            h27Var.b = i;
+                            k27 k27Var = this.E;
+                            k27Var.b = i;
                             hh1Var.b = indexOf2;
                             hh1Var.d = max;
                             hh1Var.c = false;
-                            h27Var.d(indexOf2, max, false, false);
+                            k27Var.d(indexOf2, max, false, false);
                             return;
                         }
                         return;
@@ -2195,21 +2195,21 @@ public final class ih1 extends e implements kv7 {
         i = -1;
         i2 = 0;
         this.E.b = i;
-        indexOf = arrayList.indexOf(xa7Var);
+        indexOf = arrayList.indexOf(ab7Var);
         if (indexOf == -1) {
         }
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         yd2 yd2Var;
-        xa7 messageObject;
+        ab7 messageObject;
         yd2 yd2Var2;
-        xa7 messageObject2;
+        ab7 messageObject2;
         yd2 yd2Var3;
-        xa7 messageObject3;
+        ab7 messageObject3;
         boolean z;
-        if (i == ov7.n4) {
+        if (i == rv7.n4) {
             cv cvVar = this.w;
             if (cvVar != null) {
                 cvVar.m1();
@@ -2217,16 +2217,16 @@ public final class ih1 extends e implements kv7 {
             }
             return;
         }
-        if (i != ov7.j2) {
-            if (i == ov7.h2 || i == ov7.i2) {
+        if (i != rv7.j2) {
+            if (i == rv7.h2 || i == rv7.i2) {
                 cv cvVar2 = this.w;
                 if (cvVar2 != null) {
                     int childCount = cvVar2.getChildCount();
                     for (int i3 = 0; i3 < childCount; i3++) {
                         View childAt = this.w.getChildAt(i3);
                         if ((childAt instanceof yd2) && (messageObject = (yd2Var = (yd2) childAt).getMessageObject()) != null) {
-                            if (xa7.T4(messageObject.k) || messageObject.K3()) {
-                                yd2Var.V3(false, true, false);
+                            if (ab7.T4(messageObject.k) || messageObject.K3()) {
+                                yd2Var.W3(false, true, false);
                             } else if (messageObject.i4() && !MediaController.y().H(messageObject)) {
                                 yd2Var.o0(null, true);
                             }
@@ -2236,11 +2236,11 @@ public final class ih1 extends e implements kv7 {
                 }
                 return;
             }
-            if (i != ov7.g2) {
-                if (i != ov7.E4 || this.fragmentView == null) {
+            if (i != rv7.g2) {
+                if (i != rv7.E4 || this.fragmentView == null) {
                     return;
                 }
-                this.Y.P(vxb.p0());
+                this.Y.P(cyb.p0());
                 this.r.invalidate();
                 ac acVar = this.M;
                 if (acVar != null) {
@@ -2256,12 +2256,12 @@ public final class ih1 extends e implements kv7 {
                 for (int i4 = 0; i4 < childCount2; i4++) {
                     View childAt2 = this.w.getChildAt(i4);
                     if ((childAt2 instanceof yd2) && (messageObject2 = (yd2Var2 = (yd2) childAt2).getMessageObject()) != null && messageObject2.f1() == num.intValue()) {
-                        xa7 xa7Var = MediaController.y().v0;
-                        if (xa7Var != null) {
-                            messageObject2.b0 = xa7Var.b0;
-                            messageObject2.i0 = xa7Var.i0;
-                            messageObject2.j0 = xa7Var.j0;
-                            yd2Var2.a4();
+                        ab7 ab7Var = MediaController.y().v0;
+                        if (ab7Var != null) {
+                            messageObject2.b0 = ab7Var.b0;
+                            messageObject2.i0 = ab7Var.i0;
+                            messageObject2.j0 = ab7Var.j0;
+                            yd2Var2.b4();
                             return;
                         }
                         return;
@@ -2271,7 +2271,7 @@ public final class ih1 extends e implements kv7 {
             }
             return;
         }
-        if (((xa7) objArr[0]).i4()) {
+        if (((ab7) objArr[0]).i4()) {
             MediaController.y().o0(O0(true), this.f0, this.e0, true);
             int childCount3 = this.w.getChildCount();
             int i5 = 0;
@@ -2283,7 +2283,7 @@ public final class ih1 extends e implements kv7 {
                 View childAt3 = this.w.getChildAt(i5);
                 if (childAt3 instanceof yd2) {
                     yd2 yd2Var4 = (yd2) childAt3;
-                    xa7 messageObject4 = yd2Var4.getMessageObject();
+                    ab7 messageObject4 = yd2Var4.getMessageObject();
                     if (this.e0 != null && messageObject4.i4() && MediaController.y().H(messageObject4)) {
                         ImageReceiver photoImage = yd2Var4.getPhotoImage();
                         this.e0.setTranslationX(photoImage.L0);
@@ -2297,13 +2297,13 @@ public final class ih1 extends e implements kv7 {
                 i5++;
             }
             if (this.e0 != null) {
-                xa7 xa7Var2 = MediaController.y().v0;
+                ab7 ab7Var2 = MediaController.y().v0;
                 if (z) {
                     MediaController.y().i0(true);
                 } else {
                     this.e0.setTranslationY((-bm.u) - 100);
                     this.fragmentView.invalidate();
-                    if (xa7Var2 != null && xa7Var2.i4() && (this.W || MediaController.y().I0 != null)) {
+                    if (ab7Var2 != null && ab7Var2.i4() && (this.W || MediaController.y().I0 != null)) {
                         MediaController.y().i0(false);
                     }
                 }
@@ -2315,8 +2315,8 @@ public final class ih1 extends e implements kv7 {
             for (int i6 = 0; i6 < childCount4; i6++) {
                 View childAt4 = this.w.getChildAt(i6);
                 if ((childAt4 instanceof yd2) && (messageObject3 = (yd2Var3 = (yd2) childAt4).getMessageObject()) != null) {
-                    if (xa7.T4(messageObject3.k) || messageObject3.K3()) {
-                        yd2Var3.V3(false, true, false);
+                    if (ab7.T4(messageObject3.k) || messageObject3.K3()) {
+                        yd2Var3.W3(false, true, false);
                     } else if (messageObject3.i4()) {
                         yd2Var3.o0(null, false);
                         if (!MediaController.y().H(messageObject3) && messageObject3.b0 != 0.0f) {
@@ -2335,38 +2335,38 @@ public final class ih1 extends e implements kv7 {
     }
 
     public final void f1(TLRPC.TL_messages_exportedChatInvite tL_messages_exportedChatInvite, HashMap hashMap) {
-        ij7 messagesController = getMessagesController();
+        lj7 messagesController = getMessagesController();
         TLRPC.Chat chat = this.f;
         TLRPC.ChatFull N0 = messagesController.N0(chat.id);
-        jz5 jz5Var = new jz5(this.Y.getContext(), (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvite.invite, N0, hashMap, this, N0.id, false, bf2.T(chat));
-        jz5Var.Z1 = new yg1(this);
-        jz5Var.show();
+        lz5 lz5Var = new lz5(this.Y.getContext(), (TLRPC.TL_chatInviteExported) tL_messages_exportedChatInvite.invite, N0, hashMap, this, N0.id, false, bf2.T(chat));
+        lz5Var.Z1 = new yg1(this);
+        lz5Var.show();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new zyb(this.fragmentView, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.ye));
-        arrayList.add(new zyb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.A8));
-        arrayList.add(new zyb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.y8));
-        arrayList.add(new zyb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.z8));
-        arrayList.add(new zyb(this.J.getTitleTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.u8));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Mb));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Hd));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Nb));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Pd));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Tb));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Qd));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.Ub));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.hc));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.jc));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.ic));
-        arrayList.add(new zyb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (yyb) null, vxb.af));
-        arrayList.add(new zyb(this.w, 131072, new Class[]{jh2.class}, new String[]{"backgroundLayout"}, (Drawable[]) null, (yyb) null, vxb.rf));
+        arrayList.add(new gzb(this.fragmentView, 0, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.ye));
+        arrayList.add(new gzb(this.actionBar, TLObject.FLAG_31, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.A8));
+        arrayList.add(new gzb(this.actionBar, TLObject.FLAG_30, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.y8));
+        arrayList.add(new gzb(this.actionBar, 1073741832, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.z8));
+        arrayList.add(new gzb(this.J.getTitleTextView(), 4, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, cyb.u8));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Mb));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Hd));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Nb));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Pd));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Tb));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Qd));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.Ub));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.hc));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.jc));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.ic));
+        arrayList.add(new gzb(this.w, 0, new Class[]{yd2.class}, (Paint) null, (Drawable[]) null, (fzb) null, cyb.af));
+        arrayList.add(new gzb(this.w, 131072, new Class[]{jh2.class}, new String[]{"backgroundLayout"}, (Drawable[]) null, (fzb) null, cyb.rf));
         View view = this.r;
-        int i = vxb.Wc;
-        arrayList.add(new zyb(view, TLObject.FLAG_29, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
-        arrayList.add(new zyb(this.M, TLObject.FLAG_29, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i));
+        int i = cyb.Wc;
+        arrayList.add(new gzb(view, TLObject.FLAG_29, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
+        arrayList.add(new gzb(this.M, TLObject.FLAG_29, (Class[]) null, (Paint) null, (Drawable[]) null, (fzb) null, i));
         return arrayList;
     }
 
@@ -2377,13 +2377,13 @@ public final class ih1 extends e implements kv7 {
         if (!TextUtils.isEmpty(this.x0)) {
             this.L.setVisibility(8);
             this.M.setPadding(bm.M(8.0f), bm.M(3.0f), bm.M(8.0f), bm.M(3.0f));
-            this.M.setText(bm.V2(fi6.M0(2131747847, null)));
+            this.M.setText(bm.V2(hi6.M0(2131747847, null)));
             return;
         }
         if (this.y0 != null || this.w0 != null) {
             this.L.setVisibility(8);
             this.M.setPadding(bm.M(8.0f), bm.M(3.0f), bm.M(8.0f), bm.M(3.0f));
-            this.M.setText(bm.V2(fi6.M0(2131747846, null)));
+            this.M.setText(bm.V2(hi6.M0(2131747846, null)));
             return;
         }
         this.L.setVisibility(0);
@@ -2391,11 +2391,11 @@ public final class ih1 extends e implements kv7 {
         boolean z = this.f.megagroup;
         ac acVar = this.M;
         if (z) {
-            SpannableStringBuilder V2 = bm.V2(fi6.M0(2131750971, null));
+            SpannableStringBuilder V2 = bm.V2(hi6.M0(2131750971, null));
             g1(V2);
             acVar.setText(V2);
         } else {
-            SpannableStringBuilder V22 = bm.V2(fi6.M0(2131750970, null));
+            SpannableStringBuilder V22 = bm.V2(hi6.M0(2131750970, null));
             g1(V22);
             acVar.setText(V22);
         }
@@ -2432,8 +2432,8 @@ public final class ih1 extends e implements kv7 {
                 if (measuredHeight2 > measuredHeight) {
                     measuredHeight2 = i4 + measuredHeight;
                 }
-                yd2Var.H3(i4, measuredHeight2 - i4, (this.Y.getHeightWithKeyboard() - bm.M(48.0f)) - this.w.getTop(), 0.0f, (childAt.getY() + this.actionBar.getMeasuredHeight()) - this.Y.getBackgroundTranslationY(), this.Y.getMeasuredWidth(), this.Y.getBackgroundSizeY(), 0, 0, 0);
-                xa7 messageObject = yd2Var.getMessageObject();
+                yd2Var.I3(i4, measuredHeight2 - i4, (this.Y.getHeightWithKeyboard() - bm.M(48.0f)) - this.w.getTop(), 0.0f, (childAt.getY() + this.actionBar.getMeasuredHeight()) - this.Y.getBackgroundTranslationY(), this.Y.getMeasuredWidth(), this.Y.getBackgroundSizeY(), 0, 0, 0);
+                ab7 messageObject = yd2Var.getMessageObject();
                 if (this.e0 != null && messageObject.i4() && MediaController.y().H(messageObject)) {
                     ImageReceiver photoImage = yd2Var.getPhotoImage();
                     this.e0.setTranslationX(photoImage.L0);
@@ -2477,8 +2477,8 @@ public final class ih1 extends e implements kv7 {
             } else {
                 kdVar.setTranslationY((-bm.u) - 100);
                 this.fragmentView.invalidate();
-                xa7 xa7Var = MediaController.y().v0;
-                if (xa7Var != null && xa7Var.i4() && this.W) {
+                ab7 ab7Var = MediaController.y().v0;
+                if (ab7Var != null && ab7Var.i4() && this.W) {
                     MediaController.y().i0(false);
                 }
             }
@@ -2540,12 +2540,12 @@ public final class ih1 extends e implements kv7 {
                 View childAt = this.w.getChildAt(i);
                 if (childAt instanceof yd2) {
                     yd2 yd2Var = (yd2) childAt;
-                    xa7 messageObject = yd2Var.getMessageObject();
+                    ab7 messageObject = yd2Var.getMessageObject();
                     if (messageObject != null) {
                         if (!this.actionBar.C()) {
                             yd2Var.setDrawSelectionBackground(false);
-                            yd2Var.n3(false, true);
-                            yd2Var.p3(false, false, true);
+                            yd2Var.o3(false, true);
+                            yd2Var.q3(false, false, true);
                         }
                         yd2Var.setHighlighted(this.I0 != Integer.MAX_VALUE && messageObject.M1() == this.I0);
                         if (this.I0 != Integer.MAX_VALUE) {
@@ -2558,9 +2558,9 @@ public final class ih1 extends e implements kv7 {
                             bm.g3(rg1Var2, 1000L);
                         }
                         if (TextUtils.isEmpty(this.x0)) {
-                            yd2Var.w3(null);
+                            yd2Var.x3(null);
                         } else {
-                            yd2Var.w3(this.x0);
+                            yd2Var.x3(this.x0);
                         }
                         yd2Var.setSpoilersSuppressed(this.w.getScrollState() != 0);
                     }
@@ -2592,18 +2592,18 @@ public final class ih1 extends e implements kv7 {
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
         super.onFragmentCreate();
-        ov7.e().b(this, ov7.n4);
-        ov7.f(this.currentAccount).b(this, ov7.j2);
-        ov7.f(this.currentAccount).b(this, ov7.i2);
-        ov7.f(this.currentAccount).b(this, ov7.h2);
-        ov7.f(this.currentAccount).b(this, ov7.g2);
-        ov7.e().b(this, ov7.E4);
+        rv7.e().b(this, rv7.n4);
+        rv7.f(this.currentAccount).b(this, rv7.j2);
+        rv7.f(this.currentAccount).b(this, rv7.i2);
+        rv7.f(this.currentAccount).b(this, rv7.h2);
+        rv7.f(this.currentAccount).b(this, rv7.g2);
+        rv7.e().b(this, rv7.E4);
         Y0(true);
         TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = ij7.i1(this.f);
+        tL_channels_getParticipants.channel = lj7.i1(this.f);
         tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsAdmins();
         tL_channels_getParticipants.offset = 0;
-        tL_channels_getParticipants.limit = ov7.d3;
+        tL_channels_getParticipants.limit = rv7.d3;
         byte b = 4;
         ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getParticipants, new ng1(this, b)), this.classGuid);
         setBulletinDelegate(new zz(b));
@@ -2613,12 +2613,12 @@ public final class ih1 extends e implements kv7 {
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
         super.onFragmentDestroy();
-        ov7.e().n(this, ov7.n4);
-        ov7.f(this.currentAccount).n(this, ov7.j2);
-        ov7.f(this.currentAccount).n(this, ov7.i2);
-        ov7.f(this.currentAccount).n(this, ov7.h2);
-        ov7.f(this.currentAccount).n(this, ov7.g2);
-        ov7.e().n(this, ov7.E4);
+        rv7.e().n(this, rv7.n4);
+        rv7.f(this.currentAccount).n(this, rv7.j2);
+        rv7.f(this.currentAccount).n(this, rv7.i2);
+        rv7.f(this.currentAccount).n(this, rv7.h2);
+        rv7.f(this.currentAccount).n(this, rv7.g2);
+        rv7.e().n(this, rv7.E4);
         this.z0.e();
     }
 
@@ -2627,9 +2627,9 @@ public final class ih1 extends e implements kv7 {
         super.onPause();
         gh1 gh1Var = this.Y;
         if (gh1Var != null) {
-            f6d f6dVar = gh1Var.w;
-            if (f6dVar != null) {
-                f6dVar.b(false);
+            p6d p6dVar = gh1Var.w;
+            if (p6dVar != null) {
+                p6dVar.b(false);
             }
             gh1Var.G = true;
         }
@@ -2639,11 +2639,11 @@ public final class ih1 extends e implements kv7 {
         }
         this.k0 = true;
         this.l0 = true;
-        tl4 tl4Var = tl4.f;
-        if (tl4Var == null || !tl4Var.a) {
+        vl4 vl4Var = vl4.f;
+        if (vl4Var == null || !vl4Var.a) {
             return;
         }
-        tl4 t = tl4.t();
+        vl4 t = vl4.t();
         if (t.a) {
             cd0 cd0Var = (cd0) t.d;
             int i = md0.G;
@@ -2663,9 +2663,9 @@ public final class ih1 extends e implements kv7 {
         System.currentTimeMillis();
         gh1 gh1Var = this.Y;
         if (gh1Var != null) {
-            f6d f6dVar = gh1Var.w;
-            if (f6dVar != null) {
-                f6dVar.b(true);
+            p6d p6dVar = gh1Var.w;
+            if (p6dVar != null) {
+                p6dVar.b(true);
             }
             gh1Var.G = false;
         }
@@ -2686,10 +2686,10 @@ public final class ih1 extends e implements kv7 {
             super.onThemeColorsChanged();
             RadialProgressView radialProgressView = this.s;
             if (radialProgressView != null) {
-                radialProgressView.setProgressColor(vxb.v0(null, vxb.Tc, false));
+                radialProgressView.setProgressColor(cyb.v0(null, cyb.Tc, false));
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 

@@ -11,24 +11,24 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class zg1 extends gh1 {
-    public final o5d V;
+    public final y5d V;
     public final /* synthetic */ ih1 W;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zg1(ih1 ih1Var, Context context) {
         super(ih1Var, context);
         this.W = ih1Var;
-        this.V = new o5d();
+        this.V = new y5d();
     }
 
-    @Override // jwa
+    @Override // mwa
     public final void N(Drawable drawable) {
-        o5d o5dVar = this.V;
-        b55 c = o5dVar.c(drawable);
-        o5dVar.a(c);
+        y5d y5dVar = this.V;
+        d55 c = y5dVar.c(drawable);
+        y5dVar.a(c);
         Typeface typeface = bm.a;
         ih1 ih1Var = this.W;
         ih1Var.a.a = c;
@@ -40,11 +40,11 @@ public final class zg1 extends gh1 {
 
     @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        tl4 tl4Var = tl4.f;
-        if (tl4Var == null || !tl4Var.a) {
+        vl4 vl4Var = vl4.f;
+        if (vl4Var == null || !vl4Var.a) {
             return super.dispatchTouchEvent(motionEvent);
         }
-        cd0 cd0Var = (cd0) tl4.t().d;
+        cd0 cd0Var = (cd0) vl4.t().d;
         if (cd0Var == null) {
             return true;
         }
@@ -52,14 +52,14 @@ public final class zg1 extends gh1 {
         return true;
     }
 
-    @Override // jwa, android.view.ViewGroup, android.view.View
+    @Override // mwa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        xa7 xa7Var = MediaController.y().v0;
-        if (xa7Var == null || !xa7Var.i4() || xa7Var.T == 0) {
+        ab7 ab7Var = MediaController.y().v0;
+        if (ab7Var == null || !ab7Var.i4() || ab7Var.T == 0) {
             return;
         }
-        long B0 = xa7.B0(xa7Var.k);
+        long B0 = ab7.B0(ab7Var.k);
         ih1 ih1Var = this.W;
         if (B0 == (-ih1Var.f.id)) {
             MediaController.y().o0(ih1Var.O0(false), ih1Var.f0, ih1Var.e0, true);
@@ -70,7 +70,7 @@ public final class zg1 extends gh1 {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
     /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
     /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // jwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // mwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -106,7 +106,7 @@ public final class zg1 extends gh1 {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & ov7.w1;
+                int i14 = i13 & rv7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -184,11 +184,11 @@ public final class zg1 extends gh1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         ih1 ih1Var = this.W;
-        b55 b55Var = ih1Var.a.a;
-        if (b55Var instanceof f55) {
-            f55 f55Var = (f55) b55Var;
-            f55Var.h = size;
-            f55Var.n = size2;
+        d55 d55Var = ih1Var.a.a;
+        if (d55Var instanceof h55) {
+            h55 h55Var = (h55) d55Var;
+            h55Var.h = size;
+            h55Var.n = size2;
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

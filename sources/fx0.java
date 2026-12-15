@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class fx0 implements u32, bz4, vd {
+public final /* synthetic */ class fx0 implements u32, dz4, vd {
     public final /* synthetic */ fy0 a;
 
     public /* synthetic */ fx0(fy0 fy0Var) {
@@ -18,7 +18,7 @@ public final /* synthetic */ class fx0 implements u32, bz4, vd {
         fy0Var.m(true);
     }
 
-    @Override // bz4
+    @Override // dz4
     public final Object n(Object obj) {
         return Boolean.valueOf(this.a.f.getKeyboardHeight() >= bm.M(20.0f));
     }

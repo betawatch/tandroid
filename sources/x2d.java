@@ -1,42 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class x2d extends View {
-    public final /* synthetic */ e3d a;
+public final /* synthetic */ class x2d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ qmc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x2d(e3d e3dVar, Context context) {
-        super(context);
-        this.a = e3dVar;
+    public /* synthetic */ x2d(AtomicBoolean atomicBoolean, qmc qmcVar, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = qmcVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        e3d e3dVar = this.a;
-        if (e3dVar.Z0 > 0.0f) {
-            boolean z = e3dVar.Y0;
-            float f = e3dVar.V0;
-            float z2 = z ? c4c.z(f, 2.0f, 3.0f, f * f) : 1.0f - ((float) Math.pow(1.0f - f, 4.0d));
-            boolean z3 = e3dVar.Y0;
-            float f2 = (z3 || z2 >= 1.0f) ? -1.0f : e3dVar.Z0 * 1.2f * z2;
-            d3d d3dVar = e3dVar.T0;
-            if (d3dVar == null || z2 >= 1.0f) {
-                canvas2 = canvas;
-            } else {
-                float f3 = z3 ? 1.0f - z2 : 1.0f;
-                canvas2 = canvas;
-                e3dVar.t(canvas2, d3dVar, f3, f2, true);
-            }
-            d3d d3dVar2 = e3dVar.U0;
-            if (d3dVar2 != null) {
-                e3dVar.t(canvas2, d3dVar2, e3dVar.Y0 ? z2 : 1.0f, f2, false);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        qmc qmcVar = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                WalletEngine2.lambda$emulateSend$20(atomicBoolean, qmcVar);
+                break;
+            case 1:
+                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, qmcVar);
+                break;
+            default:
+                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, qmcVar);
+                break;
         }
     }
 }

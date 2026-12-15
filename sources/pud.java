@@ -1,51 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pud extends xrd {
-    public static final pud r = new pud(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
-
-    public pud(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        clf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // xrd, hod
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // hod
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // hod
-    public final int j() {
-        return 0;
-    }
-
-    @Override // hod
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
-    }
+public abstract class pud {
+    public static final xb4[] a = {new xb4("app_client", 4), new xb4("carrier_auth", 1), new xb4("wear3_oem_companion", 1), new xb4("wear_consent", 2), new xb4("wear_consent_recordoptin", 1), new xb4("wear_consent_supervised", 1), new xb4("wear_fast_pair_account_key_sync", 1), new xb4("wear_get_related_configs", 1), new xb4("wear_get_node_id", 1), new xb4("wear_retry_connection", 1), new xb4("wear_set_cloud_sync_setting_by_node", 1), new xb4("wear_update_config", 1), new xb4("wear_update_connection_retry_strategy", 1), new xb4("wearable_services", 1)};
 }

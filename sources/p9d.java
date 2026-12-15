@@ -1,41 +1,92 @@
 // default package
 
-import java.io.BufferedOutputStream;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class p9d extends BufferedOutputStream {
-    public final void a(o9d o9dVar) {
-        byte[] bArr;
-        write((o9dVar.a ? 128 : 0) | (o9dVar.b ? 64 : 0) | (o9dVar.c ? 32 : 0) | (o9dVar.d ? 16 : 0) | (o9dVar.e & 15));
-        byte[] bArr2 = o9dVar.g;
-        int length = bArr2 == null ? 0 : bArr2.length;
-        write(length <= 125 ? length | 128 : length <= 65535 ? ov7.c4 : 255);
-        byte[] bArr3 = o9dVar.g;
-        int length2 = bArr3 == null ? 0 : bArr3.length;
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & ov7.d4), (byte) (length2 & ov7.d4)};
-            } else {
-                bArr = new byte[8];
-                for (int i = 7; i >= 0; i--) {
-                    bArr[i] = (byte) (length2 & ov7.d4);
-                    length2 >>>= 8;
-                }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s9d b;
+
+    public /* synthetic */ p9d(s9d s9dVar, byte b) {
+        this.a = b;
+        this.b = s9dVar;
+    }
+
+    private final void a() {
+        s9d s9dVar = this.b;
+        s9dVar.g();
+        synchronized (s9dVar.a) {
+            if (s9dVar.u) {
+                return;
             }
-            write(bArr);
+            bm.g3(new p9d(s9dVar, (byte) 2), 1000L);
         }
-        byte[] bArr4 = new byte[4];
-        um7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = o9dVar.g;
-        if (bArr5 == null) {
-            return;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
+    
+        return;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                s9d s9dVar = this.b;
+                p16 p16Var = s9dVar.p;
+                if (p16Var != null) {
+                    try {
+                        if (!ead.c.b()) {
+                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                        }
+                        p16Var.a.postMessage("{\"t\":\"close\"}");
+                    } catch (Exception unused) {
+                    }
+                }
+                s9dVar.g();
+                return;
+            case 1:
+                this.b.c();
+                return;
+            case 2:
+                this.b.e();
+                return;
+            case 3:
+                a();
+                return;
+            default:
+                s9d s9dVar2 = this.b;
+                while (true) {
+                    synchronized (s9dVar2.a) {
+                        p16 p16Var2 = s9dVar2.p;
+                        if (!s9dVar2.u && p16Var2 != null && s9dVar2.r && !s9dVar2.n.isEmpty()) {
+                            byte[] bArr = (byte[]) s9dVar2.n.removeFirst();
+                            s9dVar2.w -= bArr.length;
+                            try {
+                                if (!s9dVar2.q) {
+                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
+                                    if (!ead.c.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    p16Var2.a.postMessage(str);
+                                } else {
+                                    if (!ead.a.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    p16Var2.a.postMessageWithPayload(new xz0(new v8d(bArr)));
+                                }
+                            } catch (Exception e) {
+                                bg4.g(e, true);
+                                s9dVar2.h();
+                                return;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i2 = 0; i2 < bArr5.length; i2++) {
-            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & ov7.d4);
-        }
-        write(bArr6);
     }
 }

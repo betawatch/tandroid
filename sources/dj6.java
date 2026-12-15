@@ -1,58 +1,49 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dj6 implements ara {
-    public final /* synthetic */ lj6 a;
+public final class dj6 extends oj6 {
+    public boolean e0;
+    public final /* synthetic */ nj6 f0;
 
-    public dj6(lj6 lj6Var) {
-        this.a = lj6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dj6(nj6 nj6Var, Context context, int i, long j, yxb yxbVar, boolean z, boolean z2) {
+        super(context, i, j, false, yxbVar, false, z, z2);
+        this.f0 = nj6Var;
+        this.e0 = true;
     }
 
-    @Override // ara
-    public final void W() {
-        lj6 lj6Var = this.a;
-        ej6 ej6Var = lj6Var.R0;
-        int Y = ej6Var == null ? 0 : ej6Var.Y(8);
-        lj6Var.S0.setText(fi6.G(Y, "LocationStories", new Object[0]));
-        bj6 bj6Var = lj6Var.Q;
-        boolean z = Y > 0;
-        if (bj6Var.a0 != z) {
-            bj6Var.a0 = z;
-            bj6Var.f();
-            lj6Var.R.B0(0, bm.M(200.0f), null);
+    @Override // oj6
+    public final void J() {
+        this.f0.C0(null);
+    }
+
+    @Override // oj6
+    public final void N(ArrayList arrayList) {
+        int i;
+        nj6 nj6Var = this.f0;
+        ab7 ab7Var = nj6Var.J0;
+        if (ab7Var != null && ab7Var.E3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ij6 ij6Var = (ij6) arrayList.get(i2);
+                    if (ij6Var != null && !rlc.D(ij6Var.c)) {
+                        i++;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                nj6Var.q0 = ((ij6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            nj6Var.W.setVisibility(i != 1 ? 8 : 0);
         }
-    }
-
-    @Override // ara
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override // ara
-    public final ag9 d() {
-        return this.a.R;
-    }
-
-    @Override // ara
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override // ara
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // ara
-    public final boolean t() {
-        return true;
-    }
-
-    @Override // ara
-    public final void K() {
+        super.N(arrayList);
     }
 }

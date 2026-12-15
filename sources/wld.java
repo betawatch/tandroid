@@ -1,130 +1,49 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class wld extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wr2 b;
+public final class wld implements zmd {
+    public final byte a;
 
-    public /* synthetic */ wld(wr2 wr2Var, byte b) {
-        this.a = b;
-        this.b = wr2Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wld(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                wr2Var.clear();
-                break;
-            default:
-                wr2Var.clear();
-                break;
-        }
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return zmd.class;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = wr2Var.m();
-                if (m != null) {
-                    return m.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int s = wr2Var.s(entry.getKey());
-                    if (s != -1) {
-                        Object[] objArr = wr2Var.e;
-                        objArr.getClass();
-                        if (bhf.a(objArr[s], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return wr2Var.containsKey(obj);
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof zmd)) {
+            return false;
+        }
+        zmd zmdVar = (zmd) obj;
+        return this.a == zmdVar.zza() && rmd.a.equals(zmdVar.zzb());
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = wr2Var.m();
-                return m != null ? m.entrySet().iterator() : new dld(wr2Var, (byte) 1);
-            default:
-                Map m2 = wr2Var.m();
-                return m2 != null ? m2.keySet().iterator() : new dld(wr2Var, (byte) 0);
-        }
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (rmd.a.hashCode() ^ 2041407134);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = wr2Var.m();
-                if (m == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!wr2Var.p()) {
-                            int q = wr2Var.q();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = wr2Var.b;
-                            obj2.getClass();
-                            int[] iArr = wr2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = wr2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = wr2Var.e;
-                            objArr2.getClass();
-                            int a = bff.a(key, value, q, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                wr2Var.o(a, q);
-                                wr2Var.h--;
-                                wr2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map m2 = wr2Var.m();
-                if (m2 == null) {
-                    if (wr2Var.v(obj) == wr2.x) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return false;
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + rmd.a + ')';
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        wr2 wr2Var = this.b;
-        switch (b) {
-        }
-        return wr2Var.size();
+    @Override // zmd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // zmd
+    public final rmd zzb() {
+        return rmd.a;
     }
 }

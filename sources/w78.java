@@ -1,110 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class w78 extends FrameLayout implements oxb {
-    public boolean a;
-    public int b;
-    public final int c;
-    public final rxb d;
-    public final FrameLayout e;
-    public final mf0 f;
-    public final TextView h;
-    public final TextView n;
-    public final ImageView r;
-    public boolean s;
-    public String w;
+public final /* synthetic */ class w78 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PasskeysActivity b;
 
-    public w78(int i, rxb rxbVar, Context context) {
-        super(context);
-        this.c = i;
-        this.d = rxbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.e = frameLayout;
-        addView(frameLayout, x2f.d(36, 36.0f, 19, 18.5f, 0.0f, 0.0f, 0.0f));
-        mf0 mf0Var = new mf0(context);
-        this.f = mf0Var;
-        mf0Var.setImageResource(R.drawable.msg2_permissions);
-        a();
-        frameLayout.addView(mf0Var, x2f.e(36, 36, 17));
-        TextView b = abf.b(context, 15.0f, vxb.A6, true, null);
-        this.h = b;
-        b.setSingleLine();
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        b.setEllipsize(truncateAt);
-        addView(b, x2f.d(-1, -2.0f, 55, 72.0f, 8.0f, 46.0f, 0.0f));
-        int i2 = vxb.s6;
-        TextView b2 = abf.b(context, 13.0f, i2, false, null);
-        this.n = b2;
-        b2.setSingleLine();
-        b2.setEllipsize(truncateAt);
-        addView(b2, x2f.d(-1, -2.0f, 55, 72.0f, 31.0f, 46.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.r = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.ic_ab_other);
-        xyb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        int i3 = vxb.c6;
-        tv9 c0 = vxb.c0(vxb.u0(i3, rxbVar), 1, -1);
-        tyb M = xyb.M(i3);
-        imageView.setBackground(c0);
-        xyb.j(imageView, c0, null, M, rxbVar);
-        addView(imageView, x2f.d(32, 32.0f, 21, 0.0f, 0.0f, 13.0f, 0.0f));
+    public /* synthetic */ w78(PasskeysActivity passkeysActivity, byte b) {
+        this.a = b;
+        this.b = passkeysActivity;
     }
 
-    public final void a() {
-        this.b = vxb.p1(0.3f, vxb.u0(vxb.A6, this.d));
-        this.a = true;
-        this.f.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.s) {
-            Paint T0 = vxb.T0(this.d);
-            if (T0 == null) {
-                T0 = vxb.h0;
-            }
-            canvas.drawRect(bm.M(fi6.a0 ? 0.0f : 72.0f), getMeasuredHeight() - 1, getWidth() - bm.M(fi6.a0 ? 72.0f : 0.0f), getMeasuredHeight(), T0);
+    @Override // qmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        PasskeysActivity passkeysActivity = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                ArrayList arrayList2 = passkeysActivity.b;
+                passkeysActivity.addPasskeyRow = -1;
+                String M0 = hi6.M0(2131747271, null);
+                gic gicVar = new gic(2);
+                gicVar.m = M0;
+                gicVar.k = R.raw.passkey;
+                arrayList.add(gicVar);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    TL_account.Passkey passkey = (TL_account.Passkey) arrayList2.get(i);
+                    dc7 dc7Var = new dc7(passkeysActivity, (byte) 10);
+                    int i2 = y78.b;
+                    gic M = gic.M(y78.class);
+                    M.H = passkey;
+                    M.E = dc7Var;
+                    arrayList.add(M);
+                }
+                if (arrayList2.size() + 1 <= passkeysActivity.getMessagesController().n4.H.f()) {
+                    passkeysActivity.addPasskeyRow = arrayList.size();
+                    gic c = gic.c(-1, R.drawable.menu_passkey_add, hi6.M0(2131747292, null));
+                    c.r = true;
+                    arrayList.add(c);
+                }
+                arrayList.add(gic.E(bm.G2(bm.Q2(hi6.M0(2131747277, null), -1, 0, new i38(passkeysActivity, (byte) 5), null), true)));
+                break;
+            default:
+                passkeysActivity.c0((TL_account.Passkey) obj, (String) obj2);
+                break;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(56.0f), TLObject.FLAG_30));
-    }
-
-    @Override // oxb
-    public final void updateColors() {
-        mf0 mf0Var;
-        int p1;
-        try {
-            if (!this.a || (mf0Var = this.f) == null || (p1 = vxb.p1(0.3f, vxb.u0(vxb.A6, this.d))) == this.b) {
-                return;
-            }
-            this.b = p1;
-            mf0Var.setColorFilter(new PorterDuffColorFilter(p1, PorterDuff.Mode.SRC_IN));
-        } catch (Exception e) {
-            zf4.g(e, true);
-        }
-    }
-
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

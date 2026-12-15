@@ -1,206 +1,30 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public abstract class c9f {
-    public static void a(Parcel parcel, int i, Boolean bool) {
-        if (bool == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeInt(bool.booleanValue() ? 1 : 0);
+    public static void a(zj9 zj9Var, yxb yxbVar) {
+        zj9Var.p(cyb.u0(cyb.xi, yxbVar), yxbVar != null ? yxbVar.a() : cyb.I.o());
     }
 
-    public static void b(Parcel parcel, int i, Bundle bundle) {
-        if (bundle == null) {
-            return;
+    public static int b(wl0 wl0Var) {
+        if (wl0Var == null) {
+            return 0;
         }
-        int r = r(parcel, i);
-        parcel.writeBundle(bundle);
-        s(parcel, r);
+        return c(wl0Var) + (Math.max(0, wl0Var.c) > 0 ? bm.M(ds1.l(r4, 1, 24, 28)) : 0);
     }
 
-    public static void c(Parcel parcel, int i, byte[] bArr) {
-        if (bArr == null) {
-            return;
+    public static int c(wl0 wl0Var) {
+        if ((wl0Var == null ? 0 : wl0Var.k.size()) <= 0) {
+            return 0;
         }
-        int r = r(parcel, i);
-        parcel.writeByteArray(bArr);
-        s(parcel, r);
+        return bm.M(((r1 - 1) << 4) + 12);
     }
 
-    public static void d(Parcel parcel, int i, byte[][] bArr) {
-        if (bArr == null) {
-            return;
+    public static int d(wl0 wl0Var) {
+        if ((wl0Var == null ? 0 : wl0Var.k.size()) <= 0) {
+            return 0;
         }
-        int r = r(parcel, i);
-        parcel.writeInt(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            parcel.writeByteArray(bArr2);
-        }
-        s(parcel, r);
-    }
-
-    public static void e(Parcel parcel, int i, Float f) {
-        if (f == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeFloat(f.floatValue());
-    }
-
-    public static void f(Parcel parcel, int i, IBinder iBinder) {
-        if (iBinder == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStrongBinder(iBinder);
-        s(parcel, r);
-    }
-
-    public static void g(Parcel parcel, int i, int[] iArr) {
-        if (iArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeIntArray(iArr);
-        s(parcel, r);
-    }
-
-    public static void h(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        int size = list.size();
-        parcel.writeInt(size);
-        for (int i2 = 0; i2 < size; i2++) {
-            parcel.writeInt(((Integer) list.get(i2)).intValue());
-        }
-        s(parcel, r);
-    }
-
-    public static void i(Parcel parcel, int i, Integer num) {
-        if (num == null) {
-            return;
-        }
-        q(parcel, i, 4);
-        parcel.writeInt(num.intValue());
-    }
-
-    public static void j(Parcel parcel, int i, long[] jArr) {
-        if (jArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeLongArray(jArr);
-        s(parcel, r);
-    }
-
-    public static void k(Parcel parcel, int i, Parcelable parcelable, int i2) {
-        if (parcelable == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcelable.writeToParcel(parcel, i2);
-        s(parcel, r);
-    }
-
-    public static void l(Parcel parcel, int i, String str) {
-        if (str == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeString(str);
-        s(parcel, r);
-    }
-
-    public static void m(Parcel parcel, int i, String[] strArr) {
-        if (strArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStringArray(strArr);
-        s(parcel, r);
-    }
-
-    public static void n(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeStringList(list);
-        s(parcel, r);
-    }
-
-    public static void o(Parcel parcel, int i, Parcelable[] parcelableArr, int i2) {
-        if (parcelableArr == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        parcel.writeInt(parcelableArr.length);
-        for (Parcelable parcelable : parcelableArr) {
-            if (parcelable == null) {
-                parcel.writeInt(0);
-            } else {
-                int dataPosition = parcel.dataPosition();
-                parcel.writeInt(1);
-                int dataPosition2 = parcel.dataPosition();
-                parcelable.writeToParcel(parcel, i2);
-                int dataPosition3 = parcel.dataPosition();
-                parcel.setDataPosition(dataPosition);
-                parcel.writeInt(dataPosition3 - dataPosition2);
-                parcel.setDataPosition(dataPosition3);
-            }
-        }
-        s(parcel, r);
-    }
-
-    public static void p(Parcel parcel, int i, List list) {
-        if (list == null) {
-            return;
-        }
-        int r = r(parcel, i);
-        int size = list.size();
-        parcel.writeInt(size);
-        for (int i2 = 0; i2 < size; i2++) {
-            Parcelable parcelable = (Parcelable) list.get(i2);
-            if (parcelable == null) {
-                parcel.writeInt(0);
-            } else {
-                int dataPosition = parcel.dataPosition();
-                parcel.writeInt(1);
-                int dataPosition2 = parcel.dataPosition();
-                parcelable.writeToParcel(parcel, 0);
-                int dataPosition3 = parcel.dataPosition();
-                parcel.setDataPosition(dataPosition);
-                parcel.writeInt(dataPosition3 - dataPosition2);
-                parcel.setDataPosition(dataPosition3);
-            }
-        }
-        s(parcel, r);
-    }
-
-    public static void q(Parcel parcel, int i, int i2) {
-        parcel.writeInt((i2 << 16) | i);
-    }
-
-    public static int r(Parcel parcel, int i) {
-        parcel.writeInt(i | (-65536));
-        parcel.writeInt(0);
-        return parcel.dataPosition();
-    }
-
-    public static void s(Parcel parcel, int i) {
-        int dataPosition = parcel.dataPosition();
-        parcel.setDataPosition(i - 4);
-        parcel.writeInt(dataPosition - i);
-        parcel.setDataPosition(dataPosition);
+        return bm.M(((r1 - 1) << 4) + 8);
     }
 }

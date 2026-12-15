@@ -1,20 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class c75 extends rt8 {
-    public final /* synthetic */ byte r;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ c75(int i, int i2, int i3, int i4, rxb rxbVar, byte b) {
-        super(i, i2, i3, i4, rxbVar);
-        this.r = b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class c75 extends c4 {
+    public static final Parcelable.Creator<c75> CREATOR = new mkd((byte) 16);
+    public final boolean a;
+
+    public c75(boolean z) {
+        this.a = z;
     }
 
-    @Override // rt8
-    public final int c(int i) {
-        switch (this.r) {
-        }
-        return vxb.C0(i);
+    public final boolean equals(Object obj) {
+        return (obj instanceof c75) && this.a == ((c75) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

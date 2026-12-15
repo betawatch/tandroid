@@ -1,95 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import j$.util.Objects;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class d84 implements u1a {
-    public final fs4 a;
-    public long[] c;
-    public boolean d;
-    public e84 e;
-    public boolean f;
-    public int h;
-    public final vj2 b = new vj2((byte) 26);
-    public long n = -9223372036854775807L;
+public final class d84 implements im7 {
+    public static final hs4 g;
+    public static final hs4 h;
+    public final String a;
+    public final String b;
+    public final long c;
+    public final long d;
+    public final byte[] e;
+    public int f;
 
-    public d84(e84 e84Var, fs4 fs4Var, boolean z) {
-        this.a = fs4Var;
-        this.e = e84Var;
-        this.c = e84Var.b;
-        c(e84Var, z);
+    static {
+        gs4 gs4Var = new gs4();
+        gs4Var.s = tm7.n("application/id3");
+        g = new hs4(gs4Var);
+        gs4 gs4Var2 = new gs4();
+        gs4Var2.s = tm7.n("application/x-scte35");
+        h = new hs4(gs4Var2);
     }
 
-    @Override // u1a
-    public final int a() {
-        return 0;
+    public d84(String str, String str2, long j, long j2, byte[] bArr) {
+        this.a = str;
+        this.b = str2;
+        this.c = j;
+        this.d = j2;
+        this.e = bArr;
     }
 
-    public final void c(e84 e84Var, boolean z) {
-        int i = this.h;
-        long j = -9223372036854775807L;
-        long j2 = i == 0 ? -9223372036854775807L : this.c[i - 1];
-        this.d = z;
-        this.e = e84Var;
-        long[] jArr = e84Var.b;
-        this.c = jArr;
-        long j3 = this.n;
-        if (j3 == -9223372036854775807L) {
-            if (j2 != -9223372036854775807L) {
-                this.h = gmc.b(jArr, j2, false);
-            }
-        } else {
-            int b = gmc.b(jArr, j3, true);
-            this.h = b;
-            if (this.d && b == this.c.length) {
-                j = j3;
-            }
-            this.n = j;
+    @Override // im7
+    public final hs4 a() {
+        String str = this.a;
+        str.getClass();
+        switch (str) {
+            case "urn:scte:scte35:2014:bin":
+                return h;
+            case "https://aomedia.org/emsg/ID3":
+            case "https://developer.apple.com/streaming/emsg-id3":
+                return g;
+            default:
+                return null;
         }
     }
 
-    @Override // u1a
-    public final boolean j() {
-        return true;
+    @Override // im7
+    public final byte[] c() {
+        if (a() != null) {
+            return this.e;
+        }
+        return null;
     }
 
-    @Override // u1a
-    public final int o(long j) {
-        int max = Math.max(this.h, gmc.b(this.c, j, true));
-        int i = max - this.h;
-        this.h = max;
-        return i;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || d84.class != obj.getClass()) {
+            return false;
+        }
+        d84 d84Var = (d84) obj;
+        return this.c == d84Var.c && this.d == d84Var.d && Objects.equals(this.a, d84Var.a) && this.b.equals(d84Var.b) && Arrays.equals(this.e, d84Var.e);
     }
 
-    @Override // u1a
-    public final int t(oq4 oq4Var, nc3 nc3Var, int i) {
-        int i2 = this.h;
-        boolean z = i2 == this.c.length;
-        if (z && !this.d) {
-            nc3Var.setFlags(4);
-            return -4;
+    public final int hashCode() {
+        int i = this.f;
+        if (i != 0) {
+            return i;
         }
-        if ((i & 2) != 0 || !this.f) {
-            oq4Var.c = this.a;
-            this.f = true;
-            return -5;
-        }
-        if (z) {
-            return -3;
-        }
-        if ((i & 1) == 0) {
-            this.h = i2 + 1;
-        }
-        if ((i & 4) == 0) {
-            byte[] o = this.b.o(this.e.a[i2]);
-            nc3Var.c(o.length);
-            nc3Var.c.put(o);
-        }
-        nc3Var.e = this.c[i2];
-        nc3Var.setFlags(1);
-        return -4;
+        String str = this.a;
+        int h2 = zu2.h((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
+        long j = this.c;
+        int i2 = (h2 + ((int) (j ^ (j >>> 32)))) * 31;
+        long j2 = this.d;
+        int hashCode = Arrays.hashCode(this.e) + ((i2 + ((int) (j2 ^ (j2 >>> 32)))) * 31);
+        this.f = hashCode;
+        return hashCode;
     }
 
-    @Override // u1a
-    public final void b() {
+    public final String toString() {
+        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
+    }
+
+    @Override // im7
+    public final void b(qz6 qz6Var) {
     }
 }

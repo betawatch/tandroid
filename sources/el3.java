@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class el3 extends lb6 {
-    public final /* synthetic */ mm3 I;
-    public final /* synthetic */ fl3 J;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-    public el3(fl3 fl3Var, mm3 mm3Var) {
-        this.J = fl3Var;
-        this.I = mm3Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class el3 extends bn0 {
+    @Override // bn0
+    public final int G1() {
+        return bm.M(48.0f);
     }
 
-    @Override // lb6
-    public final int Q0() {
-        mm3 mm3Var = this.I;
-        return (mm3Var.s == 0 && this.J.a0.y3() && mm3Var.w == 2) ? 1 : 0;
+    @Override // dg9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // bn0, dg9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
     }
 }

@@ -1,52 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jge extends t2f {
-    private static final jge zzd;
-    private static volatile jbf zze;
-    private q4f zzc = acf.d;
+public final class jge implements fz7 {
+    public static final jge a = new jge();
 
     static {
-        jge jgeVar = new jge();
-        zzd = jgeVar;
-        t2f.g(jge.class, jgeVar);
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, jbf] */
-    @Override // t2f
-    public final Object d(int i) {
-        jbf jbfVar;
-        switch (she.a[i - 1]) {
-            case 1:
-                return new jge();
-            case 2:
-                return new gge(zzd);
-            case 3:
-                return new ybf(zzd, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001b", new Object[]{"zzc", bhe.class});
-            case 4:
-                return zzd;
-            case 5:
-                jbf jbfVar2 = zze;
-                if (jbfVar2 != null) {
-                    return jbfVar2;
-                }
-                synchronized (jge.class) {
-                    jbf jbfVar3 = zze;
-                    jbfVar = jbfVar3;
-                    if (jbfVar3 == null) {
-                        ?? o2fVar = new o2f();
-                        zze = o2fVar;
-                        jbfVar = o2fVar;
-                    }
-                }
-                return jbfVar;
-            case 6:
-                return (byte) 1;
-            default:
-                oad.b();
-            case 7:
-                return null;
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

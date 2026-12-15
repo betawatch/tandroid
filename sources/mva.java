@@ -1,306 +1,107 @@
 // default package
 
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import java.util.ArrayDeque;
-import java.util.concurrent.Executor;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class mva implements ic3 {
-    public final oh4 a;
-    public final nc3[] e;
-    public final pc3[] f;
-    public int g;
-    public int h;
-    public nc3 i;
-    public lc3 j;
-    public boolean k;
-    public boolean l;
-    public int m;
-    public Executor o;
-    public lva p;
-    public lva q;
-    public final Object b = new Object();
-    public long n = -9223372036854775807L;
-    public final ArrayDeque c = new ArrayDeque();
-    public final ArrayDeque d = new ArrayDeque();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class mva extends View {
+    public final ImageReceiver a;
+    public final ad0 b;
+    public final Paint c;
+    public float d;
+    public boolean e;
+    public ValueAnimator f;
 
-    public mva(nc3[] nc3VarArr, pc3[] pc3VarArr) {
-        this.e = nc3VarArr;
-        this.g = nc3VarArr.length;
-        for (int i = 0; i < this.g; i++) {
-            this.e[i] = f();
+    public mva(Context context) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.a = imageReceiver;
+        this.b = new ad0((yxb) null);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        imageReceiver.q0(bm.M(28.0f));
+        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+    }
+
+    public final void a(boolean z, boolean z2) {
+        ValueAnimator valueAnimator = this.f;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        this.f = pc3VarArr;
-        this.h = pc3VarArr.length;
-        for (int i2 = 0; i2 < this.h; i2++) {
-            this.f[i2] = g();
-        }
-        oh4 oh4Var = new oh4(this);
-        this.a = oh4Var;
-        oh4Var.start();
-    }
-
-    @Override // ic3
-    public final void a(long j) {
-        synchronized (this.b) {
-            a7f.p(this.g == this.e.length || this.k);
-            this.n = j;
-        }
-    }
-
-    @Override // ic3
-    public final Object d() {
-        nc3 nc3Var;
-        synchronized (this.b) {
-            lc3 lc3Var = this.j;
-            if (lc3Var != null) {
-                throw lc3Var;
-            }
-            a7f.p(this.i == null);
-            int i = this.g;
-            if (i == 0) {
-                nc3Var = null;
-            } else {
-                nc3[] nc3VarArr = this.e;
-                int i2 = i - 1;
-                this.g = i2;
-                nc3Var = nc3VarArr[i2];
-            }
-            this.i = nc3Var;
-        }
-        return nc3Var;
-    }
-
-    public nc3 f() {
-        return new nc3(1, 0);
-    }
-
-    @Override // ic3
-    public final void flush() {
-        synchronized (this.b) {
-            this.k = true;
-            this.m = 0;
-            nc3 nc3Var = this.i;
-            if (nc3Var != null) {
-                n(nc3Var, false);
-                this.i = null;
-            }
-            while (!this.c.isEmpty()) {
-                n((nc3) this.c.removeFirst(), false);
-            }
-            while (!this.d.isEmpty()) {
-                ((pc3) this.d.removeFirst()).release();
-            }
-        }
-    }
-
-    public pc3 g() {
-        return new SimpleDecoderOutputBuffer(new ex3(this, (byte) 17));
-    }
-
-    public lc3 h(Throwable th) {
-        return new ms5("Unexpected decode error", th);
-    }
-
-    public abstract lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z);
-
-    public final boolean j() {
-        lc3 h;
-        synchronized (this.b) {
-            while (!this.l) {
-                if (!this.c.isEmpty() && this.h > 0) {
-                    break;
-                }
-                this.b.wait();
-            }
-            if (this.l) {
-                return false;
-            }
-            nc3 nc3Var = (nc3) this.c.removeFirst();
-            pc3[] pc3VarArr = this.f;
-            int i = this.h - 1;
-            this.h = i;
-            pc3 pc3Var = pc3VarArr[i];
-            boolean z = this.k;
-            this.k = false;
-            if (nc3Var.isEndOfStream()) {
-                pc3Var.addFlag(4);
-            } else {
-                pc3Var.timeUs = nc3Var.e;
-                if (nc3Var.isFirstSample()) {
-                    pc3Var.addFlag(TLObject.FLAG_27);
-                }
-                if (!l(nc3Var.e)) {
-                    pc3Var.shouldBeSkipped = true;
-                }
-                try {
-                    h = i(nc3Var, pc3Var, z);
-                } catch (OutOfMemoryError e) {
-                    h = h(e);
-                } catch (RuntimeException e2) {
-                    h = h(e2);
-                }
-                if (h != null) {
-                    synchronized (this.b) {
-                        this.j = h;
-                    }
-                    return false;
-                }
-            }
-            synchronized (this.b) {
-                if (this.k) {
-                    pc3Var.release();
-                } else {
-                    boolean z2 = pc3Var.shouldBeSkipped;
-                    int i2 = this.m;
-                    if (z2) {
-                        this.m = i2 + 1;
-                        pc3Var.release();
-                    } else {
-                        pc3Var.skippedOutputBufferCount = i2;
-                        this.m = 0;
-                        this.d.addLast(pc3Var);
-                        lva lvaVar = this.p;
-                        Executor executor = this.o;
-                        if (lvaVar != null && executor != null) {
-                            executor.execute(lvaVar);
-                        }
-                    }
-                }
-                n(nc3Var, true);
-            }
-            return true;
-        }
-    }
-
-    @Override // ic3
-    /* renamed from: k, reason: merged with bridge method [inline-methods] */
-    public final pc3 c() {
-        synchronized (this.b) {
-            lc3 lc3Var = this.j;
-            if (lc3Var != null) {
-                throw lc3Var;
-            }
-            if (this.d.isEmpty()) {
-                return null;
-            }
-            return (pc3) this.d.removeFirst();
-        }
-    }
-
-    public final boolean l(long j) {
-        boolean z;
-        synchronized (this.b) {
-            long j2 = this.n;
-            z = j2 == -9223372036854775807L || j >= j2;
-        }
-        return z;
-    }
-
-    @Override // ic3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final void e(nc3 nc3Var) {
-        synchronized (this.b) {
-            lc3 lc3Var = this.j;
-            if (lc3Var != null) {
-                throw lc3Var;
-            }
-            a7f.f(nc3Var == this.i);
-            this.c.addLast(nc3Var);
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-            this.i = null;
-        }
-    }
-
-    public final void n(nc3 nc3Var, boolean z) {
-        nc3Var.clear();
-        int i = this.g;
-        this.g = i + 1;
-        this.e[i] = nc3Var;
-        lva lvaVar = this.q;
-        Executor executor = this.o;
-        if (!z || lvaVar == null || executor == null) {
+        if (!z2) {
+            this.d = z ? 1.0f : 0.0f;
+            invalidate();
             return;
         }
-        executor.execute(lvaVar);
+        ValueAnimator duration = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f).setDuration(200L);
+        duration.setInterpolator(f73.f);
+        duration.addUpdateListener(new daa(this, (byte) 11));
+        duration.addListener(new z09((Object) this, (byte) 25));
+        duration.start();
+        this.f = duration;
     }
 
-    public final void o(pc3 pc3Var) {
-        synchronized (this.b) {
-            pc3Var.clear();
-            pc3[] pc3VarArr = this.f;
-            int i = this.h;
-            this.h = i + 1;
-            pc3VarArr[i] = pc3Var;
-            if (!this.c.isEmpty() && this.h > 0) {
-                this.b.notify();
-            }
-        }
+    @Override // android.view.View
+    public final boolean isSelected() {
+        return this.d == 1.0f;
     }
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [lva] */
-    /* JADX WARN: Type inference failed for: r4v2, types: [lva] */
-    public final void p(final hc3 hc3Var, Executor executor) {
-        synchronized (this.b) {
-            this.o = executor;
-            final byte b = 0;
-            this.p = new Runnable() { // from class: lva
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    hc3 hc3Var2 = hc3Var;
-                    switch (b2) {
-                        case 0:
-                            hc3Var2.a();
-                            break;
-                        default:
-                            hc3Var2.c();
-                            break;
-                    }
-                }
-            };
-            final byte b2 = 1;
-            this.q = new Runnable() { // from class: lva
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    hc3 hc3Var2 = hc3Var;
-                    switch (b22) {
-                        case 0:
-                            hc3Var2.a();
-                            break;
-                        default:
-                            hc3Var2.c();
-                            break;
-                    }
-                }
-            };
-        }
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.I();
     }
 
-    public final void q(int i) {
-        int i2 = this.g;
-        nc3[] nc3VarArr = this.e;
-        a7f.p(i2 == nc3VarArr.length);
-        for (nc3 nc3Var : nc3VarArr) {
-            nc3Var.c(i);
-        }
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.K();
     }
 
-    @Override // ic3
-    public void release() {
-        synchronized (this.b) {
-            this.l = true;
-            this.b.notify();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        canvas.save();
+        float f = (this.d * 0.1f) + 0.9f;
+        canvas.scale(f, f);
+        int v0 = cyb.v0(null, cyb.g5, false);
+        Paint paint = this.c;
+        paint.setColor(v0);
+        paint.setAlpha((int) (Color.alpha(paint.getColor()) * this.d));
+        float strokeWidth = paint.getStrokeWidth();
+        RectF rectF = bm.P;
+        rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+        canvas.drawArc(rectF, -90.0f, this.d * 360.0f, false, paint);
+        canvas.restore();
+        if (this.e) {
+            return;
         }
-        try {
-            this.a.join();
-        } catch (InterruptedException unused) {
-            Thread.currentThread().interrupt();
-        }
+        float strokeWidth2 = paint.getStrokeWidth() * 2.5f * this.d;
+        float f2 = 2.0f * strokeWidth2;
+        float width = getWidth() - f2;
+        float height = getHeight() - f2;
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(strokeWidth2, strokeWidth2, width, height);
+        imageReceiver.h(canvas, null);
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        ad0 ad0Var = this.b;
+        ad0Var.k(tLObject);
+        this.a.U(tLObject, ad0Var, null);
+    }
+
+    public void setHideAvatar(boolean z) {
+        this.e = z;
+        invalidate();
     }
 }

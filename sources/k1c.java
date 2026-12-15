@@ -1,55 +1,18 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class k1c extends rb9 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public abstract class k1c {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    static {
-        String str = gmc.a;
-        d = "1";
-        e = "2";
-    }
-
-    public k1c() {
-        this.b = false;
-        this.c = false;
-    }
-
-    @Override // rb9
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // rb9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(rb9.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof k1c)) {
-            return false;
+    public static x74 a() {
+        ThreadLocal threadLocal = a;
+        x74 x74Var = (x74) threadLocal.get();
+        if (x74Var != null) {
+            return x74Var;
         }
-        k1c k1cVar = (k1c) obj;
-        return this.c == k1cVar.c && this.b == k1cVar.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
-    }
-
-    public k1c(boolean z) {
-        this.b = true;
-        this.c = z;
+        am0 am0Var = new am0(Thread.currentThread());
+        threadLocal.set(am0Var);
+        return am0Var;
     }
 }

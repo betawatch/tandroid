@@ -4,38 +4,38 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class h13 extends yhc {
+public final class h13 extends fic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        yhc.h(new h13());
+        fic.h(new h13());
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        qba qbaVar = (qba) view;
-        qbaVar.w = (TLRPC.TL_help_country) zhcVar.H;
-        qbaVar.f();
-        qbaVar.setDivider(z);
-        qbaVar.c(zhcVar.e, false);
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        tba tbaVar = (tba) view;
+        tbaVar.w = (TLRPC.TL_help_country) gicVar.H;
+        tbaVar.f();
+        tbaVar.setDivider(z);
+        tbaVar.c(gicVar.e, false);
     }
 
-    @Override // yhc
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.K(zhcVar2);
+    @Override // fic
+    public final boolean c(gic gicVar, gic gicVar2) {
+        return gicVar.K(gicVar2);
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        qba qbaVar = new qba(context, rxbVar);
-        qbaVar.setBackground(null);
-        return qbaVar;
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        tba tbaVar = new tba(context, yxbVar);
+        tbaVar.setBackground(null);
+        return tbaVar;
     }
 
-    @Override // yhc
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.L(zhcVar2);
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.L(gicVar2);
     }
 }

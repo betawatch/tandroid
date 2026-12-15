@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzet extends spb implements ew4 {
+final class zzet extends zpb implements gw4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ String zzc;
@@ -24,9 +24,9 @@ final class zzet extends spb implements ew4 {
         return zzetVar;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzet) create((zzgr) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzet) create((zzgr) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0041, code lost:
@@ -51,7 +51,7 @@ final class zzet extends spb implements ew4 {
         m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                q8f.b(obj);
+                a9f.b(obj);
                 zzgrVar = (zzgr) this.zze;
                 zzq zzb = zzfp.zzb(this.zzb);
                 String str = this.zzc;
@@ -61,18 +61,18 @@ final class zzet extends spb implements ew4 {
                 obj = zzb.zzb(str, j, this);
             } else {
                 if (i != 1) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     return (zzxx) obj;
                 }
                 zzgrVar = (zzgr) this.zze;
-                q8f.b(obj);
+                a9f.b(obj);
             }
             this.zze = null;
             this.zza = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
         } catch (zzcg e) {
             throw e;
-        } catch (m2c e2) {
+        } catch (u2c e2) {
             throw new zzcg(zzce.zzb, zzcd.zzb, e2.getMessage(), null, 8, null);
         } catch (Exception e3) {
             throw new zzcg(zzce.zzb, zzcd.zzaa, e3.getMessage(), null, 8, null);

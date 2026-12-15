@@ -1,25 +1,38 @@
 // default package
 
-import java.util.LinkedHashSet;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class l44 implements Runnable {
-    public final /* synthetic */ m44 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class l44 implements View.OnClickListener {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ akd b;
+    public final /* synthetic */ h6 c;
 
-    public l44(m44 m44Var) {
-        this.a = m44Var;
+    public l44(h6 h6Var, boolean[] zArr, akd akdVar) {
+        this.c = h6Var;
+        this.a = zArr;
+        this.b = akdVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        String str = this.a.w;
-        x24 x24Var = new x24(this, str, (byte) 3);
-        if (oy3.d(str)) {
-            ncb.H3.c(wkc.t0, str, new tx1((Object) linkedHashSet, (Object) x24Var, (byte) 18));
-        } else {
-            x24Var.run();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        o44 o44Var = (o44) this.c.b;
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
         }
+        zArr[0] = true;
+        de[] deVarArr = {new de(3, null, o44Var.G.getContext())};
+        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
+        o54 o54Var = o44Var.G;
+        String str = o44Var.x;
+        if (str == null) {
+            str = o54Var.X0[0];
+        }
+        tL_messages_getEmojiURL.lang_code = str;
+        bm.g3(new pl7((Object) this, (Object) deVarArr, ConnectionsManager.getInstance(o54Var.d1).sendRequest(tL_messages_getEmojiURL, new oo0((Object) this, (Object) deVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

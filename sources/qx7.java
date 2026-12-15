@@ -1,35 +1,55 @@
 // default package
 
-import java.util.function.ToDoubleFunction;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qx7 implements ToDoubleFunction {
+public final /* synthetic */ class qx7 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ NotificationsCustomSettingsActivity b;
+    public final /* synthetic */ cy7 c;
+    public final /* synthetic */ View d;
 
-    public /* synthetic */ qx7(byte b) {
+    public /* synthetic */ qx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, cy7 cy7Var, View view, int i, byte b) {
         this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = cy7Var;
+        this.d = view;
     }
 
-    @Override // java.util.function.ToDoubleFunction
-    public final double applyAsDouble(Object obj) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        View view = this.d;
+        cy7 cy7Var = this.c;
+        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
+        switch (b) {
             case 0:
-                return ((TLRPC.TL_topPeer) obj).rating;
+                notificationsCustomSettingsActivity.q0(cy7Var, view, false);
+                break;
             case 1:
-                return ((TLRPC.TL_topPeer) obj).rating;
+                notificationsCustomSettingsActivity.g0(cy7Var, view);
+                break;
             case 2:
-                return ((TLRPC.TL_topPeer) obj).rating;
+                notificationsCustomSettingsActivity.m0(cy7Var, view);
+                break;
             case 3:
-                return u0b.U0((TL_stars.starGiftAttributeBackdrop) obj);
+                notificationsCustomSettingsActivity.n0(cy7Var, view);
+                break;
             case 4:
-                return u0b.U0((TL_stars.starGiftAttributePattern) obj);
-            case 5:
-                return u0b.U0((TL_stars.starGiftAttributeModel) obj);
+                notificationsCustomSettingsActivity.g0(cy7Var, view);
+                break;
             default:
-                return ((dqc) obj).a;
+                notificationsCustomSettingsActivity.q0(cy7Var, view, true);
+                break;
         }
+    }
+
+    public /* synthetic */ qx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, cy7 cy7Var, View view, boolean z, byte b) {
+        this.a = b;
+        this.b = notificationsCustomSettingsActivity;
+        this.c = cy7Var;
+        this.d = view;
     }
 }

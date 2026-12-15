@@ -1,113 +1,138 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.view.WindowManager;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class rwc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class rwc extends View {
+    public StaticLayout a;
+    public final RectF b;
+    public final Paint c;
+    public final Paint d;
+    public String e;
+    public final TextPaint f;
+    public int h;
+    public boolean n;
+    public final Drawable r;
+    public final roc s;
 
-    public /* synthetic */ rwc(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rwc(Activity activity) {
+        super(activity);
+        this.b = new RectF();
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.h = 4;
+        this.n = false;
+        this.s = new roc(this, (byte) 22);
+        textPaint.setTextSize(bm.M(15.0f));
+        textPaint.setColor(-1);
+        paint.setColor(hp2.o(-1, rv7.F3));
+        paint2.setColor(hp2.o(-1, rv7.m1));
+        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
+        this.r = drawable;
+        drawable.setBounds(0, 0, bm.M(24.0f), bm.M(24.0f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        switch (this.a) {
-            case 0:
-                ((swc) this.b).c.e();
-                bm.N3(((swc) this.b).a);
-                if (((swc) this.b).getParent() != null) {
-                    WindowManager windowManager = (WindowManager) ((swc) this.b).a.getSystemService("window");
-                    ((swc) this.b).setVisibility(8);
-                    try {
-                        windowManager.removeView((swc) this.b);
-                    } catch (Exception unused) {
-                    }
-                    OrientationHelper.cameraRotationDisabled = false;
-                    break;
-                }
-                break;
-            case 1:
-                ywc ywcVar = (ywc) this.b;
-                AnimatorSet animatorSet = ywcVar.R;
-                ywcVar.K = false;
-                ywcVar.U.e = false;
-                if (ywcVar.V && animatorSet != null) {
-                    animatorSet.cancel();
-                    animatorSet.start();
-                }
-                ywcVar.c();
-                break;
-            case 2:
-                ((gxc) this.b).e.setVisibility(8);
-                break;
-            case 3:
-                ((dzc) this.b).o();
-                break;
-            case 4:
-                z0d z0dVar = (z0d) this.b;
-                if (z0dVar.S0 == animator) {
-                    z0dVar.S0 = null;
-                    break;
-                }
-                break;
-            case 5:
-                x0d x0dVar = (x0d) this.b;
-                x0dVar.n = false;
-                x0dVar.r = null;
-                x0dVar.c.setLayerType(0, null);
-                break;
-            case 6:
-                f1d f1dVar = (f1d) this.b;
-                f1dVar.O = 0.0f;
-                f1dVar.P = 0.0f;
-                f1dVar.c0 = null;
-                break;
-            case 7:
-                f2d f2dVar = (f2d) this.b;
-                f2dVar.J = null;
-                f2dVar.j0 = 1.0f;
-                f2dVar.i0 = 0.0f;
-                f2dVar.h0 = 0.0f;
-                f2dVar.b();
-                break;
-            case 8:
-                s3d s3dVar = (s3d) this.b;
-                EditTextBoldCursor editTextBoldCursor = s3dVar.b;
-                if (s3dVar.s == animator) {
-                    s3dVar.s = null;
-                    s3dVar.a.setVisibility(s3dVar.E ? 4 : 0);
-                    editTextBoldCursor.setVisibility(s3dVar.E ? 0 : 4);
-                    if (s3dVar.E && !s3dVar.F) {
-                        editTextBoldCursor.requestFocus();
-                        bm.H3(editTextBoldCursor);
-                        break;
-                    }
-                }
-                break;
-            case 9:
-                i4d i4dVar = (i4d) this.b;
-                i4dVar.n = null;
-                i4dVar.d.setVisibility(i4dVar.x ? 4 : 0);
-                i4dVar.f.setVisibility(i4dVar.y ? 0 : 4);
-                break;
-            case 10:
-                ((b9d) this.b).f0 = null;
-                break;
-            case 11:
-                ((cad) ((pv) this.b).b).c.setVisibility(4);
-                break;
-            default:
-                ((hed) this.b).L = null;
-                break;
+    public final void a() {
+        roc rocVar = this.s;
+        removeCallbacks(rocVar);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null) {
+            return;
         }
+        String h0 = bm.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
+        String str = this.e;
+        if (str == null || !str.equals(h0)) {
+            this.e = h0;
+            if (this.a == null) {
+                requestLayout();
+            }
+            String str2 = this.e;
+            TextPaint textPaint = this.f;
+            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        postDelayed(rocVar, 300L);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        StaticLayout staticLayout = this.a;
+        int i = 0;
+        int M = staticLayout == null ? 0 : bm.M(21.0f) + staticLayout.getWidth();
+        canvas.save();
+        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
+        canvas.save();
+        if (this.n) {
+            canvas.translate(-bm.M(7.0f), -bm.M(3.0f));
+            this.r.draw(canvas);
+        } else {
+            canvas.translate(0.0f, (getMeasuredHeight() - bm.M(11.0f)) / 2.0f);
+            while (i < 4) {
+                int i2 = i + 1;
+                Paint paint = i2 > this.h ? this.d : this.c;
+                float f = i;
+                float O = bm.O(4.16f) * f;
+                float O2 = bm.O(2.75f) * (3 - i);
+                float O3 = bm.O(2.75f) + (bm.O(4.16f) * f);
+                float M2 = bm.M(11.0f);
+                RectF rectF = this.b;
+                rectF.set(O, O2, O3, M2);
+                canvas.drawRoundRect(rectF, bm.O(0.7f), bm.O(0.7f), paint);
+                i = i2;
+            }
+        }
+        canvas.restore();
+        if (staticLayout != null) {
+            canvas.translate(bm.M(21.0f), 0.0f);
+            staticLayout.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        StaticLayout staticLayout = this.a;
+        if (staticLayout != null) {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
+        } else {
+            setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(15.0f));
+        }
+    }
+
+    public void setSignalBarCount(int i) {
+        this.h = i;
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i) {
+        if (getVisibility() != i) {
+            if (i == 0) {
+                this.e = "00:00";
+                String str = this.e;
+                TextPaint textPaint = this.f;
+                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                a();
+            } else {
+                this.e = null;
+                this.a = null;
+            }
+        }
+        super.setVisibility(i);
     }
 }

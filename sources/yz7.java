@@ -1,55 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class yz7 implements s96, gc1 {
-    public final n96 a;
-    public final xt4 b;
-    public zz7 c;
-    public final /* synthetic */ a08 d;
+public final class yz7 {
+    public static final yz7 a = new yz7();
 
-    public yz7(a08 a08Var, n96 n96Var, xt4 xt4Var) {
-        xt4Var.getClass();
-        this.d = a08Var;
-        this.a = n96Var;
-        this.b = xt4Var;
-        n96Var.a(this);
+    public final OnBackInvokedCallback a(qv4 qv4Var) {
+        qv4Var.getClass();
+        return new up(qv4Var, (byte) 1);
     }
 
-    @Override // s96
-    public final void b(v96 v96Var, l96 l96Var) {
-        if (l96Var == l96.ON_START) {
-            a08 a08Var = this.d;
-            kt ktVar = a08Var.b;
-            xt4 xt4Var = this.b;
-            ktVar.addLast(xt4Var);
-            zz7 zz7Var = new zz7(a08Var, xt4Var);
-            xt4Var.b.add(zz7Var);
-            a08Var.c();
-            xt4Var.c = new z23(0, a08Var, a08.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
-            this.c = zz7Var;
-            return;
-        }
-        if (l96Var != l96.ON_STOP) {
-            if (l96Var == l96.ON_DESTROY) {
-                cancel();
-            }
-        } else {
-            zz7 zz7Var2 = this.c;
-            if (zz7Var2 != null) {
-                zz7Var2.cancel();
-            }
-        }
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
     }
 
-    @Override // gc1
-    public final void cancel() {
-        this.a.b(this);
-        this.b.b.remove(this);
-        zz7 zz7Var = this.c;
-        if (zz7Var != null) {
-            zz7Var.cancel();
-        }
-        this.c = null;
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

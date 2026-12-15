@@ -22,10 +22,10 @@ import org.telegram.tgnet.tl.TL_communities;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class hh3 extends wz0 {
-    public kjc O1;
+    public rjc O1;
     public final TLRPC.Chat P1;
     public final TLRPC.Chat Q1;
     public final boolean R1;
@@ -146,14 +146,14 @@ public final class hh3 extends wz0 {
         this.t2 = false;
         this.u2 = false;
         this.w2 = 10.0f;
-        o0(vxb.u0(vxb.U6, this.H0));
+        o0(cyb.u0(cyb.U6, this.H0));
         this.t1 = true;
         G();
         this.E1 = true;
         this.r2 = z;
-        ag9 ag9Var = this.j1;
+        dg9 dg9Var = this.j1;
         int i3 = this.s0;
-        ag9Var.setPadding(i3, this.w1, i3, bm.M(63.0f));
+        dg9Var.setPadding(i3, this.w1, i3, bm.M(63.0f));
         this.j1.setClipToPadding(false);
         this.j1.setOnItemClickListener(new ch3(this, (byte) 4));
         this.E1 = true;
@@ -166,9 +166,9 @@ public final class hh3 extends wz0 {
         this.j1.y1();
         o61 o61Var = new o61(this.H0, getContext(), true);
         o61Var.f();
-        o61Var.setText(fi6.M0(2131751472, null));
+        o61Var.setText(hi6.M0(2131751472, null));
         o61Var.setOnClickListener(new x81(this, (byte) 29));
-        this.b.addView(o61Var, x2f.f(48.0f, -1, 87, bm.M(10.0f) + this.s0, 0, bm.M(10.0f) + this.s0, bm.M(10.0f)));
+        this.b.addView(o61Var, h3f.f(48.0f, -1, 87, bm.M(10.0f) + this.s0, 0, bm.M(10.0f) + this.s0, bm.M(10.0f)));
         this.P1 = chat;
         this.R1 = bf2.c0(chat);
         this.S1 = arrayList;
@@ -243,7 +243,7 @@ public final class hh3 extends wz0 {
         if (tL_chatBannedRights3.send_reactions) {
             tL_chatBannedRights4.send_reactions = true;
         }
-        ij7.s1(this.a);
+        lj7.s1(this.a);
         this.Z1 = new gh3(this, 0, arrayList2);
         this.a2 = new gh3(this, 1, arrayList2);
         this.b2 = new gh3(this, 3, arrayList2);
@@ -251,18 +251,18 @@ public final class hh3 extends wz0 {
         this.q2 = z2;
         this.Y1 = bf2.p0(chat);
         if (chat.linked_community_id != 0) {
-            this.Q1 = ij7.s1(this.a).M0(Long.valueOf(chat.linked_community_id));
+            this.Q1 = lj7.s1(this.a).M0(Long.valueOf(chat.linked_community_id));
         }
         if (bf2.y(2, this.Q1) && bf2.y(27, this.Q1) && z2) {
-            long d = ri3.d((TLObject) arrayList2.get(0));
+            long d = si3.d((TLObject) arrayList2.get(0));
             this.h2 = d;
-            ij7 s1 = ij7.s1(this.a);
+            lj7 s1 = lj7.s1(this.a);
             long j2 = this.Q1.id;
             ah3 ah3Var = new ah3(this, b);
             TL_communities.TL_communities_getParticipantJoinedChats tL_communities_getParticipantJoinedChats = new TL_communities.TL_communities_getParticipantJoinedChats();
             tL_communities_getParticipantJoinedChats.community = s1.h1(j2);
             tL_communities_getParticipantJoinedChats.participant = s1.j1(d);
-            s1.getConnectionsManager().sendRequestTyped(tL_communities_getParticipantJoinedChats, new tc((byte) 0), new yg7(s1, ah3Var, b));
+            s1.getConnectionsManager().sendRequestTyped(tL_communities_getParticipantJoinedChats, new tc((byte) 0), new bh7(s1, ah3Var, b));
         }
         if (bf2.w(2, chat)) {
             this.d2 = new boolean[arrayList2.size()];
@@ -353,18 +353,18 @@ public final class hh3 extends wz0 {
     }
 
     @Override // wz0
-    public final zf9 B0(ag9 ag9Var) {
-        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, this.n1.getClassGuid(), true, new ah3(this, (byte) 0), this.H0);
-        this.O1 = kjcVar;
-        kjcVar.r = false;
-        return kjcVar;
+    public final cg9 B0(dg9 dg9Var) {
+        rjc rjcVar = new rjc(dg9Var, getContext(), this.a, this.n1.getClassGuid(), true, new ah3(this, (byte) 0), this.H0);
+        this.O1 = rjcVar;
+        rjcVar.r = false;
+        return rjcVar;
     }
 
     @Override // wz0
     public final CharSequence E0() {
         boolean[] zArr;
         if (this.r2) {
-            return this.t2 ? fi6.M0(2131751482, null) : this.u2 ? fi6.M0(2131751464, null) : fi6.G(1, "DeleteReactionOptionsTitle", new Object[0]);
+            return this.t2 ? hi6.M0(2131751482, null) : this.u2 ? hi6.M0(2131751464, null) : hi6.G(1, "DeleteReactionOptionsTitle", new Object[0]);
         }
         int[] iArr = new int[1];
         ArrayList arrayList = this.S1;
@@ -389,7 +389,7 @@ public final class hh3 extends wz0 {
                 }
             }
         }
-        return fi6.G(iArr[0], "DeleteOptionsTitle", new Object[0]);
+        return hi6.G(iArr[0], "DeleteOptionsTitle", new Object[0]);
     }
 
     public final boolean T0() {
@@ -405,7 +405,7 @@ public final class hh3 extends wz0 {
             boolean d = gh3Var.d();
             String str = gh3Var.b;
             if (!d) {
-                zhc A = zhc.A(b, str);
+                gic A = gic.A(b, str);
                 A.N(gh3Var.i > 0);
                 arrayList.add(A);
                 return;
@@ -415,14 +415,14 @@ public final class hh3 extends wz0 {
                 i2 = gh3Var.e != null ? gh3Var.h : i;
             }
             String valueOf = String.valueOf(i2);
-            zhc zhcVar = new zhc(36);
-            zhcVar.d = b;
-            zhcVar.m = str;
-            zhcVar.p = valueOf;
-            zhcVar.N(gh3Var.i > 0);
-            zhcVar.f = gh3Var.f;
-            zhcVar.E = new fd1((Object) this, (Object) gh3Var, (byte) 29);
-            arrayList.add(zhcVar);
+            gic gicVar = new gic(36);
+            gicVar.d = b;
+            gicVar.m = str;
+            gicVar.p = valueOf;
+            gicVar.N(gh3Var.i > 0);
+            gicVar.f = gh3Var.f;
+            gicVar.E = new fd1((Object) this, (Object) gh3Var, (byte) 29);
+            arrayList.add(gicVar);
             if (gh3Var.f) {
                 return;
             }
@@ -430,12 +430,12 @@ public final class hh3 extends wz0 {
                 boolean[] zArr = gh3Var.e;
                 if (zArr == null || zArr[i3]) {
                     TLObject tLObject = (TLObject) gh3Var.c.get(i3);
-                    zhc zhcVar2 = new zhc(37);
-                    zhcVar2.d = (b << 24) | i3;
-                    zhcVar2.H = tLObject;
-                    zhcVar2.N(gh3Var.d[i3]);
-                    zhcVar2.i = 1;
-                    arrayList.add(zhcVar2);
+                    gic gicVar2 = new gic(37);
+                    gicVar2.d = (b << 24) | i3;
+                    gicVar2.H = tLObject;
+                    gicVar2.N(gh3Var.d[i3]);
+                    gicVar2.i = 1;
+                    arrayList.add(gicVar2);
                 }
             }
         }
@@ -470,9 +470,9 @@ public final class hh3 extends wz0 {
         int[] iArr = {i};
         for (int i2 = 0; i2 < gh3Var.g; i2++) {
             TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
-            tL_messages_search.peer = ij7.l1(this.P1);
+            tL_messages_search.peer = lj7.l1(this.P1);
             tL_messages_search.q = "";
-            TLRPC.InputPeer k1 = ij7.k1((TLObject) gh3Var.c.get(i2));
+            TLRPC.InputPeer k1 = lj7.k1((TLObject) gh3Var.c.get(i2));
             tL_messages_search.from_id = k1;
             tL_messages_search.flags |= 1;
             tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
@@ -503,9 +503,9 @@ public final class hh3 extends wz0 {
     @Override // vy0
     public final void Y() {
         Rect rect = bm.Q;
-        ag9 ag9Var = this.j1;
-        rect.set(0, 0, ag9Var.getMeasuredWidth(), ag9Var.getMeasuredHeight() - bm.M(34.0f));
-        ag9Var.setClipBounds(rect);
+        dg9 dg9Var = this.j1;
+        rect.set(0, 0, dg9Var.getMeasuredWidth(), dg9Var.getMeasuredHeight() - bm.M(34.0f));
+        dg9Var.setClipBounds(rect);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -524,21 +524,21 @@ public final class hh3 extends wz0 {
         byte b4 = 0;
         if (z && this.g2 && (participantJoinedChats = this.i2) != null && !participantJoinedChats.creator_chat_ids.isEmpty()) {
             Context context = getContext();
-            rxb rxbVar = this.H0;
+            yxb yxbVar = this.H0;
             int i2 = this.a;
             ArrayList<Long> arrayList = this.i2.creator_chat_ids;
             ch3 ch3Var = new ch3(this, b3);
             bh3 bh3Var = new bh3(this, b4);
             Pattern pattern = dk.a;
-            LinearLayout i3 = ms9.i(context, 1);
+            LinearLayout i3 = ps9.i(context, 1);
             de[] deVarArr = new de[1];
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
-            String M0 = fi6.M0(2131751914, null);
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, yxbVar, context);
+            String M0 = hi6.M0(2131751914, null);
             de deVar = alertDialog$Builder.a;
             deVar.S = M0;
-            deVar.U = bm.V2(fi6.G(arrayList.size(), "CommunityBanWarningMessage", ri3.r(i2, j)));
-            alertDialog$Builder.j(fi6.M0(2131753715, null), new m0(bh3Var, (byte) 13));
-            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            deVar.U = bm.V2(hi6.G(arrayList.size(), "CommunityBanWarningMessage", si3.r(i2, j)));
+            alertDialog$Builder.j(hi6.M0(2131753715, null), new m0(bh3Var, (byte) 13));
+            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
             alertDialog$Builder.n(i3);
             int size = arrayList.size();
             int i4 = 0;
@@ -548,18 +548,18 @@ public final class hh3 extends wz0 {
                 Long l2 = l;
                 de deVar2 = deVar;
                 long longValue = l2.longValue();
-                TLRPC.Chat M02 = ij7.s1(i2).M0(l2);
-                TLRPC.ChatFull N0 = ij7.s1(i2).N0(longValue);
+                TLRPC.Chat M02 = lj7.s1(i2).M0(l2);
+                TLRPC.ChatFull N0 = lj7.s1(i2).N0(longValue);
                 if (M02 == null) {
                     deVar = deVar2;
                 } else {
-                    p91 p91Var = new p91(rxbVar, context, z3);
-                    ((TextView) p91Var.c).setText(ri3.l(M02));
+                    p91 p91Var = new p91(yxbVar, context, z3);
+                    ((TextView) p91Var.c).setText(si3.l(M02));
                     TextView textView = (TextView) p91Var.d;
                     if (N0 != null) {
                         i = size;
                         z2 = 0;
-                        str = fi6.G(N0.participants_count, "Members", new Object[0]);
+                        str = hi6.G(N0.participants_count, "Members", new Object[0]);
                     } else {
                         i = size;
                         z2 = 0;
@@ -567,9 +567,9 @@ public final class hh3 extends wz0 {
                     }
                     textView.setText(str);
                     ((mf0) p91Var.b).g(M02, new ad0(M02));
-                    p91Var.setBackground(vxb.K0(z2));
+                    p91Var.setBackground(cyb.K0(z2));
                     p91Var.setOnClickListener(new xg(deVarArr, ch3Var, longValue, (byte) 0));
-                    i3.addView(p91Var, x2f.o(-1, -2));
+                    i3.addView(p91Var, h3f.o(-1, -2));
                     deVar = deVar2;
                     b4 = z2;
                     z3 = true;
@@ -581,7 +581,7 @@ public final class hh3 extends wz0 {
             deVar3.show();
             TextView textView2 = (TextView) deVar3.d(-1);
             if (textView2 != null) {
-                xyb.X(textView2, vxb.k7, null);
+                ezb.X(textView2, cyb.k7, null);
                 return;
             }
             return;
@@ -593,7 +593,7 @@ public final class hh3 extends wz0 {
         }
         gh3 gh3Var2 = this.Z1;
         int i5 = gh3Var2.i;
-        String G = i5 > 0 ? fi6.G(i5, "UsersReported", new Object[0]) : "";
+        String G = i5 > 0 ? hi6.G(i5, "UsersReported", new Object[0]) : "";
         gh3 gh3Var3 = this.c2;
         if (gh3Var3.i > 0) {
             if (!TextUtils.isEmpty(G)) {
@@ -601,7 +601,7 @@ public final class hh3 extends wz0 {
             }
             boolean z4 = this.X1;
             int i6 = gh3Var3.i;
-            G = z4 ? G.concat(fi6.G(i6, "UsersRestricted", new Object[0])) : G.concat(fi6.G(i6, "UsersBanned", new Object[0]));
+            G = z4 ? G.concat(hi6.G(i6, "UsersRestricted", new Object[0])) : G.concat(hi6.G(i6, "UsersBanned", new Object[0]));
         }
         boolean z5 = this.r2;
         boolean z6 = z5 && !this.t2;
@@ -611,12 +611,12 @@ public final class hh3 extends wz0 {
         if (isEmpty) {
             zu2.u(null, z6 ? 2131746023 : 2131748171, m41.b0(eVar), i7, 36);
         } else {
-            m41.b0(eVar).I(i7, fi6.M0(z6 ? 2131746023 : 2131748171, null), G).j();
+            m41.b0(eVar).I(i7, hi6.M0(z6 ? 2131746023 : 2131748171, null), G).j();
         }
         if (j == 0 || !this.g2) {
             b = 0;
         } else {
-            ij7 s1 = ij7.s1(this.a);
+            lj7 s1 = lj7.s1(this.a);
             long j2 = this.Q1.id;
             b = 0;
             yq0 yq0Var = new yq0(b);
@@ -653,17 +653,17 @@ public final class hh3 extends wz0 {
             public final boolean test(Object obj) {
                 byte b5 = b;
                 hh3 hh3Var = this.b;
-                xa7 xa7Var = (xa7) obj;
+                ab7 ab7Var = (ab7) obj;
                 switch (b5) {
                     case 0:
                         long j3 = hh3Var.T1;
-                        TLRPC.Peer peer = xa7Var.k.peer_id;
+                        TLRPC.Peer peer = ab7Var.k.peer_id;
                         if ((peer != null && peer.chat_id != (-j3)) || j3 == 0) {
                             break;
                         }
                         break;
                     case 1:
-                        TLRPC.Peer peer2 = xa7Var.k.peer_id;
+                        TLRPC.Peer peer2 = ab7Var.k.peer_id;
                         if (peer2 != null) {
                             long j4 = peer2.chat_id;
                             long j5 = hh3Var.T1;
@@ -673,7 +673,7 @@ public final class hh3 extends wz0 {
                         }
                         break;
                     default:
-                        TLRPC.Peer peer3 = xa7Var.k.peer_id;
+                        TLRPC.Peer peer3 = ab7Var.k.peer_id;
                         if (peer3 != null && peer3.chat_id != (-hh3Var.T1)) {
                             break;
                         }
@@ -709,17 +709,17 @@ public final class hh3 extends wz0 {
             public final boolean test(Object obj) {
                 byte b52 = b5;
                 hh3 hh3Var = this.b;
-                xa7 xa7Var = (xa7) obj;
+                ab7 ab7Var = (ab7) obj;
                 switch (b52) {
                     case 0:
                         long j3 = hh3Var.T1;
-                        TLRPC.Peer peer = xa7Var.k.peer_id;
+                        TLRPC.Peer peer = ab7Var.k.peer_id;
                         if ((peer != null && peer.chat_id != (-j3)) || j3 == 0) {
                             break;
                         }
                         break;
                     case 1:
-                        TLRPC.Peer peer2 = xa7Var.k.peer_id;
+                        TLRPC.Peer peer2 = ab7Var.k.peer_id;
                         if (peer2 != null) {
                             long j4 = peer2.chat_id;
                             long j5 = hh3Var.T1;
@@ -729,7 +729,7 @@ public final class hh3 extends wz0 {
                         }
                         break;
                     default:
-                        TLRPC.Peer peer3 = xa7Var.k.peer_id;
+                        TLRPC.Peer peer3 = ab7Var.k.peer_id;
                         if (peer3 != null && peer3.chat_id != (-hh3Var.T1)) {
                             break;
                         }
@@ -750,10 +750,10 @@ public final class hh3 extends wz0 {
                 gh3Var = gh3Var4;
             } else {
                 gh3Var = gh3Var4;
-                ij7.s1(this.a).X(arrayList3, null, null, -chat.id, this.U1, false, this.V1);
+                lj7.s1(this.a).X(arrayList3, null, null, -chat.id, this.U1, false, this.V1);
             }
             if (!arrayList4.isEmpty()) {
-                ij7.s1(this.a).X(arrayList4, null, null, this.T1, this.U1, true, this.V1);
+                lj7.s1(this.a).X(arrayList4, null, null, this.T1, this.U1, true, this.V1);
             }
         }
         gh3Var3.c(new ch3(this, (byte) 3));
@@ -791,17 +791,17 @@ public final class hh3 extends wz0 {
                     public final boolean test(Object obj) {
                         byte b52 = b2;
                         hh3 hh3Var = this.b;
-                        xa7 xa7Var = (xa7) obj;
+                        ab7 ab7Var = (ab7) obj;
                         switch (b52) {
                             case 0:
                                 long j3 = hh3Var.T1;
-                                TLRPC.Peer peer = xa7Var.k.peer_id;
+                                TLRPC.Peer peer = ab7Var.k.peer_id;
                                 if ((peer != null && peer.chat_id != (-j3)) || j3 == 0) {
                                     break;
                                 }
                                 break;
                             case 1:
-                                TLRPC.Peer peer2 = xa7Var.k.peer_id;
+                                TLRPC.Peer peer2 = ab7Var.k.peer_id;
                                 if (peer2 != null) {
                                     long j4 = peer2.chat_id;
                                     long j5 = hh3Var.T1;
@@ -811,7 +811,7 @@ public final class hh3 extends wz0 {
                                 }
                                 break;
                             default:
-                                TLRPC.Peer peer3 = xa7Var.k.peer_id;
+                                TLRPC.Peer peer3 = ab7Var.k.peer_id;
                                 if (peer3 != null && peer3.chat_id != (-hh3Var.T1)) {
                                     break;
                                 }
@@ -822,17 +822,17 @@ public final class hh3 extends wz0 {
                 }).filter(new gn1(tLObject, b2)).map(new h10((byte) 6)).collect(Collectors.toCollection(new hn1((byte) 0)));
                 if (z5 && (tLObject instanceof TLRPC.User) && arrayList5.size() == 1) {
                     TLRPC.TL_messages_reportReaction tL_messages_reportReaction = new TLRPC.TL_messages_reportReaction();
-                    tL_messages_reportReaction.peer = ij7.l1(chat);
-                    tL_messages_reportReaction.user_id = ij7.s1(this.a).q1((TLRPC.User) tLObject);
+                    tL_messages_reportReaction.peer = lj7.l1(chat);
+                    tL_messages_reportReaction.user_id = lj7.s1(this.a).q1((TLRPC.User) tLObject);
                     tL_messages_reportReaction.id = arrayList5.get(0).intValue();
                     ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_reportReaction, null);
                 } else {
                     TLRPC.TL_channels_reportSpam tL_channels_reportSpam = new TLRPC.TL_channels_reportSpam();
-                    tL_channels_reportSpam.channel = ij7.i1(chat);
+                    tL_channels_reportSpam.channel = lj7.i1(chat);
                     if (tLObject instanceof TLRPC.User) {
-                        tL_channels_reportSpam.participant = ij7.n1((TLRPC.User) tLObject);
+                        tL_channels_reportSpam.participant = lj7.n1((TLRPC.User) tLObject);
                     } else if (tLObject instanceof TLRPC.Chat) {
-                        tL_channels_reportSpam.participant = ij7.l1((TLRPC.Chat) tLObject);
+                        tL_channels_reportSpam.participant = lj7.l1((TLRPC.Chat) tLObject);
                     }
                     tL_channels_reportSpam.id = arrayList5;
                     ConnectionsManager.getInstance(this.a).sendRequest(tL_channels_reportSpam, null);
@@ -850,7 +850,7 @@ public final class hh3 extends wz0 {
 
     @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
     public final void dismiss() {
-        SharedPreferences.Editor edit = ij7.s1(this.a).a4.edit();
+        SharedPreferences.Editor edit = lj7.s1(this.a).a4.edit();
         edit.putBoolean("delete_report", this.Z1.a());
         edit.putBoolean("delete_deleteAll", this.a2.a());
         edit.putBoolean("delete_ban", !this.X1 && this.c2.a());
@@ -861,7 +861,7 @@ public final class hh3 extends wz0 {
     @Override // vy0
     public final void l0() {
         super.l0();
-        int u0 = vxb.u0(vxb.U6, this.H0);
+        int u0 = cyb.u0(cyb.U6, this.H0);
         if (u0 != this.x2) {
             this.x2 = u0;
             o0(u0);

@@ -4,7 +4,7 @@ import android.os.Build;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l62 implements Runnable {
     public final /* synthetic */ byte a;
@@ -44,12 +44,12 @@ public final /* synthetic */ class l62 implements Runnable {
                 break;
             case 5:
                 boolean z6 = ChatAttachAlertPhotoLayout.W1;
-                yua yuaVar = chatAttachAlertPhotoLayout.d.h2;
+                bva bvaVar = chatAttachAlertPhotoLayout.d.h2;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout popupLayout = chatAttachAlertPhotoLayout.N.getPopupLayout();
-                hva menuOverlay = yuaVar.getMenuOverlay();
-                if (menuOverlay != null && yuaVar.c.a[0] != null && yuaVar.getTitlesAlpha() > 0.0f) {
-                    if (!menuOverlay.e(yuaVar) || !menuOverlay.I) {
-                        menuOverlay.f(yuaVar, null, popupLayout);
+                kva menuOverlay = bvaVar.getMenuOverlay();
+                if (menuOverlay != null && bvaVar.c.a[0] != null && bvaVar.getTitlesAlpha() > 0.0f) {
+                    if (!menuOverlay.e(bvaVar) || !menuOverlay.I) {
+                        menuOverlay.f(bvaVar, null, popupLayout);
                         break;
                     } else {
                         menuOverlay.a(true);

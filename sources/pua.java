@@ -1,143 +1,254 @@
 // default package
 
-import android.content.Context;
-import android.content.IntentFilter;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import android.os.Build;
-import android.os.SystemClock;
-import android.telephony.SubscriptionManager;
-import android.text.TextUtils;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.tl.TL_account;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class pua extends zg0 {
-    public static final pua[] e = new pua[4];
-    public static volatile long f;
-    public static volatile boolean h;
-    public final rua a;
-    public volatile TL_account.simBindState b;
-    public int c;
-    public nua d;
+public final class pua extends ng0 {
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public byte[] n;
+    public int o;
+    public int p;
+    public byte[] q;
 
-    public pua(int i) {
-        super(i);
-        this.a = new rua(i);
-    }
-
-    public static pua b(int i) {
-        pua puaVar;
-        pua[] puaVarArr = e;
-        pua puaVar2 = puaVarArr[i];
-        if (puaVar2 != null) {
-            return puaVar2;
-        }
-        synchronized (pua.class) {
-            puaVar = puaVarArr[i];
-            if (puaVar == null) {
-                puaVar = new pua(i);
-                puaVarArr[i] = puaVar;
-            }
-        }
-        return puaVar;
-    }
-
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:20:0x0050 -> B:17:0x0053). Please report as a decompilation issue!!! */
-    public static void c() {
-        boolean z;
-        if (h) {
-            return;
-        }
-        h = true;
-        Context context = a.b;
-        try {
-            z = context.getPackageManager().hasSystemFeature("android.hardware.telephony");
-        } catch (Exception unused) {
-            z = false;
-        }
-        if (z) {
-            try {
-                td.o(context, new ss((byte) 4), new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), 4);
-            } catch (Throwable th) {
-                zf4.g(th, true);
-            }
-            try {
-                SubscriptionManager subscriptionManager = (SubscriptionManager) context.getSystemService("telephony_subscription_service");
-                if (subscriptionManager != null) {
-                    oua ouaVar = new oua();
-                    ouaVar.a = true;
-                    if (Build.VERSION.SDK_INT >= 30) {
-                        subscriptionManager.addOnSubscriptionsChangedListener(context.getMainExecutor(), ouaVar);
-                    } else {
-                        subscriptionManager.addOnSubscriptionsChangedListener(ouaVar);
+    @Override // w30
+    public final void d(ByteBuffer byteBuffer) {
+        int limit;
+        int position;
+        while (byteBuffer.hasRemaining() && !this.g.hasRemaining()) {
+            boolean z = this.k;
+            if (!z) {
+                int limit2 = byteBuffer.limit();
+                byteBuffer.limit(Math.min(limit2, byteBuffer.position() + this.n.length));
+                int limit3 = byteBuffer.limit() - 1;
+                while (true) {
+                    if (limit3 < byteBuffer.position()) {
+                        position = byteBuffer.position();
+                        break;
                     }
+                    if (Math.abs((byteBuffer.get(limit3 - 1) & 255) | (byteBuffer.get(limit3) << 8)) > 1024) {
+                        int i = this.i;
+                        position = ((limit3 / i) * i) + i;
+                        break;
+                    }
+                    limit3 -= 2;
                 }
-            } catch (Throwable th2) {
-                zf4.g(th2, true);
+                if (position == byteBuffer.position()) {
+                    this.k = true;
+                } else {
+                    byteBuffer.limit(Math.min(position, byteBuffer.capacity()));
+                    l(byteBuffer.remaining()).put(byteBuffer).flip();
+                }
+                byteBuffer.limit(limit2);
+            } else {
+                if (!z) {
+                    prb.a();
+                    return;
+                }
+                k7f.p(this.o < this.n.length);
+                int limit4 = byteBuffer.limit();
+                int position2 = byteBuffer.position() + 1;
+                while (true) {
+                    if (position2 >= byteBuffer.limit()) {
+                        limit = byteBuffer.limit();
+                        break;
+                    }
+                    if (Math.abs((byteBuffer.get(position2 - 1) & 255) | (byteBuffer.get(position2) << 8)) > 1024) {
+                        int i2 = this.i;
+                        limit = (position2 / i2) * i2;
+                        break;
+                    }
+                    position2 += 2;
+                }
+                int position3 = limit - byteBuffer.position();
+                int i3 = this.o;
+                int i4 = this.p;
+                int i5 = i3 + i4;
+                byte[] bArr = this.n;
+                if (i5 < bArr.length) {
+                    i3 = bArr.length;
+                } else {
+                    i5 = i4 - (bArr.length - i3);
+                }
+                int i6 = i3 - i5;
+                boolean z2 = limit < limit4;
+                int min = Math.min(position3, i6);
+                byteBuffer.limit(byteBuffer.position() + min);
+                byteBuffer.get(this.n, i5, min);
+                int i7 = this.p + min;
+                this.p = i7;
+                k7f.p(i7 <= this.n.length);
+                boolean z3 = z2 && position3 < i6;
+                n(z3);
+                if (z3) {
+                    this.k = false;
+                    this.m = 0;
+                }
+                byteBuffer.limit(limit4);
             }
         }
     }
 
-    public final TL_account.inputSimBindDiagnosticEvent a(String str) {
-        int i;
-        Context context = a.b;
-        TL_account.inputSimBindDiagnosticEvent inputsimbinddiagnosticevent = new TL_account.inputSimBindDiagnosticEvent();
-        inputsimbinddiagnosticevent.event_id = String.format(Locale.US, "%016x", Long.valueOf(Utilities.b.nextLong()));
-        inputsimbinddiagnosticevent.trigger = str;
-        String str2 = "other";
-        try {
-            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");
-            Network activeNetwork = connectivityManager != null ? connectivityManager.getActiveNetwork() : null;
-            NetworkCapabilities networkCapabilities = activeNetwork != null ? connectivityManager.getNetworkCapabilities(activeNetwork) : null;
-            if (networkCapabilities == null) {
-                str2 = "offline";
-            } else if (networkCapabilities.hasTransport(1) || networkCapabilities.hasTransport(3)) {
-                str2 = "wifi";
-            } else if (networkCapabilities.hasTransport(0)) {
-                str2 = "cellular";
+    @Override // ng0
+    public final void i() {
+        if (isActive()) {
+            int i = this.b.b << 1;
+            this.i = i;
+            int i2 = ((((((int) ((100000 * r0.a) / 1000000)) * i) / 2) / i) * i) << 1;
+            if (this.n.length != i2) {
+                this.n = new byte[i2];
+                this.q = new byte[i2];
             }
-        } catch (Throwable unused) {
         }
-        inputsimbinddiagnosticevent.network = str2;
-        inputsimbinddiagnosticevent.client_date = (int) (System.currentTimeMillis() / 1000);
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        f68 d = sua.d(context);
-        int[] iArr = new int[1];
-        inputsimbinddiagnosticevent.subscriptions = sua.e(context, iArr);
-        inputsimbinddiagnosticevent.check_duration_ms = (int) Math.min(3600000L, SystemClock.elapsedRealtime() - elapsedRealtime);
-        inputsimbinddiagnosticevent.active_subscription_count = iArr[0];
-        inputsimbinddiagnosticevent.flags |= 10;
-        byte b = d.b;
-        inputsimbinddiagnosticevent.sim_present = b == 1;
-        if (b == 1) {
-            TL_account.inputSimInfo inputsiminfo = new TL_account.inputSimInfo();
-            int[] iArr2 = (int[]) d.c;
-            if (iArr2.length == 1) {
-                inputsiminfo.subscription_id = iArr2[0];
-                inputsiminfo.flags |= 1;
-            } else if (iArr2.length > 1) {
-                inputsiminfo.ambiguous = true;
-            }
-            String str3 = (String) d.e;
-            inputsiminfo.carrier = str3;
-            inputsimbinddiagnosticevent.sim = ((inputsiminfo.flags & 1) == 0 && !inputsiminfo.ambiguous && TextUtils.isEmpty(str3)) ? null : inputsiminfo;
-        }
-        if (this.b != null && (i = this.c) > 0) {
-            inputsimbinddiagnosticevent.cached_state_age_seconds = Math.max(0, Math.min(31536000, inputsimbinddiagnosticevent.client_date - i));
-            inputsimbinddiagnosticevent.flags |= 512;
-        }
-        return inputsimbinddiagnosticevent;
+        this.k = false;
+        this.l = 0L;
+        this.m = 0;
+        this.o = 0;
+        this.p = 0;
     }
 
-    public final void d(TL_account.updateSimBindState updatesimbindstate) {
-        if (updatesimbindstate.state == null) {
+    @Override // ng0, w30
+    public final boolean isActive() {
+        return super.isActive() && this.j;
+    }
+
+    @Override // ng0
+    public final void j() {
+        if (this.p > 0) {
+            n(true);
+            this.m = 0;
+        }
+    }
+
+    @Override // ng0
+    public final void k() {
+        this.j = false;
+        byte[] bArr = nmc.b;
+        this.n = bArr;
+        this.q = bArr;
+    }
+
+    public final int m(int i) {
+        int length = ((((int) ((2000000 * this.b.a) / 1000000)) - this.m) * this.i) - (this.n.length / 2);
+        k7f.p(length >= 0);
+        int min = (int) Math.min((i * 0.2f) + 0.5f, length);
+        int i2 = this.i;
+        return (min / i2) * i2;
+    }
+
+    public final void n(boolean z) {
+        int length;
+        int m;
+        int i = this.p;
+        byte[] bArr = this.n;
+        if (i == bArr.length || z) {
+            if (this.m == 0) {
+                if (z) {
+                    o(i, 3);
+                    length = i;
+                } else {
+                    k7f.p(i >= bArr.length / 2);
+                    length = this.n.length / 2;
+                    o(length, 0);
+                }
+                m = length;
+            } else if (z) {
+                int length2 = i - (bArr.length / 2);
+                int length3 = (bArr.length / 2) + length2;
+                int m2 = m(length2) + (this.n.length / 2);
+                o(m2, 2);
+                m = m2;
+                length = length3;
+            } else {
+                length = i - (bArr.length / 2);
+                m = m(length);
+                o(m, 1);
+            }
+            if (!(length % this.i == 0)) {
+                prb.b(qaf.a("bytesConsumed is not aligned to frame size: %s", Integer.valueOf(length)));
+                return;
+            }
+            k7f.p(i >= m);
+            this.p -= length;
+            int i2 = this.o + length;
+            this.o = i2;
+            this.o = i2 % this.n.length;
+            this.m = (m / this.i) + this.m;
+            this.l += (length - m) / r2;
+        }
+    }
+
+    public final void o(int i, int i2) {
+        if (i == 0) {
             return;
         }
-        Utilities.d.b(new hra((Object) this, (Object) updatesimbindstate, (byte) 2));
+        k7f.f(this.p >= i);
+        int i3 = this.o;
+        if (i2 == 2) {
+            int i4 = this.p;
+            int i5 = i3 + i4;
+            byte[] bArr = this.n;
+            if (i5 <= bArr.length) {
+                System.arraycopy(bArr, i5 - i, this.q, 0, i);
+            } else {
+                int length = i4 - (bArr.length - i3);
+                byte[] bArr2 = this.q;
+                if (length >= i) {
+                    System.arraycopy(bArr, length - i, bArr2, 0, i);
+                } else {
+                    int i6 = i - length;
+                    System.arraycopy(bArr, bArr.length - i6, bArr2, 0, i6);
+                    System.arraycopy(this.n, 0, this.q, i6, length);
+                }
+            }
+        } else {
+            int i7 = i3 + i;
+            byte[] bArr3 = this.n;
+            int length2 = bArr3.length;
+            byte[] bArr4 = this.q;
+            if (i7 <= length2) {
+                System.arraycopy(bArr3, i3, bArr4, 0, i);
+            } else {
+                int length3 = bArr3.length - i3;
+                System.arraycopy(bArr3, i3, bArr4, 0, length3);
+                System.arraycopy(this.n, 0, this.q, length3, i - length3);
+            }
+        }
+        k7f.c(i, "sizeToOutput is not aligned to frame size: %s", i % this.i == 0);
+        k7f.p(this.o < this.n.length);
+        byte[] bArr5 = this.q;
+        k7f.c(i, "byteOutput size is not aligned to frame size %s", i % this.i == 0);
+        if (i2 != 3) {
+            int i8 = (i / this.i) - 1;
+            for (int i9 = 0; i9 < i; i9 += 2) {
+                int i10 = i9 + 1;
+                int i11 = (bArr5[i9] & 255) | (bArr5[i10] << 8);
+                int i12 = 10;
+                if (i2 == 0) {
+                    int i13 = i9 / this.i;
+                    if (i8 != 0) {
+                        i12 = ((((i13 * 1000) / i8) * (-90)) / 1000) + 100;
+                    }
+                } else if (i2 == 2) {
+                    i12 = i8 == 0 ? 100 : ((((i9 / this.i) * 90000) / i8) / 1000) + 10;
+                }
+                int i14 = (i11 * i12) / 100;
+                if (i14 >= 32767) {
+                    bArr5[i9] = -1;
+                    bArr5[i10] = Byte.MAX_VALUE;
+                } else if (i14 <= -32768) {
+                    bArr5[i9] = 0;
+                    bArr5[i10] = Byte.MIN_VALUE;
+                } else {
+                    bArr5[i9] = (byte) (i14 & rv7.d4);
+                    bArr5[i10] = (byte) (i14 >> 8);
+                }
+            }
+        }
+        l(i).put(bArr5, 0, i).flip();
     }
 }

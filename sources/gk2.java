@@ -10,13 +10,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class gk2 implements u1a, fha, bh6, fh6 {
-    public final s1a[] E;
+public final class gk2 implements x1a, iha, dh6, hh6 {
+    public final v1a[] E;
     public final vj2 F;
     public bk2 G;
-    public fs4 H;
+    public hs4 H;
     public y83 I;
     public long J;
     public long K;
@@ -30,52 +30,52 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
     public boolean S;
     public final int a;
     public final int[] b;
-    public final fs4[] c;
+    public final hs4[] c;
     public final boolean[] d;
     public final kd3 e;
     public final y83 f;
     public final kq h;
-    public final ohf n;
-    public final s37 r;
+    public final yhf n;
+    public final v37 r;
     public final w41 s;
     public final ArrayList w;
     public final List x;
-    public final s1a y;
+    public final v1a y;
 
-    public gk2(int i, int[] iArr, fs4[] fs4VarArr, kd3 kd3Var, y83 y83Var, s37 s37Var, long j, mu3 mu3Var, ju3 ju3Var, ohf ohfVar, kq kqVar, boolean z, long j2, ni9 ni9Var) {
+    public gk2(int i, int[] iArr, hs4[] hs4VarArr, kd3 kd3Var, y83 y83Var, v37 v37Var, long j, ou3 ou3Var, lu3 lu3Var, yhf yhfVar, kq kqVar, boolean z, long j2, qi9 qi9Var) {
         this.a = i;
         this.b = iArr;
-        this.c = fs4VarArr;
+        this.c = hs4VarArr;
         this.e = kd3Var;
         this.f = y83Var;
         this.h = kqVar;
-        this.n = ohfVar;
-        this.r = ni9Var != null ? new s37((Object) ni9Var, (byte) 5) : new s37("ChunkSampleStream");
+        this.n = yhfVar;
+        this.r = qi9Var != null ? new v37((Object) qi9Var, (byte) 5) : new v37("ChunkSampleStream");
         this.s = new w41((byte) 2);
         ArrayList arrayList = new ArrayList();
         this.w = arrayList;
         this.x = DesugarCollections.unmodifiableList(arrayList);
         int length = iArr.length;
-        this.E = new s1a[length];
+        this.E = new v1a[length];
         this.d = new boolean[length];
         int i2 = length + 1;
         int[] iArr2 = new int[i2];
-        s1a[] s1aVarArr = new s1a[i2];
-        mu3Var.getClass();
-        s1a s1aVar = new s1a(s37Var, mu3Var, ju3Var);
-        this.y = s1aVar;
+        v1a[] v1aVarArr = new v1a[i2];
+        ou3Var.getClass();
+        v1a v1aVar = new v1a(v37Var, ou3Var, lu3Var);
+        this.y = v1aVar;
         iArr2[0] = i;
-        s1aVarArr[0] = s1aVar;
+        v1aVarArr[0] = v1aVar;
         int i3 = 0;
         while (i3 < length) {
-            s1a s1aVar2 = new s1a(s37Var, null, null);
-            this.E[i3] = s1aVar2;
+            v1a v1aVar2 = new v1a(v37Var, null, null);
+            this.E[i3] = v1aVar2;
             int i4 = i3 + 1;
-            s1aVarArr[i4] = s1aVar2;
+            v1aVarArr[i4] = v1aVar2;
             iArr2[i4] = this.b[i3];
             i3 = i4;
         }
-        this.F = new vj2((Object) iArr2, (Object) s1aVarArr, (byte) 8);
+        this.F = new vj2((Object) iArr2, (Object) v1aVarArr, (byte) 8);
         this.J = j;
         this.K = j;
         this.R = Long.MIN_VALUE;
@@ -95,11 +95,11 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         }
         int i2 = 0;
         do {
-            s1a[] s1aVarArr = this.E;
-            if (i2 >= s1aVarArr.length) {
+            v1a[] v1aVarArr = this.E;
+            if (i2 >= v1aVarArr.length) {
                 return false;
             }
-            v = s1aVarArr[i2].v();
+            v = v1aVarArr[i2].v();
             i2++;
         } while (v <= zh0Var.e(i2));
         return true;
@@ -122,11 +122,11 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
             }
             this.L = i + 1;
             zh0 zh0Var = (zh0) this.w.get(i);
-            fs4 fs4Var = zh0Var.d;
-            if (!fs4Var.equals(this.H)) {
-                this.h.i(this.a, fs4Var, zh0Var.e, zh0Var.f, zh0Var.h);
+            hs4 hs4Var = zh0Var.d;
+            if (!hs4Var.equals(this.H)) {
+                this.h.i(this.a, hs4Var, zh0Var.e, zh0Var.f, zh0Var.h);
             }
-            this.H = fs4Var;
+            this.H = hs4Var;
         }
     }
 
@@ -144,27 +144,27 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
 
     public final void F(y83 y83Var) {
         this.I = y83Var;
-        s1a s1aVar = this.y;
-        s1aVar.l();
-        gu3 gu3Var = s1aVar.h;
-        if (gu3Var != null) {
-            gu3Var.c(s1aVar.e);
-            s1aVar.h = null;
-            s1aVar.g = null;
+        v1a v1aVar = this.y;
+        v1aVar.l();
+        iu3 iu3Var = v1aVar.h;
+        if (iu3Var != null) {
+            iu3Var.c(v1aVar.e);
+            v1aVar.h = null;
+            v1aVar.g = null;
         }
-        for (s1a s1aVar2 : this.E) {
-            s1aVar2.l();
-            gu3 gu3Var2 = s1aVar2.h;
-            if (gu3Var2 != null) {
-                gu3Var2.c(s1aVar2.e);
-                s1aVar2.h = null;
-                s1aVar2.g = null;
+        for (v1a v1aVar2 : this.E) {
+            v1aVar2.l();
+            iu3 iu3Var2 = v1aVar2.h;
+            if (iu3Var2 != null) {
+                iu3Var2.c(v1aVar2.e);
+                v1aVar2.h = null;
+                v1aVar2.g = null;
             }
         }
         this.r.d0(this);
     }
 
-    @Override // u1a
+    @Override // x1a
     public final int a() {
         if (this.N) {
             return 2;
@@ -172,12 +172,12 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         return this.O ? 4 : 0;
     }
 
-    @Override // u1a
+    @Override // x1a
     public final void b() {
-        s37 s37Var = this.r;
-        s37Var.b();
+        v37 v37Var = this.r;
+        v37Var.b();
         this.y.C();
-        if (s37Var.Y()) {
+        if (v37Var.Y()) {
             return;
         }
         kd3 kd3Var = this.e;
@@ -188,23 +188,23 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         kd3Var.a.b();
     }
 
-    @Override // fh6
+    @Override // hh6
     public final void c() {
-        s1a s1aVar = this.y;
-        s1aVar.G(true);
-        gu3 gu3Var = s1aVar.h;
-        if (gu3Var != null) {
-            gu3Var.c(s1aVar.e);
-            s1aVar.h = null;
-            s1aVar.g = null;
+        v1a v1aVar = this.y;
+        v1aVar.G(true);
+        iu3 iu3Var = v1aVar.h;
+        if (iu3Var != null) {
+            iu3Var.c(v1aVar.e);
+            v1aVar.h = null;
+            v1aVar.g = null;
         }
-        for (s1a s1aVar2 : this.E) {
-            s1aVar2.G(true);
-            gu3 gu3Var2 = s1aVar2.h;
-            if (gu3Var2 != null) {
-                gu3Var2.c(s1aVar2.e);
-                s1aVar2.h = null;
-                s1aVar2.g = null;
+        for (v1a v1aVar2 : this.E) {
+            v1aVar2.G(true);
+            iu3 iu3Var2 = v1aVar2.h;
+            if (iu3Var2 != null) {
+                iu3Var2.c(v1aVar2.e);
+                v1aVar2.h = null;
+                v1aVar2.g = null;
             }
         }
         for (id3 id3Var : this.e.h) {
@@ -216,27 +216,27 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         y83 y83Var = this.I;
         if (y83Var != null) {
             synchronized (y83Var) {
-                wo8 wo8Var = (wo8) y83Var.E.remove(this);
-                if (wo8Var != null) {
-                    s1a s1aVar3 = wo8Var.a;
-                    s1aVar3.G(true);
-                    gu3 gu3Var3 = s1aVar3.h;
-                    if (gu3Var3 != null) {
-                        gu3Var3.c(null);
-                        s1aVar3.h = null;
-                        s1aVar3.g = null;
+                zo8 zo8Var = (zo8) y83Var.E.remove(this);
+                if (zo8Var != null) {
+                    v1a v1aVar3 = zo8Var.a;
+                    v1aVar3.G(true);
+                    iu3 iu3Var3 = v1aVar3.h;
+                    if (iu3Var3 != null) {
+                        iu3Var3.c(null);
+                        v1aVar3.h = null;
+                        v1aVar3.g = null;
                     }
                 }
             }
         }
     }
 
-    @Override // fha
+    @Override // iha
     public final boolean d() {
         return this.r.Y();
     }
 
-    @Override // fha
+    @Override // iha
     public final long g() {
         if (B()) {
             return this.J;
@@ -247,27 +247,27 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         return y().n;
     }
 
-    @Override // bh6
-    public final void i(eh6 eh6Var, long j, long j2, boolean z) {
-        bk2 bk2Var = (bk2) eh6Var;
+    @Override // dh6
+    public final void i(gh6 gh6Var, long j, long j2, boolean z) {
+        bk2 bk2Var = (bk2) gh6Var;
         this.G = null;
         this.M = null;
-        yg6 yg6Var = new yg6(bk2Var.a, bk2Var.b, j);
-        ubb ubbVar = bk2Var.r;
-        yg6Var.d = ubbVar.c;
-        yg6Var.e = ubbVar.d;
-        yg6Var.f = j2;
-        yg6Var.g = ubbVar.b;
-        zg6 zg6Var = new zg6(yg6Var);
+        ah6 ah6Var = new ah6(bk2Var.a, bk2Var.b, j);
+        xbb xbbVar = bk2Var.r;
+        ah6Var.d = xbbVar.c;
+        ah6Var.e = xbbVar.d;
+        ah6Var.f = j2;
+        ah6Var.g = xbbVar.b;
+        bh6 bh6Var = new bh6(ah6Var);
         this.n.getClass();
-        this.h.o(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n);
+        this.h.o(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n);
         if (z) {
             return;
         }
         if (B()) {
             this.y.G(false);
-            for (s1a s1aVar : this.E) {
-                s1aVar.G(false);
+            for (v1a v1aVar : this.E) {
+                v1aVar.G(false);
             }
         } else if (bk2Var instanceof zh0) {
             ArrayList arrayList = this.w;
@@ -279,95 +279,95 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         this.f.c(this);
     }
 
-    @Override // u1a
+    @Override // x1a
     public final boolean j() {
         return !B() && this.y.A(this.S);
     }
 
-    @Override // bh6
-    public final void l(eh6 eh6Var, long j, long j2) {
-        bk2 bk2Var = (bk2) eh6Var;
+    @Override // dh6
+    public final void l(gh6 gh6Var, long j, long j2) {
+        bk2 bk2Var = (bk2) gh6Var;
         this.G = null;
         kd3 kd3Var = this.e;
         id3[] id3VarArr = kd3Var.h;
-        if (bk2Var instanceof yv5) {
-            int e = kd3Var.i.e(((yv5) bk2Var).d);
+        if (bk2Var instanceof aw5) {
+            int e = kd3Var.i.e(((aw5) bk2Var).d);
             id3 id3Var = id3VarArr[e];
             if (id3Var.d == null) {
                 x41 x41Var = id3Var.a;
                 x41Var.getClass();
                 ck2 a = x41Var.a();
                 if (a != null) {
-                    sk9 sk9Var = id3Var.b;
-                    id3VarArr[e] = new id3(id3Var.e, sk9Var, id3Var.c, id3Var.a, id3Var.f, new jj2(a, sk9Var.c, (byte) 1));
+                    vk9 vk9Var = id3Var.b;
+                    id3VarArr[e] = new id3(id3Var.e, vk9Var, id3Var.c, id3Var.a, id3Var.f, new jj2(a, vk9Var.c, (byte) 1));
                 }
             }
         }
-        wo8 wo8Var = kd3Var.g;
-        if (wo8Var != null) {
-            long j3 = wo8Var.d;
+        zo8 zo8Var = kd3Var.g;
+        if (zo8Var != null) {
+            long j3 = zo8Var.d;
             if (j3 == -9223372036854775807L || bk2Var.n > j3) {
-                wo8Var.d = bk2Var.n;
+                zo8Var.d = bk2Var.n;
             }
-            wo8Var.e.h = true;
+            zo8Var.e.h = true;
         }
-        yg6 yg6Var = new yg6(bk2Var.a, bk2Var.b, j);
-        ubb ubbVar = bk2Var.r;
-        yg6Var.d = ubbVar.c;
-        yg6Var.e = ubbVar.d;
-        yg6Var.f = j2;
-        yg6Var.g = ubbVar.b;
-        zg6 zg6Var = new zg6(yg6Var);
+        ah6 ah6Var = new ah6(bk2Var.a, bk2Var.b, j);
+        xbb xbbVar = bk2Var.r;
+        ah6Var.d = xbbVar.c;
+        ah6Var.e = xbbVar.d;
+        ah6Var.f = j2;
+        ah6Var.g = xbbVar.b;
+        bh6 bh6Var = new bh6(ah6Var);
         this.n.getClass();
-        this.h.q(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n);
+        this.h.q(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n);
         this.f.c(this);
     }
 
-    @Override // u1a
+    @Override // x1a
     public final int o(long j) {
         boolean z = !this.P && C();
         if (B() || z || this.Q) {
             return 0;
         }
         boolean z2 = this.S;
-        s1a s1aVar = this.y;
-        int x = s1aVar.x(j, z2);
+        v1a v1aVar = this.y;
+        int x = v1aVar.x(j, z2);
         zh0 zh0Var = this.M;
         if (zh0Var != null) {
-            x = Math.min(x, zh0Var.e(0) - s1aVar.v());
+            x = Math.min(x, zh0Var.e(0) - v1aVar.v());
         }
-        s1aVar.L(x);
+        v1aVar.L(x);
         D();
         return x;
     }
 
-    @Override // bh6
-    public final void r(eh6 eh6Var, long j, long j2, int i) {
-        bk2 bk2Var = (bk2) eh6Var;
-        yg6 yg6Var = new yg6(bk2Var.a, bk2Var.b, j);
+    @Override // dh6
+    public final void r(gh6 gh6Var, long j, long j2, int i) {
+        bk2 bk2Var = (bk2) gh6Var;
+        ah6 ah6Var = new ah6(bk2Var.a, bk2Var.b, j);
         if (i != 0) {
-            ubb ubbVar = bk2Var.r;
-            yg6Var.d = ubbVar.c;
-            yg6Var.e = ubbVar.d;
-            yg6Var.f = j2;
-            yg6Var.g = ubbVar.b;
+            xbb xbbVar = bk2Var.r;
+            ah6Var.d = xbbVar.c;
+            ah6Var.e = xbbVar.d;
+            ah6Var.f = j2;
+            ah6Var.g = xbbVar.b;
         }
-        this.h.u(new zg6(yg6Var), bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, i);
+        this.h.u(new bh6(ah6Var), bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, i);
     }
 
-    @Override // u1a
-    public final int t(oq4 oq4Var, nc3 nc3Var, int i) {
+    @Override // x1a
+    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
         boolean z = !this.P && C();
         if (B() || z || this.Q) {
             return -3;
         }
         zh0 zh0Var = this.M;
-        s1a s1aVar = this.y;
-        if (zh0Var != null && zh0Var.e(0) <= s1aVar.v()) {
+        v1a v1aVar = this.y;
+        if (zh0Var != null && zh0Var.e(0) <= v1aVar.v()) {
             return -3;
         }
         D();
-        return s1aVar.F(oq4Var, nc3Var, i, this.S);
+        return v1aVar.F(qq4Var, nc3Var, i, this.S);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:61:0x00ca, code lost:
@@ -377,11 +377,11 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
     /* JADX WARN: Removed duplicated region for block: B:17:0x03e1  */
     /* JADX WARN: Removed duplicated region for block: B:23:0x03f4  */
     /* JADX WARN: Removed duplicated region for block: B:54:0x0468  */
-    @Override // fha
+    @Override // iha
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean u(nh6 nh6Var) {
+    public final boolean u(ph6 ph6Var) {
         long j;
         List list;
         w41 w41Var;
@@ -389,7 +389,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         boolean z;
         id3[] id3VarArr;
         long j3;
-        s37 s37Var;
+        v37 v37Var;
         w41 w41Var2;
         List list2;
         boolean z2;
@@ -397,7 +397,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         long j5;
         long j6;
         Object hy2Var;
-        mb9 mb9Var;
+        pb9 pb9Var;
         long j7;
         boolean z3;
         boolean z4;
@@ -407,8 +407,8 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         if (this.S) {
             return false;
         }
-        s37 s37Var2 = this.r;
-        if (s37Var2.Y() || s37Var2.T()) {
+        v37 v37Var2 = this.r;
+        if (v37Var2.Y() || v37Var2.T()) {
             return false;
         }
         boolean B = B();
@@ -425,49 +425,49 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         w41 w41Var3 = this.s;
         if (ti0Var == null) {
             w41Var = w41Var3;
-            long j9 = nh6Var.a;
+            long j9 = ph6Var.a;
             long j10 = j - j9;
             j2 = -9223372036854775807L;
             z = B;
-            long T = gmc.T(kd3Var.j.b(kd3Var.k).b) + gmc.T(kd3Var.j.a) + j;
-            wo8 wo8Var = kd3Var.g;
-            if (wo8Var != null) {
-                xo8 xo8Var = wo8Var.e;
-                u83 u83Var = xo8Var.f;
-                vv9 vv9Var = xo8Var.b;
+            long T = nmc.T(kd3Var.j.b(kd3Var.k).b) + nmc.T(kd3Var.j.a) + j;
+            zo8 zo8Var = kd3Var.g;
+            if (zo8Var != null) {
+                ap8 ap8Var = zo8Var.e;
+                u83 u83Var = ap8Var.f;
+                yv9 yv9Var = ap8Var.b;
                 if (!u83Var.d) {
                     z3 = false;
-                } else if (xo8Var.n) {
+                } else if (ap8Var.n) {
                     z3 = true;
                 } else {
-                    Map.Entry ceilingEntry = xo8Var.e.ceilingEntry(Long.valueOf(u83Var.h));
+                    Map.Entry ceilingEntry = ap8Var.e.ceilingEntry(Long.valueOf(u83Var.h));
                     if (ceilingEntry == null || ((Long) ceilingEntry.getValue()).longValue() >= T) {
                         z3 = false;
                     } else {
                         long longValue = ((Long) ceilingEntry.getKey()).longValue();
-                        d93 d93Var = (d93) vv9Var.b;
+                        d93 d93Var = (d93) yv9Var.b;
                         long j11 = d93Var.P;
                         if (j11 == -9223372036854775807L || j11 < longValue) {
                             d93Var.P = longValue;
                         }
                         z3 = true;
                     }
-                    if (z3 && xo8Var.h) {
-                        xo8Var.n = true;
-                        xo8Var.h = false;
-                        d93 d93Var2 = (d93) vv9Var.b;
+                    if (z3 && ap8Var.h) {
+                        ap8Var.n = true;
+                        ap8Var.h = false;
+                        d93 d93Var2 = (d93) yv9Var.b;
                         d93Var2.I.removeCallbacks(d93Var2.x);
                         d93Var2.D();
                     }
                 }
             }
-            long T2 = gmc.T(gmc.E(kd3Var.f));
+            long T2 = nmc.T(nmc.E(kd3Var.f));
             u83 u83Var2 = kd3Var.j;
             long j12 = u83Var2.a;
-            long T3 = j12 == -9223372036854775807L ? -9223372036854775807L : T2 - gmc.T(j12 + u83Var2.b(kd3Var.k).b);
-            vs6 vs6Var = list3.isEmpty() ? null : (vs6) ds1.p(1, list3);
+            long T3 = j12 == -9223372036854775807L ? -9223372036854775807L : T2 - nmc.T(j12 + u83Var2.b(kd3Var.k).b);
+            xs6 xs6Var = list3.isEmpty() ? null : (xs6) ds1.p(1, list3);
             int length = kd3Var.i.length();
-            ws6[] ws6VarArr = new ws6[length];
+            ys6[] ys6VarArr = new ys6[length];
             int i = 0;
             while (true) {
                 id3VarArr = kd3Var.h;
@@ -479,25 +479,25 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                 long j13 = T3;
                 long j14 = id3Var.f;
                 long j15 = id3Var.e;
-                ohf ohfVar = ws6.z;
+                yhf yhfVar = ys6.z;
                 if (e93Var == null) {
-                    ws6VarArr[i] = ohfVar;
+                    ys6VarArr[i] = yhfVar;
                 } else {
                     e93Var.getClass();
                     long F = e93Var.F(j15, T2) + j14;
                     long b = id3Var.b(T2);
-                    if (vs6Var != null) {
-                        j7 = vs6Var.b();
+                    if (xs6Var != null) {
+                        j7 = xs6Var.b();
                     } else {
                         e93 e93Var2 = id3Var.d;
                         e93Var2.getClass();
-                        j7 = gmc.j(e93Var2.A0(j, j15) + j14, F, b);
+                        j7 = nmc.j(e93Var2.A0(j, j15) + j14, F, b);
                     }
                     long j16 = j7;
                     if (j16 < F) {
-                        ws6VarArr[i] = ohfVar;
+                        ys6VarArr[i] = yhfVar;
                     } else {
-                        ws6VarArr[i] = new jd3(kd3Var.b(i), j16, b);
+                        ys6VarArr[i] = new jd3(kd3Var.b(i), j16, b);
                     }
                 }
                 i++;
@@ -511,14 +511,14 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                 long d = id3VarArr[0].d(id3VarArr[0].b(T2));
                 u83 u83Var3 = kd3Var.j;
                 long j19 = u83Var3.a;
-                long min = Math.min(j19 == -9223372036854775807L ? -9223372036854775807L : T2 - gmc.T(j19 + u83Var3.b(kd3Var.k).b), d) - j9;
+                long min = Math.min(j19 == -9223372036854775807L ? -9223372036854775807L : T2 - nmc.T(j19 + u83Var3.b(kd3Var.k).b), d) - j9;
                 j18 = 0;
                 j3 = Math.max(0L, min);
             }
-            s37Var = s37Var2;
+            v37Var = v37Var2;
             w41Var2 = w41Var;
             long j20 = j18;
-            kd3Var.i.b(j9, j10, j3, list3, ws6VarArr);
+            kd3Var.i.b(j9, j10, j3, list3, ys6VarArr);
             int d2 = kd3Var.i.d();
             SystemClock.elapsedRealtime();
             id3 b2 = kd3Var.b(d2);
@@ -527,31 +527,31 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
             e93 e93Var3 = b2.d;
             gi0 gi0Var = b2.c;
             x41 x41Var = b2.a;
-            sk9 sk9Var = b2.b;
+            vk9 vk9Var = b2.b;
             if (x41Var != null) {
-                mb9 mb9Var2 = x41Var.r == null ? sk9Var.e : null;
+                pb9 pb9Var2 = x41Var.r == null ? vk9Var.e : null;
                 if (e93Var3 == null) {
                     list2 = list3;
-                    mb9Var = sk9Var.d();
+                    pb9Var = vk9Var.d();
                 } else {
                     list2 = list3;
-                    mb9Var = null;
+                    pb9Var = null;
                 }
-                if (mb9Var2 != null || mb9Var != null) {
+                if (pb9Var2 != null || pb9Var != null) {
                     ca3 ca3Var = kd3Var.e;
-                    fs4 n = kd3Var.i.n();
+                    hs4 n = kd3Var.i.n();
                     int o = kd3Var.i.o();
                     Object r = kd3Var.i.r();
-                    if (mb9Var2 != null) {
-                        mb9 a = mb9Var2.a(mb9Var, gi0Var.a);
+                    if (pb9Var2 != null) {
+                        pb9 a = pb9Var2.a(pb9Var, gi0Var.a);
                         if (a != null) {
-                            mb9Var2 = a;
+                            pb9Var2 = a;
                         }
                     } else {
-                        mb9Var.getClass();
-                        mb9Var2 = mb9Var;
+                        pb9Var.getClass();
+                        pb9Var2 = pb9Var;
                     }
-                    w41Var2.c = new yv5(ca3Var, ase.a(sk9Var, gi0Var.a, mb9Var2, 0), n, o, r, b2.a);
+                    w41Var2.c = new aw5(ca3Var, kse.a(vk9Var, gi0Var.a, pb9Var2, 0), n, o, r, b2.a);
                     z4 = w41Var2.b;
                     bk2Var = (bk2) w41Var2.c;
                     w41Var2.c = null;
@@ -577,8 +577,8 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                                             long j25 = this.J;
                                             if (j24 < j25) {
                                                 this.y.t = j25;
-                                                for (s1a s1aVar : this.E) {
-                                                    s1aVar.t = this.J;
+                                                for (v1a v1aVar : this.E) {
+                                                    v1aVar.t = this.J;
                                                 }
                                                 this.O = this.N;
                                             }
@@ -586,17 +586,17 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                                             this.J = j2;
                                         }
                                         zh0Var.y = vj2Var;
-                                        s1a[] s1aVarArr = (s1a[]) vj2Var.c;
-                                        int[] iArr = new int[s1aVarArr.length];
-                                        for (int i2 = 0; i2 < s1aVarArr.length; i2++) {
-                                            iArr[i2] = s1aVarArr[i2].z();
+                                        v1a[] v1aVarArr = (v1a[]) vj2Var.c;
+                                        int[] iArr = new int[v1aVarArr.length];
+                                        for (int i2 = 0; i2 < v1aVarArr.length; i2++) {
+                                            iArr[i2] = v1aVarArr[i2].z();
                                         }
                                         zh0Var.E = iArr;
                                         this.w.add(zh0Var);
-                                    } else if (bk2Var instanceof yv5) {
-                                        ((yv5) bk2Var).w = vj2Var;
+                                    } else if (bk2Var instanceof aw5) {
+                                        ((aw5) bk2Var).w = vj2Var;
                                     }
-                                    s37Var.s0(bk2Var, this, this.n.v3(bk2Var.c));
+                                    v37Var.s0(bk2Var, this, this.n.v3(bk2Var.c));
                                     return true;
                                 }
                                 j8 = j2;
@@ -632,13 +632,13 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                 } else {
                     z2 = z9;
                 }
-                if (vs6Var != null) {
-                    j5 = vs6Var.b();
+                if (xs6Var != null) {
+                    j5 = xs6Var.b();
                     j4 = b3;
                 } else {
                     e93Var3.getClass();
                     j4 = b3;
-                    j5 = gmc.j(e93Var3.A0(j, j21) + j22, F2, j4);
+                    j5 = nmc.j(e93Var3.A0(j, j21) + j22, F2, j4);
                 }
                 long j26 = j5;
                 if (j26 < F2) {
@@ -664,14 +664,14 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                                 long j29 = list2.isEmpty() ? j27 : -9223372036854775807L;
                                 ca3 ca3Var2 = kd3Var.e;
                                 int i3 = kd3Var.d;
-                                fs4 n2 = kd3Var.i.n();
+                                hs4 n2 = kd3Var.i.n();
                                 int o2 = kd3Var.i.o();
                                 Object r2 = kd3Var.i.r();
                                 long e = b2.e(j26);
                                 e93Var3.getClass();
-                                mb9 V = e93Var3.V(j26 - j22);
+                                pb9 V = e93Var3.V(j26 - j22);
                                 if (x41Var == null) {
-                                    hy2Var = new awa(ca3Var2, ase.a(sk9Var, gi0Var.a, V, b2.f(j26, j17) ? 0 : 8), n2, o2, r2, e, b2.d(j26), j26, i3, n2);
+                                    hy2Var = new dwa(ca3Var2, kse.a(vk9Var, gi0Var.a, V, b2.f(j26, j17) ? 0 : 8), n2, o2, r2, e, b2.d(j26), j26, i3, n2);
                                 } else {
                                     int i4 = 1;
                                     int i5 = 1;
@@ -681,7 +681,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                                             break;
                                         }
                                         e93Var3.getClass();
-                                        mb9 a2 = V.a(e93Var3.V((j26 + i4) - j22), gi0Var.a);
+                                        pb9 a2 = V.a(e93Var3.V((j26 + i4) - j22), gi0Var.a);
                                         if (a2 == null) {
                                             break;
                                         }
@@ -691,7 +691,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                                     }
                                     long j30 = (j26 + i5) - j6;
                                     long d4 = b2.d(j30);
-                                    hy2Var = new hy2(ca3Var2, ase.a(sk9Var, gi0Var.a, V, b2.f(j30, j17) ? 0 : 8), n2, o2, r2, e, d4, j29, (j21 == -9223372036854775807L || j21 > d4) ? -9223372036854775807L : j21, j26, i5, qm7.k(n2.t) ? e : -sk9Var.c, b2.a);
+                                    hy2Var = new hy2(ca3Var2, kse.a(vk9Var, gi0Var.a, V, b2.f(j30, j17) ? 0 : 8), n2, o2, r2, e, d4, j29, (j21 == -9223372036854775807L || j21 > d4) ? -9223372036854775807L : j21, j26, i5, tm7.k(n2.t) ? e : -vk9Var.c, b2.a);
                                 }
                                 w41Var2.c = hy2Var;
                             } else {
@@ -718,7 +718,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         z = B;
         w41Var = w41Var3;
         j2 = -9223372036854775807L;
-        s37Var = s37Var2;
+        v37Var = v37Var2;
         w41Var2 = w41Var;
         z4 = w41Var2.b;
         bk2Var = (bk2) w41Var2.c;
@@ -734,7 +734,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         return true;
     }
 
-    @Override // fha
+    @Override // iha
     public final long v() {
         if (this.S) {
             return Long.MIN_VALUE;
@@ -754,14 +754,14 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
         return Math.max(j, this.y.s());
     }
 
-    @Override // fha
+    @Override // iha
     public final void w(long j) {
         boolean z;
-        s37 s37Var = this.r;
-        if (s37Var.T() || B()) {
+        v37 v37Var = this.r;
+        if (v37Var.T() || B()) {
             return;
         }
-        boolean Y = s37Var.Y();
+        boolean Y = v37Var.Y();
         List list = this.x;
         kd3 kd3Var = this.e;
         ArrayList arrayList = this.w;
@@ -778,7 +778,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                     return;
                 }
             }
-            s37Var.s();
+            v37Var.s();
             if (z2) {
                 this.M = (zh0) bk2Var;
                 return;
@@ -796,7 +796,7 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
             z = false;
         }
         if (min < arrayList.size()) {
-            a7f.p(!s37Var.Y());
+            k7f.p(!v37Var.Y());
             int size = arrayList.size();
             while (true) {
                 if (min >= size) {
@@ -827,18 +827,18 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
     public final zh0 x(int i) {
         ArrayList arrayList = this.w;
         zh0 zh0Var = (zh0) arrayList.get(i);
-        gmc.Y(i, arrayList.size(), arrayList);
+        nmc.Y(i, arrayList.size(), arrayList);
         this.L = Math.max(this.L, arrayList.size());
         int i2 = 0;
         this.y.o(zh0Var.e(0));
         while (true) {
-            s1a[] s1aVarArr = this.E;
-            if (i2 >= s1aVarArr.length) {
+            v1a[] v1aVarArr = this.E;
+            if (i2 >= v1aVarArr.length) {
                 return zh0Var;
             }
-            s1a s1aVar = s1aVarArr[i2];
+            v1a v1aVar = v1aVarArr[i2];
             i2++;
-            s1aVar.o(zh0Var.e(i2));
+            v1aVar.o(zh0Var.e(i2));
         }
     }
 
@@ -849,56 +849,56 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
     /* JADX WARN: Removed duplicated region for block: B:14:0x023e  */
     /* JADX WARN: Removed duplicated region for block: B:25:0x0265  */
     /* JADX WARN: Removed duplicated region for block: B:31:0x0299  */
-    @Override // bh6
+    @Override // dh6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final ch6 z(eh6 eh6Var, long j, long j2, IOException iOException, int i) {
-        ohf ohfVar;
+    public final eh6 z(gh6 gh6Var, long j, long j2, IOException iOException, int i) {
+        yhf yhfVar;
         boolean z;
         boolean z2;
         ArrayList arrayList;
         boolean z3;
         long j3;
         boolean z4;
-        ch6 ch6Var;
+        eh6 eh6Var;
         boolean a;
-        bk2 bk2Var = (bk2) eh6Var;
-        ubb ubbVar = bk2Var.r;
-        fs4 fs4Var = bk2Var.d;
+        bk2 bk2Var = (bk2) gh6Var;
+        xbb xbbVar = bk2Var.r;
+        hs4 hs4Var = bk2Var.d;
         long j4 = bk2Var.h;
-        long j5 = ubbVar.b;
+        long j5 = xbbVar.b;
         boolean z5 = bk2Var instanceof zh0;
         ArrayList arrayList2 = this.w;
         int size = arrayList2.size() - 1;
         boolean z6 = (j5 != 0 && z5 && A(size)) ? false : true;
-        yg6 yg6Var = new yg6(bk2Var.a, bk2Var.b, j);
-        ubb ubbVar2 = bk2Var.r;
-        yg6Var.d = ubbVar2.c;
-        yg6Var.e = ubbVar2.d;
-        yg6Var.f = j2;
-        yg6Var.g = j5;
-        zg6 zg6Var = new zg6(yg6Var);
-        gmc.i0(j4);
-        gmc.i0(bk2Var.n);
+        ah6 ah6Var = new ah6(bk2Var.a, bk2Var.b, j);
+        xbb xbbVar2 = bk2Var.r;
+        ah6Var.d = xbbVar2.c;
+        ah6Var.e = xbbVar2.d;
+        ah6Var.f = j2;
+        ah6Var.g = j5;
+        bh6 bh6Var = new bh6(ah6Var);
+        nmc.i0(j4);
+        nmc.i0(bk2Var.n);
         qd qdVar = new qd(iOException, i, (byte) 8);
         kd3 kd3Var = this.e;
         id3[] id3VarArr = kd3Var.h;
-        wha whaVar = kd3Var.b;
-        ohf ohfVar2 = this.n;
+        zha zhaVar = kd3Var.b;
+        yhf yhfVar2 = this.n;
         if (z6) {
-            wo8 wo8Var = kd3Var.g;
-            if (wo8Var != null) {
-                long j6 = wo8Var.d;
+            zo8 zo8Var = kd3Var.g;
+            if (zo8Var != null) {
+                long j6 = zo8Var.d;
                 boolean z7 = j6 != -9223372036854775807L && j6 < j4;
-                xo8 xo8Var = wo8Var.e;
-                if (xo8Var.f.d) {
-                    if (!xo8Var.n) {
+                ap8 ap8Var = zo8Var.e;
+                if (ap8Var.f.d) {
+                    if (!ap8Var.n) {
                         if (z7) {
-                            if (xo8Var.h) {
-                                xo8Var.n = true;
-                                xo8Var.h = false;
-                                d93 d93Var = (d93) xo8Var.b.b;
+                            if (ap8Var.h) {
+                                ap8Var.n = true;
+                                ap8Var.h = false;
+                                d93 d93Var = (d93) ap8Var.b.b;
                                 d93Var.I.removeCallbacks(d93Var.x);
                                 d93Var.D();
                             }
@@ -906,125 +906,125 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                     }
                     z2 = z5;
                     arrayList = arrayList2;
-                    ohfVar = ohfVar2;
+                    yhfVar = yhfVar2;
                     z = z6;
                     z3 = true;
                     z4 = true;
                     if (z4) {
                         if (z) {
-                            ch6Var = s37.y;
+                            eh6Var = v37.y;
                             if (z2) {
-                                a7f.p(x(size) == bk2Var ? z3 : false);
+                                k7f.p(x(size) == bk2Var ? z3 : false);
                                 if (arrayList.isEmpty()) {
                                     this.J = this.K;
                                 }
                             }
-                            if (ch6Var == null) {
-                                ohfVar.getClass();
-                                long w3 = ohf.w3(qdVar);
-                                ch6Var = w3 != -9223372036854775807L ? new ch6(0, w3) : s37.E;
+                            if (eh6Var == null) {
+                                yhfVar.getClass();
+                                long w3 = yhf.w3(qdVar);
+                                eh6Var = w3 != -9223372036854775807L ? new eh6(0, w3) : v37.E;
                             }
-                            ch6 ch6Var2 = ch6Var;
-                            a = ch6Var2.a();
-                            this.h.r(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
+                            eh6 eh6Var2 = eh6Var;
+                            a = eh6Var2.a();
+                            this.h.r(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
                             if (!a) {
                                 this.G = null;
-                                ohfVar.getClass();
+                                yhfVar.getClass();
                                 this.f.c(this);
                             }
-                            return ch6Var2;
+                            return eh6Var2;
                         }
-                        zpd.f("ChunkSampleStream", "Ignoring attempt to cancel non-cancelable load.");
+                        jqd.f("ChunkSampleStream", "Ignoring attempt to cancel non-cancelable load.");
                     }
-                    ch6Var = null;
-                    if (ch6Var == null) {
+                    eh6Var = null;
+                    if (eh6Var == null) {
                     }
-                    ch6 ch6Var22 = ch6Var;
-                    a = ch6Var22.a();
-                    this.h.r(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
+                    eh6 eh6Var22 = eh6Var;
+                    a = eh6Var22.a();
+                    this.h.r(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
                     if (!a) {
                     }
-                    return ch6Var22;
+                    return eh6Var22;
                 }
             }
-            if (!kd3Var.j.d && (bk2Var instanceof vs6) && (iOException instanceof uo5) && ((uo5) iOException).c == 404) {
+            if (!kd3Var.j.d && (bk2Var instanceof xs6) && (iOException instanceof wo5) && ((wo5) iOException).c == 404) {
                 id3 id3Var = id3VarArr[kd3Var.i.e(bk2Var.d)];
                 long c = id3Var.c();
                 if (c != -1 && c != 0) {
                     e93 e93Var = id3Var.d;
                     e93Var.getClass();
-                    if (((vs6) bk2Var).b() > ((e93Var.P1() + id3Var.f) + c) - 1) {
+                    if (((xs6) bk2Var).b() > ((e93Var.P1() + id3Var.f) + c) - 1) {
                         kd3Var.m = true;
                         z2 = z5;
                         arrayList = arrayList2;
-                        ohfVar = ohfVar2;
+                        yhfVar = yhfVar2;
                         z = z6;
                         z3 = true;
                         z4 = true;
                         if (z4) {
                         }
-                        ch6Var = null;
-                        if (ch6Var == null) {
+                        eh6Var = null;
+                        if (eh6Var == null) {
                         }
-                        ch6 ch6Var222 = ch6Var;
-                        a = ch6Var222.a();
-                        this.h.r(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
+                        eh6 eh6Var222 = eh6Var;
+                        a = eh6Var222.a();
+                        this.h.r(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
                         if (!a) {
                         }
-                        return ch6Var222;
+                        return eh6Var222;
                     }
                 }
             }
-            id3 id3Var2 = id3VarArr[kd3Var.i.e(fs4Var)];
-            sk9 sk9Var = id3Var2.b;
+            id3 id3Var2 = id3VarArr[kd3Var.i.e(hs4Var)];
+            vk9 vk9Var = id3Var2.b;
             gi0 gi0Var = id3Var2.c;
-            gi0 b0 = whaVar.b0(sk9Var.b);
+            gi0 b0 = zhaVar.b0(vk9Var.b);
             if (b0 == null || gi0Var.equals(b0)) {
-                aa4 aa4Var = kd3Var.i;
-                wu5 wu5Var = id3Var2.b.b;
-                ohfVar = ohfVar2;
+                ca4 ca4Var = kd3Var.i;
+                yu5 yu5Var = id3Var2.b.b;
+                yhfVar = yhfVar2;
                 z = z6;
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 z2 = z5;
-                int length = aa4Var.length();
+                int length = ca4Var.length();
                 arrayList = arrayList2;
                 int i2 = 0;
                 for (int i3 = 0; i3 < length; i3++) {
-                    if (aa4Var.a(i3, elapsedRealtime)) {
+                    if (ca4Var.a(i3, elapsedRealtime)) {
                         i2++;
                     }
                 }
                 HashSet hashSet = new HashSet();
-                for (int i4 = 0; i4 < wu5Var.size(); i4++) {
-                    hashSet.add(Integer.valueOf(((gi0) wu5Var.get(i4)).c));
+                for (int i4 = 0; i4 < yu5Var.size(); i4++) {
+                    hashSet.add(Integer.valueOf(((gi0) yu5Var.get(i4)).c));
                 }
                 int size2 = hashSet.size();
                 HashSet hashSet2 = new HashSet();
-                ArrayList e = whaVar.e(wu5Var);
+                ArrayList e = zhaVar.e(yu5Var);
                 for (int i5 = 0; i5 < e.size(); i5++) {
                     hashSet2.add(Integer.valueOf(((gi0) e.get(i5)).c));
                 }
-                wg6 wg6Var = new wg6(false, size2, size2 - hashSet2.size(), length, i2);
-                if (wg6Var.a(2) || wg6Var.a(1)) {
-                    ohfVar.getClass();
-                    xg6 u3 = ohf.u3(wg6Var, qdVar);
+                yg6 yg6Var = new yg6(false, size2, size2 - hashSet2.size(), length, i2);
+                if (yg6Var.a(2) || yg6Var.a(1)) {
+                    yhfVar.getClass();
+                    zg6 u3 = yhf.u3(yg6Var, qdVar);
                     if (u3 != null) {
                         long j7 = u3.b;
                         byte b = u3.a;
-                        if (wg6Var.a(b)) {
+                        if (yg6Var.a(b)) {
                             if (b == 2) {
-                                aa4 aa4Var2 = kd3Var.i;
-                                z4 = aa4Var2.p(aa4Var2.e(fs4Var), j7);
+                                ca4 ca4Var2 = kd3Var.i;
+                                z4 = ca4Var2.p(ca4Var2.e(hs4Var), j7);
                                 z3 = true;
                             } else {
                                 z3 = true;
                                 if (b == 1) {
                                     long elapsedRealtime2 = SystemClock.elapsedRealtime() + j7;
                                     String str = gi0Var.b;
-                                    HashMap hashMap = (HashMap) whaVar.b;
+                                    HashMap hashMap = (HashMap) zhaVar.b;
                                     if (hashMap.containsKey(str)) {
                                         Long l = (Long) hashMap.get(str);
-                                        String str2 = gmc.a;
+                                        String str2 = nmc.a;
                                         j3 = Math.max(elapsedRealtime2, l.longValue());
                                     } else {
                                         j3 = elapsedRealtime2;
@@ -1033,10 +1033,10 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                                     int i6 = gi0Var.c;
                                     if (i6 != Integer.MIN_VALUE) {
                                         Integer valueOf = Integer.valueOf(i6);
-                                        HashMap hashMap2 = (HashMap) whaVar.c;
+                                        HashMap hashMap2 = (HashMap) zhaVar.c;
                                         if (hashMap2.containsKey(valueOf)) {
                                             Long l2 = (Long) hashMap2.get(valueOf);
-                                            String str3 = gmc.a;
+                                            String str3 = nmc.a;
                                             elapsedRealtime2 = Math.max(elapsedRealtime2, l2.longValue());
                                         }
                                         hashMap2.put(valueOf, Long.valueOf(elapsedRealtime2));
@@ -1047,53 +1047,53 @@ public final class gk2 implements u1a, fha, bh6, fh6 {
                             }
                             if (z4) {
                             }
-                            ch6Var = null;
-                            if (ch6Var == null) {
+                            eh6Var = null;
+                            if (eh6Var == null) {
                             }
-                            ch6 ch6Var2222 = ch6Var;
-                            a = ch6Var2222.a();
-                            this.h.r(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
+                            eh6 eh6Var2222 = eh6Var;
+                            a = eh6Var2222.a();
+                            this.h.r(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
                             if (!a) {
                             }
-                            return ch6Var2222;
+                            return eh6Var2222;
                         }
                     }
                 }
             }
             z2 = z5;
             arrayList = arrayList2;
-            ohfVar = ohfVar2;
+            yhfVar = yhfVar2;
             z = z6;
             z3 = true;
             z4 = true;
             if (z4) {
             }
-            ch6Var = null;
-            if (ch6Var == null) {
+            eh6Var = null;
+            if (eh6Var == null) {
             }
-            ch6 ch6Var22222 = ch6Var;
-            a = ch6Var22222.a();
-            this.h.r(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
+            eh6 eh6Var22222 = eh6Var;
+            a = eh6Var22222.a();
+            this.h.r(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
             if (!a) {
             }
-            return ch6Var22222;
+            return eh6Var22222;
         }
         z2 = z5;
         arrayList = arrayList2;
-        ohfVar = ohfVar2;
+        yhfVar = yhfVar2;
         z = z6;
         z3 = true;
         z4 = false;
         if (z4) {
         }
-        ch6Var = null;
-        if (ch6Var == null) {
+        eh6Var = null;
+        if (eh6Var == null) {
         }
-        ch6 ch6Var222222 = ch6Var;
-        a = ch6Var222222.a();
-        this.h.r(zg6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
+        eh6 eh6Var222222 = eh6Var;
+        a = eh6Var222222.a();
+        this.h.r(bh6Var, bk2Var.c, this.a, bk2Var.d, bk2Var.e, bk2Var.f, bk2Var.h, bk2Var.n, iOException, !a);
         if (!a) {
         }
-        return ch6Var222222;
+        return eh6Var222222;
     }
 }

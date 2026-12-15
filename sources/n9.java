@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class n9 extends FrameLayout {
     public final io a;
@@ -52,7 +52,7 @@ public final class n9 extends FrameLayout {
     public final void b(long j) {
         io ioVar = this.a;
         if (j == 0) {
-            ioVar.t(fi6.M0(2131750287, null), true, true);
+            ioVar.t(hi6.M0(2131750287, null), true, true);
         } else {
             int i = (int) j;
             ioVar.t(j > 3600 ? bm.h0(i, false, false) : bm.i0(i, false), isAttachedToWindow(), true);

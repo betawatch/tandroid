@@ -1,46 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.UserManager;
+import android.graphics.Bitmap;
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class qkd {
-    public static volatile UserManager a;
-    public static volatile boolean b;
-
-    static {
-        b = !(Build.VERSION.SDK_INT >= 24);
-    }
-
-    public static boolean a(Context context) {
-        if (Build.VERSION.SDK_INT < 24) {
-            return false;
-        }
-        boolean z = b;
-        if (!z) {
-            UserManager userManager = a;
-            if (userManager == null) {
-                synchronized (qkd.class) {
-                    userManager = a;
-                    if (userManager == null) {
-                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
-                        a = userManager2;
-                        if (userManager2 == null) {
-                            b = true;
-                            z = true;
-                        } else {
-                            userManager = userManager2;
-                        }
-                    }
-                }
-            }
-            z = userManager.isUserUnlocked();
-            b = z;
-            if (z) {
-                a = null;
-            }
-        }
-        return !z;
-    }
+public interface qkd {
+    void f(Bitmap bitmap);
 }

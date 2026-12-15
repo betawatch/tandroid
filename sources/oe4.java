@@ -1,39 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oe4 extends c4 {
-    public static final Parcelable.Creator<oe4> CREATOR = new dvf((byte) 11);
-    public final String a;
+public final class oe4 extends y1 {
+    public final ne4 a;
+    public String b;
+    public final StringBuilder c;
 
-    public oe4(String str) {
-        z6f.h(str);
-        this.a = str;
+    public oe4(char c, int i, int i2) {
+        ne4 ne4Var = new ne4();
+        this.a = ne4Var;
+        this.c = new StringBuilder();
+        ne4Var.g = c;
+        ne4Var.h = i;
+        ne4Var.i = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof oe4) {
-            return this.a.equals(((oe4) obj).a);
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        if (this.b == null) {
+            this.b = charSequence.toString();
+            return;
         }
-        return false;
+        StringBuilder sb = this.c;
+        sb.append(charSequence);
+        sb.append('\n');
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // y1
+    public final void d() {
+        String a = t74.a(this.b.trim());
+        ne4 ne4Var = this.a;
+        ne4Var.j = a;
+        ne4Var.k = this.c.toString();
     }
 
-    public final String toString() {
-        return o40.l(new StringBuilder("FidoAppIdExtension{appid='"), this.a, "'}");
+    @Override // y1
+    public final rl0 e() {
+        return this.a;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.s(parcel, r);
+    @Override // y1
+    public final cn2 h(ls3 ls3Var) {
+        int i = ls3Var.e;
+        int i2 = ls3Var.b;
+        String str = ls3Var.a;
+        int i3 = ls3Var.g;
+        ne4 ne4Var = this.a;
+        if (i3 < 4) {
+            char c = ne4Var.g;
+            int i4 = ne4Var.h;
+            int b = r6f.b(c, str, i, str.length()) - i;
+            if (b >= i4 && r6f.c(i + b, str.length(), str) == str.length()) {
+                return new cn2(-1, -1, true);
+            }
+        }
+        int length = str.length();
+        for (int i5 = ne4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
+            i2++;
+        }
+        return cn2.a(i2);
     }
 }

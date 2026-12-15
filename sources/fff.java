@@ -1,45 +1,22 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fff extends w55 {
-    @Override // rh0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        return queryLocalInterface instanceof wde ? (wde) queryLocalInterface : new wde(iBinder);
-    }
-
-    @Override // rh0
-    public final vb4[] f() {
-        return eud.c;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override // rh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return false;
+public abstract class fff {
+    public static String a(int i) {
+        if (i == 100) {
+            return "HIGH_ACCURACY";
+        }
+        if (i == 102) {
+            return "BALANCED_POWER_ACCURACY";
+        }
+        if (i == 104) {
+            return "LOW_POWER";
+        }
+        if (i == 105) {
+            return "PASSIVE";
+        }
+        id8.h();
+        return null;
     }
 }

@@ -1,40 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hxb extends Drawable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
+public final /* synthetic */ class hxb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jxb b;
+    public final /* synthetic */ ixb c;
 
-    public hxb(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ hxb(jxb jxbVar, ixb ixbVar, byte b) {
+        this.a = b;
+        this.b = jxbVar;
+        this.c = ixbVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        int max = Math.max(bounds.width(), bounds.height()) / 2;
-        int i = this.a;
-        int i2 = this.b;
-        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), max + i + i2, vxb.z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ixb ixbVar = this.c;
+        jxb jxbVar = this.b;
+        switch (b) {
+            case 0:
+                jxbVar.a(ixbVar);
+                break;
+            case 1:
+                jxbVar.a(ixbVar);
+                break;
+            default:
+                jxbVar.a(ixbVar);
+                break;
+        }
     }
 }

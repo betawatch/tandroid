@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class dh1 implements im1 {
     public final /* synthetic */ fh1 a;
@@ -29,15 +29,15 @@ public final class dh1 implements im1 {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
             i2 = ((e) ih1Var).currentAccount;
-            if (ij7.s1(i2).C(bundle, ih1Var, null, null)) {
+            if (lj7.s1(i2).C(bundle, ih1Var, null, null)) {
                 ih1Var.presentFragment(new gw1(bundle), true);
                 return;
             }
             return;
         }
         i = ((e) ih1Var).currentAccount;
-        if (j != wkc.h(i).e()) {
-            Bundle k = a37.k(j, "user_id");
+        if (j != dlc.h(i).e()) {
+            Bundle k = d37.k(j, "user_id");
             ih1Var.K0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
             profileActivity.J3(0);
@@ -86,7 +86,7 @@ public final class dh1 implements im1 {
     @Override // im1
     public final void s(lm1 lm1Var) {
         ih1 ih1Var = this.a.n;
-        xa7 messageObject = lm1Var.getMessageObject();
+        ab7 messageObject = lm1Var.getMessageObject();
         if (messageObject.D == 22) {
             ij1 ij1Var = new ij1(a());
             ij1Var.m0 = ih1Var;
@@ -94,11 +94,11 @@ public final class dh1 implements im1 {
             return;
         }
         PhotoViewer.r0().T1(null, ih1Var, null);
-        TLRPC.PhotoSize x = uf4.x(messageObject.p0, 640, false, null, false);
+        TLRPC.PhotoSize x = wf4.x(messageObject.p0, 640, false, null, false);
         if (x == null) {
             PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, ih1Var.D0);
         } else {
-            PhotoViewer.r0().k1(x.location, qt5.i(x, messageObject.k.action.photo), ih1Var.D0);
+            PhotoViewer.r0().k1(x.location, st5.i(x, messageObject.k.action.photo), ih1Var.D0);
         }
     }
 

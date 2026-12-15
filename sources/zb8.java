@@ -1,42 +1,43 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zb8 extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class zb8 extends bc8 {
+    public int H;
+    public final /* synthetic */ xc8 I;
 
-    static {
-        yhc.h(new zb8());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zb8(xc8 xc8Var, Context context, yxb yxbVar) {
+        super(context, yxbVar);
+        this.I = xc8Var;
+        this.H = 0;
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        ac8 ac8Var = (ac8) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) zhcVar.H;
-        i35 i35Var = ac8Var.h;
-        e35 e35Var = ac8Var.e;
-        ac8Var.a = savedStarGift.gift.id;
-        ac8Var.setPadding(0, 0, 0, 0);
-        ac8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        ac8Var.b = (TL_stars.starGiftAttributeBackdrop) a7b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        ac8Var.c = (TL_stars.starGiftAttributePattern) a7b.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        e35Var.e(ac8Var.b);
-        e35Var.f(ac8Var.c);
-        if (i35Var != null) {
-            i35Var.setBackdrop(ac8Var.b);
-            String concat = "#".concat(fi6.E(savedStarGift.gift.num, ','));
-            i35Var.b = concat;
-            i35Var.a.h(9, concat, false);
+    @Override // bc8
+    public final void a() {
+        xc8 xc8Var = this.I;
+        if (xc8Var.getParentActivity() != null) {
+            bm.n3(xc8Var.getParentActivity(), xc8Var.isLightStatusBar());
         }
-        ac8Var.b(zhcVar.e, false);
-    }
-
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new ac8(rxbVar, context, true);
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = xc8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = xc8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        xc8Var.L0();
+        xc8Var.E0();
     }
 }

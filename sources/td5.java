@@ -1,31 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.SharedPreferences;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.voip.VoIPService;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class td5 implements dsc {
-    public final /* synthetic */ sf5 a;
+public final class td5 implements qy0 {
+    public final /* synthetic */ uf5 a;
 
-    public td5(sf5 sf5Var) {
-        this.a = sf5Var;
+    public td5(uf5 uf5Var) {
+        this.a = uf5Var;
     }
 
-    @Override // dsc
-    public final void a(int i) {
-        sf5 sf5Var = this.a;
-        sf5Var.h1.E0.k(i);
-        pd5 pd5Var = sf5Var.p4;
-        pd5Var.K = pd5Var.M;
-        pd5Var.L = pd5Var.N;
-        pd5Var.O = 0.0f;
-        pd5Var.P = 1;
-        pd5Var.invalidate();
+    @Override // qy0
+    public final void a() {
+        CountDownLatch groupCallBottomSheetLatch;
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null && (groupCallBottomSheetLatch = sharedInstance.getGroupCallBottomSheetLatch()) != null) {
+            groupCallBottomSheetLatch.countDown();
+        }
+        uf5 uf5Var = this.a;
+        if (uf5Var.v3 == 6) {
+            SharedPreferences e1 = lj7.e1();
+            if (e1.getBoolean("reminderhint", false)) {
+                return;
+            }
+            e1.edit().putBoolean("reminderhint", true).commit();
+            if (uf5Var.c2 == null) {
+                vm5 vm5Var = new vm5(uf5Var.getContext(), 8);
+                uf5Var.c2 = vm5Var;
+                vm5Var.setAlpha(0.0f);
+                uf5Var.c2.setVisibility(4);
+                uf5Var.c2.setShowingDuration(4000L);
+                uf5Var.b.addView(uf5Var.c2, h3f.d(-2, -2.0f, 51, 19.0f, 0.0f, 19.0f, 0.0f));
+                uf5Var.c2.setText(hi6.M0(2131742992, null));
+                uf5Var.c2.b();
+            }
+            uf5Var.c2.setExtraTranslationY(-bm.m);
+            uf5Var.c2.c(uf5Var.r1);
+        }
     }
 
-    @Override // dsc
-    public final void c(int i) {
-    }
-
-    @Override // dsc
-    public final void b(float f, int i, int i2) {
+    @Override // qy0
+    public final boolean b() {
+        return true;
     }
 }

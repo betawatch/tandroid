@@ -1,68 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class v41 implements wbc {
+public final class v41 implements dcc {
     public final int a;
-    public final fs4 b;
-    public final mr3 c = new mr3();
-    public fs4 d;
-    public wbc e;
+    public final hs4 b;
+    public final or3 c = new or3();
+    public hs4 d;
+    public dcc e;
     public long f;
 
-    public v41(int i, int i2, fs4 fs4Var) {
+    public v41(int i, int i2, hs4 hs4Var) {
         this.a = i2;
-        this.b = fs4Var;
+        this.b = hs4Var;
     }
 
-    @Override // wbc
-    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
+    @Override // dcc
+    public final void a(long j, int i, int i2, int i3, ccc cccVar) {
         long j2 = this.f;
         if (j2 != -9223372036854775807L && j >= j2) {
             this.e = this.c;
         }
-        wbc wbcVar = this.e;
-        String str = gmc.a;
-        wbcVar.a(j, i, i2, i3, vbcVar);
+        dcc dccVar = this.e;
+        String str = nmc.a;
+        dccVar.a(j, i, i2, i3, cccVar);
     }
 
-    @Override // wbc
-    public final void b(p68 p68Var, int i, int i2) {
-        wbc wbcVar = this.e;
-        String str = gmc.a;
-        wbcVar.e(i, p68Var);
+    @Override // dcc
+    public final void b(s68 s68Var, int i, int i2) {
+        dcc dccVar = this.e;
+        String str = nmc.a;
+        dccVar.e(i, s68Var);
     }
 
-    @Override // wbc
+    @Override // dcc
     public final int c(u93 u93Var, int i, boolean z) {
-        wbc wbcVar = this.e;
-        String str = gmc.a;
-        return wbcVar.f(u93Var, i, z);
+        dcc dccVar = this.e;
+        String str = nmc.a;
+        return dccVar.f(u93Var, i, z);
     }
 
-    @Override // wbc
-    public final /* synthetic */ void e(int i, p68 p68Var) {
-        c4c.b(this, p68Var, i);
+    @Override // dcc
+    public final /* synthetic */ void e(int i, s68 s68Var) {
+        j4c.b(this, s68Var, i);
     }
 
-    @Override // wbc
+    @Override // dcc
     public final int f(u93 u93Var, int i, boolean z) {
         return c(u93Var, i, z);
     }
 
-    @Override // wbc
-    public final void g(fs4 fs4Var) {
-        fs4 fs4Var2 = this.b;
-        if (fs4Var2 != null) {
-            fs4Var = fs4Var.d(fs4Var2);
+    @Override // dcc
+    public final void g(hs4 hs4Var) {
+        hs4 hs4Var2 = this.b;
+        if (hs4Var2 != null) {
+            hs4Var = hs4Var.d(hs4Var2);
         }
-        this.d = fs4Var;
-        wbc wbcVar = this.e;
-        String str = gmc.a;
-        wbcVar.g(fs4Var);
+        this.d = hs4Var;
+        dcc dccVar = this.e;
+        String str = nmc.a;
+        dccVar.g(hs4Var);
     }
 
-    @Override // wbc
+    @Override // dcc
     public final void d(long j) {
     }
 }

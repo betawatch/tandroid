@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface r36 {
-    void b(k40 k40Var, Object obj);
+public interface r36 extends p36, hw4 {
+    boolean isExternal();
 
-    Object c(ovf ovfVar);
+    boolean isInfix();
 
-    lha d();
+    boolean isInline();
+
+    boolean isOperator();
+
+    boolean isSuspend();
 }

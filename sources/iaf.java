@@ -1,35 +1,16 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class iaf {
-    public static HashMap a(ne1 ne1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", kaf.e((String) ne1Var.a));
-        hashMap2.put("cvc", kaf.e((String) ne1Var.b));
-        hashMap2.put("exp_month", (Integer) ne1Var.m);
-        hashMap2.put("exp_year", (Integer) ne1Var.n);
-        hashMap2.put("name", kaf.e((String) ne1Var.c));
-        hashMap2.put("currency", kaf.e((String) ne1Var.l));
-        hashMap2.put("address_line1", kaf.e((String) ne1Var.d));
-        hashMap2.put("address_line2", kaf.e((String) ne1Var.e));
-        hashMap2.put("address_city", kaf.e((String) ne1Var.f));
-        hashMap2.put("address_zip", kaf.e((String) ne1Var.h));
-        hashMap2.put("address_state", kaf.e((String) ne1Var.g));
-        hashMap2.put("address_country", kaf.e((String) ne1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
-        }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+    public final km7 a(mm7 mm7Var) {
+        ByteBuffer byteBuffer = mm7Var.c;
+        byteBuffer.getClass();
+        k7f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
+        return b(mm7Var, byteBuffer);
     }
+
+    public abstract km7 b(mm7 mm7Var, ByteBuffer byteBuffer);
 }

@@ -1,29 +1,21 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class m59 {
-    public static final t59 a;
+public final class m59 extends n59 implements s36, gw4 {
+    public final void c() {
+        ((m59) getReflected()).c();
+    }
 
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(m59.class, t80.a);
-        hashMap2.remove(m59.class);
-        hashMap.put(sl2.class, m80.a);
-        hashMap2.remove(sl2.class);
-        hashMap.put(v1c.class, v80.a);
-        hashMap2.remove(v1c.class);
-        hashMap.put(wk6.class, p80.a);
-        hashMap2.remove(wk6.class);
-        hashMap.put(uk6.class, o80.a);
-        hashMap2.remove(uk6.class);
-        hashMap.put(u55.class, n80.a);
-        hashMap2.remove(u55.class);
-        hashMap.put(xeb.class, u80.a);
-        hashMap2.remove(xeb.class);
-        a = new t59(new HashMap(hashMap), new HashMap(hashMap2));
+    @Override // gb1
+    public final p36 computeReflected() {
+        rh9.a.getClass();
+        return this;
+    }
+
+    @Override // gw4
+    public final Object invoke(Object obj, Object obj2) {
+        c();
+        throw null;
     }
 }

@@ -14,12 +14,12 @@ import java.util.UUID;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ud3 {
     public final byte[] a = new byte[8];
     public final ArrayDeque b = new ArrayDeque();
-    public final dnc c = new dnc();
+    public final knc c = new knc();
     public pd3 d;
     public byte e;
     public int f;
@@ -84,7 +84,7 @@ public final class ud3 {
         int i4;
         SparseArray sparseArray;
         String str3;
-        ls6 ls6Var;
+        ns6 ns6Var;
         List singletonList;
         int i5;
         ?? r5;
@@ -113,7 +113,7 @@ public final class ud3 {
         int F;
         int i16;
         String str11;
-        es4 es4Var;
+        gs4 gs4Var;
         int i17;
         int i18;
         byte[] bArr;
@@ -130,32 +130,32 @@ public final class ud3 {
                 if (yd3Var.d >= td3Var.b) {
                     pd3 pd3Var = this.d;
                     int i22 = ((td3) arrayDeque.pop()).a;
-                    ls6 ls6Var2 = (ls6) pd3Var.b;
-                    Map map = ls6.w0;
-                    SparseArray sparseArray2 = ls6Var2.F;
-                    SparseArray sparseArray3 = ls6Var2.c;
-                    ls6Var2.q0.getClass();
+                    ns6 ns6Var2 = (ns6) pd3Var.b;
+                    Map map = ns6.w0;
+                    SparseArray sparseArray2 = ns6Var2.F;
+                    SparseArray sparseArray3 = ns6Var2.c;
+                    ns6Var2.q0.getClass();
                     if (i22 == 128) {
-                        hs6 hs6Var = ls6Var2.A;
-                        hs6Var.getClass();
-                        if (hs6Var.f != null || (str2 = hs6Var.h) == null) {
+                        js6 js6Var = ns6Var2.A;
+                        js6Var.getClass();
+                        if (js6Var.f != null || (str2 = js6Var.h) == null) {
                             return true;
                         }
-                        hs6Var.f = str2;
-                        String str13 = hs6Var.i;
+                        js6Var.f = str2;
+                        String str13 = js6Var.i;
                         if (str13 == null) {
                             return true;
                         }
-                        hs6Var.g = str13;
+                        js6Var.g = str13;
                         return true;
                     }
                     if (i22 != 160) {
                         if (i22 == 174) {
-                            ks6 ks6Var = ls6Var2.B;
-                            ks6Var.getClass();
-                            String str14 = ks6Var.c;
+                            ms6 ms6Var = ns6Var2.B;
+                            ms6Var.getClass();
+                            String str14 = ms6Var.c;
                             if (str14 == null) {
-                                throw s68.a("CodecId is missing in TrackEntry element", null);
+                                throw v68.a("CodecId is missing in TrackEntry element", null);
                             }
                             switch (str14) {
                                 case "V_MPEG4/ISO/AP":
@@ -193,7 +193,7 @@ public final class ud3 {
                                 case "A_EAC3":
                                 case "A_FLAC":
                                 case "A_OPUS":
-                                    int i23 = ks6Var.d;
+                                    int i23 = ms6Var.d;
                                     switch (str14.hashCode()) {
                                         case -2095576542:
                                             if (str14.equals("V_MPEG4/ISO/AP")) {
@@ -454,9 +454,9 @@ public final class ud3 {
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str3 = "video/webm";
-                                            byte[] bArr2 = ks6Var.m;
+                                            byte[] bArr2 = ms6Var.m;
                                             str15 = "video/mp4v-es";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             singletonList = bArr2 == null ? null : Collections.singletonList(bArr2);
                                             str6 = str15;
                                             i7 = -1;
@@ -467,175 +467,175 @@ public final class ud3 {
                                             i8 = -1;
                                             i15 = -1;
                                             str8 = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                                 i16 = i6;
-                                                cw2 a = cw2.a(new p68(ks6Var.P));
+                                                cw2 a = cw2.a(new s68(ms6Var.P));
                                                 if (a != null) {
                                                     str11 = "video/dolby-vision";
                                                     str8 = a.a;
-                                                    int i24 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                    es4Var = new es4();
-                                                    if (qm7.i(str11)) {
-                                                        es4Var.M = ks6Var.Q;
-                                                        es4Var.N = ks6Var.S;
-                                                        es4Var.O = ks6Var.T;
-                                                        es4Var.P = i5;
-                                                    } else if (qm7.m(str11)) {
-                                                        if (ks6Var.t == 0) {
-                                                            int i25 = ks6Var.r;
+                                                    int i24 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                    gs4Var = new gs4();
+                                                    if (tm7.i(str11)) {
+                                                        gs4Var.M = ms6Var.Q;
+                                                        gs4Var.N = ms6Var.S;
+                                                        gs4Var.O = ms6Var.T;
+                                                        gs4Var.P = i5;
+                                                    } else if (tm7.m(str11)) {
+                                                        if (ms6Var.t == 0) {
+                                                            int i25 = ms6Var.r;
                                                             i17 = -1;
                                                             if (i25 == -1) {
-                                                                i25 = ks6Var.o;
+                                                                i25 = ms6Var.o;
                                                             }
-                                                            ks6Var.r = i25;
-                                                            int i26 = ks6Var.s;
+                                                            ms6Var.r = i25;
+                                                            int i26 = ms6Var.s;
                                                             if (i26 == -1) {
-                                                                i26 = ks6Var.p;
+                                                                i26 = ms6Var.p;
                                                             }
-                                                            ks6Var.s = i26;
+                                                            ms6Var.s = i26;
                                                         } else {
                                                             i17 = -1;
                                                         }
-                                                        float f = (ks6Var.r == i17 || (i20 = ks6Var.s) == i17) ? -1.0f : (ks6Var.p * r5) / (ks6Var.o * i20);
+                                                        float f = (ms6Var.r == i17 || (i20 = ms6Var.s) == i17) ? -1.0f : (ms6Var.p * r5) / (ms6Var.o * i20);
                                                         if (i8 == -1 && i13 == -1) {
-                                                            if (i14 == -1 || ks6Var.C != -1) {
-                                                                i8 = ks6Var.A;
-                                                                i13 = ks6Var.B;
-                                                                i14 = ks6Var.C;
+                                                            if (i14 == -1 || ms6Var.C != -1) {
+                                                                i8 = ms6Var.A;
+                                                                i13 = ms6Var.B;
+                                                                i14 = ms6Var.C;
                                                             } else {
-                                                                i8 = ks6Var.A;
-                                                                i13 = ks6Var.B;
+                                                                i8 = ms6Var.A;
+                                                                i13 = ms6Var.B;
                                                             }
                                                         }
                                                         int i27 = i13;
                                                         int i28 = i14;
                                                         int i29 = i8;
-                                                        int i30 = (i7 == -1 && (i7 = ks6Var.q) == -1) ? 8 : i7;
+                                                        int i30 = (i7 == -1 && (i7 = ms6Var.q) == -1) ? 8 : i7;
                                                         if (i15 != -1) {
                                                             i18 = i15;
                                                         } else {
-                                                            int i31 = ks6Var.q;
+                                                            int i31 = ms6Var.q;
                                                             i18 = i31 != -1 ? i31 : 8;
                                                         }
-                                                        if (ks6Var.F == -1.0f || ks6Var.G == -1.0f || ks6Var.H == -1.0f || ks6Var.I == -1.0f || ks6Var.J == -1.0f || ks6Var.K == -1.0f || ks6Var.L == -1.0f || ks6Var.M == -1.0f || ks6Var.N == -1.0f || ks6Var.O == -1.0f) {
+                                                        if (ms6Var.F == -1.0f || ms6Var.G == -1.0f || ms6Var.H == -1.0f || ms6Var.I == -1.0f || ms6Var.J == -1.0f || ms6Var.K == -1.0f || ms6Var.L == -1.0f || ms6Var.M == -1.0f || ms6Var.N == -1.0f || ms6Var.O == -1.0f) {
                                                             bArr = null;
                                                         } else {
                                                             byte[] bArr3 = new byte[25];
                                                             ByteBuffer order = ByteBuffer.wrap(bArr3).order(ByteOrder.LITTLE_ENDIAN);
                                                             order.put((byte) 0);
-                                                            order.putShort((short) ((ks6Var.F * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.G * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.H * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.I * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.J * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.K * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.L * 50000.0f) + 0.5f));
-                                                            order.putShort((short) ((ks6Var.M * 50000.0f) + 0.5f));
-                                                            order.putShort((short) (ks6Var.N + 0.5f));
-                                                            order.putShort((short) (ks6Var.O + 0.5f));
-                                                            order.putShort((short) ks6Var.D);
-                                                            order.putShort((short) ks6Var.E);
+                                                            order.putShort((short) ((ms6Var.F * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.G * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.H * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.I * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.J * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.K * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.L * 50000.0f) + 0.5f));
+                                                            order.putShort((short) ((ms6Var.M * 50000.0f) + 0.5f));
+                                                            order.putShort((short) (ms6Var.N + 0.5f));
+                                                            order.putShort((short) (ms6Var.O + 0.5f));
+                                                            order.putShort((short) ms6Var.D);
+                                                            order.putShort((short) ms6Var.E);
                                                             bArr = bArr3;
                                                         }
                                                         no2 no2Var = new no2(i29, i28, i27, bArr, i30, i18);
-                                                        String str16 = ks6Var.b;
-                                                        int intValue = (str16 == null || !map.containsKey(str16)) ? -1 : ((Integer) map.get(ks6Var.b)).intValue();
-                                                        if (ks6Var.u == 0 && Float.compare(ks6Var.v, 0.0f) == 0 && Float.compare(ks6Var.w, 0.0f) == 0) {
-                                                            if (Float.compare(ks6Var.x, 0.0f) == 0) {
+                                                        String str16 = ms6Var.b;
+                                                        int intValue = (str16 == null || !map.containsKey(str16)) ? -1 : ((Integer) map.get(ms6Var.b)).intValue();
+                                                        if (ms6Var.u == 0 && Float.compare(ms6Var.v, 0.0f) == 0 && Float.compare(ms6Var.w, 0.0f) == 0) {
+                                                            if (Float.compare(ms6Var.x, 0.0f) == 0) {
                                                                 i19 = 0;
-                                                            } else if (Float.compare(ks6Var.x, 90.0f) == 0) {
+                                                            } else if (Float.compare(ms6Var.x, 90.0f) == 0) {
                                                                 i19 = 90;
-                                                            } else if (Float.compare(ks6Var.x, -180.0f) == 0 || Float.compare(ks6Var.x, 180.0f) == 0) {
-                                                                i19 = ov7.J2;
-                                                            } else if (Float.compare(ks6Var.x, -90.0f) == 0) {
-                                                                i19 = ov7.s4;
+                                                            } else if (Float.compare(ms6Var.x, -180.0f) == 0 || Float.compare(ms6Var.x, 180.0f) == 0) {
+                                                                i19 = rv7.J2;
+                                                            } else if (Float.compare(ms6Var.x, -90.0f) == 0) {
+                                                                i19 = rv7.s4;
                                                             }
-                                                            es4Var.z = ks6Var.o;
-                                                            es4Var.A = ks6Var.p;
-                                                            es4Var.H = f;
-                                                            es4Var.F = i19;
-                                                            es4Var.I = ks6Var.y;
-                                                            es4Var.J = ks6Var.z;
-                                                            es4Var.K = no2Var;
+                                                            gs4Var.z = ms6Var.o;
+                                                            gs4Var.A = ms6Var.p;
+                                                            gs4Var.H = f;
+                                                            gs4Var.F = i19;
+                                                            gs4Var.I = ms6Var.y;
+                                                            gs4Var.J = ms6Var.z;
+                                                            gs4Var.K = no2Var;
                                                         }
                                                         i19 = intValue;
-                                                        es4Var.z = ks6Var.o;
-                                                        es4Var.A = ks6Var.p;
-                                                        es4Var.H = f;
-                                                        es4Var.F = i19;
-                                                        es4Var.I = ks6Var.y;
-                                                        es4Var.J = ks6Var.z;
-                                                        es4Var.K = no2Var;
+                                                        gs4Var.z = ms6Var.o;
+                                                        gs4Var.A = ms6Var.p;
+                                                        gs4Var.H = f;
+                                                        gs4Var.F = i19;
+                                                        gs4Var.I = ms6Var.y;
+                                                        gs4Var.J = ms6Var.z;
+                                                        gs4Var.K = no2Var;
                                                     } else if (!"application/x-subrip".equals(str11) && !"text/x-ssa".equals(str11) && !"text/vtt".equals(str11) && !"application/vobsub".equals(str11) && !"application/pgs".equals(str11) && !"application/dvbsubs".equals(str11)) {
-                                                        throw s68.a("Unexpected MIME type.", null);
+                                                        throw v68.a("Unexpected MIME type.", null);
                                                     }
-                                                    str12 = ks6Var.b;
+                                                    str12 = ms6Var.b;
                                                     if (str12 != null && !map.containsKey(str12)) {
-                                                        es4Var.b = ks6Var.b;
+                                                        gs4Var.b = ms6Var.b;
                                                     }
-                                                    es4Var.a = Integer.toString(i4);
-                                                    es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                    es4Var.s = qm7.n(str11);
-                                                    es4Var.t = i16;
-                                                    es4Var.d = ks6Var.c0;
-                                                    es4Var.e = i24;
-                                                    es4Var.v = singletonList;
-                                                    es4Var.k = str8;
-                                                    es4Var.w = ks6Var.n;
-                                                    ks6Var.e0 = new fs4(es4Var);
-                                                    ls6Var2 = ls6Var;
-                                                    ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                    sparseArray.put(ks6Var.d, ks6Var);
+                                                    gs4Var.a = Integer.toString(i4);
+                                                    gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                    gs4Var.s = tm7.n(str11);
+                                                    gs4Var.t = i16;
+                                                    gs4Var.d = ms6Var.c0;
+                                                    gs4Var.e = i24;
+                                                    gs4Var.v = singletonList;
+                                                    gs4Var.k = str8;
+                                                    gs4Var.w = ms6Var.n;
+                                                    ms6Var.e0 = new hs4(gs4Var);
+                                                    ns6Var2 = ns6Var;
+                                                    ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                    sparseArray.put(ms6Var.d, ms6Var);
                                                     break;
                                                 }
                                             } else {
                                                 i16 = i6;
                                             }
                                             str11 = str6;
-                                            int i242 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
-                                                es4Var.b = ks6Var.b;
+                                                gs4Var.b = ms6Var.b;
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 2:
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str3 = "video/webm";
-                                            p68 p68Var = new p68(ks6Var.a(ks6Var.c));
+                                            s68 s68Var = new s68(ms6Var.a(ms6Var.c));
                                             try {
-                                                int t = p68Var.t();
+                                                int t = s68Var.t();
                                                 if (t != 1) {
                                                     if (t == 65534) {
-                                                        p68Var.N(20);
-                                                        int s = p68Var.s();
-                                                        if ((s >> 18) == 0 && (s == 0 || Integer.bitCount(s) == ks6Var.Q)) {
-                                                            ks6Var.S = s == 0 ? -1 : s << 2;
+                                                        s68Var.N(20);
+                                                        int s = s68Var.s();
+                                                        if ((s >> 18) == 0 && (s == 0 || Integer.bitCount(s) == ms6Var.Q)) {
+                                                            ms6Var.S = s == 0 ? -1 : s << 2;
                                                         }
-                                                        long u2 = p68Var.u();
-                                                        UUID uuid = ls6.v0;
+                                                        long u2 = s68Var.u();
+                                                        UUID uuid = ns6.v0;
                                                         if (u2 == uuid.getMostSignificantBits()) {
                                                             break;
                                                         }
                                                     }
-                                                    zpd.f("MatroskaExtractor", "Non-PCM MS/ACM is unsupported. Setting mimeType to audio/x-unknown");
-                                                    ls6Var = ls6Var2;
+                                                    jqd.f("MatroskaExtractor", "Non-PCM MS/ACM is unsupported. Setting mimeType to audio/x-unknown");
+                                                    ns6Var = ns6Var2;
                                                     str6 = "audio/x-unknown";
                                                     i7 = -1;
                                                     i6 = -1;
@@ -646,37 +646,37 @@ public final class ud3 {
                                                     i15 = -1;
                                                     str8 = null;
                                                     singletonList = null;
-                                                    if (ks6Var.P == null) {
+                                                    if (ms6Var.P == null) {
                                                     }
                                                     str11 = str6;
-                                                    int i2422 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                    es4Var = new es4();
-                                                    if (qm7.i(str11)) {
+                                                    int i2422 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                    gs4Var = new gs4();
+                                                    if (tm7.i(str11)) {
                                                     }
-                                                    str12 = ks6Var.b;
+                                                    str12 = ms6Var.b;
                                                     if (str12 != null) {
                                                     }
-                                                    es4Var.a = Integer.toString(i4);
-                                                    es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                    es4Var.s = qm7.n(str11);
-                                                    es4Var.t = i16;
-                                                    es4Var.d = ks6Var.c0;
-                                                    es4Var.e = i2422;
-                                                    es4Var.v = singletonList;
-                                                    es4Var.k = str8;
-                                                    es4Var.w = ks6Var.n;
-                                                    ks6Var.e0 = new fs4(es4Var);
-                                                    ls6Var2 = ls6Var;
-                                                    ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                    sparseArray.put(ks6Var.d, ks6Var);
+                                                    gs4Var.a = Integer.toString(i4);
+                                                    gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                    gs4Var.s = tm7.n(str11);
+                                                    gs4Var.t = i16;
+                                                    gs4Var.d = ms6Var.c0;
+                                                    gs4Var.e = i2422;
+                                                    gs4Var.v = singletonList;
+                                                    gs4Var.k = str8;
+                                                    gs4Var.w = ms6Var.n;
+                                                    ms6Var.e0 = new hs4(gs4Var);
+                                                    ns6Var2 = ns6Var;
+                                                    ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                    sparseArray.put(ms6Var.d, ms6Var);
                                                     break;
                                                 }
-                                                int i32 = ks6Var.R;
-                                                String str17 = gmc.a;
-                                                int F2 = gmc.F(i32, ByteOrder.LITTLE_ENDIAN);
+                                                int i32 = ms6Var.R;
+                                                String str17 = nmc.a;
+                                                int F2 = nmc.F(i32, ByteOrder.LITTLE_ENDIAN);
                                                 if (F2 == 0) {
-                                                    zpd.f("MatroskaExtractor", "Unsupported PCM bit depth: " + ks6Var.R + ". Setting mimeType to audio/x-unknown");
-                                                    ls6Var = ls6Var2;
+                                                    jqd.f("MatroskaExtractor", "Unsupported PCM bit depth: " + ms6Var.R + ". Setting mimeType to audio/x-unknown");
+                                                    ns6Var = ns6Var2;
                                                     str6 = "audio/x-unknown";
                                                     i7 = -1;
                                                     i6 = -1;
@@ -687,31 +687,31 @@ public final class ud3 {
                                                     i15 = -1;
                                                     str8 = null;
                                                     singletonList = null;
-                                                    if (ks6Var.P == null) {
+                                                    if (ms6Var.P == null) {
                                                     }
                                                     str11 = str6;
-                                                    int i24222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                    es4Var = new es4();
-                                                    if (qm7.i(str11)) {
+                                                    int i24222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                    gs4Var = new gs4();
+                                                    if (tm7.i(str11)) {
                                                     }
-                                                    str12 = ks6Var.b;
+                                                    str12 = ms6Var.b;
                                                     if (str12 != null) {
                                                     }
-                                                    es4Var.a = Integer.toString(i4);
-                                                    es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                    es4Var.s = qm7.n(str11);
-                                                    es4Var.t = i16;
-                                                    es4Var.d = ks6Var.c0;
-                                                    es4Var.e = i24222;
-                                                    es4Var.v = singletonList;
-                                                    es4Var.k = str8;
-                                                    es4Var.w = ks6Var.n;
-                                                    ks6Var.e0 = new fs4(es4Var);
-                                                    ls6Var2 = ls6Var;
-                                                    ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                    sparseArray.put(ks6Var.d, ks6Var);
+                                                    gs4Var.a = Integer.toString(i4);
+                                                    gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                    gs4Var.s = tm7.n(str11);
+                                                    gs4Var.t = i16;
+                                                    gs4Var.d = ms6Var.c0;
+                                                    gs4Var.e = i24222;
+                                                    gs4Var.v = singletonList;
+                                                    gs4Var.k = str8;
+                                                    gs4Var.w = ms6Var.n;
+                                                    ms6Var.e0 = new hs4(gs4Var);
+                                                    ns6Var2 = ns6Var;
+                                                    ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                    sparseArray.put(ms6Var.d, ms6Var);
                                                 } else {
-                                                    ls6Var = ls6Var2;
+                                                    ns6Var = ns6Var2;
                                                     i5 = F2;
                                                     str6 = "audio/raw";
                                                     i7 = -1;
@@ -722,41 +722,41 @@ public final class ud3 {
                                                     i15 = -1;
                                                     str8 = null;
                                                     singletonList = null;
-                                                    if (ks6Var.P == null) {
+                                                    if (ms6Var.P == null) {
                                                     }
                                                     str11 = str6;
-                                                    int i242222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                    es4Var = new es4();
-                                                    if (qm7.i(str11)) {
+                                                    int i242222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                    gs4Var = new gs4();
+                                                    if (tm7.i(str11)) {
                                                     }
-                                                    str12 = ks6Var.b;
+                                                    str12 = ms6Var.b;
                                                     if (str12 != null) {
                                                     }
-                                                    es4Var.a = Integer.toString(i4);
-                                                    es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                    es4Var.s = qm7.n(str11);
-                                                    es4Var.t = i16;
-                                                    es4Var.d = ks6Var.c0;
-                                                    es4Var.e = i242222;
-                                                    es4Var.v = singletonList;
-                                                    es4Var.k = str8;
-                                                    es4Var.w = ks6Var.n;
-                                                    ks6Var.e0 = new fs4(es4Var);
-                                                    ls6Var2 = ls6Var;
-                                                    ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                    sparseArray.put(ks6Var.d, ks6Var);
+                                                    gs4Var.a = Integer.toString(i4);
+                                                    gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                    gs4Var.s = tm7.n(str11);
+                                                    gs4Var.t = i16;
+                                                    gs4Var.d = ms6Var.c0;
+                                                    gs4Var.e = i242222;
+                                                    gs4Var.v = singletonList;
+                                                    gs4Var.k = str8;
+                                                    gs4Var.w = ms6Var.n;
+                                                    ms6Var.e0 = new hs4(gs4Var);
+                                                    ns6Var2 = ns6Var;
+                                                    ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                    sparseArray.put(ms6Var.d, ms6Var);
                                                 }
                                             } catch (ArrayIndexOutOfBoundsException unused) {
-                                                throw s68.a("Error parsing MS/ACM codec private", null);
+                                                throw v68.a("Error parsing MS/ACM codec private", null);
                                             }
                                             break;
                                         case 3:
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str3 = "video/webm";
-                                            ks6Var.W = new ggc();
+                                            ms6Var.W = new ngc();
                                             str15 = "audio/true-hd";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             str6 = str15;
                                             i7 = -1;
                                             i6 = -1;
@@ -767,33 +767,33 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 4:
                                             str3 = "video/webm";
-                                            byte[] a2 = ks6Var.a(str14);
+                                            byte[] a2 = ms6Var.a(str14);
                                             try {
                                                 r5 = a2[0];
                                             } catch (ArrayIndexOutOfBoundsException unused2) {
@@ -801,35 +801,35 @@ public final class ud3 {
                                             }
                                             try {
                                                 if (r5 != 2) {
-                                                    throw s68.a("Error parsing vorbis codec private", null);
+                                                    throw v68.a("Error parsing vorbis codec private", null);
                                                 }
                                                 int i33 = 0;
                                                 int i34 = 1;
                                                 while (true) {
                                                     i4 = i23;
-                                                    int i35 = a2[i34] & ov7.d4;
+                                                    int i35 = a2[i34] & rv7.d4;
                                                     if (i35 != 255) {
                                                         int i36 = i34 + 1;
                                                         int i37 = i33 + i35;
                                                         int i38 = 0;
                                                         while (true) {
                                                             int i39 = i36;
-                                                            int i40 = a2[i39] & ov7.d4;
+                                                            int i40 = a2[i39] & rv7.d4;
                                                             if (i40 != 255) {
                                                                 int i41 = i39 + 1;
                                                                 int i42 = i38 + i40;
                                                                 if (a2[i41] != 1) {
-                                                                    throw s68.a("Error parsing vorbis codec private", null);
+                                                                    throw v68.a("Error parsing vorbis codec private", null);
                                                                 }
                                                                 byte[] bArr4 = new byte[i37];
                                                                 System.arraycopy(a2, i41, bArr4, 0, i37);
                                                                 int i43 = i41 + i37;
                                                                 if (a2[i43] != 3) {
-                                                                    throw s68.a("Error parsing vorbis codec private", null);
+                                                                    throw v68.a("Error parsing vorbis codec private", null);
                                                                 }
                                                                 int i44 = i43 + i42;
                                                                 if (a2[i44] != 5) {
-                                                                    throw s68.a("Error parsing vorbis codec private", null);
+                                                                    throw v68.a("Error parsing vorbis codec private", null);
                                                                 }
                                                                 byte[] bArr5 = new byte[a2.length - i44];
                                                                 sparseArray = sparseArray3;
@@ -839,7 +839,7 @@ public final class ud3 {
                                                                 arrayList.add(bArr5);
                                                                 str4 = "audio/vorbis";
                                                                 i6 = TLObject.FLAG_13;
-                                                                ls6Var = ls6Var2;
+                                                                ns6Var = ns6Var2;
                                                                 singletonList = arrayList;
                                                                 str6 = str4;
                                                                 i7 = -1;
@@ -849,49 +849,49 @@ public final class ud3 {
                                                                 i8 = -1;
                                                                 i15 = -1;
                                                                 str8 = null;
-                                                                if (ks6Var.P == null) {
+                                                                if (ms6Var.P == null) {
                                                                 }
                                                                 str11 = str6;
-                                                                int i24222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                                es4Var = new es4();
-                                                                if (qm7.i(str11)) {
+                                                                int i24222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                                gs4Var = new gs4();
+                                                                if (tm7.i(str11)) {
                                                                 }
-                                                                str12 = ks6Var.b;
+                                                                str12 = ms6Var.b;
                                                                 if (str12 != null) {
                                                                 }
-                                                                es4Var.a = Integer.toString(i4);
-                                                                es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                                es4Var.s = qm7.n(str11);
-                                                                es4Var.t = i16;
-                                                                es4Var.d = ks6Var.c0;
-                                                                es4Var.e = i24222222;
-                                                                es4Var.v = singletonList;
-                                                                es4Var.k = str8;
-                                                                es4Var.w = ks6Var.n;
-                                                                ks6Var.e0 = new fs4(es4Var);
-                                                                ls6Var2 = ls6Var;
-                                                                ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                                sparseArray.put(ks6Var.d, ks6Var);
+                                                                gs4Var.a = Integer.toString(i4);
+                                                                gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                                gs4Var.s = tm7.n(str11);
+                                                                gs4Var.t = i16;
+                                                                gs4Var.d = ms6Var.c0;
+                                                                gs4Var.e = i24222222;
+                                                                gs4Var.v = singletonList;
+                                                                gs4Var.k = str8;
+                                                                gs4Var.w = ms6Var.n;
+                                                                ms6Var.e0 = new hs4(gs4Var);
+                                                                ns6Var2 = ns6Var;
+                                                                ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                                sparseArray.put(ms6Var.d, ms6Var);
                                                                 break;
                                                             } else {
-                                                                i38 += ov7.d4;
+                                                                i38 += rv7.d4;
                                                                 i36 = i39 + 1;
                                                             }
                                                         }
                                                     } else {
-                                                        i33 += ov7.d4;
+                                                        i33 += rv7.d4;
                                                         i34++;
                                                         i23 = i4;
                                                     }
                                                 }
                                             } catch (ArrayIndexOutOfBoundsException unused3) {
-                                                throw s68.a("Error parsing vorbis codec private", r5);
+                                                throw v68.a("Error parsing vorbis codec private", r5);
                                             }
                                             break;
                                         case 5:
                                             str3 = "video/webm";
                                             str5 = "audio/mpeg-L2";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str5;
@@ -904,34 +904,34 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 6:
                                             str3 = "video/webm";
                                             str5 = "audio/mpeg";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str5;
@@ -944,36 +944,36 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 7:
                                             str3 = "video/webm";
-                                            p68 p68Var2 = new p68(ks6Var.a(ks6Var.c));
+                                            s68 s68Var2 = new s68(ms6Var.a(ms6Var.c));
                                             try {
-                                                p68Var2.O(16);
-                                                r = p68Var2.r();
+                                                s68Var2.O(16);
+                                                r = s68Var2.r();
                                             } catch (ArrayIndexOutOfBoundsException unused4) {
                                                 r52 = 0;
                                             }
@@ -984,18 +984,18 @@ public final class ud3 {
                                                     pair = new Pair("video/3gpp", null);
                                                 } else {
                                                     if (r == 826496599) {
-                                                        byte[] bArr6 = p68Var2.a;
-                                                        for (int i45 = p68Var2.b + 20; i45 < bArr6.length - 4; i45++) {
+                                                        byte[] bArr6 = s68Var2.a;
+                                                        for (int i45 = s68Var2.b + 20; i45 < bArr6.length - 4; i45++) {
                                                             if (bArr6[i45] == 0 && bArr6[i45 + 1] == 0 && bArr6[i45 + 2] == 1 && bArr6[i45 + 3] == 15) {
                                                                 pair = new Pair("video/wvc1", Collections.singletonList(Arrays.copyOfRange(bArr6, i45, bArr6.length)));
                                                             }
                                                         }
-                                                        throw s68.a("Failed to find FourCC VC1 initialization data", null);
+                                                        throw v68.a("Failed to find FourCC VC1 initialization data", null);
                                                     }
-                                                    zpd.f("MatroskaExtractor", "Unknown FourCC. Setting mimeType to video/x-unknown");
+                                                    jqd.f("MatroskaExtractor", "Unknown FourCC. Setting mimeType to video/x-unknown");
                                                     str7 = null;
                                                     pair = new Pair("video/x-unknown", null);
-                                                    ls6Var = ls6Var2;
+                                                    ns6Var = ns6Var2;
                                                     str8 = str7;
                                                     i4 = i23;
                                                     sparseArray = sparseArray3;
@@ -1008,33 +1008,33 @@ public final class ud3 {
                                                     i14 = -1;
                                                     i8 = -1;
                                                     i15 = -1;
-                                                    if (ks6Var.P == null) {
+                                                    if (ms6Var.P == null) {
                                                     }
                                                     str11 = str6;
-                                                    int i24222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                    es4Var = new es4();
-                                                    if (qm7.i(str11)) {
+                                                    int i24222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                    gs4Var = new gs4();
+                                                    if (tm7.i(str11)) {
                                                     }
-                                                    str12 = ks6Var.b;
+                                                    str12 = ms6Var.b;
                                                     if (str12 != null) {
                                                     }
-                                                    es4Var.a = Integer.toString(i4);
-                                                    es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                    es4Var.s = qm7.n(str11);
-                                                    es4Var.t = i16;
-                                                    es4Var.d = ks6Var.c0;
-                                                    es4Var.e = i24222222222;
-                                                    es4Var.v = singletonList;
-                                                    es4Var.k = str8;
-                                                    es4Var.w = ks6Var.n;
-                                                    ks6Var.e0 = new fs4(es4Var);
-                                                    ls6Var2 = ls6Var;
-                                                    ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                    sparseArray.put(ks6Var.d, ks6Var);
+                                                    gs4Var.a = Integer.toString(i4);
+                                                    gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                    gs4Var.s = tm7.n(str11);
+                                                    gs4Var.t = i16;
+                                                    gs4Var.d = ms6Var.c0;
+                                                    gs4Var.e = i24222222222;
+                                                    gs4Var.v = singletonList;
+                                                    gs4Var.k = str8;
+                                                    gs4Var.w = ms6Var.n;
+                                                    ms6Var.e0 = new hs4(gs4Var);
+                                                    ns6Var2 = ns6Var;
+                                                    ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                    sparseArray.put(ms6Var.d, ms6Var);
                                                     break;
                                                 }
                                                 str7 = null;
-                                                ls6Var = ls6Var2;
+                                                ns6Var = ns6Var2;
                                                 str8 = str7;
                                                 i4 = i23;
                                                 sparseArray = sparseArray3;
@@ -1047,39 +1047,39 @@ public final class ud3 {
                                                 i14 = -1;
                                                 i8 = -1;
                                                 i15 = -1;
-                                                if (ks6Var.P == null) {
+                                                if (ms6Var.P == null) {
                                                 }
                                                 str11 = str6;
-                                                int i242222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                es4Var = new es4();
-                                                if (qm7.i(str11)) {
+                                                int i242222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                gs4Var = new gs4();
+                                                if (tm7.i(str11)) {
                                                 }
-                                                str12 = ks6Var.b;
+                                                str12 = ms6Var.b;
                                                 if (str12 != null) {
                                                 }
-                                                es4Var.a = Integer.toString(i4);
-                                                es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                es4Var.s = qm7.n(str11);
-                                                es4Var.t = i16;
-                                                es4Var.d = ks6Var.c0;
-                                                es4Var.e = i242222222222;
-                                                es4Var.v = singletonList;
-                                                es4Var.k = str8;
-                                                es4Var.w = ks6Var.n;
-                                                ks6Var.e0 = new fs4(es4Var);
-                                                ls6Var2 = ls6Var;
-                                                ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                sparseArray.put(ks6Var.d, ks6Var);
+                                                gs4Var.a = Integer.toString(i4);
+                                                gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                gs4Var.s = tm7.n(str11);
+                                                gs4Var.t = i16;
+                                                gs4Var.d = ms6Var.c0;
+                                                gs4Var.e = i242222222222;
+                                                gs4Var.v = singletonList;
+                                                gs4Var.k = str8;
+                                                gs4Var.w = ms6Var.n;
+                                                ms6Var.e0 = new hs4(gs4Var);
+                                                ns6Var2 = ns6Var;
+                                                ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                sparseArray.put(ms6Var.d, ms6Var);
                                             } catch (ArrayIndexOutOfBoundsException unused5) {
-                                                throw s68.a("Error parsing FourCC private data", r52);
+                                                throw v68.a("Error parsing FourCC private data", r52);
                                             }
                                             break;
                                         case '\b':
                                             str3 = "video/webm";
                                             byte[] bArr7 = new byte[4];
-                                            System.arraycopy(ks6Var.a(str14), 0, bArr7, 0, 4);
-                                            ls6Var = ls6Var2;
-                                            singletonList = wu5.u(bArr7);
+                                            System.arraycopy(ms6Var.a(str14), 0, bArr7, 0, 4);
+                                            ns6Var = ns6Var2;
+                                            singletonList = yu5.u(bArr7);
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = "application/dvbsubs";
@@ -1091,35 +1091,35 @@ public final class ud3 {
                                             i8 = -1;
                                             i15 = -1;
                                             str8 = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case '\n':
                                             str3 = "video/webm";
-                                            vd0 a3 = vd0.a(new p68(ks6Var.a(ks6Var.c)));
+                                            vd0 a3 = vd0.a(new s68(ms6Var.a(ms6Var.c)));
                                             ArrayList arrayList2 = a3.a;
-                                            ks6Var.f0 = a3.b;
+                                            ms6Var.f0 = a3.b;
                                             str9 = a3.l;
                                             i8 = a3.g;
                                             i9 = a3.i;
@@ -1128,7 +1128,7 @@ public final class ud3 {
                                             i11 = a3.e;
                                             i12 = a3.f;
                                             str10 = "video/avc";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             sparseArray = sparseArray3;
                                             i14 = i10;
                                             str6 = str10;
@@ -1140,34 +1140,34 @@ public final class ud3 {
                                             i15 = i12;
                                             i7 = i11;
                                             i6 = -1;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 11:
                                             str3 = "video/webm";
-                                            ls6Var = ls6Var2;
-                                            singletonList = wu5.u(ks6Var.a(str14));
+                                            ns6Var = ns6Var2;
+                                            singletonList = yu5.u(ms6Var.a(str14));
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = "application/vobsub";
@@ -1179,34 +1179,34 @@ public final class ud3 {
                                             i8 = -1;
                                             i15 = -1;
                                             str8 = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case '\f':
                                             str3 = "video/webm";
                                             str15 = "audio/vnd.dts.hd";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1219,38 +1219,38 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case '\r':
                                             str3 = "video/webm";
-                                            List singletonList2 = Collections.singletonList(ks6Var.a(str14));
-                                            byte[] bArr8 = ks6Var.m;
+                                            List singletonList2 = Collections.singletonList(ms6Var.a(str14));
+                                            byte[] bArr8 = ms6Var.m;
                                             h1 j = up2.j(new nf1(bArr8.length, bArr8), false);
-                                            ks6Var.T = j.a;
-                                            ks6Var.Q = j.b;
-                                            ls6Var = ls6Var2;
+                                            ms6Var.T = j.a;
+                                            ms6Var.Q = j.b;
+                                            ns6Var = ns6Var2;
                                             singletonList = singletonList2;
                                             str8 = j.c;
                                             i4 = i23;
@@ -1263,34 +1263,34 @@ public final class ud3 {
                                             i14 = -1;
                                             i8 = -1;
                                             i15 = -1;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 14:
                                             str3 = "video/webm";
                                             str15 = "audio/ac3";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1303,35 +1303,35 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 15:
                                             str3 = "video/webm";
-                                            ks6Var.X = true;
+                                            ms6Var.X = true;
                                             str15 = "audio/vnd.dts";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1344,44 +1344,44 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 16:
                                             str3 = "video/webm";
-                                            byte[] bArr9 = ks6Var.m;
+                                            byte[] bArr9 = ms6Var.m;
                                             str15 = "video/av01";
                                             if (bArr9 != null) {
-                                                u = wu5.u(bArr9);
-                                                fc0 b2 = fc0.b(ks6Var.m);
+                                                u = yu5.u(bArr9);
+                                                fc0 b2 = fc0.b(ms6Var.m);
                                                 if (b2 != null) {
                                                     int i46 = b2.b;
                                                     int i47 = b2.d;
                                                     int i48 = b2.c;
                                                     i7 = b2.a;
                                                     singletonList = u;
-                                                    ls6Var = ls6Var2;
+                                                    ns6Var = ns6Var2;
                                                     str8 = b2.e;
                                                     sparseArray = sparseArray3;
                                                     str6 = "video/av01";
@@ -1392,32 +1392,32 @@ public final class ud3 {
                                                     i13 = i47;
                                                     i8 = i46;
                                                     i5 = -1;
-                                                    if (ks6Var.P == null) {
+                                                    if (ms6Var.P == null) {
                                                     }
                                                     str11 = str6;
-                                                    int i24222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                    es4Var = new es4();
-                                                    if (qm7.i(str11)) {
+                                                    int i24222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                    gs4Var = new gs4();
+                                                    if (tm7.i(str11)) {
                                                     }
-                                                    str12 = ks6Var.b;
+                                                    str12 = ms6Var.b;
                                                     if (str12 != null) {
                                                     }
-                                                    es4Var.a = Integer.toString(i4);
-                                                    es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                    es4Var.s = qm7.n(str11);
-                                                    es4Var.t = i16;
-                                                    es4Var.d = ks6Var.c0;
-                                                    es4Var.e = i24222222222222222222;
-                                                    es4Var.v = singletonList;
-                                                    es4Var.k = str8;
-                                                    es4Var.w = ks6Var.n;
-                                                    ks6Var.e0 = new fs4(es4Var);
-                                                    ls6Var2 = ls6Var;
-                                                    ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                    sparseArray.put(ks6Var.d, ks6Var);
+                                                    gs4Var.a = Integer.toString(i4);
+                                                    gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                    gs4Var.s = tm7.n(str11);
+                                                    gs4Var.t = i16;
+                                                    gs4Var.d = ms6Var.c0;
+                                                    gs4Var.e = i24222222222222222222;
+                                                    gs4Var.v = singletonList;
+                                                    gs4Var.k = str8;
+                                                    gs4Var.w = ms6Var.n;
+                                                    ms6Var.e0 = new hs4(gs4Var);
+                                                    ns6Var2 = ns6Var;
+                                                    ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                    sparseArray.put(ms6Var.d, ms6Var);
                                                     break;
                                                 }
-                                                ls6Var = ls6Var2;
+                                                ns6Var = ns6Var2;
                                                 singletonList = u;
                                                 i4 = i23;
                                                 sparseArray = sparseArray3;
@@ -1430,31 +1430,31 @@ public final class ud3 {
                                                 i8 = -1;
                                                 i15 = -1;
                                                 str8 = null;
-                                                if (ks6Var.P == null) {
+                                                if (ms6Var.P == null) {
                                                 }
                                                 str11 = str6;
-                                                int i242222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                es4Var = new es4();
-                                                if (qm7.i(str11)) {
+                                                int i242222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                gs4Var = new gs4();
+                                                if (tm7.i(str11)) {
                                                 }
-                                                str12 = ks6Var.b;
+                                                str12 = ms6Var.b;
                                                 if (str12 != null) {
                                                 }
-                                                es4Var.a = Integer.toString(i4);
-                                                es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                es4Var.s = qm7.n(str11);
-                                                es4Var.t = i16;
-                                                es4Var.d = ks6Var.c0;
-                                                es4Var.e = i242222222222222222222;
-                                                es4Var.v = singletonList;
-                                                es4Var.k = str8;
-                                                es4Var.w = ks6Var.n;
-                                                ks6Var.e0 = new fs4(es4Var);
-                                                ls6Var2 = ls6Var;
-                                                ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                sparseArray.put(ks6Var.d, ks6Var);
+                                                gs4Var.a = Integer.toString(i4);
+                                                gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                gs4Var.s = tm7.n(str11);
+                                                gs4Var.t = i16;
+                                                gs4Var.d = ms6Var.c0;
+                                                gs4Var.e = i242222222222222222222;
+                                                gs4Var.v = singletonList;
+                                                gs4Var.k = str8;
+                                                gs4Var.w = ms6Var.n;
+                                                ms6Var.e0 = new hs4(gs4Var);
+                                                ns6Var2 = ns6Var;
+                                                ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                sparseArray.put(ms6Var.d, ms6Var);
                                             }
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1467,34 +1467,34 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 17:
                                             str3 = "video/webm";
                                             str15 = "video/x-vnd.on2.vp8";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1507,36 +1507,36 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 18:
                                             str3 = "video/webm";
-                                            byte[] bArr10 = ks6Var.m;
-                                            u = bArr10 == null ? null : wu5.u(bArr10);
+                                            byte[] bArr10 = ms6Var.m;
+                                            u = bArr10 == null ? null : yu5.u(bArr10);
                                             str15 = "video/x-vnd.on2.vp9";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             singletonList = u;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
@@ -1549,33 +1549,33 @@ public final class ud3 {
                                             i8 = -1;
                                             i15 = -1;
                                             str8 = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 19:
                                             str3 = "video/webm";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = "application/pgs";
@@ -1588,33 +1588,33 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 20:
                                             str3 = "video/webm";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1627,34 +1627,34 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 21:
                                             str3 = "video/webm";
                                             str15 = "audio/vnd.dts.hd;profile=lbr";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -1667,38 +1667,38 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 22:
                                             str3 = "video/webm";
-                                            int i49 = ks6Var.R;
-                                            String str18 = gmc.a;
-                                            C = gmc.C(i49, ByteOrder.LITTLE_ENDIAN);
+                                            int i49 = ms6Var.R;
+                                            String str18 = nmc.a;
+                                            C = nmc.C(i49, ByteOrder.LITTLE_ENDIAN);
                                             if (C == 0) {
-                                                zpd.f("MatroskaExtractor", "Unsupported floating point PCM bit depth: " + ks6Var.R + ". Setting mimeType to audio/x-unknown");
-                                                ls6Var = ls6Var2;
+                                                jqd.f("MatroskaExtractor", "Unsupported floating point PCM bit depth: " + ms6Var.R + ". Setting mimeType to audio/x-unknown");
+                                                ns6Var = ns6Var2;
                                                 i4 = i23;
                                                 sparseArray = sparseArray3;
                                                 str6 = "audio/x-unknown";
@@ -1711,32 +1711,32 @@ public final class ud3 {
                                                 i15 = -1;
                                                 str8 = null;
                                                 singletonList = null;
-                                                if (ks6Var.P == null) {
+                                                if (ms6Var.P == null) {
                                                 }
                                                 str11 = str6;
-                                                int i2422222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                es4Var = new es4();
-                                                if (qm7.i(str11)) {
+                                                int i2422222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                gs4Var = new gs4();
+                                                if (tm7.i(str11)) {
                                                 }
-                                                str12 = ks6Var.b;
+                                                str12 = ms6Var.b;
                                                 if (str12 != null) {
                                                 }
-                                                es4Var.a = Integer.toString(i4);
-                                                es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                es4Var.s = qm7.n(str11);
-                                                es4Var.t = i16;
-                                                es4Var.d = ks6Var.c0;
-                                                es4Var.e = i2422222222222222222222222222;
-                                                es4Var.v = singletonList;
-                                                es4Var.k = str8;
-                                                es4Var.w = ks6Var.n;
-                                                ks6Var.e0 = new fs4(es4Var);
-                                                ls6Var2 = ls6Var;
-                                                ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                sparseArray.put(ks6Var.d, ks6Var);
+                                                gs4Var.a = Integer.toString(i4);
+                                                gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                gs4Var.s = tm7.n(str11);
+                                                gs4Var.t = i16;
+                                                gs4Var.d = ms6Var.c0;
+                                                gs4Var.e = i2422222222222222222222222222;
+                                                gs4Var.v = singletonList;
+                                                gs4Var.k = str8;
+                                                gs4Var.w = ms6Var.n;
+                                                ms6Var.e0 = new hs4(gs4Var);
+                                                ns6Var2 = ns6Var;
+                                                ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                sparseArray.put(ms6Var.d, ms6Var);
                                                 break;
                                             }
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i5 = C;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
@@ -1749,36 +1749,36 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 23:
                                             str3 = "video/webm";
-                                            C = gmc.F(ks6Var.R, ByteOrder.BIG_ENDIAN);
+                                            C = nmc.F(ms6Var.R, ByteOrder.BIG_ENDIAN);
                                             if (C == 0) {
-                                                zpd.f("MatroskaExtractor", "Unsupported big endian PCM bit depth: " + ks6Var.R + ". Setting mimeType to audio/x-unknown");
-                                                ls6Var = ls6Var2;
+                                                jqd.f("MatroskaExtractor", "Unsupported big endian PCM bit depth: " + ms6Var.R + ". Setting mimeType to audio/x-unknown");
+                                                ns6Var = ns6Var2;
                                                 i4 = i23;
                                                 sparseArray = sparseArray3;
                                                 str6 = "audio/x-unknown";
@@ -1791,32 +1791,32 @@ public final class ud3 {
                                                 i15 = -1;
                                                 str8 = null;
                                                 singletonList = null;
-                                                if (ks6Var.P == null) {
+                                                if (ms6Var.P == null) {
                                                 }
                                                 str11 = str6;
-                                                int i242222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                es4Var = new es4();
-                                                if (qm7.i(str11)) {
+                                                int i242222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                gs4Var = new gs4();
+                                                if (tm7.i(str11)) {
                                                 }
-                                                str12 = ks6Var.b;
+                                                str12 = ms6Var.b;
                                                 if (str12 != null) {
                                                 }
-                                                es4Var.a = Integer.toString(i4);
-                                                es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                es4Var.s = qm7.n(str11);
-                                                es4Var.t = i16;
-                                                es4Var.d = ks6Var.c0;
-                                                es4Var.e = i242222222222222222222222222222;
-                                                es4Var.v = singletonList;
-                                                es4Var.k = str8;
-                                                es4Var.w = ks6Var.n;
-                                                ks6Var.e0 = new fs4(es4Var);
-                                                ls6Var2 = ls6Var;
-                                                ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                sparseArray.put(ks6Var.d, ks6Var);
+                                                gs4Var.a = Integer.toString(i4);
+                                                gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                gs4Var.s = tm7.n(str11);
+                                                gs4Var.t = i16;
+                                                gs4Var.d = ms6Var.c0;
+                                                gs4Var.e = i242222222222222222222222222222;
+                                                gs4Var.v = singletonList;
+                                                gs4Var.k = str8;
+                                                gs4Var.w = ms6Var.n;
+                                                ms6Var.e0 = new hs4(gs4Var);
+                                                ns6Var2 = ns6Var;
+                                                ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                sparseArray.put(ms6Var.d, ms6Var);
                                                 break;
                                             }
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i5 = C;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
@@ -1829,38 +1829,38 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 24:
                                             str3 = "video/webm";
-                                            int i50 = ks6Var.R;
-                                            String str19 = gmc.a;
-                                            C = gmc.F(i50, ByteOrder.LITTLE_ENDIAN);
+                                            int i50 = ms6Var.R;
+                                            String str19 = nmc.a;
+                                            C = nmc.F(i50, ByteOrder.LITTLE_ENDIAN);
                                             if (C == 0) {
-                                                zpd.f("MatroskaExtractor", "Unsupported little endian PCM bit depth: " + ks6Var.R + ". Setting mimeType to audio/x-unknown");
-                                                ls6Var = ls6Var2;
+                                                jqd.f("MatroskaExtractor", "Unsupported little endian PCM bit depth: " + ms6Var.R + ". Setting mimeType to audio/x-unknown");
+                                                ns6Var = ns6Var2;
                                                 i4 = i23;
                                                 sparseArray = sparseArray3;
                                                 str6 = "audio/x-unknown";
@@ -1873,32 +1873,32 @@ public final class ud3 {
                                                 i15 = -1;
                                                 str8 = null;
                                                 singletonList = null;
-                                                if (ks6Var.P == null) {
+                                                if (ms6Var.P == null) {
                                                 }
                                                 str11 = str6;
-                                                int i24222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                                es4Var = new es4();
-                                                if (qm7.i(str11)) {
+                                                int i24222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                                gs4Var = new gs4();
+                                                if (tm7.i(str11)) {
                                                 }
-                                                str12 = ks6Var.b;
+                                                str12 = ms6Var.b;
                                                 if (str12 != null) {
                                                 }
-                                                es4Var.a = Integer.toString(i4);
-                                                es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                                es4Var.s = qm7.n(str11);
-                                                es4Var.t = i16;
-                                                es4Var.d = ks6Var.c0;
-                                                es4Var.e = i24222222222222222222222222222222;
-                                                es4Var.v = singletonList;
-                                                es4Var.k = str8;
-                                                es4Var.w = ks6Var.n;
-                                                ks6Var.e0 = new fs4(es4Var);
-                                                ls6Var2 = ls6Var;
-                                                ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                                sparseArray.put(ks6Var.d, ks6Var);
+                                                gs4Var.a = Integer.toString(i4);
+                                                gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                                gs4Var.s = tm7.n(str11);
+                                                gs4Var.t = i16;
+                                                gs4Var.d = ms6Var.c0;
+                                                gs4Var.e = i24222222222222222222222222222222;
+                                                gs4Var.v = singletonList;
+                                                gs4Var.k = str8;
+                                                gs4Var.w = ms6Var.n;
+                                                ms6Var.e0 = new hs4(gs4Var);
+                                                ns6Var2 = ns6Var;
+                                                ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                                sparseArray.put(ms6Var.d, ms6Var);
                                                 break;
                                             }
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i5 = C;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
@@ -1911,35 +1911,35 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 25:
                                         case 26:
                                             str3 = "video/webm";
-                                            ls6Var = ls6Var2;
-                                            singletonList = wu5.v(ls6.s0, ks6Var.a(str14));
+                                            ns6Var = ns6Var2;
+                                            singletonList = yu5.v(ns6.s0, ms6Var.a(str14));
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = "text/x-ssa";
@@ -1951,35 +1951,35 @@ public final class ud3 {
                                             i8 = -1;
                                             i15 = -1;
                                             str8 = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 27:
                                             str3 = "video/webm";
-                                            hm5 a4 = hm5.a(new p68(ks6Var.a(ks6Var.c)), false, null);
+                                            jm5 a4 = jm5.a(new s68(ms6Var.a(ms6Var.c)), false, null);
                                             List list2 = a4.a;
-                                            ks6Var.f0 = a4.b;
+                                            ms6Var.f0 = a4.b;
                                             str9 = a4.n;
                                             i8 = a4.h;
                                             i9 = a4.j;
@@ -1988,7 +1988,7 @@ public final class ud3 {
                                             i11 = a4.f;
                                             i12 = a4.g;
                                             str10 = "video/hevc";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             sparseArray = sparseArray3;
                                             i14 = i10;
                                             str6 = str10;
@@ -2000,33 +2000,33 @@ public final class ud3 {
                                             i15 = i12;
                                             i7 = i11;
                                             i6 = -1;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 28:
                                             str3 = "video/webm";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = "text/vtt";
@@ -2039,33 +2039,33 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 29:
                                             str3 = "video/webm";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = "application/x-subrip";
@@ -2078,34 +2078,34 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
-                                        case ov7.S /* 30 */:
+                                        case rv7.S /* 30 */:
                                             str3 = "video/webm";
                                             str15 = "video/mpeg2";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -2118,42 +2118,42 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i24222222222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i24222222222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i24222222222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i24222222222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case 31:
                                             str3 = "video/webm";
-                                            u = Collections.singletonList(ks6Var.a(str14));
-                                            int i51 = ks6Var.R;
-                                            String str20 = gmc.a;
-                                            F = gmc.F(i51, ByteOrder.LITTLE_ENDIAN);
+                                            u = Collections.singletonList(ms6Var.a(str14));
+                                            int i51 = ms6Var.R;
+                                            String str20 = nmc.a;
+                                            F = nmc.F(i51, ByteOrder.LITTLE_ENDIAN);
                                             str15 = "audio/alac";
                                             break;
                                         case ' ':
                                             str3 = "video/webm";
                                             str15 = "audio/eac3";
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
                                             str6 = str15;
@@ -2166,49 +2166,49 @@ public final class ud3 {
                                             i15 = -1;
                                             str8 = null;
                                             singletonList = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i242222222222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i242222222222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i242222222222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i242222222222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         case '!':
                                             str3 = "video/webm";
-                                            u = Collections.singletonList(ks6Var.a(str14));
-                                            int i52 = ks6Var.R;
-                                            String str21 = gmc.a;
-                                            F = gmc.F(i52, ByteOrder.LITTLE_ENDIAN);
+                                            u = Collections.singletonList(ms6Var.a(str14));
+                                            int i52 = ms6Var.R;
+                                            String str21 = nmc.a;
+                                            F = nmc.F(i52, ByteOrder.LITTLE_ENDIAN);
                                             str15 = "audio/flac";
                                             break;
                                         case '\"':
                                             ArrayList arrayList3 = new ArrayList(3);
-                                            arrayList3.add(ks6Var.a(ks6Var.c));
+                                            arrayList3.add(ms6Var.a(ms6Var.c));
                                             ByteBuffer allocate = ByteBuffer.allocate(8);
                                             ByteOrder byteOrder = ByteOrder.LITTLE_ENDIAN;
                                             str3 = "video/webm";
-                                            arrayList3.add(allocate.order(byteOrder).putLong(ks6Var.U).array());
-                                            arrayList3.add(ByteBuffer.allocate(8).order(byteOrder).putLong(ks6Var.V).array());
+                                            arrayList3.add(allocate.order(byteOrder).putLong(ms6Var.U).array());
+                                            arrayList3.add(ByteBuffer.allocate(8).order(byteOrder).putLong(ms6Var.V).array());
                                             str4 = "audio/opus";
                                             i6 = 5760;
-                                            ls6Var = ls6Var2;
+                                            ns6Var = ns6Var2;
                                             singletonList = arrayList3;
                                             i4 = i23;
                                             sparseArray = sparseArray3;
@@ -2220,228 +2220,228 @@ public final class ud3 {
                                             i8 = -1;
                                             i15 = -1;
                                             str8 = null;
-                                            if (ks6Var.P == null) {
+                                            if (ms6Var.P == null) {
                                             }
                                             str11 = str6;
-                                            int i2422222222222222222222222222222222222222 = (ks6Var.b0 ? 1 : 0) | (ks6Var.a0 ? 2 : 0);
-                                            es4Var = new es4();
-                                            if (qm7.i(str11)) {
+                                            int i2422222222222222222222222222222222222222 = (ms6Var.b0 ? 1 : 0) | (ms6Var.a0 ? 2 : 0);
+                                            gs4Var = new gs4();
+                                            if (tm7.i(str11)) {
                                             }
-                                            str12 = ks6Var.b;
+                                            str12 = ms6Var.b;
                                             if (str12 != null) {
                                             }
-                                            es4Var.a = Integer.toString(i4);
-                                            es4Var.r = qm7.n(ks6Var.a ? str3 : "video/x-matroska");
-                                            es4Var.s = qm7.n(str11);
-                                            es4Var.t = i16;
-                                            es4Var.d = ks6Var.c0;
-                                            es4Var.e = i2422222222222222222222222222222222222222;
-                                            es4Var.v = singletonList;
-                                            es4Var.k = str8;
-                                            es4Var.w = ks6Var.n;
-                                            ks6Var.e0 = new fs4(es4Var);
-                                            ls6Var2 = ls6Var;
-                                            ks6Var.d0 = ls6Var2.q0.m0(ks6Var.d, ks6Var.f);
-                                            sparseArray.put(ks6Var.d, ks6Var);
+                                            gs4Var.a = Integer.toString(i4);
+                                            gs4Var.r = tm7.n(ms6Var.a ? str3 : "video/x-matroska");
+                                            gs4Var.s = tm7.n(str11);
+                                            gs4Var.t = i16;
+                                            gs4Var.d = ms6Var.c0;
+                                            gs4Var.e = i2422222222222222222222222222222222222222;
+                                            gs4Var.v = singletonList;
+                                            gs4Var.k = str8;
+                                            gs4Var.w = ms6Var.n;
+                                            ms6Var.e0 = new hs4(gs4Var);
+                                            ns6Var2 = ns6Var;
+                                            ms6Var.d0 = ns6Var2.q0.m0(ms6Var.d, ms6Var.f);
+                                            sparseArray.put(ms6Var.d, ms6Var);
                                             break;
                                         default:
-                                            throw s68.a("Unrecognized codec identifier.", null);
+                                            throw v68.a("Unrecognized codec identifier.", null);
                                     }
                             }
-                            ls6Var2.B = null;
+                            ns6Var2.B = null;
                             return true;
                         }
                         if (i22 == 17849) {
                             for (int i53 = 0; i53 < sparseArray3.size(); i53++) {
-                                ls6Var2.q((ks6) sparseArray3.valueAt(i53));
+                                ns6Var2.q((ms6) sparseArray3.valueAt(i53));
                             }
                         } else {
                             if (i22 == 19899) {
-                                int i54 = ls6Var2.D;
+                                int i54 = ns6Var2.D;
                                 if (i54 != -1) {
-                                    long j2 = ls6Var2.E;
+                                    long j2 = ns6Var2.E;
                                     if (j2 != -1) {
                                         if (i54 == 475249515) {
-                                            ls6Var2.N = j2;
+                                            ns6Var2.N = j2;
                                             return true;
                                         }
                                         if (i54 == 374648427) {
-                                            ls6Var2.P = j2;
+                                            ns6Var2.P = j2;
                                             return true;
                                         }
                                     }
                                 }
-                                throw s68.a("Mandatory element SeekID or SeekPosition not found", null);
+                                throw v68.a("Mandatory element SeekID or SeekPosition not found", null);
                             }
                             if (i22 == 25152) {
-                                ls6Var2.h(i22);
-                                ks6 ks6Var2 = ls6Var2.B;
-                                if (ks6Var2.j) {
-                                    vbc vbcVar = ks6Var2.l;
-                                    if (vbcVar == null) {
-                                        throw s68.a("Encrypted Track found but ContentEncKeyID was not found", null);
+                                ns6Var2.h(i22);
+                                ms6 ms6Var2 = ns6Var2.B;
+                                if (ms6Var2.j) {
+                                    ccc cccVar = ms6Var2.l;
+                                    if (cccVar == null) {
+                                        throw v68.a("Encrypted Track found but ContentEncKeyID was not found", null);
                                     }
-                                    ks6Var2.n = new eu3(null, true, new du3(a71.b, null, "video/webm", vbcVar.b));
+                                    ms6Var2.n = new gu3(null, true, new fu3(a71.b, null, "video/webm", cccVar.b));
                                     return true;
                                 }
                             } else if (i22 == 28032) {
-                                ls6Var2.h(i22);
-                                ks6 ks6Var3 = ls6Var2.B;
-                                if (ks6Var3.j && ks6Var3.k != null) {
-                                    throw s68.a("Combining encryption and compression is not supported", null);
+                                ns6Var2.h(i22);
+                                ms6 ms6Var3 = ns6Var2.B;
+                                if (ms6Var3.j && ms6Var3.k != null) {
+                                    throw v68.a("Combining encryption and compression is not supported", null);
                                 }
                             } else if (i22 == 357149030) {
-                                if (ls6Var2.v == -9223372036854775807L) {
-                                    ls6Var2.v = 1000000L;
+                                if (ns6Var2.v == -9223372036854775807L) {
+                                    ns6Var2.v = 1000000L;
                                 }
-                                long j3 = ls6Var2.w;
+                                long j3 = ns6Var2.w;
                                 if (j3 != -9223372036854775807L) {
-                                    ls6Var2.x = ls6Var2.p(j3);
+                                    ns6Var2.x = ns6Var2.p(j3);
                                     return true;
                                 }
                             } else {
                                 if (i22 == 374648427) {
                                     if (sparseArray3.size() == 0) {
-                                        throw s68.a("No valid tracks were found", null);
+                                        throw v68.a("No valid tracks were found", null);
                                     }
-                                    boolean z3 = !ls6Var2.e || ls6Var2.N == -1 || ls6Var2.C;
+                                    boolean z3 = !ns6Var2.e || ns6Var2.N == -1 || ns6Var2.C;
                                     int i55 = -1;
                                     int i56 = -1;
                                     int i57 = -1;
                                     int i58 = -1;
                                     for (int i59 = 0; i59 < sparseArray3.size(); i59++) {
-                                        ks6 ks6Var4 = (ks6) sparseArray3.valueAt(i59);
-                                        int i60 = ks6Var4.f;
+                                        ms6 ms6Var4 = (ms6) sparseArray3.valueAt(i59);
+                                        int i60 = ms6Var4.f;
                                         if (i60 == 2) {
-                                            if (ks6Var4.b0) {
-                                                i55 = ks6Var4.d;
+                                            if (ms6Var4.b0) {
+                                                i55 = ms6Var4.d;
                                             }
                                             if (i56 == -1) {
-                                                i56 = ks6Var4.d;
+                                                i56 = ms6Var4.d;
                                             }
                                         } else if (i60 == 1) {
-                                            if (ks6Var4.b0) {
-                                                i57 = ks6Var4.d;
+                                            if (ms6Var4.b0) {
+                                                i57 = ms6Var4.d;
                                             }
                                             if (i58 == -1) {
-                                                i58 = ks6Var4.d;
+                                                i58 = ms6Var4.d;
                                             }
                                         }
-                                        if (z3 && !ks6Var4.X) {
-                                            ls6Var2.q(ks6Var4);
-                                            ks6Var4.d0.getClass();
-                                            wbc wbcVar = ks6Var4.d0;
-                                            fs4 fs4Var = ks6Var4.e0;
-                                            fs4Var.getClass();
-                                            wbcVar.g(fs4Var);
+                                        if (z3 && !ms6Var4.X) {
+                                            ns6Var2.q(ms6Var4);
+                                            ms6Var4.d0.getClass();
+                                            dcc dccVar = ms6Var4.d0;
+                                            hs4 hs4Var = ms6Var4.e0;
+                                            hs4Var.getClass();
+                                            dccVar.g(hs4Var);
                                         }
                                     }
                                     if (i55 != -1) {
-                                        ls6Var2.L = i55;
+                                        ns6Var2.L = i55;
                                     } else if (i56 != -1) {
-                                        ls6Var2.L = i56;
+                                        ns6Var2.L = i56;
                                     } else if (i57 != -1) {
-                                        ls6Var2.L = i57;
+                                        ns6Var2.L = i57;
                                     } else if (i58 != -1) {
-                                        ls6Var2.L = i58;
+                                        ns6Var2.L = i58;
                                     } else {
-                                        ls6Var2.L = sparseArray3.size() > 0 ? ((ks6) sparseArray3.valueAt(0)).d : -1;
+                                        ns6Var2.L = sparseArray3.size() > 0 ? ((ms6) sparseArray3.valueAt(0)).d : -1;
                                     }
-                                    ls6Var2.S = true;
-                                    if (ls6Var2.R != -1) {
-                                        ls6Var2.m();
+                                    ns6Var2.S = true;
+                                    if (ns6Var2.R != -1) {
+                                        ns6Var2.m();
                                     }
                                     if (!z3) {
                                         return true;
                                     }
-                                    ls6Var2.l();
+                                    ns6Var2.l();
                                     return true;
                                 }
                                 if (i22 != 475249515) {
                                     if (i22 == 182) {
-                                        hs6 hs6Var2 = ls6Var2.A;
-                                        hs6Var2.getClass();
-                                        long j4 = hs6Var2.a;
+                                        js6 js6Var2 = ns6Var2.A;
+                                        js6Var2.getClass();
+                                        long j4 = js6Var2.a;
                                         if (j4 != 0) {
-                                            ls6Var2.d.put(j4, hs6Var2);
+                                            ns6Var2.d.put(j4, js6Var2);
                                         }
-                                        ls6Var2.A = null;
+                                        ns6Var2.A = null;
                                         return true;
                                     }
-                                    if (i22 == 183 && !ls6Var2.C) {
-                                        ls6Var2.g(i22);
-                                        if (ls6Var2.H != -9223372036854775807L && (i21 = ls6Var2.I) != -1 && ls6Var2.J != -1) {
+                                    if (i22 == 183 && !ns6Var2.C) {
+                                        ns6Var2.g(i22);
+                                        if (ns6Var2.H != -9223372036854775807L && (i21 = ns6Var2.I) != -1 && ns6Var2.J != -1) {
                                             List list3 = (List) sparseArray2.get(i21);
                                             if (list3 == null) {
                                                 list3 = new ArrayList();
-                                                sparseArray2.put(ls6Var2.I, list3);
+                                                sparseArray2.put(ns6Var2.I, list3);
                                             }
-                                            list3.add(new is6(ls6Var2.H, ls6Var2.u + ls6Var2.J, ls6Var2.K));
+                                            list3.add(new ks6(ns6Var2.H, ns6Var2.u + ns6Var2.J, ns6Var2.K));
                                             return true;
                                         }
                                     }
                                     return true;
                                 }
-                                if (!ls6Var2.C) {
+                                if (!ns6Var2.C) {
                                     int i61 = 0;
                                     while (true) {
                                         if (i61 < sparseArray2.size()) {
                                             if (((List) sparseArray2.valueAt(i61)).isEmpty()) {
                                                 i61++;
-                                            } else if (ls6Var2.x != -9223372036854775807L) {
+                                            } else if (ns6Var2.x != -9223372036854775807L) {
                                                 for (int i62 = 0; i62 < sparseArray2.size(); i62++) {
                                                     Collections.sort((List) sparseArray2.valueAt(i62));
                                                 }
-                                                ls6Var2.q0.w0(new js6(sparseArray2, ls6Var2.x, ls6Var2.L, ls6Var2.u, ls6Var2.t));
+                                                ns6Var2.q0.w0(new ls6(sparseArray2, ns6Var2.x, ns6Var2.L, ns6Var2.u, ns6Var2.t));
                                             }
                                         }
                                     }
-                                    ls6Var2.q0.w0(new zd0(ls6Var2.x));
-                                    ls6Var2.C = true;
-                                    ls6Var2.G = false;
+                                    ns6Var2.q0.w0(new zd0(ns6Var2.x));
+                                    ns6Var2.C = true;
+                                    ns6Var2.G = false;
                                     for (int i63 = 0; i63 < sparseArray3.size(); i63++) {
-                                        ks6 ks6Var5 = (ks6) sparseArray3.valueAt(i63);
-                                        if (!ks6Var5.X) {
-                                            ls6Var2.q(ks6Var5);
-                                            ks6Var5.d0.getClass();
-                                            wbc wbcVar2 = ks6Var5.d0;
-                                            fs4 fs4Var2 = ks6Var5.e0;
-                                            fs4Var2.getClass();
-                                            wbcVar2.g(fs4Var2);
+                                        ms6 ms6Var5 = (ms6) sparseArray3.valueAt(i63);
+                                        if (!ms6Var5.X) {
+                                            ns6Var2.q(ms6Var5);
+                                            ms6Var5.d0.getClass();
+                                            dcc dccVar2 = ms6Var5.d0;
+                                            hs4 hs4Var2 = ms6Var5.e0;
+                                            hs4Var2.getClass();
+                                            dccVar2.g(hs4Var2);
                                         }
                                     }
-                                    ls6Var2.l();
+                                    ns6Var2.l();
                                     return true;
                                 }
                             }
                         }
-                    } else if (ls6Var2.V == 2) {
-                        ks6 ks6Var6 = (ks6) sparseArray3.get(ls6Var2.b0);
-                        ks6Var6.d0.getClass();
-                        if (ls6Var2.g0 > 0 && "A_OPUS".equals(ks6Var6.c)) {
-                            p68 p68Var3 = ls6Var2.r;
-                            byte[] array = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(ls6Var2.g0).array();
-                            p68Var3.getClass();
-                            p68Var3.L(array.length, array);
+                    } else if (ns6Var2.V == 2) {
+                        ms6 ms6Var6 = (ms6) sparseArray3.get(ns6Var2.b0);
+                        ms6Var6.d0.getClass();
+                        if (ns6Var2.g0 > 0 && "A_OPUS".equals(ms6Var6.c)) {
+                            s68 s68Var3 = ns6Var2.r;
+                            byte[] array = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(ns6Var2.g0).array();
+                            s68Var3.getClass();
+                            s68Var3.L(array.length, array);
                         }
                         int i64 = 0;
-                        for (int i65 = 0; i65 < ls6Var2.Z; i65++) {
-                            i64 += ls6Var2.a0[i65];
+                        for (int i65 = 0; i65 < ns6Var2.Z; i65++) {
+                            i64 += ns6Var2.a0[i65];
                         }
                         int i66 = 0;
-                        while (i66 < ls6Var2.Z) {
-                            long j5 = ls6Var2.W + ((ks6Var6.g * i66) / 1000);
-                            int i67 = ls6Var2.d0;
-                            if (i66 == 0 && !ls6Var2.f0) {
+                        while (i66 < ns6Var2.Z) {
+                            long j5 = ns6Var2.W + ((ms6Var6.g * i66) / 1000);
+                            int i67 = ns6Var2.d0;
+                            if (i66 == 0 && !ns6Var2.f0) {
                                 i67 |= 1;
                             }
-                            int i68 = ls6Var2.a0[i66];
+                            int i68 = ns6Var2.a0[i66];
                             int i69 = i64 - i68;
-                            ls6Var2.i(ks6Var6, j5, i67, i68, i69);
+                            ns6Var2.i(ms6Var6, j5, i67, i68, i69);
                             i66++;
                             i64 = i69;
                         }
-                        ls6Var2.V = (byte) 0;
+                        ns6Var2.V = (byte) 0;
                         return true;
                     }
                     return true;
@@ -2452,11 +2452,11 @@ public final class ud3 {
                 i = 8;
             }
             byte b3 = this.e;
-            dnc dncVar = this.c;
+            knc kncVar = this.c;
             if (b3 == 0) {
                 int i70 = 4;
                 int i71 = 0;
-                long e = dncVar.e(yd3Var, z, false, 4);
+                long e = kncVar.e(yd3Var, z, false, 4);
                 if (e == -2) {
                     yd3Var.i();
                     while (true) {
@@ -2468,7 +2468,7 @@ public final class ud3 {
                         while (true) {
                             if (i73 >= i72) {
                                 i3 = -1;
-                            } else if ((dnc.d[i73] & b4) != 0) {
+                            } else if ((knc.d[i73] & b4) != 0) {
                                 i3 = i73 + 1;
                             } else {
                                 i73++;
@@ -2476,7 +2476,7 @@ public final class ud3 {
                             }
                         }
                         if (i3 != -1 && i3 <= 4) {
-                            b = (int) dnc.b(i3, false, bArr11);
+                            b = (int) knc.b(i3, false, bArr11);
                             Object obj = this.d.b;
                             if (b == 357149030 || b == 272869232 || b == 524531317 || b == 475249515 || b == 374648427) {
                             }
@@ -2501,7 +2501,7 @@ public final class ud3 {
                 z2 = false;
             }
             if (b3 == z) {
-                this.g = dncVar.e(yd3Var, z2, z, 8);
+                this.g = kncVar.e(yd3Var, z2, z, 8);
                 this.e = (byte) 2;
             }
             pd3 pd3Var2 = this.d;
@@ -2509,15 +2509,15 @@ public final class ud3 {
             Object obj2 = pd3Var2.b;
             switch (i74) {
                 case 128:
-                case ov7.Y1 /* 143 */:
-                case ov7.p2 /* 160 */:
-                case ov7.v2 /* 166 */:
-                case ov7.D2 /* 174 */:
-                case ov7.L2 /* 182 */:
-                case ov7.M2 /* 183 */:
-                case ov7.Q2 /* 187 */:
-                case ov7.A3 /* 224 */:
-                case ov7.B3 /* 225 */:
+                case rv7.Y1 /* 143 */:
+                case rv7.p2 /* 160 */:
+                case rv7.v2 /* 166 */:
+                case rv7.D2 /* 174 */:
+                case rv7.L2 /* 182 */:
+                case rv7.M2 /* 183 */:
+                case rv7.Q2 /* 187 */:
+                case rv7.A3 /* 224 */:
+                case rv7.B3 /* 225 */:
                 case 16868:
                 case 17849:
                 case 18407:
@@ -2540,24 +2540,24 @@ public final class ud3 {
                 case 524531317:
                     i2 = 1;
                     break;
-                case ov7.O1 /* 131 */:
+                case rv7.O1 /* 131 */:
                 case 136:
                 case 137:
-                case ov7.a2 /* 145 */:
-                case ov7.b2 /* 146 */:
-                case ov7.h2 /* 152 */:
-                case ov7.k2 /* 155 */:
-                case ov7.o2 /* 159 */:
-                case ov7.F2 /* 176 */:
-                case ov7.I2 /* 179 */:
-                case ov7.P2 /* 186 */:
-                case ov7.r3 /* 215 */:
+                case rv7.a2 /* 145 */:
+                case rv7.b2 /* 146 */:
+                case rv7.h2 /* 152 */:
+                case rv7.k2 /* 155 */:
+                case rv7.o2 /* 159 */:
+                case rv7.F2 /* 176 */:
+                case rv7.I2 /* 179 */:
+                case rv7.P2 /* 186 */:
+                case rv7.r3 /* 215 */:
                 case 231:
                 case TLRPC.LAYER /* 238 */:
-                case ov7.O3 /* 240 */:
-                case ov7.P3 /* 241 */:
-                case ov7.V3 /* 247 */:
-                case ov7.Z3 /* 251 */:
+                case rv7.O3 /* 240 */:
+                case rv7.P3 /* 241 */:
+                case rv7.V3 /* 247 */:
+                case rv7.Z3 /* 251 */:
                 case 16871:
                 case 16980:
                 case 17029:
@@ -2590,17 +2590,17 @@ public final class ud3 {
                 case 2807729:
                     i2 = 2;
                     break;
-                case ov7.Q1 /* 133 */:
-                case ov7.R1 /* 134 */:
+                case rv7.Q1 /* 133 */:
+                case rv7.R1 /* 134 */:
                 case 17026:
                 case 17276:
                 case 21358:
                 case 2274716:
                     i2 = 3;
                     break;
-                case ov7.q2 /* 161 */:
-                case ov7.s2 /* 163 */:
-                case ov7.u2 /* 165 */:
+                case rv7.q2 /* 161 */:
+                case rv7.s2 /* 163 */:
+                case rv7.u2 /* 165 */:
                 case 16877:
                 case 16981:
                 case 18402:
@@ -2609,7 +2609,7 @@ public final class ud3 {
                 case 30322:
                     i2 = 4;
                     break;
-                case ov7.K2 /* 181 */:
+                case rv7.K2 /* 181 */:
                 case 17545:
                 case 21969:
                 case 21970:
@@ -2645,13 +2645,13 @@ public final class ud3 {
                         this.e = (byte) 0;
                         return true;
                     }
-                    throw s68.a("Invalid integer size: " + this.g, null);
+                    throw v68.a("Invalid integer size: " + this.g, null);
                 }
                 if (i2 == 3) {
                     byte b5 = 0;
                     long j7 = this.g;
                     if (j7 > 2147483647L) {
-                        throw s68.a("String element size: " + this.g, null);
+                        throw v68.a("String element size: " + this.g, null);
                     }
                     int i75 = (int) j7;
                     if (i75 == 0) {
@@ -2675,78 +2675,78 @@ public final class ud3 {
                     return true;
                 }
                 if (i2 != 5) {
-                    throw s68.a("Invalid element type " + i2, null);
+                    throw v68.a("Invalid element type " + i2, null);
                 }
                 long j8 = this.g;
                 if (j8 != 4 && j8 != 8) {
-                    throw s68.a("Invalid float size: " + this.g, null);
+                    throw v68.a("Invalid float size: " + this.g, null);
                 }
                 int i76 = (int) j8;
                 double intBitsToFloat = i76 == 4 ? Float.intBitsToFloat((int) r5) : Double.longBitsToDouble(b(yd3Var, i76));
-                ls6 ls6Var3 = (ls6) pd3Var2.b;
+                ns6 ns6Var3 = (ns6) pd3Var2.b;
                 if (i74 == 181) {
-                    ls6Var3.h(i74);
-                    ls6Var3.B.T = (int) intBitsToFloat;
+                    ns6Var3.h(i74);
+                    ns6Var3.B.T = (int) intBitsToFloat;
                 } else if (i74 != 17545) {
                     switch (i74) {
                         case 21969:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.F = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.F = (float) intBitsToFloat;
                             break;
                         case 21970:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.G = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.G = (float) intBitsToFloat;
                             break;
                         case 21971:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.H = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.H = (float) intBitsToFloat;
                             break;
                         case 21972:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.I = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.I = (float) intBitsToFloat;
                             break;
                         case 21973:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.J = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.J = (float) intBitsToFloat;
                             break;
                         case 21974:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.K = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.K = (float) intBitsToFloat;
                             break;
                         case 21975:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.L = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.L = (float) intBitsToFloat;
                             break;
                         case 21976:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.M = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.M = (float) intBitsToFloat;
                             break;
                         case 21977:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.N = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.N = (float) intBitsToFloat;
                             break;
                         case 21978:
-                            ls6Var3.h(i74);
-                            ls6Var3.B.O = (float) intBitsToFloat;
+                            ns6Var3.h(i74);
+                            ns6Var3.B.O = (float) intBitsToFloat;
                             break;
                         default:
                             switch (i74) {
                                 case 30323:
-                                    ls6Var3.h(i74);
-                                    ls6Var3.B.v = (float) intBitsToFloat;
+                                    ns6Var3.h(i74);
+                                    ns6Var3.B.v = (float) intBitsToFloat;
                                     break;
                                 case 30324:
-                                    ls6Var3.h(i74);
-                                    ls6Var3.B.w = (float) intBitsToFloat;
+                                    ns6Var3.h(i74);
+                                    ns6Var3.B.w = (float) intBitsToFloat;
                                     break;
                                 case 30325:
-                                    ls6Var3.h(i74);
-                                    ls6Var3.B.x = (float) intBitsToFloat;
+                                    ns6Var3.h(i74);
+                                    ns6Var3.B.x = (float) intBitsToFloat;
                                     break;
                             }
                     }
                 } else {
-                    ls6Var3.w = (long) intBitsToFloat;
+                    ns6Var3.w = (long) intBitsToFloat;
                 }
                 this.e = (byte) 0;
                 return true;

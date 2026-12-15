@@ -6,7 +6,7 @@ import com.google.android.gms.tasks.CancellationTokenSource;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class lt0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class lt0 implements DialogInterface.OnCancelListen
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ml7) obj).run();
+                ((pl7) obj).run();
                 break;
             case 1:
                 ((HttpGetFileTask) obj).cancel(true);
@@ -65,19 +65,19 @@ public final /* synthetic */ class lt0 implements DialogInterface.OnCancelListen
                 ((w63) obj).J = false;
                 break;
             case 10:
-                ((s95) obj).c("AUTH_CANCELED");
+                ((u95) obj).c("AUTH_CANCELED");
                 break;
             case 11:
-                ((sc6) obj).b();
+                ((uc6) obj).b();
                 break;
             case 12:
                 ((CancellationTokenSource) obj).cancel();
                 break;
             case 13:
-                ((mu6) obj).f = true;
+                ((ou6) obj).f = true;
                 break;
             default:
-                ((qxc) obj).run();
+                ((xxc) obj).run();
                 break;
         }
     }

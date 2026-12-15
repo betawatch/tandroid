@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.List;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class tw0 implements DownloadListener {
     public final /* synthetic */ uw0 a;
@@ -26,8 +26,8 @@ public final class tw0 implements DownloadListener {
     */
     public final void onDownloadStart(String str, String str2, String str3, String str4, long j) {
         String guessFileName;
-        StringBuilder l = c4c.l("onDownloadStart ", str, " ", str2, " ");
-        a37.u(l, str3, " ", str4, " ");
+        StringBuilder l = j4c.l("onDownloadStart ", str, " ", str2, " ");
+        d37.u(l, str3, " ", str4, " ");
         l.append(j);
         String sb = l.toString();
         uw0 uw0Var = this.a;
@@ -46,23 +46,23 @@ public final class tw0 implements DownloadListener {
             }
             guessFileName = URLUtil.guessFileName(str, str3, str4);
             String V = bm.V(guessFileName);
-            sg7 sg7Var = new sg7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
-            if (it3.q(wkc.t0).c(8, j)) {
-                sg7Var.run();
+            vg7 vg7Var = new vg7((Object) this, (Object) str, (Object) str4, (Object) str2, (Object) V, (byte) 9);
+            if (kt3.q(dlc.t0).c(8, j)) {
+                vg7Var.run();
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(uw0Var.getContext());
             de deVar = alertDialog$Builder.a;
-            deVar.S = fi6.M0(2131742387, null);
-            deVar.U = bm.V2(j > 0 ? fi6.a0(null, null, 2131742388, V, bm.j0(j, false, false)) : fi6.a0(null, null, 2131742389, V));
-            alertDialog$Builder.j(fi6.M0(2131742386, null), new mh0(sg7Var, (byte) 15));
-            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            deVar.S = hi6.M0(2131742387, null);
+            deVar.U = bm.V2(j > 0 ? hi6.a0(null, null, 2131742388, V, bm.j0(j, false, false)) : hi6.a0(null, null, 2131742389, V));
+            alertDialog$Builder.j(hi6.M0(2131742386, null), new mh0(vg7Var, (byte) 15));
+            alertDialog$Builder.g(hi6.M0(2131752564, null), null);
             TextView textView = (TextView) alertDialog$Builder.o().d(-2);
             if (textView != null) {
-                xyb.X(textView, vxb.k7, null);
+                ezb.X(textView, cyb.k7, null);
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 }

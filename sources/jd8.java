@@ -1,263 +1,194 @@
 // default package
 
-import android.content.Context;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jd8 implements View.OnClickListener {
+public final /* synthetic */ class jd8 implements vd, i61 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bf8 b;
+    public final /* synthetic */ ef8 b;
 
-    public /* synthetic */ jd8(bf8 bf8Var, byte b) {
+    public /* synthetic */ jd8(ef8 ef8Var, byte b) {
         this.a = b;
-        this.b = bf8Var;
+        this.b = ef8Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0394  */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x03d0  */
-    /* JADX WARN: Removed duplicated region for block: B:127:0x039d  */
-    @Override // android.view.View.OnClickListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onClick(View view) {
-        SpannableStringBuilder V2;
-        boolean z;
-        xfb xfbVar;
+    @Override // i61
+    public final void g(int i) {
+        if (i == 0) {
+            this.b.D0();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r14v10 */
+    /* JADX WARN: Type inference failed for: r14v3 */
+    /* JADX WARN: Type inference failed for: r14v4 */
+    /* JADX WARN: Type inference failed for: r14v6 */
+    /* JADX WARN: Type inference failed for: r14v7, types: [org.telegram.tgnet.TLRPC$UserFull] */
+    /* JADX WARN: Type inference failed for: r14v9 */
+    /* JADX WARN: Type inference failed for: r5v20, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r5v21, types: [java.util.ArrayList] */
+    /* JADX WARN: Type inference failed for: r5v8, types: [zl7] */
+    /* JADX WARN: Type inference failed for: r8v10 */
+    /* JADX WARN: Type inference failed for: r8v11 */
+    /* JADX WARN: Type inference failed for: r8v12, types: [java.lang.Object, org.telegram.tgnet.tl.TL_stories$PeerStories] */
+    /* JADX WARN: Type inference failed for: r8v17 */
+    /* JADX WARN: Type inference failed for: r8v6 */
+    /* JADX WARN: Type inference failed for: r8v7 */
+    @Override // vd
+    public final void o(de deVar, int i) {
+        TLRPC.ChatFull chatFull;
+        ?? r8;
+        ?? r14;
+        TL_stories.StoryItem storyItem;
         byte b = this.a;
-        bf8 bf8Var = this.b;
+        ef8 ef8Var = this.b;
         switch (b) {
             case 0:
-                he8 he8Var = bf8Var.D0;
-                TL_stories.StoryItem storyItem = bf8Var.p1.a;
-                if (storyItem != null) {
-                    if (bf8Var.d1) {
-                        boolean isEmpty = storyItem.privacy.isEmpty();
-                        int i = bf8Var.d2;
-                        bf8Var.r0(isEmpty ? new pjb(3, i, new ArrayList()) : new pjb(i, storyItem.privacy), storyItem);
-                        break;
-                    } else {
-                        if (bf8Var.g0 == null) {
-                            sm5 sm5Var = new sm5(bf8Var.getContext(), 1);
-                            sm5Var.q(true);
-                            sm5Var.L = Layout.Alignment.ALIGN_CENTER;
-                            sm5Var.r0 = new id8(bf8Var, (byte) 9);
-                            bf8Var.g0 = sm5Var;
-                            sm5Var.setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
-                            he8Var.addView(bf8Var.g0, x2f.d(-1, 60.0f, 55, 0.0f, 52.0f, 0.0f, 0.0f));
-                        }
-                        TLRPC.User X1 = ij7.s1(bf8Var.d2).X1(Long.valueOf(bf8Var.c1));
-                        if (X1 != null) {
-                            String str = X1.first_name;
-                            int indexOf = str.indexOf(32);
-                            if (indexOf > 0) {
-                                str = str.substring(0, indexOf);
+                df8 df8Var = ef8Var.p1;
+                TLRPC.ChatFull chatFull2 = null;
+                if (df8Var.f && (storyItem = df8Var.a) != null) {
+                    TLRPC.MessageMedia messageMedia = storyItem.media;
+                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
+                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
+                        pg6 pg6Var = pg6.N;
+                        if (pg6Var != null && pg6Var.i(inputGroupCall)) {
+                            pg6.N.h();
+                            if (pg6.N != null) {
+                                pg6.N = null;
+                                rv7.f(ef8Var.d2).k(rv7.H2, Long.valueOf(pg6.N.j()));
                             }
-                            if (storyItem.close_friends) {
-                                bf8Var.g0.n(15.0f, 8.0f, 15.0f, 8.0f);
-                                V2 = bm.V2(fi6.a0("StoryCloseFriendsHint", null, 2131744263, str));
-                            } else if (storyItem.contacts) {
-                                bf8Var.g0.n(11.0f, 6.0f, 11.0f, 7.0f);
-                                V2 = bm.V2(fi6.a0("StoryContactsHint", null, 2131744259, str));
-                                z = false;
-                                CharSequence m = oy3.m(V2, bf8Var.g0.getTextPaint().getFontMetricsInt(), false, null, 0);
-                                sm5 sm5Var2 = bf8Var.g0;
-                                sm5Var2.h = !z ? sm5.a(m, sm5Var2.getTextPaint()) : he8Var.getMeasuredWidth();
-                                bf8Var.g0.u(m);
-                                bf8Var.g0.o(1.0f, (-(he8Var.getWidth() - bf8Var.d0.getCenterX())) / bm.p);
-                                gmb gmbVar = ((xlb) bf8Var.r1).d;
-                                gmbVar.i1 = true;
-                                gmbVar.U();
-                                if (bf8Var.g0.W) {
-                                    gy0.e.a();
+                        }
+                    }
+                }
+                TL_stories.StoryItem storyItem2 = df8Var.a;
+                if (storyItem2 instanceof nfb) {
+                    ofb ofbVar = ((nfb) storyItem2).a;
+                    TLRPC.MessageMedia messageMedia2 = storyItem2.media;
+                    ofbVar.getClass();
+                    ofbVar.F(new ArrayList(Arrays.asList(messageMedia2)));
+                } else if (storyItem2 != null) {
+                    ef8 ef8Var2 = df8Var.k;
+                    bgb bgbVar = ef8Var2.t1;
+                    long j = ef8Var2.c1;
+                    to6 to6Var = bgbVar.i;
+                    int i2 = bgbVar.a;
+                    if (!(storyItem2 instanceof TL_stories.TL_storyItemDeleted)) {
+                        int i3 = 0;
+                        while (i3 < 2) {
+                            if (i3 == 0) {
+                                TLRPC.ChatFull chatFull3 = chatFull2;
+                                chatFull = chatFull3;
+                                r8 = (TL_stories.PeerStories) to6Var.f(j);
+                                r14 = chatFull3;
+                            } else if (j >= 0) {
+                                TLRPC.UserFull Y1 = lj7.s1(i2).Y1(j);
+                                if (Y1 != null) {
+                                    r14 = Y1;
+                                    r8 = Y1.stories;
+                                    chatFull = chatFull2;
+                                } else {
+                                    chatFull = chatFull2;
+                                    r14 = Y1;
+                                    r8 = chatFull;
                                 }
-                                bf8Var.g0.w();
-                                break;
-                            } else if (storyItem.selected_contacts) {
-                                bf8Var.g0.n(15.0f, 8.0f, 15.0f, 8.0f);
-                                V2 = bm.V2(fi6.a0("StorySelectedContactsHint", null, 2131744036, str));
+                            } else {
+                                TLRPC.ChatFull N0 = lj7.s1(i2).N0(-j);
+                                if (N0 != null) {
+                                    chatFull = N0;
+                                    r8 = N0.stories;
+                                    r14 = chatFull2;
+                                } else {
+                                    TLRPC.ChatFull chatFull4 = chatFull2;
+                                    chatFull = N0;
+                                    r8 = chatFull4;
+                                    r14 = chatFull4;
+                                }
                             }
-                            z = true;
-                            CharSequence m2 = oy3.m(V2, bf8Var.g0.getTextPaint().getFontMetricsInt(), false, null, 0);
-                            sm5 sm5Var22 = bf8Var.g0;
-                            sm5Var22.h = !z ? sm5.a(m2, sm5Var22.getTextPaint()) : he8Var.getMeasuredWidth();
-                            bf8Var.g0.u(m2);
-                            bf8Var.g0.o(1.0f, (-(he8Var.getWidth() - bf8Var.d0.getCenterX())) / bm.p);
-                            gmb gmbVar2 = ((xlb) bf8Var.r1).d;
-                            gmbVar2.i1 = true;
-                            gmbVar2.U();
-                            if (bf8Var.g0.W) {
+                            if (r8 != 0) {
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 < r8.stories.size()) {
+                                        if (r8.stories.get(i4).id == storyItem2.id) {
+                                            r8.stories.remove(i4);
+                                            if (r8.stories.size() == 0) {
+                                                if (!bgbVar.L(j)) {
+                                                    to6Var.l(j);
+                                                    bgbVar.g.remove(r8);
+                                                    bgbVar.h.remove(r8);
+                                                }
+                                                if (j > 0) {
+                                                    TLRPC.User X1 = lj7.s1(i2).X1(Long.valueOf(j));
+                                                    if (X1 != null) {
+                                                        X1.stories_unavailable = true;
+                                                    }
+                                                } else {
+                                                    TLRPC.Chat M0 = lj7.s1(i2).M0(Long.valueOf(-j));
+                                                    if (M0 != null) {
+                                                        M0.stories_unavailable = true;
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            i4++;
+                                        }
+                                    }
+                                }
                             }
-                            bf8Var.g0.w();
+                            if (chatFull != null) {
+                                zl7.a0(i2).S1(chatFull, false);
+                            }
+                            if (r14 != 0) {
+                                zl7.a0(i2).p2(r14, false);
+                            }
+                            i3++;
+                            chatFull2 = null;
                         }
+                        TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
+                        tL_stories_deleteStories.peer = lj7.s1(i2).j1(j);
+                        tL_stories_deleteStories.id.add(Integer.valueOf(storyItem2.id));
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_stories_deleteStories, new ffb(bgbVar, (byte) 3));
+                        mgb mgbVar = bgbVar.k;
+                        mgbVar.b.a.b(new kgb(mgbVar, j, storyItem2.id, (byte) 0));
+                        rv7.f(i2).k(rv7.A5, new Object[0]);
+                        lj7.s1(i2).B();
+                        bgbVar.n0(j, Arrays.asList(storyItem2));
                     }
-                }
-                break;
-            case 1:
-                le8 le8Var = bf8Var.l0;
-                boolean z2 = le8Var.v0;
-                hwb hwbVar = le8Var.W;
-                if (!z2) {
-                    bf8Var.I2 = true;
-                    le8Var.E(false);
-                    break;
-                } else if (!hwbVar.w()) {
-                    le8Var.D();
-                    break;
-                } else if (hwbVar.w() && Math.abs(le8Var.g0 - le8Var.i0) < bm.e && Math.abs(le8Var.h0 - le8Var.j0) < bm.e) {
-                    kwb kwbVar = hwbVar.m(le8Var.getContext()).r;
-                    kwbVar.k();
-                    if (!kwbVar.i && kwbVar.e) {
-                        kwbVar.e(false);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                bf8Var.N0(true);
-                break;
-            case 3:
-                bf8Var.V0();
-                break;
-            case 4:
-                TL_stories.StoryItem storyItem2 = bf8Var.p1.a;
-                if (storyItem2 != null && storyItem2.sent_reaction == null) {
-                    bf8Var.X(new id8(bf8Var, (byte) 10));
-                    break;
                 } else {
-                    bf8Var.y0(null);
-                    break;
-                }
-                break;
-            case 5:
-                bf8Var.m0.p(!r0.g0, true);
-                break;
-            case 6:
-                a.t();
-                boolean z3 = o21.a;
-                a.q();
-                v11.u(bf8Var.getContext(), o21.g);
-                break;
-            case 7:
-                af8 af8Var = bf8Var.p1;
-                if (af8Var != null && (xfbVar = af8Var.b) != null) {
-                    xfbVar.J = false;
-                    xfbVar.d = false;
-                    xfbVar.h = 0.0f;
-                    xfbVar.r = 0.0f;
-                    xfbVar.n = 0.0f;
-                    if (xfbVar.e != null) {
-                        try {
-                            new File(xfbVar.e).delete();
-                            xfbVar.e = null;
-                        } catch (Exception unused) {
-                        }
+                    agb agbVar = df8Var.b;
+                    if (agbVar != null) {
+                        agbVar.a();
                     }
-                    xfbVar.d();
-                    bf8Var.W0(false);
-                    break;
                 }
-                break;
-            case 8:
-                gmb gmbVar3 = bf8Var.k0;
-                gmbVar3.m();
-                bm.g3(new ke8(gmbVar3, (byte) 1), 30L);
-                break;
-            case 9:
-                ng6 ng6Var = ng6.N;
-                if (ng6Var != null) {
-                    boolean z4 = !ng6Var.r();
-                    ng6.N.D(z4);
-                    bf8Var.B1.b(z4, true);
-                    break;
-                }
-                break;
-            case 10:
-                pd8 pd8Var = bf8Var.m0;
-                if (!bf8Var.p0(false)) {
-                    a7b v = a7b.v(bf8Var.d2, false);
-                    if (v.e && v.f.amount <= 0) {
-                        pd8Var.j(bf8Var.p0(false));
-                        break;
-                    } else {
-                        pd8Var.o();
+                ef8Var.b1();
+                if (!ef8Var.l1 || ef8Var.b1 != 0) {
+                    int i5 = ef8Var.k1;
+                    int i6 = ef8Var.b1;
+                    if (i5 >= i6) {
+                        ef8Var.k1 = i6 - 1;
+                    } else if (i5 < 0) {
+                        ef8Var.k1 = 0;
+                    }
+                    ef8Var.W0(false);
+                    nmb nmbVar = ef8Var.k0;
+                    if (nmbVar != null) {
+                        nmbVar.m();
                         break;
                     }
                 } else {
-                    pd8Var.j(bf8Var.p0(false));
-                    break;
-                }
-                break;
-            case 11:
-                Context context = bf8Var.getContext();
-                s83 s83Var = bf8Var.c0;
-                vy0 vy0Var = new vy0(1, (rxb) s83Var, context, false);
-                vy0Var.H(vxb.u0(vxb.b5, s83Var));
-                LinearLayout linearLayout = new LinearLayout(bf8Var.getContext());
-                linearLayout.setOrientation(1);
-                linearLayout.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-                mf0 mf0Var = new mf0(bf8Var.getContext());
-                mf0Var.getImageReceiver().M(1);
-                my6.d0(bf8Var.d2).f2(mf0Var, "tg_superplaceholders_android_2", "😎", "150_150");
-                linearLayout.addView(mf0Var, x2f.t(ov7.f2, ov7.f2, 1, 0, 16, 0, 16));
-                TextView textView = new TextView(bf8Var.getContext());
-                textView.setTypeface(bm.o());
-                textView.setGravity(17);
-                xyb.X(textView, vxb.d5, s83Var);
-                zu2.p(20.0f, 1, 2131744063, textView, null);
-                linearLayout.addView(textView, x2f.t(-1, -2, 1, 12, 0, 12, 0));
-                TextView textView2 = new TextView(bf8Var.getContext());
-                textView2.setGravity(17);
-                xyb.X(textView2, vxb.l5, s83Var);
-                textView2.setTextSize(1, 14.0f);
-                textView2.setText(bm.V2(fi6.M0(2131744062, null)));
-                linearLayout.addView(textView2, x2f.t(-1, -2, 1, 32, 9, 32, 19));
-                o61 o61Var = new o61(s83Var, bf8Var.getContext(), true);
-                o61Var.i(fi6.M0(2131744066, null), false, true);
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("l");
-                ip2 ip2Var = new ip2(R.drawable.mini_switch_lock, 0);
-                ip2Var.n = 1;
-                spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
-                o61Var.g(new SpannableStringBuilder().append((CharSequence) spannableStringBuilder).append((CharSequence) fi6.M0(2131747413, null)), false);
-                linearLayout.addView(o61Var, x2f.r(-1, 48, 1));
-                o61Var.setOnClickListener(new cy5(bf8Var, vy0Var, (byte) 20));
-                vy0Var.N = linearLayout;
-                ((xlb) bf8Var.r1).h(vy0Var);
-                we8 we8Var = bf8Var.U0;
-                if (we8Var != null) {
-                    we8Var.a();
-                    break;
-                }
-                break;
-            case 12:
-                if (bf8Var.L2) {
-                    ybb.y0();
-                } else {
-                    ((xlb) bf8Var.r1).h(new ybb(bf8Var.getContext(), bf8Var.D0.getY() + bf8Var.getY(), 0, bf8Var.c0));
-                }
-                we8 we8Var2 = bf8Var.U0;
-                if (we8Var2 != null) {
-                    we8Var2.a();
+                    ((emb) ef8Var.r1).j();
                     break;
                 }
                 break;
             default:
-                bf8Var.getClass();
-                ((xlb) bf8Var.r1).h(new ybb(bf8Var.getContext(), bf8Var.D0.getY() + bf8Var.getY(), 0, bf8Var.c0));
-                we8 we8Var3 = bf8Var.U0;
-                if (we8Var3 != null) {
-                    we8Var3.a();
+                xd8 xd8Var = ef8Var.C1;
+                if (xd8Var != null) {
+                    xd8Var.H();
                     break;
                 }
                 break;

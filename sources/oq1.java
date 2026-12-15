@@ -2,7 +2,7 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a = 0;
@@ -10,8 +10,8 @@ public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public oq1(sf5 sf5Var, af2 af2Var, boolean z) {
-        this.d = sf5Var;
+    public oq1(uf5 uf5Var, af2 af2Var, boolean z) {
+        this.d = uf5Var;
         this.c = af2Var;
         this.b = z;
     }
@@ -38,23 +38,23 @@ public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
                 this.b = true;
                 return gw1Var.N6();
             default:
-                sf5 sf5Var = (sf5) obj2;
-                bf5 bf5Var = sf5Var.F1;
-                bf5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                sf5Var.e4 = null;
+                uf5 uf5Var = (uf5) obj2;
+                df5 df5Var = uf5Var.F1;
+                df5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                uf5Var.e4 = null;
                 af2 af2Var = (af2) obj;
-                sf5Var.P3.h(af2Var);
-                if (sf5Var.h2) {
-                    sf5Var.h2 = false;
-                    sf5Var.y0(true);
+                uf5Var.P3.h(af2Var);
+                if (uf5Var.h2) {
+                    uf5Var.h2 = false;
+                    uf5Var.y0(true);
                     if (this.b && af2Var != null) {
-                        bf5Var.A0(0);
+                        df5Var.A0(0);
                     }
-                    sf5Var.h2 = true;
+                    uf5Var.h2 = true;
                 } else {
-                    sf5Var.y0(true);
+                    uf5Var.y0(true);
                 }
-                sf5Var.b.requestLayout();
+                uf5Var.b.requestLayout();
                 return false;
         }
     }

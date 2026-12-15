@@ -11,7 +11,7 @@ import android.view.View;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class bp2 extends View {
     public final Paint a;
@@ -48,7 +48,7 @@ public final class bp2 extends View {
                     this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(hp2.f(i / 11.0f, -1, -16777216)));
                 } else {
                     int[] iArr = this.b;
-                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(i2 < 6 ? hp2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216) : hp2.f(ms9.w(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1)));
+                    this.n.put(Long.valueOf((i << 16) + i2), Integer.valueOf(i2 < 6 ? hp2.f(((5 - i2) / 4.0f) * 0.5f, iArr[i], -16777216) : hp2.f(ps9.w(9 - i2, 5.0f, 0.5f, 0.5f), iArr[i], -1)));
                 }
             }
         }

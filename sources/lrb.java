@@ -1,63 +1,84 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class lrb extends w4b {
-    public Paint[] r;
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ boolean w;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lrb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public lrb(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public /* synthetic */ lrb(byte b) {
+        this.a = b;
     }
 
-    @Override // w4b
-    public final void a() {
-        v4b v4bVar = new v4b(this.s);
-        this.a = v4bVar;
-        v4bVar.N = ov7.q1;
-        int i = 0;
-        v4bVar.L = false;
-        v4bVar.G = false;
-        v4bVar.J = true;
-        v4bVar.H = true;
-        v4bVar.I = false;
-        v4bVar.m = true;
-        v4bVar.h = true;
-        if (this.w) {
-            v4bVar.k = bm.M(24.0f);
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TLRPC.TL_paymentFormMethod.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TLRPC.TL_paymentSavedCredentialsCard.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TLRPC.TL_shippingOption.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.Photo.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.PollAnswerVoters.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_keyboard.KeyboardInlineButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_keyboard.KeyboardButtonRow.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TLRPC.TL_messageReportOption.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TLRPC.SecureRequiredType.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TLRPC.SecureFile.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TLRPC.TL_themeSettings.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TLRPC.TL_topPeer.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TLRPC.Update.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.EncryptedMessage.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.TL_fileHash.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TLRPC.TL_premiumGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TLRPC.WebPageAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_account.Passkey.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_account.TL_businessWeeklyOpen.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TLRPC.EmojiStatus.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TLRPC.WallPaper.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_account.WebDomainException.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TLRPC.ChatTheme.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TLRPC.TL_secureValue.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TLRPC.SecureValueError.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.TL_authorization.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_account.TL_businessChatLink.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_account.TL_connectedBot.TLdeserialize(inputSerializedData, i, z);
         }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i >= paintArr.length) {
-                v4b v4bVar2 = this.a;
-                v4bVar2.l = new d32(this, (byte) 11);
-                v4bVar2.r = (byte) 17;
-                v4bVar2.s = (byte) 18;
-                v4bVar2.t = (byte) 19;
-                v4bVar2.P = vxb.A6;
-                v4bVar2.c();
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            this.r[i].setColorFilter(new PorterDuffColorFilter(hp2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-            i++;
-        }
-    }
-
-    @Override // w4b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
     }
 }

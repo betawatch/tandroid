@@ -1,49 +1,30 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.RectF;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class kd5 extends ag9 {
-    public final /* synthetic */ sf5 g3;
+public final class kd5 extends TextView {
+    public final RectF a;
+    public final /* synthetic */ uf5 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kd5(sf5 sf5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.g3 = sf5Var;
+    public kd5(uf5 uf5Var, Context context) {
+        super(context);
+        this.b = uf5Var;
+        this.a = new RectF();
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        xf5 xf5Var = (xf5) view;
-        sf5 sf5Var = this.g3;
-        bf5 bf5Var = sf5Var.F1;
-        od5 od5Var = sf5Var.P3;
-        if (od5Var.r == null && !sf5Var.z4.k()) {
-            xf5Var.setAlpha(1.0f);
-            xf5Var.setTranslationX(0.0f);
-            xf5Var.setTranslationY(0.0f);
-        }
-        kd5 kd5Var = sf5Var.a4;
-        xf5Var.getClass();
-        kd5Var.getClass();
-        if (RecyclerView.T(xf5Var) == -1 && xf5Var.getRenderer() != null) {
-            return true;
-        }
-        if (xf5Var.getTranslationY() == 0.0f || xf5Var.getRenderer() == null || xf5Var.getRenderer().c == null) {
-            return super.drawChild(canvas, view, j);
-        }
-        float top = bf5Var.getTop() - getTop();
-        float measuredHeight = bf5Var.getMeasuredHeight() + top;
-        float f = od5Var.c;
-        canvas.save();
-        float f2 = 1.0f - f;
-        canvas.clipRect(0.0f, top * f2, getMeasuredWidth(), (getMeasuredHeight() * f) + (measuredHeight * f2));
-        boolean drawChild = super.drawChild(canvas, view, j);
-        canvas.restore();
-        return drawChild;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.a;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), this.b.V2);
+        super.onDraw(canvas);
     }
 }

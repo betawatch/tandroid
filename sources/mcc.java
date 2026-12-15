@@ -1,36 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mcc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xa7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ String d;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
+import android.graphics.drawable.ShapeDrawable;
 
-    public /* synthetic */ mcc(xa7 xa7Var, long j, String str, byte b) {
-        this.a = b;
-        this.b = xa7Var;
-        this.c = j;
-        this.d = str;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class mcc extends ShapeDrawable.ShaderFactory {
+    public final /* synthetic */ yr5 a;
+
+    public mcc(yr5 yr5Var) {
+        this.a = yr5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        long j = this.c;
-        xa7 xa7Var = this.b;
-        switch (b) {
-            case 0:
-                ov7 f = ov7.f(xa7Var.K1);
-                Long valueOf = Long.valueOf(j);
-                Boolean bool = Boolean.TRUE;
-                f.k(ov7.C1, xa7Var, valueOf, str, bool, bool);
-                break;
-            default:
-                tcc.h(xa7Var, j, str);
-                break;
-        }
+    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
+    public final Shader resize(int i, int i2) {
+        yr5 yr5Var = this.a;
+        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, yr5Var.a, yr5Var.b, Shader.TileMode.CLAMP);
     }
 }

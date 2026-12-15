@@ -28,7 +28,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.AnimatedFileNative;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class fn extends BitmapDrawable implements Animatable, ml0 {
     public static final float[] W0 = new float[8];
@@ -90,7 +90,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     public volatile AnimatedFileNative e0;
     public boolean f;
     public boolean f0;
-    public rr3 g0;
+    public tr3 g0;
     public final ArrayList h;
     public float h0;
     public float i0;
@@ -107,8 +107,8 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     public final Paint[] r0;
     public cn s;
     public WeakReference s0;
-    public final nh9 t0;
-    public final nh9 u0;
+    public final qh9 t0;
+    public final qh9 u0;
     public AnimatedFileDrawableStream v0;
     public cn w;
     public boolean w0;
@@ -131,7 +131,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public fn(File file, boolean z, long j, int i, TLRPC.Document document, qt5 qt5Var, Object obj, long j2, int i2, boolean z2, int i3, int i4, ll0 ll0Var, int i5, boolean z3) {
+    public fn(File file, boolean z, long j, int i, TLRPC.Document document, st5 st5Var, Object obj, long j2, int i2, boolean z2, int i3, int i4, ll0 ll0Var, int i5, boolean z3) {
         ?? r1;
         boolean z4;
         ?? r13;
@@ -153,8 +153,8 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         this.n0 = 1.0f;
         this.q0 = new RectF[2];
         this.r0 = new Paint[2];
-        this.t0 = new nh9(0, true);
-        this.u0 = new nh9(0, true);
+        this.t0 = new qh9(0, true);
+        this.u0 = new qh9(0, true);
         this.x0 = true;
         this.C0 = new dn(this, (byte) 4);
         this.F0 = new dn(this, (byte) 5);
@@ -164,7 +164,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         this.J0 = new dn(this, (byte) 8);
         this.T0 = new en(this, (byte) 0);
         this.H = file;
-        this.b = doa.o() >= 1;
+        this.b = goa.o() >= 1;
         this.I = j;
         this.J = i;
         this.K = i2;
@@ -175,13 +175,13 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         this.m0 = z6;
         this.p0 = document;
         getPaint().setFlags(3);
-        if (j == 0 || (document == null && qt5Var == null)) {
+        if (j == 0 || (document == null && st5Var == null)) {
             r1 = 0;
             z4 = true;
         } else {
             z4 = true;
             r1 = 0;
-            this.v0 = new AnimatedFileDrawableStream(document, qt5Var, obj, i2, z2, i, i5);
+            this.v0 = new AnimatedFileDrawableStream(document, st5Var, obj, i2, z2, i, i5);
         }
         ol0 ol0Var = null;
         if (!z || z6) {
@@ -520,8 +520,8 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     }
 
     public final void j() {
-        nh9 nh9Var = this.u0;
-        Iterator it = nh9Var.iterator();
+        qh9 qh9Var = this.u0;
+        Iterator it = qh9Var.iterator();
         int i = 0;
         int i2 = 0;
         while (it.hasNext()) {
@@ -529,7 +529,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
             if (imageReceiver.y1) {
                 i++;
             } else {
-                nh9Var.remove(imageReceiver);
+                qh9Var.remove(imageReceiver);
             }
             int i3 = imageReceiver.D1;
             if (i3 > 0 && this.z0 >= i3) {
@@ -559,9 +559,9 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
             Arrays.fill(cnVar2.a, (Object) null);
             this.w = null;
         }
-        rr3 rr3Var = this.g0;
-        if (rr3Var != null) {
-            rr3Var.recycle();
+        tr3 tr3Var = this.g0;
+        if (tr3Var != null) {
+            tr3Var.recycle();
             this.g0 = null;
         }
         int i = 0;
@@ -944,7 +944,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         }
         if (this.E0 != null) {
             ol0.d();
-            ab9.U0.cancelRunnable(this.E0);
+            db9.U0.cancelRunnable(this.E0);
             this.E0 = null;
         }
         if (this.e == null) {
@@ -984,9 +984,9 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
             this.r = null;
             this.s = null;
             this.w = null;
-            rr3 rr3Var = this.g0;
-            if (rr3Var != null) {
-                rr3Var.recycle();
+            tr3 tr3Var = this.g0;
+            if (tr3Var != null) {
+                tr3Var.recycle();
                 this.g0 = null;
             }
             getPaint().setShader(null);
@@ -1008,18 +1008,18 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
     }
 
     public final void v(ImageReceiver imageReceiver) {
-        nh9 nh9Var = this.u0;
-        nh9Var.remove(imageReceiver);
-        if (nh9Var.isEmpty()) {
+        qh9 qh9Var = this.u0;
+        qh9Var.remove(imageReceiver);
+        if (qh9Var.isEmpty()) {
             this.z0 = 0;
         }
         h();
     }
 
     public final void w(View view) {
-        nh9 nh9Var = this.t0;
-        nh9Var.remove(view);
-        if (nh9Var.isEmpty()) {
+        qh9 qh9Var = this.t0;
+        qh9Var.remove(view);
+        if (qh9Var.isEmpty()) {
             if (this.L) {
                 u();
                 return;
@@ -1043,22 +1043,22 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
                     return;
                 }
                 if (!this.w0) {
-                    rr3 rr3Var = this.g0;
-                    if (rr3Var == null) {
-                        rr3Var = new rr3("decodeQueue" + this, true);
-                        this.g0 = rr3Var;
+                    tr3 tr3Var = this.g0;
+                    if (tr3Var == null) {
+                        tr3Var = new tr3("decodeQueue" + this, true);
+                        this.g0 = tr3Var;
                     }
                     if (z && (dnVar = this.e) != null) {
-                        rr3Var.cancelRunnable(dnVar);
+                        tr3Var.cancelRunnable(dnVar);
                     }
-                    rr3 rr3Var2 = this.g0;
+                    tr3 tr3Var2 = this.g0;
                     dn dnVar3 = this.I0;
                     this.e = dnVar3;
-                    rr3Var2.postRunnable(dnVar3, 0L);
+                    tr3Var2.postRunnable(dnVar3, 0L);
                 } else if (this.y0) {
                     dn dnVar4 = this.I0;
                     this.e = dnVar4;
-                    sr3.a(dnVar4);
+                    ur3.a(dnVar4);
                 } else {
                     if (z && (dnVar2 = this.e) != null) {
                         X0.remove(dnVar2);
@@ -1109,7 +1109,7 @@ public final class fn extends BitmapDrawable implements Animatable, ml0 {
         this.x0 = true;
     }
 
-    public fn(File file, boolean z, long j, int i, TLRPC.Document document, qt5 qt5Var, Object obj, long j2, int i2, boolean z2) {
-        this(file, z, j, i, document, qt5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
+    public fn(File file, boolean z, long j, int i, TLRPC.Document document, st5 st5Var, Object obj, long j2, int i2, boolean z2) {
+        this(file, z, j, i, document, st5Var, obj, j2, i2, z2, 0, 0, null, document != null ? 1 : 0, true);
     }
 }

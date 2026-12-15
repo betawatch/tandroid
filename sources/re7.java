@@ -1,89 +1,77 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class re7 implements Runnable {
+public final /* synthetic */ class re7 implements qmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ij7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
+    public final /* synthetic */ lj7 b;
 
-    public /* synthetic */ re7(ij7 ij7Var, long j, int i, boolean z, int i2, int i3, byte b) {
+    public /* synthetic */ re7(lj7 lj7Var, byte b) {
         this.a = b;
-        this.b = ij7Var;
-        this.c = j;
-        this.d = i;
-        this.e = z;
-        this.f = i2;
-        this.h = i3;
+        this.b = lj7Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        boolean z;
-        int i;
-        switch (this.a) {
+    @Override // qmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        int i = 0;
+        lj7 lj7Var = this.b;
+        switch (b) {
             case 0:
-                bm.f3(new re7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
+                bm.f3(new cf7(lj7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
+                break;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    lj7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                    break;
+                }
+                break;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                if (updates != null) {
+                    lj7Var.Z3(updates, false);
+                }
+                bm.f3(new xe7(lj7Var, (byte) 29));
+                break;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                if (updates2 != null) {
+                    lj7Var.Z3(updates2, false);
+                }
+                bm.f3(new xg7(lj7Var, (byte) 2));
+                break;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    lj7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    break;
+                }
+                break;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                if (emojiGameInfo != null) {
+                    lj7Var.q5 = emojiGameInfo;
+                }
+                ArrayList arrayList = lj7Var.p5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((xmc) obj3).a(Boolean.valueOf(lj7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                lj7Var.p5 = null;
                 break;
             default:
-                ij7 ij7Var = this.b;
-                mx7 notificationsController = ij7Var.getNotificationsController();
-                long j = this.c;
-                notificationsController.L(null, j, this.d, 0, this.e);
-                TLRPC.Dialog dialog = (TLRPC.Dialog) ij7Var.T.f(j);
-                if (dialog != null) {
-                    int i2 = dialog.unread_count;
-                    int i3 = this.f;
-                    if (i3 != 0) {
-                        int i4 = dialog.top_message;
-                        int i5 = this.h;
-                        if (i5 > i4) {
-                            int max = Math.max(i2 - i3, 0);
-                            dialog.unread_count = max;
-                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
-                                dialog.unread_count = i;
-                            }
-                            z = dialog.unread_mark;
-                            if (z) {
-                                dialog.unread_mark = false;
-                                ij7Var.getMessagesStorage().J1(dialog.id, false);
-                            }
-                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
-                                ij7Var.p2(j, 0L, null);
-                                if (ij7Var.l0()) {
-                                    ij7Var.i5(null);
-                                    ij7Var.getNotificationCenter().k(3, new Object[0]);
-                                }
-                            }
-                            ij7Var.getNotificationCenter().k(2, 256);
-                        }
-                    }
-                    dialog.unread_count = 0;
-                    z = dialog.unread_mark;
-                    if (z) {
-                    }
-                    if (i2 == 0) {
-                    }
-                    ij7Var.p2(j, 0L, null);
-                    if (ij7Var.l0()) {
-                    }
-                    ij7Var.getNotificationCenter().k(2, 256);
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                if (updates3 != null) {
+                    lj7Var.Z3(updates3, false);
+                    break;
                 }
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j, 0);
-                ij7Var.getNotificationsController().J(longSparseIntArray);
                 break;
         }
     }

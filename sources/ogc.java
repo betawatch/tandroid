@@ -1,446 +1,228 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.style.AbsoluteSizeSpan;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
-import android.text.style.StrikethroughSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import android.util.Pair;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.TreeSet;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ogc {
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final long d;
-    public final long e;
-    public final sgc f;
-    public final String[] g;
-    public final String h;
-    public final String i;
-    public final ogc j;
-    public final HashMap k;
-    public final HashMap l;
-    public ArrayList m;
+public final class ogc extends AtomicReference implements Runnable {
+    public static final pw d;
+    public static final pw e;
+    public static final pw f;
+    public static final pw h;
+    public final /* synthetic */ byte a = 0;
+    public final Callable b;
+    public final /* synthetic */ Object c;
 
-    public ogc(String str, String str2, long j, long j2, sgc sgcVar, String[] strArr, String str3, String str4, ogc ogcVar) {
-        this.a = str;
-        this.b = str2;
-        this.i = str4;
-        this.f = sgcVar;
-        this.g = strArr;
-        this.c = str2 != null;
-        this.d = j;
-        this.e = j2;
-        str3.getClass();
-        this.h = str3;
-        this.j = ogcVar;
-        this.k = new HashMap();
-        this.l = new HashMap();
+    static {
+        byte b = 8;
+        d = new pw(b);
+        e = new pw(b);
+        byte b2 = 16;
+        f = new pw(b2);
+        h = new pw(b2);
     }
 
-    public static ogc a(String str) {
-        return new ogc(null, str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " "), -9223372036854775807L, -9223372036854775807L, null, null, "", null, null);
+    public ogc(usf usfVar, Callable callable) {
+        this.c = usfVar;
+        callable.getClass();
+        this.b = callable;
     }
 
-    public static SpannableStringBuilder e(String str, TreeMap treeMap) {
-        if (!treeMap.containsKey(str)) {
-            g73 g73Var = new g73();
-            g73Var.a = new SpannableStringBuilder();
-            g73Var.b = null;
-            treeMap.put(str, g73Var);
-        }
-        CharSequence charSequence = ((g73) treeMap.get(str)).a;
-        charSequence.getClass();
-        return (SpannableStringBuilder) charSequence;
-    }
-
-    public final ogc b(int i) {
-        ArrayList arrayList = this.m;
-        if (arrayList != null) {
-            return (ogc) arrayList.get(i);
-        }
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final int c() {
-        ArrayList arrayList = this.m;
-        if (arrayList == null) {
-            return 0;
-        }
-        return arrayList.size();
-    }
-
-    public final void d(TreeSet treeSet, boolean z) {
-        String str = this.a;
-        boolean equals = "p".equals(str);
-        boolean equals2 = "div".equals(str);
-        if (z || equals || (equals2 && this.i != null)) {
-            long j = this.d;
-            if (j != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j));
+    public final void a(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        cy5 cy5Var = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof cy5;
+            pw pwVar = e;
+            if (!z2) {
+                if (runnable != pwVar) {
+                    break;
+                }
+            } else {
+                cy5Var = (cy5) runnable;
             }
-            long j2 = this.e;
-            if (j2 != -9223372036854775807L) {
-                treeSet.add(Long.valueOf(j2));
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == pwVar || compareAndSet(runnable, pwVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(cy5Var);
             }
+            runnable = (Runnable) get();
         }
-        if (this.m != null) {
-            for (int i = 0; i < this.m.size(); i++) {
-                ((ogc) this.m.get(i)).d(treeSet, z || equals);
+        if (z) {
+            thread.interrupt();
+        }
+    }
+
+    public final void b(Thread thread) {
+        Runnable runnable = (Runnable) get();
+        zrf zrfVar = null;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            boolean z2 = runnable instanceof zrf;
+            pw pwVar = h;
+            if (!z2) {
+                if (runnable != pwVar) {
+                    break;
+                }
+            } else {
+                zrfVar = (zrf) runnable;
             }
+            i++;
+            if (i <= 1000) {
+                Thread.yield();
+            } else if (runnable == pwVar || compareAndSet(runnable, pwVar)) {
+                z = Thread.interrupted() || z;
+                LockSupport.park(zrfVar);
+            }
+            runnable = (Runnable) get();
+        }
+        if (z) {
+            thread.interrupt();
         }
     }
 
-    public final boolean f(long j) {
-        long j2 = this.d;
-        long j3 = this.e;
-        if (j2 == -9223372036854775807L && j3 == -9223372036854775807L) {
-            return true;
-        }
-        if (j2 <= j && j3 == -9223372036854775807L) {
-            return true;
-        }
-        if (j2 != -9223372036854775807L || j >= j3) {
-            return j2 <= j && j < j3;
-        }
-        return true;
-    }
-
-    public final void g(long j, String str, ArrayList arrayList) {
-        String str2;
-        String str3 = this.h;
-        if (!"".equals(str3)) {
-            str = str3;
-        }
-        if (f(j) && "div".equals(this.a) && (str2 = this.i) != null) {
-            arrayList.add(new Pair(str, str2));
-            return;
-        }
-        for (int i = 0; i < c(); i++) {
-            b(i).g(j, str, arrayList);
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:102:0x02c3 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:125:0x028a  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0204  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0212  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x02a4  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(long j, Map map, HashMap hashMap, String str, TreeMap treeMap) {
-        Iterator it;
-        int i;
-        ogc ogcVar;
-        int i2;
-        sgc a;
-        int i3;
-        float f;
-        int i4;
-        byte b;
-        int i5;
-        Map map2 = map;
-        if (f(j)) {
-            String str2 = this.h;
-            String str3 = "".equals(str2) ? str : str2;
-            Iterator it2 = this.l.entrySet().iterator();
-            while (it2.hasNext()) {
-                Map.Entry entry = (Map.Entry) it2.next();
-                String str4 = (String) entry.getKey();
-                HashMap hashMap2 = this.k;
-                int intValue = hashMap2.containsKey(str4) ? ((Integer) hashMap2.get(str4)).intValue() : 0;
-                int intValue2 = ((Integer) entry.getValue()).intValue();
-                if (intValue != intValue2) {
-                    g73 g73Var = (g73) treeMap.get(str4);
-                    g73Var.getClass();
-                    rgc rgcVar = (rgc) hashMap.get(str3);
-                    rgcVar.getClass();
-                    int i6 = rgcVar.j;
-                    sgc a2 = scf.a(this.f, this.g, map2);
-                    SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) g73Var.a;
-                    if (spannableStringBuilder == null) {
-                        spannableStringBuilder = new SpannableStringBuilder();
-                        g73Var.a = spannableStringBuilder;
-                        g73Var.b = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        Object call;
+        byte b = this.a;
+        Callable callable = this.b;
+        Object obj = null;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                pgc pgcVar = (pgc) obj2;
+                Thread currentThread = Thread.currentThread();
+                if (compareAndSet(null, currentThread)) {
+                    boolean isDone = pgcVar.isDone();
+                    pw pwVar = d;
+                    if (!isDone) {
+                        try {
+                            obj = callable.call();
+                        } catch (Throwable th) {
+                            try {
+                                if (th instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread, pwVar)) {
+                                    a(currentThread);
+                                }
+                                if (isDone) {
+                                    return;
+                                }
+                                pgcVar.m(th);
+                                return;
+                            } finally {
+                                if (!compareAndSet(currentThread, pwVar)) {
+                                    a(currentThread);
+                                }
+                                if (!isDone) {
+                                    pgcVar.l(null);
+                                }
+                            }
+                        }
                     }
-                    if (a2 != null) {
-                        int i7 = a2.h;
-                        int i8 = 1;
-                        if (((i7 == -1 && a2.i == -1) ? -1 : (i7 == 1 ? (char) 1 : (char) 0) | (a2.i == 1 ? (char) 2 : (char) 0)) != -1) {
-                            int i9 = a2.h;
-                            if (i9 == -1) {
-                                if (a2.i == -1) {
-                                    i5 = -1;
-                                    i8 = 1;
-                                    StyleSpan styleSpan = new StyleSpan(i5);
-                                    i = 33;
-                                    spannableStringBuilder.setSpan(styleSpan, intValue, intValue2, 33);
-                                } else {
-                                    i8 = 1;
-                                }
-                            }
-                            i5 = (i9 == i8 ? i8 : 0) | (a2.i == i8 ? 2 : 0);
-                            StyleSpan styleSpan2 = new StyleSpan(i5);
-                            i = 33;
-                            spannableStringBuilder.setSpan(styleSpan2, intValue, intValue2, 33);
-                        } else {
-                            i = 33;
-                        }
-                        if (a2.f == i8) {
-                            spannableStringBuilder.setSpan(new StrikethroughSpan(), intValue, intValue2, i);
-                        }
-                        if (a2.g == i8) {
-                            spannableStringBuilder.setSpan(new UnderlineSpan(), intValue, intValue2, i);
-                        }
-                        if (a2.c) {
-                            if (!a2.c) {
-                                irb.b("Font color has not been defined.");
-                                return;
-                            }
-                            baf.a(spannableStringBuilder, new ForegroundColorSpan(a2.b), intValue, intValue2);
-                        }
-                        if (a2.e) {
-                            if (!a2.e) {
-                                irb.b("Background color has not been defined.");
-                                return;
-                            }
-                            baf.a(spannableStringBuilder, new BackgroundColorSpan(a2.d), intValue, intValue2);
-                        }
-                        if (a2.a != null) {
-                            baf.a(spannableStringBuilder, new TypefaceSpan(a2.a), intValue, intValue2);
-                        }
-                        cvb cvbVar = a2.r;
-                        if (cvbVar != null) {
-                            int i10 = cvbVar.a;
-                            if (i10 == -1) {
-                                i10 = (i6 == 2 || i6 == 1) ? 3 : 1;
-                                b = 1;
-                            } else {
-                                b = cvbVar.b;
-                            }
-                            int i11 = cvbVar.c;
-                            if (i11 == -2) {
-                                i11 = 1;
-                            }
-                            baf.a(spannableStringBuilder, new dvb(i10, b, i11), intValue, intValue2);
-                        }
-                        int i12 = a2.m;
-                        if (i12 == 2) {
-                            ogc ogcVar2 = this.j;
-                            while (true) {
-                                if (ogcVar2 == null) {
-                                    ogcVar2 = null;
-                                    break;
-                                }
-                                sgc a3 = scf.a(ogcVar2.f, ogcVar2.g, map2);
-                                if (a3 != null && a3.m == 1) {
-                                    break;
-                                } else {
-                                    ogcVar2 = ogcVar2.j;
-                                }
-                            }
-                            if (ogcVar2 != null) {
-                                ArrayDeque arrayDeque = new ArrayDeque();
-                                arrayDeque.push(ogcVar2);
-                                while (true) {
-                                    if (arrayDeque.isEmpty()) {
-                                        ogcVar = null;
-                                        break;
-                                    }
-                                    ogc ogcVar3 = (ogc) arrayDeque.pop();
-                                    sgc a4 = scf.a(ogcVar3.f, ogcVar3.g, map2);
-                                    if (a4 != null && a4.m == 3) {
-                                        ogcVar = ogcVar3;
-                                        break;
-                                    }
-                                    for (int c = ogcVar3.c() - 1; c >= 0; c--) {
-                                        arrayDeque.push(ogcVar3.b(c));
-                                    }
-                                }
-                                if (ogcVar != null) {
-                                    if (ogcVar.c() == 1) {
-                                        i2 = 0;
-                                        if (ogcVar.b(0).b != null) {
-                                            String str5 = ogcVar.b(0).b;
-                                            String str6 = gmc.a;
-                                            sgc a5 = scf.a(ogcVar.f, ogcVar.g, map2);
-                                            int i13 = a5 != null ? a5.n : -1;
-                                            if (i13 == -1 && (a = scf.a(ogcVar2.f, ogcVar2.g, map2)) != null) {
-                                                i13 = a.n;
-                                            }
-                                            spannableStringBuilder.setSpan(new p0a(str5, i13), intValue, intValue2, 33);
-                                            if (a2.q == 1) {
-                                                baf.a(spannableStringBuilder, new ho5(), intValue, intValue2);
-                                            }
-                                            i3 = a2.j;
-                                            float f2 = 100.0f;
-                                            if (i3 == 1) {
-                                                it = it2;
-                                                f = 100.0f;
-                                                baf.a(spannableStringBuilder, new AbsoluteSizeSpan((int) a2.k, true), intValue, intValue2);
-                                            } else if (i3 == 2) {
-                                                it = it2;
-                                                f = 100.0f;
-                                                baf.a(spannableStringBuilder, new RelativeSizeSpan(a2.k), intValue, intValue2);
-                                            } else if (i3 != 3) {
-                                                it = it2;
-                                                f = 100.0f;
-                                            } else {
-                                                float f3 = a2.k / 100.0f;
-                                                RelativeSizeSpan[] relativeSizeSpanArr = (RelativeSizeSpan[]) spannableStringBuilder.getSpans(intValue, intValue2, RelativeSizeSpan.class);
-                                                int length = relativeSizeSpanArr.length;
-                                                int i14 = i2;
-                                                float f4 = f3;
-                                                int i15 = i14;
-                                                while (i15 < length) {
-                                                    float f5 = f2;
-                                                    RelativeSizeSpan relativeSizeSpan = relativeSizeSpanArr[i15];
-                                                    Iterator it3 = it2;
-                                                    if (spannableStringBuilder.getSpanStart(relativeSizeSpan) <= intValue && spannableStringBuilder.getSpanEnd(relativeSizeSpan) >= intValue2) {
-                                                        f4 = relativeSizeSpan.getSizeChange() * f4;
-                                                    }
-                                                    if (spannableStringBuilder.getSpanStart(relativeSizeSpan) == intValue && spannableStringBuilder.getSpanEnd(relativeSizeSpan) == intValue2) {
-                                                        i4 = i15;
-                                                        if (spannableStringBuilder.getSpanFlags(relativeSizeSpan) == 33) {
-                                                            spannableStringBuilder.removeSpan(relativeSizeSpan);
-                                                        }
-                                                    } else {
-                                                        i4 = i15;
-                                                    }
-                                                    i15 = i4 + 1;
-                                                    f2 = f5;
-                                                    it2 = it3;
-                                                }
-                                                it = it2;
-                                                f = f2;
-                                                spannableStringBuilder.setSpan(new RelativeSizeSpan(f4), intValue, intValue2, 33);
-                                            }
-                                            if ("p".equals(this.a)) {
-                                                float f6 = a2.s;
-                                                if (f6 != Float.MAX_VALUE) {
-                                                    g73Var.q = (f6 * (-90.0f)) / f;
-                                                }
-                                                Layout.Alignment alignment = a2.o;
-                                                if (alignment != null) {
-                                                    g73Var.c = alignment;
-                                                }
-                                                Layout.Alignment alignment2 = a2.p;
-                                                if (alignment2 != null) {
-                                                    g73Var.d = alignment2;
-                                                }
-                                            }
-                                            it2 = it;
-                                        }
-                                    } else {
-                                        i2 = 0;
-                                    }
-                                    zpd.e("TtmlRenderUtil", "Skipping rubyText node without exactly one text child.");
-                                    if (a2.q == 1) {
-                                    }
-                                    i3 = a2.j;
-                                    float f22 = 100.0f;
-                                    if (i3 == 1) {
-                                    }
-                                    if ("p".equals(this.a)) {
-                                    }
-                                    it2 = it;
-                                }
-                            }
-                        } else if (i12 == 3 || i12 == 4) {
-                            spannableStringBuilder.setSpan(new ih3(), intValue, intValue2, 33);
-                        }
-                        i2 = 0;
-                        if (a2.q == 1) {
-                        }
-                        i3 = a2.j;
-                        float f222 = 100.0f;
-                        if (i3 == 1) {
-                        }
-                        if ("p".equals(this.a)) {
-                        }
-                        it2 = it;
+                    if (isDone) {
+                        return;
+                    } else {
+                        return;
                     }
                 }
-                it = it2;
-                it2 = it;
-            }
-            int i16 = 0;
-            while (i16 < c()) {
-                b(i16).h(j, map2, hashMap, str3, treeMap);
-                i16++;
-                map2 = map;
-            }
+                return;
+            default:
+                usf usfVar = (usf) obj2;
+                Thread currentThread2 = Thread.currentThread();
+                if (compareAndSet(null, currentThread2)) {
+                    boolean isDone2 = usfVar.isDone();
+                    pw pwVar2 = f;
+                    if (isDone2) {
+                        call = null;
+                    } else {
+                        try {
+                            call = callable.call();
+                        } catch (Throwable th2) {
+                            try {
+                                if (th2 instanceof InterruptedException) {
+                                    Thread.currentThread().interrupt();
+                                }
+                                if (!compareAndSet(currentThread2, pwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (lrf.f.f(usfVar, null, new erf(th2))) {
+                                    lrf.g(usfVar);
+                                    return;
+                                }
+                                return;
+                            } catch (Throwable th3) {
+                                if (!compareAndSet(currentThread2, pwVar2)) {
+                                    b(currentThread2);
+                                }
+                                if (lrf.f.f(usfVar, null, lrf.h)) {
+                                    lrf.g(usfVar);
+                                }
+                                throw th3;
+                            }
+                        }
+                    }
+                    if (!compareAndSet(currentThread2, pwVar2)) {
+                        b(currentThread2);
+                    }
+                    if (isDone2) {
+                        return;
+                    }
+                    if (call == null) {
+                        call = lrf.h;
+                    }
+                    if (lrf.f.f(usfVar, null, call)) {
+                        lrf.g(usfVar);
+                        return;
+                    }
+                    return;
+                }
+                return;
         }
     }
 
-    public final void i(long j, boolean z, String str, TreeMap treeMap) {
-        HashMap hashMap = this.k;
-        hashMap.clear();
-        HashMap hashMap2 = this.l;
-        hashMap2.clear();
-        String str2 = this.a;
-        if ("metadata".equals(str2)) {
-            return;
-        }
-        String str3 = this.h;
-        String str4 = "".equals(str3) ? str : str3;
-        if (this.c && z) {
-            SpannableStringBuilder e = e(str4, treeMap);
-            String str5 = this.b;
-            str5.getClass();
-            e.append((CharSequence) str5);
-            return;
-        }
-        if ("br".equals(str2) && z) {
-            e(str4, treeMap).append('\n');
-            return;
-        }
-        if (f(j)) {
-            for (Map.Entry entry : treeMap.entrySet()) {
-                String str6 = (String) entry.getKey();
-                CharSequence charSequence = ((g73) entry.getValue()).a;
-                charSequence.getClass();
-                hashMap.put(str6, Integer.valueOf(charSequence.length()));
-            }
-            boolean equals = "p".equals(str2);
-            for (int i = 0; i < c(); i++) {
-                b(i).i(j, z || equals, str4, treeMap);
-            }
-            if (equals) {
-                SpannableStringBuilder e2 = e(str4, treeMap);
-                int length = e2.length() - 1;
-                while (true) {
-                    if (length < 0) {
-                        break;
-                    }
-                    if (e2.charAt(length) == ' ') {
-                        length--;
-                    } else if (e2.charAt(length) != '\n') {
-                        e2.append('\n');
-                    }
+    @Override // java.util.concurrent.atomic.AtomicReference
+    public final String toString() {
+        byte b = this.a;
+        Callable callable = this.b;
+        String str = "running=[NOT STARTED YET]";
+        switch (b) {
+            case 0:
+                Runnable runnable = (Runnable) get();
+                if (runnable == d) {
+                    str = "running=[DONE]";
+                } else if (runnable instanceof cy5) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable instanceof Thread) {
+                    str = "running=[RUNNING ON " + ((Thread) runnable).getName() + "]";
                 }
-            }
-            for (Map.Entry entry2 : treeMap.entrySet()) {
-                String str7 = (String) entry2.getKey();
-                CharSequence charSequence2 = ((g73) entry2.getValue()).a;
-                charSequence2.getClass();
-                hashMap2.put(str7, Integer.valueOf(charSequence2.length()));
-            }
+                StringBuilder m = o40.m(str, ", ");
+                m.append(callable.toString());
+                return m.toString();
+            default:
+                Runnable runnable2 = (Runnable) get();
+                if (runnable2 == f) {
+                    str = "running=[DONE]";
+                } else if (runnable2 instanceof zrf) {
+                    str = "running=[INTERRUPTED]";
+                } else if (runnable2 instanceof Thread) {
+                    str = io4.x("running=[RUNNING ON ", ((Thread) runnable2).getName(), "]");
+                }
+                return io4.x(str, ", ", callable.toString());
         }
+    }
+
+    public ogc(pgc pgcVar, Callable callable) {
+        this.c = pgcVar;
+        callable.getClass();
+        this.b = callable;
     }
 }

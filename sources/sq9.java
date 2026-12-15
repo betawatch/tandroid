@@ -1,80 +1,52 @@
 // default package
 
-import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class sq9 implements is9 {
-    public final /* synthetic */ r67 a;
-    public final /* synthetic */ wl0 b;
-    public final /* synthetic */ gr9 c;
+public final class sq9 {
+    public final /* synthetic */ jr9 a;
 
-    public sq9(gr9 gr9Var, r67 r67Var, wl0 wl0Var) {
-        this.c = gr9Var;
-        this.a = r67Var;
-        this.b = wl0Var;
+    public sq9(jr9 jr9Var) {
+        this.a = jr9Var;
     }
 
-    @Override // is9
-    public final void a() {
-        r67 r67Var = this.a;
-        r67Var.a = (byte) 3;
-        gr9 gr9Var = this.c;
-        gr9Var.i4.remove(r67Var);
-        ArrayList arrayList = gr9Var.u3;
-        int indexOf = arrayList.indexOf(this.b);
-        if (indexOf >= 0) {
-            arrayList.remove(indexOf);
-            gr9Var.h3.O(true);
+    public final void a(wl0 wl0Var) {
+        jr9 jr9Var = this.a;
+        ArrayList arrayList = jr9Var.u3;
+        int indexOf = arrayList.indexOf(wl0Var);
+        if (indexOf < 0 || !jr9.A3(wl0Var)) {
+            return;
         }
-        gr9Var.q3.onContentChanged();
-    }
-
-    @Override // is9
-    public final void f(TLRPC.Document document) {
-        r67 r67Var = this.a;
-        r67Var.h = document;
-        r67Var.i = document;
-        r67Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockAudio) {
-            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+        int T3 = jr9Var.T3(indexOf);
+        if (T3 >= arrayList.size()) {
+            T3 = arrayList.size() - 1;
         }
-        gr9 gr9Var = this.c;
-        gr9Var.i4.remove(r67Var);
-        gr9Var.h3.O(false);
-        gr9Var.q3.onContentChanged();
-    }
-
-    @Override // is9
-    public final void g(float f) {
-        this.a.f = f;
-        wl0 wl0Var = this.b;
-        gr9 gr9Var = this.c;
-        View J1 = gr9Var.J1(wl0Var);
-        if (J1 instanceof pn9) {
-            ((pn9) J1).o(false);
-            J1.invalidate();
+        xp9 xp9Var = jr9Var.S3;
+        if (xp9Var != null) {
+            xp9Var.d();
         }
-        gr9Var.q3.onContentChanged();
-    }
-
-    @Override // is9
-    public final void c(TLRPC.Photo photo) {
-    }
-
-    @Override // is9
-    public final void d(TLRPC.Document document) {
-    }
-
-    @Override // is9
-    public final void e(TLRPC.Document document) {
-    }
-
-    @Override // is9
-    public final void b(int i, int i2) {
+        while (T3 >= indexOf) {
+            arrayList.remove(T3);
+            T3--;
+        }
+        wl0 wl0Var2 = null;
+        wl0 wl0Var3 = indexOf > 0 ? (wl0) arrayList.get(indexOf - 1) : null;
+        if (wl0Var3 != null && !wl0Var3.i && !jr9.A3(wl0Var3) && !jr9.H3(wl0Var3.b)) {
+            wl0Var2 = wl0Var3;
+        }
+        if (arrayList.isEmpty()) {
+            wl0Var2 = new wl0(new TL_iv.pageBlockParagraph(), 0, 0);
+            arrayList.add(wl0Var2);
+        }
+        jr9Var.h3.O(false);
+        xp9 xp9Var2 = jr9Var.S3;
+        if (xp9Var2 != null) {
+            xp9Var2.h();
+        }
+        if (wl0Var2 != null) {
+            jr9Var.post(new fq9(jr9Var, wl0Var2, (byte) 23));
+        }
     }
 }

@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wa implements Comparator {
     public final /* synthetic */ byte a;
@@ -57,7 +57,7 @@ public final /* synthetic */ class wa implements Comparator {
             case 6:
                 return ((ne0) obj2).b - ((ne0) obj).b;
             case 7:
-                return Integer.compare(((fs4) obj2).k, ((fs4) obj).k);
+                return Integer.compare(((hs4) obj2).k, ((hs4) obj).k);
             case 8:
                 gi0 gi0Var = (gi0) obj;
                 gi0 gi0Var2 = (gi0) obj2;
@@ -97,13 +97,13 @@ public final /* synthetic */ class wa implements Comparator {
             case 19:
                 return ((Integer) obj2).compareTo((Integer) obj);
             case 20:
-                return ((xa7) obj).f1() - ((xa7) obj2).f1();
+                return ((ab7) obj).f1() - ((ab7) obj2).f1();
             case 21:
-                return ((xa7) obj2).f1() - ((xa7) obj).f1();
+                return ((ab7) obj2).f1() - ((ab7) obj).f1();
             case 22:
-                return ((xa7) obj2).f1() - ((xa7) obj).f1();
+                return ((ab7) obj2).f1() - ((ab7) obj).f1();
             case 23:
-                return ((bh9) obj2).a.getTop() - ((bh9) obj).a.getTop();
+                return ((eh9) obj2).a.getTop() - ((eh9) obj).a.getTop();
             case 24:
                 xd2 xd2Var = (xd2) obj;
                 xd2 xd2Var2 = (xd2) obj2;
@@ -132,7 +132,7 @@ public final /* synthetic */ class wa implements Comparator {
                     return -1;
                 }
                 if ((tLObject instanceof TLRPC.ChannelParticipant) && (tLObject2 instanceof TLRPC.ChannelParticipant)) {
-                    return (int) (xa7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - xa7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
+                    return (int) (ab7.C1(((TLRPC.ChannelParticipant) tLObject).peer) - ab7.C1(((TLRPC.ChannelParticipant) tLObject2).peer));
                 }
                 return 0;
             case 27:

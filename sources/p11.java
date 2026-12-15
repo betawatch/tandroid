@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class p11 implements v01 {
     public final HandlerThread a;
@@ -35,7 +35,7 @@ public final class p11 implements v01 {
     @Override // v01
     public final void a(String str) {
         if (o21.a) {
-            zf4.b("[BroadcastListener] ".concat(str));
+            bg4.b("[BroadcastListener] ".concat(str));
         }
     }
 

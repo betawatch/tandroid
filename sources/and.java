@@ -1,53 +1,51 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class and extends kmd {
-    public static final and w = new and(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public abstract class and implements jud {
+    public transient wkd a;
+    public transient e3 b;
 
-    public and(int i, Object[] objArr) {
-        super((byte) 3);
-        this.r = objArr;
-        this.s = i;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
+        }
+        cnd cndVar = (cnd) this;
+        e3 e3Var2 = new e3(cndVar, cndVar.c, (byte) 2);
+        this.b = e3Var2;
+        return e3Var2;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        xjf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    public final Set b() {
+        wkd wkdVar = this.a;
+        if (wkdVar != null) {
+            return wkdVar;
+        }
+        cnd cndVar = (cnd) this;
+        wkd wkdVar2 = new wkd(cndVar, cndVar.c);
+        this.a = wkdVar2;
+        return wkdVar2;
     }
 
-    @Override // red
-    public final Object[] r() {
-        return this.r;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof jud) {
+            return a().equals(((and) ((jud) obj)).a());
+        }
+        return false;
     }
 
-    @Override // red
-    public final int s() {
-        return 0;
+    public final int hashCode() {
+        return ((wr2) ((e3) a()).d).hashCode();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // red
-    public final int t() {
-        return this.s;
-    }
-
-    @Override // kmd, red
-    public final int w(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final String toString() {
+        return ((wr2) ((e3) a()).d).toString();
     }
 }

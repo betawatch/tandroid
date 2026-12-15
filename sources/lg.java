@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lg implements jy7 {
+public final /* synthetic */ class lg implements my7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ly7 b;
-    public final /* synthetic */ ly7 c;
-    public final /* synthetic */ ly7 d;
+    public final /* synthetic */ oy7 b;
+    public final /* synthetic */ oy7 c;
+    public final /* synthetic */ oy7 d;
 
-    public /* synthetic */ lg(ly7 ly7Var, ly7 ly7Var2, ly7 ly7Var3, byte b) {
+    public /* synthetic */ lg(oy7 oy7Var, oy7 oy7Var2, oy7 oy7Var3, byte b) {
         this.a = b;
-        this.b = ly7Var;
-        this.c = ly7Var2;
-        this.d = ly7Var3;
+        this.b = oy7Var;
+        this.c = oy7Var2;
+        this.d = oy7Var3;
     }
 
-    @Override // jy7
-    public final void k(ly7 ly7Var, int i) {
+    @Override // my7
+    public final void k(oy7 oy7Var, int i) {
         byte b = this.a;
-        ly7 ly7Var2 = this.d;
-        ly7 ly7Var3 = this.c;
-        ly7 ly7Var4 = this.b;
+        oy7 oy7Var2 = this.d;
+        oy7 oy7Var3 = this.c;
+        oy7 oy7Var4 = this.b;
         switch (b) {
             case 0:
-                dk.v0(ly7Var4, ly7Var3, ly7Var2);
+                dk.v0(oy7Var4, oy7Var3, oy7Var2);
                 break;
             case 1:
-                dk.v0(ly7Var4, ly7Var3, ly7Var2);
+                dk.v0(oy7Var4, oy7Var3, oy7Var2);
                 break;
             default:
-                dk.b(ly7Var4, ly7Var3, ly7Var2);
+                dk.b(oy7Var4, oy7Var3, oy7Var2);
                 break;
         }
     }

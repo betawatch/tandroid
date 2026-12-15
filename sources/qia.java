@@ -1,47 +1,25 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class qia {
     public static final pia Companion = new pia();
-    public static final u86[] d = {null, null, y2f.a(new kp8())};
-    public final uia a;
-    public final o1c b;
-    public final Map c;
+    public final Boolean a;
+    public final Double b;
+    public final Integer c;
+    public final Integer d;
+    public final Long e;
 
-    public /* synthetic */ qia(int i, uia uiaVar, o1c o1cVar, Map map) {
-        if (1 != (i & 1)) {
-            v6f.a(i, 1, oia.a.d());
+    public /* synthetic */ qia(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        if (31 != (i & 31)) {
+            f7f.a(i, 31, oia.a.d());
             throw null;
         }
-        this.a = uiaVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = o1cVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
-        }
-    }
-
-    public static qia a(qia qiaVar, uia uiaVar, o1c o1cVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            uiaVar = qiaVar.a;
-        }
-        if ((i & 2) != 0) {
-            o1cVar = qiaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = qiaVar.c;
-        }
-        qiaVar.getClass();
-        uiaVar.getClass();
-        return new qia(uiaVar, o1cVar, map);
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 
     public final boolean equals(Object obj) {
@@ -52,25 +30,31 @@ public final class qia {
             return false;
         }
         qia qiaVar = (qia) obj;
-        return by5.a(this.a, qiaVar.a) && by5.a(this.b, qiaVar.b) && by5.a(this.c, qiaVar.c);
+        return dy5.a(this.a, qiaVar.a) && dy5.a(this.b, qiaVar.b) && dy5.a(this.c, qiaVar.c) && dy5.a(this.d, qiaVar.d) && dy5.a(this.e, qiaVar.e);
     }
 
     public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        o1c o1cVar = this.b;
-        int hashCode2 = (hashCode + (o1cVar == null ? 0 : o1cVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
+        Boolean bool = this.a;
+        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
+        Double d = this.b;
+        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
+        Integer num = this.c;
+        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
+        Integer num2 = this.d;
+        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
+        Long l = this.e;
+        return hashCode4 + (l != null ? l.hashCode() : 0);
     }
 
     public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
+        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
     }
 
-    public qia(uia uiaVar, o1c o1cVar, Map map) {
-        uiaVar.getClass();
-        this.a = uiaVar;
-        this.b = o1cVar;
-        this.c = map;
+    public qia(Boolean bool, Double d, Integer num, Integer num2, Long l) {
+        this.a = bool;
+        this.b = d;
+        this.c = num;
+        this.d = num2;
+        this.e = l;
     }
 }

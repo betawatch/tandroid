@@ -1,126 +1,199 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.SweepGradient;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class k58 extends FrameLayout {
-    public float a;
-    public float b;
-    private Path c;
-    public final /* synthetic */ nf8 d;
-    public final /* synthetic */ rkb e;
+public final class k58 implements p44 {
+    public final /* synthetic */ r58 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k58(rkb rkbVar, Context context, nf8 nf8Var) {
-        super(context);
-        this.e = rkbVar;
-        this.d = nf8Var;
-        this.c = new Path();
-        setWillNotDraw(false);
-        Paint paint = rkbVar.Y0;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
+    public k58(r58 r58Var) {
+        this.a = r58Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ViewGroup barView;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        rkb rkbVar = this.e;
-        cqb cqbVar = rkbVar.b1;
-        Paint paint = rkbVar.Z0;
-        Paint paint2 = rkbVar.Y0;
-        Paint paint3 = rkbVar.a1;
-        barView = rkbVar.getBarView();
-        RectF rectF = bm.P;
-        int left = barView.getLeft();
-        y48 y48Var = rkbVar.X0;
-        rectF.set(bm.X1(rkbVar.e1, left, y48Var.getLeft()), bm.X1(rkbVar.e1, barView.getTop(), y48Var.getTop()), bm.X1(rkbVar.e1, barView.getRight(), y48Var.getRight()), bm.X1(rkbVar.e1, barView.getBottom(), y48Var.getBottom()));
-        float X1 = bm.X1(rkbVar.e1, bm.M(32.0f), bm.M(24.0f));
-        canvas.drawRoundRect(rectF, X1, X1, rkbVar.f1);
-        if (barView.getChildCount() < 1 || rkbVar.e1 == 1.0f) {
+    @Override // p44
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // p44
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // p44
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // p44
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // p44
+    public final int f() {
+        return 0;
+    }
+
+    @Override // p44
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // p44
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // p44
+    public final boolean l() {
+        mx3 editText = ((wvb) this.a.k0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
+        }
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // p44
+    public final void m(String str) {
+        wvb wvbVar;
+        mx3 editText;
+        ny3[] ny3VarArr;
+        g74 g74Var = this.a.k0;
+        if (!(g74Var instanceof wvb) || (editText = (wvbVar = (wvb) g74Var).getEditText()) == null) {
             return;
         }
-        canvas.save();
-        canvas.translate(barView.getLeft(), barView.getTop());
-        View childAt = barView.getChildAt(0);
-        if (barView instanceof v38) {
-            childAt = ((v38) barView).getColorClickableView();
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
         }
-        if (childAt.getAlpha() != 0.0f) {
-            canvas.scale(childAt.getScaleX(), childAt.getScaleY(), childAt.getPivotX(), childAt.getPivotY());
-            paint2.setAlpha((int) (childAt.getAlpha() * (1.0f - rkbVar.e1) * 255.0f));
-            int width = (childAt.getWidth() - childAt.getPaddingLeft()) - childAt.getPaddingRight();
-            int height = (childAt.getHeight() - childAt.getPaddingTop()) - childAt.getPaddingBottom();
-            float x = (width / 2.0f) + childAt.getX() + childAt.getPaddingLeft();
-            float y = (height / 2.0f) + childAt.getY() + childAt.getPaddingTop();
-            int i = cqbVar.a;
-            int i2 = rkbVar.A0;
-            View view = childAt;
-            if (i2 != -1) {
-                ViewGroup viewGroup = i2 == 0 ? rkbVar.L0 : i2 == 2 ? rkbVar.M0 : null;
-                View childAt2 = (viewGroup == null ? barView : viewGroup).getChildAt(0);
-                if (viewGroup instanceof v38) {
-                    childAt2 = ((v38) viewGroup).getColorClickableView();
+        try {
+            CharSequence m = qy3.m(str, wvbVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (ny3VarArr = (ny3[]) ((Spanned) m).getSpans(0, m.length(), ny3.class)) != null) {
+                for (ny3 ny3Var : ny3VarArr) {
+                    ny3Var.b = 0.85f;
                 }
-                x = bm.U1(x, (((childAt2.getWidth() - childAt2.getPaddingLeft()) - childAt2.getPaddingRight()) / 2.0f) + childAt2.getX() + childAt2.getPaddingLeft(), rkbVar.B0);
-                y = bm.U1(y, (((childAt2.getHeight() - childAt2.getPaddingTop()) - childAt2.getPaddingBottom()) / 2.0f) + childAt2.getY() + childAt2.getPaddingTop(), rkbVar.B0);
             }
-            if (y48Var != null && y48Var.getChildCount() > 0) {
-                View childAt3 = y48Var.getChildAt(0);
-                x = bm.U1(x, (childAt3.getWidth() / 2.0f) + childAt3.getX() + (y48Var.getX() - barView.getLeft()), rkbVar.e1);
-                y = bm.U1(y, (childAt3.getHeight() / 2.0f) + childAt3.getY() + (y48Var.getY() - barView.getTop()), rkbVar.e1);
-                i = hp2.f(rkbVar.e1, cqbVar.a, this.d.b(0));
-            }
-            if (x != this.a || y != this.b) {
-                this.a = x;
-                this.b = y;
-                paint2.setShader(new SweepGradient(x, y, new int[]{-1356981, -1146130, -10452764, -16711681, -7352832, -256, -23296, -1356981}, (float[]) null));
-            }
-            float min = (Math.min(width, height) / 2.0f) - bm.M(0.5f);
-            if (y48Var != null && y48Var.getChildCount() > 0) {
-                View childAt4 = y48Var.getChildAt(0);
-                min = bm.U1(min, (Math.min((childAt4.getWidth() - childAt4.getPaddingLeft()) - childAt4.getPaddingRight(), (childAt4.getHeight() - childAt4.getPaddingTop()) - childAt4.getPaddingBottom()) / 2.0f) - bm.M(2.0f), rkbVar.e1);
-            }
-            float f = min;
-            rectF.set(x - f, y - f, x + f, y + f);
-            canvas2 = canvas;
-            canvas2.drawArc(rectF, 0.0f, 360.0f, false, paint2);
-            paint.setColor(i);
-            paint.setAlpha((int) (view.getAlpha() * paint.getAlpha()));
-            paint3.setColor(i);
-            paint3.setAlpha((int) (view.getAlpha() * 255.0f));
-            float M = f - bm.M(3.0f);
-            if (y48Var != null && y48Var.getSelectedColorIndex() != 0) {
-                M = bm.U1(f - bm.M(3.0f), bm.M(2.0f) + f, rkbVar.e1);
-            }
-            o38.H1(x, y, M, paint.getColor(), canvas2);
-            if (y48Var != null && y48Var.getSelectedColorIndex() == 0) {
-                paint3.setAlpha((int) (view.getAlpha() * paint3.getAlpha() * rkbVar.e1));
-                canvas2.drawCircle(x, y, a37.z(1.0f, rkbVar.e1, paint3.getStrokeWidth() + bm.M(3.0f), f), paint3);
-            }
-        } else {
-            canvas2 = canvas;
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
-        canvas2.restore();
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        x48 x48Var = this.e.v0;
-        if (x48Var != null) {
-            x48Var.invalidate();
+    @Override // p44
+    public final void n() {
+        r58 r58Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, r58Var.h1, r58Var.getContext());
+        String M0 = hi6.M0(2131752027, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = hi6.M0(2131752028, null);
+        alertDialog$Builder.j(hi6.M0(2131752058, null), new ts6(this, (byte) 27));
+        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override // p44
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // p44
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        bn bnVar;
+        mx3 editText = ((wvb) this.a.k0).getEditText();
+        if (editText == null) {
+            return;
         }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            if (document != null) {
+                bnVar = new bn(document.id, 1.0f, editText.getPaint().getFontMetricsInt());
+                bnVar.document = document;
+            } else {
+                bnVar = new bn(j, 1.0f, editText.getPaint().getFontMetricsInt());
+            }
+            spannableString.setSpan(bnVar, 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override // p44
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // p44
+    public final void g(kgc kgcVar) {
+    }
+
+    @Override // p44
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // p44
+    public final void j(int i) {
+    }
+
+    @Override // p44
+    public final void p() {
+    }
+
+    @Override // p44
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // p44
+    public final void r(int i) {
+    }
+
+    @Override // p44
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // p44
+    public final void t() {
+    }
+
+    @Override // p44
+    public final void v() {
+    }
+
+    @Override // p44
+    public final void y(long j) {
+    }
+
+    @Override // p44
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // p44
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // p44
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // p44
+    public final void x(View view, TLRPC.Document document, String str, Object obj, wa7 wa7Var, boolean z, int i) {
     }
 }

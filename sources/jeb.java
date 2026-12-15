@@ -1,13 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface jeb {
-    boolean b();
+public final class jeb extends FrameLayout implements vxb {
+    public yxb a;
+    public ShapeDrawable b;
+    public View c;
 
-    boolean c();
+    @Override // vxb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                cyb.A1(cyb.p1(0.12f, cyb.u0(cyb.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
 
-    void e(TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, boolean z2, int i, int i2);
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
+    }
 }

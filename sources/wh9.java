@@ -1,11 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface wh9 {
-    int a();
+public final class wh9 extends c4 {
+    public static final Parcelable.Creator<wh9> CREATOR = new nvf((byte) 10);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public int f;
+    public final String h;
 
-    void b(vh9 vh9Var);
+    public wh9(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.h = "fcm-25.1.3";
+    }
 
-    void c();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.l(parcel, 2, this.b);
+        m9f.l(parcel, 3, this.c);
+        m9f.l(parcel, 4, this.d);
+        m9f.l(parcel, 5, this.e);
+        int i2 = this.f;
+        m9f.q(parcel, 6, 4);
+        parcel.writeInt(i2);
+        m9f.l(parcel, 7, this.h);
+        m9f.s(parcel, r);
+    }
+
+    public wh9(String str, String str2, String str3, String str4, String str5, int i, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = i;
+        this.h = str6;
+    }
 }

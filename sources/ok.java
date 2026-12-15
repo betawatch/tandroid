@@ -2,29 +2,29 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ok {
     public final long a;
-    public final a2c b;
+    public final h2c b;
     public final int c;
-    public final w57 d;
+    public final z57 d;
     public final long e;
-    public final a2c f;
+    public final h2c f;
     public final int g;
-    public final w57 h;
+    public final z57 h;
     public final long i;
     public final long j;
 
-    public ok(long j, a2c a2cVar, int i, w57 w57Var, long j2, a2c a2cVar2, int i2, w57 w57Var2, long j3, long j4) {
+    public ok(long j, h2c h2cVar, int i, z57 z57Var, long j2, h2c h2cVar2, int i2, z57 z57Var2, long j3, long j4) {
         this.a = j;
-        this.b = a2cVar;
+        this.b = h2cVar;
         this.c = i;
-        this.d = w57Var;
+        this.d = z57Var;
         this.e = j2;
-        this.f = a2cVar2;
+        this.f = h2cVar2;
         this.g = i2;
-        this.h = w57Var2;
+        this.h = z57Var2;
         this.i = j3;
         this.j = j4;
     }

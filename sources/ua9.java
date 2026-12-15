@@ -4,5 +4,7 @@ import android.R;
 
 /* loaded from: classes.dex */
 public abstract class ua9 {
-    public static final int[] a = {R.attr.minWidth, R.attr.minHeight, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawable, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawableStatic, org.telegram.messenger.beta.R.attr.mediaRouteButtonTint};
+    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
+    public static final int[] b = {R.attr.id, R.attr.drawable};
+    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
 }

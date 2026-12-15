@@ -7,10 +7,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class i42 extends vf9 {
-    public final int r = wkc.t0;
+public final class i42 extends yf9 {
+    public final int r = dlc.t0;
     public final Context s;
     public final /* synthetic */ o42 w;
 
@@ -19,7 +19,7 @@ public final class i42 extends vf9 {
         this.s = context;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final int M(int i) {
         if (i == 0 || i == R() - 1) {
             return 1;
@@ -34,7 +34,7 @@ public final class i42 extends vf9 {
         return 0;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final Object O(int i, int i2) {
         if (i == 0) {
             return null;
@@ -52,7 +52,7 @@ public final class i42 extends vf9 {
         return null;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final int P(int i, int i2) {
         if (i == 0) {
             return 1;
@@ -60,13 +60,13 @@ public final class i42 extends vf9 {
         return i == R() - 1 ? 2 : 0;
     }
 
-    @Override // vf9
+    @Override // yf9
     public final int R() {
         return by2.r(this.r).d0.size() + 2;
     }
 
-    @Override // vf9
-    public final boolean V(int i, int i2, bh9 bh9Var) {
+    @Override // yf9
+    public final boolean V(int i, int i2, eh9 eh9Var) {
         if (i == 0 || i == R() - 1) {
             return false;
         }
@@ -74,11 +74,11 @@ public final class i42 extends vf9 {
         return i2 < ((ArrayList) by2.r(i3).c0.get(by2.r(i3).d0.get(i + (-1)))).size();
     }
 
-    @Override // vf9
-    public final void W(int i, int i2, bh9 bh9Var) {
+    @Override // yf9
+    public final void W(int i, int i2, eh9 eh9Var) {
         TLRPC.User user;
-        if (bh9Var.f == 0) {
-            n42 n42Var = (n42) bh9Var.a;
+        if (eh9Var.f == 0) {
+            n42 n42Var = (n42) eh9Var.a;
             Object O = O(i, i2);
             boolean z = true;
             if (i == R() - 2 && i2 == M(i) - 1) {
@@ -107,14 +107,14 @@ public final class i42 extends vf9 {
         }
     }
 
-    @Override // vf9, fg9
+    @Override // yf9, ig9
     public final void f() {
         X(false);
         this.w.g0();
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
         View n42Var;
         Context context = this.s;
         if (i == 0) {
@@ -124,9 +124,9 @@ public final class i42 extends vf9 {
             n42Var.setTag(-33024);
         } else {
             n42Var = new View(context);
-            n42Var.setLayoutParams(new ng9(-1, bm.M(56.0f)));
+            n42Var.setLayoutParams(new qg9(-1, bm.M(56.0f)));
             n42Var.setTag(-33024);
         }
-        return new kf9(n42Var);
+        return new nf9(n42Var);
     }
 }

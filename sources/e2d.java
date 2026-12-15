@@ -1,21 +1,115 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.opengl.EGL14;
+import android.opengl.EGLConfig;
+import android.opengl.EGLContext;
+import android.opengl.EGLDisplay;
+import android.opengl.EGLSurface;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class e2d extends ro3 {
-    public final /* synthetic */ f2d M;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class e2d {
+    public final Context a;
+    public final Handler b;
+    public final int c;
+    public final byte d;
+    public final ArrayList e = new ArrayList();
+    public volatile g2d[] f = new g2d[0];
+    public final AtomicBoolean g = new AtomicBoolean();
+    public final int[] h = new int[2];
+    public EGLDisplay i = EGL14.EGL_NO_DISPLAY;
+    public EGLContext j = EGL14.EGL_NO_CONTEXT;
+    public EGLSurface k = EGL14.EGL_NO_SURFACE;
+    public EGLConfig l;
+    public mo3 m;
+    public mo3 n;
+    public mo3 o;
+    public long p;
+    public long q;
+    public int r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e2d(f2d f2dVar, Context context) {
-        super(context);
-        this.M = f2dVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public e2d(Context context, int i) {
+        this.a = context;
+        this.d = i;
+        this.c = Math.max(1, Math.min(rv7.V2, Math.round(context.getResources().getDisplayMetrics().density * 42.0f)));
+        HandlerThread handlerThread = new HandlerThread("WalletDiamondTextures");
+        handlerThread.start();
+        this.b = new Handler(handlerThread.getLooper());
     }
 
-    @Override // ro3, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.M.y && super.onTouchEvent(motionEvent);
+    public final void a() {
+        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
+        this.i = eglGetDisplay;
+        int[] iArr = new int[2];
+        if (!EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
+            prb.b("Wallet EGL initialize failed");
+            return;
+        }
+        EGLConfig[] eGLConfigArr = new EGLConfig[1];
+        int[] iArr2 = new int[1];
+        if (!EGL14.eglChooseConfig(this.i, new int[]{12352, 64, 12339, 5, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12344}, 0, eGLConfigArr, 0, 1, iArr2, 0) || iArr2[0] == 0) {
+            prb.b("Wallet EGL config failed");
+            return;
+        }
+        EGLConfig eGLConfig = eGLConfigArr[0];
+        this.l = eGLConfig;
+        this.j = EGL14.eglCreateContext(this.i, eGLConfig, EGL14.EGL_NO_CONTEXT, new int[]{12440, 3, 12344}, 0);
+        EGLSurface eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(this.i, this.l, new int[]{12375, 1, 12374, 1, 12344}, 0);
+        this.k = eglCreatePbufferSurface;
+        if (!EGL14.eglMakeCurrent(this.i, eglCreatePbufferSurface, eglCreatePbufferSurface, this.j)) {
+            prb.b("Wallet EGL context failed");
+            return;
+        }
+        Context context = this.a;
+        mo3 mo3Var = new mo3(context, 2);
+        byte b = this.d;
+        mo3Var.C = b;
+        this.m = mo3Var;
+        mo3 mo3Var2 = new mo3(context, 2);
+        mo3Var2.C = b;
+        this.n = mo3Var2;
+        this.q = 0L;
+        this.p = 0L;
+        this.r = 0;
+    }
+
+    public final void b() {
+        mo3 mo3Var = this.m;
+        if (mo3Var != null) {
+            mo3Var.b();
+        }
+        mo3 mo3Var2 = this.n;
+        if (mo3Var2 != null) {
+            mo3Var2.b();
+        }
+        mo3 mo3Var3 = this.o;
+        if (mo3Var3 != null) {
+            mo3Var3.b();
+        }
+        this.o = null;
+        this.n = null;
+        this.m = null;
+        EGLDisplay eGLDisplay = this.i;
+        EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
+        EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
+        EGL14.eglDestroySurface(this.i, this.k);
+        EGL14.eglDestroyContext(this.i, this.j);
+        EGL14.eglTerminate(this.i);
+        EGL14.eglReleaseThread();
+        this.i = EGL14.EGL_NO_DISPLAY;
+        this.j = EGL14.EGL_NO_CONTEXT;
+        this.k = EGL14.EGL_NO_SURFACE;
+    }
+
+    public final void c() {
+        if (this.g.compareAndSet(false, true)) {
+            this.b.post(new roc(this, (byte) 28));
+        }
     }
 }

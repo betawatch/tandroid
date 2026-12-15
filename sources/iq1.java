@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iq1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class iq1 implements Runnable {
     public final void run() {
         ws1 ws1Var;
         yd2 yd2Var;
-        xa7 primaryMessageObject;
+        ab7 primaryMessageObject;
         TLRPC.Message message;
         byte b = this.a;
         gw1 gw1Var = this.b;
@@ -59,12 +59,12 @@ public final /* synthetic */ class iq1 implements Runnable {
                 gw1Var.E5();
                 break;
             case 4:
-                y7c g0 = y7c.g0(-gw1Var.l6, 0L);
+                f8c g0 = f8c.g0(-gw1Var.l6, 0L);
                 g0.E = gw1Var;
                 gw1Var.presentFragment(g0);
                 break;
             case 5:
-                FrameLayout.LayoutParams e = x2f.e(-1, -2, 87);
+                FrameLayout.LayoutParams e = h3f.e(-1, -2, 87);
                 e.bottomMargin = gw1Var.a0.getMeasuredHeight();
                 gw1Var.m1.addView(gw1Var.N1, e);
                 gw1Var.N1.setTranslationY(-bm.n);
@@ -95,7 +95,7 @@ public final /* synthetic */ class iq1 implements Runnable {
                 break;
             default:
                 if (gw1Var.getParentLayout() != null) {
-                    s9c.N0(gw1Var);
+                    z9c.N0(gw1Var);
                     break;
                 }
                 break;

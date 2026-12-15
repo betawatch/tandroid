@@ -1,243 +1,48 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class dx9 implements an8 {
-    public final dn8 a = bf3.c().k(this);
-    public en8 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class dx9 extends ae0 {
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
 
-    @Override // an8
-    public final boolean C2() {
-        return false;
-    }
-
-    @Override // an8
-    public final View E0() {
-        return null;
-    }
-
-    @Override // an8
-    public final boolean F() {
-        TLRPC.Message message;
-        xa7 xa7Var = MediaController.y().v0;
-        if (xa7Var == null) {
-            return false;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public dx9(boolean z, boolean z2) {
+        super("attribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = aTextureCoord.xy;\n}\n", r9);
+        String replace;
+        String str = z ? "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform sampler2D oldBackground;\nuniform sampler2D newBackground;\nuniform sampler2D maskTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    vec3 camera = mix(oldFrame.rgb, newFrame.rgb, mixValue);\n    vec3 background = mix(texture2D(oldBackground, vTextureCoord).rgb,\n            texture2D(newBackground, vTextureCoord).rgb, mixValue) * 0.25;\n    float mask = texture2D(maskTexture, vTextureCoord).a;\n    gl_FragColor = vec4(mix(background, camera, mask), 1.0);\n}\n" : "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vTextureCoord;\nuniform sampler2D sTexture;\nuniform sampler2D omTexture;\nuniform sampler2D nTexture;\nuniform sampler2D nbTexture;\nuniform vec2 oldBlurStep;\nuniform float oldMipBias;\nuniform float oldBlurMix;\nuniform float newBlur;\nuniform float mixValue;\nvec4 sampleOldFrame() {\n    vec2 x = vec2(oldBlurStep.x, 0.0);\n    vec2 diagonalUp = vec2(oldBlurStep.x * 0.5, oldBlurStep.y * 0.8660254);\n    vec2 diagonalDown = vec2(oldBlurStep.x * 0.5, -oldBlurStep.y * 0.8660254);\n    vec4 color = sampleOldMip(omTexture, vTextureCoord, oldMipBias) * 0.25;\n    color += (sampleOldMip(omTexture, vTextureCoord + x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - x, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalUp, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord + diagonalDown, oldMipBias)\n            + sampleOldMip(omTexture, vTextureCoord - diagonalDown, oldMipBias)) * 0.125;\n    return mix(texture2D(sTexture, vTextureCoord), color, oldBlurMix);\n}\nvoid main() {\n    vec4 oldFrame = sampleOldFrame();\n    vec4 newFrame = mix(texture2D(nTexture, vTextureCoord),\n            texture2D(nbTexture, vTextureCoord), newBlur);\n    gl_FragColor = mix(oldFrame, newFrame, mixValue);\n}\n";
+        if (z2) {
+            replace = "#extension GL_EXT_shader_texture_lod : require\n" + str.replace("sampleOldMip", "texture2DLodEXT");
+        } else {
+            replace = str.replace("sampleOldMip", "texture2D");
         }
-        if (!xa7Var.h4() && ((message = xa7Var.k) == null || !message.noforwards)) {
-            long B0 = xa7.B0(message);
-            if (!ri3.B(B0) && !ij7.s1(xa7Var.K1).E2(B0)) {
-                return false;
-            }
+        int glGetUniformLocation = GLES20.glGetUniformLocation(this.a, "omTexture");
+        int glGetUniformLocation2 = GLES20.glGetUniformLocation(this.a, "nTexture");
+        int glGetUniformLocation3 = GLES20.glGetUniformLocation(this.a, "nbTexture");
+        int glGetUniformLocation4 = GLES20.glGetUniformLocation(this.a, "oldBackground");
+        int glGetUniformLocation5 = GLES20.glGetUniformLocation(this.a, "newBackground");
+        int glGetUniformLocation6 = GLES20.glGetUniformLocation(this.a, "maskTexture");
+        this.d = GLES20.glGetUniformLocation(this.a, "oldBlurStep");
+        this.e = GLES20.glGetUniformLocation(this.a, "oldMipBias");
+        this.f = GLES20.glGetUniformLocation(this.a, "oldBlurMix");
+        this.g = GLES20.glGetUniformLocation(this.a, "newBlur");
+        this.h = GLES20.glGetUniformLocation(this.a, "mixValue");
+        GLES20.glUseProgram(this.a);
+        GLES20.glUniform1i(glGetUniformLocation, 1);
+        GLES20.glUniform1i(glGetUniformLocation2, 2);
+        GLES20.glUniform1i(glGetUniformLocation3, 3);
+        if (z) {
+            GLES20.glUniform1i(glGetUniformLocation4, 4);
+            GLES20.glUniform1i(glGetUniformLocation5, 5);
+            GLES20.glUniform1i(glGetUniformLocation6, 6);
         }
-        return true;
-    }
-
-    @Override // an8
-    public final boolean J0() {
-        return false;
-    }
-
-    @Override // an8
-    public final int L0() {
-        return 1;
-    }
-
-    @Override // an8
-    public final int R1() {
-        return 1;
-    }
-
-    @Override // an8
-    public final boolean S() {
-        return false;
-    }
-
-    @Override // an8
-    public final boolean T(boolean z, float f, x7a x7aVar) {
-        return false;
-    }
-
-    @Override // an8
-    public final boolean U() {
-        return false;
-    }
-
-    @Override // an8
-    public final int U0() {
-        return 1;
-    }
-
-    @Override // an8
-    public final float Z1() {
-        return 0.0f;
-    }
-
-    public final void a() {
-        this.a.b();
-    }
-
-    @Override // an8
-    public final boolean d1() {
-        return false;
-    }
-
-    @Override // an8
-    public final void f() {
-        xa7 xa7Var = MediaController.y().v0;
-        if (xa7Var != null) {
-            MediaController.y().P(xa7Var, true);
-        }
-    }
-
-    @Override // an8
-    public final void g(long j) {
-        xa7 xa7Var = MediaController.y().v0;
-        long duration = getDuration();
-        if (xa7Var == null || duration <= 0) {
-            return;
-        }
-        MediaController.y().f0(xa7Var, j / duration);
-    }
-
-    @Override // an8
-    public final boolean g1() {
-        return false;
-    }
-
-    @Override // an8
-    public final long getDuration() {
-        xa7 xa7Var = MediaController.y().v0;
-        if (xa7Var != null) {
-            return (long) (xa7Var.M0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override // an8
-    public final boolean k() {
-        return (MediaController.y().v0 == null || MediaController.y().G()) ? false : true;
-    }
-
-    @Override // an8
-    public final void l() {
-        xa7 xa7Var = MediaController.y().v0;
-        if (xa7Var != null) {
-            MediaController.y().Q(xa7Var);
-        }
-    }
-
-    @Override // an8
-    public final uo8 m1() {
-        return null;
-    }
-
-    @Override // an8
-    public final long n() {
-        xa7 xa7Var = MediaController.y().v0;
-        if (xa7Var == null) {
-            return 0L;
-        }
-        return (long) (xa7Var.M0() * xa7Var.b0 * 1000.0d);
-    }
-
-    @Override // an8
-    public final void p0(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // an8
-    public final View r0(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // an8
-    public final boolean r1() {
-        return false;
-    }
-
-    @Override // an8
-    public final int v() {
-        return 0;
-    }
-
-    @Override // an8
-    public final void v1() {
-        this.b = null;
-        MediaController y = MediaController.y();
-        boolean z = this.a.f;
-        if (y.I0 == this) {
-            y.I0 = null;
-            mpc mpcVar = y.F0;
-            if (mpcVar != null) {
-                mpcVar.z0(null);
-            }
-            if (z) {
-                y.l(true, true, false, false);
-            }
-        }
-    }
-
-    @Override // an8
-    public final boolean v2() {
-        return false;
-    }
-
-    @Override // an8
-    public final void y(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // an8
-    public final void A0(View view) {
-    }
-
-    @Override // an8
-    public final void D2(int i) {
-    }
-
-    @Override // an8
-    public final void K0(en8 en8Var) {
-    }
-
-    @Override // an8
-    public final void K1(View view) {
-    }
-
-    @Override // an8
-    public final void O1() {
-    }
-
-    @Override // an8
-    public final void P0() {
-    }
-
-    @Override // an8
-    public final void W0(float f) {
-    }
-
-    @Override // an8
-    public final void o(View view) {
-    }
-
-    @Override // an8
-    public final void s0(View view) {
-    }
-
-    @Override // an8
-    public final void m2(int i, ArrayList arrayList) {
-    }
-
-    @Override // an8
-    public final void p2(Canvas canvas, int i, int i2) {
     }
 }

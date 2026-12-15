@@ -1,21 +1,22 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class y04 extends qna {
-    public final /* synthetic */ j14 Q2;
+public final class y04 extends l14 {
+    public final /* synthetic */ l14 M1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y04(j14 j14Var, Context context, String str, String str2, rxb rxbVar) {
-        super(context, null, str, false, str2, false, rxbVar);
-        this.Q2 = j14Var;
+    public y04(l14 l14Var, e eVar, Context context, yxb yxbVar, ArrayList arrayList) {
+        super(eVar, context, yxbVar, arrayList);
+        this.M1 = l14Var;
     }
 
-    @Override // qna
-    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        bm.g3(new ml7((Object) this, (Object) ro6Var, i, (byte) 23), 100L);
+    @Override // l14
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

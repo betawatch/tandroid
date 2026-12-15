@@ -9,7 +9,7 @@ import org.chromium.support_lib_boundary.JsReplyProxyBoundaryInterface;
 import org.webrtc.TextureBufferImpl;
 import org.webrtc.VideoFrame;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class gl implements Callable {
     public final /* synthetic */ byte a;
@@ -31,39 +31,39 @@ public final /* synthetic */ class gl implements Callable {
                 try {
                     return (Boolean) ((ll) obj).run();
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return Boolean.FALSE;
                 }
             case 1:
                 o13 o13Var = (o13) ((ne1) obj).f;
                 o13Var.getClass();
-                s37.u();
-                r37 r37Var = o13Var.c;
-                eh4 eh4Var = (eh4) r37Var.c;
-                String str = (String) r37Var.b;
-                if (new File((File) eh4Var.c, str).exists()) {
+                v37.v();
+                u37 u37Var = o13Var.c;
+                gh4 gh4Var = (gh4) u37Var.c;
+                String str = (String) u37Var.b;
+                if (new File((File) gh4Var.c, str).exists()) {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", "Found previous crash marker.", null);
                     }
-                    new File((File) ((eh4) r37Var.c).c, str).delete();
+                    new File((File) ((gh4) u37Var.c).c, str).delete();
                 } else if (o13Var.e() == null || !o13Var.j.c()) {
                     z = false;
                 }
                 return Boolean.valueOf(z);
             case 2:
-                return new n16((JsReplyProxyBoundaryInterface) obj);
+                return new p16((JsReplyProxyBoundaryInterface) obj);
             case 3:
-                ud1 ud1Var = (ud1) ((oq4) obj).c;
+                ud1 ud1Var = (ud1) ((qq4) obj).c;
                 pv2 pv2Var = (pv2) ud1Var.e;
-                ela elaVar = (ela) ud1Var.b;
+                hla hlaVar = (hla) ud1Var.b;
                 String str2 = (String) pv2Var.a;
-                s37.w();
+                v37.w();
                 try {
-                    HashMap U = pv2.U(elaVar);
-                    jp3 jp3Var = new jp3(str2, U);
-                    jp3Var.z("User-Agent", "Crashlytics Android SDK/20.1.1");
-                    jp3Var.z("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
-                    pv2.P(jp3Var, elaVar);
+                    HashMap U = pv2.U(hlaVar);
+                    lp3 lp3Var = new lp3(str2, U);
+                    lp3Var.z("User-Agent", "Crashlytics Android SDK/20.1.1");
+                    lp3Var.z("X-CRASHLYTICS-DEVELOPER-TOKEN", "470fa2b4ae81cd56ecbcda9735803434cec591fa");
+                    pv2.P(lp3Var, hlaVar);
                     String concat = "Requesting settings from ".concat(str2);
                     if (Log.isLoggable("FirebaseCrashlytics", 3)) {
                         Log.d("FirebaseCrashlytics", concat, null);
@@ -72,7 +72,7 @@ public final /* synthetic */ class gl implements Callable {
                     if (Log.isLoggable("FirebaseCrashlytics", 2)) {
                         Log.v("FirebaseCrashlytics", str3, null);
                     }
-                    return pv2Var.V(jp3Var.r());
+                    return pv2Var.V(lp3Var.r());
                 } catch (IOException e2) {
                     Log.e("FirebaseCrashlytics", "Settings request failed.", e2);
                     return null;

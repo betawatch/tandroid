@@ -1,32 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class jld extends c4 {
-    public static final Parcelable.Creator<jld> CREATOR = new dkd((byte) 14);
-    public final boolean a;
+public final class jld extends zwf {
+    public final transient vld h;
+    public final transient lld n;
 
-    public jld(boolean z) {
-        this.a = z;
+    public jld(vld vldVar, lld lldVar) {
+        super((byte) 3);
+        this.h = vldVar;
+        this.n = lldVar;
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof jld) && this.a == ((jld) obj).a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    @Override // rod
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        c9f.s(parcel, r);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

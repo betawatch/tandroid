@@ -1,53 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum o4c extends t6c {
+public enum o4c extends a7c {
     public o4c() {
-        super("Data", 0);
+        super("RCDATAEndTagName", 12);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x002f, code lost:
-    
-        r6 = ul1.c(r3, r8.h, r0, r4 - r0);
-     */
-    @Override // t6c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(d4c d4cVar, ul1 ul1Var) {
-        char c;
-        char i = ul1Var.i();
-        if (i == 0) {
-            d4cVar.m(this);
-            d4cVar.f(ul1Var.d());
+    public static void e(k4c k4cVar, ul1 ul1Var) {
+        k4cVar.h("</".concat(k4cVar.h.toString()));
+        ul1Var.q();
+        k4cVar.c = a7c.c;
+    }
+
+    @Override // a7c
+    public final void c(k4c k4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            String e = ul1Var.e();
+            k4cVar.i.y(e);
+            k4cVar.h.append(e);
             return;
         }
-        if (i == '&') {
-            d4cVar.a(t6c.b);
-            return;
-        }
-        if (i == '<') {
-            d4cVar.a(t6c.h);
-            return;
-        }
-        if (i == 65535) {
-            d4cVar.g(new u3c());
-            return;
-        }
-        ul1Var.b();
-        int i2 = ul1Var.e;
-        int i3 = ul1Var.c;
-        char[] cArr = ul1Var.a;
-        while (true) {
-            int i4 = ul1Var.e;
-            if (i4 >= i3 || (c = cArr[i4]) == '&' || c == '<' || c == 0) {
-                break;
+        char d = ul1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            if (k4cVar.n()) {
+                k4cVar.c = a7c.X;
+                return;
             } else {
-                ul1Var.e = i4 + 1;
+                e(k4cVar, ul1Var);
+                return;
             }
         }
-        String str = "";
-        d4cVar.h(str);
+        if (d == '/') {
+            if (k4cVar.n()) {
+                k4cVar.c = a7c.f0;
+                return;
+            } else {
+                e(k4cVar, ul1Var);
+                return;
+            }
+        }
+        if (d != '>') {
+            e(k4cVar, ul1Var);
+        } else if (!k4cVar.n()) {
+            e(k4cVar, ul1Var);
+        } else {
+            k4cVar.k();
+            k4cVar.c = a7c.a;
+        }
     }
 }

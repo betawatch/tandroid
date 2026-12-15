@@ -1,99 +1,12 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class s3f {
-    public static long a(long j, long j2) {
-        long j3 = j + j2;
-        if (((j ^ j2) < 0) || ((j ^ j3) >= 0)) {
-            return j3;
+    public static final void a(int i) {
+        if (i >= 1) {
+            return;
         }
-        throw new ArithmeticException(a37.p(zs8.o(j, "overflow: checkedAdd(", ", "), j2, ")"));
-    }
-
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static long b(long j, long j2, RoundingMode roundingMode) {
-        roundingMode.getClass();
-        long j3 = j / j2;
-        long j4 = j - (j2 * j3);
-        if (j4 == 0) {
-            return j3;
-        }
-        int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (oo6.a[roundingMode.ordinal()]) {
-            case 1:
-                x3f.b(j4 == 0);
-                return j3;
-            case 2:
-                return j3;
-            case 3:
-                if (i >= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 4:
-                return j3 + i;
-            case 5:
-                if (i <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            case 6:
-            case 7:
-            case 8:
-                long abs = Math.abs(j4);
-                long abs2 = abs - (Math.abs(j2) - abs);
-                if (abs2 == 0) {
-                    if (roundingMode != RoundingMode.HALF_UP && (roundingMode != RoundingMode.HALF_EVEN || (1 & j3) == 0)) {
-                        return j3;
-                    }
-                } else if (abs2 <= 0) {
-                    return j3;
-                }
-                return j3 + i;
-            default:
-                e95.i();
-                return 0L;
-        }
-    }
-
-    public static long c(long j, long j2) {
-        x3f.a(j, "a");
-        x3f.a(j2, "b");
-        if (j == 0) {
-            return j2;
-        }
-        if (j2 == 0) {
-            return j;
-        }
-        int numberOfTrailingZeros = Long.numberOfTrailingZeros(j);
-        long j3 = j >> numberOfTrailingZeros;
-        int numberOfTrailingZeros2 = Long.numberOfTrailingZeros(j2);
-        long j4 = j2 >> numberOfTrailingZeros2;
-        while (j3 != j4) {
-            long j5 = j3 - j4;
-            long j6 = (j5 >> 63) & j5;
-            long j7 = (j5 - j6) - j6;
-            j4 += j6;
-            j3 = j7 >> Long.numberOfTrailingZeros(j7);
-        }
-        return j3 << Math.min(numberOfTrailingZeros, numberOfTrailingZeros2);
-    }
-
-    public static long d(long j, long j2) {
-        int numberOfLeadingZeros = Long.numberOfLeadingZeros(~j2) + Long.numberOfLeadingZeros(j2) + Long.numberOfLeadingZeros(~j) + Long.numberOfLeadingZeros(j);
-        if (numberOfLeadingZeros > 65) {
-            return j * j2;
-        }
-        long j3 = ((j ^ j2) >>> 63) + Long.MAX_VALUE;
-        if (!((numberOfLeadingZeros < 64) | ((j < 0) & (j2 == Long.MIN_VALUE)))) {
-            long j4 = j * j2;
-            if (j == 0 || j4 / j == j2) {
-                return j4;
-            }
-        }
-        return j3;
+        jja.j(ps9.j(i, "Expected positive parallelism level, but got "));
     }
 }

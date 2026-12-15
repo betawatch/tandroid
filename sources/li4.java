@@ -1,34 +1,60 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
+import java.util.Comparator;
+import org.telegram.messenger.support.LongSparseIntArray;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class li4 implements qmc {
+public final /* synthetic */ class li4 implements Comparator {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kj4 b;
+    public final /* synthetic */ LongSparseIntArray b;
 
-    public /* synthetic */ li4(kj4 kj4Var, byte b) {
+    public /* synthetic */ li4(LongSparseIntArray longSparseIntArray, byte b) {
         this.a = b;
-        this.b = kj4Var;
+        this.b = longSparseIntArray;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
         byte b = this.a;
-        kj4 kj4Var = this.b;
+        LongSparseIntArray longSparseIntArray = this.b;
+        Long l = (Long) obj;
+        Long l2 = (Long) obj2;
         switch (b) {
             case 0:
-                kj4Var.finishFragment();
+                int i = longSparseIntArray.get(l.longValue());
+                int i2 = longSparseIntArray.get(l2.longValue());
+                if (i <= i2) {
+                    if (i < i2) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
             case 1:
-            case 3:
-                kj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                int i3 = longSparseIntArray.get(l.longValue());
+                int i4 = longSparseIntArray.get(l2.longValue());
+                if (i3 <= i4) {
+                    if (i3 < i4) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
-            case 2:
             default:
-                kj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                int i5 = longSparseIntArray.get(l.longValue());
+                int i6 = longSparseIntArray.get(l2.longValue());
+                if (i5 >= i6) {
+                    if (i5 > i6) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
                 break;
         }
+        return -1;
     }
 }

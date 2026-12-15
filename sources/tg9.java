@@ -1,33 +1,14 @@
 // default package
 
-import android.util.SparseArray;
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tg9 {
-    public final SparseArray a = new SparseArray();
-    public int b = 0;
+public interface tg9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public final void a() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.a;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((sg9) sparseArray.valueAt(i)).a.clear();
-            i++;
-        }
-    }
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    public final sg9 b(int i) {
-        SparseArray sparseArray = this.a;
-        sg9 sg9Var = (sg9) sparseArray.get(i);
-        if (sg9Var != null) {
-            return sg9Var;
-        }
-        sg9 sg9Var2 = new sg9();
-        sparseArray.put(i, sg9Var2);
-        return sg9Var2;
-    }
+    void c(boolean z);
 }

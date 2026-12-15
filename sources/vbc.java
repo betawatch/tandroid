@@ -1,35 +1,58 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class vbc {
-    public final byte a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final hs4 g;
+    public final boolean h;
+    public final av5 i;
+    public final av5 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final xbc[] n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vbc(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
-        this.b = bArr;
-        this.c = i2;
-        this.d = i3;
+    public vbc(ubc ubcVar) {
+        this.a = ubcVar.a;
+        this.b = ubcVar.b;
+        this.c = ubcVar.c;
+        this.d = ubcVar.d;
+        this.e = ubcVar.e;
+        this.f = ubcVar.f;
+        hs4 hs4Var = ubcVar.g;
+        hs4Var.getClass();
+        this.g = hs4Var;
+        this.h = ubcVar.h;
+        this.n = ubcVar.i;
+        this.k = ubcVar.j;
+        this.i = ubcVar.k;
+        this.j = ubcVar.l;
+        this.m = ubcVar.m;
+        this.l = ubcVar.n;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || vbc.class != obj.getClass()) {
-            return false;
-        }
-        vbc vbcVar = (vbc) obj;
-        return this.a == vbcVar.a && this.c == vbcVar.c && this.d == vbcVar.d && Arrays.equals(this.b, vbcVar.b);
-    }
-
-    public final int hashCode() {
-        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
+    public final ubc a() {
+        ubc ubcVar = new ubc();
+        ubcVar.a = this.a;
+        ubcVar.b = this.b;
+        ubcVar.c = this.c;
+        ubcVar.d = this.d;
+        ubcVar.e = this.e;
+        ubcVar.f = this.f;
+        ubcVar.g = this.g;
+        ubcVar.h = this.h;
+        ubcVar.i = this.n;
+        ubcVar.j = this.k;
+        ubcVar.k = this.i;
+        ubcVar.l = this.j;
+        ubcVar.m = this.m;
+        ubcVar.n = this.l;
+        return ubcVar;
     }
 }

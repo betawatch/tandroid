@@ -1,39 +1,39 @@
 // default package
 
-import java.util.List;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y47 implements n57, o57, ew2 {
-    public final /* synthetic */ t57 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public class y47 {
+    public final String a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ y47(t57 t57Var, int i, int i2) {
-        this.a = t57Var;
+    public y47(String str, int i, int i2) {
+        this.a = str;
         this.b = i;
         this.c = i2;
     }
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        t57 t57Var = this.a;
-        ((a47) t57Var.a.get()).getClass();
-        r57 r57Var = t57Var.n;
-        if (r57Var != null) {
-            r57Var.setFixedSize(this.b, this.c);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof y47)) {
+            return false;
+        }
+        y47 y47Var = (y47) obj;
+        int i = y47Var.c;
+        String str = y47Var.a;
+        int i2 = y47Var.b;
+        int i3 = this.c;
+        String str2 = this.a;
+        int i4 = this.b;
+        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
     }
 
-    @Override // o57
-    public final void b(fp8 fp8Var, x27 x27Var, List list) {
-        t57 t57Var = this.a;
-        fp8Var.r0(list, t57Var.f(x27Var, fp8Var, this.b), t57Var.f(x27Var, fp8Var, this.c));
-    }
-
-    @Override // n57
-    public final void f(fp8 fp8Var, x27 x27Var) {
-        t57 t57Var = this.a;
-        fp8Var.P(t57Var.f(x27Var, fp8Var, this.b), t57Var.f(x27Var, fp8Var, this.c));
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.c));
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class bq0 extends u3e {
+public final class bq0 extends e4e {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,13 +11,13 @@ public final class bq0 extends u3e {
         this.b = obj;
     }
 
-    @Override // u3e
+    @Override // e4e
     public final void a(int i, CharSequence charSequence) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                zf4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                bg4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 dq0 dq0Var = (dq0) obj;
                 xg2 xg2Var = dq0Var.j;
                 if (xg2Var != null) {
@@ -27,32 +27,32 @@ public final class bq0 extends u3e {
                 }
                 break;
             default:
-                zf4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((q78) obj).o(true);
+                bg4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((t78) obj).o(true);
                 break;
         }
     }
 
-    @Override // u3e
+    @Override // e4e
     public final void b() {
         switch (this.a) {
             case 0:
-                zf4.b("BotBiometry onAuthenticationFailed");
+                bg4.b("BotBiometry onAuthenticationFailed");
                 break;
             default:
-                zf4.b("PasscodeView onAuthenticationFailed");
-                ((q78) this.b).o(true);
+                bg4.b("PasscodeView onAuthenticationFailed");
+                ((t78) this.b).o(true);
                 break;
         }
     }
 
-    @Override // u3e
+    @Override // e4e
     public final void c(qk0 qk0Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                zf4.b("BotBiometry onAuthenticationSucceeded");
+                bg4.b("BotBiometry onAuthenticationSucceeded");
                 dq0 dq0Var = (dq0) obj;
                 xg2 xg2Var = dq0Var.j;
                 if (xg2Var != null) {
@@ -62,8 +62,8 @@ public final class bq0 extends u3e {
                 }
                 break;
             default:
-                zf4.b("PasscodeView onAuthenticationSucceeded");
-                ((q78) obj).n(true);
+                bg4.b("PasscodeView onAuthenticationSucceeded");
+                ((t78) obj).n(true);
                 break;
         }
     }

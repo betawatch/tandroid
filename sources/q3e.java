@@ -1,23 +1,19 @@
 // default package
 
-import java.nio.charset.Charset;
-
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class q3e {
-    public static final ayd b = new ayd((byte) 1);
-    public final e4e a;
+public final class q3e implements fz7 {
+    public static final q3e a = new q3e();
 
-    public q3e() {
-        w5e w5eVar;
-        try {
-            w5eVar = (w5e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            w5eVar = b;
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        w5e[] w5eVarArr = {ayd.b, w5eVar};
-        e4e e4eVar = new e4e();
-        e4eVar.a = w5eVarArr;
-        Charset charset = myd.a;
-        this.a = e4eVar;
+        throw null;
     }
 }

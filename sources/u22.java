@@ -10,9 +10,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class u22 extends zf9 {
+public final class u22 extends cg9 {
     public int E;
     public int F;
     public int G;
@@ -43,8 +43,8 @@ public final class u22 extends zf9 {
         this.c = context;
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
         return false;
     }
 
@@ -56,14 +56,14 @@ public final class u22 extends zf9 {
         return this.N + (i == i2 + (-1) ? this.O : 0);
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int b() {
         int i = this.K;
         b32 b32Var = this.Q;
-        return (b32Var.L2 == null && (b32Var.k1 instanceof gw1) && !b32Var.I0) ? my6.d0(b32Var.N2).k1.size() + i : i;
+        return (b32Var.L2 == null && (b32Var.k1 instanceof gw1) && !b32Var.I0) ? py6.d0(b32Var.N2).k1.size() + i : i;
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int d(int i) {
         if (i < this.K) {
             return (i < this.e || i >= this.f) ? 0 : 1;
@@ -71,7 +71,7 @@ public final class u22 extends zf9 {
         return 1;
     }
 
-    @Override // fg9
+    @Override // ig9
     public final void f() {
         int i = 0;
         this.K = 0;
@@ -95,37 +95,37 @@ public final class u22 extends zf9 {
             this.K = 1;
             this.d = 0;
             int i2 = b32Var.J0;
-            if (i2 == 0 || z3e.a(i2, 16)) {
+            if (i2 == 0 || j4e.a(i2, 16)) {
                 int i3 = this.K;
                 this.K = i3 + 1;
                 this.n = i3;
             }
             int i4 = this.Q.J0;
-            if (i4 == 0 || z3e.a(i4, TLObject.FLAG_13)) {
+            if (i4 == 0 || j4e.a(i4, TLObject.FLAG_13)) {
                 int i5 = this.K;
                 this.K = i5 + 1;
                 this.G = i5;
             }
             int i6 = this.Q.J0;
-            if (i6 == 0 || z3e.a(i6, TLObject.FLAG_14)) {
+            if (i6 == 0 || j4e.a(i6, TLObject.FLAG_14)) {
                 int i7 = this.K;
                 this.K = i7 + 1;
                 this.H = i7;
             }
             int i8 = this.Q.J0;
-            if (i8 == 0 || z3e.a(i8, 8)) {
+            if (i8 == 0 || j4e.a(i8, 8)) {
                 int i9 = this.K;
                 this.K = i9 + 1;
                 this.s = i9;
             }
             int i10 = this.Q.J0;
-            if (i10 == 0 || z3e.a(i10, 64)) {
+            if (i10 == 0 || j4e.a(i10, 64)) {
                 int i11 = this.K;
                 this.K = i11 + 1;
                 this.F = i11;
             }
             int i12 = this.Q.J0;
-            if (i12 == 0 || z3e.a(i12, 32768)) {
+            if (i12 == 0 || j4e.a(i12, 32768)) {
                 int i13 = this.K;
                 this.K = i13 + 1;
                 this.I = i13;
@@ -173,7 +173,7 @@ public final class u22 extends zf9 {
                 this.d = i16;
                 this.K = i16 + 2;
                 this.n = i16 + 1;
-                if (ij7.s1(this.Q.N2).n4.w0.f && ((gw1) this.Q.k1).g4 == 0 && b32.z0(h)) {
+                if (lj7.s1(this.Q.N2).n4.w0.f && ((gw1) this.Q.k1).g4 == 0 && b32.z0(h)) {
                     int i17 = this.K;
                     this.K = i17 + 1;
                     this.r = i17;
@@ -183,7 +183,7 @@ public final class u22 extends zf9 {
                     int i18 = this.K;
                     this.K = i18 + 1;
                     this.F = i18;
-                    ij7.s1(b32Var2.N2);
+                    lj7.s1(b32Var2.N2);
                     boolean z2 = o21.a;
                     int i19 = this.K;
                     this.K = i19 + 1;
@@ -209,7 +209,7 @@ public final class u22 extends zf9 {
                     this.x = i23;
                 }
                 e eVar3 = b32Var3.k1;
-                if ((eVar3 instanceof gw1) && ((gw1) eVar3).g4 == 0 && h != null && !z && !h.bot && !aa9.f(b32Var3.N2).b.isEmpty()) {
+                if ((eVar3 instanceof gw1) && ((gw1) eVar3).g4 == 0 && h != null && !z && !h.bot && !da9.f(b32Var3.N2).b.isEmpty()) {
                     int i24 = this.K;
                     this.K = i24 + 1;
                     this.E = i24;
@@ -222,7 +222,7 @@ public final class u22 extends zf9 {
                         if (gw1Var.g4 != 5) {
                             this.e = this.K;
                             this.h.clear();
-                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = my6.d0(this.Q.N2).b.bots;
+                            ArrayList<TLRPC.TL_attachMenuBot> arrayList = py6.d0(this.Q.N2).b.bots;
                             int size = arrayList.size();
                             while (i < size) {
                                 TLRPC.TL_attachMenuBot tL_attachMenuBot = arrayList.get(i);
@@ -233,7 +233,7 @@ public final class u22 extends zf9 {
                                     if (tLObject == null) {
                                         tLObject = gw1Var.h();
                                     }
-                                    if (my6.v(tL_attachMenuBot2, tLObject)) {
+                                    if (py6.v(tL_attachMenuBot2, tLObject)) {
                                         this.h.add(tL_attachMenuBot2);
                                     }
                                 }
@@ -264,17 +264,17 @@ public final class u22 extends zf9 {
      */
     /* JADX WARN: Removed duplicated region for block: B:37:0x0343  */
     /* JADX WARN: Removed duplicated region for block: B:40:0x034c  */
-    @Override // fg9
+    @Override // ig9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         boolean z;
         boolean z2;
         boolean z3;
         int i2 = this.Q.N2;
-        int i3 = bh9Var.f;
-        View view = bh9Var.a;
+        int i3 = eh9Var.f;
+        View view = eh9Var.a;
         SparseIntArray sparseIntArray = this.L;
         if (i3 != 0) {
             if (i3 != 1) {
@@ -287,22 +287,22 @@ public final class u22 extends zf9 {
                 int i5 = i - i4;
                 q22Var.setTag(Integer.valueOf(i5));
                 TLRPC.TL_attachMenuBot tL_attachMenuBot = (TLRPC.TL_attachMenuBot) this.h.get(i5);
-                TLRPC.User X1 = ij7.s1(i2).X1(Long.valueOf(tL_attachMenuBot.bot_id));
+                TLRPC.User X1 = lj7.s1(i2).X1(Long.valueOf(tL_attachMenuBot.bot_id));
                 if (X1 != null) {
-                    n55 n55Var = q22Var.a;
-                    n55Var.getClass();
-                    n55Var.E = null;
-                    n55Var.F = tL_attachMenuBot;
-                    n55Var.P = 0;
-                    n55Var.Q = 0L;
-                    n55Var.a.setText(tL_attachMenuBot.short_name);
-                    n55Var.c.setRoundRadius(0);
-                    n55Var.c.u(bm.M(24.0f), bm.M(24.0f));
-                    n55Var.c.setLayoutParams(x2f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-                    n55Var.N = true;
-                    n55Var.b(false);
-                    n55Var.a();
-                    n55Var.invalidate();
+                    p55 p55Var = q22Var.a;
+                    p55Var.getClass();
+                    p55Var.E = null;
+                    p55Var.F = tL_attachMenuBot;
+                    p55Var.P = 0;
+                    p55Var.Q = 0L;
+                    p55Var.a.setText(tL_attachMenuBot.short_name);
+                    p55Var.c.setRoundRadius(0);
+                    p55Var.c.u(bm.M(24.0f), bm.M(24.0f));
+                    p55Var.c.setLayoutParams(h3f.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+                    p55Var.N = true;
+                    p55Var.b(false);
+                    p55Var.a();
+                    p55Var.invalidate();
                     q22Var.b = X1;
                     q22Var.c = tL_attachMenuBot;
                     q22Var.a.f(false, false);
@@ -315,27 +315,27 @@ public final class u22 extends zf9 {
             }
             int i6 = i - this.K;
             q22Var.setTag(Integer.valueOf(i6));
-            TLRPC.User X12 = ij7.s1(i2).X1(Long.valueOf(((TLRPC.TL_topPeer) my6.d0(i2).k1.get(i6)).peer.user_id));
+            TLRPC.User X12 = lj7.s1(i2).X1(Long.valueOf(((TLRPC.TL_topPeer) py6.d0(i2).k1.get(i6)).peer.user_id));
             if (X12 != null) {
-                n55 n55Var2 = q22Var.a;
-                n55Var2.E = null;
-                n55Var2.F = null;
-                n55Var2.P = 0;
-                n55Var2.Q = 0L;
-                n55Var2.a.setText(by2.m(0, X12.first_name, X12.last_name));
-                ad0 ad0Var = n55Var2.b0;
+                p55 p55Var2 = q22Var.a;
+                p55Var2.E = null;
+                p55Var2.F = null;
+                p55Var2.P = 0;
+                p55Var2.Q = 0L;
+                p55Var2.a.setText(by2.m(0, X12.first_name, X12.last_name));
+                ad0 ad0Var = p55Var2.b0;
                 if (ad0Var == null) {
-                    ad0Var = new ad0((rxb) null);
-                    n55Var2.b0 = ad0Var;
+                    ad0Var = new ad0((yxb) null);
+                    p55Var2.b0 = ad0Var;
                 }
                 ad0Var.q(X12);
-                n55Var2.c.g(X12, n55Var2.b0);
-                n55Var2.c.u(-1, -1);
-                n55Var2.c.setRoundRadius(bm.M(11.33f));
-                n55Var2.c.setLayoutParams(x2f.d(22, 22.0f, 49, 0.0f, 5.0f, 0.0f, 0.0f));
-                n55Var2.c.setColorFilter(null);
-                n55Var2.N = false;
-                n55Var2.invalidate();
+                p55Var2.c.g(X12, p55Var2.b0);
+                p55Var2.c.u(-1, -1);
+                p55Var2.c.setRoundRadius(bm.M(11.33f));
+                p55Var2.c.setLayoutParams(h3f.d(22, 22.0f, 49, 0.0f, 5.0f, 0.0f, 0.0f));
+                p55Var2.c.setColorFilter(null);
+                p55Var2.N = false;
+                p55Var2.invalidate();
                 q22Var.b = X12;
                 q22Var.c = null;
                 q22Var.a.f(false, false);
@@ -352,48 +352,48 @@ public final class u22 extends zf9 {
         Context context = this.c;
         if (i != i7) {
             if (i == this.r) {
-                r22Var.a(17, fi6.M0(2131742747, null), m55.P);
+                r22Var.a(17, hi6.M0(2131742747, null), o55.P);
                 r22Var.setTag(17);
             } else if (i == this.n) {
-                r22Var.a(4, fi6.M0(2131752199, null), m55.y);
+                r22Var.a(4, hi6.M0(2131752199, null), o55.y);
                 r22Var.setTag(4);
                 if (Build.VERSION.SDK_INT < 33) {
                 }
             } else if (i == this.F) {
-                r22Var.a(6, fi6.M0(2131752179, null), m55.F);
+                r22Var.a(6, hi6.M0(2131752179, null), o55.F);
                 r22Var.setTag(6);
             } else if (i == this.s) {
-                r22Var.a(3, fi6.M0(2131753937, null), m55.J);
+                r22Var.a(3, hi6.M0(2131753937, null), o55.J);
                 r22Var.setTag(3);
             } else if (i == this.w) {
-                r22Var.a(9, fi6.M0(2131746827, null), m55.K);
+                r22Var.a(9, hi6.M0(2131746827, null), o55.K);
                 r22Var.setTag(9);
             } else {
                 if (i != this.y) {
                     if (i == this.E) {
-                        r22Var.a(11, fi6.M0(2131753927, null), m55.M);
+                        r22Var.a(11, hi6.M0(2131753927, null), o55.M);
                         r22Var.setTag(11);
                     } else if (i == this.x) {
-                        r22Var.a(12, fi6.M0(2131743665, null), m55.w);
+                        r22Var.a(12, hi6.M0(2131743665, null), o55.w);
                         r22Var.setTag(12);
                     } else if (i == this.G) {
-                        r22Var.a(13, fi6.M0(2131752168, null), m55.G);
+                        r22Var.a(13, hi6.M0(2131752168, null), o55.G);
                         r22Var.setTag(13);
                     } else if (i == this.I) {
-                        r22Var.a(15, fi6.M0(2131752185, null), m55.N);
+                        r22Var.a(15, hi6.M0(2131752185, null), o55.N);
                         r22Var.setTag(15);
                     } else if (i == this.H) {
-                        r22Var.a(14, fi6.M0(2131752198, null), m55.H);
+                        r22Var.a(14, hi6.M0(2131752198, null), o55.H);
                         r22Var.setTag(14);
                     } else if (i == this.J) {
-                        r22Var.a(16, fi6.M0(2131753968, null), m55.O);
+                        r22Var.a(16, hi6.M0(2131753968, null), o55.O);
                         r22Var.setTag(16);
-                        z = !ij7.s1(i2).m5();
+                        z = !lj7.s1(i2).m5();
                         z2 = false;
                         sparseIntArray.put(i, (int) r22Var.a.d());
                         r22Var.a.setAdditionalWidth(E(i));
                         r22Var.a.e(z2 ? "!" : null, z2, false);
-                        r22Var.a.setPremiumBadge((z || wkc.h(i2).p()) ? false : true);
+                        r22Var.a.setPremiumBadge((z || dlc.h(i2).p()) ? false : true);
                         r22Var.b(false);
                     }
                     z2 = false;
@@ -401,10 +401,10 @@ public final class u22 extends zf9 {
                     sparseIntArray.put(i, (int) r22Var.a.d());
                     r22Var.a.setAdditionalWidth(E(i));
                     r22Var.a.e(z2 ? "!" : null, z2, false);
-                    r22Var.a.setPremiumBadge((z || wkc.h(i2).p()) ? false : true);
+                    r22Var.a.setPremiumBadge((z || dlc.h(i2).p()) ? false : true);
                     r22Var.b(false);
                 }
-                r22Var.a(5, fi6.M0(2131753964, null), m55.f);
+                r22Var.a(5, hi6.M0(2131753964, null), o55.f);
                 r22Var.setTag(5);
             }
             z2 = false;
@@ -412,10 +412,10 @@ public final class u22 extends zf9 {
             sparseIntArray.put(i, (int) r22Var.a.d());
             r22Var.a.setAdditionalWidth(E(i));
             r22Var.a.e(z2 ? "!" : null, z2, false);
-            r22Var.a.setPremiumBadge((z || wkc.h(i2).p()) ? false : true);
+            r22Var.a.setPremiumBadge((z || dlc.h(i2).p()) ? false : true);
             r22Var.b(false);
         }
-        r22Var.a(1, fi6.M0(2131752197, null), m55.E);
+        r22Var.a(1, hi6.M0(2131752197, null), o55.E);
         r22Var.setTag(1);
         z3 = Build.VERSION.SDK_INT < 33 ? false : false;
         z2 = !z3;
@@ -423,22 +423,22 @@ public final class u22 extends zf9 {
         sparseIntArray.put(i, (int) r22Var.a.d());
         r22Var.a.setAdditionalWidth(E(i));
         r22Var.a.e(z2 ? "!" : null, z2, false);
-        r22Var.a.setPremiumBadge((z || wkc.h(i2).p()) ? false : true);
+        r22Var.a.setPremiumBadge((z || dlc.h(i2).p()) ? false : true);
         r22Var.b(false);
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         b32 b32Var = this.Q;
         View q22Var = i != 0 ? new q22(b32Var, context) : new r22(b32Var, context);
         q22Var.setImportantForAccessibility(1);
         q22Var.setFocusable(true);
-        q22Var.setLayoutParams(new ng9(-2, -1));
-        return new kf9(q22Var);
+        q22Var.setLayoutParams(new qg9(-2, -1));
+        return new nf9(q22Var);
     }
 
-    @Override // fg9
-    public final void y(bh9 bh9Var) {
+    @Override // ig9
+    public final void y(eh9 eh9Var) {
     }
 }

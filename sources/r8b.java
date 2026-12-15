@@ -1,78 +1,52 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
+import android.graphics.Canvas;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_stars;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class r8b extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class r8b extends FrameLayout {
+    public final jo a;
+    public final ImageView b;
+    public int c;
+    public boolean d;
 
-    static {
-        yhc.h(new r8b());
+    public r8b(Context context) {
+        super(context);
+        jo joVar = new jo(context, false, false, false);
+        this.a = joVar;
+        joVar.getDrawable().r(true, true);
+        joVar.setTextSize(bm.M(15.0f));
+        addView(joVar, h3f.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.arrow_more);
+        addView(imageView, h3f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    public static zhc i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
-        zhc M = zhc.M(r8b.class);
-        M.d = i;
-        M.A = i2;
-        long j = tL_starsTopupOption.stars;
-        M.C = j;
-        M.m = fi6.H(' ', "StarsCount", (int) j);
-        M.n = tL_starsTopupOption.loadingStorePrice ? null : mj0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
-        M.H = tL_starsTopupOption;
-        return M;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        s8b s8bVar = (s8b) view;
-        int i = zhcVar.A;
-        CharSequence charSequence = zhcVar.m;
-        CharSequence charSequence2 = zhcVar.n;
-        jo joVar = s8bVar.e;
-        TextView textView = s8bVar.d;
-        boolean equals = TextUtils.equals(textView.getText(), charSequence);
-        s8bVar.n = i;
-        if (!equals) {
-            s8bVar.r.e(true, i);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(hi6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (hi6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight(), cyb.h0);
         }
-        textView.setText(charSequence);
-        if (charSequence2 == null) {
-            if (s8bVar.f == null) {
-                SpannableString spannableString = new SpannableString("x");
-                s8bVar.f = spannableString;
-                spannableString.setSpan(new oh6(bm.M(55.0f), joVar), 0, s8bVar.f.length(), 33);
-            }
-            charSequence2 = s8bVar.f;
-        }
-        joVar.setText(charSequence2);
-        float f = fi6.a0 ? -1.0f : 1.0f;
-        if (equals) {
-            textView.animate().translationX(f * (i - 1) * bm.M(2.66f)).setDuration(320L).setInterpolator(f73.h).start();
-        } else {
-            textView.setTranslationX(f * (i - 1) * bm.M(2.66f));
-        }
-        s8bVar.h = z;
-        s8bVar.invalidate();
     }
 
-    @Override // yhc
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.A == zhcVar2.A && zhcVar.d == zhcVar2.d && TextUtils.equals(zhcVar.n, zhcVar2.n);
-    }
-
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new s8b(context, rxbVar);
-    }
-
-    @Override // yhc
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.d == zhcVar2.d;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
     }
 }

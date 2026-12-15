@@ -1,8 +1,25 @@
 // default package
 
-import android.os.IInterface;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public interface dp5 extends IInterface {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public abstract class dp5 extends TextureView {
+    @Override // android.view.View
+    public void invalidate() {
+        if (bp5.c) {
+            bp5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (bp5.c) {
+            bp5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
+    }
 }

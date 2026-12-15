@@ -1,39 +1,30 @@
 // default package
 
-import android.text.TextPaint;
+import android.graphics.Typeface;
+import java.lang.reflect.Array;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class aic extends dic {
-    public static boolean h = true;
-    public final int e;
-    public final owb f;
-
-    public aic(String str, int i, owb owbVar) {
-        super(str, (owb) null);
-        this.e = i;
-        this.f = owbVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class aic extends zhc {
+    @Override // zhc
+    public final Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException e) {
+            prb.c(e);
+            return null;
+        }
     }
 
-    @Override // dic, android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        int i = this.e;
-        if (i == 2) {
-            textPaint.setColor(-1);
-        } else {
-            boolean z = h;
-            if (i == 1) {
-                textPaint.setColor(vxb.v0(null, z ? vxb.Sc : vxb.Qc, false));
-            } else {
-                textPaint.setColor(vxb.v0(null, z ? vxb.Rc : vxb.Pc, false));
-            }
-        }
-        owb owbVar = this.f;
-        if (owbVar != null) {
-            owbVar.a(textPaint);
-        } else {
-            textPaint.setUnderlineText(false);
-        }
+    @Override // zhc
+    public final Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
     }
 }

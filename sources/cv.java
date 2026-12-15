@@ -18,40 +18,40 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.DataSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class cv extends ag9 {
+public final class cv extends dg9 {
     public final /* synthetic */ byte g3;
     public final /* synthetic */ Object h3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cv(m54 m54Var, Context context, k54 k54Var) {
+    public cv(o54 o54Var, Context context, m54 m54Var) {
         super(context, null);
         this.g3 = (byte) 17;
-        this.h3 = m54Var;
+        this.h3 = o54Var;
         setNestedScrollingEnabled(true);
         setSelectorRadius(bm.M(4.0f));
-        xyb.l(this, 20, vxb.c6, this.o2);
+        ezb.l(this, 20, cyb.c6, this.o2);
         setTag(9);
         setItemAnimator(null);
         setLayoutAnimation(null);
         ys ysVar = new ys((byte) 6);
         ysVar.i1(0);
         setLayoutManager(ysVar);
-        setAdapter(k54Var);
+        setAdapter(m54Var);
     }
 
-    @Override // ag9
+    @Override // dg9
     public final boolean B1(View view) {
         switch (this.g3) {
             case 22:
-                return !(view instanceof bl4) || ((bl4) view).getDraggingProgress() <= 0.0f;
+                return !(view instanceof dl4) || ((dl4) view).getDraggingProgress() <= 0.0f;
             default:
                 return super.B1(view);
         }
     }
 
-    @Override // ag9
+    @Override // dg9
     public final boolean K0(float f) {
         byte b = this.g3;
         Object obj = this.h3;
@@ -67,7 +67,7 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9
+    @Override // dg9
     public final boolean L0(View view) {
         byte b = this.g3;
         Object obj = this.h3;
@@ -75,14 +75,14 @@ public final class cv extends ag9 {
             case 3:
                 return view != ((l81) obj).X;
             case 19:
-                dk4 dk4Var = (dk4) obj;
-                return dk4Var.isEnabled() && dk4Var.K.b();
+                fk4 fk4Var = (fk4) obj;
+                return fk4Var.isEnabled() && fk4Var.K.b();
             default:
                 return super.L0(view);
         }
     }
 
-    @Override // ag9
+    @Override // dg9
     public final boolean N0(View view, float f, float f2) {
         byte b = this.g3;
         Object obj = this.h3;
@@ -90,9 +90,9 @@ public final class cv extends ag9 {
             case 2:
                 return ((wz0) obj).z0(view, f, f2);
             case 19:
-                if (((dk4) obj).n) {
+                if (((fk4) obj).n) {
                     int M = bm.M(6.0f);
-                    RectF rectF = ((bk4) view).f;
+                    RectF rectF = ((dk4) view).f;
                     float f3 = M;
                     if (rectF.left - f3 < f && rectF.right + f3 > f) {
                         return false;
@@ -104,20 +104,20 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9
+    @Override // dg9
     public final Integer c1(int i) {
         int i2;
         byte b = this.g3;
         Object obj = this.h3;
-        rxb rxbVar = this.o2;
+        yxb yxbVar = this.o2;
         switch (b) {
             case 15:
                 i2 = ((DataSettingsActivity) obj).resetDownloadRow;
-                return i == i2 ? Integer.valueOf(vxb.p1(0.1f, vxb.u0(vxb.j7, rxbVar))) : Integer.valueOf(vxb.u0(vxb.c6, rxbVar));
+                return i == i2 ? Integer.valueOf(cyb.p1(0.1f, cyb.u0(cyb.j7, yxbVar))) : Integer.valueOf(cyb.u0(cyb.c6, yxbVar));
             case 18:
-                ArrayList arrayList = ((kj4) obj).Q;
-                bj4 bj4Var = (i < 0 || i >= arrayList.size()) ? null : (bj4) arrayList.get(i);
-                return (bj4Var == null || !bj4Var.l) ? Integer.valueOf(vxb.u0(vxb.c6, rxbVar)) : Integer.valueOf(vxb.p1(0.12f, vxb.u0(vxb.j7, rxbVar)));
+                ArrayList arrayList = ((mj4) obj).Q;
+                dj4 dj4Var = (i < 0 || i >= arrayList.size()) ? null : (dj4) arrayList.get(i);
+                return (dj4Var == null || !dj4Var.l) ? Integer.valueOf(cyb.u0(cyb.c6, yxbVar)) : Integer.valueOf(cyb.p1(0.12f, cyb.u0(cyb.j7, yxbVar)));
             case 26:
                 return 0;
             default:
@@ -132,14 +132,14 @@ public final class cv extends ag9 {
     /* JADX WARN: Type inference failed for: r15v11 */
     /* JADX WARN: Type inference failed for: r15v17 */
     /* JADX WARN: Type inference failed for: r15v8, types: [boolean, int] */
-    @Override // ag9, android.view.ViewGroup, android.view.View
+    @Override // dg9, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void dispatchDraw(Canvas canvas) {
         a aVar;
-        dg6 dg6Var;
-        sb7 sb7Var;
+        fg6 fg6Var;
+        wb7 wb7Var;
         int i;
         int i2;
         ArrayList arrayList;
@@ -147,7 +147,7 @@ public final class cv extends ag9 {
         float f;
         int i4;
         cv cvVar;
-        sa7 currentMessagesGroup;
+        va7 currentMessagesGroup;
         int i5;
         int backgroundDrawableLeft;
         int backgroundDrawableRight;
@@ -157,7 +157,7 @@ public final class cv extends ag9 {
         int i8;
         int i9;
         int i10;
-        sa7 currentMessagesGroup2;
+        va7 currentMessagesGroup2;
         View view;
         byte b = this.g3;
         float f2 = 0.0f;
@@ -190,7 +190,7 @@ public final class cv extends ag9 {
                 ((y91) obj).G = false;
                 break;
             case 20:
-                if (getAdapter() == ((wk4) obj).V) {
+                if (getAdapter() == ((yk4) obj).V) {
                     for (int i11 = 0; i11 < getChildCount(); i11++) {
                         if (V(getChildAt(i11)).f == 1) {
                             canvas.save();
@@ -205,83 +205,83 @@ public final class cv extends ag9 {
                 break;
             case 25:
                 super.dispatchDraw(canvas);
-                li5 li5Var = (li5) obj;
-                if (li5Var.A0 != null && li5Var.B0 >= 1.0f) {
+                ni5 ni5Var = (ni5) obj;
+                if (ni5Var.A0 != null && ni5Var.B0 >= 1.0f) {
                     canvas.save();
-                    int measuredHeight = li5Var.A0.getMeasuredHeight();
-                    aVar = ((e) li5Var).actionBar;
+                    int measuredHeight = ni5Var.A0.getMeasuredHeight();
+                    aVar = ((e) ni5Var).actionBar;
                     canvas.translate(0.0f, -(measuredHeight - aVar.getMeasuredHeight()));
-                    li5Var.A0.draw(canvas);
+                    ni5Var.A0.draw(canvas);
                     canvas.restore();
                     break;
                 }
                 break;
             case 26:
-                pd8 pd8Var = (pd8) obj;
+                sd8 sd8Var = (sd8) obj;
                 int i12 = -1;
-                if (!pd8Var.g0) {
+                if (!sd8Var.g0) {
                     int i13 = 0;
                     while (true) {
                         if (i13 < getChildCount()) {
                             View childAt = getChildAt(i13);
-                            if (!(childAt instanceof yf6) || (dg6Var = ((yf6) childAt).L) == null) {
+                            if (!(childAt instanceof ag6) || (fg6Var = ((ag6) childAt).L) == null) {
                                 i13++;
                             } else {
-                                i12 = dg6Var.a;
+                                i12 = fg6Var.a;
                             }
                         }
                     }
                 }
-                if (i12 > pd8Var.G) {
-                    pd8Var.G = i12;
-                    op2 op2Var = pd8Var.j0.y1;
+                if (i12 > sd8Var.G) {
+                    sd8Var.G = i12;
+                    op2 op2Var = sd8Var.j0.y1;
                     if (op2Var != null) {
-                        op2Var.setCount(pd8Var.getUnreadMessagesCount());
+                        op2Var.setCount(sd8Var.getUnreadMessagesCount());
                     }
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 27:
-                lj6 lj6Var = (lj6) obj;
-                RectF rectF2 = lj6Var.a0;
-                if (lj6Var.Z != null) {
+                nj6 nj6Var = (nj6) obj;
+                RectF rectF2 = nj6Var.a0;
+                if (nj6Var.Z != null) {
                     int M2 = bm.M(12.0f);
-                    lj6Var.Z.setBounds(-M2, lj6Var.b0 - M2, getWidth() + M2, getHeight() + M2);
-                    lj6Var.Z.draw(canvas);
-                    byte b2 = lj6Var.N0;
+                    nj6Var.Z.setBounds(-M2, nj6Var.b0 - M2, getWidth() + M2, getHeight() + M2);
+                    nj6Var.Z.draw(canvas);
+                    byte b2 = nj6Var.N0;
                     if (b2 == 0 || b2 == 1) {
                         int M3 = bm.M(36.0f);
-                        rectF2.set((getWidth() - M3) / 2.0f, bm.M(10.0f) + lj6Var.b0, (getWidth() + M3) / 2.0f, bm.M(4.0f) + r7);
-                        vxb.q0.setColor(lj6Var.getThemedColor(vxb.rj));
-                        canvas.drawRoundRect(rectF2, bm.M(2.0f), bm.M(2.0f), vxb.q0);
+                        rectF2.set((getWidth() - M3) / 2.0f, bm.M(10.0f) + nj6Var.b0, (getWidth() + M3) / 2.0f, bm.M(4.0f) + r7);
+                        cyb.q0.setColor(nj6Var.getThemedColor(cyb.rj));
+                        canvas.drawRoundRect(rectF2, bm.M(2.0f), bm.M(2.0f), cyb.q0);
                     }
                 }
                 super.dispatchDraw(canvas);
                 break;
             case 28:
                 int i14 = 1;
-                sb7 sb7Var2 = (sb7) obj;
-                ka1 ka1Var = sb7Var2.b;
+                wb7 wb7Var2 = (wb7) obj;
+                ka1 ka1Var = wb7Var2.b;
                 for (int i15 = 0; i15 < getChildCount(); i15++) {
                     View childAt2 = getChildAt(i15);
                     if (childAt2 instanceof yd2) {
-                        ((yd2) childAt2).C3(ka1Var.getMeasuredWidth(), ka1Var.getBackgroundSizeY());
+                        ((yd2) childAt2).D3(ka1Var.getMeasuredWidth(), ka1Var.getBackgroundSizeY());
                     }
                 }
                 int childCount = getChildCount();
-                sa7 sa7Var = null;
+                va7 va7Var = null;
                 for (int i16 = 0; i16 < childCount; i16++) {
                     View childAt3 = getChildAt(i16);
-                    if ((childAt3 instanceof yd2) && ((currentMessagesGroup2 = ((yd2) childAt3).getCurrentMessagesGroup()) == null || currentMessagesGroup2 != sa7Var)) {
-                        sa7Var = currentMessagesGroup2;
+                    if ((childAt3 instanceof yd2) && ((currentMessagesGroup2 = ((yd2) childAt3).getCurrentMessagesGroup()) == null || currentMessagesGroup2 != va7Var)) {
+                        va7Var = currentMessagesGroup2;
                     }
                 }
                 int i17 = 0;
                 while (i17 < 3) {
-                    yb7 yb7Var = sb7Var2.d0;
-                    ArrayList arrayList2 = yb7Var.F;
-                    cv cvVar3 = sb7Var2.f;
-                    yb7Var.F.clear();
+                    cc7 cc7Var = wb7Var2.d0;
+                    ArrayList arrayList2 = cc7Var.F;
+                    cv cvVar3 = wb7Var2.f;
+                    cc7Var.F.clear();
                     int i18 = 2;
                     if (i17 != 2 || cvVar3.W1) {
                         int i19 = z ? 1 : 0;
@@ -291,7 +291,7 @@ public final class cv extends ag9 {
                             if (childAt4 instanceof yd2) {
                                 yd2 yd2Var = (yd2) childAt4;
                                 if (childAt4.getY() <= cvVar3.getHeight() && childAt4.getY() + childAt4.getHeight() >= f2 && (currentMessagesGroup = yd2Var.getCurrentMessagesGroup()) != null) {
-                                    ra7 ra7Var = currentMessagesGroup.m;
+                                    ua7 ua7Var = currentMessagesGroup.m;
                                     if (i17 == 0) {
                                         i5 = i14;
                                         if (currentMessagesGroup.d.size() == i5) {
@@ -299,23 +299,23 @@ public final class cv extends ag9 {
                                     } else {
                                         i5 = i14;
                                     }
-                                    if ((i17 != i5 || ra7Var.i) && ((i17 != 0 || !yd2Var.getMessageObject().Z) && (i17 != 1 || yd2Var.getMessageObject().Z))) {
+                                    if ((i17 != i5 || ua7Var.i) && ((i17 != 0 || !yd2Var.getMessageObject().Z) && (i17 != 1 || yd2Var.getMessageObject().Z))) {
                                         boolean z2 = yd2Var.Ra;
                                         if (i17 == i18) {
                                             if (!z2) {
                                             }
                                             if (!arrayList2.contains(currentMessagesGroup)) {
-                                                ra7Var.a = r15;
-                                                ra7Var.b = r15;
-                                                ra7Var.c = r15;
-                                                ra7Var.d = r15;
-                                                ra7Var.l = r15;
-                                                ra7Var.k = r15;
-                                                ra7Var.m = yd2Var;
+                                                ua7Var.a = r15;
+                                                ua7Var.b = r15;
+                                                ua7Var.c = r15;
+                                                ua7Var.d = r15;
+                                                ua7Var.l = r15;
+                                                ua7Var.k = r15;
+                                                ua7Var.m = yd2Var;
                                                 arrayList2.add(currentMessagesGroup);
                                             }
-                                            ra7Var.k = yd2Var.L2();
-                                            ra7Var.l = yd2Var.K2();
+                                            ua7Var.k = yd2Var.M2();
+                                            ua7Var.l = yd2Var.L2();
                                             backgroundDrawableLeft = yd2Var.getBackgroundDrawableLeft() + yd2Var.getLeft();
                                             backgroundDrawableRight = yd2Var.getBackgroundDrawableRight() + yd2Var.getLeft();
                                             backgroundDrawableTop = yd2Var.getBackgroundDrawableTop() + yd2Var.getPaddingTop() + yd2Var.getTop();
@@ -328,31 +328,31 @@ public final class cv extends ag9 {
                                             }
                                             i6 = backgroundDrawableBottom;
                                             if (yd2Var.Ra) {
-                                                ra7Var.m = yd2Var;
+                                                ua7Var.m = yd2Var;
                                             }
-                                            i7 = ra7Var.b;
+                                            i7 = ua7Var.b;
                                             if (i7 != 0 || backgroundDrawableTop < i7) {
-                                                ra7Var.b = backgroundDrawableTop;
+                                                ua7Var.b = backgroundDrawableTop;
                                             }
-                                            i8 = ra7Var.d;
+                                            i8 = ua7Var.d;
                                             if (i8 != 0 || i6 > i8) {
-                                                ra7Var.d = i6;
+                                                ua7Var.d = i6;
                                             }
-                                            i9 = ra7Var.a;
+                                            i9 = ua7Var.a;
                                             if (i9 != 0 || backgroundDrawableLeft < i9) {
-                                                ra7Var.a = backgroundDrawableLeft;
+                                                ua7Var.a = backgroundDrawableLeft;
                                             }
-                                            i10 = ra7Var.c;
+                                            i10 = ua7Var.c;
                                             if (i10 != 0 || backgroundDrawableRight > i10) {
-                                                ra7Var.c = backgroundDrawableRight;
+                                                ua7Var.c = backgroundDrawableRight;
                                             }
                                         } else {
                                             if (z2) {
                                             }
                                             if (!arrayList2.contains(currentMessagesGroup)) {
                                             }
-                                            ra7Var.k = yd2Var.L2();
-                                            ra7Var.l = yd2Var.K2();
+                                            ua7Var.k = yd2Var.M2();
+                                            ua7Var.l = yd2Var.L2();
                                             backgroundDrawableLeft = yd2Var.getBackgroundDrawableLeft() + yd2Var.getLeft();
                                             backgroundDrawableRight = yd2Var.getBackgroundDrawableRight() + yd2Var.getLeft();
                                             backgroundDrawableTop = yd2Var.getBackgroundDrawableTop() + yd2Var.getPaddingTop() + yd2Var.getTop();
@@ -364,22 +364,22 @@ public final class cv extends ag9 {
                                             i6 = backgroundDrawableBottom2;
                                             if (yd2Var.Ra) {
                                             }
-                                            i7 = ra7Var.b;
+                                            i7 = ua7Var.b;
                                             if (i7 != 0) {
                                             }
-                                            ra7Var.b = backgroundDrawableTop;
-                                            i8 = ra7Var.d;
+                                            ua7Var.b = backgroundDrawableTop;
+                                            i8 = ua7Var.d;
                                             if (i8 != 0) {
                                             }
-                                            ra7Var.d = i6;
-                                            i9 = ra7Var.a;
+                                            ua7Var.d = i6;
+                                            i9 = ua7Var.a;
                                             if (i9 != 0) {
                                             }
-                                            ra7Var.a = backgroundDrawableLeft;
-                                            i10 = ra7Var.c;
+                                            ua7Var.a = backgroundDrawableLeft;
+                                            i10 = ua7Var.c;
                                             if (i10 != 0) {
                                             }
-                                            ra7Var.c = backgroundDrawableRight;
+                                            ua7Var.c = backgroundDrawableRight;
                                         }
                                     }
                                 }
@@ -393,9 +393,9 @@ public final class cv extends ag9 {
                         int i20 = 0;
                         ArrayList arrayList3 = arrayList2;
                         while (i20 < arrayList3.size()) {
-                            sa7 sa7Var2 = (sa7) arrayList3.get(i20);
-                            if (sa7Var2 == null) {
-                                sb7Var = sb7Var2;
+                            va7 va7Var2 = (va7) arrayList3.get(i20);
+                            if (va7Var2 == null) {
+                                wb7Var = wb7Var2;
                                 i2 = i17;
                                 arrayList = arrayList3;
                                 i3 = i20;
@@ -403,15 +403,15 @@ public final class cv extends ag9 {
                                 i4 = childCount;
                                 cvVar = cvVar3;
                             } else {
-                                ra7 ra7Var2 = sa7Var2.m;
-                                float T1 = ra7Var2.m.T1(true);
-                                float f4 = ra7Var2.a + T1 + ra7Var2.e;
-                                float f5 = ra7Var2.b + ra7Var2.f;
-                                float f6 = ra7Var2.g + ra7Var2.c + T1;
-                                float f7 = ra7Var2.d + ra7Var2.h;
-                                if (!ra7Var2.j) {
-                                    f5 += ra7Var2.m.getTranslationY();
-                                    f7 += ra7Var2.m.getTranslationY();
+                                ua7 ua7Var2 = va7Var2.m;
+                                float T1 = ua7Var2.m.T1(true);
+                                float f4 = ua7Var2.a + T1 + ua7Var2.e;
+                                float f5 = ua7Var2.b + ua7Var2.f;
+                                float f6 = ua7Var2.g + ua7Var2.c + T1;
+                                float f7 = ua7Var2.d + ua7Var2.h;
+                                if (!ua7Var2.j) {
+                                    f5 += ua7Var2.m.getTranslationY();
+                                    f7 += ua7Var2.m.getTranslationY();
                                 }
                                 if (f5 < (-bm.M(20.0f))) {
                                     f5 = -bm.M(20.0f);
@@ -421,15 +421,15 @@ public final class cv extends ag9 {
                                     f7 = bm.M(20.0f) + cvVar3.getMeasuredHeight();
                                 }
                                 float f9 = f7;
-                                boolean z3 = (ra7Var2.m.getScaleX() == 1.0f && ra7Var2.m.getScaleY() == 1.0f) ? false : true;
+                                boolean z3 = (ua7Var2.m.getScaleX() == 1.0f && ua7Var2.m.getScaleY() == 1.0f) ? false : true;
                                 if (z3) {
                                     canvas.save();
-                                    sb7Var = sb7Var2;
+                                    wb7Var = wb7Var2;
                                     i = childCount;
                                     i2 = i17;
-                                    canvas.scale(ra7Var2.m.getScaleX(), ra7Var2.m.getScaleY(), ds1.y(f6, f4, f3, f4), ds1.y(f9, f8, f3, f8));
+                                    canvas.scale(ua7Var2.m.getScaleX(), ua7Var2.m.getScaleY(), ds1.y(f6, f4, f3, f4), ds1.y(f9, f8, f3, f8));
                                 } else {
-                                    sb7Var = sb7Var2;
+                                    wb7Var = wb7Var2;
                                     i = childCount;
                                     i2 = i17;
                                 }
@@ -438,16 +438,16 @@ public final class cv extends ag9 {
                                 f = f3;
                                 i4 = i;
                                 cvVar = cvVar3;
-                                ra7Var2.m.J0(canvas, (int) f4, (int) f8, (int) f6, (int) f9, ra7Var2.k, ra7Var2.l, false, 0);
-                                ra7Var2.m = null;
-                                ra7Var2.o = sa7Var2.c;
+                                ua7Var2.m.J0(canvas, (int) f4, (int) f8, (int) f6, (int) f9, ua7Var2.k, ua7Var2.l, false, 0);
+                                ua7Var2.m = null;
+                                ua7Var2.o = va7Var2.c;
                                 if (z3) {
                                     canvas.restore();
                                     for (int i21 = 0; i21 < i4; i21++) {
                                         View childAt5 = cvVar.getChildAt(i21);
                                         if (childAt5 instanceof yd2) {
                                             yd2 yd2Var2 = (yd2) childAt5;
-                                            if (yd2Var2.getCurrentMessagesGroup() == sa7Var2) {
+                                            if (yd2Var2.getCurrentMessagesGroup() == va7Var2) {
                                                 int left = yd2Var2.getLeft();
                                                 int top = yd2Var2.getTop();
                                                 childAt5.setPivotX(((f6 - f4) / f) + (f4 - left));
@@ -463,13 +463,13 @@ public final class cv extends ag9 {
                             i17 = i2;
                             arrayList3 = arrayList;
                             i20 = i3 + 1;
-                            sb7Var2 = sb7Var;
+                            wb7Var2 = wb7Var;
                         }
                     }
                     i17++;
                     childCount = childCount;
                     f3 = f3;
-                    sb7Var2 = sb7Var2;
+                    wb7Var2 = wb7Var2;
                     f2 = 0.0f;
                     z = false;
                     i14 = 1;
@@ -477,19 +477,19 @@ public final class cv extends ag9 {
                 super.dispatchDraw(canvas);
                 break;
             case 29:
-                tc8 tc8Var = (tc8) obj;
-                Paint paint = tc8Var.x;
-                RectF rectF3 = tc8Var.s;
-                RectF rectF4 = tc8Var.r;
-                RectF rectF5 = tc8Var.n;
-                lb6 lb6Var = tc8Var.b;
-                if (!tc8Var.f.isEmpty()) {
-                    float e = tc8Var.e.e(false, tc8Var.d);
+                wc8 wc8Var = (wc8) obj;
+                Paint paint = wc8Var.x;
+                RectF rectF3 = wc8Var.s;
+                RectF rectF4 = wc8Var.r;
+                RectF rectF5 = wc8Var.n;
+                nb6 nb6Var = wc8Var.b;
+                if (!wc8Var.f.isEmpty()) {
+                    float e = wc8Var.e.e(false, wc8Var.d);
                     double d = e;
                     int j = Utilities.j((int) Math.floor(d), r9.size() - 1, 0);
                     int j2 = Utilities.j((int) Math.ceil(d), r9.size() - 1, 0);
-                    View m = lb6Var.m(j);
-                    View m2 = lb6Var.m(j2);
+                    View m = nb6Var.m(j);
+                    View m2 = nb6Var.m(j2);
                     if (m != null) {
                         view = m;
                     } else if (m2 != null) {
@@ -501,7 +501,7 @@ public final class cv extends ag9 {
                     }
                     rectF4.set(m.getLeft(), m.getTop(), m.getRight(), m.getBottom());
                     bm.Y1(e - j, rectF5, rectF4, rectF3);
-                    paint.setColor(tc8Var.y);
+                    paint.setColor(wc8Var.y);
                     float height = rectF3.height() / 2.0f;
                     canvas.drawRoundRect(rectF3, height, height, paint);
                     super.dispatchDraw(canvas);
@@ -515,10 +515,10 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, android.view.ViewGroup, android.view.View
+    @Override // dg9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         kd kdVar;
-        bh9 M;
+        eh9 M;
         byte b = this.g3;
         Object obj = this.h3;
         switch (b) {
@@ -532,27 +532,27 @@ public final class cv extends ag9 {
                 }
                 break;
             case 23:
-                if (!((yx4) obj).L) {
+                if (!((ay4) obj).L) {
                     break;
                 }
                 break;
             case 24:
-                w05 w05Var = (w05) obj;
+                y05 y05Var = (y05) obj;
                 if (motionEvent.getActionMasked() == 0) {
-                    w05Var.K1 = motionEvent.getY() < ((float) (w05Var.I1 + w05Var.D1));
-                    ValueAnimator valueAnimator = w05Var.M1;
+                    y05Var.K1 = motionEvent.getY() < ((float) (y05Var.I1 + y05Var.D1));
+                    ValueAnimator valueAnimator = y05Var.M1;
                     if (valueAnimator != null) {
                         valueAnimator.cancel();
                     }
                 }
                 break;
             case 26:
-                if (!((pd8) obj).g0) {
+                if (!((sd8) obj).g0) {
                     break;
                 }
                 break;
             case 27:
-                if (motionEvent.getActionMasked() != 0 || motionEvent.getY() >= ((lj6) obj).b0) {
+                if (motionEvent.getActionMasked() != 0 || motionEvent.getY() >= ((nj6) obj).b0) {
                     break;
                 }
                 break;
@@ -562,7 +562,7 @@ public final class cv extends ag9 {
 
     /* JADX WARN: Removed duplicated region for block: B:60:0x0143  */
     /* JADX WARN: Removed duplicated region for block: B:61:0x0148  */
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -611,7 +611,7 @@ public final class cv extends ag9 {
                                     while (i < 20) {
                                         i++;
                                         int b3 = b3 - 1;
-                                        bh9 M = ih1Var.w.M(b3);
+                                        eh9 M = ih1Var.w.M(b3);
                                         if (M != null) {
                                             View view2 = M.a;
                                             int top = view2.getTop();
@@ -662,7 +662,7 @@ public final class cv extends ag9 {
                 }
                 break;
             case 20:
-                if (getAdapter() != ((wk4) obj).V || V(view).f != 1) {
+                if (getAdapter() != ((yk4) obj).V || V(view).f != 1) {
                     break;
                 }
                 break;
@@ -678,7 +678,7 @@ public final class cv extends ag9 {
                     canvas.save();
                     canvas.scale(yd2Var2.getScaleX(), yd2Var2.getScaleY(), yd2Var2.getPivotX(), yd2Var2.getPivotY());
                     yd2Var2.b1(canvas, true);
-                    yd2Var2.V2(true);
+                    yd2Var2.W2(true);
                     yd2Var2.f1(canvas);
                     if (yd2Var2.getCurrentMessagesGroup() == null || ((yd2Var2.getCurrentPosition() != null && (((yd2Var2.getCurrentPosition().l & yd2Var2.B()) != 0 && (yd2Var2.getCurrentPosition().l & 1) != 0) || (yd2Var2.getCurrentMessagesGroup() != null && yd2Var2.getCurrentMessagesGroup().i))) || yd2Var2.getTransitionParams().x0)) {
                         yd2Var2.P0(yd2Var2.getAlpha(), canvas, false);
@@ -717,13 +717,13 @@ public final class cv extends ag9 {
                 break;
             case 26:
                 super.invalidate();
-                ((pd8) obj).invalidate();
+                ((sd8) obj).invalidate();
                 break;
             case 29:
                 super.invalidate();
-                cc8 cc8Var = ((tc8) obj).G;
-                if (cc8Var != null) {
-                    cc8Var.run();
+                fc8 fc8Var = ((wc8) obj).G;
+                if (fc8Var != null) {
+                    fc8Var.run();
                     break;
                 }
                 break;
@@ -738,21 +738,21 @@ public final class cv extends ag9 {
         switch (this.g3) {
             case 28:
                 if (i == 0) {
-                    ((sb7) this.h3).e.U();
+                    ((wb7) this.h3).e.U();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         switch (this.g3) {
             case 6:
                 super.onAttachedToWindow();
-                mj7 mj7Var = ((gw1) this.h3).b4;
-                if (mj7Var != null) {
-                    ov7.f(mj7Var.r).b(mj7Var, ov7.C5);
+                pj7 pj7Var = ((gw1) this.h3).b4;
+                if (pj7Var != null) {
+                    rv7.f(pj7Var.r).b(pj7Var, rv7.C5);
                     break;
                 }
                 break;
@@ -762,15 +762,15 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.g3) {
             case 6:
                 super.onDetachedFromWindow();
-                mj7 mj7Var = ((gw1) this.h3).b4;
-                if (mj7Var != null) {
-                    bm.r(mj7Var.F);
-                    ov7.f(mj7Var.r).n(mj7Var, ov7.C5);
+                pj7 pj7Var = ((gw1) this.h3).b4;
+                if (pj7Var != null) {
+                    bm.r(pj7Var.F);
+                    rv7.f(pj7Var.r).n(pj7Var, rv7.C5);
                     break;
                 }
                 break;
@@ -780,7 +780,7 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         byte b = this.g3;
         Object obj = this.h3;
@@ -801,8 +801,8 @@ public final class cv extends ag9 {
                 }
                 break;
             case 16:
-                hz3 hz3Var = (hz3) obj;
-                boolean h = iz2.e().h(motionEvent, hz3Var.b, hz3Var.f, this.o2);
+                jz3 jz3Var = (jz3) obj;
+                boolean h = iz2.e().h(motionEvent, jz3Var.b, jz3Var.f, this.o2);
                 if (!super.onInterceptTouchEvent(motionEvent) && !h) {
                     break;
                 }
@@ -810,11 +810,11 @@ public final class cv extends ag9 {
             case 17:
                 if (getParent() != null && getParent().getParent() != null) {
                     getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1) || canScrollHorizontally(1));
-                    ((m54) obj).h.requestDisallowInterceptTouchEvent(true);
+                    ((o54) obj).h.requestDisallowInterceptTouchEvent(true);
                 }
                 break;
             case 23:
-                if (!((yx4) obj).L) {
+                if (!((ay4) obj).L) {
                     break;
                 }
                 break;
@@ -823,10 +823,10 @@ public final class cv extends ag9 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
-        xa7 xa7Var;
+        ab7 ab7Var;
         byte b = this.g3;
         int i6 = 0;
         Object[] objArr = 0;
@@ -844,12 +844,12 @@ public final class cv extends ag9 {
                             fh1 fh1Var = ih1Var.F;
                             if (i6 < fh1Var.d) {
                                 if (i6 < fh1Var.f || i6 >= fh1Var.h) {
-                                    xa7Var = null;
+                                    ab7Var = null;
                                 } else {
                                     ArrayList arrayList = fh1Var.n.q0;
-                                    xa7Var = (xa7) arrayList.get((arrayList.size() - (i6 - fh1Var.f)) - 1);
+                                    ab7Var = (ab7) arrayList.get((arrayList.size() - (i6 - fh1Var.f)) - 1);
                                 }
-                                if (xa7Var == null || xa7Var.T != ih1Var.N0) {
+                                if (ab7Var == null || ab7Var.T != ih1Var.N0) {
                                     i6++;
                                 } else {
                                     i5 = i6;
@@ -875,30 +875,30 @@ public final class cv extends ag9 {
                 break;
             case 24:
                 super.onLayout(z, i, i2, i3, i4);
-                ((w05) obj).G0();
+                ((y05) obj).G0();
                 break;
             case 28:
-                sb7 sb7Var = (sb7) obj;
-                int i7 = sb7Var.a;
-                if (sb7Var.L) {
+                wb7 wb7Var = (wb7) obj;
+                int i7 = wb7Var.a;
+                if (wb7Var.L) {
                     if (i7 != 0) {
                         A0(0);
                     }
-                    sb7Var.L = false;
+                    wb7Var.L = false;
                 }
                 super.onLayout(z, i, i2, i3, i4);
-                sb7Var.j();
-                cv cvVar = sb7Var.f;
-                if (sb7Var.V) {
+                wb7Var.j();
+                cv cvVar = wb7Var.f;
+                if (wb7Var.V) {
                     if (cvVar.computeVerticalScrollRange() > cvVar.computeVerticalScrollExtent()) {
-                        sb7Var.postDelayed(new jb7(sb7Var, objArr == true ? 1 : 0), 0L);
+                        wb7Var.postDelayed(new nb7(wb7Var, objArr == true ? 1 : 0), 0L);
                     }
-                    sb7Var.V = false;
+                    wb7Var.V = false;
                 }
-                if (sb7Var.O && i7 == 0) {
-                    int i8 = sb7Var.M;
-                    int i9 = sb7Var.N;
-                    sb7Var.O = false;
+                if (wb7Var.O && i7 == 0) {
+                    int i8 = wb7Var.M;
+                    int i9 = wb7Var.N;
+                    wb7Var.O = false;
                     post(new au((Object) this, i8, i9, (byte) 12));
                     break;
                 }
@@ -909,7 +909,7 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.g3) {
             case 26:
@@ -923,13 +923,13 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onSizeChanged(int i, int i2, int i3, int i4) {
         switch (this.g3) {
             case 24:
                 super.onSizeChanged(i, i2, i3, i4);
                 for (int i5 = 0; i5 < getChildCount(); i5++) {
-                    if (getChildAt(i5) instanceof r05) {
+                    if (getChildAt(i5) instanceof t05) {
                         getChildAt(i5).forceLayout();
                     }
                 }
@@ -940,7 +940,7 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         byte b = this.g3;
         Object obj = this.h3;
@@ -962,7 +962,7 @@ public final class cv extends ag9 {
                 break;
             case 22:
                 if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                    bm.g3(new ty3((Object) this, (byte) 28), 250L);
+                    bm.g3(new vy3((Object) this, (byte) 28), 250L);
                 }
                 break;
         }
@@ -1005,7 +1005,7 @@ public final class cv extends ag9 {
             case 12:
                 break;
             case 28:
-                ((sb7) obj).e.F();
+                ((wb7) obj).e.F();
                 break;
         }
     }
@@ -1020,7 +1020,7 @@ public final class cv extends ag9 {
         }
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         byte b = this.g3;
         Object obj = this.h3;
@@ -1038,7 +1038,7 @@ public final class cv extends ag9 {
                 }
                 break;
             case 21:
-                if (!((yk4) obj).o1) {
+                if (!((al4) obj).o1) {
                     super.requestLayout();
                     break;
                 }
@@ -1054,7 +1054,7 @@ public final class cv extends ag9 {
         switch (this.g3) {
             case 19:
                 super.setAlpha(f);
-                ((dk4) this.h3).invalidate();
+                ((fk4) this.h3).invalidate();
                 break;
             default:
                 super.setAlpha(f);
@@ -1066,8 +1066,8 @@ public final class cv extends ag9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cv(Object obj, Context context, rxb rxbVar, byte b) {
-        super(context, rxbVar);
+    public /* synthetic */ cv(Object obj, Context context, yxb yxbVar, byte b) {
+        super(context, yxbVar);
         this.g3 = b;
         this.h3 = obj;
     }

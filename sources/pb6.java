@@ -1,43 +1,137 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PointF;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pb6 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xb6 b;
+public class pb6 extends ah9 {
+    public final LinearInterpolator i;
+    public final DecelerateInterpolator j;
+    public final float k;
+    public int l;
+    public int m;
+    public final byte n;
+    public final float o;
+    public int p;
 
-    public /* synthetic */ pb6(xb6 xb6Var, byte b) {
-        this.a = b;
-        this.b = xb6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pb6(Context context, int i) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = 1.0f;
+        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
+        this.n = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xb6 xb6Var = this.b;
-        switch (b) {
-            case 0:
-                o8 o8Var = xb6Var.s;
-                if (o8Var != null) {
-                    o8Var.d(true);
-                }
-                xb6Var.r.a();
-                break;
-            case 1:
-                xb6Var.g();
-                break;
-            case 2:
-                o8 o8Var2 = xb6Var.s;
-                if (o8Var2 != null) {
-                    o8Var2.d(true);
-                }
-                xb6Var.d();
-                break;
-            default:
-                xb6Var.r.g();
-                break;
+    @Override // ah9
+    public final PointF a(int i) {
+        pg9 pg9Var = this.c;
+        if (pg9Var instanceof nb6) {
+            return ((nb6) pg9Var).D0(i);
         }
+        return null;
+    }
+
+    @Override // ah9
+    public final void d(int i, int i2, zg9 zg9Var) {
+        if (this.b.y.r() == 0) {
+            h();
+            return;
+        }
+        int i3 = this.l;
+        int i4 = i3 - i;
+        if (i3 * i4 <= 0) {
+            i4 = 0;
+        }
+        this.l = i4;
+        int i5 = this.m;
+        int i6 = i5 - i2;
+        int i7 = i5 * i6 > 0 ? i6 : 0;
+        this.m = i7;
+        if (i4 == 0 && i7 == 0) {
+            PointF a = a(this.a);
+            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
+                zg9Var.d = this.a;
+                h();
+            } else {
+                ah9.b(a);
+                this.l = (int) (a.x * 10000.0f);
+                this.m = (int) (a.y * 10000.0f);
+                zg9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
+            }
+        }
+    }
+
+    @Override // ah9
+    public final void f() {
+        this.m = 0;
+        this.l = 0;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
+    
+        if (r0 >= 0) goto L18;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
+    @Override // ah9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, zg9 zg9Var) {
+        int i;
+        int ceil;
+        pg9 pg9Var = this.c;
+        if (pg9Var != null && pg9Var.e()) {
+            qg9 qg9Var = (qg9) view.getLayoutParams();
+            int y = pg9.y(view) - ((ViewGroup.MarginLayoutParams) qg9Var).topMargin;
+            int v = pg9.v(view) + ((ViewGroup.MarginLayoutParams) qg9Var).bottomMargin;
+            int B = (pg9Var.n - pg9Var.B()) - pg9Var.E();
+            int i2 = v - y;
+            byte b = this.n;
+            int E = b == 2 ? pg9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (pg9Var.E() + this.p) - bm.M(88.0f);
+            int i3 = i2 + E;
+            i = E - y;
+            if (i <= 0) {
+                i = i3 - v;
+            }
+            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+            if (ceil <= 0) {
+                zg9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
+                return;
+            } else {
+                i();
+                return;
+            }
+        }
+        i = 0;
+        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
+        if (ceil <= 0) {
+        }
+    }
+
+    @Override // ah9
+    public void e() {
+    }
+
+    public void i() {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public pb6(Context context, int i, float f) {
+        this.i = new LinearInterpolator();
+        this.j = new DecelerateInterpolator(1.5f);
+        this.l = 0;
+        this.m = 0;
+        this.o = f;
+        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
+        this.n = i;
     }
 }

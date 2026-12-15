@@ -1,23 +1,55 @@
 // default package
 
 import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class h26 extends ag9 {
-    public final /* synthetic */ l26 g3;
+public final class h26 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ n26 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h26(l26 l26Var, Context context) {
-        super(context, null);
-        this.g3 = l26Var;
+    public h26(n26 n26Var, Context context) {
+        super(context);
+        this.b = n26Var;
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.p1) {
-            return;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        n26 n26Var = this.b;
+        ArrayList arrayList = n26Var.o1;
+        if (n26Var.r1 == 0) {
+            int size = View.MeasureSpec.getSize(i);
+            int M = bm.M(95.0f) * arrayList.size();
+            LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) n26Var.l1.getLayoutParams();
+            if (M > size) {
+                layoutParams.width = -1;
+                layoutParams.gravity = 51;
+                if (!this.a) {
+                    TLRPC.Peer peer = n26Var.s1;
+                    if (peer != null) {
+                        arrayList.remove(peer);
+                        arrayList.add(0, n26Var.s1);
+                    }
+                    this.a = true;
+                }
+            } else {
+                layoutParams.width = -2;
+                layoutParams.gravity = 49;
+                if (!this.a) {
+                    if (n26Var.s1 != null) {
+                        int max = arrayList.size() % 2 == 0 ? Math.max(0, (arrayList.size() / 2) - 1) : arrayList.size() / 2;
+                        arrayList.remove(n26Var.s1);
+                        arrayList.add(max, n26Var.s1);
+                    }
+                    this.a = true;
+                }
+            }
         }
-        super.requestLayout();
+        super.onMeasure(i, i2);
     }
 }

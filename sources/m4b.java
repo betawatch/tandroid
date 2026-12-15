@@ -1,82 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class m4b extends cs2 {
-    public final o61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class m4b extends AnimatorListenerAdapter {
+    public final /* synthetic */ o4b a;
 
-    public m4b(o61 o61Var, int i) {
-        super(o61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = o61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-bm.O(2.91f), bm.O(1.08f));
-        path.lineTo(0.0f, -bm.O(1.08f));
-        path.lineTo(bm.O(2.91f), bm.O(1.08f));
+    public m4b(o4b o4bVar) {
+        this.a = o4bVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(bm.O(1.33f));
-        canvas.save();
-        ms9.m(ds1.h(1.166f, 2.0f, bm.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float U1 = bm.U1(0.5f, 1.0f, f);
-            canvas.scale(U1, U1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, bm.O(3.3260002f) * f);
-            i++;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        o4b o4bVar = this.a;
+        zea zeaVar = o4bVar.q0;
+        o4bVar.A0 = o4bVar.z0;
+        o4bVar.d(o4bVar.c0);
+        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = o4bVar.e;
+        int i = 2 - o4bVar.z0;
+        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) o4bVar.e0.f;
+        j9b.f1(o4bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - o4bVar.z0].document, rv7.p2);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) o4bVar.f0.f;
+        if (stargiftattributepattern != null) {
+            qm l = qm.l(dlc.t0, 7, stargiftattributepattern.document);
+            l.m = true;
+            l.u();
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        o61 o61Var = this.c;
-        if (o61Var != null) {
-            o61Var.invalidate();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return bm.M(18.0f);
-    }
-
-    @Override // cs2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+        bm.r(zeaVar);
+        bm.g3(zeaVar, 2500L);
     }
 }

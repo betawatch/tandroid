@@ -1,127 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.WallpapersListActivity;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class otc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public final class otc {
+    public static final otc k;
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
+    public final float[] g;
+    public final float h;
+    public final float i;
+    public final float j;
 
-    public /* synthetic */ otc(stc stcVar, boolean z, iq3 iq3Var) {
-        this.a = (byte) 0;
-        this.c = stcVar;
-        this.b = z;
-        this.d = iq3Var;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        TLRPC.WallPaperSettings wallPaperSettings;
-        boolean z;
-        TLRPC.WallPaperSettings wallPaperSettings2;
-        TLRPC.WallPaperSettings wallPaperSettings3;
-        TLRPC.Document document;
-        byte b = this.a;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                stc stcVar = (stc) obj2;
-                iq3 iq3Var = (iq3) obj;
-                ntc ntcVar = stcVar.r;
-                if (ntcVar != null) {
-                    ntcVar.detachCurrent();
-                    stcVar.r.d(z2);
-                }
-                if (iq3Var != null) {
-                    iq3Var.run();
-                    break;
-                }
-                break;
-            case 1:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$55((ArrayList) obj, z2);
-                break;
-            default:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj2;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = wallpapersListActivity.Y;
-                HashMap hashMap = wallpapersListActivity.Z;
-                boolean z3 = wallpapersListActivity.r;
-                HashMap hashMap2 = wallpapersListActivity.e0;
-                ArrayList arrayList2 = wallpapersListActivity.b0;
-                if (tLObject instanceof TL_account.TL_wallPapers) {
-                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
-                    wallpapersListActivity.d0.clear();
-                    hashMap2.clear();
-                    char c = 2;
-                    boolean z4 = true;
-                    if (z3 != 1 && z3 != 2) {
-                        arrayList2.clear();
-                        hashMap.clear();
-                        arrayList.clear();
-                        arrayList.addAll(tL_wallPapers.wallpapers);
-                        arrayList2.addAll(wallpapersListActivity.c0);
-                    }
-                    int size = tL_wallPapers.wallpapers.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i2);
-                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
-                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
-                                hashMap.put(wallPaper.slug, wallPaper);
-                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
-                                    wallpapersListActivity.d0.add(wallPaper);
-                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
-                                }
-                                if (z3 != z4 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z3 != c || z) && (vxb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
-                                    arrayList2.add(wallPaper);
-                                }
-                            } else if (wallPaper.settings.background_color != 0 && (vxb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
-                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
-                                int i3 = wallPaperSettings4.second_background_color;
-                                p6d p6dVar = (i3 == 0 || (i = wallPaperSettings4.third_background_color) == 0) ? new p6d(wallPaperSettings4.background_color, i3, wallPaperSettings4.rotation, null) : new p6d(wallPaperSettings4.background_color, i3, i, wallPaperSettings4.fourth_background_color, null);
-                                p6dVar.a = wallPaper.slug;
-                                p6dVar.h = wallPaperSettings4.intensity / 100.0f;
-                                p6dVar.f = bm.t1(wallPaperSettings4.rotation, false);
-                                p6dVar.k = wallPaper;
-                                arrayList2.add(p6dVar);
-                            }
-                        }
-                        i2++;
-                        c = 2;
-                        z4 = true;
-                    }
-                    wallpapersListActivity.C0();
-                    wallpapersListActivity.getMessagesStorage().s1(1, tL_wallPapers.wallpapers);
-                }
-                de deVar = wallpapersListActivity.M;
-                if (deVar != null) {
-                    deVar.dismiss();
-                    if (!z2) {
-                        wallpapersListActivity.G.D0(0);
-                        break;
-                    }
-                }
-                break;
+    static {
+        float c = (float) ((y13.c() * 63.66197723675813d) / 100.0d);
+        float[] fArr = y13.c;
+        float f = fArr[0];
+        float[][] fArr2 = y13.a;
+        float[] fArr3 = fArr2[0];
+        float f2 = fArr3[0] * f;
+        float f3 = fArr[1];
+        float f4 = (fArr3[1] * f3) + f2;
+        float f5 = fArr[2];
+        float f6 = (fArr3[2] * f5) + f4;
+        float[] fArr4 = fArr2[1];
+        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
+        float[] fArr5 = fArr2[2];
+        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
+        float z = j4c.z((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
+        double d = z;
+        if (d > 1.0d) {
+            z = 1.0f;
+        } else if (d < 0.0d) {
+            z = 0.0f;
         }
+        float[] fArr6 = {(((100.0f / f6) * z) + 1.0f) - z, (((100.0f / f7) * z) + 1.0f) - z, (((100.0f / f8) * z) + 1.0f) - z};
+        float f9 = 1.0f / ((5.0f * c) + 1.0f);
+        float B = j4c.B(f9, f9, f9, f9);
+        float f10 = 1.0f - B;
+        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (B * c);
+        float c2 = y13.c() / fArr[1];
+        double d2 = c2;
+        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
+        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
+        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
+        float f11 = fArr7[0];
+        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
+        float f13 = fArr7[1];
+        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
+        float f15 = fArr7[2];
+        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
+        k = new otc(c2, j4c.f(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
     }
 
-    public /* synthetic */ otc(kv7 kv7Var, Object obj, boolean z, byte b) {
-        this.a = b;
-        this.c = kv7Var;
-        this.d = obj;
-        this.b = z;
+    public otc(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
+        this.f = f;
+        this.a = f2;
+        this.b = f3;
+        this.c = f4;
+        this.d = f5;
+        this.e = f6;
+        this.g = fArr;
+        this.h = f7;
+        this.i = f8;
+        this.j = f9;
     }
 }

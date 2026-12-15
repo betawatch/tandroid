@@ -1,66 +1,142 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.util.AttributeSet;
-import android.view.ViewGroup;
+import android.view.View;
+import android.view.animation.Interpolator;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class ng9 extends ViewGroup.MarginLayoutParams {
-    public bh9 a;
-    public final Rect b;
-    public boolean c;
-    public boolean d;
+public abstract class ng9 {
+    public r89 a;
+    public ArrayList b;
+    public short c;
+    public short d;
+    public short e;
+    public short f;
+    public short g;
+    public Interpolator h;
+    public Interpolator i;
+    public Interpolator j;
+    public Interpolator k;
+    public short l;
 
-    public ng9(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
-    }
-
-    public final int a() {
-        bh9 bh9Var = this.a;
-        if (bh9Var == null) {
-            return -1;
+    public static int b(eh9 eh9Var) {
+        int i = eh9Var.l;
+        int i2 = i & 14;
+        if (eh9Var.h()) {
+            return 4;
         }
-        return bh9Var.b();
-    }
-
-    public final int b() {
-        bh9 bh9Var = this.a;
-        if (bh9Var == null) {
-            return -1;
+        if ((i & 4) != 0) {
+            return i2;
         }
-        return bh9Var.c();
+        int i3 = eh9Var.d;
+        int b = eh9Var.b();
+        return (i3 == -1 || b == -1 || i3 == b) ? i2 : i2 | 2048;
     }
 
-    public ng9(int i, int i2) {
-        super(i, i2);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public abstract boolean a(eh9 eh9Var, o99 o99Var, o99 o99Var2);
+
+    public boolean c(eh9 eh9Var, List list) {
+        return eh9Var.a instanceof ln3;
     }
 
-    public ng9(ViewGroup.MarginLayoutParams marginLayoutParams) {
-        super(marginLayoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public final void d(eh9 eh9Var) {
+        r89 r89Var = this.a;
+        if (r89Var != null) {
+            RecyclerView recyclerView = (RecyclerView) r89Var.b;
+            boolean z = true;
+            eh9Var.q(true);
+            View view = eh9Var.a;
+            if (eh9Var.j != null && eh9Var.k == null) {
+                eh9Var.j = null;
+            }
+            eh9Var.k = null;
+            if ((eh9Var.l & 16) == 0) {
+                yj2 yj2Var = recyclerView.b;
+                recyclerView.E0();
+                v37 v37Var = recyclerView.e;
+                jj2 jj2Var = (jj2) v37Var.c;
+                kx8 kx8Var = (kx8) v37Var.b;
+                int indexOfChild = ((RecyclerView) kx8Var.b).indexOfChild(view);
+                if (indexOfChild == -1) {
+                    v37Var.v0(view);
+                } else if (jj2Var.v(indexOfChild)) {
+                    jj2Var.x(indexOfChild);
+                    v37Var.v0(view);
+                    kx8Var.Q(indexOfChild);
+                } else {
+                    z = false;
+                }
+                if (z) {
+                    eh9 W = RecyclerView.W(view);
+                    yj2Var.l(W);
+                    yj2Var.i(W);
+                }
+                recyclerView.F0(!z);
+                if (z || !eh9Var.l()) {
+                    return;
+                }
+                recyclerView.removeDetachedView(view, false);
+            }
+        }
     }
 
-    public ng9(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            df9 df9Var = (df9) arrayList.get(i);
+            df9Var.a.d(df9Var.b, df9Var.c, df9Var.d, false);
+        }
+        arrayList.clear();
     }
 
-    public ng9(ng9 ng9Var) {
-        super((ViewGroup.LayoutParams) ng9Var);
-        this.b = new Rect();
-        this.c = true;
-        this.d = false;
+    public abstract void f(eh9 eh9Var);
+
+    public abstract void g();
+
+    public long h() {
+        return this.c;
+    }
+
+    public long i() {
+        return Math.max(this.f, this.g);
+    }
+
+    public long j() {
+        return this.e;
+    }
+
+    public abstract boolean k();
+
+    public o99 l(bh9 bh9Var, eh9 eh9Var, int i, List list) {
+        o99 o99Var = new o99((byte) 4);
+        View view = eh9Var.a;
+        o99Var.b = view.getLeft();
+        o99Var.c = view.getTop();
+        view.getRight();
+        view.getBottom();
+        return o99Var;
+    }
+
+    public abstract void m();
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public final void n(long j) {
+        ?? r1 = (int) j;
+        this.c = r1;
+        this.e = r1;
+        this.d = r1;
+        this.f = r1;
+        this.g = r1;
+    }
+
+    public final void o(Interpolator interpolator) {
+        this.h = interpolator;
+        this.i = interpolator;
+        this.j = interpolator;
+        this.k = interpolator;
     }
 }

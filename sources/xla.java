@@ -1,36 +1,68 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
 public final class xla {
-    public final gd a;
-    public final long b;
-    public final float c;
-    public final float d;
-    public final float e;
+    public static final Matrix e = new Matrix();
+    public static final float[] f = new float[4];
+    public final Shader.TileMode a;
+    public WeakReference b;
+    public boolean c;
+    public BitmapShader d;
 
-    public xla(View view) {
-        gd gdVar = new gd(view, (byte) 5);
-        this.b = System.currentTimeMillis();
-        this.a = gdVar;
-        fed fedVar = Utilities.c;
-        this.c = bm.U1(5.0f, 9.0f, Utilities.l(fedVar.nextFloat()));
-        this.d = bm.U1(2.5f, 5.0f, Utilities.l(fedVar.nextFloat()));
-        this.e = bm.U1(2.5f, 5.2f, Utilities.l(fedVar.nextFloat()));
+    public xla(Shader.TileMode tileMode) {
+        this.a = tileMode;
     }
 
-    public final void a(Canvas canvas, float f) {
-        float currentTimeMillis = (System.currentTimeMillis() - this.b) / 1000.0f;
-        canvas.translate(0.0f, 0.0f);
-        canvas.rotate(((float) Math.sin(this.c * currentTimeMillis * 3.141592653589793d)) * 1.0f * f);
-        canvas.translate(((float) Math.cos(this.d * currentTimeMillis * 3.141592653589793d)) * bm.M(0.5f) * f, ((float) Math.sin(currentTimeMillis * this.e * 3.141592653589793d)) * bm.M(0.5f) * f);
-        canvas.translate(-0.0f, -0.0f);
-        if (f > 0.0f) {
-            this.a.run();
+    public static boolean a(float f2) {
+        return Math.abs(f2 - 1.0f) <= 1.0E-4f;
+    }
+
+    public static void d(Matrix matrix, float[] fArr) {
+        Matrix matrix2 = e;
+        matrix.invert(matrix2);
+        float[] fArr2 = f;
+        fArr2[0] = 0.0f;
+        fArr2[1] = 0.0f;
+        fArr2[2] = 1.0f;
+        fArr2[3] = 1.0f;
+        matrix2.mapPoints(fArr2);
+        fArr[0] = fArr2[2] - fArr2[0];
+        fArr[1] = fArr2[3] - fArr2[1];
+        fArr[2] = fArr2[0];
+        fArr[3] = fArr2[1];
+    }
+
+    public final void b(boolean z) {
+        if (this.c != z) {
+            this.c = z;
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader == null || Build.VERSION.SDK_INT < 33) {
+                return;
+            }
+            bitmapShader.setFilterMode(z ? 1 : 2);
         }
+    }
+
+    public final boolean c(Bitmap bitmap) {
+        WeakReference weakReference;
+        if (this.d != null && (weakReference = this.b) != null && weakReference.get() == bitmap) {
+            return false;
+        }
+        this.b = new WeakReference(bitmap);
+        Shader.TileMode tileMode = this.a;
+        BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        this.d = bitmapShader;
+        if (Build.VERSION.SDK_INT >= 33) {
+            bitmapShader.setFilterMode(this.c ? 1 : 2);
+        }
+        return true;
     }
 }

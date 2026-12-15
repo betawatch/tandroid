@@ -1,82 +1,69 @@
 // default package
 
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.Charset;
+import java.io.InputStream;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class p99 implements ag4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public o99 b;
+public final class p99 extends InputStream {
+    public int a;
+    public int b;
+    public final /* synthetic */ r99 c;
 
-    public p99(File file) {
-        this.a = file;
+    public p99(r99 r99Var, o99 o99Var) {
+        this.c = r99Var;
+        this.a = r99Var.d(o99Var.b + 4);
+        this.b = o99Var.c;
     }
 
-    @Override // ag4
-    public final void a() {
-        up2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
-    @Override // ag4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String b() {
-        mg0 mg0Var;
-        byte[] bArr;
-        File file = this.a;
-        if (file.exists()) {
-            if (this.b == null) {
-                try {
-                    this.b = new o99(file);
-                } catch (IOException e) {
-                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
-                }
-            }
-            o99 o99Var = this.b;
-            if (o99Var != null) {
-                int[] iArr = {0};
-                int i = 16;
-                if (o99Var.c != 0) {
-                    l99 l99Var = o99Var.e;
-                    int i2 = l99Var.b;
-                    int i3 = o99Var.d.b;
-                    int i4 = l99Var.c;
-                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + o99Var.b) - i3;
-                }
-                byte[] bArr2 = new byte[i];
-                try {
-                    o99Var.a(new vt4(bArr2, iArr, (byte) 22));
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
-                }
-                mg0Var = new mg0(iArr[0], bArr2);
-                if (mg0Var != null) {
-                    bArr = null;
-                } else {
-                    int i5 = mg0Var.b;
-                    bArr = new byte[i5];
-                    System.arraycopy(mg0Var.a, 0, bArr, 0, i5);
-                }
-                if (bArr == null) {
-                    return new String(bArr, c);
-                }
-                return null;
-            }
-        }
-        mg0Var = null;
-        if (mg0Var != null) {
-        }
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
         if (bArr == null) {
+            xad.f("buffer");
+            return 0;
         }
+        if ((i | i2) < 0 || i2 > bArr.length - i) {
+            throw new ArrayIndexOutOfBoundsException();
+        }
+        int i3 = this.b;
+        if (i3 <= 0) {
+            return -1;
+        }
+        if (i2 > i3) {
+            i2 = i3;
+        }
+        int i4 = this.a;
+        r99 r99Var = this.c;
+        int d = r99Var.d(i4);
+        int i5 = d + i2;
+        int i6 = r99Var.b;
+        RandomAccessFile randomAccessFile = r99Var.a;
+        if (i5 <= i6) {
+            randomAccessFile.seek(d);
+            randomAccessFile.readFully(bArr, i, i2);
+        } else {
+            int i7 = i6 - d;
+            randomAccessFile.seek(d);
+            randomAccessFile.readFully(bArr, i, i7);
+            randomAccessFile.seek(16L);
+            randomAccessFile.readFully(bArr, i + i7, i2 - i7);
+        }
+        this.a = r99Var.d(this.a + i2);
+        this.b -= i2;
+        return i2;
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        r99 r99Var = this.c;
+        RandomAccessFile randomAccessFile = r99Var.a;
+        if (this.b == 0) {
+            return -1;
+        }
+        randomAccessFile.seek(this.a);
+        int read = randomAccessFile.read();
+        this.a = r99Var.d(this.a + 1);
+        this.b--;
+        return read;
     }
 }

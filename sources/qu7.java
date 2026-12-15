@@ -1,12 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class qu7 extends RuntimeException {
-    public Throwable a;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-    @Override // java.lang.Throwable
-    public final Throwable getCause() {
-        return this.a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qu7 {
+    public static final qu7[] g = new qu7[4];
+    public final int a;
+    public boolean c;
+    public boolean d;
+    public pu7 f;
+    public final pv4 b = new pv4(64, 0.75f, true, (byte) 2);
+    public final ArrayList e = new ArrayList();
+
+    public qu7(int i) {
+        this.a = i;
+    }
+
+    public static qu7 b(int i) {
+        qu7[] qu7VarArr = g;
+        if (qu7VarArr[i] == null) {
+            qu7VarArr[i] = new qu7(i);
+        }
+        return qu7VarArr[i];
+    }
+
+    public final File a() {
+        return new File(a.h(), ps9.k(new StringBuilder("news_translations_"), this.a, ".dat"));
+    }
+
+    public final void c(Runnable runnable) {
+        if (this.c) {
+            if (runnable != null) {
+                runnable.run();
+            }
+        } else {
+            if (runnable != null) {
+                this.e.add(runnable);
+            }
+            if (this.d) {
+                return;
+            }
+            this.d = true;
+            Utilities.e.b(new pu7(this, (byte) 1));
+        }
     }
 }

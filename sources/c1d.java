@@ -1,28 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class c1d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ f1d b;
+    public final /* synthetic */ d1d b;
 
-    public /* synthetic */ c1d(f1d f1dVar, byte b) {
+    public /* synthetic */ c1d(d1d d1dVar, byte b) {
         this.a = b;
-        this.b = f1dVar;
+        this.b = d1dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        f1d f1dVar = this.b;
+        d1d d1dVar = this.b;
         switch (b) {
             case 0:
-                f1dVar.performClick();
+                bm.f3(new c1d(d1dVar, (byte) 1));
                 break;
             default:
-                f1dVar.h.invalidate();
-                f1dVar.n.invalidate();
-                f1dVar.e.invalidate();
+                d1dVar.a();
                 break;
         }
     }

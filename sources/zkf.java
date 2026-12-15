@@ -1,6 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.IBinder;
+import android.os.IInterface;
+
 /* loaded from: classes.dex */
-public final class zkf extends led {
+public final class zkf implements IInterface {
+    public final IBinder a;
+
+    public zkf(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
+    }
 }

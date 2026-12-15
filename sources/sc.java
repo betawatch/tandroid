@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class sc extends Drawable {
     public final /* synthetic */ byte a;
@@ -20,13 +20,13 @@ public final class sc extends Drawable {
     public final Object c;
     public final Object d;
 
-    public sc(int i, rxb rxbVar, Context context, boolean z) {
+    public sc(int i, yxb yxbVar, Context context, boolean z) {
         this.a = (byte) 3;
-        this.c = new mub(fi6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, bm.o());
+        this.c = new tub(hi6.G(i, z ? "BoostLevelPlus" : "BoostLevel", new Object[0]), 12.0f, bm.o());
         Drawable e = o40.e(context, R.drawable.mini_switch_lock);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        this.d = new rt8(vxb.uk, vxb.vk, -1, -1, rxbVar);
+        this.d = new ut8(cyb.uk, cyb.vk, -1, -1, yxbVar);
     }
 
     public final void a() {
@@ -79,7 +79,7 @@ public final class sc extends Drawable {
             case 2:
                 Paint paint2 = (Paint) obj3;
                 yd2 yd2Var = (yd2) obj2;
-                int s = vxb.s(vxb.u0(vxb.la, yd2Var.ic), vxb.p1(0.5f, vxb.u0(vxb.s6, yd2Var.ic)));
+                int s = cyb.s(cyb.u0(cyb.la, yd2Var.ic), cyb.p1(0.5f, cyb.u0(cyb.s6, yd2Var.ic)));
                 int[] iArr = (int[]) obj;
                 if (s != iArr[0]) {
                     int alpha = paint2.getAlpha();
@@ -95,13 +95,13 @@ public final class sc extends Drawable {
                 RectF rectF = bm.P;
                 float f = centerY;
                 rectF.set(i, f - (bm.M(18.33f) / 2.0f), getIntrinsicWidth() + i, (bm.M(18.33f) / 2.0f) + f);
-                rt8 rt8Var = (rt8) obj3;
-                rt8Var.e(rectF);
-                canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), rt8Var.f);
+                ut8 ut8Var = (ut8) obj3;
+                ut8Var.e(rectF);
+                canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), ut8Var.f);
                 Drawable drawable3 = (Drawable) obj2;
-                drawable3.setBounds(bm.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + bm.M(3.33f) + i), (int) go4.A(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
+                drawable3.setBounds(bm.M(3.33f) + i, (int) (f - ((drawable3.getIntrinsicHeight() * 0.875f) / 2.0f)), (int) ((drawable3.getIntrinsicWidth() * 0.875f) + bm.M(3.33f) + i), (int) io4.A(drawable3.getIntrinsicHeight(), 0.875f, 2.0f, f));
                 drawable3.draw(canvas);
-                ((mub) obj).c(bm.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
+                ((tub) obj).c(bm.M(3.66f) + i + (drawable3.getIntrinsicWidth() * 0.875f), f, 1.0f, -1, canvas);
                 break;
         }
     }
@@ -134,7 +134,7 @@ public final class sc extends Drawable {
             case 0:
                 return ((Drawable) this.b).getIntrinsicWidth();
             case 3:
-                return (int) (((mub) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + bm.M(9.66f));
+                return (int) (((tub) this.c).j() + (((Drawable) this.b).getIntrinsicWidth() * 0.875f) + bm.M(9.66f));
             default:
                 return super.getIntrinsicWidth();
         }
@@ -187,7 +187,7 @@ public final class sc extends Drawable {
                 invalidateSelf();
                 break;
             case 2:
-                ((Paint) this.d).setAlpha(vxb.p1(i / 255.0f, ((int[]) obj2)[0]));
+                ((Paint) this.d).setAlpha(cyb.p1(i / 255.0f, ((int[]) obj2)[0]));
                 break;
         }
     }

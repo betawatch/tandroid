@@ -1,44 +1,37 @@
 // default package
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class xcd extends wcd {
-    public xcd(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
+public abstract class xcd {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
+
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public xcd(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    @Override // bdd
-    public edd a() {
-        return edd.h(null, this.c.consumeDisplayCutout());
+    public long a() {
+        return this.d;
     }
 
-    @Override // bdd
-    public zr3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
-        }
-        return new zr3(displayCutout);
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        return interpolator != null ? interpolator.getInterpolation(f) : f;
     }
 
-    @Override // vcd, bdd
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof xcd)) {
-            return false;
-        }
-        xcd xcdVar = (xcd) obj;
-        return Objects.equals(this.c, xcdVar.c) && Objects.equals(this.g, xcdVar.g) && vcd.B(this.h, xcdVar.h);
+    public int c() {
+        return this.a;
     }
 
-    @Override // bdd
-    public int hashCode() {
-        return this.c.hashCode();
+    public void d(float f) {
+        this.b = f;
     }
 }

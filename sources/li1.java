@@ -4,9 +4,9 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class li1 implements lmc {
+public final /* synthetic */ class li1 implements smc {
     public final /* synthetic */ ij1 a;
     public final /* synthetic */ int b;
     public final /* synthetic */ View c;
@@ -17,7 +17,7 @@ public final /* synthetic */ class li1 implements lmc {
         this.c = view;
     }
 
-    @Override // lmc
+    @Override // smc
     public final void a(Object obj, Object obj2, Object obj3) {
         Long l = (Long) obj;
         Integer num = (Integer) obj2;
@@ -35,7 +35,7 @@ public final /* synthetic */ class li1 implements lmc {
             if (l.longValue() == 0) {
                 ij1Var.E = null;
             } else if (tL_starGiftUnique != null) {
-                TLRPC.TL_emojiStatusCollectible p0 = ij7.p0(tL_starGiftUnique);
+                TLRPC.TL_emojiStatusCollectible p0 = lj7.p0(tL_starGiftUnique);
                 if (num != null) {
                     p0.flags |= 1;
                     p0.until = num.intValue();

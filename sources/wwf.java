@@ -1,141 +1,251 @@
 // default package
 
-import android.content.ContentResolver;
-import android.database.Cursor;
-import android.net.Uri;
-import java.util.HashMap;
-import java.util.TreeMap;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.regex.Pattern;
+import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import libcore.io.Memory;
+import sun.misc.Unsafe;
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class wwf {
-    public static HashMap f;
-    public static Object k;
-    public static boolean l;
-    public static final Uri a = Uri.parse("content://com.google.android.gsf.gservices");
-    public static final Uri b = Uri.parse("content://com.google.android.gsf.gservices/prefix");
-    public static final Pattern c = Pattern.compile("^(1|true|t|on|yes|y)$", 2);
-    public static final Pattern d = Pattern.compile("^(0|false|f|off|no|n)$", 2);
-    public static final AtomicBoolean e = new AtomicBoolean();
-    public static final HashMap g = new HashMap();
-    public static final HashMap h = new HashMap();
-    public static final HashMap i = new HashMap();
-    public static final HashMap j = new HashMap();
-    public static final String[] m = new String[0];
+    public static final Unsafe a;
+    public static final Class b;
+    public static final ikc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public static Object a(HashMap hashMap, String str, Object obj) {
-        synchronized (wwf.class) {
-            if (!hashMap.containsKey(str)) {
-                return null;
-            }
-            Object obj2 = hashMap.get(str);
-            if (obj2 != null) {
-                obj = obj2;
-            }
-            return obj;
+    /* JADX WARN: Removed duplicated region for block: B:22:0x014e  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008b  */
+    static {
+        Unsafe unsafe;
+        boolean z;
+        ikc ikcVar;
+        boolean z2;
+        Field b2;
+        ikc ikcVar2;
+        vwf vwfVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 7));
+        } catch (Throwable unused) {
+            unsafe = null;
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00b5, code lost:
-    
-        if (r14 != null) goto L54;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(ContentResolver contentResolver, String str) {
-        Cursor query;
-        String str2;
-        synchronized (wwf.class) {
-            c(contentResolver);
-            Object obj = k;
-            if (f.containsKey(str)) {
-                String str3 = (String) f.get(str);
-                return str3 != null ? str3 : null;
+        a = unsafe;
+        int i = dtf.a;
+        b = Memory.class;
+        Class<?> cls = Long.TYPE;
+        boolean l = l(cls);
+        Class<?> cls2 = Integer.TYPE;
+        boolean l2 = l(cls2);
+        char c2 = 1;
+        byte b3 = 0;
+        if (unsafe != null) {
+            if (l) {
+                vwfVar = new vwf(unsafe, c2 == true ? 1 : 0);
+            } else if (l2) {
+                vwfVar = new vwf(unsafe, b3);
             }
-            for (String str4 : m) {
-                if (str.startsWith(str4)) {
-                    if (!l || f.isEmpty()) {
-                        String[] strArr = m;
-                        HashMap hashMap = f;
-                        query = contentResolver.query(b, null, null, strArr, null);
-                        TreeMap treeMap = new TreeMap();
-                        if (query != null) {
-                            while (query.moveToNext()) {
-                                try {
-                                    treeMap.put(query.getString(0), query.getString(1));
-                                } finally {
-                                    query.close();
-                                }
-                            }
-                        }
-                        hashMap.putAll(treeMap);
-                        l = true;
-                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
-                            r3 = str2;
-                        }
+        }
+        c = vwfVar;
+        if (vwfVar != null) {
+            try {
+                Class<?> cls3 = vwfVar.a.getClass();
+                cls3.getMethod("objectFieldOffset", Field.class);
+                cls3.getMethod("getLong", Object.class, cls);
+            } catch (Throwable th) {
+                Logger.getLogger(wwf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th.toString()));
+            }
+            if (b() != null) {
+                z = true;
+                d = z;
+                ikcVar = c;
+                if (ikcVar != null) {
+                    try {
+                        Class<?> cls4 = ikcVar.a.getClass();
+                        cls4.getMethod("objectFieldOffset", Field.class);
+                        cls4.getMethod("arrayBaseOffset", Class.class);
+                        cls4.getMethod("arrayIndexScale", Class.class);
+                        cls4.getMethod("getInt", Object.class, cls);
+                        cls4.getMethod("putInt", Object.class, cls, cls2);
+                        cls4.getMethod("getLong", Object.class, cls);
+                        cls4.getMethod("putLong", Object.class, cls, cls);
+                        cls4.getMethod("getObject", Object.class, cls);
+                        cls4.getMethod("putObject", Object.class, cls, Object.class);
+                        z2 = true;
+                    } catch (Throwable th2) {
+                        Logger.getLogger(wwf.class.getName()).logp(Level.WARNING, "com.google.protobuf.UnsafeUtil", "logMissingMethod", "platform method missing - proto runtime falling back to safer methods: ".concat(th2.toString()));
                     }
-                    return r3;
-                }
-            }
-            query = contentResolver.query(a, null, null, new String[]{str}, null);
-            if (query != null) {
-                try {
-                    if (query.moveToFirst()) {
-                        String string = query.getString(1);
-                        if (string != null && string.equals(null)) {
-                            string = null;
-                        }
-                        d(obj, str, string);
-                        if (string != null) {
-                            r3 = string;
-                        }
-                        return r3;
+                    e = z2;
+                    f = m(byte[].class);
+                    m(boolean[].class);
+                    a(boolean[].class);
+                    m(int[].class);
+                    a(int[].class);
+                    m(long[].class);
+                    a(long[].class);
+                    m(float[].class);
+                    a(float[].class);
+                    m(double[].class);
+                    a(double[].class);
+                    m(Object[].class);
+                    a(Object[].class);
+                    b2 = b();
+                    if (b2 != null && (ikcVar2 = c) != null) {
+                        ikcVar2.a.objectFieldOffset(b2);
                     }
-                } finally {
+                    g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
                 }
+                z2 = false;
+                e = z2;
+                f = m(byte[].class);
+                m(boolean[].class);
+                a(boolean[].class);
+                m(int[].class);
+                a(int[].class);
+                m(long[].class);
+                a(long[].class);
+                m(float[].class);
+                a(float[].class);
+                m(double[].class);
+                a(double[].class);
+                m(Object[].class);
+                a(Object[].class);
+                b2 = b();
+                if (b2 != null) {
+                    ikcVar2.a.objectFieldOffset(b2);
+                }
+                g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
             }
-            d(obj, str, null);
+        }
+        z = false;
+        d = z;
+        ikcVar = c;
+        if (ikcVar != null) {
+        }
+        z2 = false;
+        e = z2;
+        f = m(byte[].class);
+        m(boolean[].class);
+        a(boolean[].class);
+        m(int[].class);
+        a(int[].class);
+        m(long[].class);
+        a(long[].class);
+        m(float[].class);
+        a(float[].class);
+        m(double[].class);
+        a(double[].class);
+        m(Object[].class);
+        a(Object[].class);
+        b2 = b();
+        if (b2 != null) {
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
+    }
+
+    public static void a(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
         }
     }
 
-    public static void c(ContentResolver contentResolver) {
-        HashMap hashMap = f;
-        AtomicBoolean atomicBoolean = e;
-        if (hashMap == null) {
-            atomicBoolean.set(false);
-            f = new HashMap();
-            k = new Object();
-            l = false;
-            contentResolver.registerContentObserver(a, true, new df1(null, (byte) 1));
-            return;
+    public static Field b() {
+        Field field;
+        Field field2;
+        int i = dtf.a;
+        try {
+            field = Buffer.class.getDeclaredField("effectiveDirectAddress");
+        } catch (Throwable unused) {
+            field = null;
         }
-        if (atomicBoolean.getAndSet(false)) {
-            f.clear();
-            g.clear();
-            h.clear();
-            i.clear();
-            j.clear();
-            k = new Object();
-            l = false;
+        if (field != null) {
+            return field;
+        }
+        try {
+            field2 = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field2 = null;
+        }
+        if (field2 == null || field2.getType() != Long.TYPE) {
+            return null;
+        }
+        return field2;
+    }
+
+    public static void c(Object obj, long j, byte b2) {
+        ikc ikcVar = c;
+        long j2 = (-4) & j;
+        int i = ikcVar.a.getInt(obj, j2);
+        int i2 = ((~((int) j)) & 3) << 3;
+        ikcVar.a.putInt(obj, j2, (i & (~(rv7.d4 << i2))) | ((b2 & 255) << i2));
+    }
+
+    public static void d(Object obj, long j, byte b2) {
+        ikc ikcVar = c;
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        ikcVar.a.putInt(obj, j2, (ikcVar.a.getInt(obj, j2) & (~(rv7.d4 << i))) | ((b2 & 255) << i));
+    }
+
+    public static int e(Object obj, long j) {
+        return c.a.getInt(obj, j);
+    }
+
+    public static long f(Object obj, long j) {
+        return c.a.getLong(obj, j);
+    }
+
+    public static Object g(Object obj, long j) {
+        return c.a.getObject(obj, j);
+    }
+
+    public static void h(Object obj, long j, int i) {
+        c.a.putInt(obj, j, i);
+    }
+
+    public static void i(Object obj, long j, Object obj2) {
+        c.a.putObject(obj, j, obj2);
+    }
+
+    public static /* bridge */ /* synthetic */ boolean j(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) (((~j) & 3) << 3))) & rv7.d4)) != 0;
+    }
+
+    public static /* bridge */ /* synthetic */ boolean k(Object obj, long j) {
+        return ((byte) ((c.a.getInt(obj, (-4) & j) >>> ((int) ((j & 3) << 3))) & rv7.d4)) != 0;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean l(Class cls) {
+        int i = dtf.a;
+        try {
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
+            return true;
+        } catch (Throwable unused) {
+            return false;
         }
     }
 
-    public static void d(Object obj, String str, String str2) {
-        synchronized (wwf.class) {
-            if (obj == k) {
-                f.put(str, str2);
-            }
+    public static int m(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
         }
-    }
-
-    public static void e(Object obj, HashMap hashMap, String str, Object obj2) {
-        synchronized (wwf.class) {
-            if (obj == k) {
-                hashMap.put(str, obj2);
-                f.remove(str);
-            }
-        }
+        return -1;
     }
 }

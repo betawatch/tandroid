@@ -6,19 +6,19 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class wp2 extends View {
     public final Paint a;
     public final Paint b;
     public final Paint c;
     public final RectF d;
-    public final /* synthetic */ rxb e;
+    public final /* synthetic */ yxb e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wp2(Context context, rxb rxbVar) {
+    public wp2(Context context, yxb yxbVar) {
         super(context);
-        this.e = rxbVar;
+        this.e = yxbVar;
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
@@ -27,19 +27,19 @@ public final class wp2 extends View {
         this.c = paint3;
         this.d = new RectF();
         paint2.setColor(-1);
-        paint.setColor(vxb.u0(vxb.X5, rxbVar));
-        paint3.setColor(vxb.u0(vxb.fk, rxbVar));
+        paint.setColor(cyb.u0(cyb.X5, yxbVar));
+        paint3.setColor(cyb.u0(cyb.fk, yxbVar));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int i = vxb.X5;
-        rxb rxbVar = this.e;
-        int u0 = vxb.u0(i, rxbVar);
+        int i = cyb.X5;
+        yxb yxbVar = this.e;
+        int u0 = cyb.u0(i, yxbVar);
         Paint paint = this.a;
         paint.setColor(u0);
-        int u02 = vxb.u0(vxb.fk, rxbVar);
+        int u02 = cyb.u0(cyb.fk, yxbVar);
         Paint paint2 = this.c;
         paint2.setColor(u02);
         float width = getWidth();

@@ -10,11 +10,11 @@ import android.view.View;
 import android.view.animation.OvershootInterpolator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class om extends Drawable implements ym {
     public boolean E;
-    public r9b F;
+    public u9b F;
     public Integer G;
     public int H;
     public PorterDuffColorFilter I;
@@ -29,7 +29,7 @@ public class om extends Drawable implements ym {
     public final gn e;
     public final Drawable[] f;
     public View h;
-    public jaa n;
+    public maa n;
     public final boolean r;
     public final int s;
     public int w;
@@ -46,7 +46,7 @@ public class om extends Drawable implements ym {
         gn gnVar2 = new gn(300L, (View) null, f73Var);
         this.e = gnVar2;
         this.f = new Drawable[2];
-        this.w = ov7.d4;
+        this.w = rv7.d4;
         this.L = new Rect();
         this.M = new c1(this, (byte) 17);
         gnVar.a = view;
@@ -106,13 +106,13 @@ public class om extends Drawable implements ym {
         float d = this.e.d(this.E);
         c1 c1Var = this.M;
         if (d > 0.0f) {
-            r9b r9bVar = this.F;
-            r9bVar.c.set(rect);
-            r9bVar.e();
+            u9b u9bVar = this.F;
+            u9bVar.c.set(rect);
+            u9bVar.e();
             this.F.d();
-            r9b r9bVar2 = this.F;
+            u9b u9bVar2 = this.F;
             Integer num = this.G;
-            r9bVar2.a(canvas, vxb.p1(d, num == null ? -1 : num.intValue()));
+            u9bVar2.a(canvas, cyb.p1(d, num == null ? -1 : num.intValue()));
             tj2.d().a(15, c1Var);
         } else {
             tj2.d().g(c1Var);
@@ -269,7 +269,7 @@ public class om extends Drawable implements ym {
             drawableArr[1] = drawableArr[0];
             if (document != null) {
                 Integer num = this.y;
-                qm l = qm.l(num != null ? num.intValue() : wkc.t0, i, document);
+                qm l = qm.l(num != null ? num.intValue() : dlc.t0, i, document);
                 drawableArr[0] = l;
                 if (this.x) {
                     l.a(this);
@@ -285,7 +285,7 @@ public class om extends Drawable implements ym {
             }
             if (document != null) {
                 Integer num2 = this.y;
-                drawableArr[0] = qm.l(num2 != null ? num2.intValue() : wkc.t0, i, document);
+                drawableArr[0] = qm.l(num2 != null ? num2.intValue() : dlc.t0, i, document);
             } else {
                 drawableArr[0] = null;
             }
@@ -313,9 +313,9 @@ public class om extends Drawable implements ym {
                 this.h.invalidate();
             }
         }
-        jaa jaaVar = this.n;
-        if (jaaVar != null) {
-            jaaVar.invalidate();
+        maa maaVar = this.n;
+        if (maaVar != null) {
+            maaVar.invalidate();
         }
         invalidateSelf();
     }
@@ -339,7 +339,7 @@ public class om extends Drawable implements ym {
             }
             drawableArr[1] = drawableArr[0];
             Integer num = this.y;
-            qm m = qm.m(num != null ? num.intValue() : wkc.t0, j, null, b);
+            qm m = qm.m(num != null ? num.intValue() : dlc.t0, j, null, b);
             drawableArr[0] = m;
             if (this.x) {
                 m.a(this);
@@ -351,7 +351,7 @@ public class om extends Drawable implements ym {
                 b();
             }
             Integer num2 = this.y;
-            drawableArr[0] = qm.m(num2 != null ? num2.intValue() : wkc.t0, j, null, b);
+            drawableArr[0] = qm.m(num2 != null ? num2.intValue() : dlc.t0, j, null, b);
             if (z2) {
                 a();
             }
@@ -400,19 +400,19 @@ public class om extends Drawable implements ym {
         }
         if (z2) {
             if (this.F == null) {
-                this.F = new r9b(1, 8);
+                this.F = new u9b(1, 8);
             }
             this.E = z;
             invalidate();
             return;
         }
         this.E = z;
-        r9b r9bVar = this.F;
+        u9b u9bVar = this.F;
         if (z) {
-            if (r9bVar == null) {
-                this.F = new r9b(1, 8);
+            if (u9bVar == null) {
+                this.F = new u9b(1, 8);
             }
-        } else if (r9bVar != null) {
+        } else if (u9bVar != null) {
             this.F = null;
         }
         this.e.f(z, true);

@@ -25,9 +25,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qd implements gz2, kpc, yb1, il0, hxa {
+public final class qd implements gz2, rpc, yb1, il0, kxa {
     public final /* synthetic */ byte a;
     public int b;
     public Object c;
@@ -43,7 +43,7 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
                     this.c = new Object[i];
                     return;
                 } else {
-                    ei6.j("The max pool size must be > 0");
+                    gi6.j("The max pool size must be > 0");
                     throw null;
                 }
             case 16:
@@ -78,12 +78,12 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // gz2
-    public final q06 G(ViewGroup viewGroup) {
-        q06 I = q06.I(viewGroup, null, new View(((v82) this.c).getContext()));
+    public final s06 G(ViewGroup viewGroup) {
+        s06 I = s06.I(viewGroup, null, new View(((v82) this.c).getContext()));
         final byte b = 0;
         I.s = (short) 0;
         I.t = false;
-        String M0 = fi6.M0(2131745911, null);
+        String M0 = hi6.M0(2131745911, null);
         final int i = this.b;
         I.b(R.drawable.msg_replace, M0, new Runnable(this) { // from class: f82
             public final /* synthetic */ qd b;
@@ -108,7 +108,7 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
             }
         }, false);
         final byte b2 = 1;
-        I.b(R.drawable.msg_delete, fi6.M0(2131751557, null), new Runnable(this) { // from class: f82
+        I.b(R.drawable.msg_delete, hi6.M0(2131751557, null), new Runnable(this) { // from class: f82
             public final /* synthetic */ qd b;
 
             {
@@ -134,21 +134,21 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // il0
-    public final le6 H(pz6 pz6Var) {
-        le6 H = ((il0) this.c).H(pz6Var);
+    public final ne6 H(sz6 sz6Var) {
+        ne6 H = ((il0) this.c).H(sz6Var);
         if (H == null) {
             return null;
         }
-        return e4.o(H, new zu4(this, (byte) 3));
+        return e4.o(H, new bv4(this, (byte) 3));
     }
 
     @Override // yb1
     public final void I(String str) {
         String c = v11.c(str);
         if (TextUtils.isEmpty(c)) {
-            bm.f3(new in6((byte) 17));
+            bm.f3(new kn6((byte) 17));
         } else {
-            ij7.s1(this.b).a2().a(c, null, new v25((e) this.c, (byte) 1));
+            lj7.s1(this.b).a2().a(c, null, new x25((e) this.c, (byte) 1));
         }
     }
 
@@ -158,8 +158,8 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // il0
-    public final le6 N(byte[] bArr) {
-        return e4.o(((il0) this.c).N(bArr), new zu4(this, (byte) 3));
+    public final ne6 N(byte[] bArr) {
+        return e4.o(((il0) this.c).N(bArr), new bv4(this, (byte) 3));
     }
 
     @Override // gz2
@@ -245,8 +245,8 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
 
     public final int Y(int i, int i2) {
         int k0 = k0();
-        if (k0 < 0 || k0 > i || ((k0 * i2) << 2) > ((sad) this.c).d - this.b) {
-            throw sad.a();
+        if (k0 < 0 || k0 > i || ((k0 * i2) << 2) > ((bbd) this.c).d - this.b) {
+            throw bbd.a();
         }
         return k0;
     }
@@ -312,9 +312,9 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         eeVar.setCanceledOnTouchOutside(true);
         eeVar.setOnCancelListener(null);
         eeVar.setOnDismissListener(null);
-        i87 i87Var = bdVar.h;
-        if (i87Var != null) {
-            eeVar.setOnKeyListener(i87Var);
+        l87 l87Var = bdVar.h;
+        if (l87Var != null) {
+            eeVar.setOnKeyListener(l87Var);
         }
         return eeVar;
     }
@@ -329,72 +329,72 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final ngc a0(int i, u69 u69Var) {
-        String str = (String) u69Var.c;
+    public final ugc a0(int i, x69 x69Var) {
+        String str = (String) x69Var.c;
         if (i != 2) {
             if (i == 3 || i == 4) {
-                return new qf8(new lo7(str, u69Var.a(), "video/mp2t"));
+                return new tf8(new oo7(str, x69Var.a(), "video/mp2t"));
             }
             if (i == 21) {
-                return new qf8(new lv3());
+                return new tf8(new nv3());
             }
             if (i == 27) {
                 if (l0(4)) {
                     return null;
                 }
-                return new qf8(new mk5(new j8a(j0(u69Var), (byte) 0), l0(1), l0(8)));
+                return new tf8(new ok5(new m8a(j0(x69Var), (byte) 0), l0(1), l0(8)));
             }
             if (i == 36) {
-                return new qf8(new ok5(new j8a(j0(u69Var), (byte) 0)));
+                return new tf8(new qk5(new m8a(j0(x69Var), (byte) 0)));
             }
             if (i == 45) {
-                return new qf8(new no7());
+                return new tf8(new qo7());
             }
             if (i == 89) {
-                return new qf8(new lv3((List) u69Var.d));
+                return new tf8(new nv3((List) x69Var.d));
             }
             if (i == 172) {
-                return new qf8(new g4(str, u69Var.a(), "video/mp2t", (byte) 1));
+                return new tf8(new g4(str, x69Var.a(), "video/mp2t", (byte) 1));
             }
             if (i == 257) {
-                return new f7a(new jp3("application/vnd.dvb.ait", (byte) 25));
+                return new i7a(new lp3("application/vnd.dvb.ait", (byte) 25));
             }
             if (i != 138) {
                 if (i == 139) {
-                    return new qf8(new vu3(str, u69Var.a(), 5408));
+                    return new tf8(new xu3(str, x69Var.a(), 5408));
                 }
                 switch (i) {
                     case 15:
                         if (l0(2)) {
                             return null;
                         }
-                        return new qf8(new pb(u69Var.a(), str, "video/mp2t", false));
+                        return new tf8(new pb(x69Var.a(), str, "video/mp2t", false));
                     case 16:
-                        return new qf8(new jk5(new j8a(j0(u69Var), (byte) 1)));
+                        return new tf8(new lk5(new m8a(j0(x69Var), (byte) 1)));
                     case 17:
                         if (l0(2)) {
                             return null;
                         }
-                        return new qf8(new c66(str, u69Var.a()));
+                        return new tf8(new e66(str, x69Var.a()));
                     default:
                         switch (i) {
                             case 128:
                                 break;
-                            case ov7.M1 /* 129 */:
-                                return new qf8(new g4(str, u69Var.a(), "video/mp2t", (byte) 0));
-                            case ov7.N1 /* 130 */:
+                            case rv7.M1 /* 129 */:
+                                return new tf8(new g4(str, x69Var.a(), "video/mp2t", (byte) 0));
+                            case rv7.N1 /* 130 */:
                                 if (!l0(64)) {
                                     return null;
                                 }
                                 break;
                             default:
                                 switch (i) {
-                                    case ov7.R1 /* 134 */:
+                                    case rv7.R1 /* 134 */:
                                         if (l0(16)) {
                                             return null;
                                         }
-                                        return new f7a(new jp3("application/x-scte35", (byte) 25));
-                                    case ov7.S1 /* 135 */:
+                                        return new i7a(new lp3("application/x-scte35", (byte) 25));
+                                    case rv7.S1 /* 135 */:
                                         break;
                                     case 136:
                                         break;
@@ -404,9 +404,9 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
                         }
                 }
             }
-            return new qf8(new vu3(str, u69Var.a(), TLObject.FLAG_12));
+            return new tf8(new xu3(str, x69Var.a(), TLObject.FLAG_12));
         }
-        return new qf8(new gk5(new j8a(j0(u69Var), (byte) 1), "video/mp2t"));
+        return new tf8(new ik5(new m8a(j0(x69Var), (byte) 1), "video/mp2t"));
     }
 
     @Override // gz2
@@ -470,10 +470,10 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     public final int f0(Bitmap bitmap) {
-        dnc dncVar = (dnc) this.c;
-        if (dncVar.c(bitmap)) {
+        knc kncVar = (knc) this.c;
+        if (kncVar.c(bitmap)) {
             this.b = bitmap.getPixel(bitmap.getWidth() / 2, bitmap.getHeight() / 2) | (-16777216);
-            dncVar.f(bitmap);
+            kncVar.f(bitmap);
         }
         return this.b;
     }
@@ -487,7 +487,7 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         if (i >= 0 && i < this.b) {
             return ((long[]) this.c)[i];
         }
-        ei6.h(this.b, ms9.l(i, "Invalid index ", ", size is "));
+        gi6.h(this.b, ps9.l(i, "Invalid index ", ", size is "));
         return 0L;
     }
 
@@ -501,21 +501,16 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         return false;
     }
 
-    @Override // gz2
-    public final boolean i() {
-        return false;
-    }
-
     public final boolean i0(int i) {
         return (e0(i / 8) & (1 << (i % 8))) != 0;
     }
 
     @Override // gz2
-    public final boolean j(int i) {
+    public final boolean j() {
         return false;
     }
 
-    public final List j0(u69 u69Var) {
+    public final List j0(x69 x69Var) {
         String str;
         int i;
         List list;
@@ -523,16 +518,16 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         if (l0(32)) {
             return list2;
         }
-        p68 p68Var = new p68(u69Var.b);
-        while (p68Var.a() > 0) {
-            int A = p68Var.A();
-            int A2 = p68Var.b + p68Var.A();
+        s68 s68Var = new s68(x69Var.b);
+        while (s68Var.a() > 0) {
+            int A = s68Var.A();
+            int A2 = s68Var.b + s68Var.A();
             if (A == 134) {
                 ArrayList arrayList = new ArrayList();
-                int A3 = p68Var.A() & 31;
+                int A3 = s68Var.A() & 31;
                 for (int i2 = 0; i2 < A3; i2++) {
-                    String y = p68Var.y(3, StandardCharsets.UTF_8);
-                    int A4 = p68Var.A();
+                    String y = s68Var.y(3, StandardCharsets.UTF_8);
+                    int A4 = s68Var.A();
                     boolean z = (A4 & 128) != 0;
                     if (z) {
                         i = A4 & 63;
@@ -541,8 +536,8 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
                         str = "application/cea-608";
                         i = 1;
                     }
-                    byte A5 = (byte) p68Var.A();
-                    p68Var.O(1);
+                    byte A5 = (byte) s68Var.A();
+                    s68Var.O(1);
                     if (z) {
                         boolean z2 = (A5 & 64) != 0;
                         byte[] bArr = dn2.a;
@@ -550,28 +545,33 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
                     } else {
                         list = null;
                     }
-                    es4 es4Var = new es4();
-                    es4Var.s = qm7.n(str);
-                    es4Var.d = y;
-                    es4Var.S = i;
-                    es4Var.v = list;
-                    arrayList.add(new fs4(es4Var));
+                    gs4 gs4Var = new gs4();
+                    gs4Var.s = tm7.n(str);
+                    gs4Var.d = y;
+                    gs4Var.S = i;
+                    gs4Var.v = list;
+                    arrayList.add(new hs4(gs4Var));
                 }
                 list2 = arrayList;
             }
-            p68Var.N(A2);
+            s68Var.N(A2);
         }
         return list2;
+    }
+
+    @Override // gz2
+    public final boolean k(int i) {
+        return false;
     }
 
     public final int k0() {
         int i = this.b;
         int i2 = i + 4;
-        sad sadVar = (sad) this.c;
-        if (i2 > sadVar.d) {
-            throw sad.a();
+        bbd bbdVar = (bbd) this.c;
+        if (i2 > bbdVar.d) {
+            throw bbd.a();
         }
-        int i3 = sadVar.a.getInt(i);
+        int i3 = bbdVar.a.getInt(i);
         this.b += 4;
         return i3;
     }
@@ -590,11 +590,6 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         this.b++;
     }
 
-    @Override // gz2
-    public final boolean n() {
-        return false;
-    }
-
     public final void n0(byte[] bArr) {
         int capacity = ((ByteBuffer) this.c).capacity();
         int i = this.b;
@@ -603,6 +598,11 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         }
         ((ByteBuffer) this.c).put(bArr);
         this.b += bArr.length;
+    }
+
+    @Override // gz2
+    public final boolean o() {
+        return false;
     }
 
     public final int o0(int[] iArr, int i) {
@@ -621,21 +621,21 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         return i5;
     }
 
-    @Override // kpc
+    @Override // rpc
     public final void onStateChanged(boolean z, int i) {
         bm.f3(new au((Object) this, this.b, i, (byte) 10));
     }
 
-    @Override // kpc
+    @Override // rpc
     public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
         return false;
     }
 
     public final long p0(yd3 yd3Var) {
-        p68 p68Var = (p68) this.c;
+        s68 s68Var = (s68) this.c;
         int i = 0;
-        yd3Var.f(p68Var.a, 0, 1, false);
-        int i2 = p68Var.a[0] & 255;
+        yd3Var.f(s68Var.a, 0, 1, false);
+        int i2 = s68Var.a[0] & 255;
         if (i2 == 0) {
             return Long.MIN_VALUE;
         }
@@ -646,10 +646,10 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
             i4++;
         }
         int i5 = i2 & (~i3);
-        yd3Var.f(p68Var.a, 1, i4, false);
+        yd3Var.f(s68Var.a, 1, i4, false);
         while (i < i4) {
             i++;
-            i5 = (i5 << 8) + (p68Var.a[i] & 255);
+            i5 = (i5 << 8) + (s68Var.a[i] & 255);
         }
         this.b = i4 + 1 + this.b;
         return i5;
@@ -660,7 +660,7 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         int i = this.b;
         for (int i2 = 0; i2 < i; i2++) {
             if (objArr[i2] == obj) {
-                irb.b("Already in the pool!");
+                prb.b("Already in the pool!");
                 return;
             }
         }
@@ -683,28 +683,28 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         return bArr;
     }
 
-    @Override // gz2
-    public final boolean t() {
-        return true;
-    }
-
     public final String toString() {
         switch (this.a) {
             case 19:
-                su5 su5Var = (su5) this.c;
-                int i = su5Var.b;
+                uu5 uu5Var = (uu5) this.c;
+                int i = uu5Var.b;
                 ArrayList arrayList = new ArrayList(i);
                 for (int i2 = 0; i2 < i; i2++) {
-                    arrayList.add(gmc.f0(su5Var.b(i2)));
+                    arrayList.add(nmc.f0(uu5Var.b(i2)));
                 }
-                return "UnsupportedBrands{major=" + gmc.f0(this.b) + ", compatible=" + arrayList + "}";
+                return "UnsupportedBrands{major=" + nmc.f0(this.b) + ", compatible=" + arrayList + "}";
             default:
                 return super.toString();
         }
     }
 
     @Override // gz2
-    public final xa7 x() {
+    public final boolean u() {
+        return true;
+    }
+
+    @Override // gz2
+    public final ab7 x() {
         return null;
     }
 
@@ -713,7 +713,7 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         return false;
     }
 
-    @Override // kpc
+    @Override // rpc
     public final void onRenderedFirstFrame() {
     }
 
@@ -730,11 +730,11 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // gz2
-    public final void p() {
+    public final void q() {
     }
 
     @Override // gz2
-    public final void q() {
+    public final void r() {
     }
 
     @Override // gz2
@@ -746,11 +746,11 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // gz2
-    public final void J(gga ggaVar) {
+    public final void J(jga jgaVar) {
     }
 
     @Override // yb1
-    public final void P1(oo7 oo7Var) {
+    public final void P1(ro7 ro7Var) {
     }
 
     @Override // gz2
@@ -758,39 +758,39 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // gz2
-    public final void l(String str) {
+    public final void m(String str) {
     }
 
     @Override // gz2
-    public final void m(TLRPC.Document document) {
+    public final void n(TLRPC.Document document) {
     }
 
-    @Override // gz2
-    public final void o(TLRPC.Document document) {
-    }
-
-    @Override // kpc
+    @Override // rpc
     public final void onRenderedFirstFrame(ok okVar) {
     }
 
-    @Override // kpc
+    @Override // rpc
     public final void onSeekFinished(ok okVar) {
     }
 
-    @Override // kpc
+    @Override // rpc
     public final void onSeekStarted(ok okVar) {
     }
 
-    @Override // kpc
+    @Override // rpc
     public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 
     @Override // gz2
-    public final void r(TLRPC.Document document) {
+    public final void p(TLRPC.Document document) {
     }
 
     @Override // gz2
-    public final void v(String str) {
+    public final void s(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void w(String str) {
     }
 
     @Override // gz2
@@ -805,12 +805,12 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
     }
 
-    @Override // kpc
-    public final void onError(mpc mpcVar, Exception exc) {
+    @Override // rpc
+    public final void onError(tpc tpcVar, Exception exc) {
     }
 
     @Override // gz2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
     }
 
     public /* synthetic */ qd(int i, Object obj, byte b) {
@@ -827,7 +827,7 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
 
     public qd(mv2 mv2Var, int i) {
         this.a = (byte) 22;
-        z6f.h(mv2Var);
+        j7f.h(mv2Var);
         this.c = mv2Var;
         this.b = i;
     }
@@ -836,13 +836,13 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         this.a = b;
         switch (b) {
             case 7:
-                this.c = new rr3[2];
+                this.c = new tr3[2];
                 break;
             case 15:
-                this.c = new p68(8);
+                this.c = new s68(8);
                 break;
             case 20:
-                this.c = new dnc();
+                this.c = new knc();
                 break;
             default:
                 this.b = 0;
@@ -852,27 +852,27 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
     }
 
     @Override // gz2
-    public final void w(CharSequence charSequence, String str, tx1 tx1Var) {
+    public final void i(CharSequence charSequence, String str, ux1 ux1Var) {
     }
 
     public qd(int[] iArr, int i) {
         this.a = (byte) 19;
         this.b = i;
-        su5 su5Var = su5.c;
+        uu5 uu5Var = uu5.c;
         if (iArr != null && iArr.length != 0) {
             int[] copyOf = Arrays.copyOf(iArr, iArr.length);
-            su5Var = new su5(copyOf, copyOf.length);
+            uu5Var = new uu5(copyOf, copyOf.length);
         }
-        this.c = su5Var;
+        this.c = uu5Var;
     }
 
     public /* synthetic */ qd(byte b, boolean z) {
         this.a = b;
     }
 
-    public qd(sad sadVar) {
+    public qd(bbd bbdVar) {
         this.a = (byte) 21;
-        this.c = sadVar;
+        this.c = bbdVar;
         this.b = 20;
     }
 
@@ -891,15 +891,15 @@ public final class qd implements gz2, kpc, yb1, il0, hxa {
         }
     }
 
-    @Override // kpc
+    @Override // rpc
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
     }
 
     @Override // gz2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 
     @Override // gz2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

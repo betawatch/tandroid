@@ -7,9 +7,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class sf3 extends saf {
+public final class sf3 extends cbf {
     public final Object a = new Object();
     public final ExecutorService b = Executors.newFixedThreadPool(4, new rf3());
     public volatile Handler c;

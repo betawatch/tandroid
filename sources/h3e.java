@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class h3e {
-    public void a() {
-    }
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public void b(int i, int i2) {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class h3e extends xqd implements s8e {
+    public static s8e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        return queryLocalInterface instanceof s8e ? (s8e) queryLocalInterface : new zwd(iBinder);
     }
 }

@@ -4,9 +4,9 @@ import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ke0 implements omc, vd {
+public final /* synthetic */ class ke0 implements vmc, vd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ me0 b;
 
@@ -15,16 +15,16 @@ public final /* synthetic */ class ke0 implements omc, vd {
         this.b = me0Var;
     }
 
-    @Override // omc
+    @Override // vmc
     public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        zhc zhcVar = (zhc) obj;
+        gic gicVar = (gic) obj;
         final View view = (View) obj2;
         final me0 me0Var = this.b;
-        if (me0Var.c.h(zhcVar)) {
+        if (me0Var.c.h(gicVar)) {
             return;
         }
-        int i = zhcVar.d;
-        if (i == 2 || zhcVar.a == 17) {
+        int i = gicVar.d;
+        if (i == 2 || gicVar.a == 17) {
             Bundle bundle = new Bundle();
             bundle.putLong("user_id", me0Var.getUserConfig().e());
             bundle.putInt("chatMode", 5);
@@ -74,7 +74,7 @@ public final /* synthetic */ class ke0 implements omc, vd {
             me0Var.a0(true);
         } else {
             if (i == 8) {
-                dk.x(me0Var.getParentActivity(), fi6.M0(2131752798, null), fi6.M0(2131752800, null), me0Var.F, new bk() { // from class: le0
+                dk.x(me0Var.getParentActivity(), hi6.M0(2131752798, null), hi6.M0(2131752800, null), me0Var.F, new bk() { // from class: le0
                     @Override // bk
                     public final void H(int i2, int i3, boolean z) {
                         byte b3 = b2;
@@ -83,12 +83,12 @@ public final /* synthetic */ class ke0 implements omc, vd {
                         switch (b3) {
                             case 0:
                                 me0Var2.F = i2;
-                                ((pub) view2).w(fi6.Q(i2), true);
+                                ((wub) view2).w(hi6.Q(i2), true);
                                 me0Var2.a0(true);
                                 break;
                             default:
                                 me0Var2.G = i2;
-                                ((pub) view2).w(fi6.Q(i2), true);
+                                ((wub) view2).w(hi6.Q(i2), true);
                                 me0Var2.a0(true);
                                 break;
                         }
@@ -97,7 +97,7 @@ public final /* synthetic */ class ke0 implements omc, vd {
                 return;
             }
             if (i == 9) {
-                dk.x(me0Var.getParentActivity(), fi6.M0(2131752801, null), fi6.M0(2131752800, null), me0Var.G, new bk() { // from class: le0
+                dk.x(me0Var.getParentActivity(), hi6.M0(2131752801, null), hi6.M0(2131752800, null), me0Var.G, new bk() { // from class: le0
                     @Override // bk
                     public final void H(int i2, int i3, boolean z) {
                         byte b3 = b;
@@ -106,12 +106,12 @@ public final /* synthetic */ class ke0 implements omc, vd {
                         switch (b3) {
                             case 0:
                                 me0Var2.F = i2;
-                                ((pub) view2).w(fi6.Q(i2), true);
+                                ((wub) view2).w(hi6.Q(i2), true);
                                 me0Var2.a0(true);
                                 break;
                             default:
                                 me0Var2.G = i2;
-                                ((pub) view2).w(fi6.Q(i2), true);
+                                ((wub) view2).w(hi6.Q(i2), true);
                                 me0Var2.a0(true);
                                 break;
                         }
@@ -120,7 +120,7 @@ public final /* synthetic */ class ke0 implements omc, vd {
             } else if (i == 10) {
                 boolean z = !me0Var.w;
                 me0Var.w = z;
-                ((tub) view).setChecked(z);
+                ((avb) view).setChecked(z);
                 me0Var.a0(true);
             }
         }

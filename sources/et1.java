@@ -4,10 +4,10 @@ import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class et1 extends um8 {
-    @Override // um8
+public final class et1 extends xm8 {
+    @Override // xm8
     public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
         if (f > 0.0f) {
             ViewGroup viewGroup = this.e;
@@ -21,7 +21,7 @@ public final class et1 extends um8 {
                 canvas.translate(f2, f3 + yd2Var.getPaddingTop());
                 yd2Var.ec = true;
                 yd2Var.i1(canvas);
-                if (yd2Var.M3() && yd2Var.getCurrentMessagesGroup() == null) {
+                if (yd2Var.N3() && yd2Var.getCurrentMessagesGroup() == null) {
                     yd2Var.y1(1.0f, canvas, false);
                 }
                 yd2Var.ec = false;

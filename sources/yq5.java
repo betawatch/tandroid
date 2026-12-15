@@ -1,27 +1,43 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yq5 {
-    public static final yq5 a;
-    public static final yq5 b;
-    public static final /* synthetic */ yq5[] c;
+public interface yq5 {
+    boolean a();
 
-    static {
-        yq5 yq5Var = new yq5("BACK", 0);
-        a = yq5Var;
-        yq5 yq5Var2 = new yq5("MENU", 1);
-        b = yq5Var2;
-        c = new yq5[]{yq5Var, yq5Var2};
-    }
+    void b(boolean z, boolean z2);
 
-    public static yq5 valueOf(String str) {
-        return (yq5) Enum.valueOf(yq5.class, str);
-    }
+    void c(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
 
-    public static yq5[] values() {
-        return (yq5[]) c.clone();
-    }
+    boolean g();
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    ab7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean k();
+
+    boolean l();
 }

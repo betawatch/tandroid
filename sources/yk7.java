@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yk7 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,17 +29,17 @@ public final /* synthetic */ class yk7 implements Runnable {
         Object obj = this.f;
         switch (b) {
             case 0:
-                ((wl7) obj).E1(i4, i3, i2, i);
+                ((zl7) obj).F1(i4, i3, i2, i);
                 break;
             default:
-                ywb ywbVar = (ywb) obj;
-                ywbVar.J = null;
-                ywbVar.h = i4;
-                ywbVar.n = i3;
-                ywbVar.e = i2;
-                ywbVar.f = i;
-                ywbVar.g();
-                ywbVar.requestLayout();
+                fxb fxbVar = (fxb) obj;
+                fxbVar.J = null;
+                fxbVar.h = i4;
+                fxbVar.n = i3;
+                fxbVar.e = i2;
+                fxbVar.f = i;
+                fxbVar.g();
+                fxbVar.requestLayout();
                 break;
         }
     }

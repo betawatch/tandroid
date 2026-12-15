@@ -9,12 +9,12 @@ import android.graphics.RuntimeShader;
 import android.graphics.Shader;
 import android.os.Build;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public abstract class hc implements g6d {
+public abstract class hc implements q6d {
     public final Paint a;
     public final RuntimeShader b;
-    public final ula c;
+    public final xla c;
     public final float[] d;
     public final Matrix e;
     public final Matrix f;
@@ -23,7 +23,7 @@ public abstract class hc implements g6d {
     public hc(String str) {
         Paint paint = new Paint();
         this.a = paint;
-        this.c = new ula(Shader.TileMode.REPEAT);
+        this.c = new xla(Shader.TileMode.REPEAT);
         this.d = new float[4];
         this.e = new Matrix();
         this.f = new Matrix();
@@ -32,60 +32,60 @@ public abstract class hc implements g6d {
         paint.setShader(b);
     }
 
-    public final void a(Canvas canvas, u5d u5dVar) {
-        int i = u5dVar.a;
+    public final void a(Canvas canvas, e6d e6dVar) {
+        int i = e6dVar.a;
         Paint paint = this.a;
         if (i >= 255) {
             paint.setXfermode(nc.a);
-            paint.setAlpha(ov7.d4);
+            paint.setAlpha(rv7.d4);
         } else {
             paint.setXfermode(null);
-            paint.setAlpha(u5dVar.a);
+            paint.setAlpha(e6dVar.a);
         }
-        canvas.drawRect(u5dVar.b, paint);
+        canvas.drawRect(e6dVar.b, paint);
     }
 
-    public final boolean b(u5d u5dVar) {
+    public final boolean b(e6d e6dVar) {
         boolean z = this.h;
         Matrix matrix = this.f;
-        if (z && matrix.equals(u5dVar.c)) {
+        if (z && matrix.equals(e6dVar.c)) {
             return false;
         }
         this.h = true;
-        matrix.set(u5dVar.c);
+        matrix.set(e6dVar.c);
         return true;
     }
 
-    public final void c(String str, ula ulaVar, Bitmap bitmap, Matrix matrix, boolean z) {
-        if (ulaVar.c(bitmap) || z) {
-            ulaVar.d.setLocalMatrix(matrix);
-            this.b.setInputBuffer(str, ulaVar.d);
+    public final void c(String str, xla xlaVar, Bitmap bitmap, Matrix matrix, boolean z) {
+        if (xlaVar.c(bitmap) || z) {
+            xlaVar.d.setLocalMatrix(matrix);
+            this.b.setInputBuffer(str, xlaVar.d);
         }
     }
 
-    public final void d(u5d u5dVar) {
-        Bitmap bitmap = u5dVar.k;
-        Matrix matrix = u5dVar.d;
-        ula ulaVar = this.c;
-        boolean c = ulaVar.c(bitmap);
+    public final void d(e6d e6dVar) {
+        Bitmap bitmap = e6dVar.k;
+        Matrix matrix = e6dVar.d;
+        xla xlaVar = this.c;
+        boolean c = xlaVar.c(bitmap);
         Matrix matrix2 = this.e;
         if (c || !matrix2.equals(matrix)) {
             matrix2.set(matrix);
-            ulaVar.d.setLocalMatrix(matrix);
+            xlaVar.d.setLocalMatrix(matrix);
             float[] fArr = this.d;
-            ula.d(matrix, fArr);
+            xla.d(matrix, fArr);
             boolean z = false;
-            if (ula.a(fArr[0]) && ula.a(fArr[1])) {
+            if (xla.a(fArr[0]) && xla.a(fArr[1])) {
                 z = true;
             }
-            if (ulaVar.c != z) {
-                ulaVar.c = z;
-                BitmapShader bitmapShader = ulaVar.d;
+            if (xlaVar.c != z) {
+                xlaVar.c = z;
+                BitmapShader bitmapShader = xlaVar.d;
                 if (bitmapShader != null && Build.VERSION.SDK_INT >= 33) {
                     bitmapShader.setFilterMode(z ? 1 : 2);
                 }
             }
-            this.b.setInputBuffer("shaderPattern", ulaVar.d);
+            this.b.setInputBuffer("shaderPattern", xlaVar.d);
         }
     }
 }

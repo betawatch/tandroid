@@ -1,27 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vfb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xfb b;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public /* synthetic */ vfb(xfb xfbVar, byte b) {
-        this.a = b;
-        this.b = xfbVar;
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class vfb {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xfb xfbVar = this.b;
-        switch (b) {
-            case 0:
-                xfbVar.e();
-                break;
-            default:
-                xfbVar.b();
-                break;
-        }
+    public static vfb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        vfb vfbVar = new vfb();
+        vfbVar.a = tL_storyAlbum.album_id;
+        vfbVar.b = tL_storyAlbum.title;
+        vfbVar.c = tL_storyAlbum.icon_photo;
+        vfbVar.d = tL_storyAlbum.icon_video;
+        return vfbVar;
     }
 }

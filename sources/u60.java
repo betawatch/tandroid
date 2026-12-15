@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class u60 implements cz7 {
+public final class u60 implements fz7 {
     public static final u60 a = new u60();
-    public static final pe4 b = pe4.c("originAssociatedProductId");
+    public static final re4 b = re4.c("originAssociatedProductId");
 
-    @Override // j64
+    @Override // l64
     public final void a(Object obj, Object obj2) {
-        ((dz7) obj2).a(b, ((db0) ((xa4) obj)).a);
+        ((gz7) obj2).a(b, ((db0) ((za4) obj)).a);
     }
 }

@@ -1,200 +1,132 @@
 // default package
 
+import android.app.Person;
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.os.Parcelable;
+import android.content.pm.ShortcutInfo;
+import android.os.Build;
 import android.os.PersistableBundle;
 import android.text.TextUtils;
 import androidx.core.graphics.drawable.IconCompat;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class rta implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ jm9 c;
-    public final /* synthetic */ ShortcutInfoCompatSaverImpl d;
+public final class rta {
+    public Context a;
+    public String b;
+    public Intent[] c;
+    public ComponentName d;
+    public CharSequence e;
+    public CharSequence f;
+    public CharSequence g;
+    public IconCompat h;
+    public rf8[] i;
+    public Set j;
+    public sk6 k;
+    public boolean l;
+    public int m;
+    public PersistableBundle n;
 
-    public /* synthetic */ rta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, ArrayList arrayList, jm9 jm9Var, byte b) {
-        this.a = b;
-        this.d = shortcutInfoCompatSaverImpl;
-        this.b = arrayList;
-        this.c = jm9Var;
+    public static ArrayList a(Context context, List list) {
+        ArrayList arrayList = new ArrayList(list.size());
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            arrayList.add(new qta(context, (ShortcutInfo) it.next()).a());
+        }
+        return arrayList;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0035, code lost:
-    
-        if (r9 != 5) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x009c  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00a9  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0117 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        String str;
-        String str2;
-        ota otaVar;
-        of8[] of8VarArr;
-        PersistableBundle persistableBundle;
-        byte b = this.a;
-        jm9 jm9Var = this.c;
-        ArrayList arrayList = this.b;
-        ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = this.d;
-        switch (b) {
-            case 0:
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str3 = (String) obj;
-                    shortcutInfoCompatSaverImpl.b.remove(str3);
-                    le6 le6Var = (le6) shortcutInfoCompatSaverImpl.c.remove(str3);
-                    if (le6Var != null) {
-                        le6Var.cancel(false);
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(jm9Var);
-                break;
-            default:
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    ota otaVar2 = (ota) obj2;
-                    Set set = otaVar2.j;
-                    if (set != null && !set.isEmpty()) {
-                        IconCompat iconCompat = otaVar2.h;
-                        if (iconCompat != null) {
-                            int i3 = iconCompat.i();
-                            if (i3 != 1) {
-                                if (i3 == 2) {
-                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
-                                    str2 = null;
-                                    otaVar = new ota();
-                                    otaVar.a = otaVar2.a;
-                                    otaVar.b = otaVar2.b;
-                                    Intent[] intentArr = otaVar2.c;
-                                    otaVar.c = (Intent[]) Arrays.copyOf(intentArr, intentArr.length);
-                                    otaVar.d = otaVar2.d;
-                                    otaVar.e = otaVar2.e;
-                                    otaVar.f = otaVar2.f;
-                                    otaVar.g = otaVar2.g;
-                                    otaVar.h = otaVar2.h;
-                                    otaVar.k = otaVar2.k;
-                                    otaVar.l = otaVar2.l;
-                                    otaVar.m = otaVar2.m;
-                                    of8VarArr = otaVar2.i;
-                                    if (of8VarArr != null) {
-                                        otaVar.i = (of8[]) Arrays.copyOf(of8VarArr, of8VarArr.length);
-                                    }
-                                    if (otaVar2.j != null) {
-                                        otaVar.j = new HashSet(otaVar2.j);
-                                    }
-                                    persistableBundle = otaVar2.n;
-                                    if (persistableBundle != null) {
-                                        otaVar.n = persistableBundle;
-                                    }
-                                    otaVar.h = null;
-                                    if (TextUtils.isEmpty(otaVar.e)) {
-                                        ei6.j("Shortcut must have a non-empty label");
-                                        break;
-                                    } else {
-                                        Intent[] intentArr2 = otaVar.c;
-                                        if (intentArr2 == null || intentArr2.length == 0) {
-                                            ei6.j("Shortcut must have an intent");
-                                            break;
-                                        } else {
-                                            uta utaVar = new uta(otaVar, str, str2);
-                                            Bitmap f = str2 != null ? otaVar2.h.f() : null;
-                                            String str4 = otaVar2.b;
-                                            shortcutInfoCompatSaverImpl.b.put(str4, utaVar);
-                                            if (f != null) {
-                                                b1e b1eVar = new b1e((Object) shortcutInfoCompatSaverImpl, (Parcelable) f, (Object) str2, (byte) 11);
-                                                jm9 jm9Var2 = new jm9();
-                                                shortcutInfoCompatSaverImpl.e.submit(new tw4((Object) jm9Var2, (Object) b1eVar, (byte) 14));
-                                                le6 le6Var2 = (le6) shortcutInfoCompatSaverImpl.c.put(str4, jm9Var2);
-                                                if (le6Var2 != null) {
-                                                    le6Var2.cancel(false);
-                                                }
-                                                jm9Var2.b(new b02(this, str4, jm9Var2, (byte) 3), shortcutInfoCompatSaverImpl.d);
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    break;
-                                }
-                            }
-                            str2 = new File(shortcutInfoCompatSaverImpl.g, UUID.randomUUID().toString()).getAbsolutePath();
-                            str = null;
-                            otaVar = new ota();
-                            otaVar.a = otaVar2.a;
-                            otaVar.b = otaVar2.b;
-                            Intent[] intentArr3 = otaVar2.c;
-                            otaVar.c = (Intent[]) Arrays.copyOf(intentArr3, intentArr3.length);
-                            otaVar.d = otaVar2.d;
-                            otaVar.e = otaVar2.e;
-                            otaVar.f = otaVar2.f;
-                            otaVar.g = otaVar2.g;
-                            otaVar.h = otaVar2.h;
-                            otaVar.k = otaVar2.k;
-                            otaVar.l = otaVar2.l;
-                            otaVar.m = otaVar2.m;
-                            of8VarArr = otaVar2.i;
-                            if (of8VarArr != null) {
-                            }
-                            if (otaVar2.j != null) {
-                            }
-                            persistableBundle = otaVar2.n;
-                            if (persistableBundle != null) {
-                            }
-                            otaVar.h = null;
-                            if (TextUtils.isEmpty(otaVar.e)) {
-                            }
-                        }
-                        str = null;
-                        str2 = null;
-                        otaVar = new ota();
-                        otaVar.a = otaVar2.a;
-                        otaVar.b = otaVar2.b;
-                        Intent[] intentArr32 = otaVar2.c;
-                        otaVar.c = (Intent[]) Arrays.copyOf(intentArr32, intentArr32.length);
-                        otaVar.d = otaVar2.d;
-                        otaVar.e = otaVar2.e;
-                        otaVar.f = otaVar2.f;
-                        otaVar.g = otaVar2.g;
-                        otaVar.h = otaVar2.h;
-                        otaVar.k = otaVar2.k;
-                        otaVar.l = otaVar2.l;
-                        otaVar.m = otaVar2.m;
-                        of8VarArr = otaVar2.i;
-                        if (of8VarArr != null) {
-                        }
-                        if (otaVar2.j != null) {
-                        }
-                        persistableBundle = otaVar2.n;
-                        if (persistableBundle != null) {
-                        }
-                        otaVar.h = null;
-                        if (TextUtils.isEmpty(otaVar.e)) {
-                        }
-                    }
-                }
-                shortcutInfoCompatSaverImpl.h(jm9Var);
-                break;
+    public final Intent b() {
+        return this.c[r1.length - 1];
+    }
+
+    public final ShortcutInfo c() {
+        ShortcutInfo.Builder intents = new ShortcutInfo.Builder(this.a, this.b).setShortLabel(this.e).setIntents(this.c);
+        IconCompat iconCompat = this.h;
+        if (iconCompat != null) {
+            intents.setIcon(t0f.a(iconCompat, this.a));
         }
+        if (!TextUtils.isEmpty(this.f)) {
+            intents.setLongLabel(this.f);
+        }
+        if (!TextUtils.isEmpty(this.g)) {
+            intents.setDisabledMessage(this.g);
+        }
+        ComponentName componentName = this.d;
+        if (componentName != null) {
+            intents.setActivity(componentName);
+        }
+        Set<String> set = this.j;
+        if (set != null) {
+            intents.setCategories(set);
+        }
+        intents.setRank(this.m);
+        PersistableBundle persistableBundle = this.n;
+        if (persistableBundle != null) {
+            intents.setExtras(persistableBundle);
+        }
+        int i = 0;
+        if (Build.VERSION.SDK_INT >= 29) {
+            rf8[] rf8VarArr = this.i;
+            if (rf8VarArr != null && rf8VarArr.length > 0) {
+                int length = rf8VarArr.length;
+                Person[] personArr = new Person[length];
+                while (i < length) {
+                    rf8 rf8Var = this.i[i];
+                    rf8Var.getClass();
+                    personArr[i] = gp.G(rf8Var);
+                    i++;
+                }
+                intents.setPersons(personArr);
+            }
+            sk6 sk6Var = this.k;
+            if (sk6Var != null) {
+                intents.setLocusId(sk6Var.b);
+            }
+            intents.setLongLived(this.l);
+        } else {
+            PersistableBundle persistableBundle2 = this.n;
+            if (persistableBundle2 == null) {
+                persistableBundle2 = new PersistableBundle();
+                this.n = persistableBundle2;
+            }
+            rf8[] rf8VarArr2 = this.i;
+            if (rf8VarArr2 != null && rf8VarArr2.length > 0) {
+                persistableBundle2.putInt("extraPersonCount", rf8VarArr2.length);
+                while (i < this.i.length) {
+                    PersistableBundle persistableBundle3 = this.n;
+                    StringBuilder sb = new StringBuilder("extraPerson_");
+                    int i2 = i + 1;
+                    sb.append(i2);
+                    String sb2 = sb.toString();
+                    rf8 rf8Var2 = this.i[i];
+                    rf8Var2.getClass();
+                    PersistableBundle persistableBundle4 = new PersistableBundle();
+                    CharSequence charSequence = rf8Var2.a;
+                    persistableBundle4.putString("name", charSequence != null ? charSequence.toString() : null);
+                    persistableBundle4.putString("uri", rf8Var2.c);
+                    persistableBundle4.putString("key", rf8Var2.d);
+                    persistableBundle4.putBoolean("isBot", rf8Var2.e);
+                    persistableBundle4.putBoolean("isImportant", rf8Var2.f);
+                    persistableBundle3.putPersistableBundle(sb2, persistableBundle4);
+                    i = i2;
+                }
+            }
+            sk6 sk6Var2 = this.k;
+            if (sk6Var2 != null) {
+                this.n.putString("extraLocusId", sk6Var2.a);
+            }
+            this.n.putBoolean("extraLongLived", this.l);
+            intents.setExtras(this.n);
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            t4.l(intents);
+        }
+        return intents.build();
     }
 }

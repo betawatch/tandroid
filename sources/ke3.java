@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ke3 extends zxe implements Map {
+public final class ke3 extends jye implements Map {
     public final Map b;
 
     public ke3(Map map) {
@@ -26,36 +26,36 @@ public final class ke3 extends zxe implements Map {
 
     @Override // java.util.Map
     public final boolean containsValue(Object obj) {
-        hr6 hr6Var = new hr6(entrySet().iterator());
+        jr6 jr6Var = new jr6(entrySet().iterator());
         if (obj == null) {
-            while (hr6Var.hasNext()) {
-                if (hr6Var.next() == null) {
+            while (jr6Var.hasNext()) {
+                if (jr6Var.next() == null) {
                     return true;
                 }
             }
             return false;
         }
-        while (hr6Var.hasNext()) {
-            if (obj.equals(hr6Var.next())) {
+        while (jr6Var.hasNext()) {
+            if (obj.equals(jr6Var.next())) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // zxe
+    @Override // jye
     public final Object d() {
         return this.b;
     }
 
     @Override // java.util.Map
     public final Set entrySet() {
-        return p9f.b(this.b.entrySet(), new je3((byte) 0));
+        return z9f.b(this.b.entrySet(), new je3((byte) 0));
     }
 
     @Override // java.util.Map
     public final boolean equals(Object obj) {
-        return obj != null && u3f.b(this, obj);
+        return obj != null && e4f.b(this, obj);
     }
 
     @Override // java.util.Map
@@ -68,7 +68,7 @@ public final class ke3 extends zxe implements Map {
 
     @Override // java.util.Map
     public final int hashCode() {
-        return p9f.c(entrySet());
+        return z9f.c(entrySet());
     }
 
     @Override // java.util.Map
@@ -79,7 +79,7 @@ public final class ke3 extends zxe implements Map {
 
     @Override // java.util.Map
     public final Set keySet() {
-        return p9f.b(this.b.keySet(), new je3((byte) 1));
+        return z9f.b(this.b.keySet(), new je3((byte) 1));
     }
 
     @Override // java.util.Map

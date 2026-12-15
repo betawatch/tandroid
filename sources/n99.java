@@ -1,7 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface n99 {
-    void a(m99 m99Var, int i);
+public final class n99 {
+    public final String a;
+    public final String b;
+
+    public /* synthetic */ n99(s33 s33Var) {
+        this.a = s33Var.a;
+        this.b = s33Var.b;
+    }
 }

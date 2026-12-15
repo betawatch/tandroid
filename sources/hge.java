@@ -1,54 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class hge extends t2f {
-    private static final a4f zzd = new jkd((byte) 2);
-    private static final hge zze;
-    private static volatile jbf zzf;
-    private f4f zzc = t2f.i();
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.text.TextUtils;
+import com.google.android.gms.common.api.Status;
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [a4f, jkd] */
-    static {
-        hge hgeVar = new hge();
-        zze = hgeVar;
-        t2f.g(hge.class, hgeVar);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class hge extends th0 {
+    public final /* synthetic */ byte q = 0;
+    public final /* synthetic */ byte[] r;
+    public final /* synthetic */ String s;
+    public final Object t;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hge(nhd nhdVar, byte[] bArr, String str) {
+        super(p1a.a, nhdVar);
+        this.r = bArr;
+        this.s = str;
+        this.t = new uof(this);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, jbf] */
-    @Override // t2f
-    public final Object d(int i) {
-        jbf jbfVar;
-        switch (she.a[i - 1]) {
-            case 1:
-                return new hge();
-            case 2:
-                return new gge(zze);
-            case 3:
-                return new ybf(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", iie.h});
-            case 4:
-                return zze;
-            case 5:
-                jbf jbfVar2 = zzf;
-                if (jbfVar2 != null) {
-                    return jbfVar2;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult, uh0
+    public final /* bridge */ /* synthetic */ void a(dn9 dn9Var) {
+        switch (this.q) {
+            case 0:
+                a(dn9Var);
+                break;
+            default:
+                a(dn9Var);
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* bridge */ /* synthetic */ dn9 d(Status status) {
+        switch (this.q) {
+            case 0:
+                return new die(status, -1);
+            default:
+                return new ymf(status, null);
+        }
+    }
+
+    @Override // th0
+    public final void n(y55 y55Var) {
+        Parcel obtain;
+        Parcel obtain2;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.q;
+        String str = this.s;
+        byte[] bArr = this.r;
+        Object obj = this.t;
+        switch (b) {
+            case 0:
+                cfe cfeVar = (cfe) ((zze) y55Var).k();
+                wye wyeVar = new wye();
+                wyeVar.b = this;
+                obtain = Parcel.obtain();
+                obtain.writeInterfaceToken(cfeVar.c);
+                int i = swd.a;
+                obtain.writeStrongBinder(wyeVar);
+                obtain.writeString(str);
+                obtain.writeString((String) obj);
+                obtain.writeByteArray(bArr);
+                obtain2 = Parcel.obtain();
+                try {
+                    cfeVar.b.transact(12, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
                 }
-                synchronized (hge.class) {
-                    jbf jbfVar3 = zzf;
-                    jbfVar = jbfVar3;
-                    if (jbfVar3 == null) {
-                        ?? o2fVar = new o2f();
-                        zzf = o2fVar;
-                        jbfVar = o2fVar;
+            default:
+                gmd gmdVar = (gmd) y55Var;
+                uof uofVar = (uof) obj;
+                if (TextUtils.isEmpty(str)) {
+                    Context context = gmdVar.F;
+                    str = "";
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
+                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
+                            if (str2 != null) {
+                                str = str2;
+                            }
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
                     }
                 }
-                return jbfVar;
-            case 6:
-                return (byte) 1;
-            default:
-                oad.b();
-            case 7:
-                return null;
+                xre xreVar = (xre) gmdVar.k();
+                obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
+                int i2 = qwd.a;
+                if (uofVar == null) {
+                    obtain.writeStrongBinder(null);
+                } else {
+                    obtain.writeStrongBinder(uofVar);
+                }
+                obtain.writeByteArray(bArr);
+                obtain.writeString(str);
+                obtain2 = Parcel.obtain();
+                try {
+                    xreVar.a.transact(7, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                }
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hge(nhd nhdVar, String str, String str2, byte[] bArr) {
+        super(p7d.a, nhdVar);
+        this.s = str;
+        this.t = str2;
+        this.r = bArr;
     }
 }

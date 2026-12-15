@@ -1,80 +1,85 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateInterpolator;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.PathInterpolator;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class ucd {
-    public final edd a;
-    public sw5[] b;
+public final class ucd extends xcd {
+    public static final PathInterpolator e = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
+    public static final ub4 f = new ub4((byte) 0);
+    public static final DecelerateInterpolator g = new DecelerateInterpolator(1.5f);
+    public static final AccelerateInterpolator h = new AccelerateInterpolator(1.5f);
 
-    public ucd() {
-        this(new edd());
-    }
-
-    public final void a() {
-        sw5[] sw5VarArr = this.b;
-        if (sw5VarArr != null) {
-            sw5 sw5Var = sw5VarArr[0];
-            sw5 sw5Var2 = sw5VarArr[1];
-            edd eddVar = this.a;
-            if (sw5Var2 == null) {
-                sw5Var2 = eddVar.a.f(2);
-            }
-            if (sw5Var == null) {
-                sw5Var = eddVar.a.f(1);
-            }
-            h(sw5.a(sw5Var, sw5Var2));
-            sw5 sw5Var3 = this.b[cef.a(16)];
-            if (sw5Var3 != null) {
-                g(sw5Var3);
-            }
-            sw5 sw5Var4 = this.b[cef.a(32)];
-            if (sw5Var4 != null) {
-                e(sw5Var4);
-            }
-            sw5 sw5Var5 = this.b[cef.a(64)];
-            if (sw5Var5 != null) {
-                i(sw5Var5);
-            }
-        }
-    }
-
-    public abstract edd b();
-
-    public void c(int i, sw5 sw5Var) {
-        if (this.b == null) {
-            this.b = new sw5[10];
-        }
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            if ((i & i2) != 0) {
-                this.b[cef.a(i2)] = sw5Var;
-            }
-        }
-    }
-
-    public void d(int i, sw5 sw5Var) {
-        if (i != 8) {
+    public static void e(View view, ycd ycdVar) {
+        lcd i = i(view);
+        if (i != null) {
+            i.b(ycdVar);
             return;
         }
-        ei6.j("Ignoring visibility inset not available for IME");
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                e(viewGroup.getChildAt(i2), ycdVar);
+            }
+        }
     }
 
-    public abstract void f(sw5 sw5Var);
-
-    public abstract void h(sw5 sw5Var);
-
-    public ucd(edd eddVar) {
-        this.a = eddVar;
+    public static void f(View view, ycd ycdVar, ndd nddVar, boolean z) {
+        lcd i = i(view);
+        if (i != null) {
+            i.a = nddVar;
+            if (!z) {
+                i.c(ycdVar);
+                z = true;
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                f(viewGroup.getChildAt(i2), ycdVar, nddVar, z);
+            }
+        }
     }
 
-    public void e(sw5 sw5Var) {
+    public static void g(View view, ndd nddVar, List list) {
+        lcd i = i(view);
+        if (i != null) {
+            i.d(nddVar, list);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                g(viewGroup.getChildAt(i2), nddVar, list);
+            }
+        }
     }
 
-    public void g(sw5 sw5Var) {
+    public static void h(View view, ycd ycdVar, eza ezaVar) {
+        lcd i = i(view);
+        if (i != null) {
+            i.e(ycdVar, ezaVar);
+            return;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view;
+            for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
+                h(viewGroup.getChildAt(i2), ycdVar, ezaVar);
+            }
+        }
     }
 
-    public void i(sw5 sw5Var) {
-    }
-
-    public void j(int i, boolean z) {
+    public static lcd i(View view) {
+        Object tag = view.getTag(R.id.tag_window_insets_animation_callback);
+        if (tag instanceof tcd) {
+            return ((tcd) tag).a;
+        }
+        return null;
     }
 }

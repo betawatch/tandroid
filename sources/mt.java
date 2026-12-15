@@ -2,7 +2,7 @@
 
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class mt implements Iterator {
     public int a;
@@ -35,7 +35,7 @@ public final class mt implements Iterator {
     public final Object next() {
         Object f;
         if (!hasNext()) {
-            e95.p();
+            g95.p();
             return null;
         }
         int i = this.b;
@@ -60,7 +60,7 @@ public final class mt implements Iterator {
     @Override // java.util.Iterator
     public final void remove() {
         if (!this.c) {
-            irb.b("Call next() before removing an element.");
+            prb.b("Call next() before removing an element.");
             return;
         }
         int i = this.b - 1;

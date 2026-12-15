@@ -1,27 +1,27 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zua {
-    public static final zua a;
-    public static final zua b;
-    public static final /* synthetic */ zua[] c;
+public final /* synthetic */ class zua implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vva b;
 
-    static {
-        zua zuaVar = new zua("ICON", 0);
-        a = zuaVar;
-        zua zuaVar2 = new zua("TEXT", 1);
-        b = zuaVar2;
-        c = new zua[]{zuaVar, zuaVar2};
+    public /* synthetic */ zua(vva vvaVar, byte b) {
+        this.a = b;
+        this.b = vvaVar;
     }
 
-    public static zua valueOf(String str) {
-        return (zua) Enum.valueOf(zua.class, str);
-    }
-
-    public static zua[] values() {
-        return (zua[]) c.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vva vvaVar = this.b;
+        switch (b) {
+            case 0:
+                vvaVar.setVisibility(8);
+                break;
+            default:
+                vvaVar.setVisibility(8);
+                break;
+        }
     }
 }

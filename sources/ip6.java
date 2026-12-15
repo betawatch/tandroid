@@ -1,7 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class ip6 extends kt2 {
-    public abstract Object h(qw5 qw5Var);
+public final class ip6 {
+    public String a;
+    public final HashMap b = new HashMap();
 }

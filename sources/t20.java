@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class t20 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,8 +38,8 @@ public final class t20 implements Runnable {
                 break;
             default:
                 p30 p30Var2 = u20Var.I;
-                mpc mpcVar = MediaController.y().j0;
-                long U = mpcVar == null ? 0L : mpcVar.U();
+                tpc tpcVar = MediaController.y().j0;
+                long U = tpcVar == null ? 0L : tpcVar.U();
                 if (U != 0 && U != -9223372036854775807L) {
                     float f = p30Var2.x2;
                     long currentTimeMillis = System.currentTimeMillis();
@@ -52,18 +52,18 @@ public final class t20 implements Runnable {
                         f2 = 0.0f;
                     }
                     p30Var2.x2 = f2;
-                    xa7 xa7Var = MediaController.y().v0;
-                    if (xa7Var != null && xa7Var.K3()) {
-                        p30Var2.R0(xa7Var, false);
+                    ab7 ab7Var = MediaController.y().v0;
+                    if (ab7Var != null && ab7Var.K3()) {
+                        p30Var2.R0(ab7Var, false);
                     }
                     if (p30Var2.w2 == -1 && u20Var.w > 0) {
                         if (j2 > 200 || p30Var2.x2 == 0.0f) {
                             u20Var.y = currentTimeMillis;
                             if (p30Var2.x2 == 0.0f) {
                                 MediaController.y().f0(MediaController.y().v0, 0.0f);
-                                mpc mpcVar2 = MediaController.y().j0;
-                                if (mpcVar2 != null) {
-                                    mpcVar2.f0();
+                                tpc tpcVar2 = MediaController.y().j0;
+                                if (tpcVar2 != null) {
+                                    tpcVar2.f0();
                                 }
                             } else {
                                 MediaController.y().f0(MediaController.y().v0, f2);

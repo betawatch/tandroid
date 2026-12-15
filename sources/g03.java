@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class g03 extends d2 implements b03 {
     public static final f03 b = new f03(bm2.b, new e03((byte) 0));
@@ -14,12 +14,12 @@ public abstract class g03 extends d2 implements b03 {
     }
 
     public boolean d(d03 d03Var) {
-        return !(this instanceof nic);
+        return !(this instanceof uic);
     }
 
     public g03 e(int i) {
-        i3f.a(i);
-        return new ab6(this, i);
+        s3f.a(i);
+        return new cb6(this, i);
     }
 
     @Override // d2, d03
@@ -55,7 +55,7 @@ public abstract class g03 extends d2 implements b03 {
         } else if (bm2.b != c03Var) {
             return this;
         }
-        return s54.a;
+        return u54.a;
     }
 
     public String toString() {

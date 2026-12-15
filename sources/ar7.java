@@ -1,54 +1,19 @@
 // default package
 
-import java.io.Serializable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ar7 extends n28 implements Serializable {
-    public static final ar7 b = new ar7(0);
-    public static final ar7 c = new ar7(1);
-    public final /* synthetic */ byte a;
+public final class ar7 extends Exception {
+    public final int a;
 
-    public /* synthetic */ ar7(byte b2) {
-        this.a = b2;
+    public ar7(String str) {
+        super(str);
+        this.a = 13;
     }
 
-    @Override // n28
-    public final n28 a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    public ar7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

@@ -1,33 +1,33 @@
 // default package
 
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class q17 extends bh9 {
-    public j27 A;
-    public final /* synthetic */ v17 B;
-    public final View v;
-    public final ImageView w;
-    public final ProgressBar x;
-    public final TextView y;
-    public final float z;
+public final class q17 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a27 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q17(v17 v17Var, View view) {
-        super(view);
-        this.B = v17Var;
-        this.v = view;
-        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
-        this.x = progressBar;
-        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
-        x17 x17Var = v17Var.x;
-        this.z = j4f.c(x17Var.E);
-        j4f.i(x17Var.E, progressBar);
+    public /* synthetic */ q17(a27 a27Var, byte b) {
+        this.a = b;
+        this.b = a27Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        a27 a27Var = this.b;
+        switch (b) {
+            case 0:
+                a27Var.dismiss();
+                break;
+            default:
+                if (a27Var.r.g()) {
+                    a27Var.f.getClass();
+                    o27.j(2);
+                }
+                a27Var.dismiss();
+                break;
+        }
     }
 }

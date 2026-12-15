@@ -1,34 +1,34 @@
 // default package
 
+import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yvc implements RequestDelegate {
+public final /* synthetic */ class yvc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ wl7 c;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ Runnable e;
 
-    public /* synthetic */ yvc(VoIPService voIPService, wl7 wl7Var, byte b) {
+    public /* synthetic */ yvc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = wl7Var;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        wl7 wl7Var = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                voIPService.lambda$startOutgoingCall$11(wl7Var, tLObject, tL_error);
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
                 break;
             default:
-                voIPService.lambda$acceptIncomingCall$100(wl7Var, tLObject, tL_error);
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
                 break;
         }
     }

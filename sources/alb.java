@@ -1,118 +1,77 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RenderNode;
-import android.os.Build;
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
-import java.util.Arrays;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class alb extends FrameLayout {
-    public final Rect a;
-    public final Rect b;
-    public RenderNode c;
-    public final /* synthetic */ nlb d;
+public final class alb extends e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ulb b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public alb(nlb nlbVar, Activity activity) {
-        super(activity);
-        this.d = nlbVar;
-        this.a = new Rect();
-        this.b = new Rect();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z;
-        Canvas canvas2;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31 || !canvas.isHardwareAccelerated() || bm.n0) {
-            z = false;
-            canvas2 = canvas;
-        } else {
-            RenderNode renderNode = this.c;
-            if (renderNode == null) {
-                renderNode = new RenderNode("StoryRecorder.PreviewView");
-                this.c = renderNode;
-            }
-            renderNode.setPosition(0, 0, getWidth(), getHeight());
-            canvas2 = this.c.beginRecording();
-            z = true;
-        }
-        super.dispatchDraw(canvas2);
-        if (!z || i < 31) {
-            return;
-        }
-        this.c.endRecording();
-        cn0 cn0Var = this.d.s0;
-        if (cn0Var != null) {
-            cn0Var.g(this, this.c);
-        }
-        canvas.drawRenderNode(this.c);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        ValueAnimator valueAnimator = this.d.F;
-        if (valueAnimator == null || !valueAnimator.isRunning()) {
-            super.invalidate();
+    public alb(ulb ulbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = ulbVar;
+                super(null);
+                this.currentAccount = ulbVar.c;
+                break;
+            default:
+                this.b = ulbVar;
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (Build.VERSION.SDK_INT >= 29) {
-            int i5 = i3 - i;
-            int i6 = i4 - i2;
-            int M = i6 - bm.M(120.0f);
-            int M2 = bm.M(40.0f);
-            Rect rect = this.a;
-            rect.set(0, M, M2, i6);
-            int M3 = i5 - bm.M(40.0f);
-            int M4 = i6 - bm.M(120.0f);
-            Rect rect2 = this.b;
-            rect2.set(M3, M4, i5, i6);
-            setSystemGestureExclusionRects(Arrays.asList(rect, rect2));
+    @Override // org.telegram.ui.ActionBar.e
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        ulb ulbVar = this.b;
+        switch (b) {
+        }
+        return ulbVar.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final yxb getResourceProvider() {
+        byte b = this.a;
+        ulb ulbVar = this.b;
+        switch (b) {
+            case 0:
+                return new yv0(ulbVar.a, (byte) 8);
+            default:
+                return new yv0(ulbVar.a, (byte) 9);
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        nlb nlbVar = this.d;
-        gh8 gh8Var = nlbVar.G1;
-        if (gh8Var != null) {
-            float measuredWidth = gh8Var.getMeasuredWidth();
-            float measuredHeight = nlbVar.G1.getMeasuredHeight();
-            xe9 xe9Var = gh8Var.e;
-            xe9Var.a = 0.0f;
-            xe9Var.b = 0.0f;
-            xe9Var.c = measuredWidth;
-            xe9Var.d = measuredHeight;
-        }
-        eh8 eh8Var = nlbVar.F1;
-        if (eh8Var != null) {
-            float measuredWidth2 = eh8Var.getMeasuredWidth();
-            float measuredHeight2 = nlbVar.F1.getMeasuredHeight();
-            ewa ewaVar = eh8Var.d;
-            ewaVar.a = measuredWidth2;
-            ewaVar.b = measuredHeight2;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
         }
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        jlb jlbVar = this.d.w2;
-        if (jlbVar == null) {
-            return super.onTouchEvent(motionEvent);
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
         }
-        jlbVar.h(motionEvent);
-        return true;
     }
 }

@@ -1,27 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class xq4 implements iq4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lh9 b;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ xq4(lh9 lh9Var, byte b) {
-        this.a = b;
-        this.b = lh9Var;
+/* loaded from: classes.dex */
+public final class xq4 extends rz2 {
+    public /* synthetic */ Object a;
+    public int b;
+    public final /* synthetic */ u37 c;
+    public uq4 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xq4(u37 u37Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.c = u37Var;
     }
 
-    @Override // iq4
-    public final Object c(Object obj, qz2 qz2Var) {
-        byte b = this.a;
-        lh9 lh9Var = this.b;
-        switch (b) {
-            case 0:
-                lh9Var.a = obj;
-                throw new j1(this);
-            default:
-                lh9Var.a = obj;
-                throw new j1(this);
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.b |= TLObject.FLAG_31;
+        return this.c.g(null, this);
     }
 }

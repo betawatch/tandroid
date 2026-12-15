@@ -3,7 +3,7 @@
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class xl0 {
     public boolean a;
@@ -11,8 +11,8 @@ public final class xl0 {
     public int c;
     public final Object d;
 
-    public xl0(View view, ArrayList arrayList, eza ezaVar) {
-        this.d = new ul4(view.getContext(), new dza(this, view, arrayList, ezaVar));
+    public xl0(View view, ArrayList arrayList, hza hzaVar) {
+        this.d = new wl4(view.getContext(), new gza(this, view, arrayList, hzaVar));
     }
 
     public xl0(y1... y1VarArr) {

@@ -1,58 +1,86 @@
 // default package
 
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class py3 implements Runnable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ sy3 c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class py3 extends my3 {
+    public static final Paint e = new Paint(2);
+    public static final Rect f = new Rect();
+    public ly3 c;
+    public boolean d;
 
-    public py3(sy3 sy3Var, int i, int i2) {
-        this.c = sy3Var;
-        this.a = i;
-        this.b = i2;
+    @Override // my3
+    public final boolean a() {
+        Bitmap[][] bitmapArr = qy3.f;
+        ly3 ly3Var = this.c;
+        return bitmapArr[ly3Var.a][ly3Var.b] != null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        yd2 yd2Var;
-        gw1 gw1Var;
-        sy3 sy3Var = this.c;
-        es1 es1Var = sy3Var.I;
-        if (sy3Var.n) {
-            int i = 0;
-            while (true) {
-                if (i >= es1Var.getChildCount()) {
-                    yd2Var = null;
-                    break;
-                }
-                View childAt = es1Var.getChildAt(i);
-                if (childAt instanceof yd2) {
-                    yd2Var = (yd2) childAt;
-                    String W1 = yd2Var.getMessageObject().W1();
-                    if (W1 == null) {
-                        W1 = yd2Var.getMessageObject().k.message;
-                    }
-                    if (yd2Var.getPhotoImage().E() && W1 != null && yd2Var.getMessageObject().f1() == this.a) {
-                        break;
-                    }
-                }
-                i++;
-            }
-            if (yd2Var == null || (gw1Var = sy3Var.a) == null) {
-                return;
-            }
-            gw1Var.fb(yd2Var);
-            String W12 = yd2Var.getMessageObject().W1();
-            if (!i04.a(W12) && !"🍑".equals(W12) && !"⚰".equals(W12) && !yd2Var.getMessageObject().X3() && !yd2Var.getMessageObject().H2()) {
-                try {
-                    yd2Var.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-            sy3Var.n(yd2Var, this.b, false, true);
+    @Override // my3
+    public final void b() {
+        if (a()) {
+            return;
         }
+        ly3 ly3Var = this.c;
+        qy3.i(ly3Var.a, ly3Var.b);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds;
+        boolean z = this.d;
+        ly3 ly3Var = this.c;
+        if (!a()) {
+            qy3.i(ly3Var.a, ly3Var.b);
+            Paint paint = qy3.d;
+            paint.setColor(this.b);
+            Rect bounds2 = getBounds();
+            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
+            return;
+        }
+        if (this.a) {
+            Rect bounds3 = getBounds();
+            int centerX = bounds3.centerX();
+            int centerY = bounds3.centerY();
+            boolean z2 = this.a;
+            int i = z2 ? qy3.c : qy3.b;
+            bounds = f;
+            bounds.left = centerX - (i / 2);
+            bounds.right = ((z2 ? qy3.c : qy3.b) / 2) + centerX;
+            bounds.top = centerY - ((z2 ? qy3.c : qy3.b) / 2);
+            bounds.bottom = ((z2 ? qy3.c : qy3.b) / 2) + centerY;
+        } else {
+            bounds = getBounds();
+        }
+        if (canvas.quickReject(bounds.left, bounds.top, bounds.right, bounds.bottom, Canvas.EdgeType.AA)) {
+            return;
+        }
+        if (z) {
+            canvas.save();
+            canvas.scale(-1.0f, 1.0f, bounds.centerX(), bounds.centerY());
+        }
+        canvas.drawBitmap(qy3.f[ly3Var.a][ly3Var.b], (Rect) null, bounds, e);
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        e.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

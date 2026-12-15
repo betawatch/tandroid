@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class h9e implements cz7 {
+public final class h9e implements fz7 {
     public static final h9e a = new h9e();
-    public static final pe4 b = new pe4("identifyLanguageConfidenceThreshold", o40.o(c4c.o(snd.class, new lmd(1))));
-    public static final pe4 c = new pe4("identifyAllLanguagesConfidenceThreshold", o40.o(c4c.o(snd.class, new lmd(2))));
-    public static final pe4 d = new pe4("confidenceThreshold", o40.o(c4c.o(snd.class, new lmd(3))));
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, null);
-        dz7Var.a(c, null);
-        dz7Var.a(d, ((sve) obj).a);
+    static {
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)), 3)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

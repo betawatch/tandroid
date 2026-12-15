@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class kbe implements cz7 {
+public final class kbe implements fz7 {
     public static final kbe a = new kbe();
 
     static {
-        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)));
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
     }
 
-    @Override // j64
+    @Override // l64
     public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
             throw new ClassCastException();

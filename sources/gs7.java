@@ -1,29 +1,19 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class gs7 {
+    public static final fs7 a;
+    public static final fs7 b;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gs7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jt7 b;
-
-    public /* synthetic */ gs7(jt7 jt7Var, byte b) {
-        this.a = b;
-        this.b = jt7Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        jt7 jt7Var = this.b;
-        switch (b) {
-            case 0:
-                jt7Var.g1();
-                break;
-            default:
-                jt7Var.finishPreviewFragment();
-                break;
+    static {
+        t59 t59Var = t59.c;
+        fs7 fs7Var = null;
+        try {
+            fs7Var = (fs7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
+        a = fs7Var;
+        b = new fs7();
     }
 }

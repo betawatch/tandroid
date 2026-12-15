@@ -4,22 +4,22 @@ import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class w11 extends TLObject {
     public long a;
     public long b;
     public String c;
-    public q8d d;
+    public z8d d;
 
     @Override // org.telegram.tgnet.TLObject
     public final void readParams(InputSerializedData inputSerializedData, boolean z) {
         this.a = inputSerializedData.readInt64(z);
         this.b = inputSerializedData.readInt64(z);
         this.c = inputSerializedData.readString(z);
-        q8d q8dVar = new q8d();
-        this.d = q8dVar;
-        q8dVar.readParams(inputSerializedData, z);
+        z8d z8dVar = new z8d();
+        this.d = z8dVar;
+        z8dVar.readParams(inputSerializedData, z);
     }
 
     @Override // org.telegram.tgnet.TLObject

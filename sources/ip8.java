@@ -1,304 +1,702 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.SurfaceHolder;
+import java.util.IdentityHashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ip8 extends a2c {
-    public static final /* synthetic */ int n = 0;
-    public final int e;
-    public final wta f;
-    public final int g;
-    public final int h;
-    public final int[] i;
-    public final int[] j;
-    public final a2c[] k;
-    public final Object[] l;
-    public final HashMap m;
+public final class ip8 implements xo8 {
+    public final xo8 a;
+    public final IdentityHashMap b = new IdentityHashMap();
 
-    public ip8(a2c[] a2cVarArr, Object[] objArr, wta wtaVar) {
-        this.f = wtaVar;
-        this.e = wtaVar.c();
-        int length = a2cVarArr.length;
-        this.k = a2cVarArr;
-        this.i = new int[length];
-        this.j = new int[length];
-        this.l = objArr;
-        this.m = new HashMap();
-        int length2 = a2cVarArr.length;
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        while (i < length2) {
-            a2c a2cVar = a2cVarArr[i];
-            this.k[i4] = a2cVar;
-            this.j[i4] = i2;
-            this.i[i4] = i3;
-            i2 += a2cVar.o();
-            i3 += this.k[i4].h();
-            this.m.put(objArr[i4], Integer.valueOf(i4));
-            i++;
-            i4++;
-        }
-        this.g = i2;
-        this.h = i3;
+    public ip8(xo8 xo8Var) {
+        this.a = xo8Var;
     }
 
-    @Override // a2c
-    public final int a(boolean z) {
-        if (this.e != 0) {
-            int i = 0;
-            if (z) {
-                int[] iArr = this.f.b;
-                i = iArr.length > 0 ? iArr[0] : -1;
-            }
-            while (x(i).p()) {
-                i = w(i, z);
-                if (i == -1) {
-                }
-            }
-            return x(i).a(z) + v(i);
-        }
-        return -1;
+    @Override // xo8
+    public final int A() {
+        V0();
+        return this.a.A();
     }
 
-    @Override // a2c
-    public final int b(Object obj) {
-        int b;
-        if (!(obj instanceof Pair)) {
-            return -1;
-        }
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        if (q == -1 || (b = x(q).b(obj3)) == -1) {
-            return -1;
-        }
-        return u(q) + b;
+    @Override // xo8
+    public final void A0(int i, kz6 kz6Var) {
+        V0();
+        this.a.A0(i, kz6Var);
     }
 
-    @Override // a2c
-    public final int c(boolean z) {
+    @Override // xo8
+    public final qqc B() {
+        V0();
+        return this.a.B();
+    }
+
+    @Override // xo8
+    public final Looper B0() {
+        return this.a.B0();
+    }
+
+    @Override // xo8
+    public final void C() {
+        V0();
+        this.a.C();
+    }
+
+    @Override // xo8
+    public final void C0() {
+        V0();
+        this.a.C0();
+    }
+
+    @Override // xo8
+    public final float D() {
+        V0();
+        return this.a.D();
+    }
+
+    @Override // xo8
+    public final void D0(kz6 kz6Var) {
+        V0();
+        this.a.D0(kz6Var);
+    }
+
+    @Override // xo8
+    public final void E() {
+        V0();
+        this.a.E();
+    }
+
+    @Override // xo8
+    public final void E0() {
+        V0();
+        this.a.E0();
+    }
+
+    @Override // xo8
+    public final y00 F() {
+        V0();
+        return this.a.F();
+    }
+
+    @Override // xo8
+    public final boolean F0() {
+        V0();
+        return this.a.F0();
+    }
+
+    @Override // xo8
+    public final void G(int i, boolean z) {
+        V0();
+        this.a.G(i, z);
+    }
+
+    @Override // xo8
+    public final icc G0() {
+        V0();
+        return this.a.G0();
+    }
+
+    @Override // xo8
+    public final rh3 H() {
+        V0();
+        return this.a.H();
+    }
+
+    @Override // xo8
+    public final long H0() {
+        V0();
+        return this.a.H0();
+    }
+
+    @Override // xo8
+    public final void I() {
+        V0();
+        this.a.I();
+    }
+
+    @Override // xo8
+    public final void I0(int i) {
+        V0();
+        this.a.I0(i);
+    }
+
+    @Override // xo8
+    public final void J(int i, int i2) {
+        V0();
+        this.a.J(i, i2);
+    }
+
+    @Override // xo8
+    public final void J0() {
+        V0();
+        this.a.J0();
+    }
+
+    @Override // xo8
+    public final void K(int i) {
+        V0();
+        this.a.K(i);
+    }
+
+    @Override // xo8
+    public final void K0() {
+        V0();
+        this.a.K0();
+    }
+
+    @Override // xo8
+    public final int L() {
+        V0();
+        return this.a.L();
+    }
+
+    @Override // xo8
+    public final void L0() {
+        V0();
+        this.a.L0();
+    }
+
+    @Override // xo8
+    public final void M(icc iccVar) {
+        V0();
+        this.a.M(iccVar);
+    }
+
+    @Override // xo8
+    public final sz6 M0() {
+        V0();
+        return this.a.M0();
+    }
+
+    @Override // xo8
+    public final boolean N() {
+        return this.a.N();
+    }
+
+    @Override // xo8
+    public final void N0(List list) {
+        V0();
+        this.a.N0(list);
+    }
+
+    @Override // xo8
+    public final void O(int i) {
+        V0();
+        this.a.O(i);
+    }
+
+    @Override // xo8
+    public final long O0() {
+        V0();
+        return this.a.O0();
+    }
+
+    @Override // xo8
+    public final void P(int i, int i2) {
+        V0();
+        this.a.P(i, i2);
+    }
+
+    @Override // xo8
+    public final boolean P0() {
+        V0();
+        return this.a.P0();
+    }
+
+    @Override // xo8
+    public final void Q(SurfaceHolder surfaceHolder) {
+        V0();
+        this.a.Q(surfaceHolder);
+    }
+
+    public final wo8 Q0() {
+        long j;
+        long j2;
         int i;
-        int i2 = this.e;
-        if (i2 != 0) {
-            wta wtaVar = this.f;
-            if (z) {
-                int[] iArr = wtaVar.b;
-                i = iArr.length > 0 ? iArr[iArr.length - 1] : -1;
-            } else {
-                i = i2 - 1;
+        int i2;
+        boolean m0 = m0(16);
+        boolean m02 = m0(17);
+        int l0 = m02 ? l0() : 0;
+        k7f.p(l0 >= 0);
+        int A = m02 ? A() : 0;
+        k7f.p(A >= 0);
+        if (m02) {
+            h2c y0 = y0();
+            if (!y0.p()) {
+                k7f.p(l0 < y0.o());
+                g2c m = y0.m(l0, new g2c(), 0L);
+                k7f.p(A == nmc.i(A, m.m, m.n));
             }
-            while (x(i).p()) {
-                i = z ? wtaVar.d(i) : i > 0 ? i - 1 : -1;
-                if (i == -1) {
-                }
-            }
-            return x(i).c(z) + v(i);
         }
-        return -1;
+        kz6 u = m0 ? u() : null;
+        if (m0) {
+            long n = n();
+            long Y = Y();
+            int k0 = k0();
+            i2 = L();
+            j = n;
+            j2 = Y;
+            i = k0;
+        } else {
+            j = 0;
+            j2 = 0;
+            i = -1;
+            i2 = -1;
+        }
+        return new wo8(null, l0, u, null, A, j, j2, i, i2);
     }
 
-    @Override // a2c
-    public final int e(int i, int i2, boolean z) {
-        int s = s(i);
-        int v = v(s);
-        int e = x(s).e(i - v, i2 == 2 ? 0 : i2, z);
-        if (e != -1) {
-            return v + e;
-        }
-        int w = w(s, z);
-        while (w != -1) {
-            if (!x(w).p()) {
-                return x(w).a(z) + v(w);
-            }
-            w = w(w, z);
-        }
-        if (i2 == 2) {
-            return a(z);
-        }
-        return -1;
+    @Override // xo8
+    public final void R(float f) {
+        V0();
+        this.a.R(f);
     }
 
-    @Override // a2c
-    public final x1c f(int i, x1c x1cVar, boolean z) {
-        int r = r(i);
-        int v = v(r);
-        x(r).f(i - u(r), x1cVar, z);
-        x1cVar.c += v;
-        if (z) {
-            Object t = t(r);
-            Object obj = x1cVar.b;
-            obj.getClass();
-            x1cVar.b = Pair.create(t, obj);
+    public final ija R0() {
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        int i;
+        boolean z;
+        long j5;
+        long j6;
+        long j7;
+        boolean m0 = m0(16);
+        wo8 Q0 = Q0();
+        boolean z2 = m0 && j();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (m0) {
+            long duration = getDuration();
+            long b0 = b0();
+            int w = w();
+            j3 = o();
+            j = m();
+            j2 = z();
+            j4 = H0();
+            i = w;
+            z = z2;
+            j5 = elapsedRealtime;
+            j6 = duration;
+            j7 = b0;
+        } else {
+            j = -9223372036854775807L;
+            j2 = -9223372036854775807L;
+            j3 = 0;
+            j4 = 0;
+            i = 0;
+            z = z2;
+            j5 = elapsedRealtime;
+            j6 = -9223372036854775807L;
+            j7 = 0;
         }
-        return x1cVar;
+        return new ija(Q0, z, j5, j6, j7, i, j3, j, j2, j4);
     }
 
-    @Override // a2c
-    public final x1c g(Object obj, x1c x1cVar) {
-        Pair pair = (Pair) obj;
-        Object obj2 = pair.first;
-        Object obj3 = pair.second;
-        int q = q(obj2);
-        int v = v(q);
-        x(q).g(obj3, x1cVar);
-        x1cVar.c += v;
-        x1cVar.b = obj;
-        return x1cVar;
+    @Override // xo8
+    public final void S() {
+        V0();
+        this.a.S();
     }
 
-    @Override // a2c
+    public final kz6 S0() {
+        if (m0(16)) {
+            return u();
+        }
+        return null;
+    }
+
+    @Override // xo8
+    public final void T(List list, int i, long j) {
+        V0();
+        this.a.T(list, i, j);
+    }
+
+    public final h2c T0() {
+        return m0(17) ? y0() : S0() != null ? new hp8(this) : h2c.a;
+    }
+
+    @Override // xo8
+    public final c94 U() {
+        V0();
+        return this.a.U();
+    }
+
+    public final sz6 U0() {
+        return m0(18) ? M0() : sz6.M;
+    }
+
+    @Override // xo8
+    public final void V(boolean z) {
+        V0();
+        this.a.V(z);
+    }
+
+    public final void V0() {
+        k7f.p(Looper.myLooper() == this.a.B0());
+    }
+
+    @Override // xo8
+    public final void W(int i) {
+        V0();
+        this.a.W(i);
+    }
+
+    @Override // xo8
+    public final long X() {
+        V0();
+        return this.a.X();
+    }
+
+    @Override // xo8
+    public final long Y() {
+        V0();
+        return this.a.Y();
+    }
+
+    @Override // xo8
+    public final void Z(int i, List list) {
+        V0();
+        this.a.Z(i, list);
+    }
+
+    @Override // xo8
+    public final void a() {
+        V0();
+        this.a.a();
+    }
+
+    @Override // xo8
+    public final void a0() {
+        V0();
+        this.a.a0();
+    }
+
+    @Override // xo8
+    public final void b(io8 io8Var) {
+        V0();
+        this.a.b(io8Var);
+    }
+
+    @Override // xo8
+    public final long b0() {
+        V0();
+        return this.a.b0();
+    }
+
+    @Override // xo8
+    public final void c(float f) {
+        V0();
+        this.a.c(f);
+    }
+
+    @Override // xo8
+    public final boolean c0() {
+        V0();
+        return this.a.c0();
+    }
+
+    @Override // xo8
+    public final boolean d() {
+        V0();
+        return this.a.d();
+    }
+
+    @Override // xo8
+    public final void d0() {
+        V0();
+        this.a.d0();
+    }
+
+    @Override // xo8
+    public final io8 e() {
+        V0();
+        return this.a.e();
+    }
+
+    @Override // xo8
+    public final void e0(int i) {
+        V0();
+        this.a.e0(i);
+    }
+
+    @Override // xo8
+    public final void f() {
+        V0();
+        this.a.f();
+    }
+
+    @Override // xo8
+    public final lcc f0() {
+        V0();
+        return this.a.f0();
+    }
+
+    @Override // xo8
+    public final void g(long j) {
+        V0();
+        this.a.g(j);
+    }
+
+    @Override // xo8
+    public final sz6 g0() {
+        V0();
+        return this.a.g0();
+    }
+
+    @Override // xo8
+    public final long getDuration() {
+        V0();
+        return this.a.getDuration();
+    }
+
+    @Override // xo8
     public final int h() {
-        return this.h;
+        V0();
+        return this.a.h();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0025, code lost:
-    
-        if (r0 > 0) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0028, code lost:
-    
-        r0 = r0 - 1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x0028, code lost:
-    
-        r0 = -1;
-     */
-    @Override // a2c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int k(int i, int i2, boolean z) {
-        int i3;
-        int s = s(i);
-        int v = v(s);
-        int k = x(s).k(i - v, i2 == 2 ? 0 : i2, z);
-        if (k != -1) {
-            return v + k;
-        }
-        wta wtaVar = this.f;
-        if (z) {
-            i3 = wtaVar.d(s);
-        }
-        while (i3 != -1) {
-            if (!x(i3).p()) {
-                return x(i3).c(z) + v(i3);
+    @Override // xo8
+    public final i73 h0() {
+        V0();
+        return this.a.h0();
+    }
+
+    @Override // xo8
+    public final int i() {
+        V0();
+        return this.a.i();
+    }
+
+    @Override // xo8
+    public final void i0(y00 y00Var, boolean z) {
+        this.a.i0(y00Var, z);
+    }
+
+    @Override // xo8
+    public final boolean j() {
+        V0();
+        return this.a.j();
+    }
+
+    @Override // xo8
+    public final void j0(sz6 sz6Var) {
+        V0();
+        this.a.j0(sz6Var);
+    }
+
+    @Override // xo8
+    public final boolean k() {
+        V0();
+        return this.a.k();
+    }
+
+    @Override // xo8
+    public final int k0() {
+        V0();
+        return this.a.k0();
+    }
+
+    @Override // xo8
+    public final void l() {
+        V0();
+        this.a.l();
+    }
+
+    @Override // xo8
+    public final int l0() {
+        V0();
+        return this.a.l0();
+    }
+
+    @Override // xo8
+    public final long m() {
+        V0();
+        return this.a.m();
+    }
+
+    @Override // xo8
+    public final boolean m0(int i) {
+        V0();
+        return this.a.m0(i);
+    }
+
+    @Override // xo8
+    public final long n() {
+        V0();
+        return this.a.n();
+    }
+
+    @Override // xo8
+    public final void n0(int i) {
+        V0();
+        this.a.n0(i);
+    }
+
+    @Override // xo8
+    public final long o() {
+        V0();
+        return this.a.o();
+    }
+
+    @Override // xo8
+    public final void o0(boolean z) {
+        V0();
+        this.a.o0(z);
+    }
+
+    @Override // xo8
+    public final void p(int i, long j) {
+        V0();
+        this.a.p(i, j);
+    }
+
+    @Override // xo8
+    public final void p0(vo8 vo8Var) {
+        V0();
+        synchronized (this.b) {
+            vo8 vo8Var2 = (vo8) this.b.remove(vo8Var);
+            xo8 xo8Var = this.a;
+            if (vo8Var2 != null) {
+                vo8Var = vo8Var2;
             }
-            i3 = z ? wtaVar.d(i3) : i3 > 0 ? i3 - 1 : -1;
+            xo8Var.p0(vo8Var);
         }
-        if (i2 == 2) {
-            return c(z);
-        }
-        return -1;
     }
 
-    @Override // a2c
-    public final Object l(int i) {
-        int r = r(i);
-        return Pair.create(t(r), x(r).l(i - u(r)));
+    @Override // xo8
+    public final to8 q() {
+        V0();
+        return this.a.q();
     }
 
-    @Override // a2c
-    public final z1c m(int i, z1c z1cVar, long j) {
-        int s = s(i);
-        int v = v(s);
-        int u = u(s);
-        x(s).m(i - v, z1cVar, j);
-        Object t = t(s);
-        Object obj = z1c.p;
-        Object obj2 = z1cVar.a;
-        if (obj != obj2) {
-            t = Pair.create(t, obj2);
-        }
-        z1cVar.a = t;
-        z1cVar.m += u;
-        z1cVar.n += u;
-        return z1cVar;
+    @Override // xo8
+    public final void q0(kz6 kz6Var) {
+        V0();
+        this.a.q0(kz6Var);
     }
 
-    @Override // a2c
-    public final int o() {
-        return this.g;
+    @Override // xo8
+    public final void r(kz6 kz6Var, long j) {
+        V0();
+        this.a.r(kz6Var, j);
     }
 
-    public final int q(Object obj) {
-        Integer num = (Integer) this.m.get(obj);
-        if (num == null) {
-            return -1;
-        }
-        return num.intValue();
+    @Override // xo8
+    public final void r0(List list, int i, int i2) {
+        V0();
+        this.a.r0(list, i, i2);
     }
 
-    public final int r(int i) {
-        return gmc.e(this.i, i + 1, false, false);
+    @Override // xo8
+    public final boolean s() {
+        V0();
+        return this.a.s();
     }
 
-    public final int s(int i) {
-        return gmc.e(this.j, i + 1, false, false);
+    @Override // xo8
+    public final void s0(int i, int i2) {
+        V0();
+        this.a.s0(i, i2);
     }
 
-    public final Object t(int i) {
-        return this.l[i];
+    @Override // xo8
+    public final void stop() {
+        V0();
+        this.a.stop();
     }
 
-    public final int u(int i) {
-        return this.i[i];
+    @Override // xo8
+    public final void t() {
+        V0();
+        this.a.t();
     }
 
-    public final int v(int i) {
-        return this.j[i];
+    @Override // xo8
+    public final void t0(int i, int i2, int i3) {
+        V0();
+        this.a.t0(i, i2, i3);
     }
 
-    public final int w(int i, boolean z) {
-        if (!z) {
-            if (i < this.e - 1) {
-                return i + 1;
+    @Override // xo8
+    public final kz6 u() {
+        V0();
+        return this.a.u();
+    }
+
+    @Override // xo8
+    public final boolean u0() {
+        V0();
+        return this.a.u0();
+    }
+
+    @Override // xo8
+    public final void v(boolean z) {
+        V0();
+        this.a.v(z);
+    }
+
+    @Override // xo8
+    public final int v0() {
+        V0();
+        return this.a.v0();
+    }
+
+    @Override // xo8
+    public final int w() {
+        V0();
+        return this.a.w();
+    }
+
+    @Override // xo8
+    public final void w0(List list) {
+        V0();
+        this.a.w0(list);
+    }
+
+    @Override // xo8
+    public final long x() {
+        V0();
+        return this.a.x();
+    }
+
+    @Override // xo8
+    public final int x0() {
+        V0();
+        return this.a.x0();
+    }
+
+    @Override // xo8
+    public final void y(vo8 vo8Var) {
+        V0();
+        synchronized (this.b) {
+            ss4 ss4Var = (ss4) this.b.get(vo8Var);
+            if (ss4Var == null) {
+                ss4Var = new ss4(this, vo8Var);
             }
-            return -1;
+            this.a.y(ss4Var);
+            this.b.put(vo8Var, ss4Var);
         }
-        wta wtaVar = this.f;
-        int i2 = wtaVar.c[i] + 1;
-        int[] iArr = wtaVar.b;
-        if (i2 < iArr.length) {
-            return iArr[i2];
-        }
-        return -1;
     }
 
-    public final a2c x(int i) {
-        return this.k[i];
+    @Override // xo8
+    public final h2c y0() {
+        V0();
+        return this.a.y0();
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ip8(ArrayList arrayList, wta wtaVar) {
-        this(r0, r1, wtaVar);
-        a2c[] a2cVarArr = new a2c[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            a2cVarArr[i2] = ((b67) obj).b();
-            i2++;
-        }
-        Object[] objArr = new Object[arrayList.size()];
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            objArr[i] = ((b67) obj2).a();
-            i++;
-        }
+    @Override // xo8
+    public final long z() {
+        V0();
+        return this.a.z();
+    }
+
+    @Override // xo8
+    public final boolean z0() {
+        V0();
+        return this.a.z0();
     }
 }

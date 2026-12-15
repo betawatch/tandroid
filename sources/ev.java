@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ev extends zb5 {
+public final class ev extends bc5 {
     public final /* synthetic */ jv S;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,27 +14,27 @@ public final class ev extends zb5 {
         this.S = jvVar;
     }
 
-    @Override // yb5, lb6, mg9
+    @Override // ac5, nb6, pg9
     public final boolean x0() {
         return false;
     }
 
-    @Override // zb5
+    @Override // bc5
     public final boolean z1(int i) {
         byte b;
         jv jvVar = this.S;
         ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
         TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
         iv ivVar = jvVar.w;
-        pa7 pa7Var = (pa7) ivVar.b.get(pageBlock);
-        if (pa7Var.a != pa7Var.b && (b = pa7Var.c) == pa7Var.d && b != 0) {
+        sa7 sa7Var = (sa7) ivVar.b.get(pageBlock);
+        if (sa7Var.a != sa7Var.b && (b = sa7Var.c) == sa7Var.d && b != 0) {
             int size = ivVar.a.size();
             for (int i2 = 0; i2 < size; i2++) {
-                pa7 pa7Var2 = (pa7) ivVar.a.get(i2);
-                if (pa7Var2 != pa7Var) {
-                    byte b2 = pa7Var2.c;
-                    byte b3 = pa7Var.c;
-                    if (b2 <= b3 && pa7Var2.d >= b3) {
+                sa7 sa7Var2 = (sa7) ivVar.a.get(i2);
+                if (sa7Var2 != sa7Var) {
+                    byte b2 = sa7Var2.c;
+                    byte b3 = sa7Var.c;
+                    if (b2 <= b3 && sa7Var2.d >= b3) {
                         return true;
                     }
                 }

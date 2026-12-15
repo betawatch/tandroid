@@ -1,241 +1,50 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.nio.ShortBuffer;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.inputmethod.InputMethodManager;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class rxa implements qxa {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+public final class rxa extends iv8 {
+    public View c;
 
-    public rxa(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
-    }
-
-    @Override // qxa
-    public final void a(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.e;
-        sxa sxaVar = (sxa) this.h;
-        asShortBuffer.get(sArr, sxaVar.j * sxaVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override // qxa
-    public final void b(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.f;
-        int i2 = ((sxa) this.h).b;
-        asShortBuffer.put(sArr, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override // qxa
-    public final void c(int i, int i2) {
-        for (int i3 = 0; i3 < ((sxa) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+    @Override // iv8
+    public final void P2() {
+        View view = this.c;
+        if (view != null && Build.VERSION.SDK_INT < 33) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
         }
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController != null) {
+            windowInsetsController.show(WindowInsets.Type.ime());
+        }
+        super.P2();
     }
 
-    @Override // qxa
-    public final void d(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        sxa sxaVar = (sxa) this.h;
-        int i3 = sxaVar.h / i2;
-        int i4 = sxaVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
+    @Override // iv8
+    public final void v2() {
+        View view = this.c;
+        WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+        if (windowInsetsController == null) {
+            super.v2();
+            return;
+        }
+        final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+        WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: qxa
+            @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+            public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+                atomicBoolean.set((i & 8) != 0);
             }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        };
+        windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        if (!atomicBoolean.get() && view != null) {
+            ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
-    }
-
-    @Override // qxa
-    public final int e(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override // qxa
-    public final void f() {
-        this.c = this.a;
-    }
-
-    @Override // qxa
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override // qxa
-    public final Object g() {
-        return (short[]) this.e;
-    }
-
-    @Override // qxa
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override // qxa
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((sxa) this.h).k, i);
-    }
-
-    @Override // qxa
-    public final boolean j() {
-        int i = this.a;
-        return i != 0 && ((sxa) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
-    }
-
-    @Override // qxa
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            sxa sxaVar = (sxa) this.h;
-            int i3 = sxaVar.b;
-            if (i2 >= i3) {
-                return;
-            }
-            short[] sArr = (short[]) this.f;
-            int i4 = (sxaVar.k * i3) + i2;
-            short[] sArr2 = (short[]) this.g;
-            int i5 = (i * i3) + i2;
-            short s = sArr2[i5];
-            short s2 = sArr2[i5 + i3];
-            long j3 = sxaVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            long j6 = j4 - (sxaVar.m * j2);
-            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
-            i2++;
-        }
-    }
-
-    @Override // qxa
-    public final Object l() {
-        return (short[]) this.g;
-    }
-
-    @Override // qxa
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
-            }
-        }
-    }
-
-    @Override // qxa
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((sxa) this.h).l, i);
-    }
-
-    @Override // qxa
-    public final int o() {
-        return 2;
-    }
-
-    @Override // qxa
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((sxa) this.h).j, i);
-    }
-
-    @Override // qxa
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((sxa) this.h).b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((sxa) this.h).b;
-        int i5 = ov7.d4;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
-            }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
-            }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
-            }
-            i2++;
-        }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
-    }
-
-    public final void t() {
-        ((Canvas) this.d).restore();
-        Matrix matrix = (Matrix) this.f;
-        ArrayList arrayList = (ArrayList) this.g;
-        matrix.set((Matrix) go4.l(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
-    }
-
-    public final void u(boolean z) {
-        BitSet bitSet = (BitSet) this.e;
-        ArrayList arrayList = (ArrayList) this.g;
-        bitSet.set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
-    }
-
-    public rxa(sxa sxaVar) {
-        this.h = sxaVar;
-        int i = sxaVar.h;
-        this.d = new short[i];
-        int i2 = i * sxaVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+        windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+        windowInsetsController.hide(WindowInsets.Type.ime());
     }
 }

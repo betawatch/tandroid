@@ -2,19 +2,19 @@
 
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class me3 extends k84 implements Executor {
+public final class me3 extends m84 implements Executor {
     public static final me3 c = new me3();
     public static final g03 d;
 
     static {
-        tjc tjcVar = tjc.c;
-        int i = wqb.a;
+        akc akcVar = akc.c;
+        int i = drb.a;
         if (64 >= i) {
             i = 64;
         }
-        d = tjcVar.e(paf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
+        d = akcVar.e(zaf.b(i, 12, "kotlinx.coroutines.io.parallelism"));
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
@@ -24,7 +24,7 @@ public final class me3 extends k84 implements Executor {
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {
-        c(s54.a, runnable);
+        c(u54.a, runnable);
     }
 
     @Override // g03

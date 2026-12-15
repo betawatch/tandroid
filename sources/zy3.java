@@ -1,47 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class zy3 extends i8f {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import android.content.Context;
+import android.view.View;
 
-    public /* synthetic */ zy3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class zy3 extends vsc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ a04 c;
+
+    public zy3(a04 a04Var, boolean z, Context context) {
+        this.c = a04Var;
+        this.a = z;
+        this.b = context;
     }
 
-    @Override // i8f
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((dz3) obj).k3 = false;
-                break;
-            case 1:
-                ((jt7) obj).f2();
-                break;
-            case 2:
-                ((q89) obj).w = false;
-                break;
-            default:
-                ((jaa) obj).y1 = false;
-                break;
+    @Override // vsc
+    public final void b(View view, int i, int i2) {
+        kz3 kz3Var = (kz3) view;
+        if (this.a) {
+            i = 1;
         }
+        kz3Var.a(i);
     }
 
-    @Override // i8f
-    public final void b() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((dz3) obj).k3 = true;
-                break;
-            case 3:
-                ((jaa) obj).y1 = true;
-                break;
-        }
+    @Override // vsc
+    public final View d(int i) {
+        Context context = this.b;
+        a04 a04Var = this.c;
+        return i == 1 ? new jz3(a04Var, context) : new pz3(a04Var, context);
+    }
+
+    @Override // vsc
+    public final int e() {
+        return this.a ? 1 : 3;
+    }
+
+    @Override // vsc
+    public final int h(int i) {
+        return (i == 0 || i == 1) ? 0 : 1;
     }
 }

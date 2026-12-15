@@ -1,18 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class x3f {
-    public static void a(long j, String str) {
-        if (j >= 0) {
-            return;
-        }
-        throw new IllegalArgumentException(str + " (" + j + ") must be >= 0");
-    }
+public final class x3f {
+    public final zue a;
+    public final cwe b;
+    public final x2f c;
 
-    public static void b(boolean z) {
-        if (!z) {
-            throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-        }
+    public /* synthetic */ x3f(zxd zxdVar) {
+        this.a = (zue) zxdVar.b;
+        this.b = (cwe) zxdVar.c;
+        this.c = (x2f) zxdVar.d;
     }
 }

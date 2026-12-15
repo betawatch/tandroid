@@ -1,66 +1,44 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class mf9 extends lg9 implements fp5 {
-    public final rmc a;
-    public final ag9 b;
-    public final int c;
-    public final boolean d;
+public final class mf9 implements View.OnTouchListener {
+    public float a;
+    public float b;
+    public boolean c;
 
-    public mf9(ag9 ag9Var, rmc rmcVar, int i, boolean z) {
-        this.b = ag9Var;
-        this.a = rmcVar;
-        this.c = i;
-        this.d = z;
-    }
-
-    @Override // fp5
-    public final void a(lob lobVar, RectF rectF) {
-        lobVar.b = true;
-    }
-
-    @Override // lg9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
-        int b;
-        if (((Boolean) this.a.a(view)).booleanValue()) {
-            int i = this.c;
-            rect.right = i;
-            rect.left = i;
-            bh9 V = recyclerView.V(view);
-            fg9 adapter = recyclerView.getAdapter();
-            if (V == null || adapter == null || (b = V.b()) == -1) {
-                return;
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        ViewParent parent = view.getParent();
+        if (parent != null) {
+            if (motionEvent.getAction() == 0) {
+                this.a = motionEvent.getX();
+                this.b = motionEvent.getY();
+                this.c = true;
+                parent.requestDisallowInterceptTouchEvent(true);
             }
-            boolean z = b == 0;
-            boolean z2 = b == adapter.b() - 1;
-            if (z) {
-                rect.top = this.d ? i : bm.M(4.0f);
-            }
-            if (z2) {
-                rect.bottom = i;
+            if (motionEvent.getAction() == 2) {
+                float x = this.a - motionEvent.getX();
+                float y = this.b - motionEvent.getY();
+                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+                if (this.c) {
+                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
+                        this.c = false;
+                        parent.requestDisallowInterceptTouchEvent(false);
+                        return false;
+                    }
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.c = false;
+                parent.requestDisallowInterceptTouchEvent(false);
+                return false;
             }
         }
-    }
-
-    @Override // fp5
-    public final void e(Canvas canvas, RectF rectF) {
-        canvas.save();
-        canvas.clipRect(rectF);
-        this.b.W0(canvas);
-        canvas.restore();
-    }
-
-    @Override // lg9
-    public final void f(Canvas canvas, RecyclerView recyclerView) {
-        if (recyclerView instanceof ag9) {
-            ((ag9) recyclerView).W0(canvas);
-        }
+        return false;
     }
 }

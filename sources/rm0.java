@@ -12,9 +12,9 @@ import j$.util.Objects;
 import java.util.Arrays;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public class rm0 extends z35 implements oxb {
+public class rm0 extends b45 implements vxb {
     private static Path k0 = new Path();
     public int E;
     public int F;
@@ -25,8 +25,8 @@ public class rm0 extends z35 implements oxb {
     public float L;
     public int M;
     public int N;
-    public w45 Q;
-    public w45 R;
+    public y45 Q;
+    public y45 R;
     public boolean S;
     public final qm0 T;
     public lm0 U;
@@ -37,43 +37,43 @@ public class rm0 extends z35 implements oxb {
     public float Z;
     public boolean a0;
     public int b0;
-    public d4e c0;
+    public n4e c0;
     public boolean d0;
-    public b55 e0;
-    public final b55 f;
+    public d55 e0;
+    public final d55 f;
     public boolean f0;
     public final om0 g0;
-    public final b55 h;
+    public final d55 h;
     public mm0 h0;
     public nm0 i0;
     public pm0 j0;
-    public final b55 n;
-    public b55 r;
+    public final d55 n;
+    public d55 r;
     public jm0 w;
     public int x;
     public int y;
     public boolean s = true;
     public float J = -1.0f;
-    public int O = xyb.b;
-    public final z45 P = new z45();
+    public int O = ezb.b;
+    public final b55 P = new b55();
 
-    public rm0(b55 b55Var, b55 b55Var2, b55 b55Var3) {
+    public rm0(d55 d55Var, d55 d55Var2, d55 d55Var3) {
         qm0 qm0Var = new qm0();
         this.T = qm0Var;
         this.Z = 1.0f;
-        this.b0 = j45.I;
+        this.b0 = l45.I;
         this.d0 = true;
         this.g0 = new om0(this);
-        this.f = b55Var;
-        this.h = b55Var2;
-        this.n = b55Var3;
-        a55 a55Var = this.b;
-        if (!a55Var.a) {
-            b55Var = b55Var3;
-        } else if (!this.a0 || !a55Var.b || Build.VERSION.SDK_INT < 33) {
-            b55Var = b55Var2;
+        this.f = d55Var;
+        this.h = d55Var2;
+        this.n = d55Var3;
+        c55 c55Var = this.b;
+        if (!c55Var.a) {
+            d55Var = d55Var3;
+        } else if (!this.a0 || !c55Var.b || Build.VERSION.SDK_INT < 33) {
+            d55Var = d55Var2;
         }
-        this.r = b55Var;
+        this.r = d55Var;
         qm0Var.i = bm.O(1.0f);
         qm0Var.j = bm.O(0.6666667f);
         this.W = bm.O(1.0f);
@@ -82,7 +82,7 @@ public class rm0 extends z35 implements oxb {
     }
 
     public static void l(Outline outline, Rect rect, float[] fArr) {
-        if (c8f.a(fArr)) {
+        if (m8f.a(fArr)) {
             outline.setRoundRect(rect, Math.min(fArr[0], Math.min(rect.width(), rect.height()) / 2.0f));
             return;
         }
@@ -96,16 +96,16 @@ public class rm0 extends z35 implements oxb {
         outline.setConvexPath(k0);
     }
 
-    public static b55 w(b55 b55Var) {
-        while (b55Var instanceof l55) {
-            b55Var = ((l55) b55Var).a;
+    public static d55 w(d55 d55Var) {
+        while (d55Var instanceof n55) {
+            d55Var = ((n55) d55Var).a;
         }
-        return b55Var;
+        return d55Var;
     }
 
-    @Override // z35
+    @Override // b45
     public final void a() {
-        d4e p = p();
+        n4e p = p();
         pm0 pm0Var = this.j0;
         if (p != pm0Var || pm0Var == null) {
             return;
@@ -113,37 +113,37 @@ public class rm0 extends z35 implements oxb {
         pm0Var.e();
     }
 
-    @Override // z35
+    @Override // b45
     public final void b(Rect rect) {
         rect.set(this.T.m);
     }
 
-    @Override // z35
+    @Override // b45
     public final int c() {
         return this.M;
     }
 
-    @Override // z35
+    @Override // b45
     public final int d() {
         return this.N;
     }
 
     @Override // android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
-        b55 b55Var;
-        int i = xyb.b;
+        d55 d55Var;
+        int i = ezb.b;
         if (this.O != i) {
             this.O = i;
             try {
                 updateColors();
             } catch (Exception e) {
-                zf4.g(e, true);
+                bg4.g(e, true);
             }
         }
-        int i2 = j45.I;
+        int i2 = l45.I;
         if (this.b0 != i2) {
             this.b0 = i2;
-            a55 f = j45.f();
+            c55 f = l45.f();
             if (!Objects.equals(this.b, f)) {
                 this.b = f;
                 g(f);
@@ -153,23 +153,23 @@ public class rm0 extends z35 implements oxb {
         if (qm0Var.m.isEmpty()) {
             return;
         }
-        d4e p = p();
-        b55 b55Var2 = this.r;
+        n4e p = p();
+        d55 d55Var2 = this.r;
         if (p == this.j0 && !canvas.isHardwareAccelerated()) {
-            b55 w = w(w(this.r));
-            if (Build.VERSION.SDK_INT >= 29 && (w instanceof k55) && (b55Var = ((k55) w).a) != null) {
-                w = w(b55Var);
+            d55 w = w(w(this.r));
+            if (Build.VERSION.SDK_INT >= 29 && (w instanceof m55) && (d55Var = ((m55) w).a) != null) {
+                w = w(d55Var);
             }
-            b55Var2 = w;
-            p = k(b55Var2);
+            d55Var2 = w;
+            p = k(d55Var2);
         }
-        p.b(canvas, b55Var2);
+        p.b(canvas, d55Var2);
         float f2 = this.c / 255.0f;
         Rect rect = qm0Var.m;
         boolean e2 = qm0Var.e();
-        z45 z45Var = this.P;
+        b55 b55Var = this.P;
         if (!e2) {
-            z45Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, qm0Var.b, n(), f2);
+            b55Var.a(canvas, rect.left, rect.top, rect.right, rect.bottom, qm0Var.b, n(), f2);
             return;
         }
         Path path = qm0Var.k;
@@ -178,43 +178,43 @@ public class rm0 extends z35 implements oxb {
         float f4 = rect.top;
         float f5 = rect.right;
         float f6 = rect.bottom;
-        w45 n = n();
-        z45Var.getClass();
+        y45 n = n();
+        b55Var.getClass();
         float f7 = f6 - f4;
         if (f5 - f3 < 1.0f || f7 < 1.0f || f2 <= 0.0f) {
             return;
         }
         if (n.a()) {
-            z45Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
+            b55Var.d(canvas, 2, path, j, f3, f4, f5, f6, n, n.f, f2);
         }
         if (n.a > 0.05f) {
             int i3 = n.b;
             if ((i3 >>> 24) != 0) {
-                z45Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
+                b55Var.d(canvas, 0, path, j, f3, f4, f5, f6, n, i3, f2);
             }
         }
         if (n.c > 0.05f) {
             int i4 = n.d;
             if ((i4 >>> 24) != 0) {
-                z45Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
+                b55Var.d(canvas, 1, path, j, f3, f4, f5, f6, n, i4, f2);
             }
         }
         if (n.k > 0.05f) {
             int i5 = n.l;
             if ((i5 >>> 24) != 0) {
-                z45Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
+                b55Var.d(canvas, 3, path, j, f3, f4, f5, f6, n, i5, f2);
             }
         }
     }
 
-    @Override // z35
+    @Override // b45
     public final boolean e() {
-        d4e p = p();
+        n4e p = p();
         pm0 pm0Var = this.j0;
         return p != pm0Var || pm0Var == null || pm0Var.c();
     }
 
-    @Override // z35
+    @Override // b45
     public final void f(int i) {
         pm0 pm0Var = this.j0;
         if (pm0Var != null) {
@@ -222,8 +222,8 @@ public class rm0 extends z35 implements oxb {
         }
     }
 
-    @Override // z35
-    public final void g(a55 a55Var) {
+    @Override // b45
+    public final void g(c55 c55Var) {
         this.d0 = true;
         updateColors();
         invalidateSelf();
@@ -257,7 +257,7 @@ public class rm0 extends z35 implements oxb {
         return qm0Var.e;
     }
 
-    @Override // z35
+    @Override // b45
     public final void h() {
         pm0 pm0Var = this.j0;
         if (pm0Var != null) {
@@ -265,19 +265,19 @@ public class rm0 extends z35 implements oxb {
         }
     }
 
-    @Override // z35
+    @Override // b45
     public final boolean j() {
-        d4e p = p();
+        n4e p = p();
         pm0 pm0Var = this.j0;
         return p == pm0Var && pm0Var != null;
     }
 
-    public final d4e k(b55 b55Var) {
-        b55 w = w(b55Var);
-        if (Color.alpha(this.y) == 255 || (w instanceof g55)) {
+    public final n4e k(d55 d55Var) {
+        d55 w = w(d55Var);
+        if (Color.alpha(this.y) == 255 || (w instanceof i55)) {
             return this.g0;
         }
-        if (w instanceof f55) {
+        if (w instanceof h55) {
             mm0 mm0Var = this.h0;
             if (mm0Var != null) {
                 return mm0Var;
@@ -299,27 +299,27 @@ public class rm0 extends z35 implements oxb {
         return this.T.k;
     }
 
-    public final w45 n() {
-        w45 w45Var;
-        w45 w45Var2 = this.Q;
-        if (w45Var2 != null) {
-            return w45Var2;
+    public final y45 n() {
+        y45 y45Var;
+        y45 y45Var2 = this.Q;
+        if (y45Var2 != null) {
+            return y45Var2;
         }
-        w45 w45Var3 = this.R;
-        if (w45Var3 != null) {
-            return w45Var3;
+        y45 y45Var3 = this.R;
+        if (y45Var3 != null) {
+            return y45Var3;
         }
         boolean z = this.S;
         qm0 qm0Var = this.T;
         if (z) {
             float f = qm0Var.i;
             int i = this.E;
-            w45Var = new w45(0.0f, 0, 0.0f, 0, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f, (f + qm0Var.j) / 2.0f, hp2.f(0.5f, i, this.F));
+            y45Var = new y45(0.0f, 0, 0.0f, 0, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f, (f + qm0Var.j) / 2.0f, hp2.f(0.5f, i, this.F));
         } else {
-            w45Var = new w45(qm0Var.i, this.E, qm0Var.j, this.F, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f);
+            y45Var = new y45(qm0Var.i, this.E, qm0Var.j, this.F, this.I, this.H, 1.0f, 1.0f, 1.0f, 0.0f);
         }
-        this.R = w45Var;
-        return w45Var;
+        this.R = y45Var;
+        return y45Var;
     }
 
     public final void o() {
@@ -338,53 +338,53 @@ public class rm0 extends z35 implements oxb {
         o();
     }
 
-    public final d4e p() {
-        d4e d4eVar;
+    public final n4e p() {
+        n4e n4eVar;
         if (this.d0) {
-            a55 a55Var = this.b;
-            b55 b55Var = !a55Var.a ? this.n : (this.a0 && a55Var.b && Build.VERSION.SDK_INT >= 33) ? this.f : this.h;
-            if (this.r != b55Var) {
-                this.r = b55Var;
+            c55 c55Var = this.b;
+            d55 d55Var = !c55Var.a ? this.n : (this.a0 && c55Var.b && Build.VERSION.SDK_INT >= 33) ? this.f : this.h;
+            if (this.r != d55Var) {
+                this.r = d55Var;
                 pm0 pm0Var = this.j0;
                 if (pm0Var != null) {
                     pm0Var.h = true;
                 }
             }
         }
-        b55 w = w(this.r);
+        d55 w = w(this.r);
         boolean z = Color.alpha(this.y) == 255;
-        d4e d4eVar2 = this.c0;
-        if (d4eVar2 != null && !this.d0 && this.e0 == w && this.f0 == z) {
-            return d4eVar2;
+        n4e n4eVar2 = this.c0;
+        if (n4eVar2 != null && !this.d0 && this.e0 == w && this.f0 == z) {
+            return n4eVar2;
         }
         this.d0 = false;
         this.e0 = w;
         this.f0 = z;
         int i = Build.VERSION.SDK_INT;
-        if (i < 29 || !(this.r instanceof sm0) || (w instanceof g55) || (w instanceof f55)) {
-            d4eVar = k(w);
+        if (i < 29 || !(this.r instanceof sm0) || (w instanceof i55) || (w instanceof h55)) {
+            n4eVar = k(w);
         } else {
             pm0 pm0Var2 = this.j0;
-            d4eVar = pm0Var2;
+            n4eVar = pm0Var2;
             if (pm0Var2 == null) {
                 pm0 pm0Var3 = new pm0(this);
                 pm0Var3.g(this.s);
                 pm0Var3.f(this.c / 255.0f);
                 pm0Var3.d();
                 this.j0 = pm0Var3;
-                d4eVar = pm0Var3;
+                n4eVar = pm0Var3;
             }
         }
         pm0 pm0Var4 = this.j0;
         if (pm0Var4 != null) {
-            pm0Var4.h(d4eVar == pm0Var4 && this.a0 && this.b.b && i >= 33);
+            pm0Var4.h(n4eVar == pm0Var4 && this.a0 && this.b.b && i >= 33);
         }
-        d4e d4eVar3 = this.c0;
-        if (d4eVar3 != d4eVar && d4eVar3 != null) {
-            d4eVar3.a();
+        n4e n4eVar3 = this.c0;
+        if (n4eVar3 != n4eVar && n4eVar3 != null) {
+            n4eVar3.a();
         }
-        this.c0 = d4eVar;
-        return d4eVar;
+        this.c0 = n4eVar;
+        return n4eVar;
     }
 
     public final void q(jm0 jm0Var) {
@@ -470,9 +470,9 @@ public class rm0 extends z35 implements oxb {
         o();
     }
 
-    @Override // z35
+    @Override // b45
     public final void updateColors() {
-        this.O = xyb.b;
+        this.O = ezb.b;
         jm0 jm0Var = this.w;
         if (jm0Var != null) {
             if (jm0Var instanceof km0) {
@@ -523,7 +523,7 @@ public class rm0 extends z35 implements oxb {
         o();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

@@ -1,19 +1,16 @@
 // default package
 
-import android.view.View;
-import android.view.ViewParent;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class t1e {
-    public static void a(EditorInfo editorInfo, InputConnection inputConnection, TextView textView) {
-        if (inputConnection == null || editorInfo.hintText != null) {
-            return;
-        }
-        for (ViewParent parent = textView.getParent(); parent instanceof View; parent = parent.getParent()) {
-        }
+    public boolean a() {
+        return false;
+    }
+
+    public abstract void c();
+
+    public abstract void d();
+
+    public void b() {
     }
 }

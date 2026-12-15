@@ -1,63 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Comparator;
+import android.location.Location;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class n77 implements Comparator {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ ArrayList b;
+public final class n77 implements mga {
+    public final /* synthetic */ w77 a;
 
-    public n77(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
+    public n77(w77 w77Var) {
+        this.a = w77Var;
     }
 
-    public final int a(s77 s77Var) {
-        TLRPC.Document document = s77Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i >= Math.min(20, arrayList2.size())) {
-                        return -1;
-                    }
-                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                        return (arrayList2.size() - i) + 1000000;
-                    }
-                    i++;
-                }
-            } else {
-                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                    return i2 + 2000000;
-                }
-                i2++;
-            }
-        }
+    @Override // mga
+    public final void g1() {
+        this.a.Q();
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        s77 s77Var = (s77) obj;
-        s77 s77Var2 = (s77) obj2;
-        boolean M2 = xa7.M2(s77Var.a, true);
-        if (M2 == xa7.M2(s77Var2.a, true)) {
-            int a = a(s77Var);
-            int a2 = a(s77Var2);
-            if (a > a2) {
-                return -1;
-            }
-            if (a >= a2) {
-                return 0;
-            }
-        } else if (M2) {
-            return -1;
+    @Override // mga
+    public final void q1(Location location) {
+        w77 w77Var = this.a;
+        TLRPC.User user = w77Var.x0;
+        if (user == null || !user.bot_inline_geo) {
+            return;
         }
-        return 1;
+        w77Var.A0 = location;
+        w77Var.T(true, user, w77Var.s0, "");
     }
 }

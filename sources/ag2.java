@@ -3,10 +3,10 @@
 import android.animation.ValueAnimator;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class ag2 extends FrameLayout {
-    public usc a;
+    public ctc a;
     public float b;
     public boolean c;
     public float d;
@@ -44,9 +44,9 @@ public abstract class ag2 extends FrameLayout {
 
     public void setShown(float f) {
         this.b = f;
-        usc uscVar = this.a;
-        if (uscVar != null) {
-            uscVar.setPivotX(uscVar.getWidth() / 2.0f);
+        ctc ctcVar = this.a;
+        if (ctcVar != null) {
+            ctcVar.setPivotX(ctcVar.getWidth() / 2.0f);
             this.a.setPivotY(0.0f);
             this.a.setScaleX(bm.U1(0.8f, 1.0f, f));
             this.a.setScaleY(bm.U1(0.8f, 1.0f, f));
@@ -55,8 +55,8 @@ public abstract class ag2 extends FrameLayout {
         invalidate();
     }
 
-    public void setTabs(usc uscVar) {
-        this.a = uscVar;
-        addView(uscVar, x2f.c(-1.0f, -1));
+    public void setTabs(ctc ctcVar) {
+        this.a = ctcVar;
+        addView(ctcVar, h3f.c(-1.0f, -1));
     }
 }

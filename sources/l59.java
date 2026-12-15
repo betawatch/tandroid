@@ -1,21 +1,6 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class l59 {
-    public static final t59 a;
-
-    static {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap.put(l59.class, s80.a);
-        hashMap2.remove(l59.class);
-        hashMap.put(bm7.class, r80.a);
-        hashMap2.remove(bm7.class);
-        hashMap.put(am7.class, q80.a);
-        hashMap2.remove(am7.class);
-        a = new t59(new HashMap(hashMap), new HashMap(hashMap2));
-    }
+public abstract class l59 implements ke1 {
 }

@@ -1,40 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
-import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class qjd {
-    public static final vi0 a = new vi0("GoogleSignInCommon", new String[0]);
+public final class qjd extends y55 {
+    public final pjd F;
 
-    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
-        a.a("getSignInIntent()", new Object[0]);
-        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
-        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
-        intent.setPackage(context.getPackageName());
-        intent.setClass(context, SignInHubActivity.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("config", signInConfiguration);
-        intent.putExtra("config", bundle);
-        return intent;
+    public qjd(Context context, Looper looper, gh4 gh4Var, pjd pjdVar, f65 f65Var, g65 g65Var) {
+        super(68, gh4Var, f65Var, g65Var, context, looper);
+        pjdVar = pjdVar == null ? pjd.c : pjdVar;
+        qgc qgcVar = new qgc((byte) 10, false);
+        qgcVar.b = Boolean.FALSE;
+        pjd pjdVar2 = pjd.c;
+        pjdVar.getClass();
+        qgcVar.b = Boolean.valueOf(pjdVar.a);
+        qgcVar.c = pjdVar.b;
+        qgcVar.c = kjd.a();
+        this.F = new pjd(qgcVar);
     }
 
-    public static void b(Context context) {
-        rjd.P2(context).Q2();
-        Set set = f65.a;
-        synchronized (set) {
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ((f65) it.next()).e();
-        }
-        g65.a();
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        return queryLocalInterface instanceof sjd ? (sjd) queryLocalInterface : new sjd(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        pjd pjdVar = this.F;
+        pjdVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", pjdVar.a);
+        bundle.putString("log_session_id", pjdVar.b);
+        return bundle;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

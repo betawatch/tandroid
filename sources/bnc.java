@@ -1,43 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.text.TextUtils;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class bnc {
-    public float a;
-    public float b;
-    public float c;
+    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
+    public static bnc c;
+    public final ule a;
 
-    public bnc(float f) {
-        d(f);
+    public bnc(ule uleVar) {
+        this.a = uleVar;
     }
 
-    public final boolean a(float f) {
-        float f2 = this.b;
-        float z = go4.z(this.c, f2, f, f2);
-        if (this.a == z) {
-            return false;
+    public final boolean a(rb0 rb0Var) {
+        if (TextUtils.isEmpty(rb0Var.c)) {
+            return true;
         }
-        this.a = z;
-        return true;
-    }
-
-    public final boolean b(float f) {
-        return this.c != f;
-    }
-
-    public final void c(boolean z) {
-        if (!z) {
-            this.b = this.a;
-            return;
-        }
-        float f = this.c;
-        this.a = f;
-        this.b = f;
-    }
-
-    public final void d(float f) {
-        this.b = f;
-        this.c = f;
-        this.a = f;
+        long j = rb0Var.f + rb0Var.e;
+        this.a.getClass();
+        return j < (System.currentTimeMillis() / 1000) + 3600;
     }
 }

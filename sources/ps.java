@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ps implements fm7 {
+public final class ps implements im7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class ps implements fm7 {
         this.b = str;
     }
 
-    @Override // fm7
-    public final fs4 a() {
+    @Override // im7
+    public final hs4 a() {
         return null;
     }
 
-    @Override // fm7
+    @Override // im7
     public final byte[] c() {
         return null;
     }
@@ -28,7 +28,7 @@ public final class ps implements fm7 {
         return o40.l(sb, this.b, ")");
     }
 
-    @Override // fm7
-    public final void b(nz6 nz6Var) {
+    @Override // im7
+    public final void b(qz6 qz6Var) {
     }
 }

@@ -1,94 +1,37 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.widget.Button;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class w49 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class w49 extends View {
+    public final /* synthetic */ x49 a;
 
-    public w49(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w49(x49 x49Var, Context context) {
         super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(bm.o());
-        setOutlineProvider(null);
-        mdf.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = bm.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
+        this.a = x49Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
-        }
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c || this.d != 0.0f) {
-            int measuredWidth = getMeasuredWidth() - bm.M(11.0f);
-            float f = measuredWidth;
-            float M = bm.M(3.0f);
-            float M2 = bm.M(8.0f) + measuredWidth;
-            float M3 = bm.M(11.0f);
-            RectF rectF = this.a;
-            rectF.set(f, M, M2, M3);
-            int min = Math.min(ov7.d4, (int) (this.d * 255.0f));
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-                long j = currentTimeMillis - this.e;
-                int i = (int) (this.f + ((360 * j) / 2000.0f));
-                this.f = i - ((i / 360) * 360);
-                boolean z = this.c;
-                float f2 = this.d;
-                if (z) {
-                    if (f2 < 1.0f) {
-                        float f3 = (j / 200.0f) + f2;
-                        this.d = f3;
-                        if (f3 > 1.0f) {
-                            this.d = 1.0f;
-                        }
-                    }
-                } else if (f2 > 0.0f) {
-                    float f4 = f2 - (j / 200.0f);
-                    this.d = f4;
-                    if (f4 < 0.0f) {
-                        this.d = 0.0f;
-                    }
-                }
-            }
-            this.e = currentTimeMillis;
-            postInvalidateOnAnimation();
+        x49 x49Var = this.a;
+        RectF rectF = x49Var.E;
+        Bitmap bitmap = x49Var.H;
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
         }
-    }
-
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.drawBitmap(x49Var.H, (Rect) null, rectF, x49Var.y);
     }
 }

@@ -1,30 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class sbd implements ds4 {
-    public final /* synthetic */ Context a;
+public final /* synthetic */ class sbd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tbd b;
 
-    public sbd(Context context) {
-        this.a = context;
+    public /* synthetic */ sbd(tbd tbdVar, byte b) {
+        this.a = b;
+        this.b = tbdVar;
     }
 
-    @Override // ds4
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tbd tbdVar = this.b;
+        switch (b) {
+            case 0:
+                z zVar = tbdVar.e;
+                if (zVar != null) {
+                    zVar.f(tbdVar.w);
+                    break;
+                }
+                break;
+            default:
+                z zVar2 = tbdVar.e;
+                if (zVar2 != null) {
+                    zVar2.f(tbdVar.w);
+                    break;
+                }
+                break;
         }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override // ds4
-    public final void b() {
-        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

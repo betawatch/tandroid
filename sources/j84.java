@@ -1,33 +1,36 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class j84 extends c4 {
-    public static final Parcelable.Creator<j84> CREATOR = new pvd((byte) 19);
-    public String a;
+public final class j84 {
+    public final double a;
+    public final i84 b = new i84(9.0d);
+    public final i84 c = new i84(3.0d);
+    public final i84 d = new i84(9.0d);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof j84) {
-            return x5f.a(this.a, ((j84) obj).a);
-        }
-        return false;
+    public j84(double d) {
+        this.a = d;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public final double a() {
+        i84 i84Var = this.c;
+        return i84Var.c >= 0.001d ? Math.min(i84Var.a(), this.b.a()) : this.a;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 1, this.a);
-        c9f.s(parcel, r);
+    public final double b() {
+        i84 i84Var = this.d;
+        if (i84Var.c >= 0.001d) {
+            return i84Var.a();
+        }
+        return 100.0d;
+    }
+
+    public final void c(double d, long j) {
+        if (j <= 0) {
+            return;
+        }
+        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
+        this.c.b(1.0d, max);
+        this.b.b(1.0d, max);
     }
 }

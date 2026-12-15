@@ -1,60 +1,17 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ksf extends brf implements RunnableFuture {
-    public volatile hgc n;
+public final class ksf extends okf {
+    public final /* synthetic */ ytf n;
 
-    public ksf(Callable callable) {
-        this.n = new hgc(this, callable);
+    public ksf(ytf ytfVar) {
+        this.n = ytfVar;
     }
 
-    @Override // brf
+    @Override // okf
     public final String a() {
-        hgc hgcVar = this.n;
-        return hgcVar != null ? go4.x("task=[", hgcVar.toString(), "]") : super.a();
-    }
-
-    @Override // brf
-    public final void d() {
-        hgc hgcVar;
-        Object obj = this.a;
-        if ((obj instanceof tqf) && ((tqf) obj).a && (hgcVar = this.n) != null) {
-            pw pwVar = hgc.h;
-            pw pwVar2 = hgc.f;
-            Runnable runnable = (Runnable) hgcVar.get();
-            if (runnable instanceof Thread) {
-                prf prfVar = new prf(hgcVar);
-                prfVar.setExclusiveOwnerThread(Thread.currentThread());
-                if (hgcVar.compareAndSet(runnable, prfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) hgcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) hgcVar.getAndSet(pwVar2)) == pwVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
-        }
-        this.n = null;
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        hgc hgcVar = this.n;
-        if (hgcVar != null) {
-            hgcVar.run();
-        }
-        this.n = null;
+        xmf xmfVar = (xmf) this.n.a.get();
+        return xmfVar == null ? "Completer object has been garbage collected, future will fail soon" : io4.x("tag=[", String.valueOf(xmfVar.a), "]");
     }
 }

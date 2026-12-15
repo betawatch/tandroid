@@ -1,20 +1,31 @@
 // default package
 
-import android.content.Context;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ofd implements wm4 {
-    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
-    public final jed a;
+public abstract class ofd {
+    public static final /* synthetic */ int a = 0;
 
-    public ofd(Context context, jed jedVar, b53 b53Var, hfd hfdVar, String str, String str2) {
-        context.getClass();
-        str.getClass();
-        str2.getClass();
-        this.a = jedVar;
-        fpb fpbVar = new fpb();
-        mf3 mf3Var = yr3.a;
-        noe.c(fpbVar, qp6.a);
+    static {
+        ofd.class.getClassLoader();
+    }
+
+    public static Parcelable a(Parcel parcel) {
+        Parcelable.Creator creator = Bundle.CREATOR;
+        if (parcel.readInt() == 0) {
+            return null;
+        }
+        return (Parcelable) creator.createFromParcel(parcel);
+    }
+
+    public static void b(Parcel parcel) {
+        int dataAvail = parcel.dataAvail();
+        if (dataAvail > 0) {
+            throw new BadParcelableException(ps9.j(dataAvail, "Parcel data not fully consumed, unread size: "));
+        }
     }
 }

@@ -1,24 +1,21 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class sz8 extends qna {
-    public final /* synthetic */ ProfileActivity Q2;
+public final class sz8 extends baa {
+    public final /* synthetic */ ProfileActivity e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sz8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
-        super(activity, null, str, false, str2, false, null);
-        this.Q2 = profileActivity;
+    public sz8(ProfileActivity profileActivity, rz8 rz8Var) {
+        super(rz8Var);
+        this.e = profileActivity;
     }
 
-    @Override // qna
-    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            bm.g3(new bl8(this, ro6Var, i, (byte) 29), 250L);
-        }
+    @Override // baa, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.k6 = null;
     }
 }

@@ -1,71 +1,178 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class gtc {
-    public static final gtc k;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float[] g;
-    public final float h;
-    public final float i;
-    public final float j;
+import android.graphics.PointF;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-    static {
-        float c = (float) ((y13.c() * 63.66197723675813d) / 100.0d);
-        float[] fArr = y13.c;
-        float f = fArr[0];
-        float[][] fArr2 = y13.a;
-        float[] fArr3 = fArr2[0];
-        float f2 = fArr3[0] * f;
-        float f3 = fArr[1];
-        float f4 = (fArr3[1] * f3) + f2;
-        float f5 = fArr[2];
-        float f6 = (fArr3[2] * f5) + f4;
-        float[] fArr4 = fArr2[1];
-        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
-        float[] fArr5 = fArr2[2];
-        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
-        float z = c4c.z((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
-        double d = z;
-        if (d > 1.0d) {
-            z = 1.0f;
-        } else if (d < 0.0d) {
-            z = 0.0f;
-        }
-        float[] fArr6 = {(((100.0f / f6) * z) + 1.0f) - z, (((100.0f / f7) * z) + 1.0f) - z, (((100.0f / f8) * z) + 1.0f) - z};
-        float f9 = 1.0f / ((5.0f * c) + 1.0f);
-        float B = c4c.B(f9, f9, f9, f9);
-        float f10 = 1.0f - B;
-        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (B * c);
-        float c2 = y13.c() / fArr[1];
-        double d2 = c2;
-        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
-        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
-        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
-        float f11 = fArr7[0];
-        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
-        float f13 = fArr7[1];
-        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
-        float f15 = fArr7[2];
-        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
-        k = new gtc(c2, c4c.f(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class gtc implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+    public static final int[] f = new int[2];
+    public static final RectF h = new RectF();
+    public static final float[] n = new float[2];
+    public final View a;
+    public ViewTreeObserver b;
+    public boolean c;
+    public final WeakHashMap d = new WeakHashMap();
+    public final RectF e = new RectF();
+
+    public gtc(View view) {
+        this.a = view;
+        view.addOnAttachStateChangeListener(this);
+        a();
     }
 
-    public gtc(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
-        this.f = f;
-        this.a = f2;
-        this.b = f3;
-        this.c = f4;
-        this.d = f5;
-        this.e = f6;
-        this.g = fArr;
-        this.h = f7;
-        this.i = f8;
-        this.j = f9;
+    public static boolean b(View view, ViewGroup viewGroup, PointF pointF) {
+        RectF rectF = h;
+        boolean c = c(view, viewGroup, rectF);
+        if (c) {
+            pointF.x = rectF.left;
+            pointF.y = rectF.top;
+        }
+        return c;
+    }
+
+    public static boolean c(View view, View view2, RectF rectF) {
+        float f2 = 0.0f;
+        View view3 = view;
+        float f3 = 0.0f;
+        float f4 = 0.0f;
+        while (view3 != null && view3 != view2) {
+            f3 += view3.getX();
+            f4 += view3.getY();
+            Object parent = view3.getParent();
+            if (!(parent instanceof View)) {
+                break;
+            }
+            view3 = (View) parent;
+            f3 -= view3.getScrollX();
+            f4 -= view3.getScrollY();
+        }
+        if (view3 != view2) {
+            if (view3 != null) {
+                float f5 = 0.0f;
+                while (view2 != view3) {
+                    float x = view2.getX() + f2;
+                    float y = view2.getY() + f5;
+                    Object parent2 = view2.getParent();
+                    if (parent2 instanceof View) {
+                        view2 = (View) parent2;
+                        f5 = y - view2.getScrollY();
+                        f2 = x - view2.getScrollX();
+                    }
+                }
+                float[] fArr = n;
+                fArr[0] = f2;
+                fArr[1] = f5;
+                f3 -= fArr[0];
+                f4 -= fArr[1];
+            }
+            return false;
+        }
+        rectF.set(f3, f4, view.getWidth() + f3, view.getHeight() + f4);
+        return true;
+    }
+
+    public final void a() {
+        ViewTreeObserver viewTreeObserver;
+        View view = this.a;
+        if (view.isAttachedToWindow() && (viewTreeObserver = view.getViewTreeObserver()) != null && viewTreeObserver.isAlive()) {
+            this.b = viewTreeObserver;
+            if (this.c) {
+                return;
+            }
+            viewTreeObserver.addOnPreDrawListener(this);
+            this.c = true;
+        }
+    }
+
+    public final void d(View view, ViewGroup viewGroup, etc etcVar, boolean z) {
+        ftc ftcVar = new ftc(viewGroup, etcVar);
+        ftcVar.d = z;
+        WeakHashMap weakHashMap = this.d;
+        List list = (List) weakHashMap.get(view);
+        if (list == null) {
+            list = new ArrayList(1);
+            weakHashMap.put(view, list);
+        }
+        list.add(ftcVar);
+        RectF rectF = this.e;
+        c(view, viewGroup, rectF);
+        ftcVar.c.set(rectF);
+        if (!this.c) {
+            a();
+        }
+        if (z) {
+            new bn9(view, this);
+        }
+    }
+
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        ViewTreeObserver viewTreeObserver = this.a.getViewTreeObserver();
+        ViewTreeObserver viewTreeObserver2 = this.b;
+        if (viewTreeObserver != viewTreeObserver2) {
+            if (this.c && viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+            a();
+        }
+        WeakHashMap weakHashMap = this.d;
+        if (!weakHashMap.isEmpty()) {
+            for (Map.Entry entry : weakHashMap.entrySet()) {
+                View view = (View) entry.getKey();
+                List<ftc> list = (List) entry.getValue();
+                if (view != null && list != null) {
+                    for (ftc ftcVar : list) {
+                        boolean z = ftcVar.d;
+                        RectF rectF = ftcVar.c;
+                        ViewGroup viewGroup = ftcVar.a;
+                        RectF rectF2 = this.e;
+                        if (z) {
+                            int[] iArr = f;
+                            view.getLocationOnScreen(iArr);
+                            rectF2.set(iArr[0], iArr[1], view.getWidth() + r10, view.getHeight() + iArr[1]);
+                            viewGroup.getLocationOnScreen(iArr);
+                            rectF2.offset(-iArr[0], -iArr[1]);
+                        } else if (c(view, viewGroup, rectF2)) {
+                        }
+                        if (!ftcVar.e || !rectF2.equals(rectF)) {
+                            rectF.set(rectF2);
+                            ftcVar.e = true;
+                            try {
+                                ftcVar.b.a(view, new RectF(rectF2));
+                            } catch (Throwable unused) {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        a();
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        ViewTreeObserver viewTreeObserver;
+        if (view == this.a) {
+            if (this.c && (viewTreeObserver = this.b) != null && viewTreeObserver.isAlive()) {
+                this.b.removeOnPreDrawListener(this);
+            }
+            this.c = false;
+            this.b = null;
+        }
     }
 }

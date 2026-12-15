@@ -1,153 +1,47 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class kz8 implements rm8, jm0 {
-    public final /* synthetic */ ProfileActivity a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class kz8 extends ProfileStoriesView {
+    public final /* synthetic */ Context u0;
+    public final /* synthetic */ ProfileActivity v0;
 
-    public /* synthetic */ kz8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kz8(ProfileActivity profileActivity, Context context, int i, long j, boolean z, s86 s86Var, hz8 hz8Var, yxb yxbVar, Context context2) {
+        super(context, i, j, z, s86Var, hz8Var, yxbVar);
+        this.v0 = profileActivity;
+        this.u0 = context2;
     }
 
-    @Override // jm0
-    public final int A0() {
-        yua yuaVar;
-        yua yuaVar2;
-        jm0 a = a();
-        if (a == null) {
-            return 0;
-        }
-        ProfileActivity profileActivity = this.a;
-        yuaVar = ((e) profileActivity).simpleActionBar;
-        if (yuaVar == null) {
-            return 0;
-        }
-        yuaVar2 = ((e) profileActivity).simpleActionBar;
-        if (yuaVar2.A0) {
-            return a.A0();
-        }
-        return 0;
-    }
-
-    @Override // jm0
-    public final float J0() {
-        jm0 a = a();
-        if (a != null) {
-            return a.J0();
-        }
-        return -1.0f;
-    }
-
-    @Override // jm0
-    public final float K0() {
-        jm0 a = a();
-        if (a != null) {
-            return a.K0();
-        }
-        return -1.0f;
-    }
-
-    @Override // jm0
-    public final int K1() {
-        jm0 a = a();
-        return a != null ? a.K1() : vxb.u0(vxb.A8, this.a.A0);
-    }
-
-    @Override // jm0
-    public final int M() {
-        yua yuaVar;
-        yua yuaVar2;
-        jm0 a = a();
-        if (a == null) {
-            return 0;
-        }
-        ProfileActivity profileActivity = this.a;
-        yuaVar = ((e) profileActivity).simpleActionBar;
-        if (yuaVar == null) {
-            return 0;
-        }
-        yuaVar2 = ((e) profileActivity).simpleActionBar;
-        if (yuaVar2.A0) {
-            return a.M();
-        }
-        return 0;
-    }
-
-    public final jm0 a() {
-        yua yuaVar;
-        yua yuaVar2;
-        ProfileActivity profileActivity = this.a;
-        yuaVar = ((e) profileActivity).simpleActionBar;
-        if (yuaVar == null) {
-            return null;
-        }
-        yuaVar2 = ((e) profileActivity).simpleActionBar;
-        return yuaVar2.getMenuGlassColorProvider();
-    }
-
-    @Override // jm0
-    public final float c1() {
-        jm0 a = a();
-        if (a != null) {
-            return a.c1();
-        }
-        return 0.0f;
-    }
-
-    @Override // jm0
-    public final int g1() {
-        jm0 a = a();
-        if (a != null) {
-            return a.g1();
-        }
-        return 0;
-    }
-
-    @Override // rm8
-    public final void h(xa7 xa7Var) {
-        ProfileActivity profileActivity = this.a;
-        profileActivity.a.O0(true);
-        sy8 sy8Var = profileActivity.O;
-        if (sy8Var != null && sy8Var.getCurrentListView() != null) {
-            profileActivity.O.getCurrentListView().O0(true);
-        }
-        profileActivity.d1.setBackgroundColor(hp2.f(0.1f, profileActivity.f2(profileActivity.Z4.f), vxb.u0(vxb.U6, profileActivity.A0)));
-    }
-
-    @Override // jm0
-    public final int h1() {
-        jm0 a = a();
-        if (a != null) {
-            return a.h1();
-        }
-        return 0;
-    }
-
-    @Override // jm0
-    public final int j0() {
-        jm0 a = a();
-        if (a != null) {
-            return a.j0();
-        }
-        return 0;
-    }
-
-    @Override // rm8
-    public final TextureView m0() {
-        return null;
-    }
-
-    @Override // rm8
-    public final void w0(xa7 xa7Var) {
-        y19 y19Var = this.a.n0;
-        if (y19Var == null || !y19Var.a) {
+    @Override // org.telegram.ui.Stories.ProfileStoriesView
+    public final void e(iv8 iv8Var) {
+        TL_stories.PeerStories peerStories;
+        TL_stories.PeerStories peerStories2;
+        ProfileActivity profileActivity = this.v0;
+        long a = profileActivity.a();
+        bgb O1 = profileActivity.getMessagesController().O1();
+        boolean J = O1.J(a);
+        Context context = this.u0;
+        if (J || O1.L(a) || O1.P(a)) {
+            profileActivity.getOrCreateStoryViewer().H(context, a, iv8Var);
             return;
         }
-        y19Var.L.e(true, 0.0f);
-        y19Var.invalidate();
+        TLRPC.UserFull userFull = profileActivity.w2;
+        if (userFull != null && (peerStories2 = userFull.stories) != null && !peerStories2.stories.isEmpty() && profileActivity.e1 != profileActivity.getUserConfig().n) {
+            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.w2.stories, iv8Var);
+            return;
+        }
+        TLRPC.ChatFull chatFull = profileActivity.v2;
+        if (chatFull == null || (peerStories = chatFull.stories) == null || peerStories.stories.isEmpty()) {
+            profileActivity.a2();
+        } else {
+            profileActivity.getOrCreateStoryViewer().I(context, profileActivity.v2.stories, iv8Var);
+        }
     }
 }

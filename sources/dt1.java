@@ -4,9 +4,9 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dt1 extends bbf {
+public final class dt1 extends lbf {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class dt1 extends bbf {
         this.b = obj;
     }
 
-    @Override // bbf
+    @Override // lbf
     public final void a(boolean z) {
         byte b = this.a;
         Object obj = this.b;
@@ -39,47 +39,47 @@ public final class dt1 extends bbf {
                 gw1Var.ed();
                 break;
             case 1:
-                sb7 sb7Var = (sb7) obj;
-                mb7 mb7Var = sb7Var.e;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = sb7Var.s;
-                yb7 yb7Var = sb7Var.d0;
-                if (yb7Var.s) {
+                wb7 wb7Var = (wb7) obj;
+                qb7 qb7Var = wb7Var.e;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = wb7Var.s;
+                cc7 cc7Var = wb7Var.d0;
+                if (cc7Var.s) {
                     if (!z) {
                         if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b > 0.0f) {
                             actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
                             break;
                         }
-                    } else if (mb7Var.v - mb7Var.u <= ij7.s1(yb7Var.x).n4.W1.f()) {
-                        fwb fwbVar = mb7Var.W;
-                        xa7 a = sb7Var.a(fwbVar != null ? ((yd2) fwbVar).getMessageObject() : null);
-                        bb7 bb7Var = yb7Var.d;
-                        if (bb7Var.d == null) {
-                            int i = mb7Var.u;
-                            bb7Var.e = i;
-                            int i2 = mb7Var.v;
-                            bb7Var.f = i2;
-                            bb7Var.d = vv1.b(i, i2, a);
-                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(sb7Var.J);
+                    } else if (qb7Var.v - qb7Var.u <= lj7.s1(cc7Var.x).n4.W1.f()) {
+                        mwb mwbVar = qb7Var.W;
+                        ab7 a = wb7Var.a(mwbVar != null ? ((yd2) mwbVar).getMessageObject() : null);
+                        eb7 eb7Var = cc7Var.d;
+                        if (eb7Var.d == null) {
+                            int i = qb7Var.u;
+                            eb7Var.e = i;
+                            int i2 = qb7Var.v;
+                            eb7Var.f = i2;
+                            eb7Var.d = vv1.b(i, i2, a);
+                            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(wb7Var.J);
                             break;
                         }
                     } else {
-                        sb7Var.f();
+                        wb7Var.f();
                         break;
                     }
                 }
                 break;
             default:
-                bf8 bf8Var = (bf8) obj;
-                xe8 xe8Var = bf8Var.r1;
-                boolean w = bf8Var.l0.W.w();
-                gmb gmbVar = ((xlb) xe8Var).d;
-                gmbVar.j1 = w;
-                gmbVar.U();
+                ef8 ef8Var = (ef8) obj;
+                af8 af8Var = ef8Var.r1;
+                boolean w = ef8Var.l0.W.w();
+                nmb nmbVar = ((emb) af8Var).d;
+                nmbVar.j1 = w;
+                nmbVar.U();
                 break;
         }
     }
 
-    @Override // bbf
+    @Override // lbf
     public final void b() {
         a aVar;
         a aVar2;

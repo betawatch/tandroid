@@ -2,7 +2,7 @@
 
 import java.util.Locale;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class kc3 {
     public int a;
@@ -31,7 +31,7 @@ public final class kc3 {
         int i10 = this.j;
         long j = this.k;
         int i11 = this.l;
-        String str = gmc.a;
+        String str = nmc.a;
         Locale locale = Locale.US;
         StringBuilder n = zu2.n("DecoderCounters {\n decoderInits=", i, ",\n decoderReleases=", i2, "\n queuedInputBuffers=");
         zu2.v(n, i3, "\n skippedInputBuffers=", i4, "\n renderedOutputBuffers=");

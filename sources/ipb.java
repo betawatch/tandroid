@@ -1,42 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ipb implements gpb {
-    public static final u50 d = new u50(7);
-    public final Object a = new Object();
-    public volatile gpb b;
-    public Object c;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-    public ipb(gpb gpbVar) {
-        this.b = gpbVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ipb extends Drawable {
+    public boolean a;
+    public final gn b;
+    public final Drawable c;
+    public final Drawable d;
+    public int e = rv7.d4;
+
+    public ipb(yd2 yd2Var) {
+        this.b = new gn(420L, yd2Var, f73.h);
+        this.c = yd2Var.getContext().getResources().getDrawable(R.drawable.summary_arrow);
+        this.d = yd2Var.getContext().getResources().getDrawable(R.drawable.summary_stars);
     }
 
-    @Override // gpb
-    public final Object get() {
-        gpb gpbVar = this.b;
-        u50 u50Var = d;
-        if (gpbVar != u50Var) {
-            synchronized (this.a) {
-                if (this.b != u50Var) {
-                    Object obj = this.b.get();
-                    this.c = obj;
-                    this.b = u50Var;
-                    return obj;
-                }
-            }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        Drawable drawable = this.d;
+        drawable.setBounds(bounds);
+        drawable.setAlpha(this.e);
+        drawable.draw(canvas);
+        float d = this.b.d(this.a);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        canvas.save();
+        if (d < 0.5f) {
+            float abs = Math.abs(d - 0.5f) + 0.5f;
+            canvas.scale(abs, abs, centerX, centerY);
         }
-        return this.c;
+        canvas.save();
+        if (d > 0.5f) {
+            float abs2 = Math.abs(d - 0.5f) + 0.5f;
+            float f = -abs2;
+            float f2 = width * 0.32f;
+            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
+            float f3 = 1.0f - abs2;
+            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+        }
+        Rect bounds2 = getBounds();
+        Drawable drawable2 = this.c;
+        drawable2.setBounds(bounds2);
+        drawable2.setAlpha(this.e);
+        drawable2.draw(canvas);
+        canvas.restore();
+        canvas.save();
+        if (d > 0.5f) {
+            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
+            float f5 = 0.32f * width;
+            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
+        }
+        canvas.rotate(180.0f, centerX, centerY);
+        if (d > 0.5f) {
+            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
+            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
+        }
+        drawable2.setBounds(getBounds());
+        drawable2.setAlpha(this.e);
+        drawable2.draw(canvas);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public final String toString() {
-        Object obj = this.b;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (obj == d) {
-            obj = "<supplier that returned " + this.c + ">";
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.c.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.c.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.e = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        this.d.setColorFilter(colorFilter);
     }
 }

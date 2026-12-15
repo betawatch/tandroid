@@ -1,90 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class tka extends LinearLayout implements oxb {
-    public final rxb a;
-    public final tb7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+public final class tka extends fic {
+    public static final /* synthetic */ int b = 0;
 
-    public tka(Context context, rxb rxbVar) {
-        super(context);
-        this.n = true;
-        this.a = rxbVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        tb7 tb7Var = new tb7((byte) 1);
-        this.b = tb7Var;
-        frameLayout.setBackground(tb7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, x2f.e(24, 24, 17));
-        LinearLayout i = ms9.i(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = zs8.m(i, textView, x2f.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = zs8.m(i, m, x2f.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (fi6.a0) {
-            addView(m2, x2f.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(i, x2f.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, x2f.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, x2f.t(28, 28, 19, 18, 0, 0, 0));
-            addView(i, x2f.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, x2f.t(-2, -2, 16, 0, 0, 20, 0));
-        }
-        updateColors();
+    static {
+        fic.h(new tka());
     }
 
-    @Override // oxb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.A6));
-        hashSet.add(Integer.valueOf(vxb.s6));
-        hashSet.add(Integer.valueOf(vxb.h6));
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        ((uka) view).set(gicVar.A);
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
+    @Override // fic
+    public final boolean c(gic gicVar, gic gicVar2) {
+        return gicVar.A == gicVar2.A;
     }
 
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new uka(context, yxbVar);
     }
 
-    @Override // oxb
-    public final void updateColors() {
-        int i = vxb.A6;
-        rxb rxbVar = this.a;
-        this.e.setTextColor(vxb.u0(i, rxbVar));
-        this.f.setTextColor(vxb.u0(vxb.s6, rxbVar));
-        this.h.setTextColor(vxb.u0(vxb.h6, rxbVar));
-        this.b.b = this.n && (rxbVar == null ? vxb.I.o() : rxbVar.a());
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.d == gicVar2.d;
     }
 }

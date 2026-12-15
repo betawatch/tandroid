@@ -1,100 +1,49 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f79 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h79 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class f79 implements Parcelable {
 
-    public /* synthetic */ f79(h79 h79Var, byte b) {
-        this.a = b;
-        this.b = h79Var;
+    /* JADX INFO: Fake field, exist only in values array */
+    f79 EF5;
+    public static final /* synthetic */ f79[] a = {new f79("PUBLIC_KEY", 0)};
+    public static final Parcelable.Creator<f79> CREATOR = new dpd(1);
+
+    public static f79 a(String str) {
+        for (f79 f79Var : values()) {
+            f79Var.getClass();
+            if (str.equals("public-key")) {
+                return f79Var;
+            }
+        }
+        throw new e79(io4.x("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h79 h79Var = this.b;
-        switch (b) {
-            case 0:
-                h79Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ji3 ji3Var = h79Var.H;
-                if (ji3Var != null) {
-                    ji3Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                h79Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ji3 ji3Var2 = h79Var.H;
-                if (ji3Var2 != null) {
-                    ji3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                h79Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ji3 ji3Var3 = h79Var.H;
-                if (ji3Var3 != null) {
-                    ji3Var3.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                h79Var.getClass();
-                h79Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                ji3 ji3Var4 = h79Var.H;
-                if (ji3Var4 != null) {
-                    ji3Var4.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                h79Var.getClass();
-                h79Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h79Var.F = true;
-                ji3 ji3Var5 = h79Var.H;
-                if (ji3Var5 != null) {
-                    ji3Var5.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                h79Var.getClass();
-                h79Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h79Var.F = false;
-                ji3 ji3Var6 = h79Var.H;
-                if (ji3Var6 != null) {
-                    ji3Var6.invalidate();
-                    break;
-                }
-                break;
-            case 6:
-                h79Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ji3 ji3Var7 = h79Var.H;
-                if (ji3Var7 != null) {
-                    ji3Var7.invalidate();
-                }
-                bn0 bn0Var = h79Var.I;
-                if (bn0Var != null) {
-                    bn0Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                h79Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ji3 ji3Var8 = h79Var.H;
-                if (ji3Var8 != null) {
-                    ji3Var8.invalidate();
-                }
-                bn0 bn0Var2 = h79Var.I;
-                if (bn0Var2 != null) {
-                    bn0Var2.invalidate();
-                    break;
-                }
-                break;
-        }
+    public static f79 valueOf(String str) {
+        return (f79) Enum.valueOf(f79.class, str);
+    }
+
+    public static f79[] values() {
+        return (f79[]) a.clone();
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "public-key";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString("public-key");
     }
 }

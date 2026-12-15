@@ -1,89 +1,68 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.Parcel;
-import java.lang.ref.WeakReference;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class xu6 extends Binder implements qq5 {
-    public final WeakReference a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class xu6 extends lu6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
-    public xu6() {
-        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
-        this.a = new WeakReference(null);
+    @Override // lu6
+    public final String a() {
+        if (this.L != null) {
+            wf4.H(dlc.t0);
+            return wf4.L(this.L, null, true, true).getAbsolutePath();
+        }
+        if (this.J == null) {
+            return rt5.w(this.C).getAbsolutePath();
+        }
+        wf4.H(dlc.t0);
+        return wf4.L(this.J, null, true, true).getAbsolutePath();
     }
 
-    @Override // qq5
-    public final void g(int i) {
-        if (this.a.get() == null) {
-            return;
-        }
-        gfc.e();
+    /* renamed from: f, reason: merged with bridge method [inline-methods] */
+    public final xu6 clone() {
+        xu6 xu6Var = new xu6();
+        xu6Var.B = this.B;
+        xu6Var.C = this.C;
+        xu6Var.D = this.D;
+        xu6Var.E = this.E;
+        xu6Var.F = this.F;
+        xu6Var.G = this.G;
+        xu6Var.H = this.H;
+        xu6Var.I = this.I;
+        xu6Var.J = this.J;
+        xu6Var.K = this.K;
+        xu6Var.L = this.L;
+        xu6Var.M = this.M;
+        xu6Var.N = this.N;
+        xu6Var.O = this.O;
+        return xu6Var;
     }
 
-    @Override // qq5
-    public final void i(int i) {
-        if (this.a.get() == null) {
-            return;
+    public final String g() {
+        if (this.L != null) {
+            wf4.H(dlc.t0);
+            return wf4.L(this.L, null, true, true).getAbsolutePath();
         }
-        gfc.e();
-    }
-
-    @Override // qq5
-    public final void j(jo8 jo8Var) {
-        if (this.a.get() == null) {
-            return;
+        if (this.J == null) {
+            return this.C;
         }
-        gfc.e();
-    }
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 3) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            j(parcel.readInt() != 0 ? jo8.CREATOR.createFromParcel(parcel) : null);
-            return true;
-        }
-        if (i == 9) {
-            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-            g(parcel.readInt());
-            return true;
-        }
-        if (i == 1598968902) {
-            parcel2.getClass();
-            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
-            return true;
-        }
-        WeakReference weakReference = this.a;
-        switch (i) {
-            case 11:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                parcel.readInt();
-                if (weakReference.get() != null) {
-                    gfc.e();
-                    return false;
-                }
-                return true;
-            case 12:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                i(parcel.readInt());
-                return true;
-            case 13:
-                parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
-                if (weakReference.get() != null) {
-                    gfc.e();
-                    return false;
-                }
-                return true;
-            default:
-                return super.onTransact(i, parcel, parcel2, i2);
-        }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+        wf4.H(dlc.t0);
+        return wf4.L(this.J, null, true, true).getAbsolutePath();
     }
 }

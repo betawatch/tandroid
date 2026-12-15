@@ -2,19 +2,19 @@ package androidx.media;
 
 import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplApi21Parcelizer {
-    public static AudioAttributesImplApi21 read(znc zncVar) {
+    public static AudioAttributesImplApi21 read(goc gocVar) {
         AudioAttributesImplApi21 audioAttributesImplApi21 = new AudioAttributesImplApi21();
-        audioAttributesImplApi21.a = (AudioAttributes) zncVar.g(audioAttributesImplApi21.a, 1);
-        audioAttributesImplApi21.b = zncVar.f(audioAttributesImplApi21.b, 2);
+        audioAttributesImplApi21.a = (AudioAttributes) gocVar.g(audioAttributesImplApi21.a, 1);
+        audioAttributesImplApi21.b = gocVar.f(audioAttributesImplApi21.b, 2);
         return audioAttributesImplApi21;
     }
 
-    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, znc zncVar) {
-        zncVar.getClass();
-        zncVar.k(audioAttributesImplApi21.a, 1);
-        zncVar.j(audioAttributesImplApi21.b, 2);
+    public static void write(AudioAttributesImplApi21 audioAttributesImplApi21, goc gocVar) {
+        gocVar.getClass();
+        gocVar.k(audioAttributesImplApi21.a, 1);
+        gocVar.j(audioAttributesImplApi21.b, 2);
     }
 }

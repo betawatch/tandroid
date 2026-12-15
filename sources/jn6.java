@@ -1,30 +1,28 @@
 // default package
 
-import android.content.Context;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class jn6 extends lm2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ mn6 n;
+public final /* synthetic */ class jn6 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ on6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jn6(mn6 mn6Var, Context context, byte b) {
-        super(context);
-        this.h = b;
-        this.n = mn6Var;
+    public /* synthetic */ jn6(on6 on6Var, byte b) {
+        this.a = b;
+        this.b = on6Var;
     }
 
-    @Override // lm2
-    public final void a() {
-        byte b = this.h;
-        mn6 mn6Var = this.n;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        on6 on6Var = this.b;
         switch (b) {
             case 0:
-                mn6Var.h(null);
+                on6Var.v0.finishFragment();
                 break;
             default:
-                mn6Var.h(null);
+                on6Var.v0.finishFragment();
                 break;
         }
     }

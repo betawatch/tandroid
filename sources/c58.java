@@ -1,38 +1,21 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class c58 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o58 b;
+public final class c58 extends d46 {
+    public final /* synthetic */ ykb m;
 
-    public /* synthetic */ c58(o58 o58Var, byte b) {
-        this.a = b;
-        this.b = o58Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c58(ykb ykbVar, tlb tlbVar, l85 l85Var) {
+        super(tlbVar, false, l85Var);
+        this.m = ykbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        o58 o58Var = this.b;
-        switch (b) {
-            case 0:
-                o58Var.C1 = 0.0f;
-                o58Var.A1.setAlpha(1.0f);
-                o58Var.A1.setVisibility(8);
-                o58Var.A1.k();
-                break;
-            case 1:
-                o58Var.U1.setTranslationY(0.0f);
-                break;
-            default:
-                o58Var.X1 = false;
-                o58Var.U1.setTranslationY(0.0f);
-                o58Var.n0();
-                break;
+    @Override // d46
+    public final void b(boolean z) {
+        super.b(z);
+        if (z) {
+            this.m.J0(false);
         }
     }
 }

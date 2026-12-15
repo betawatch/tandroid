@@ -1,32 +1,33 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cod extends bmd {
-    public final transient Object[] r;
-    public final transient boolean s;
-    public final transient int w;
+public final class cod extends ur2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wr2 h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cod(int i, int i2, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
-        this.w = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cod(wr2 wr2Var, byte b) {
+        super(wr2Var, (char) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        flf.a(i, this.w);
-        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.w;
+    @Override // ur2
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new cpd(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
+        }
     }
 }

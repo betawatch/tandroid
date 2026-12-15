@@ -4,7 +4,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ov1 implements gz2 {
     public final /* synthetic */ TLRPC.TL_messageMediaPoll a;
@@ -40,7 +40,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final q06 G(ViewGroup viewGroup) {
+    public final s06 G(ViewGroup viewGroup) {
         return null;
     }
 
@@ -53,7 +53,7 @@ public final class ov1 implements gz2 {
     public final void M() {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(this.b);
-        nga sendMessagesHelper = this.d.a.getSendMessagesHelper();
+        qga sendMessagesHelper = this.d.a.getSendMessagesHelper();
         yd2 yd2Var = this.c;
         sendMessagesHelper.v0(yd2Var.getMessageObject(), arrayList, null);
         yd2Var.Z(true);
@@ -68,12 +68,12 @@ public final class ov1 implements gz2 {
         TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
         tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
         tL_inputStickerSetID.id = inputStickerSet.id;
-        meb mebVar = new meb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
+        peb pebVar = new peb(gw1Var.getParentActivity(), gw1Var, tL_inputStickerSetID, null, gw1Var.a0, gw1Var.Ga);
         boolean U7 = gw1Var.U7();
-        mebVar.g0 = U7;
-        mebVar.h = U7;
-        mebVar.Y1 = z;
-        gw1Var.showDialog(mebVar);
+        pebVar.g0 = U7;
+        pebVar.h = U7;
+        pebVar.Y1 = z;
+        gw1Var.showDialog(pebVar);
     }
 
     @Override // gz2
@@ -132,35 +132,35 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final boolean i() {
+    public final boolean j() {
         return false;
     }
 
     @Override // gz2
-    public final boolean j(int i) {
+    public final boolean k(int i) {
         return false;
     }
 
     @Override // gz2
-    public final boolean n() {
+    public final boolean o() {
         return false;
     }
 
     @Override // gz2
-    public final void p() {
-        nga sendMessagesHelper = this.d.a.getSendMessagesHelper();
+    public final void q() {
+        qga sendMessagesHelper = this.d.a.getSendMessagesHelper();
         yd2 yd2Var = this.c;
         sendMessagesHelper.v0(yd2Var.getMessageObject(), null, null);
         yd2Var.Z(true);
     }
 
     @Override // gz2
-    public final boolean t() {
+    public final boolean u() {
         return true;
     }
 
     @Override // gz2
-    public final xa7 x() {
+    public final ab7 x() {
         return this.c.getMessageObject();
     }
 
@@ -178,7 +178,7 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final void J(gga ggaVar) {
+    public final void J(jga jgaVar) {
     }
 
     @Override // gz2
@@ -190,27 +190,27 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final void l(String str) {
+    public final void m(String str) {
     }
 
     @Override // gz2
-    public final void m(TLRPC.Document document) {
+    public final void n(TLRPC.Document document) {
     }
 
     @Override // gz2
-    public final void o(TLRPC.Document document) {
+    public final void p(TLRPC.Document document) {
     }
 
     @Override // gz2
-    public final void q() {
+    public final void r() {
     }
 
     @Override // gz2
-    public final void r(TLRPC.Document document) {
+    public final void s(TLRPC.Document document) {
     }
 
     @Override // gz2
-    public final void v(String str) {
+    public final void w(String str) {
     }
 
     @Override // gz2
@@ -222,18 +222,18 @@ public final class ov1 implements gz2 {
     }
 
     @Override // gz2
-    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
     }
 
     @Override // gz2
-    public final void w(CharSequence charSequence, String str, tx1 tx1Var) {
+    public final void i(CharSequence charSequence, String str, ux1 ux1Var) {
     }
 
     @Override // gz2
-    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 
     @Override // gz2
-    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

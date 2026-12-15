@@ -1,29 +1,19 @@
 // default package
 
-import org.telegram.messenger.video.VideoAds;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eoc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoAds b;
+public final class eoc {
+    public final byte a;
+    public final byte b;
 
-    public /* synthetic */ eoc(VideoAds videoAds, byte b) {
-        this.a = b;
-        this.b = videoAds;
+    public eoc(int i) {
+        this.a = (byte) (i & rv7.A3);
+        this.b = (byte) (i & 31);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoAds videoAds = this.b;
-        switch (b) {
-            case 0:
-                videoAds.showPremium();
-                break;
-            default:
-                videoAds.show();
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public eoc(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

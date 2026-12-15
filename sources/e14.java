@@ -1,29 +1,60 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.view.View;
-import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class e14 extends dic {
-    public final /* synthetic */ f14 e;
+public final class e14 extends View {
+    public ut5[] a;
+    public hm b;
+    public bn c;
+    public ValueAnimator d;
+    public float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e14(f14 f14Var, String str) {
-        super(str, (owb) null);
-        this.e = f14Var;
+    public TLRPC.Document getDocument() {
+        bn bnVar = this.c;
+        if (bnVar == null) {
+            return null;
+        }
+        TLRPC.Document document = bnVar.document;
+        if (document != null) {
+            return document;
+        }
+        return qm.e(dlc.t0, bnVar.getDocumentId());
     }
 
-    @Override // dic, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        f14 f14Var = this.e;
-        j14 j14Var = f14Var.y;
-        Pattern pattern = j14.L1;
-        ij7 s1 = ij7.s1(j14Var.a);
-        String url = getURL();
-        j14 j14Var2 = f14Var.y;
-        s1.I3(url, j14Var2.i1, 1, null);
-        j14Var2.B0();
-        j14Var2.dismiss();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.d) != null) {
+                valueAnimator.removeAllListeners();
+                this.d.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.e;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.d = ofFloat;
+                ofFloat.addUpdateListener(new h02(this, (byte) 22));
+                this.d.addListener(new zi2(this, (byte) 18));
+                o40.p(5.0f, this.d);
+                this.d.setDuration(350L);
+                this.d.start();
+            }
+        }
     }
 }

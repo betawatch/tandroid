@@ -1,75 +1,65 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pk4 extends zf9 {
-    public final /* synthetic */ wk4 c;
+public final class pk4 extends View implements vxb {
+    public final io a;
+    public rm0 b;
+    public String c;
 
-    public pk4(wk4 wk4Var) {
-        this.c = wk4Var;
+    public pk4(Activity activity) {
+        super(activity);
+        io ioVar = new io(true, false, false);
+        this.a = ioVar;
+        ioVar.u(-1);
+        ioVar.b = 17;
+        ioVar.x(bm.o());
+        ioVar.w(bm.M(14.0f));
+        ioVar.setCallback(this);
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        return true;
-    }
-
-    @Override // fg9
-    public final int b() {
-        wk4 wk4Var = this.c;
-        ArrayList arrayList = wk4Var.f;
-        if (arrayList.isEmpty()) {
-            return 0;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        io ioVar = this.a;
+        int O = (int) (bm.O(30.0f) + ioVar.c());
+        int width = (getWidth() - O) / 2;
+        int i = O + width;
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.setBounds(width, 0, i, getHeight());
+            this.b.draw(canvas);
         }
-        return arrayList.size() + (!wk4Var.O ? 1 : 0);
+        ioVar.draw(canvas);
     }
 
-    @Override // fg9
-    public final int d(int i) {
-        return i >= this.c.f.size() ? 3 : 0;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        this.a.setBounds(0, 0, i, i2);
     }
 
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        if (bh9Var.f == 0) {
-            ji3 ji3Var = (ji3) bh9Var.a;
-            wk4 wk4Var = this.c;
-            xa7 xa7Var = (xa7) wk4Var.f.get(i);
-            ji3Var.O = wk4Var.q0;
-            ji3Var.d0(xa7.B0(xa7Var.k), xa7Var, xa7Var.k.date, false, false);
-            ji3Var.s2 = i != b() - 1;
-            ji3Var.getViewTreeObserver().addOnPreDrawListener(new f52(this, ji3Var, xa7Var, ji3Var.getMessage() != null && ji3Var.getMessage().f1() == xa7Var.f1(), (byte) 1));
+    @Override // vxb
+    public final void updateColors() {
+        rm0 rm0Var = this.b;
+        if (rm0Var != null) {
+            rm0Var.updateColors();
+            invalidate();
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v2 */
-    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r2v5, types: [sb5] */
-    /* JADX WARN: Type inference failed for: r4v4, types: [oo4] */
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        fo3 fo3Var;
-        ?? r2;
-        byte b = 1;
-        boolean z = true;
-        if (i == 0) {
-            fo3Var = new fo3(b, viewGroup.getContext(), z ? 1 : 0);
-        } else {
-            if (i != 3) {
-                r2 = new sb5(viewGroup.getContext(), null);
-                r2.setText(fi6.M0(2131745396, null));
-                return a37.h(r2, r2, -1, -2);
-            }
-            ?? oo4Var = new oo4(viewGroup.getContext(), null);
-            oo4Var.setIsSingleCell(true);
-            oo4Var.setViewType(1);
-            fo3Var = oo4Var;
-        }
-        r2 = fo3Var;
-        return a37.h(r2, r2, -1, -2);
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || drawable == this.a;
+    }
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

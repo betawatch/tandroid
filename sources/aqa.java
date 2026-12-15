@@ -1,68 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class aqa extends oo4 {
-    public final /* synthetic */ npa V;
-    public final /* synthetic */ nsa W;
+public final class aqa extends ug9 {
+    public final /* synthetic */ qpa a;
+    public final /* synthetic */ rpa b;
+    public final /* synthetic */ qsa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aqa(nsa nsaVar, Context context, rxb rxbVar, npa npaVar) {
-        super(context, rxbVar);
-        this.W = nsaVar;
-        this.V = npaVar;
+    public aqa(qsa qsaVar, qpa qpaVar, rpa rpaVar) {
+        this.c = qsaVar;
+        this.a = qpaVar;
+        this.b = rpaVar;
     }
 
-    @Override // oo4
-    public final int getColumnsCount() {
-        return this.W.p1[nsa.m0(this.V.F) ? 1 : 0];
+    @Override // ug9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.e1 = i != 0;
     }
 
-    @Override // oo4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.V.F;
-        if (i == 0 || i == 5) {
-            return 2;
+    @Override // ug9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        qsa qsaVar = this.c;
+        fsa[] fsaVarArr = qsaVar.w1;
+        rpa rpaVar = this.b;
+        qpa qpaVar = this.a;
+        qsaVar.A(qpaVar, (dg9) recyclerView, rpaVar);
+        if (i2 != 0 && ((i4 = qsaVar.n0[0].F) == 0 || i4 == 5)) {
+            fsaVarArr[0].a.isEmpty();
         }
-        if (i == 1) {
-            return 3;
+        if (i2 != 0 && ((i3 = qpaVar.F) == 0 || qsa.m0(i3))) {
+            qsa.q1(qpaVar, fsaVarArr, true);
         }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.W.L0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (nsa.m0(i)) {
-                    return 27;
-                }
-                return 1;
-            }
+        qpaVar.h.R0(true);
+        if (qpaVar.G != null) {
+            qpaVar.invalidate();
         }
-        return 6;
-    }
-
-    @Override // oo4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        nsa nsaVar = this.W;
-        Paint paint = nsaVar.W0;
-        if (nsaVar.e2 == null) {
-            paint.setColor(nsaVar.e0(vxb.X5));
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
     }
 }

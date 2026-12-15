@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class jd3 extends ai0 {
     public final id3 d;
@@ -10,13 +10,13 @@ public final class jd3 extends ai0 {
         this.d = id3Var;
     }
 
-    @Override // ws6
+    @Override // ys6
     public final long a() {
         b();
         return this.d.e(this.c);
     }
 
-    @Override // ws6
+    @Override // ys6
     public final long d() {
         b();
         return this.d.d(this.c);

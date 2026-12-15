@@ -1,40 +1,37 @@
 // default package
 
-import android.content.Context;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qi5 extends qu4 {
-    public final /* synthetic */ zi5 r;
+public final /* synthetic */ class qi5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bj5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qi5(zi5 zi5Var, Context context, int i) {
-        super(context, i);
-        this.r = zi5Var;
+    public /* synthetic */ qi5(bj5 bj5Var, byte b) {
+        this.a = b;
+        this.b = bj5Var;
     }
 
-    @Override // qu4
-    public final void a(gj5 gj5Var) {
-        super.a(gj5Var);
-        this.r.w0();
-    }
-
-    @Override // qu4
-    public final void b() {
-        super.b();
-        this.r.w0();
-    }
-
-    @Override // qu4
-    public final void c(gj5 gj5Var) {
-        zi5 zi5Var = this.r;
-        if (gj5Var == zi5Var.Y) {
-            zi5Var.Y = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        bj5 bj5Var = this.b;
+        switch (b) {
+            case 0:
+                bj5Var.finishFragment();
+                break;
+            case 1:
+                bj5Var.l0();
+                bj5Var.h0();
+                break;
+            case 2:
+                bj5Var.getClass();
+                bj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                bj5Var.n.postOnAnimation(new qi5(bj5Var, (byte) 1));
+                break;
         }
-        if (gj5Var == zi5Var.Z) {
-            zi5Var.Z = null;
-        }
-        super.c(gj5Var);
-        zi5Var.w0();
     }
 }

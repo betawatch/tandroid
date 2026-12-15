@@ -1,31 +1,37 @@
 // default package
 
+import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sja implements Runnable {
+public final /* synthetic */ class sja implements xmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ SessionsActivity b;
-    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ sja(SessionsActivity sessionsActivity, boolean z, byte b) {
+    public /* synthetic */ sja(SessionsActivity sessionsActivity, byte b) {
         this.a = b;
         this.b = sessionsActivity;
-        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xmc
+    public final void a(Object obj) {
         byte b = this.a;
-        boolean z = this.c;
         SessionsActivity sessionsActivity = this.b;
         switch (b) {
             case 0:
-                sessionsActivity.q0(z);
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.s0();
+                        sessionsActivity.a.f();
+                        break;
+                    }
+                }
                 break;
             default:
-                sessionsActivity.q0(z);
+                sessionsActivity.o0((Boolean) obj);
                 break;
         }
     }

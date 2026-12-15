@@ -1,38 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class f38 extends TextView {
-    public final /* synthetic */ g38 a;
+public final class f38 extends cg9 {
+    public w77 c;
+    public Integer d;
+    public wb e;
+    public boolean f;
+    public int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f38(g38 g38Var, Context context, int i) {
-        super(context);
-        this.a = g38Var;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        if (eh9Var.b() == 0) {
+            return false;
+        }
+        return this.c.D(eh9Var);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        g38 g38Var = this.a;
-        if (g38Var.e.getAdapter() instanceof g44) {
-            ((g44) g38Var.e.getAdapter()).getClass();
+    @Override // ig9
+    public final int b() {
+        w77 w77Var = this.c;
+        int K = w77Var.K();
+        w77Var.N0 = K;
+        return K + 1;
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        if (i == 0) {
+            return -983904;
+        }
+        return this.c.d(i - 1);
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        if (i > 0) {
+            this.c.t(eh9Var, i - 1);
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void setSelected(boolean z) {
-        super.setSelected(z);
-        Drawable background = getBackground();
-        g38 g38Var = this.a;
-        if (background != null) {
-            vxb.F1(background, g38Var.b(z ? 0.1f : 0.05f), true);
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        if (i != -983904) {
+            return this.c.x(viewGroup, i);
         }
-        setTextColor(g38Var.b(z ? 0.8f : 0.6f));
+        wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
+        this.e = wbVar;
+        return new nf9(wbVar);
     }
 }

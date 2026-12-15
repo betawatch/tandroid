@@ -4,7 +4,7 @@ import android.text.TextPaint;
 import android.text.style.CharacterStyle;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final class qm2 extends CharacterStyle {
     public final int a;
@@ -16,8 +16,8 @@ public final class qm2 extends CharacterStyle {
     @Override // android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         int i;
-        HashMap hashMap = rv8.b;
-        int i2 = this.a & ov7.d4;
+        HashMap hashMap = uv8.b;
+        int i2 = this.a & rv7.d4;
         switch (i2) {
             case 8:
             case 18:
@@ -48,32 +48,32 @@ public final class qm2 extends CharacterStyle {
         }
         switch (i2) {
             case 1:
-                i = vxb.rl;
+                i = cyb.rl;
                 break;
             case 2:
-                i = vxb.sl;
+                i = cyb.sl;
                 break;
             case 3:
-                i = vxb.tl;
+                i = cyb.tl;
                 break;
             case 4:
-                i = vxb.ul;
+                i = cyb.ul;
                 break;
             case 5:
-                i = vxb.vl;
+                i = cyb.vl;
                 break;
             case 6:
-                i = vxb.wl;
+                i = cyb.wl;
                 break;
             case 7:
-                i = vxb.xl;
+                i = cyb.xl;
                 break;
             default:
                 i = -1;
                 break;
         }
         if (i >= 0) {
-            textPaint.setColor(vxb.v0(null, i, false));
+            textPaint.setColor(cyb.v0(null, i, false));
         }
     }
 }

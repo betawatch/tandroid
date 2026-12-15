@@ -8,17 +8,17 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class t00 extends h35 {
+public final class t00 extends j35 {
     Path A0;
     public final /* synthetic */ w00 B0;
     public final RectF y0;
     public final RectF z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t00(w00 w00Var, Context context, int i, rxb rxbVar) {
-        super(i, rxbVar, context);
+    public t00(w00 w00Var, Context context, int i, yxb yxbVar) {
+        super(i, yxbVar, context);
         this.B0 = w00Var;
         this.y0 = new RectF();
         this.z0 = new RectF();
@@ -40,11 +40,11 @@ public final class t00 extends h35 {
             FrameLayout frameLayout2 = r00Var.b;
             q00 q00Var = w00Var.P1;
             RectF rectF = this.y0;
-            if (!ysc.c(frameLayout2, q00Var, rectF)) {
+            if (!gtc.c(frameLayout2, q00Var, rectF)) {
                 return true;
             }
             RectF rectF2 = this.z0;
-            if (!ysc.c(frameLayout, this, rectF2)) {
+            if (!gtc.c(frameLayout, this, rectF2)) {
                 return true;
             }
             float centerX = rectF2.centerX() - bm.M(40.0f);
@@ -53,7 +53,7 @@ public final class t00 extends h35 {
                 canvas.save();
                 canvas.clipPath(this.A0);
                 canvas.scale(0.6f, 0.6f, rectF2.centerX(), rectF2.centerY());
-                ms9.m(r00Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (r00Var.getWidth() / 2.0f), canvas);
+                ps9.m(r00Var.getHeight(), 2.0f, rectF2.centerY(), rectF2.centerX() - (r00Var.getWidth() / 2.0f), canvas);
                 r00Var.b(r00Var.getWidth() / 2.0f, bm.M(104.0f), r00Var.getWidth(), r00Var.getHeight(), canvas);
                 r00Var.c(r00Var.getWidth() / 2.0f, bm.M(104.0f), r00Var.getWidth(), r00Var.getHeight(), canvas);
                 canvas.restore();

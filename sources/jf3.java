@@ -4,17 +4,17 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Random;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class jf3 {
     public static final u50 h = new u50((byte) 2);
     public static final Random i = new Random();
-    public xz6 d;
+    public a07 d;
     public String f;
-    public final z1c a = new z1c();
-    public final x1c b = new x1c();
+    public final g2c a = new g2c();
+    public final e2c b = new e2c();
     public final HashMap c = new HashMap();
-    public a2c e = a2c.a;
+    public h2c e = h2c.a;
     public long g = -1;
 
     public final void a(if3 if3Var) {
@@ -26,7 +26,7 @@ public final class jf3 {
     }
 
     public final synchronized void b(ok okVar) {
-        xz6 xz6Var;
+        a07 a07Var;
         String str = this.f;
         if (str != null) {
             if3 if3Var = (if3) this.c.get(str);
@@ -37,8 +37,8 @@ public final class jf3 {
         while (it.hasNext()) {
             if3 if3Var2 = (if3) it.next();
             it.remove();
-            if (if3Var2.e && (xz6Var = this.d) != null) {
-                xz6Var.p(okVar, if3Var2.a);
+            if (if3Var2.e && (a07Var = this.d) != null) {
+                a07Var.p(okVar, if3Var2.a);
             }
         }
     }
@@ -52,7 +52,7 @@ public final class jf3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final if3 c(int i2, w57 w57Var) {
+    public final if3 c(int i2, z57 z57Var) {
         long j;
         long j2;
         long j3;
@@ -61,9 +61,9 @@ public final class jf3 {
         long j4 = Long.MAX_VALUE;
         for (if3 if3Var2 : hashMap.values()) {
             long j5 = if3Var2.c;
-            w57 w57Var2 = if3Var2.d;
-            if (j5 == -1 && i2 == if3Var2.b && w57Var != null) {
-                long j6 = w57Var.d;
+            z57 z57Var2 = if3Var2.d;
+            if (j5 == -1 && i2 == if3Var2.b && z57Var != null) {
+                long j6 = z57Var.d;
                 jf3 jf3Var = if3Var2.g;
                 j = -1;
                 if3 if3Var3 = (if3) jf3Var.c.get(jf3Var.f);
@@ -77,23 +77,23 @@ public final class jf3 {
             } else {
                 j = -1;
             }
-            if (w57Var != null) {
-                long j7 = w57Var.d;
+            if (z57Var != null) {
+                long j7 = z57Var.d;
                 if (j7 != j) {
-                    if (w57Var2 == null) {
-                        if (!w57Var.c() && j7 == if3Var2.c) {
+                    if (z57Var2 == null) {
+                        if (!z57Var.c() && j7 == if3Var2.c) {
                             j2 = if3Var2.c;
                             if (j2 == j || j2 < j4) {
                                 if3Var = if3Var2;
                                 j4 = j2;
                             } else if (j2 == j4) {
-                                String str = gmc.a;
-                                if (if3Var.d != null && w57Var2 != null) {
+                                String str = nmc.a;
+                                if (if3Var.d != null && z57Var2 != null) {
                                     if3Var = if3Var2;
                                 }
                             }
                         }
-                    } else if (j7 == w57Var2.d && w57Var.b == w57Var2.b && w57Var.c == w57Var2.c) {
+                    } else if (j7 == z57Var2.d && z57Var.b == z57Var2.b && z57Var.c == z57Var2.c) {
                         j2 = if3Var2.c;
                         if (j2 == j) {
                         }
@@ -114,21 +114,21 @@ public final class jf3 {
             return if3Var;
         }
         String str2 = (String) h.get();
-        if3 if3Var4 = new if3(this, str2, i2, w57Var);
+        if3 if3Var4 = new if3(this, str2, i2, z57Var);
         hashMap.put(str2, if3Var4);
         return if3Var4;
     }
 
-    public final synchronized String d(a2c a2cVar, w57 w57Var) {
-        return c(a2cVar.g(w57Var.a, this.b).c, w57Var).a;
+    public final synchronized String d(h2c h2cVar, z57 z57Var) {
+        return c(h2cVar.g(z57Var.a, this.b).c, z57Var).a;
     }
 
     public final void e(ok okVar) {
-        w57 w57Var;
-        a2c a2cVar = okVar.b;
+        z57 z57Var;
+        h2c h2cVar = okVar.b;
         int i2 = okVar.c;
-        w57 w57Var2 = okVar.d;
-        boolean p = a2cVar.p();
+        z57 z57Var2 = okVar.d;
+        boolean p = h2cVar.p();
         String str = this.f;
         HashMap hashMap = this.c;
         if (p) {
@@ -141,15 +141,15 @@ public final class jf3 {
             return;
         }
         if3 if3Var2 = (if3) hashMap.get(str);
-        this.f = c(i2, w57Var2).a;
+        this.f = c(i2, z57Var2).a;
         f(okVar);
-        if (w57Var2 != null) {
-            long j = w57Var2.d;
-            if (w57Var2.c()) {
-                if (if3Var2 != null && if3Var2.c == j && (w57Var = if3Var2.d) != null && w57Var.b == w57Var2.b && w57Var.c == w57Var2.c) {
+        if (z57Var2 != null) {
+            long j = z57Var2.d;
+            if (z57Var2.c()) {
+                if (if3Var2 != null && if3Var2.c == j && (z57Var = if3Var2.d) != null && z57Var.b == z57Var2.b && z57Var.c == z57Var2.c) {
                     return;
                 }
-                c(i2, new w57(j, w57Var2.a));
+                c(i2, new z57(j, z57Var2.a));
                 this.d.getClass();
             }
         }
@@ -168,9 +168,9 @@ public final class jf3 {
         if (okVar.b.p()) {
             return;
         }
-        w57 w57Var = okVar.d;
-        if (w57Var != null) {
-            long j2 = w57Var.d;
+        z57 z57Var = okVar.d;
+        if (z57Var != null) {
+            long j2 = z57Var.d;
             if (j2 != -1) {
                 if3 if3Var = (if3) this.c.get(this.f);
                 if (if3Var != null) {
@@ -190,15 +190,15 @@ public final class jf3 {
         if (this.f == null) {
             this.f = c.a;
         }
-        w57 w57Var2 = okVar.d;
-        if (w57Var2 != null && w57Var2.c()) {
-            w57 w57Var3 = okVar.d;
-            if3 c2 = c(okVar.c, new w57(w57Var3.a, w57Var3.d, w57Var3.b));
+        z57 z57Var2 = okVar.d;
+        if (z57Var2 != null && z57Var2.c()) {
+            z57 z57Var3 = okVar.d;
+            if3 c2 = c(okVar.c, new z57(z57Var3.a, z57Var3.d, z57Var3.b));
             if (!c2.e) {
                 c2.e = true;
                 okVar.b.g(okVar.d.a, this.b);
                 this.b.d(okVar.d.b);
-                String str = gmc.a;
+                String str = nmc.a;
                 this.d.getClass();
             }
         }

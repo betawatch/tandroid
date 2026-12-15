@@ -4,15 +4,15 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class j82 implements x42 {
-    public final /* synthetic */ qmc a;
+    public final /* synthetic */ xmc a;
     public final /* synthetic */ o51 b;
     public final /* synthetic */ e c;
 
-    public j82(o51 o51Var, qmc qmcVar, e eVar) {
-        this.a = qmcVar;
+    public j82(o51 o51Var, xmc xmcVar, e eVar) {
+        this.a = xmcVar;
         this.b = o51Var;
         this.c = eVar;
     }
@@ -24,14 +24,14 @@ public final class j82 implements x42 {
             intent.setType("*/*");
             this.c.getParentActivity().startActivityForResult(intent, 28);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
     @Override // x42
     public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new tp8((String) arrayList.get(0)));
+            this.a.a(new wp8((String) arrayList.get(0)));
         }
         this.b.W(true);
     }
@@ -39,7 +39,7 @@ public final class j82 implements x42 {
     @Override // x42
     public final void n(ArrayList arrayList, boolean z, int i, long j) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new up8((mga) arrayList.get(0)));
+            this.a.a(new xp8((pga) arrayList.get(0)));
         }
         this.b.W(true);
     }

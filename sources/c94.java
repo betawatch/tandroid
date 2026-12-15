@@ -1,7 +1,118 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.os.Bundle;
+import android.os.SystemClock;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class c94 {
-    public static final c94 a = new c94();
+public final class c94 extends Exception {
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final hs4 h;
+    public final int n;
+    public final z57 r;
+    public final boolean s;
+
+    static {
+        String str = nmc.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        E = "3";
+        F = "4";
+        G = "5";
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public c94(int i, Throwable th, int i2, String str, int i3, hs4 hs4Var, int i4, z57 z57Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, z57Var, SystemClock.elapsedRealtime(), z);
+        String str2;
+        int i5;
+        hs4 hs4Var2;
+        String str3;
+        String str4;
+        if (i == 0) {
+            str2 = str;
+            i5 = i3;
+            hs4Var2 = hs4Var;
+            str3 = "Source error";
+        } else if (i != 1) {
+            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
+            str2 = str;
+            i5 = i3;
+            hs4Var2 = hs4Var;
+        } else {
+            StringBuilder sb = new StringBuilder();
+            str2 = str;
+            sb.append(str2);
+            sb.append(" error, index=");
+            i5 = i3;
+            sb.append(i5);
+            sb.append(", format=");
+            hs4Var2 = hs4Var;
+            sb.append(hs4Var2);
+            sb.append(", format_supported=");
+            String str5 = nmc.a;
+            if (i4 == 0) {
+                str4 = "NO";
+            } else if (i4 == 1) {
+                str4 = "NO_UNSUPPORTED_SUBTYPE";
+            } else if (i4 == 2) {
+                str4 = "NO_UNSUPPORTED_DRM";
+            } else if (i4 == 3) {
+                str4 = "NO_EXCEEDS_CAPABILITIES";
+            } else {
+                if (i4 != 4) {
+                    prb.a();
+                    throw null;
+                }
+                str4 = "YES";
+            }
+            sb.append(str4);
+            str3 = sb.toString();
+        }
+    }
+
+    public final c94 a(z57 z57Var) {
+        String message = getMessage();
+        String str = nmc.a;
+        return new c94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, z57Var, this.b, this.s);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public c94(String str, Throwable th, int i, int i2, String str2, int i3, hs4 hs4Var, int i4, z57 z57Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        k7f.f(!z || i2 == 1);
+        k7f.f(th != null || i2 == 3);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = hs4Var;
+        this.n = i4;
+        this.r = z57Var;
+        this.s = z;
+    }
+
+    public c94(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
+    }
 }

@@ -1,24 +1,30 @@
 // default package
 
-import java.io.Serializable;
+import java.nio.ByteBuffer;
+import org.webrtc.JniCommon;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public enum o16 {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(z61.class, z61.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o16 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ByteBuffer b;
 
-    public final Class a;
+    public /* synthetic */ o16(ByteBuffer byteBuffer, byte b) {
+        this.a = b;
+        this.b = byteBuffer;
+    }
 
-    o16(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ByteBuffer byteBuffer = this.b;
+        switch (b) {
+            case 0:
+                JniCommon.nativeFreeByteBuffer(byteBuffer);
+                break;
+            default:
+                JniCommon.nativeFreeByteBuffer(byteBuffer);
+                break;
+        }
     }
 }

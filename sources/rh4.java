@@ -1,178 +1,173 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.util.SparseArray;
 import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class rh4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public mub[] f;
-    public RectF[] h;
-    public float n;
-    public rb8 r;
-    public int s;
+public class rh4 extends ac5 {
+    public final SparseArray Q;
+    public int R;
+    public int S;
+    public int T;
+    public final int U;
+    public final dg9 V;
+    public boolean W;
+    public boolean X;
 
-    public rh4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+    public rh4(int i, df5 df5Var) {
+        super(i, false);
+        this.Q = new SparseArray();
+        this.R = -1;
+        this.W = true;
+        this.X = true;
+        this.V = df5Var;
+        this.U = 0;
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        mub[] mubVarArr = this.f;
-        int length = mubVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            mub mubVar = mubVarArr[i3];
-            int i4 = i2;
-            mubVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += mubVar.j() + bm.M(24.0f);
-            i3++;
-            i2 = i4;
-        }
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        float f = 4.0f;
-        int M = bm.M(4.0f) + ms9.x(24.0f, this.f.length, bm.M(4.0f));
-        int i = 0;
-        while (true) {
-            mub[] mubVarArr = this.f;
-            if (i >= mubVarArr.length) {
-                break;
-            }
-            M = (int) (mubVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - bm.M(36.0f)) / 2.0f;
-        float M3 = (bm.M(36.0f) + height) / 2.0f;
-        float f2 = (width - M) / 2.0f;
-        float M4 = bm.M(16.0f) + f2;
-        RectF rectF = bm.P;
-        rectF.set(f2, M2, M + f2, M3);
-        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), this.a);
-        float M5 = f2 + bm.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - bm.M(16.0f), M2, this.f[i2].j() + M5 + bm.M(16.0f), M3);
-            M5 += this.f[i2].j() + bm.M(24.0f);
-            i2++;
-            f = f;
-        }
-        bm.M(f);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + bm.M(r16);
-        float M7 = this.h[j2].left + bm.M(r16);
-        float f3 = this.n;
-        float U1 = bm.U1(M6, M7, (float) (f3 - Math.floor(f3)));
-        float M8 = this.h[j].right - bm.M(r16);
-        float M9 = this.h[j2].right - bm.M(r16);
-        float f4 = this.n;
-        float U12 = bm.U1(M8, M9, (float) (f4 - Math.floor(f4)));
-        RectF rectF2 = bm.P;
-        rectF2.set(U1, (height - bm.M(28.0f)) / 2.0f, U12, (bm.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, bm.M(15.0f), bm.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, bm.M(15.0f), bm.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        rs1 rs1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i >= rectFArr.length) {
-                i = -1;
-                break;
-            }
-            if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
-            }
-            i++;
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            rb8 rb8Var = this.r;
-            if (rb8Var != null && (rs1Var = rb8Var.b.J) != null) {
-                rs1Var.E(i);
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
-        }
-        if (motionEvent.getAction() != 0 || i < 0) {
-            return super.onTouchEvent(motionEvent);
-        }
+    public boolean A1() {
         return true;
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
+    @Override // pg9
+    public final void P() {
+        this.Q.clear();
+        z1();
     }
 
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
+    @Override // ac5, pg9
+    public final void U(RecyclerView recyclerView, int i, int i2) {
+        super.U(recyclerView, i, i2);
+        z1();
+    }
+
+    @Override // ac5, pg9
+    public final void V(RecyclerView recyclerView) {
+        this.Q.clear();
+        z1();
+        super.V(recyclerView);
+    }
+
+    @Override // ac5, pg9
+    public final void W(RecyclerView recyclerView, int i, int i2) {
+        super.W(recyclerView, i, i2);
+        z1();
+    }
+
+    @Override // ac5, pg9
+    public final void X(RecyclerView recyclerView, int i, int i2) {
+        super.X(recyclerView, i, i2);
+        z1();
+    }
+
+    @Override // pg9
+    public final void Y() {
+        z1();
+    }
+
+    @Override // ac5, pg9
+    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
+        super.Z(recyclerView, i, i2, obj);
+        z1();
+    }
+
+    @Override // pg9
+    public final void c0(yj2 yj2Var, bh9 bh9Var, int i, int i2) {
+        int i3 = this.S;
+        this.T = View.MeasureSpec.getSize(i);
+        int size = View.MeasureSpec.getSize(i2);
+        this.S = size;
+        if (i3 != size) {
+            z1();
         }
-        this.n = f;
+        super.c0(yj2Var, bh9Var, i, i2);
     }
 
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
+    @Override // nb6, pg9
+    public final boolean e() {
+        return this.X;
     }
 
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new mub[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new mub(charSequenceArr[i], 14.0f, bm.o());
-            this.h[i] = new RectF();
+    @Override // ac5
+    public final void v1(int i, View view, boolean z) {
+        if (this.V.I(view).b() == A() - 1) {
+            ((ViewGroup.MarginLayoutParams) ((qg9) view.getLayoutParams())).height = Math.max(this.R, 0);
         }
-        invalidate();
+        super.v1(i, view, z);
     }
 
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
+    public final void z1() {
+        dg9 dg9Var;
+        ig9 adapter;
+        int i;
+        dg9 dg9Var2;
+        if (this.S <= 0 || !A1() || (adapter = (dg9Var = this.V).getAdapter()) == null) {
+            return;
+        }
+        int i2 = this.J;
+        boolean z = true;
+        int b = adapter.b() - 1;
+        yp ypVar = this.O;
+        boolean z2 = true;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            i = this.U;
+            if (i3 >= b) {
+                dg9Var2 = dg9Var;
+                break;
+            }
+            int i6 = ypVar.i(i3);
+            i4 += i6;
+            if (i6 == i2 || i4 > i2) {
+                z2 = z;
+                i4 = i6;
+            }
+            if (z2) {
+                int d = adapter.d(i3);
+                SparseArray sparseArray = this.Q;
+                eh9 eh9Var = (eh9) sparseArray.get(d, null);
+                if (eh9Var == null) {
+                    eh9Var = adapter.a(dg9Var, d);
+                    View view = eh9Var.a;
+                    sparseArray.put(d, eh9Var);
+                    if (view.getLayoutParams() == null) {
+                        view.setLayoutParams(n());
+                    }
+                }
+                View view2 = eh9Var.a;
+                if (this.W) {
+                    adapter.t(eh9Var, i3);
+                }
+                qg9 qg9Var = (qg9) view2.getLayoutParams();
+                dg9Var2 = dg9Var;
+                view2.measure(pg9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) qg9Var).leftMargin + ((ViewGroup.MarginLayoutParams) qg9Var).rightMargin, ((ViewGroup.MarginLayoutParams) qg9Var).width), pg9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) qg9Var).topMargin + ((ViewGroup.MarginLayoutParams) qg9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) qg9Var).height));
+                i5 += view2.getMeasuredHeight();
+                if (i5 >= (this.S - i) - dg9Var2.getPaddingBottom()) {
+                    break;
+                } else {
+                    z2 = false;
+                }
+            } else {
+                dg9Var2 = dg9Var;
+            }
+            i3++;
+            dg9Var = dg9Var2;
+            z = true;
+        }
+        this.R = Math.max(0, ((this.S - i5) - i) - dg9Var2.getPaddingBottom());
+    }
+
+    public rh4(int i, int i2, dg9 dg9Var) {
+        super(i);
+        this.Q = new SparseArray();
+        this.R = -1;
+        this.W = true;
+        this.X = true;
+        this.V = dg9Var;
+        this.U = i2;
     }
 }

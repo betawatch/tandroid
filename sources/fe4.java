@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class fe4 {
     public long a;
@@ -8,45 +8,29 @@ public final class fe4 {
     public final long c;
     public final long d;
     public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final ce4 j;
-    public final String k;
-    public int l;
+    public final float f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final ee4 j;
 
-    public fe4(long j, int i, long j2, int i2, int i3, int i4, int i5, ce4 ce4Var, String str) {
+    public fe4(long j, int i, long j2, float f, float f2, float f3, float f4, ee4 ee4Var) {
         this.c = j;
         this.e = i;
         this.d = j2;
-        this.f = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = ce4Var;
-        this.k = str;
+        this.f = f;
+        this.g = f2;
+        this.h = f3;
+        this.i = f4;
+        this.j = ee4Var;
     }
 
-    public final String toString() {
+    public final String a() {
         StringBuilder sb = new StringBuilder();
-        sb.append(this.e);
-        sb.append(" ");
-        sb.append(this.f);
-        sb.append("/");
-        sb.append(this.g);
-        sb.append("ms ");
-        sb.append(this.h);
-        sb.append("/");
-        sb.append(this.i);
-        sb.append("‰ ");
-        sb.append(this.k);
-        sb.append(" ");
-        Object obj = this.j;
-        if (obj == null) {
-            obj = "-#0 -";
-        }
-        sb.append(obj);
+        sb.append(this.c);
+        sb.append(":");
+        long j = this.d;
+        sb.append(j != 0 ? d37.n(j, "g") : Integer.valueOf(this.e));
         return sb.toString();
     }
 }

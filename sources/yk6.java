@@ -1,22 +1,22 @@
 // default package
 
-import java.util.logging.Logger;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class yk6 {
-    public static yk6 a(Class cls) {
-        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
-            String simpleName = cls.getSimpleName();
-            zk zkVar = new zk((byte) 0);
-            zkVar.b = simpleName;
-            return zkVar;
-        }
-        String simpleName2 = cls.getSimpleName();
-        zk zkVar2 = new zk((byte) 1);
-        zkVar2.b = Logger.getLogger(simpleName2);
-        return zkVar2;
+public final class yk6 {
+    public static final /* synthetic */ int c = 0;
+    public final String a;
+    public final List b;
+
+    static {
+        DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public abstract void b(String str);
+    public yk6(String str, List list) {
+        this.a = str;
+        this.b = list;
+    }
 }

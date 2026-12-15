@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class vo2 extends ScrollView {
     public final /* synthetic */ LinearLayout a;
@@ -28,8 +28,8 @@ public final class vo2 extends ScrollView {
         int M = bm.M(36.0f);
         RectF rectF = bm.P;
         rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, bm.M(4.0f) + y);
-        vxb.q0.setColor(-10790053);
-        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), vxb.q0);
+        cyb.q0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), cyb.q0);
     }
 
     @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View

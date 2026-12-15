@@ -13,83 +13,96 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew2 {
+public final /* synthetic */ class fg implements vd, re6, xt5, q57, t57, xl7, ew2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ fg(ok okVar, int i, long j, long j2) {
-        this.a = (byte) 2;
-        this.d = okVar;
+    public /* synthetic */ fg(int i, long j, ab7 ab7Var) {
+        this.a = (byte) 8;
         this.c = i;
+        this.d = ab7Var;
         this.b = j;
     }
 
-    @Override // ul7
+    @Override // xl7
     public final void a(String str) {
-        ((nsa) this.d).J0(this.c, str, this.b);
+        ((qsa) this.d).J0(this.c, str, this.b);
     }
 
     @Override // ew2
     public final void accept(Object obj) {
-        nob nobVar = (nob) this.d;
+        uob uobVar = (uob) this.d;
         k73 k73Var = (k73) obj;
-        nobVar.h.getClass();
-        byte[] l3 = ohf.l3(k73Var.a, k73Var.c);
-        p68 p68Var = nobVar.c;
-        p68Var.L(l3.length, l3);
-        nobVar.a.e(l3.length, p68Var);
+        uobVar.h.getClass();
+        byte[] l3 = yhf.l3(k73Var.a, k73Var.c);
+        s68 s68Var = uobVar.c;
+        s68Var.L(l3.length, l3);
+        uobVar.a.e(l3.length, s68Var);
         long j = k73Var.b;
-        fs4 fs4Var = nobVar.h;
+        hs4 hs4Var = uobVar.h;
         long j2 = this.b;
         if (j == -9223372036854775807L) {
-            a7f.p(fs4Var.y == Long.MAX_VALUE);
+            k7f.p(hs4Var.y == Long.MAX_VALUE);
         } else {
-            long j3 = fs4Var.y;
+            long j3 = hs4Var.y;
             j2 = j3 == Long.MAX_VALUE ? j2 + j : j + j3;
         }
-        nobVar.a.a(j2, this.c | 1, l3.length, 0, null);
+        uobVar.a.a(j2, this.c | 1, l3.length, 0, null);
     }
 
-    @Override // n57
-    public final void f(fp8 fp8Var, x27 x27Var) {
-        t57 t57Var = (t57) this.d;
-        fp8Var.p(t57Var.f(x27Var, fp8Var, this.c), this.b);
+    public final void b(String str) {
+        ab7 ab7Var = (ab7) this.d;
+        long j = this.b;
+        if (vpc.a(ab7Var, j)) {
+            String str2 = j + "|" + lj7.e1().getInt("videoCaptionsEpoch", 0) + "|" + str;
+            if (str2.equals(ab7Var.k.videoSpeechLanguage)) {
+                return;
+            }
+            ab7Var.k.videoSpeechLanguage = str2;
+            zl7.a0(this.c).c2(ab7.B0(ab7Var.k), ab7Var.k);
+        }
     }
 
-    @Override // pe6
+    @Override // q57
+    public final void f(ip8 ip8Var, a37 a37Var) {
+        w57 w57Var = (w57) this.d;
+        ip8Var.p(w57Var.f(a37Var, ip8Var, this.c), this.b);
+    }
+
+    @Override // re6
     public final void invoke(Object obj) {
         ((pk) obj).n((ok) this.d, this.c, this.b);
     }
 
-    @Override // q57
-    public final Object k(a47 a47Var, x27 x27Var, int i) {
+    @Override // t57
+    public final Object k(d47 d47Var, a37 a37Var, int i) {
         long j;
         try {
-            wu5 a = o41.a((IBinder) this.d);
-            tu5 p = wu5.p();
+            yu5 a = o41.a((IBinder) this.d);
+            vu5 p = yu5.p();
             for (int i2 = 0; i2 < a.size(); i2++) {
                 Bundle bundle = (Bundle) a.get(i2);
                 bundle.getClass();
-                p.c(hz6.a(x27Var.c, bundle));
+                p.c(kz6.a(a37Var.c, bundle));
             }
-            fi9 f = p.f();
+            ii9 f = p.f();
             int i3 = this.c;
             if (i3 == -1) {
-                a47Var.t();
-                i3 = a47Var.t.l0();
-                a47Var.t();
-                j = a47Var.t.n();
+                d47Var.t();
+                i3 = d47Var.t.l0();
+                d47Var.t();
+                j = d47Var.t.n();
             } else {
                 j = this.b;
             }
-            return a47Var.o(x27Var, f, i3, j);
+            return d47Var.o(a37Var, f, i3, j);
         } catch (RuntimeException e) {
-            zpd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return dye.b(e);
+            jqd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+            return nye.b(e);
         }
     }
 
@@ -104,7 +117,7 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
             case 0:
                 EditText editText = (EditText) obj;
                 if (j > 0) {
-                    TLRPC.UserFull Y1 = ij7.s1(i2).Y1(wkc.h(i2).e());
+                    TLRPC.UserFull Y1 = lj7.s1(i2).Y1(dlc.h(i2).e());
                     String trim = editText.getText().toString().replace("\n", " ").replaceAll(" +", " ").trim();
                     if (Y1 != null) {
                         String str = Y1.about;
@@ -114,17 +127,17 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
                             break;
                         } else {
                             Y1.about = trim;
-                            ov7.f(i2).k(70, Long.valueOf(j), Y1);
+                            rv7.f(i2).k(70, Long.valueOf(j), Y1);
                         }
                     }
                     TL_account.updateProfile updateprofile = new TL_account.updateProfile();
                     updateprofile.about = trim;
                     updateprofile.flags |= 4;
-                    ov7.e().k(ov7.U4, 2, Long.valueOf(j));
+                    rv7.e().k(rv7.U4, 2, Long.valueOf(j));
                     ConnectionsManager.getInstance(i2).sendRequest(updateprofile, new eh2(b2), 2);
                 } else {
                     long j2 = -j;
-                    TLRPC.ChatFull N0 = ij7.s1(i2).N0(j2);
+                    TLRPC.ChatFull N0 = lj7.s1(i2).N0(j2);
                     String obj2 = editText.getText().toString();
                     if (N0 != null) {
                         String str2 = N0.about;
@@ -134,23 +147,23 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
                             break;
                         } else {
                             N0.about = obj2;
-                            ov7 f = ov7.f(i2);
+                            rv7 f = rv7.f(i2);
                             Boolean bool = Boolean.FALSE;
                             f.k(33, N0, 0, bool, bool);
                         }
                     }
-                    ov7.e().k(ov7.U4, 2, Long.valueOf(j));
-                    ij7 s1 = ij7.s1(i2);
+                    rv7.e().k(rv7.U4, 2, Long.valueOf(j));
+                    lj7 s1 = lj7.s1(i2);
                     TLRPC.TL_messages_editChatAbout tL_messages_editChatAbout = new TLRPC.TL_messages_editChatAbout();
                     tL_messages_editChatAbout.peer = s1.j1(-j2);
                     tL_messages_editChatAbout.about = obj2;
-                    s1.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new uc5(s1, N0, obj2, (byte) 20), 64);
+                    s1.getConnectionsManager().sendRequest(tL_messages_editChatAbout, new wc5(s1, N0, obj2, (byte) 20), 64);
                 }
                 deVar.dismiss();
                 break;
             default:
                 Runnable runnable = (Runnable) obj;
-                SharedPreferences.Editor edit = ij7.s1(wkc.t0).Z3.edit();
+                SharedPreferences.Editor edit = lj7.s1(dlc.t0).Z3.edit();
                 if (j != 0) {
                     edit.putInt("color_" + j, 0);
                 } else if (i2 == 1) {
@@ -171,25 +184,25 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
     }
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x0026  */
-    @Override // vt5
+    @Override // xt5
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         List list;
         Bitmap bitmap;
-        qmc qmcVar = (qmc) this.d;
+        xmc xmcVar = (xmc) this.d;
         int i = this.c;
         long j = this.b;
-        tt5 p = imageReceiver.p();
-        tt5 u = imageReceiver.u();
+        vt5 p = imageReceiver.p();
+        vt5 u = imageReceiver.u();
         if (!z || p == null) {
             return;
         }
         if (u != null) {
             Drawable drawable = u.d;
-            if (drawable instanceof v5d) {
-                list = ((v5d) drawable).a;
+            if (drawable instanceof f6d) {
+                list = ((f6d) drawable).a;
                 bitmap = p.c;
                 if (bitmap == null) {
                     Drawable drawable2 = p.d;
@@ -197,7 +210,7 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
                         bitmap = ((BitmapDrawable) drawable2).getBitmap();
                     }
                 }
-                qmcVar.a(new n5d(bitmap, 0, list));
+                xmcVar.a(new x5d(bitmap, 0, list));
                 hh2.e(i);
                 hh2.s.b(new dh2(j, bitmap, (byte) 0));
             }
@@ -206,7 +219,7 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
         bitmap = p.c;
         if (bitmap == null) {
         }
-        qmcVar.a(new n5d(bitmap, 0, list));
+        xmcVar.a(new x5d(bitmap, 0, list));
         hh2.e(i);
         hh2.s.b(new dh2(j, bitmap, (byte) 0));
     }
@@ -216,6 +229,13 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
         this.b = j;
         this.c = i;
         this.d = obj;
+    }
+
+    public /* synthetic */ fg(ok okVar, int i, long j, long j2) {
+        this.a = (byte) 2;
+        this.d = okVar;
+        this.c = i;
+        this.b = j;
     }
 
     public /* synthetic */ fg(Object obj, int i, long j, byte b) {
@@ -232,11 +252,11 @@ public final /* synthetic */ class fg implements vd, pe6, vt5, n57, q57, ul7, ew
         this.c = i;
     }
 
-    @Override // vt5
+    @Override // xt5
     public final void q(ImageReceiver imageReceiver) {
     }
 
-    @Override // vt5
+    @Override // xt5
     public final void x(int i, Drawable drawable) {
     }
 }

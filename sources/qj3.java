@@ -1,35 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qj3 implements Runnable {
+public final /* synthetic */ class qj3 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nm3 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ LaunchActivity d;
+    public final /* synthetic */ om3 b;
 
-    public /* synthetic */ qj3(nm3 nm3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ qj3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = nm3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+        this.b = om3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        nm3 nm3Var = this.b;
+        om3 om3Var = this.b;
         switch (b) {
             case 0:
-                nm3Var.e4(tL_attachMenuBot, launchActivity);
+                om3Var.U4(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                om3Var.a5(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                nm3Var.c4(tL_attachMenuBot, launchActivity);
+                om3Var.Y4(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

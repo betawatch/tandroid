@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cj4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ej4 b;
+public final class cj4 extends vl5 {
+    public final mj r;
 
-    public /* synthetic */ cj4(ej4 ej4Var, byte b) {
-        this.a = b;
-        this.b = ej4Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ej4 ej4Var = this.b;
-        switch (b) {
-            case 0:
-                ej4Var.d();
-                break;
-            case 1:
-                ej4Var.a();
-                break;
-            default:
-                ej4Var.b(ej4Var.E);
-                break;
-        }
+    public cj4(Context context, yxb yxbVar) {
+        super(context);
+        mj mjVar = new mj(context, true, true, true, (byte) 1);
+        this.r = mjVar;
+        mjVar.setGravity(hi6.a0 ? 3 : 5);
+        ezb.U(mjVar, cyb.F6, yxbVar);
+        mjVar.setTextSize(bm.O(15.0f));
+        addView(mjVar, h3f.d(-1, 18.0f, (hi6.a0 ? 3 : 5) | 48, 22.0f, 17.0f, 22.0f, 0.0f));
+        r9f.b(mjVar, 0.04f, 1.2f);
     }
 }

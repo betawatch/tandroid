@@ -1,32 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class z58 extends kx3 {
-    public final /* synthetic */ byte i2;
+public final /* synthetic */ class z58 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b68 b;
+    public final /* synthetic */ oy c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z58(Context context, byte b) {
-        super(context);
-        this.i2 = b;
+    public /* synthetic */ z58(b68 b68Var, oy oyVar, byte b) {
+        this.a = b;
+        this.b = b68Var;
+        this.c = oyVar;
     }
 
-    @Override // zw3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.i2;
-        return false;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        oy oyVar = this.c;
+        b68 b68Var = this.b;
+        switch (b) {
             case 0:
-                return false;
+                b68Var.p(oyVar, true);
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                b68Var.f.f(new z58(b68Var, oyVar, (byte) 0));
+                break;
         }
     }
 }

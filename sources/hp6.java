@@ -1,163 +1,27 @@
 // default package
 
+import android.util.Base64InputStream;
 import java.io.BufferedInputStream;
+import java.io.File;
 import java.io.FilterInputStream;
-import java.io.IOException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hp6 extends FilterInputStream {
-    public final /* synthetic */ byte a;
+public final class hp6 {
+    public final HashMap a = new HashMap();
+    public File b;
+    public long c;
+    public long d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ hp6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
-    }
-
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
+    public final FilterInputStream a() {
+        BufferedInputStream bufferedInputStream = new BufferedInputStream(new gp6(this.c, this.d, this.b));
+        HashMap hashMap = this.a;
+        ip6 ip6Var = (ip6) hashMap.get("content-transfer-encoding");
+        if ("base64".equals(ip6Var == null ? null : ip6Var.a)) {
+            return new Base64InputStream(bufferedInputStream, 0);
         }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i < 97 || i > 102) {
-            return 0;
-        }
-        return i - 87;
-    }
-
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read <= 0) {
-                throw new lx5(i2);
-            }
-            i2 += read;
-        }
-    }
-
-    public final o9d c() {
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
-        try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            boolean z = (b & 128) != 0;
-            boolean z2 = (b & 64) != 0;
-            boolean z3 = (b & 32) != 0;
-            boolean z4 = (b & 16) != 0;
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            boolean z5 = (b2 & 128) != 0;
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) != 0) {
-                    throw new l9d(21, "The payload length of a frame is invalid.");
-                }
-                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L < j) {
-                try {
-                    skip(j);
-                } catch (IOException unused) {
-                }
-                throw new l9d(22, "The payload length of a frame exceeds the maximum array size in Java.");
-            }
-            if (j != 0) {
-                int i2 = (int) j;
-                try {
-                    byte[] bArr4 = new byte[i2];
-                    b(i2, bArr4);
-                    if (z5 && bArr != null && bArr.length >= 4) {
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
-                        }
-                    }
-                    bArr3 = bArr4;
-                } catch (OutOfMemoryError e) {
-                    try {
-                        skip(j);
-                    } catch (IOException unused2) {
-                    }
-                    throw new l9d(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
-                }
-            }
-            o9d o9dVar = new o9d();
-            o9dVar.a = z;
-            o9dVar.b = z2;
-            o9dVar.c = z3;
-            o9dVar.d = z4;
-            o9dVar.e = i;
-            o9dVar.f = z5;
-            o9dVar.c(bArr3);
-            return o9dVar;
-        } catch (lx5 e2) {
-            if (e2.b == 0) {
-                throw new tu7(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read != 61) {
-                    return read;
-                }
-                int read2 = ((FilterInputStream) this).in.read();
-                int read3 = ((FilterInputStream) this).in.read();
-                if (read2 == -1 || read3 == -1) {
-                    return -1;
-                }
-                if (read2 == 13 && read3 == 10) {
-                    return read();
-                }
-                if (read2 == 10 || read3 == 10) {
-                    return read3;
-                }
-                return a(read3) | (a(read2) << 4);
-            default:
-                return super.read();
-        }
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
-        }
+        ip6 ip6Var2 = (ip6) hashMap.get("content-transfer-encoding");
+        return "quoted-printable".equalsIgnoreCase(ip6Var2 != null ? ip6Var2.a : null) ? new jp6(bufferedInputStream, (byte) 0) : bufferedInputStream;
     }
 }

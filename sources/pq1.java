@@ -3,7 +3,7 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class pq1 implements i80 {
     public final /* synthetic */ gw1 a;
@@ -21,7 +21,7 @@ public final class pq1 implements i80 {
     }
 
     @Override // i80
-    public final void u(int i, int i2) {
+    public final void v(int i, int i2) {
         gw1 gw1Var = this.a;
         gw1Var.getMessagesController().W4(i, gw1Var.l6);
         if (gw1Var.t8 == null && gw1Var.s8 == null) {
@@ -39,6 +39,6 @@ public final class pq1 implements i80 {
     }
 
     @Override // i80
-    public final void v() {
+    public final void w() {
     }
 }

@@ -1,45 +1,38 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.text.TextPaint;
+import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class tu8 extends zf9 {
-    public final /* synthetic */ it8 c;
+public final class tu8 extends View implements vxb {
+    public TextPaint a;
+    public int b;
 
-    public tu8(it8 it8Var) {
-        this.c = it8Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        vt8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(1.5f), vt8.d().e());
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        return false;
-    }
-
-    @Override // fg9
-    public final int b() {
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        ArrayList arrayList = this.c.g3;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // vxb
+    public final void updateColors() {
+        try {
+            this.a.setColor(cyb.v0(null, cyb.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            bg4.g(e, true);
         }
-        vu8 vu8Var = (vu8) bh9Var.a;
-        vu8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        vu8Var.s = true;
-        vu8Var.a(!r2.l3, false, false);
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        vu8 vu8Var = new vu8(this.c, viewGroup.getContext());
-        vu8Var.setLayoutParams(new ng9(-1, -2));
-        return new kf9(vu8Var);
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

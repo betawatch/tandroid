@@ -9,7 +9,7 @@ import org.telegram.messenger.FilesMigrationService;
 import org.telegram.messenger.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class kc0 extends vy0 {
     public final /* synthetic */ byte h1 = 1;
@@ -42,16 +42,16 @@ public final class kc0 extends vy0 {
     }
 
     @Override // vy0
-    public final void E() {
+    public final void F() {
         switch (this.h1) {
             case 0:
-                super.E();
+                super.F();
                 xc0 xc0Var = (xc0) this.i1;
                 bm.Y2(xc0Var.getParentActivity(), xc0Var.getClassGuid());
                 xc0Var.R = null;
                 break;
             default:
-                super.E();
+                super.F();
                 break;
         }
     }
@@ -75,7 +75,7 @@ public final class kc0 extends vy0 {
     }
 
     public final void y0() {
-        Activity parentActivity = ((nm3) this.i1).getParentActivity();
+        Activity parentActivity = ((om3) this.i1).getParentActivity();
         boolean z = false;
         boolean z2 = parentActivity.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") == 0;
         int i = Build.VERSION.SDK_INT;

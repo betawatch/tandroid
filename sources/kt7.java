@@ -1,35 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class kt7 {
-    public final long a;
-    public final TLRPC.TL_sponsoredMessage b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public String i;
-    public boolean j;
-    public boolean k;
+public final class kt7 extends j09 implements p06 {
+    private final Path b;
+    public final Matrix c;
 
-    public kt7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
-        long j = lqd.d;
-        lqd.d = 1 + j;
-        this.a = j;
-        this.b = tL_sponsoredMessage;
-        String str = tL_sponsoredMessage.title;
-        this.c = str == null ? "" : str;
-        String str2 = tL_sponsoredMessage.message;
-        this.d = str2 == null ? "" : str2;
-        String str3 = tL_sponsoredMessage.button_text;
-        this.e = str3 != null ? str3 : "";
-        this.f = tL_sponsoredMessage.url;
-        this.g = tL_sponsoredMessage.sponsor_info;
-        this.h = tL_sponsoredMessage.additional_info;
+    public kt7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
+    }
+
+    @Override // p06
+    public final void d(n06 n06Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof rm0)) {
+            return;
+        }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((rm0) getBackground()).m().transform(matrix, this.b);
+        n06Var.a(this.b);
     }
 }

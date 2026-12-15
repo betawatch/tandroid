@@ -1,41 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ymf extends buf {
-    private static final ymf zzb;
-    private int zzd;
-    private juf zze = xvf.d;
-    private boolean zzf;
-    private boolean zzg;
-    private long zzh;
-    private long zzi;
-    private long zzj;
+import com.google.android.gms.common.api.Status;
 
-    static {
-        ymf ymfVar = new ymf();
-        zzb = ymfVar;
-        buf.e(ymf.class, ymfVar);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ymf implements dn9 {
+    public final Status a;
+    public final lkd b;
+
+    public ymf(Status status, lkd lkdVar) {
+        this.a = status;
+        this.b = lkdVar;
     }
 
-    @Override // buf
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new yvf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0001\u0000\u0001\u001b\u0002ဇ\u0000\u0003ဇ\u0001\u0004ဂ\u0002\u0005ဂ\u0003\u0006ဂ\u0004", new Object[]{"zzd", "zze", bmf.class, "zzf", "zzg", "zzh", "zzi", "zzj"});
-        }
-        if (i2 == 3) {
-            return new ymf();
-        }
-        if (i2 == 4) {
-            return new boe(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // dn9
+    public final Status a() {
+        return this.a;
     }
 }

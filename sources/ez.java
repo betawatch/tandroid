@@ -21,10 +21,10 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ez extends FrameLayout implements oxb {
-    public final l99 a;
+public final class ez extends FrameLayout implements vxb {
+    public final o99 a;
     public final Paint b;
     public AnimatorSet c;
     public boolean d;
@@ -42,7 +42,7 @@ public final class ez extends FrameLayout implements oxb {
         this.w = hzVar;
         this.b = new Paint();
         this.e = -1;
-        this.a = new l99((byte) 3);
+        this.a = new o99((byte) 3);
         setWillNotDraw(false);
     }
 
@@ -59,7 +59,7 @@ public final class ez extends FrameLayout implements oxb {
         this.c.setDuration((int) (Math.min(1.0f, Math.max(0.0f, translationY) / c1) * 250.0f));
         this.c.setInterpolator(f73.f);
         this.c.addListener(new h0(this, (byte) 15));
-        ov7.e().k(ov7.l1, 512);
+        rv7.e().k(rv7.l1, 512);
         this.c.start();
     }
 
@@ -77,7 +77,7 @@ public final class ez extends FrameLayout implements oxb {
             return false;
         }
         b32 b32Var = (b32) hzVar;
-        if (!b32Var.H1.v(motionEvent)) {
+        if (!b32Var.H1.w(motionEvent)) {
             if (b32Var.H1.d() && motionEvent != null && ((motionEvent.getAction() == 0 || motionEvent.getAction() == 2) && !this.d && motionEvent.getPointerCount() == 1)) {
                 if (!hzVar.n(motionEvent.getX(), motionEvent.getY())) {
                     this.e = motionEvent.getPointerId(0);
@@ -146,7 +146,7 @@ public final class ez extends FrameLayout implements oxb {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
             return true;
         }
     }
@@ -230,7 +230,7 @@ public final class ez extends FrameLayout implements oxb {
             int i9 = i3 - i;
             int measuredWidth2 = ((((i9 - i8) - gzVar.d) - hzVar.d.getMeasuredWidth()) / 2) + i8;
             if (hzVar.g(rect) && rect.width() < i9) {
-                measuredWidth2 = c4f.b(rect.centerX() - (hzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i9 - hzVar.d.getMeasuredWidth()));
+                measuredWidth2 = m4f.b(rect.centerX() - (hzVar.d.getMeasuredWidth() / 2), 0, Math.max(0, i9 - hzVar.d.getMeasuredWidth()));
             }
             k22 k22Var2 = hzVar.d;
             k22Var2.layout(measuredWidth2, measuredHeight, k22Var2.getMeasuredWidth() + measuredWidth2, hzVar.d.getMeasuredHeight() + measuredHeight);
@@ -244,7 +244,7 @@ public final class ez extends FrameLayout implements oxb {
                 z3 = z5;
             } else {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((b32) hzVar).p1;
-                hed hedVar = chatAttachAlertPhotoLayout.x0;
+                qed qedVar = chatAttachAlertPhotoLayout.x0;
                 kd kdVar = chatAttachAlertPhotoLayout.v0;
                 cv cvVar = chatAttachAlertPhotoLayout.K;
                 TextView textView = chatAttachAlertPhotoLayout.B0;
@@ -257,26 +257,26 @@ public final class ez extends FrameLayout implements oxb {
                 if (childAt == kdVar) {
                     if (z6) {
                         if (cvVar.getVisibility() == 0) {
-                            kdVar.layout(0, a37.x(222.0f, i4, i13), i11, a37.x(96.0f, i4, i13));
+                            kdVar.layout(0, d37.x(222.0f, i4, i13), i11, d37.x(96.0f, i4, i13));
                         } else {
-                            kdVar.layout(0, a37.x(126.0f, i4, i13), i11, i4 - i13);
+                            kdVar.layout(0, d37.x(126.0f, i4, i13), i11, i4 - i13);
                         }
                     } else if (cvVar.getVisibility() == 0) {
-                        kdVar.layout(a37.x(222.0f, i14, i13), 0, i14 - bm.M(96.0f), i12 - i13);
+                        kdVar.layout(d37.x(222.0f, i14, i13), 0, i14 - bm.M(96.0f), i12 - i13);
                     } else {
-                        kdVar.layout(a37.x(126.0f, i14, i13), 0, i14, i12 - i13);
+                        kdVar.layout(d37.x(126.0f, i14, i13), 0, i14, i12 - i13);
                     }
-                } else if (childAt == hedVar) {
+                } else if (childAt == qedVar) {
                     if (z6) {
                         if (cvVar.getVisibility() == 0) {
-                            hedVar.layout(0, a37.x(310.0f, i4, i13), i11, a37.x(260.0f, i4, i13));
+                            qedVar.layout(0, d37.x(310.0f, i4, i13), i11, d37.x(260.0f, i4, i13));
                         } else {
-                            hedVar.layout(0, a37.x(176.0f, i4, i13), i11, a37.x(126.0f, i4, i13));
+                            qedVar.layout(0, d37.x(176.0f, i4, i13), i11, d37.x(126.0f, i4, i13));
                         }
                     } else if (cvVar.getVisibility() == 0) {
-                        hedVar.layout(a37.x(310.0f, i14, i13), 0, i14 - bm.M(260.0f), i12 - i13);
+                        qedVar.layout(d37.x(310.0f, i14, i13), 0, i14 - bm.M(260.0f), i12 - i13);
                     } else {
-                        hedVar.layout(a37.x(176.0f, i14, i13), 0, i14 - bm.M(126.0f), i12 - i13);
+                        qedVar.layout(d37.x(176.0f, i14, i13), 0, i14 - bm.M(126.0f), i12 - i13);
                     }
                 } else if (childAt == textView) {
                     if (z6) {
@@ -298,7 +298,7 @@ public final class ez extends FrameLayout implements oxb {
                     textView.layout(M, measuredWidth, textView.getMeasuredWidth() + M, textView.getMeasuredHeight() + measuredWidth);
                 } else if (childAt == cvVar) {
                     if (z6) {
-                        int x = a37.x(88.0f, i12, i13);
+                        int x = d37.x(88.0f, i12, i13);
                         z3 = false;
                         childAt.layout(0, x, childAt.getMeasuredWidth(), childAt.getMeasuredHeight() + x);
                     } else {
@@ -319,7 +319,7 @@ public final class ez extends FrameLayout implements oxb {
                     int i16 = i15 & 7;
                     z2 = true;
                     int i17 = i16 != 1 ? i16 != 5 ? layoutParams.leftMargin : (i3 - measuredWidth3) - layoutParams.rightMargin : (((i11 - measuredWidth3) / 2) + layoutParams.leftMargin) - layoutParams.rightMargin;
-                    int i18 = i15 & ov7.w1;
+                    int i18 = i15 & rv7.w1;
                     if (i18 == 16) {
                         i5 = ((i12 - measuredHeight2) / 2) + layoutParams.topMargin;
                         i6 = layoutParams.bottomMargin;
@@ -410,8 +410,8 @@ public final class ez extends FrameLayout implements oxb {
                 } else {
                     kd kdVar = chatAttachAlertPhotoLayout.v0;
                     if (childAt != kdVar) {
-                        hed hedVar = chatAttachAlertPhotoLayout.x0;
-                        if (childAt != hedVar) {
+                        qed qedVar = chatAttachAlertPhotoLayout.x0;
+                        if (childAt != qedVar) {
                             if (childAt == cvVar) {
                                 chatAttachAlertPhotoLayout.V0 = true;
                                 if (z3) {
@@ -433,9 +433,9 @@ public final class ez extends FrameLayout implements oxb {
                             }
                             ezVar.measureChildWithMargins(childAt, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), 0, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30), 0);
                         } else if (z3) {
-                            hedVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+                            qedVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
                         } else {
-                            hedVar.measure(View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                            qedVar.measure(View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
                         }
                     } else if (z3) {
                         kdVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(126.0f), TLObject.FLAG_30));
@@ -637,13 +637,13 @@ public final class ez extends FrameLayout implements oxb {
         super.requestDisallowInterceptTouchEvent(z);
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         b32 b32Var = (b32) this.w;
         try {
             b32Var.O();
             b32Var.o1();
-            int u0 = vxb.u0(vxb.d5, b32Var.a);
+            int u0 = cyb.u0(cyb.d5, b32Var.a);
             t7 t7Var = b32Var.w2;
             if (t7Var == null || u0 == b32Var.V3) {
                 return;
@@ -651,11 +651,11 @@ public final class ez extends FrameLayout implements oxb {
             b32Var.V3 = u0;
             t7Var.setIconColor(u0);
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

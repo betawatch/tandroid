@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z23 extends qw4 implements ov4 {
+public final /* synthetic */ class z23 extends sw4 implements qv4 {
     public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,10 +11,10 @@ public final /* synthetic */ class z23 extends qw4 implements ov4 {
         this.a = b;
     }
 
-    @Override // ov4
+    @Override // qv4
     public final Object invoke() {
         byte b = this.a;
-        fjc fjcVar = fjc.a;
+        mjc mjcVar = mjc.a;
         switch (b) {
             case 0:
                 ((a33) this.receiver).getClass();
@@ -30,12 +30,12 @@ public final /* synthetic */ class z23 extends qw4 implements ov4 {
                 ((a33) this.receiver).getClass();
                 break;
             case 3:
-                ((a08) this.receiver).c();
+                ((d08) this.receiver).c();
                 break;
             default:
-                ((a08) this.receiver).c();
+                ((d08) this.receiver).c();
                 break;
         }
-        return fjcVar;
+        return mjcVar;
     }
 }

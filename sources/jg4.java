@@ -1,168 +1,45 @@
 // default package
 
-import java.io.Closeable;
+import android.net.Uri;
+import androidx.core.content.FileProvider;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class jg4 implements dm2 {
-    public final File a;
-    public final pha b;
-    public final AtomicBoolean c;
+public final class jg4 {
+    public final String a;
+    public final HashMap b = new HashMap();
 
-    public jg4(File file, pha phaVar) {
-        phaVar.getClass();
-        this.a = file;
-        this.b = phaVar;
-        this.c = new AtomicBoolean(false);
+    public jg4(String str) {
+        this.a = str;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(6:5|6|7|(1:(1:(5:11|12|13|14|15)(2:25|26))(3:27|28|29))(2:40|(6:44|45|47|48|(1:50)|51)(2:42|43))|30|31))|69|6|7|(0)(0)|30|31|(3:(1:21)|(0)|(1:36))) */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0083, code lost:
-    
-        r8 = new java.io.FileInputStream(r7.a);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x008a, code lost:
-    
-        r0.a = r8;
-        r0.b = null;
-        r0.e = 2;
-        r7 = r1.l(r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x0094, code lost:
-    
-        if (r7 != r5) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0097, code lost:
-    
-        r8 = r7;
-        r7 = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x009e, code lost:
-    
-        r7 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x009f, code lost:
-    
-        r8 = r7;
-        r7 = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00ac, code lost:
-    
-        return r1.d();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x0078, code lost:
-    
-        r7 = r1;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
-    /* JADX WARN: Type inference failed for: r1v0, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v1 */
-    /* JADX WARN: Type inference failed for: r1v11, types: [jg4] */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r1v9 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Object a(jg4 jg4Var, rz2 rz2Var) {
-        ig4 ig4Var;
-        ?? r1;
-        Throwable th;
-        FileInputStream fileInputStream;
-        FileInputStream fileInputStream2;
-        if (rz2Var instanceof ig4) {
-            ig4Var = (ig4) rz2Var;
-            int i = ig4Var.e;
-            if ((i & TLObject.FLAG_31) != 0) {
-                ig4Var.e = i - TLObject.FLAG_31;
-                Object obj = ig4Var.c;
-                r1 = ig4Var.e;
-                m03 m03Var = m03.a;
-                if (r1 != 0) {
-                    q8f.b(obj);
-                    if (jg4Var.c.get()) {
-                        irb.b("This scope has already been closed.");
-                        return null;
-                    }
-                    try {
-                        fileInputStream2 = new FileInputStream(jg4Var.a);
-                    } catch (FileNotFoundException unused) {
-                        File file = jg4Var.a;
-                        pha phaVar = jg4Var.b;
-                        if (!file.exists()) {
-                        }
-                    }
-                    try {
-                        pha phaVar2 = jg4Var.b;
-                        ig4Var.a = jg4Var;
-                        ig4Var.b = fileInputStream2;
-                        ig4Var.e = 1;
-                        Object l = phaVar2.l(fileInputStream2);
-                        if (l != m03Var) {
-                            fileInputStream = fileInputStream2;
-                            obj = l;
-                        }
-                        return m03Var;
-                    } catch (Throwable th2) {
-                        r1 = jg4Var;
-                        fileInputStream = fileInputStream2;
-                        th = th2;
-                        throw th;
-                    }
-                }
-                if (r1 != 1) {
-                    if (r1 != 2) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    Closeable closeable = (Closeable) ig4Var.a;
-                    try {
-                        q8f.b(obj);
-                        y6e.a(closeable, null);
-                        return obj;
-                    } catch (Throwable th3) {
-                        Throwable th4 = th3;
-                        try {
-                            throw th;
-                        } finally {
-                        }
-                    }
-                }
-                fileInputStream = ig4Var.b;
-                r1 = (jg4) ig4Var.a;
-                try {
-                    q8f.b(obj);
-                } catch (Throwable th5) {
-                    th = th5;
-                    try {
-                        throw th;
-                    } finally {
-                    }
-                }
-                y6e.a(fileInputStream, null);
-                return obj;
+    public final File a(Uri uri) {
+        String encodedPath = uri.getEncodedPath();
+        int indexOf = encodedPath.indexOf(47, 1);
+        if (indexOf == -1) {
+            gi6.i(uri, "Unable to find path from root: ");
+            return null;
+        }
+        String decode = Uri.decode(encodedPath.substring(1, indexOf));
+        String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
+        File file = (File) this.b.get(decode);
+        if (file == null) {
+            gi6.i(uri, "Unable to find configured root for ");
+            return null;
+        }
+        File file2 = new File(file, decode2);
+        try {
+            File canonicalFile = file2.getCanonicalFile();
+            if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
+                return canonicalFile;
             }
+            throw new SecurityException("Resolved path jumped beyond configured root");
+        } catch (IOException unused) {
+            gi6.i(file2, "Failed to resolve canonical path for ");
+            return null;
         }
-        ig4Var = new ig4(jg4Var, rz2Var);
-        Object obj2 = ig4Var.c;
-        r1 = ig4Var.e;
-        m03 m03Var2 = m03.a;
-        if (r1 != 0) {
-        }
-        y6e.a(fileInputStream, null);
-        return obj2;
-    }
-
-    @Override // dm2
-    public final void close() {
-        this.c.set(true);
     }
 }

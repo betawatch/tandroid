@@ -1,42 +1,68 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
 import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class v07 extends Animation {
+public final class v07 implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+    public final /* synthetic */ f17 b;
 
-    public /* synthetic */ v07(int i, int i2, View view, byte b) {
+    public /* synthetic */ v07(f17 f17Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = view;
+        this.b = f17Var;
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        View view = this.d;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
             case 0:
-                c17.o(i2 - ((int) ((i2 - i) * f)), view);
-                break;
-            default:
-                int i3 = i + ((int) ((i2 - i) * f));
-                int i4 = x17.k0;
-                ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
-                layoutParams.height = i3;
-                view.setLayoutParams(layoutParams);
+                this.b.j(true);
                 break;
         }
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                f17 f17Var = this.b;
+                OverlayListView overlayListView = f17Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    z28 z28Var = (z28) obj;
+                    if (!z28Var.j) {
+                        z28Var.i = overlayListView.getDrawingTime();
+                        z28Var.j = true;
+                    }
+                }
+                f17Var.V.postDelayed(f17Var.F0, f17Var.y0);
+                break;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

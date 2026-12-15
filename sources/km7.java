@@ -1,6 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.Arrays;
+import java.util.List;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class km7 extends trb {
+public final class km7 {
+    public final im7[] a;
+    public final long b;
+
+    public km7(List list) {
+        this((im7[]) list.toArray(new im7[0]));
+    }
+
+    public final km7 a(im7... im7VarArr) {
+        if (im7VarArr.length == 0) {
+            return this;
+        }
+        String str = nmc.a;
+        im7[] im7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(im7VarArr2, im7VarArr2.length + im7VarArr.length);
+        System.arraycopy(im7VarArr, 0, copyOf, im7VarArr2.length, im7VarArr.length);
+        return new km7(this.b, (im7[]) copyOf);
+    }
+
+    public final km7 b(km7 km7Var) {
+        return km7Var == null ? this : a(km7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && km7.class == obj.getClass()) {
+            km7 km7Var = (km7) obj;
+            if (Arrays.equals(this.a, km7Var.a) && this.b == km7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return d4f.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : d37.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public km7(long j, im7... im7VarArr) {
+        this.b = j;
+        this.a = im7VarArr;
+    }
+
+    public km7(im7... im7VarArr) {
+        this(-9223372036854775807L, im7VarArr);
+    }
 }

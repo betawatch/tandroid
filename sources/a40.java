@@ -4,20 +4,20 @@ import java.io.File;
 import java.util.Set;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class a40 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ vj2 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ au6 d;
+    public final /* synthetic */ cu6 d;
     public final /* synthetic */ File e;
 
-    public /* synthetic */ a40(vj2 vj2Var, long j, au6 au6Var, File file, byte b) {
+    public /* synthetic */ a40(vj2 vj2Var, long j, cu6 cu6Var, File file, byte b) {
         this.a = b;
         this.b = vj2Var;
         this.c = j;
-        this.d = au6Var;
+        this.d = cu6Var;
         this.e = file;
     }
 
@@ -25,7 +25,7 @@ public final /* synthetic */ class a40 implements Runnable {
     public final void run() {
         byte b = this.a;
         File file = this.e;
-        au6 au6Var = this.d;
+        cu6 cu6Var = this.d;
         long j = this.c;
         vj2 vj2Var = this.b;
         switch (b) {
@@ -36,7 +36,7 @@ public final /* synthetic */ class a40 implements Runnable {
                     if (absolutePath != null) {
                         c80.a.remove(absolutePath);
                     }
-                    MediaController mediaController = au6Var.a;
+                    MediaController mediaController = cu6Var.a;
                     if (file.equals(mediaController.h1)) {
                         mediaController.h1 = null;
                         break;
@@ -52,7 +52,7 @@ public final /* synthetic */ class a40 implements Runnable {
                     if (absolutePath2 != null) {
                         c80.a.add(absolutePath2);
                     }
-                    au6Var.a.h1 = file;
+                    cu6Var.a.h1 = file;
                     break;
                 }
                 break;

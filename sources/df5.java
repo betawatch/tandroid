@@ -1,81 +1,165 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class df5 implements fu5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public qt5 d;
-    public final long e;
-    public final /* synthetic */ sf5 f;
+public final class df5 extends dg9 {
+    public final LongSparseIntArray g3;
+    public final /* synthetic */ uf5 h3;
 
-    public df5(sf5 sf5Var, long j) {
-        this.f = sf5Var;
-        this.e = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public df5(uf5 uf5Var, LaunchActivity launchActivity) {
+        super(launchActivity, null);
+        this.h3 = uf5Var;
+        this.g3 = new LongSparseIntArray();
     }
 
-    @Override // fu5
-    public final void J(float f) {
-        this.f.h1.O(this.d, f);
-        a(f);
-    }
-
-    @Override // fu5
-    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        bm.f3(new nj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        bf5 bf5Var = this.f.F1;
-        if (bf5Var != null) {
-            for (int i = 0; i < bf5Var.getChildCount(); i++) {
-                View childAt = bf5Var.getChildAt(i);
-                if (childAt instanceof hi5) {
-                    hi5 hi5Var = (hi5) childAt;
-                    if (hi5Var.c()) {
-                        di5 di5Var = hi5Var.y;
-                        di5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            bm.W3(di5Var, true, 1.0f, true, true);
+    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
+    @Override // dg9, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        int i;
+        int i2;
+        View view;
+        df5 df5Var = this;
+        uf5 uf5Var = df5Var.h3;
+        RectF rectF = uf5Var.l2;
+        LongSparseIntArray longSparseIntArray = uf5Var.n4;
+        kf5 kf5Var = uf5Var.M1;
+        boolean z = kf5Var.K != Float.MAX_VALUE;
+        LongSparseIntArray longSparseIntArray2 = df5Var.g3;
+        longSparseIntArray2.clear();
+        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
+            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
+        }
+        longSparseIntArray.clear();
+        int childCount = df5Var.getChildCount();
+        float f2 = Float.MAX_VALUE;
+        float f3 = 0.0f;
+        int i4 = 0;
+        boolean z2 = false;
+        while (i4 < childCount) {
+            View childAt = df5Var.getChildAt(i4);
+            eh9 I = df5Var.I(childAt);
+            if (I == null || (i2 = I.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
+                i = childCount;
+            } else {
+                if (i2 == 1) {
+                    View view2 = I.a;
+                    if (view2 instanceof ji5) {
+                        ji5 ji5Var = (ji5) view2;
+                        view = childAt;
+                        i = childCount;
+                        longSparseIntArray.append(ji5Var.getPeerId(), 1);
+                        if (longSparseIntArray2.get(ji5Var.getPeerId(), 0) == 0) {
+                            z2 = true;
                         } else {
-                            bm.W3(di5Var, false, 1.0f, true, true);
+                            longSparseIntArray2.delete(ji5Var.getPeerId());
+                        }
+                        if (z) {
+                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
+                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
+                        } else if (!kf5Var.I.contains(I)) {
+                            f2 = Math.min(f2, Math.max(0, view.getTop()));
+                            f3 = Math.max(f3, view.getBottom());
                         }
                     }
                 }
+                i = childCount;
+                view = childAt;
+                if (z) {
+                }
             }
+            i4++;
+            df5Var = this;
+            childCount = i;
+        }
+        if (longSparseIntArray2.size() > 0) {
+            z2 = true;
+        }
+        if (z2) {
+            uf5Var.H1();
+        }
+        if (z) {
+            float f4 = kf5Var.K;
+            float f5 = kf5Var.F;
+            float f6 = 1.0f - f5;
+            f = (f2 * f5) + (f4 * f6);
+            f3 = (f3 * f5) + (f6 * kf5Var.J);
+        } else {
+            f = f2;
+        }
+        if (f2 != Float.MAX_VALUE) {
+            rectF.set((getMeasuredWidth() - (bm.R1() ? Math.min(bm.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
+            canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), uf5Var.s2);
+        }
+        canvas.save();
+        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.h3.I4) {
+            return false;
+        }
+        return super.drawChild(canvas, view, j);
+    }
+
+    @Override // dg9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        kf5 kf5Var = this.h3.M1;
+        HashSet hashSet = kf5Var.I;
+        uf5 uf5Var = kf5Var.L;
+        HashSet hashSet2 = kf5Var.H;
+        if (kf5Var.G == null) {
+            hashSet2.clear();
+            hashSet2.addAll(kf5Var.q);
+            hashSet.clear();
+            hashSet.addAll(kf5Var.p);
+            kf5Var.J = 0.0f;
+            kf5Var.K = Float.MAX_VALUE;
+            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
+                return;
+            }
+            df5 df5Var = uf5Var.F1;
+            int childCount = df5Var.getChildCount();
+            for (int i6 = 0; i6 < childCount; i6++) {
+                View childAt = df5Var.getChildAt(i6);
+                eh9 I = df5Var.I(childAt);
+                if (I != null && (i5 = I.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(I)) {
+                    kf5Var.J = Math.max(kf5Var.J, childAt.getY() + childAt.getMeasuredHeight());
+                    kf5Var.K = Math.min(kf5Var.K, Math.max(0.0f, childAt.getY()));
+                }
+            }
+            kf5Var.F = 0.0f;
+            df5Var.invalidate();
         }
     }
 
-    @Override // fu5
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // fu5
-    public final vl8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // fu5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // fu5
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // fu5
-    public final void U() {
-    }
-
-    @Override // fu5
-    public final void P(boolean z, boolean z2) {
+    @Override // dg9, android.view.View
+    public final void setVisibility(int i) {
+        if (getVisibility() != i) {
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof bg5) {
+                    this.h3.z0((bg5) childAt, childAt.isAttachedToWindow() && i == 0);
+                }
+            }
+        }
+        super.setVisibility(i);
     }
 }

@@ -11,13 +11,13 @@ import java.net.URLDecoder;
 import java.text.BreakIterator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class eb extends yhc {
+public final class eb extends fic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        yhc.h(new eb());
+        fic.h(new eb());
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(24:87|(1:89)(1:144)|90|(13:92|(1:94)(2:131|(1:133))|95|(5:123|(1:125)(1:130)|126|(1:128)|129)(1:99)|100|101|102|103|104|105|(1:107)|108|109)|134|135|136|137|138|(1:97)|123|(0)(0)|126|(0)|129|100|101|102|103|104|105|(0)|108|109) */
@@ -28,7 +28,7 @@ public final class eb extends yhc {
      */
     /* JADX WARN: Code restructure failed: missing block: B:113:0x035d, code lost:
     
-        zf4.g(r0, true);
+        bg4.g(r0, true);
         r0 = r14;
      */
     /* JADX WARN: Code restructure failed: missing block: B:115:0x0346, code lost:
@@ -37,7 +37,7 @@ public final class eb extends yhc {
      */
     /* JADX WARN: Code restructure failed: missing block: B:118:0x0348, code lost:
     
-        zf4.g(r0, false);
+        bg4.g(r0, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:119:0x034b, code lost:
     
@@ -65,7 +65,7 @@ public final class eb extends yhc {
      */
     /* JADX WARN: Code restructure failed: missing block: B:44:0x01e1, code lost:
     
-        zf4.g(r0, true);
+        bg4.g(r0, true);
         r0 = r1;
      */
     /* JADX WARN: Code restructure failed: missing block: B:45:0x01ce, code lost:
@@ -74,7 +74,7 @@ public final class eb extends yhc {
      */
     /* JADX WARN: Code restructure failed: missing block: B:47:0x01d0, code lost:
     
-        zf4.g(r0, false);
+        bg4.g(r0, false);
      */
     /* JADX WARN: Code restructure failed: missing block: B:79:0x00cb, code lost:
     
@@ -99,43 +99,43 @@ public final class eb extends yhc {
     /* JADX WARN: Removed duplicated region for block: B:59:0x0168  */
     /* JADX WARN: Removed duplicated region for block: B:61:0x0153  */
     /* JADX WARN: Removed duplicated region for block: B:97:0x02d1  */
-    @Override // yhc
+    @Override // fic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
         FrameLayout.LayoutParams layoutParams;
         Bitmap bitmap;
         boolean z2;
         TLRPC.Photo photo;
         Bitmap bitmap2;
         fb fbVar = (fb) view;
-        Object obj = zhcVar.I;
-        if (!(obj instanceof xa7)) {
+        Object obj = gicVar.I;
+        if (!(obj instanceof ab7)) {
             if (obj instanceof w11) {
                 w11 w11Var = (w11) obj;
-                CharSequence charSequence = zhcVar.n;
+                CharSequence charSequence = gicVar.n;
                 String charSequence2 = charSequence == null ? null : charSequence.toString();
                 FrameLayout.LayoutParams layoutParams2 = fbVar.d;
-                rxb rxbVar = fbVar.a;
+                yxb yxbVar = fbVar.a;
                 mf0 mf0Var = fbVar.b;
                 TextView textView = fbVar.f;
                 TextView textView2 = fbVar.e;
                 fbVar.updateColors();
                 String str = w11Var.c;
-                q8d q8dVar = w11Var.d;
-                if (q8dVar != null) {
-                    if (!TextUtils.isEmpty(q8dVar.c)) {
-                        textView2.setText(q8dVar.c);
-                    } else if (!TextUtils.isEmpty(q8dVar.d)) {
-                        textView2.setText(q8dVar.d);
+                z8d z8dVar = w11Var.d;
+                if (z8dVar != null) {
+                    if (!TextUtils.isEmpty(z8dVar.c)) {
+                        textView2.setText(z8dVar.c);
+                    } else if (!TextUtils.isEmpty(z8dVar.d)) {
+                        textView2.setText(z8dVar.d);
                     }
                     layoutParams = layoutParams2;
-                    if (q8dVar != null || (bitmap = q8dVar.i) == null) {
+                    if (z8dVar != null || (bitmap = z8dVar.i) == null) {
                         String charSequence3 = textView2.getText() == null ? "" : textView2.getText().toString();
                         BreakIterator characterInstance = BreakIterator.getCharacterInstance();
                         characterInstance.setText(charSequence3);
-                        lp2 lp2Var = new lp2(vxb.Y(bm.M(6.0f), vxb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence3.isEmpty() ? "" : charSequence3.substring(characterInstance.first(), characterInstance.next()), (byte) 1));
+                        lp2 lp2Var = new lp2(cyb.Y(bm.M(6.0f), cyb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence3.isEmpty() ? "" : charSequence3.substring(characterInstance.first(), characterInstance.next()), (byte) 1));
                         int M = bm.M(28.0f);
                         int M2 = bm.M(28.0f);
                         lp2Var.h = M;
@@ -150,12 +150,12 @@ public final class eb extends yhc {
                     String str3 = URLDecoder.decode(str2.replaceAll("\\+", "%2b"), "UTF-8");
                     textView.setText(str3);
                     if (!TextUtils.isEmpty(charSequence2)) {
-                        textView2.setText(bm.x1(textView2.getText(), charSequence2, rxbVar));
-                        textView.setText(bm.x1(textView.getText(), charSequence2, rxbVar));
+                        textView2.setText(bm.x1(textView2.getText(), charSequence2, yxbVar));
+                        textView.setText(bm.x1(textView.getText(), charSequence2, yxbVar));
                     }
-                    textView2.setText(oy3.m(textView2.getText(), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                    textView.setText(oy3.m(textView.getText(), textView.getPaint().getFontMetricsInt(), false, null, 0));
-                    fbVar.h.setText(fi6.D0().o0().format(w11Var.b));
+                    textView2.setText(qy3.m(textView2.getText(), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                    textView.setText(qy3.m(textView.getText(), textView.getPaint().getFontMetricsInt(), false, null, 0));
+                    fbVar.h.setText(hi6.D0().o0().format(w11Var.b));
                     fbVar.r.a(false, false);
                     FrameLayout.LayoutParams layoutParams3 = layoutParams;
                     layoutParams3.rightMargin = bm.M(70.0f);
@@ -170,13 +170,13 @@ public final class eb extends yhc {
                 sb.append(str4.substring(0, 1).toUpperCase());
                 sb.append(str4.substring(1));
                 textView2.setText(sb.toString());
-                if (q8dVar != null) {
+                if (z8dVar != null) {
                 }
                 if (textView2.getText() == null) {
                 }
                 BreakIterator characterInstance2 = BreakIterator.getCharacterInstance();
                 characterInstance2.setText(charSequence3);
-                lp2 lp2Var2 = new lp2(vxb.Y(bm.M(6.0f), vxb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence3.isEmpty() ? "" : charSequence3.substring(characterInstance2.first(), characterInstance2.next()), (byte) 1));
+                lp2 lp2Var2 = new lp2(cyb.Y(bm.M(6.0f), cyb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence3.isEmpty() ? "" : charSequence3.substring(characterInstance2.first(), characterInstance2.next()), (byte) 1));
                 int M3 = bm.M(28.0f);
                 int M22 = bm.M(28.0f);
                 lp2Var2.h = M3;
@@ -189,9 +189,9 @@ public final class eb extends yhc {
                 textView.setText(str32);
                 if (!TextUtils.isEmpty(charSequence2)) {
                 }
-                textView2.setText(oy3.m(textView2.getText(), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                textView.setText(oy3.m(textView.getText(), textView.getPaint().getFontMetricsInt(), false, null, 0));
-                fbVar.h.setText(fi6.D0().o0().format(w11Var.b));
+                textView2.setText(qy3.m(textView2.getText(), textView2.getPaint().getFontMetricsInt(), false, null, 0));
+                textView.setText(qy3.m(textView.getText(), textView.getPaint().getFontMetricsInt(), false, null, 0));
+                fbVar.h.setText(hi6.D0().o0().format(w11Var.b));
                 fbVar.r.a(false, false);
                 FrameLayout.LayoutParams layoutParams32 = layoutParams;
                 layoutParams32.rightMargin = bm.M(70.0f);
@@ -202,20 +202,20 @@ public final class eb extends yhc {
             }
             return;
         }
-        xa7 xa7Var = (xa7) obj;
-        boolean z3 = zhcVar.r;
-        CharSequence charSequence4 = zhcVar.n;
+        ab7 ab7Var = (ab7) obj;
+        boolean z3 = gicVar.r;
+        CharSequence charSequence4 = gicVar.n;
         String charSequence5 = charSequence4 == null ? null : charSequence4.toString();
-        boolean z4 = zhcVar.e;
+        boolean z4 = gicVar.e;
         FrameLayout.LayoutParams layoutParams4 = fbVar.d;
-        rxb rxbVar2 = fbVar.a;
+        yxb yxbVar2 = fbVar.a;
         TextView textView3 = fbVar.f;
         mf0 mf0Var2 = fbVar.b;
         TextView textView4 = fbVar.e;
         fbVar.updateColors();
-        TLRPC.WebPage webPage = xa7.n1(xa7Var) != null ? xa7.n1(xa7Var).webpage : null;
-        String a = webPage != null ? webPage.url : ib.a(xa7Var);
-        q8d b2 = eb4.c().b(bm.K0(a, true));
+        TLRPC.WebPage webPage = ab7.n1(ab7Var) != null ? ab7.n1(ab7Var).webpage : null;
+        String a = webPage != null ? webPage.url : ib.a(ab7Var);
+        z8d b2 = gb4.c().b(bm.K0(a, true));
         if (webPage != null) {
             String str5 = webPage.title;
             if (str5 != null) {
@@ -234,29 +234,29 @@ public final class eb extends yhc {
                 String charSequence6 = textView4.getText() != null ? "" : textView4.getText().toString();
                 BreakIterator characterInstance3 = BreakIterator.getCharacterInstance();
                 characterInstance3.setText(charSequence6);
-                lp2 lp2Var3 = new lp2(vxb.Y(bm.M(6.0f), vxb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence6.isEmpty() ? "" : charSequence6.substring(characterInstance3.first(), characterInstance3.next()), (byte) 0));
+                lp2 lp2Var3 = new lp2(cyb.Y(bm.M(6.0f), cyb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence6.isEmpty() ? "" : charSequence6.substring(characterInstance3.first(), characterInstance3.next()), (byte) 0));
                 int M4 = bm.M(28.0f);
                 int M5 = bm.M(28.0f);
                 lp2Var3.h = M4;
                 lp2Var3.n = M5;
                 mf0Var2.setImageDrawable(lp2Var3);
             } else {
-                mf0Var2.j(qt5.i(uf4.x(photo.sizes, bm.M(32.0f), true, null, true), webPage.photo), bm.M(32.0f) + "_" + bm.M(32.0f), qt5.i(uf4.x(webPage.photo.sizes, bm.M(32.0f), true, null, false), webPage.photo), bm.M(32.0f) + "_" + bm.M(32.0f), 0, xa7Var);
+                mf0Var2.j(st5.i(wf4.x(photo.sizes, bm.M(32.0f), true, null, true), webPage.photo), bm.M(32.0f) + "_" + bm.M(32.0f), st5.i(wf4.x(webPage.photo.sizes, bm.M(32.0f), true, null, false), webPage.photo), bm.M(32.0f) + "_" + bm.M(32.0f), 0, ab7Var);
             }
             fbVar.h.setVisibility(8);
             fbVar.n.setVisibility(!z3 ? 0 : 8);
-            String a2 = webPage == null ? webPage.url : ib.a(xa7Var);
+            String a2 = webPage == null ? webPage.url : ib.a(ab7Var);
             Uri parse3 = Uri.parse(a2);
             a2 = v11.x(parse3, null, null, v11.a(parse3.getHost()), null);
             a2 = URLDecoder.decode(a2.replaceAll("\\+", "%2b"), "UTF-8");
             String str7 = hz0.p(a2);
             textView3.setText(str7);
             if (!TextUtils.isEmpty(charSequence5)) {
-                textView4.setText(bm.x1(textView4.getText(), charSequence5, rxbVar2));
-                textView3.setText(bm.x1(textView3.getText(), charSequence5, rxbVar2));
+                textView4.setText(bm.x1(textView4.getText(), charSequence5, yxbVar2));
+                textView3.setText(bm.x1(textView3.getText(), charSequence5, yxbVar2));
             }
-            textView4.setText(oy3.m(textView4.getText(), textView4.getPaint().getFontMetricsInt(), false, null, 0));
-            textView3.setText(oy3.m(textView3.getText(), textView3.getPaint().getFontMetricsInt(), false, null, 0));
+            textView4.setText(qy3.m(textView4.getText(), textView4.getPaint().getFontMetricsInt(), false, null, 0));
+            textView3.setText(qy3.m(textView3.getText(), textView3.getPaint().getFontMetricsInt(), false, null, 0));
             fbVar.r.a(z2, false);
             layoutParams4.rightMargin = bm.M(52.0f);
             fbVar.c.setLayoutParams(layoutParams4);
@@ -279,7 +279,7 @@ public final class eb extends yhc {
             }
             BreakIterator characterInstance32 = BreakIterator.getCharacterInstance();
             characterInstance32.setText(charSequence6);
-            lp2 lp2Var32 = new lp2(vxb.Y(bm.M(6.0f), vxb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence6.isEmpty() ? "" : charSequence6.substring(characterInstance32.first(), characterInstance32.next()), (byte) 0));
+            lp2 lp2Var32 = new lp2(cyb.Y(bm.M(6.0f), cyb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence6.isEmpty() ? "" : charSequence6.substring(characterInstance32.first(), characterInstance32.next()), (byte) 0));
             int M42 = bm.M(28.0f);
             int M52 = bm.M(28.0f);
             lp2Var32.h = M42;
@@ -287,7 +287,7 @@ public final class eb extends yhc {
             mf0Var2.setImageDrawable(lp2Var32);
             fbVar.h.setVisibility(8);
             fbVar.n.setVisibility(!z3 ? 0 : 8);
-            String a22 = webPage == null ? webPage.url : ib.a(xa7Var);
+            String a22 = webPage == null ? webPage.url : ib.a(ab7Var);
             Uri parse32 = Uri.parse(a22);
             a22 = v11.x(parse32, null, null, v11.a(parse32.getHost()), null);
             a22 = URLDecoder.decode(a22.replaceAll("\\+", "%2b"), "UTF-8");
@@ -295,8 +295,8 @@ public final class eb extends yhc {
             textView3.setText(str72);
             if (!TextUtils.isEmpty(charSequence5)) {
             }
-            textView4.setText(oy3.m(textView4.getText(), textView4.getPaint().getFontMetricsInt(), false, null, 0));
-            textView3.setText(oy3.m(textView3.getText(), textView3.getPaint().getFontMetricsInt(), false, null, 0));
+            textView4.setText(qy3.m(textView4.getText(), textView4.getPaint().getFontMetricsInt(), false, null, 0));
+            textView3.setText(qy3.m(textView3.getText(), textView3.getPaint().getFontMetricsInt(), false, null, 0));
             fbVar.r.a(z2, false);
             layoutParams4.rightMargin = bm.M(52.0f);
             fbVar.c.setLayoutParams(layoutParams4);
@@ -318,7 +318,7 @@ public final class eb extends yhc {
         }
         BreakIterator characterInstance322 = BreakIterator.getCharacterInstance();
         characterInstance322.setText(charSequence6);
-        lp2 lp2Var322 = new lp2(vxb.Y(bm.M(6.0f), vxb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence6.isEmpty() ? "" : charSequence6.substring(characterInstance322.first(), characterInstance322.next()), (byte) 0));
+        lp2 lp2Var322 = new lp2(cyb.Y(bm.M(6.0f), cyb.p1(0.1f, fbVar.s)), new db(fbVar, charSequence6.isEmpty() ? "" : charSequence6.substring(characterInstance322.first(), characterInstance322.next()), (byte) 0));
         int M422 = bm.M(28.0f);
         int M522 = bm.M(28.0f);
         lp2Var322.h = M422;
@@ -326,7 +326,7 @@ public final class eb extends yhc {
         mf0Var2.setImageDrawable(lp2Var322);
         fbVar.h.setVisibility(8);
         fbVar.n.setVisibility(!z3 ? 0 : 8);
-        String a222 = webPage == null ? webPage.url : ib.a(xa7Var);
+        String a222 = webPage == null ? webPage.url : ib.a(ab7Var);
         Uri parse322 = Uri.parse(a222);
         a222 = v11.x(parse322, null, null, v11.a(parse322.getHost()), null);
         a222 = URLDecoder.decode(a222.replaceAll("\\+", "%2b"), "UTF-8");
@@ -334,8 +334,8 @@ public final class eb extends yhc {
         textView3.setText(str722);
         if (!TextUtils.isEmpty(charSequence5)) {
         }
-        textView4.setText(oy3.m(textView4.getText(), textView4.getPaint().getFontMetricsInt(), false, null, 0));
-        textView3.setText(oy3.m(textView3.getText(), textView3.getPaint().getFontMetricsInt(), false, null, 0));
+        textView4.setText(qy3.m(textView4.getText(), textView4.getPaint().getFontMetricsInt(), false, null, 0));
+        textView3.setText(qy3.m(textView3.getText(), textView3.getPaint().getFontMetricsInt(), false, null, 0));
         fbVar.r.a(z2, false);
         layoutParams4.rightMargin = bm.M(52.0f);
         fbVar.c.setLayoutParams(layoutParams4);
@@ -343,18 +343,18 @@ public final class eb extends yhc {
         fbVar.setWillNotDraw(!z);
     }
 
-    @Override // yhc
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.I == zhcVar2.I && TextUtils.equals(zhcVar.n, zhcVar2.n);
+    @Override // fic
+    public final boolean c(gic gicVar, gic gicVar2) {
+        return gicVar.I == gicVar2.I && TextUtils.equals(gicVar.n, gicVar2.n);
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new fb(context, rxbVar);
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        return new fb(context, yxbVar);
     }
 
-    @Override // yhc
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.I == zhcVar2.I && TextUtils.isEmpty(zhcVar.n) == TextUtils.isEmpty(zhcVar2.n);
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.I == gicVar2.I && TextUtils.isEmpty(gicVar.n) == TextUtils.isEmpty(gicVar2.n);
     }
 }

@@ -1,42 +1,22 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class al6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ io6 b;
-
-    public /* synthetic */ al6(io6 io6Var, byte b) {
-        this.a = b;
-        this.b = io6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        io6 io6Var = this.b;
-        switch (b) {
-            case 0:
-                io6Var.d0 = false;
-                break;
-            case 1:
-                io6Var.A0 = false;
-                io6Var.P1(true, true);
-                break;
-            default:
-                if (io6Var.getParentActivity() != null && !io6Var.getParentActivity().isFinishing() && io6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(io6Var.getParentActivity());
-                    String M0 = fi6.M0(2131745710, null);
-                    de deVar = alertDialog$Builder.a;
-                    deVar.S = M0;
-                    deVar.U = fi6.M0(2131745589, null);
-                    alertDialog$Builder.j(fi6.M0(2131747473, null), new cl6(io6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
-                }
-                break;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class al6 {
+    public static al6 a(Class cls) {
+        if (System.getProperty("java.vm.name").equalsIgnoreCase("Dalvik")) {
+            String simpleName = cls.getSimpleName();
+            zk zkVar = new zk((byte) 0);
+            zkVar.b = simpleName;
+            return zkVar;
         }
+        String simpleName2 = cls.getSimpleName();
+        zk zkVar2 = new zk((byte) 1);
+        zkVar2.b = Logger.getLogger(simpleName2);
+        return zkVar2;
     }
+
+    public abstract void b(String str);
 }

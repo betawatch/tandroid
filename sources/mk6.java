@@ -1,202 +1,156 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class mk6 {
-    public static final /* synthetic */ long a;
-    public static final /* synthetic */ long b;
-    public static final /* synthetic */ long c;
-    private volatile /* synthetic */ Object _next$volatile = this;
-    private volatile /* synthetic */ Object _prev$volatile = this;
-    private volatile /* synthetic */ Object _removedRef$volatile;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class mk6 extends g74 {
+    public final ek6 s0;
+    public boolean t0;
+    public int u0;
+    public int v0;
+    public TLRPC.MessageMedia w0;
+    public TL_stories.MediaArea x0;
 
-    static {
-        Unsafe unsafe = cy.a;
-        a = unsafe.objectFieldOffset(mk6.class.getDeclaredField("_next$volatile"));
-        b = unsafe.objectFieldOffset(mk6.class.getDeclaredField("_prev$volatile"));
-        c = unsafe.objectFieldOffset(mk6.class.getDeclaredField("_removedRef$volatile"));
+    public mk6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
+        super(context, pointF);
+        ek6 ek6Var = new ek6(context, f);
+        this.s0 = ek6Var;
+        ek6Var.setMaxWidth(i2);
+        r(i, messageMedia, mediaArea);
+        ek6Var.e(0, this.u0);
+        addView(ek6Var, h3f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public final boolean c(mk6 mk6Var, int i) {
-        mk6 mk6Var2;
-        mk6 mk6Var3;
-        while (true) {
-            mk6 h = this.h();
-            if (h instanceof ud6) {
-                return (((ud6) h).d & i) == 0 && h.c(mk6Var, i);
-            }
-            Unsafe unsafe = cy.a;
-            unsafe.putObjectVolatile(mk6Var, b, h);
-            long j = a;
-            unsafe.putObjectVolatile(mk6Var, j, this);
-            while (true) {
-                Unsafe unsafe2 = cy.a;
-                mk6Var2 = this;
-                mk6Var3 = mk6Var;
-                if (unsafe2.compareAndSwapObject(h, a, mk6Var2, mk6Var3)) {
-                    mk6Var3.e(mk6Var2);
-                    return true;
-                }
-                if (unsafe2.getObjectVolatile(h, j) != mk6Var2) {
-                    break;
-                }
-                this = mk6Var2;
-                mk6Var = mk6Var3;
-            }
-            this = mk6Var2;
-            mk6Var = mk6Var3;
+    public static String q(double d) {
+        double abs = Math.abs(d);
+        double floor = Math.floor(abs);
+        String k = ps9.k(new StringBuilder(""), (int) floor, "°");
+        double floor2 = Math.floor((abs - floor) * 60.0d);
+        StringBuilder sb = new StringBuilder(k);
+        sb.append(floor2 <= 0.0d ? "0" : "");
+        sb.append(floor2 < 10.0d ? "0" : "");
+        String k2 = ps9.k(sb, (int) floor2, "'");
+        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
+        StringBuilder sb2 = new StringBuilder(k2);
+        sb2.append(floor3 <= 0.0d ? "0" : "");
+        sb2.append(floor3 < 10.0d ? "0" : "");
+        return ps9.k(sb2, (int) floor3, "\"");
+    }
+
+    @Override // g74
+    public final f74 a() {
+        return new lk6(this, getContext());
+    }
+
+    public int getColor() {
+        return this.u0;
+    }
+
+    @Override // g74
+    public float getMaxScale() {
+        return 1.5f;
+    }
+
+    @Override // g74
+    public af9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new af9();
         }
+        float scaleX = viewGroup.getScaleX();
+        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = ps9.e(M, 2.0f, getPositionX(), scaleX);
+        return new af9(e, ps9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0029, code lost:
-    
-        return r8;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final mk6 d() {
-        mk6 mk6Var;
-        Unsafe unsafe;
-        loop0: while (true) {
-            Unsafe unsafe2 = cy.a;
-            long j = b;
-            mk6 mk6Var2 = (mk6) unsafe2.getObjectVolatile(this, j);
-            mk6 mk6Var3 = null;
-            mk6 mk6Var4 = mk6Var2;
-            while (mk6Var4 != null) {
-                Unsafe unsafe3 = cy.a;
-                long j2 = a;
-                Object objectVolatile = unsafe3.getObjectVolatile(mk6Var4, j2);
-                if (objectVolatile != this) {
-                    mk6 mk6Var5 = mk6Var2;
-                    mk6Var = this;
-                    if (mk6Var.i()) {
-                        return null;
-                    }
-                    if (!(objectVolatile instanceof bj9)) {
-                        objectVolatile.getClass();
-                        mk6Var3 = mk6Var4;
-                        mk6Var4 = (mk6) objectVolatile;
-                    } else if (mk6Var3 != null) {
-                        mk6 mk6Var6 = ((bj9) objectVolatile).a;
-                        do {
-                            mk6 mk6Var7 = mk6Var4;
-                            unsafe = cy.a;
-                            boolean compareAndSwapObject = unsafe.compareAndSwapObject(mk6Var3, a, mk6Var7, mk6Var6);
-                            mk6Var4 = mk6Var7;
-                            if (compareAndSwapObject) {
-                                this = mk6Var;
-                                mk6Var4 = mk6Var3;
-                                mk6Var2 = mk6Var5;
-                                mk6Var3 = null;
-                            }
-                        } while (unsafe.getObjectVolatile(mk6Var3, j2) == mk6Var4);
-                    } else {
-                        if (mk6Var4 == null) {
-                            gfc.e();
-                            return null;
-                        }
-                        mk6Var4 = (mk6) unsafe3.getObjectVolatile(mk6Var4, j);
-                    }
-                    this = mk6Var;
-                    mk6Var2 = mk6Var5;
-                } else {
-                    if (mk6Var2 == mk6Var4) {
-                        break;
-                    }
-                    while (true) {
-                        Unsafe unsafe4 = cy.a;
-                        mk6 mk6Var8 = this;
-                        boolean compareAndSwapObject2 = unsafe4.compareAndSwapObject(mk6Var8, b, mk6Var2, mk6Var4);
-                        mk6 mk6Var9 = mk6Var2;
-                        mk6Var = mk6Var8;
-                        if (compareAndSwapObject2) {
-                            break loop0;
-                        }
-                        if (unsafe4.getObjectVolatile(mk6Var, j) == mk6Var9) {
-                            this = mk6Var;
-                            mk6Var2 = mk6Var9;
-                        }
-                    }
-                }
-                this = mk6Var;
-            }
-            gfc.e();
-            return null;
+    @Override // g74
+    public float getStickyPaddingBottom() {
+        return this.s0.K;
+    }
+
+    @Override // g74
+    public float getStickyPaddingLeft() {
+        return this.s0.J;
+    }
+
+    @Override // g74
+    public float getStickyPaddingRight() {
+        return this.s0.J;
+    }
+
+    @Override // g74
+    public float getStickyPaddingTop() {
+        return this.s0.K;
+    }
+
+    public int getType() {
+        return this.v0;
+    }
+
+    public int getTypesCount() {
+        return this.s0.getTypesCount() - (!this.t0 ? 1 : 0);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        String str;
+        this.w0 = messageMedia;
+        this.x0 = mediaArea;
+        String str2 = null;
+        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
+            TLRPC.GeoPoint geoPoint = messageMedia.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            StringBuilder sb = new StringBuilder(q(d));
+            sb.append(d > 0.0d ? "N" : "S");
+            sb.append(" ");
+            sb.append(q(d2));
+            sb.append(d2 > 0.0d ? "E" : "W");
+            str = sb.toString();
+        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
+            String upperCase = messageMedia.title.toUpperCase();
+            str2 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
+            str = upperCase;
+        } else {
+            str = "";
         }
+        ek6 ek6Var = this.s0;
+        ek6Var.d(i, str2);
+        ek6Var.setText(str);
+        m();
     }
 
-    public final void e(mk6 mk6Var) {
-        mk6 mk6Var2;
-        while (true) {
-            Unsafe unsafe = cy.a;
-            long j = b;
-            mk6 mk6Var3 = (mk6) unsafe.getObjectVolatile(mk6Var, j);
-            if (this.f() != mk6Var) {
-                return;
-            }
-            while (true) {
-                Unsafe unsafe2 = cy.a;
-                mk6Var2 = this;
-                mk6 mk6Var4 = mk6Var;
-                if (unsafe2.compareAndSwapObject(mk6Var4, b, mk6Var3, mk6Var2)) {
-                    if (mk6Var2.i()) {
-                        mk6Var4.d();
-                        return;
-                    }
-                    return;
-                } else {
-                    mk6Var = mk6Var4;
-                    if (unsafe2.getObjectVolatile(mk6Var4, j) != mk6Var3) {
-                        break;
-                    } else {
-                        this = mk6Var2;
-                    }
-                }
-            }
-            this = mk6Var2;
-        }
+    public void setColor(int i) {
+        this.t0 = true;
+        this.u0 = i;
     }
 
-    public final Object f() {
-        return cy.a.getObjectVolatile(this, a);
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
     }
 
-    public final mk6 g() {
-        Object f = f();
-        bj9 bj9Var = f instanceof bj9 ? (bj9) f : null;
-        if (bj9Var != null) {
-            return bj9Var.a;
-        }
-        f.getClass();
-        return (mk6) f;
-    }
-
-    public final mk6 h() {
-        mk6 d = d();
-        if (d != null) {
-            return d;
-        }
-        Unsafe unsafe = cy.a;
-        long j = b;
-        Object objectVolatile = unsafe.getObjectVolatile(this, j);
-        while (true) {
-            mk6 mk6Var = (mk6) objectVolatile;
-            if (!mk6Var.i()) {
-                return mk6Var;
-            }
-            objectVolatile = cy.a.getObjectVolatile(mk6Var, j);
-        }
-    }
-
-    public boolean i() {
-        return f() instanceof bj9;
-    }
-
-    public String toString() {
-        return new lk6(this, gc3.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1) + '@' + gc3.a(this);
+    public void setType(int i) {
+        this.v0 = i;
+        this.s0.e(i, this.u0);
     }
 }

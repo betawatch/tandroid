@@ -1,41 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class d4a implements l4a {
-    public final /* synthetic */ zw2 a;
-
-    public d4a(zw2 zw2Var) {
-        this.a = zw2Var;
-    }
-
-    @Override // l4a
-    public final ro6 S0() {
-        return null;
-    }
-
-    @Override // l4a
-    public final boolean T1(int i) {
-        return true;
-    }
-
-    @Override // l4a
-    public final void s(int i) {
-        zw2 zw2Var = this.a;
-        zw2Var.f();
-        if (i != 0) {
-            zw2Var.F();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class d4a extends Activity {
+    @Override // android.app.Activity
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, (Class<?>) GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
         }
-    }
-
-    @Override // l4a
-    public final ro6 u1() {
-        return null;
-    }
-
-    @Override // l4a
-    public final void l2(ArrayList arrayList) {
+        finish();
     }
 }

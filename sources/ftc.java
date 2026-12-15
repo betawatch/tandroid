@@ -1,34 +1,19 @@
 // default package
 
-import android.graphics.Rect;
-import android.os.Build;
-import android.util.Log;
-import android.view.View;
-import java.lang.reflect.Method;
-import java.util.WeakHashMap;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class ftc {
-    public static final Method a;
-    public static final boolean b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class ftc {
+    public final ViewGroup a;
+    public final etc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    static {
-        b = Build.VERSION.SDK_INT >= 27;
-        try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (declaredMethod.isAccessible()) {
-                return;
-            }
-            declaredMethod.setAccessible(true);
-        } catch (NoSuchMethodException unused) {
-            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
-        }
-    }
-
-    public static boolean a(View view) {
-        WeakHashMap weakHashMap = jrc.a;
-        return view.getLayoutDirection() == 1;
+    public ftc(ViewGroup viewGroup, etc etcVar) {
+        this.a = viewGroup;
+        this.b = etcVar;
     }
 }

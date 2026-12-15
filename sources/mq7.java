@@ -1,35 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class mq7 {
     public final int a;
-    public final jq7 b;
+    public final boolean b;
     public final int c;
     public final int d;
-    public final int e;
+    public final int[] e;
     public final int f;
-    public final int g;
-    public final int h;
-    public final float i;
-    public final int j;
-    public final int k;
-    public final int l;
-    public final int m;
 
-    public mq7(int i, jq7 jq7Var, int i2, int i3, int i4, int i5, int i6, int i7, float f, int i8, int i9, int i10, int i11) {
+    public mq7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
         this.a = i;
-        this.b = jq7Var;
+        this.b = z;
         this.c = i2;
         this.d = i3;
-        this.e = i4;
-        this.f = i5;
-        this.i = f;
-        this.j = i8;
-        this.k = i9;
-        this.l = i10;
-        this.m = i11;
-        this.g = i6;
-        this.h = i7;
+        this.e = iArr;
+        this.f = i4;
     }
 }

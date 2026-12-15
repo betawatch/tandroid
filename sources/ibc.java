@@ -1,48 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ibc extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class ibc extends Drawable {
+    public Paint a;
+    public RectF b;
 
-    static {
-        yhc.h(new ibc());
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        jbc jbcVar = (jbc) view;
-        boolean z2 = false;
-        if (zhcVar.s) {
-            jbcVar.e();
-        } else {
-            Object obj = zhcVar.H;
-            if (obj == null) {
-                if (zhcVar.C == -2) {
-                    jbcVar.b(zhcVar.r, zhcVar.e);
-                } else {
-                    jbcVar.c((zhcVar.z & 1) != 0, zhcVar.r, zhcVar.e);
-                }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                if (zhcVar.J) {
-                    jbcVar.a(zhcVar.y, (TLRPC.TL_forumTopic) obj, zhcVar.e);
-                } else {
-                    jbcVar.f((TLRPC.TL_forumTopic) obj, zhcVar.e);
-                }
-            }
-        }
-        if (pjcVar != null && pjcVar.l3 && jbcVar.F) {
-            z2 = true;
-        }
-        jbcVar.setReorder(z2);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new jbc(i, rxbVar, context);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

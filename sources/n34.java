@@ -1,26 +1,16 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class n34 extends yb5 {
-    public final /* synthetic */ m54 Q;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n34(m54 m54Var) {
-        super(8);
-        this.Q = m54Var;
-    }
-
-    @Override // mg9
-    public final void u0(RecyclerView recyclerView, yg9 yg9Var, int i) {
-        try {
-            az3 az3Var = new az3((byte) 2, recyclerView.getContext(), this);
-            az3Var.a = i;
-            v0(az3Var);
-        } catch (Exception e) {
-            zf4.g(e, true);
+public final class n34 extends gw1 {
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        ws1 ws1Var;
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || (ws1Var = this.a0) == null) {
+            return;
         }
+        ws1Var.g2();
+        this.a0.postDelayed(new vy3(this, (byte) 6), 100L);
     }
 }

@@ -1,33 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Pattern;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class x98 {
-    static {
-        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class x98 extends TwoStepVerificationActivity {
+    public final /* synthetic */ c64 d0;
+
+    public x98(c64 c64Var) {
+        this.d0 = c64Var;
     }
 
-    public static String a(zz0 zz0Var, String str) {
-        gy2 parent = zz0Var.getParent();
-        ArrayList arrayList = ((ii0) parent).b;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            zz0 zz0Var2 = (zz0) obj;
-            if (zz0Var2.getType().equals(zz0Var.getType())) {
-                if (zz0Var2 == zz0Var) {
-                    break;
-                }
-                i++;
-            }
+    @Override // org.telegram.ui.TwoStepVerificationActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        c64 c64Var = this.d0;
+        if ((((kl4) c64Var.c) != null || ((b85) c64Var.d) != null) && !c64Var.b) {
+            c64Var.f();
         }
-        String concat = String.format("/%s[%d]", zz0Var.getType(), Integer.valueOf(i)).concat(str);
-        return parent instanceof zz0 ? a((zz0) parent, concat) : concat;
+        super.onFragmentDestroy();
     }
 }

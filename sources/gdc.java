@@ -1,22 +1,25 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class gdc extends qdc {
-    public final /* synthetic */ Runnable P1;
+public final /* synthetic */ class gdc implements r56, q56 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ qmc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gdc(Activity activity, String str, String str2, CharSequence charSequence, TLRPC.InputPeer inputPeer, int i, boolean z, Runnable runnable) {
-        super(activity, str, str2, charSequence, inputPeer, i, z, null);
-        this.P1 = runnable;
+    public /* synthetic */ gdc(qmc qmcVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = qmcVar;
     }
 
-    @Override // qdc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.run();
+    @Override // r56
+    public final void a(String str) {
+        xdc.y0(this.a, str, this.b, this.c);
+    }
+
+    @Override // q56
+    public final void k(Exception exc) {
+        xdc.y0(this.a, "en", this.b, this.c);
     }
 }

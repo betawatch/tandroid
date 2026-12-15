@@ -1,37 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.ContentResolver;
+import android.content.Context;
+import android.net.Uri;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.util.HashMap;
+
 /* loaded from: classes.dex */
-public final class enf extends buf {
-    private static final enf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class enf {
+    public static final Charset b = Charset.forName("UTF-8");
+    public static final bn9 c;
+    public static final bn9 d;
+    public static final ConcurrentHashMap e;
+    public static final HashMap f;
+    public static Boolean g;
+    public static Long h;
+    public static final ind i;
+    public final Context a;
 
     static {
-        enf enfVar = new enf();
-        zzb = enfVar;
-        buf.e(enf.class, enfVar);
+        bn9 bn9Var = new bn9((Object) Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:samplingrules_", (Object) "LogSamplingRules__", (byte) 23);
+        c = bn9Var;
+        d = new bn9((Object) Uri.parse("content://com.google.android.gms.phenotype/com.google.android.gms.clearcut.public"), "gms:playlog:service:sampling_", (Object) "LogSampling__", (byte) 23);
+        e = new ConcurrentHashMap();
+        f = new HashMap();
+        g = null;
+        h = null;
+        i = new ind(bn9Var, "enable_log_sampling_rules", Boolean.FALSE, (byte) 0);
     }
 
-    @Override // buf
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public enf(Context context) {
+        this.a = context;
+        if (context != null) {
+            zld.b(context);
         }
-        if (i2 == 2) {
-            return new yvf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", iuf.s, "zzf"});
+    }
+
+    public static long a(long j, String str) {
+        if (str == null || str.isEmpty()) {
+            return ljf.c(ByteBuffer.allocate(8).putLong(j).array());
         }
-        if (i2 == 3) {
-            return new enf();
+        byte[] bytes = str.getBytes(b);
+        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 8);
+        allocate.put(bytes);
+        allocate.putLong(j);
+        return ljf.c(allocate.array());
+    }
+
+    public static boolean b(long j, long j2, long j3) {
+        if (j2 < 0 || j3 <= 0) {
+            return true;
         }
-        if (i2 == 4) {
-            return new boe(zzb);
+        if (j < 0) {
+            j = ((j & Long.MAX_VALUE) % j3) + (Long.MAX_VALUE % j3) + 1;
         }
-        if (i2 != 5) {
-            return null;
+        return j % j3 < j2;
+    }
+
+    public static boolean c(Context context) {
+        Boolean bool = g;
+        if (bool == null) {
+            bool = Boolean.valueOf(hed.a(context).a.checkCallingOrSelfPermission("com.google.android.providers.gsf.permission.READ_GSERVICES") == 0);
+            g = bool;
         }
-        return zzb;
+        return bool.booleanValue();
+    }
+
+    public static long d(Context context) {
+        Object obj;
+        long j = 0;
+        Long l = 0L;
+        Long l2 = h;
+        if (l2 != null) {
+            l = l2;
+        } else {
+            if (context == null) {
+                return 0L;
+            }
+            if (c(context)) {
+                ContentResolver contentResolver = context.getContentResolver();
+                Uri uri = gxf.a;
+                synchronized (gxf.class) {
+                    gxf.c(contentResolver);
+                    obj = gxf.k;
+                }
+                HashMap hashMap = gxf.i;
+                Long l3 = (Long) gxf.a(hashMap, "android_id", l);
+                if (l3 != null) {
+                    j = l3.longValue();
+                } else {
+                    String b2 = gxf.b(contentResolver, "android_id");
+                    if (b2 != null) {
+                        try {
+                            long parseLong = Long.parseLong(b2);
+                            l3 = Long.valueOf(parseLong);
+                            j = parseLong;
+                        } catch (NumberFormatException unused) {
+                        }
+                    }
+                    gxf.e(obj, hashMap, "android_id", l3);
+                }
+                l = Long.valueOf(j);
+            }
+            h = l;
+        }
+        return l.longValue();
     }
 }

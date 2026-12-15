@@ -1,60 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lc6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sc6 b;
-    public final /* synthetic */ String c;
+public interface lc6 {
+    void a(TLRPC.TL_chatInviteExported tL_chatInviteExported);
 
-    public /* synthetic */ lc6(sc6 sc6Var, String str, byte b) {
-        this.a = b;
-        this.b = sc6Var;
-        this.c = str;
-    }
+    void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        sc6 sc6Var = this.b;
-        switch (b) {
-            case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    sc6Var.y("disablePasscodeRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    sc6Var.y("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    sc6Var.y("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    sc6Var.y("fingerprintRow");
-                    break;
-                }
-                break;
-            case 1:
-                if (sc6Var.a()) {
-                    sc6Var.x(str);
-                    break;
-                }
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    sc6Var.y("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    sc6Var.y("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    sc6Var.y("emailRow");
-                    break;
-                }
-                break;
-            default:
-                sc6Var.x(str);
-                break;
-        }
-    }
+    void c(TLObject tLObject);
 }

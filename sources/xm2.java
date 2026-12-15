@@ -9,16 +9,16 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public abstract class xm2 {
     public static int c;
-    public static final qv8 a = new qv8(new p32(15), new p32(16));
+    public static final tv8 a = new tv8(new p32(15), new p32(16));
     public static final LinkedHashMap b = new LinkedHashMap(8, 0.75f, true);
     public static final Object d = new Object();
     public static final ArrayList e = new ArrayList();
 
-    public static void a(Spannable spannable, int i, int i2, w86 w86Var) {
+    public static void a(Spannable spannable, int i, int i2, y86 y86Var) {
         Object[] spans;
         Object[] spans2;
         if (i != i2) {
@@ -43,14 +43,14 @@ public abstract class xm2 {
                 d(spannable, i, i2, vm2Var);
                 spannable.removeSpan(vm2Var);
             }
-            if (w86Var != null) {
-                int[] b2 = w86Var.b();
+            if (y86Var != null) {
+                int[] b2 = y86Var.b();
                 for (int i5 = 0; i5 < b2.length; i5 += 3) {
                     int i6 = b2[i5] + i;
                     int i7 = b2[i5 + 1] + i;
                     int i8 = b2[i5 + 2];
                     if (i6 >= i && i7 <= i2 && i6 < i7) {
-                        int i9 = i8 & ov7.d4;
+                        int i9 = i8 & rv7.d4;
                         if (i9 != 0) {
                             spannable.setSpan(new qm2(i9), i6, i7, 33);
                         }
@@ -67,7 +67,7 @@ public abstract class xm2 {
         if (charSequence == null) {
             charSequence = "";
         }
-        String b2 = qv8.b(str);
+        String b2 = tv8.b(str);
         if (b2.isEmpty() || charSequence.length() == 0) {
             return new SpannableString(charSequence);
         }
@@ -103,7 +103,7 @@ public abstract class xm2 {
 
     public static void c(Spannable spannable, final int i, final int i2, String str) {
         wm2 wm2Var;
-        pv8 pv8Var;
+        sv8 sv8Var;
         if (spannable == null) {
             return;
         }
@@ -130,14 +130,14 @@ public abstract class xm2 {
                 }
             }
             tm2 tm2Var2 = (tm2) wm2Var.b.put(Long.valueOf(j), tm2Var);
-            if (tm2Var2 != null && (pv8Var = tm2Var2.b) != null) {
-                pv8Var.a = null;
+            if (tm2Var2 != null && (sv8Var = tm2Var2.b) != null) {
+                sv8Var.a = null;
             }
         }
         final wm2 wm2Var2 = wm2Var;
-        pv8 d2 = a.d(tm2Var.a, str, new nv8() { // from class: mm2
-            @Override // nv8
-            public final void a(vt4 vt4Var) {
+        sv8 d2 = a.d(tm2Var.a, str, new qv8() { // from class: mm2
+            @Override // qv8
+            public final void a(xt4 xt4Var) {
                 boolean z;
                 wm2 wm2Var3 = wm2.this;
                 long j2 = j;
@@ -152,10 +152,10 @@ public abstract class xm2 {
                     if (!(spannable3 instanceof rm2) || ((rm2) spannable3).a) {
                         z = false;
                     } else {
-                        xm2.a(spannable3, i3, i4, (w86) vt4Var.b);
+                        xm2.a(spannable3, i3, i4, (y86) xt4Var.b);
                         z = true;
                     }
-                    bm.f3(new nm2(wm2Var3, j2, tm2Var3, i3, i4, z, vt4Var));
+                    bm.f3(new nm2(wm2Var3, j2, tm2Var3, i3, i4, z, xt4Var));
                 }
             }
         });

@@ -1,12 +1,22 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class kga {
-    public volatile TLRPC.TL_photo a;
-    public volatile String b;
-    public CountDownLatch c;
+public final class kga implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_stickers_createStickerSet a;
+    public final /* synthetic */ lga b;
+
+    public kga(lga lgaVar, TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet) {
+        this.b = lgaVar;
+        this.a = tL_stickers_createStickerSet;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new fy8(this, tL_error, this.a, tLObject));
+    }
 }

@@ -1,37 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g9c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h9c b;
+import android.view.View;
 
-    public /* synthetic */ g9c(h9c h9cVar, byte b) {
-        this.a = b;
-        this.b = h9cVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class g9c implements View.OnClickListener {
+    public final /* synthetic */ z9c a;
+
+    public g9c(z9c z9cVar) {
+        this.a = z9cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        h9c h9cVar = this.b;
-        switch (b) {
-            case 0:
-                h9cVar.F = null;
-                if (h9cVar.G != -1) {
-                    h9cVar.H.getNotificationCenter().j(h9cVar.G);
-                    h9cVar.G = -1;
-                    break;
-                }
-                break;
-            default:
-                h9cVar.F = null;
-                if (h9cVar.G != -1) {
-                    h9cVar.H.getNotificationCenter().j(h9cVar.G);
-                    h9cVar.G = -1;
-                    break;
-                }
-                break;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        z9c z9cVar = this.a;
+        if (z9cVar.N) {
+            dk.g0(z9cVar, -z9cVar.a, null, z9cVar.f(), null, false, z9cVar.K, new mg1(this, (byte) 7), z9cVar.getResourceProvider());
+            return;
         }
+        z9cVar.getMessagesController().k(z9cVar.a, z9cVar.getUserConfig().f(), null, z9cVar, false, new ms4(z9cVar, (byte) 3), new b9c(z9cVar));
+        rv7.e().k(rv7.N4, new Object[0]);
+        z9cVar.T0(false);
     }
 }

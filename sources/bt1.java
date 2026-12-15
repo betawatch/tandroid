@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class bt1 extends xjc {
+public final class bt1 extends ekc {
     public final /* synthetic */ gw1 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,8 +13,8 @@ public final class bt1 extends xjc {
         this.d0 = gw1Var;
     }
 
-    @Override // xjc
-    public final rxb getResourceProvider() {
+    @Override // ekc
+    public final yxb getResourceProvider() {
         return this.d0.Ga;
     }
 }

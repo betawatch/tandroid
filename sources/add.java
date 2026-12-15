@@ -2,33 +2,51 @@
 
 import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class add extends zcd {
-    public static final edd s;
+public class add extends ddd {
+    public final WindowInsets.Builder c;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        s = edd.h(null, windowInsets);
+    public add(ndd nddVar) {
+        super(nddVar);
+        WindowInsets g = nddVar.g();
+        this.c = g != null ? iw1.i(g) : iw1.h();
     }
 
-    public add(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
+    @Override // ddd
+    public ndd b() {
+        a();
+        ndd h = ndd.h(null, this.c.build());
+        h.a.q(this.b);
+        return h;
     }
 
-    @Override // zcd, vcd, bdd
-    public sw5 f(int i) {
-        return sw5.c(this.c.getInsets(ddd.a(i)));
+    @Override // ddd
+    public void e(uw5 uw5Var) {
+        this.c.setMandatorySystemGestureInsets(uw5Var.d());
     }
 
-    @Override // zcd, vcd, bdd
-    public sw5 g(int i) {
-        return sw5.c(this.c.getInsetsIgnoringVisibility(ddd.a(i)));
+    @Override // ddd
+    public void f(uw5 uw5Var) {
+        this.c.setStableInsets(uw5Var.d());
     }
 
-    @Override // zcd, vcd, bdd
-    public boolean p(int i) {
-        return this.c.isVisible(ddd.a(i));
+    @Override // ddd
+    public void g(uw5 uw5Var) {
+        this.c.setSystemGestureInsets(uw5Var.d());
+    }
+
+    @Override // ddd
+    public void h(uw5 uw5Var) {
+        this.c.setSystemWindowInsets(uw5Var.d());
+    }
+
+    @Override // ddd
+    public void i(uw5 uw5Var) {
+        this.c.setTappableElementInsets(uw5Var.d());
+    }
+
+    public add() {
+        this.c = iw1.h();
     }
 }

@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class t30 implements wtf {
+public final class t30 implements guf {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class t30 implements wtf {
 
     public final u30 a() {
         Object obj;
-        if (!((a2c) this.b).p() && (obj = this.c) != null) {
-            a7f.f(((a2c) this.b).b(obj) != -1);
+        if (!((h2c) this.b).p() && (obj = this.c) != null) {
+            k7f.f(((h2c) this.b).b(obj) != -1);
         }
         return new u30(this);
     }
 
-    @Override // wtf
+    @Override // guf
     public final oy zza() {
-        b2f b2fVar = (b2f) this.b;
-        skf skfVar = (skf) this.c;
+        l2f l2fVar = (l2f) this.b;
+        clf clfVar = (clf) this.c;
         long j = this.a;
-        eh4 eh4Var = new eh4();
-        eh4Var.c = bkf.b;
-        pxd pxdVar = new pxd((byte) 13);
-        pxdVar.d = b2fVar.e.a();
-        pxdVar.b = skfVar;
-        pxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        eh4Var.e = new sqf(pxdVar);
-        return new oy(eh4Var, 0);
+        gh4 gh4Var = new gh4();
+        gh4Var.c = lkf.b;
+        zxd zxdVar = new zxd((byte) 13);
+        zxdVar.d = l2fVar.e.a();
+        zxdVar.b = clfVar;
+        zxdVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        gh4Var.e = new crf(zxdVar);
+        return new oy(gh4Var, 0);
     }
 
     public t30() {
         this.a = 0L;
-        this.b = a2c.a;
+        this.b = h2c.a;
         this.c = null;
     }
 

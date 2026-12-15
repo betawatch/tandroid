@@ -1,21 +1,16 @@
 // default package
 
-import java.util.HashMap;
+import java.util.Random;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tb4 extends i1a {
-    public final HashMap e = new HashMap();
+public final class tb4 extends s3 {
+    public final sb4 b = new sb4((byte) 0);
 
-    @Override // i1a
-    public final f1a h(Object obj) {
-        return (f1a) this.e.get(obj);
-    }
-
-    @Override // i1a
-    public final Object i(Object obj) {
-        Object i = super.i(obj);
-        this.e.remove(obj);
-        return i;
+    @Override // s3
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

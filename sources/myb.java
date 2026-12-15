@@ -1,71 +1,109 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.text.Layout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.content.SharedPreferences;
+import android.widget.TextView;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class myb extends fvb {
-    public int E;
-    public float F;
-    public ValueAnimator G;
-    public Layout x;
-    public float y;
+public final class myb extends d6 {
+    public final /* synthetic */ ThemeActivity a;
 
-    public final void d(String str, boolean z) {
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
-        }
-        if (!z || getHeight() <= 0 || getTextView().getLayout() == null || TextUtils.equals(str, getText())) {
-            this.x = null;
-            this.E = -1;
-            this.F = 1.0f;
-            getTextView().setAlpha(1.0f);
-            setText(str);
-            return;
-        }
-        this.x = getTextView().getLayout();
-        this.y = getTextView().getTotalPaddingTop() + getTextView().getTop();
-        this.E = getHeight();
-        this.F = 0.0f;
-        setText(str);
-        getTextView().setAlpha(0.0f);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.G = ofFloat;
-        ofFloat.setDuration(420L);
-        this.G.setInterpolator(kd7.M);
-        this.G.addUpdateListener(new mjb(this, (byte) 3));
-        this.G.addListener(new ecb(this, (byte) 10));
-        this.G.start();
+    public myb(ThemeActivity themeActivity) {
+        this.a = themeActivity;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        Layout layout = this.x;
-        if (layout == null || this.F >= 1.0f) {
+    /* JADX WARN: Removed duplicated region for block: B:53:0x014c  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0151  */
+    @Override // d6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(int i) {
+        if (i == -1) {
+            this.a.finishFragment();
             return;
         }
-        TextPaint paint = layout.getPaint();
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) ((1.0f - this.F) * alpha));
-        canvas.save();
-        canvas.translate(getTextView().getTotalPaddingLeft() + getTextView().getLeft(), this.y);
-        this.x.draw(canvas);
-        canvas.restore();
-        paint.setAlpha(alpha);
-    }
-
-    @Override // fvb, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (this.E >= 0) {
-            setMeasuredDimension(getMeasuredWidth(), Math.round(bm.X1(this.F, this.E, getMeasuredHeight())));
+        if (i == 1) {
+            this.a.w0();
+            return;
+        }
+        if (i == 2) {
+            ayb i2 = cyb.A0().i(false);
+            TLRPC.TL_theme tL_theme = i2.r;
+            ThemeActivity themeActivity = this.a;
+            if (tL_theme == null) {
+                themeActivity.getMessagesController().K4(i2.b, i2);
+                rv7.e().k(rv7.x4, i2.b, i2);
+                return;
+            }
+            String str = "https://" + themeActivity.getMessagesController().P2 + "/addtheme/" + i2.r.slug;
+            this.a.showDialog(new tna(this.a.getParentActivity(), null, str, false, str, false, null));
+            return;
+        }
+        if (i == 3) {
+            this.a.x0();
+            return;
+        }
+        if (i == 4) {
+            if (this.a.getParentActivity() != null) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
+                alertDialog$Builder.a.S = hi6.M0(2131743702, "ThemeResetToDefaultsTitle");
+                alertDialog$Builder.a.U = hi6.M0(2131743703, "ThemeResetToDefaultsText");
+                alertDialog$Builder.j(hi6.M0(2131745757, "Reset"), new mpa(this, (byte) 28));
+                alertDialog$Builder.g(hi6.M0(2131752564, "Cancel"), null);
+                de deVar = alertDialog$Builder.a;
+                this.a.showDialog(deVar);
+                TextView textView = (TextView) deVar.d(-1);
+                if (textView != null) {
+                    ezb.X(textView, cyb.k7, null);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (i == 5) {
+            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+            String str2 = "Blue";
+            String string = sharedPreferences.getString("lastDayTheme", "Blue");
+            if (cyb.O0(string) == null || cyb.O0(string).o()) {
+                string = "Blue";
+            }
+            String str3 = "Dark Blue";
+            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+            if (cyb.O0(string2) == null || !cyb.O0(string2).o()) {
+                string2 = "Dark Blue";
+            }
+            byb bybVar = cyb.I;
+            if (!string.equals(string2)) {
+                str3 = string2;
+            } else if (bybVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                str3 = string2;
+                boolean equals = str2.equals(bybVar.k());
+                byb O0 = !equals ? cyb.O0(str3) : cyb.O0(str2);
+                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
+                this.a.s.getIconView().getLocationInWindow(iArr);
+                int i3 = iArr[0];
+                int i4 = iArr[1];
+                rv7.e().k(rv7.y4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
+                this.a.H0(true);
+                cyb.L1(this.a);
+            }
+            str2 = string;
+            boolean equals2 = str2.equals(bybVar.k());
+            if (!equals2) {
+            }
+            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
+            this.a.s.getIconView().getLocationInWindow(iArr2);
+            int i32 = iArr2[0];
+            int i42 = iArr2[1];
+            rv7.e().k(rv7.y4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
+            this.a.H0(true);
+            cyb.L1(this.a);
         }
     }
 }

@@ -1,39 +1,32 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class lt4 implements Runnable {
-    public final /* synthetic */ FragmentContextView a;
+public final /* synthetic */ class lt4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FragmentContextView b;
 
-    public lt4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public /* synthetic */ lt4(FragmentContextView fragmentContextView, byte b) {
+        this.a = b;
+        this.b = fragmentContextView;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.g0 == null || !(eVar instanceof gw1)) {
-            fragmentContextView.l0 = false;
-            return;
+        byte b = this.a;
+        FragmentContextView fragmentContextView = this.b;
+        switch (b) {
+            case 0:
+                float[] fArr = FragmentContextView.W0;
+                fragmentContextView.O.g = 0.0f;
+                fragmentContextView.M.invalidate();
+                break;
+            default:
+                float[] fArr2 = FragmentContextView.W0;
+                fragmentContextView.o(true);
+                break;
         }
-        ze2 groupCall = fragmentContextView.n.getGroupCall();
-        if (groupCall == null || !groupCall.k()) {
-            fragmentContextView.h0 = false;
-            fragmentContextView.l0 = false;
-            return;
-        }
-        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? fi6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : bm.k0(currentTime);
-        io ioVar = fragmentContextView.j0;
-        if (!fragmentContextView.i0) {
-            G = fi6.M0(2131742994, null);
-        }
-        ioVar.t(G, true, true);
-        bm.g3(fragmentContextView.m0, 1000L);
-        fragmentContextView.r.invalidate();
     }
 }

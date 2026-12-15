@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public abstract class ya1 {
     public static boolean a;
@@ -24,22 +24,22 @@ public abstract class ya1 {
             ze2 ze2Var2 = sharedInstance.groupCall;
             TLRPC.GroupCallParticipant groupCallParticipant = ze2Var2 != null ? (TLRPC.GroupCallParticipant) ze2Var2.d.f(sharedInstance.getSelfId()) : null;
             boolean z2 = (groupCallParticipant == null || groupCallParticipant.raise_hand_rating == 0) ? false : true;
-            arrayList2.add(new xa1(new zm8(1, R.drawable.msg_voice_muted, fi6.M0(z2 ? 2131742948 : 2131742844, null), !z2), 100, 0));
+            arrayList2.add(new xa1(new cn8(1, R.drawable.msg_voice_muted, hi6.M0(z2 ? 2131742948 : 2131742844, null), !z2), 100, 0));
         } else if (sharedInstance.isMicMute()) {
-            arrayList2.add(new xa1(new zm8(1, R.drawable.msg_voice_muted, fi6.M0(2131742784, null), true), 100, 0));
+            arrayList2.add(new xa1(new cn8(1, R.drawable.msg_voice_muted, hi6.M0(2131742784, null), true), 100, 0));
         } else {
-            arrayList2.add(new xa1(new zm8(1, R.drawable.msg_voice_unmuted, fi6.M0(2131742847, null), true), 100, 0));
+            arrayList2.add(new xa1(new cn8(1, R.drawable.msg_voice_unmuted, hi6.M0(2131742847, null), true), 100, 0));
         }
         int videoState = sharedInstance.getVideoState(false);
         if (videoState == 2) {
-            arrayList2.add(new xa1(new zm8(2, R.drawable.pip_camera_on, fi6.M0(2131742791, null), true), 90, 1));
+            arrayList2.add(new xa1(new cn8(2, R.drawable.pip_camera_on, hi6.M0(2131742791, null), true), 90, 1));
         } else if (a || videoState == 1) {
-            arrayList2.add(new xa1(new zm8(2, R.drawable.pip_camera_off, fi6.M0(2131742792, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((ze2Var = sharedInstance.groupCall) != null && ze2Var.c()))), 60, 1));
+            arrayList2.add(new xa1(new cn8(2, R.drawable.pip_camera_off, hi6.M0(2131742792, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((ze2Var = sharedInstance.groupCall) != null && ze2Var.c()))), 60, 1));
         }
-        arrayList2.add(new xa1(new zm8(3, R.drawable.msg_endcall, fi6.M0(z ? 2131742918 : 2131742966, null), true), 80, 2));
+        arrayList2.add(new xa1(new cn8(3, R.drawable.msg_endcall, hi6.M0(z ? 2131742918 : 2131742966, null), true), 80, 2));
         Collections.sort(arrayList2, new wa((byte) 15));
         while (arrayList2.size() > i) {
-            go4.v(1, arrayList2);
+            io4.v(1, arrayList2);
         }
         Collections.sort(arrayList2, new wa((byte) 16));
         int size = arrayList2.size();
@@ -55,15 +55,15 @@ public abstract class ya1 {
         VoIPService sharedInstance = VoIPService.getSharedInstance();
         if (sharedInstance != null) {
             if (o21.a) {
-                StringBuilder l = ms9.l(i, "call pip: action ", ", camera ");
+                StringBuilder l = ps9.l(i, "call pip: action ", ", camera ");
                 l.append(sharedInstance.getVideoState(false));
                 l.append(", mic muted ");
                 l.append(sharedInstance.isMicMute());
-                zf4.b(l.toString());
+                bg4.b(l.toString());
             }
             if (i == 1) {
                 if (z && sharedInstance.mutedByAdmin()) {
-                    sharedInstance.editCallMember(wkc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
+                    sharedInstance.editCallMember(dlc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
                     return;
                 } else {
                     sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
@@ -73,7 +73,7 @@ public abstract class ya1 {
             if (i != 2) {
                 if (i == 3) {
                     if (z) {
-                        sf5.g1(a.b, null, false, true);
+                        uf5.g1(a.b, null, false, true);
                         return;
                     } else {
                         sharedInstance.hangUp();

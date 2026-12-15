@@ -1,24 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ar3 extends CharacterStyle implements UpdateAppearance {
-    public long a;
+public interface ar3 {
+    void a(String str, String str2);
 
-    public final float a(long j) {
-        if (this.a == 0) {
-            return 0.5f;
-        }
-        return (er3.b(Math.max(0.0f, Math.min(1.0f, (j - r0) / 300.0f))) * 0.5f) + 0.5f;
-    }
+    void d(String[] strArr, float[] fArr, int i);
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (a(SystemClock.uptimeMillis()) * textPaint.getAlpha()));
-    }
+    void e(float f);
+
+    void h(String str);
+
+    void k(int i, String str);
+
+    void l(String str);
 }

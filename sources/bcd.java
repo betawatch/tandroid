@@ -1,15 +1,30 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public interface bcd {
-    void Q();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class bcd implements fs4 {
+    public final /* synthetic */ Context a;
 
-    View S();
+    public bcd(Context context) {
+        this.a = context;
+    }
 
-    void p(edd eddVar);
+    @Override // fs4
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
+        }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
 
-    void x();
+    @Override // fs4
+    public final void b() {
+        Utilities.e.b(new jh1(this.a, (byte) 29));
+    }
 }

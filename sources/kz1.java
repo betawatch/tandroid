@@ -19,7 +19,7 @@ import org.telegram.ui.Components.f;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kz1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,9 +38,9 @@ public final /* synthetic */ class kz1 implements Runnable {
         switch (this.a) {
             case 0:
                 c cVar = (c) this.b;
-                xxc xxcVar = (xxc) this.c;
+                gyc gycVar = (gyc) this.c;
                 cVar.getClass();
-                bm.E2(xxcVar);
+                bm.E2(gycVar);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
                 chatActivityEnterView.t1 = false;
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
@@ -71,9 +71,9 @@ public final /* synthetic */ class kz1 implements Runnable {
                         if (max2 - max >= Math.min(q40Var.c, k)) {
                             q40Var.r = max;
                             q40Var.s = max2;
-                            o94 o94Var = q40Var.A;
-                            if (o94Var != null) {
-                                o94Var.k1(max);
+                            q94 q94Var = q40Var.A;
+                            if (q94Var != null) {
+                                q94Var.k1(max);
                             }
                             q40Var.f.getClass();
                             q40Var.n();
@@ -82,10 +82,10 @@ public final /* synthetic */ class kz1 implements Runnable {
                         }
                     }
                 }
-                zs8.r(audioRightMs, zs8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
+                ct8.r(audioRightMs, ct8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
                 bm.f3(hp1Var);
             case 3:
-                ((b32) this.b).d.removeView((sm5) this.c);
+                ((b32) this.b).d.removeView((um5) this.c);
                 break;
             case 4:
                 b32 b32Var = (b32) this.b;
@@ -100,7 +100,7 @@ public final /* synthetic */ class kz1 implements Runnable {
                 b32 b32Var2 = (b32) this.b;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.c;
                 if (!b32Var2.N && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
-                    b32Var2.v(editTextBoldCursor);
+                    b32Var2.w(editTextBoldCursor);
                     break;
                 }
                 break;
@@ -110,17 +110,17 @@ public final /* synthetic */ class kz1 implements Runnable {
                 tL_attachMenuBot.side_menu_disclaimer_needed = false;
                 tL_attachMenuBot.inactive = false;
                 b32Var3.a1(tL_attachMenuBot.bot_id, null, false, true);
-                my6 d0 = my6.d0(b32Var3.N2);
+                py6 d0 = py6.d0(b32Var3.N2);
                 TLRPC.TL_attachMenuBots tL_attachMenuBots = d0.b;
                 if (tL_attachMenuBots != null) {
-                    d0.getMessagesStorage().a.b(new de7((Object) d0, (Object) tL_attachMenuBots, d0.a, d0.e, (byte) 7));
+                    d0.getMessagesStorage().a.b(new ge7((Object) d0, (Object) tL_attachMenuBots, d0.a, d0.e, (byte) 7));
                     break;
                 }
                 break;
             case 7:
                 b32 b32Var4 = (b32) this.b;
                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = (TLRPC.TL_attachMenuBot) this.c;
-                my6.d0(b32Var4.N2).H0(false, true, null);
+                py6.d0(b32Var4.N2).H0(false, true, null);
                 if (b32Var4.H1 == b32Var4.G1.get(tL_attachMenuBot2.bot_id)) {
                     b32Var4.d1(b32Var4.p1);
                     break;
@@ -175,7 +175,7 @@ public final /* synthetic */ class kz1 implements Runnable {
                 boolean z = h52Var.n0;
                 v42 v42Var = h52Var.K;
                 if (z) {
-                    fg9 adapter = v42Var.getAdapter();
+                    ig9 adapter = v42Var.getAdapter();
                     g52 g52Var3 = h52Var.P;
                     if (adapter != g52Var3) {
                         v42Var.setAdapter(g52Var3);
@@ -192,7 +192,7 @@ public final /* synthetic */ class kz1 implements Runnable {
                 b32Var5.k1.presentFragment(gw1.da(user.id));
                 break;
             case 16:
-                zu2.u(null, 2131742754, new m41((u52) this.b, (rxb) this.c), R.raw.copy, 36);
+                zu2.u(null, 2131742754, new m41((u52) this.b, (yxb) this.c), R.raw.copy, 36);
                 break;
             case 17:
                 i62 i62Var = (i62) this.b;
@@ -241,12 +241,12 @@ public final /* synthetic */ class kz1 implements Runnable {
                 if (ra2Var2.X == null || !tL_error2.text.equals("BOOSTS_REQUIRED")) {
                     String str2 = tL_error2.text;
                     if (str2.equals("REACTIONS_TOO_MANY")) {
-                        str2 = fi6.G(ra2Var2.O, "ReactionMaxCountError", new Object[0]);
+                        str2 = hi6.G(ra2Var2.O, "ReactionMaxCountError", new Object[0]);
                     }
                     m41.b0(ra2Var2).t(str2, null).j();
                     break;
                 } else {
-                    xd9.f(-ra2Var2.T, ra2Var2.Y, ra2Var2.X);
+                    ae9.f(-ra2Var2.T, ra2Var2.Y, ra2Var2.X);
                     break;
                 }
             case 22:
@@ -274,7 +274,7 @@ public final /* synthetic */ class kz1 implements Runnable {
                 fb2 fb2Var = (fb2) this.b;
                 TLRPC.Chat chat = (TLRPC.Chat) this.c;
                 fb2Var.getClass();
-                fb2Var.presentFragment(pbb.f0(chat, true));
+                fb2Var.presentFragment(sbb.f0(chat, true));
                 break;
             case 24:
                 ub2 ub2Var = (ub2) this.b;
@@ -327,9 +327,9 @@ public final /* synthetic */ class kz1 implements Runnable {
                 break;
             default:
                 lc2 lc2Var = (lc2) this.b;
-                v26 v26Var = (v26) this.c;
+                x26 x26Var = (x26) this.c;
                 lc2Var.y.d.Q = false;
-                v26Var.run();
+                x26Var.run();
                 break;
         }
     }

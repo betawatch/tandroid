@@ -1,27 +1,25 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class p5e {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
+public final class p5e {
+    public static c5e a(Object obj, Object obj2) {
+        c5e c5eVar = (c5e) obj;
+        c5e c5eVar2 = (c5e) obj2;
+        if (!c5eVar2.isEmpty()) {
+            if (!c5eVar.a) {
+                if (c5eVar.isEmpty()) {
+                    c5eVar = new c5e();
+                } else {
+                    c5e c5eVar3 = new c5e(c5eVar);
+                    c5eVar3.a = true;
+                    c5eVar = c5eVar3;
+                }
+            }
+            c5eVar.b();
+            if (!c5eVar2.isEmpty()) {
+                c5eVar.putAll(c5eVar2);
+            }
         }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+        return c5eVar;
     }
 }

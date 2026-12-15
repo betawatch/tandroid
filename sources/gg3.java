@@ -4,7 +4,7 @@ import j$.util.Objects;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class gg3 extends fg3 {
     public final int E;
@@ -53,8 +53,8 @@ public final class gg3 extends fg3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public gg3(int i, sbc sbcVar, int i2, cg3 cg3Var, int i3, String str, int i4, boolean z) {
-        super(i, sbcVar, i2);
+    public gg3(int i, zbc zbcVar, int i2, cg3 cg3Var, int i3, String str, int i4, boolean z) {
+        super(i, zbcVar, i2);
         boolean z2;
         boolean z3;
         int i5;
@@ -69,53 +69,53 @@ public final class gg3 extends fg3 {
         boolean z5;
         boolean z6;
         cg3 cg3Var2;
-        fs4 fs4Var;
+        hs4 hs4Var;
         boolean z7;
         String c;
         int i11;
-        fs4 fs4Var2;
+        hs4 hs4Var2;
         int i12;
         int i13;
         float f;
         int i14;
-        fs4 fs4Var3;
+        hs4 hs4Var3;
         int i15;
         int i16;
         int i17;
         this.f = cg3Var;
         boolean z8 = cg3Var.x0;
-        fi9 fi9Var = cg3Var.m;
-        fi9 fi9Var2 = cg3Var.o;
+        ii9 ii9Var = cg3Var.m;
+        ii9 ii9Var2 = cg3Var.o;
         int i18 = z8 ? 24 : 16;
         byte b2 = 0;
         this.J = false;
-        if (z && (((i15 = (fs4Var3 = this.d).A) == -1 || i15 <= cg3Var.a) && ((i16 = fs4Var3.B) == -1 || i16 <= cg3Var.b))) {
-            float f2 = fs4Var3.F;
-            if ((f2 == -1.0f || f2 <= cg3Var.c) && ((i17 = fs4Var3.k) == -1 || i17 <= cg3Var.d)) {
+        if (z && (((i15 = (hs4Var3 = this.d).A) == -1 || i15 <= cg3Var.a) && ((i16 = hs4Var3.B) == -1 || i16 <= cg3Var.b))) {
+            float f2 = hs4Var3.F;
+            if ((f2 == -1.0f || f2 <= cg3Var.c) && ((i17 = hs4Var3.k) == -1 || i17 <= cg3Var.d)) {
                 z2 = true;
                 this.e = z2;
-                if (z && (((i12 = (fs4Var2 = this.d).A) == -1 || i12 >= cg3Var.e) && ((i13 = fs4Var2.B) == -1 || i13 >= cg3Var.f))) {
-                    f = fs4Var2.F;
-                    if ((f != -1.0f || f >= cg3Var.g) && ((i14 = fs4Var2.k) == -1 || i14 >= cg3Var.h)) {
+                if (z && (((i12 = (hs4Var2 = this.d).A) == -1 || i12 >= cg3Var.e) && ((i13 = hs4Var2.B) == -1 || i13 >= cg3Var.f))) {
+                    f = hs4Var2.F;
+                    if ((f != -1.0f || f >= cg3Var.g) && ((i14 = hs4Var2.k) == -1 || i14 >= cg3Var.h)) {
                         z3 = true;
                         this.h = z3;
-                        this.n = a37.c(i3, false);
-                        fs4 fs4Var4 = this.d;
-                        float f3 = fs4Var4.F;
+                        this.n = d37.c(i3, false);
+                        hs4 hs4Var4 = this.d;
+                        float f3 = hs4Var4.F;
                         this.r = f3 == -1.0f && f3 >= 10.0f;
-                        this.s = fs4Var4.k;
-                        int i19 = fs4Var4.A;
-                        this.w = (i19 != -1 || (i11 = fs4Var4.B) == -1) ? -1 : i19 * i11;
+                        this.s = hs4Var4.k;
+                        int i19 = hs4Var4.A;
+                        this.w = (i19 != -1 || (i11 = hs4Var4.B) == -1) ? -1 : i19 * i11;
                         i5 = 0;
                         while (true) {
-                            i6 = fi9Var2.d;
+                            i6 = ii9Var2.d;
                             i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                             if (i5 < i6) {
                                 i8 = 0;
                                 i5 = Integer.MAX_VALUE;
                                 break;
                             } else {
-                                i8 = hg3.g(this.d, (String) fi9Var2.get(i5), false);
+                                i8 = hg3.g(this.d, (String) ii9Var2.get(i5), false);
                                 if (i8 > 0) {
                                     break;
                                 } else {
@@ -127,21 +127,21 @@ public final class gg3 extends fg3 {
                         this.E = i8;
                         int i20 = this.d.f;
                         int i21 = cg3Var.p;
-                        n28 n28Var = hg3.l;
+                        r28 r28Var = hg3.l;
                         this.F = (i20 == 0 && i20 == i21) ? Integer.MAX_VALUE : Integer.bitCount(i20 & i21);
                         int i22 = this.d.f;
                         this.H = (i22 == 0 && (i22 & 1) == 0) ? false : true;
                         this.I = hg3.g(this.d, str, hg3.h(str) != null);
-                        fs4 fs4Var5 = this.d;
-                        str2 = fs4Var5.t;
+                        hs4 hs4Var5 = this.d;
+                        str2 = hs4Var5.t;
                         i9 = i3 & 384;
-                        if (i9 == 256 && (c = mt6.c(fs4Var5)) != null) {
+                        if (i9 == 256 && (c = ot6.c(hs4Var5)) != null) {
                             str2 = c;
                         }
                         i10 = 0;
                         while (true) {
-                            if (i10 < fi9Var.d) {
-                                if (str2 != null && str2.equals(fi9Var.get(i10))) {
+                            if (i10 < ii9Var.d) {
+                                if (str2 != null && str2.equals(ii9Var.get(i10))) {
                                     i7 = i10;
                                     break;
                                 }
@@ -223,9 +223,9 @@ public final class gg3 extends fg3 {
                                         this.P = z5;
                                         z6 = this.e;
                                         cg3Var2 = this.f;
-                                        fs4Var = this.d;
-                                        if ((fs4Var.f & TLObject.FLAG_14) == 0 && a37.c(i3, cg3Var2.B0) && (z6 || cg3Var2.w0)) {
-                                            b2 = (a37.c(i3, false) || !this.h || !z6 || fs4Var.k == -1 || cg3Var2.G || cg3Var2.F || (i3 & i18) == 0) ? (byte) 1 : (byte) 2;
+                                        hs4Var = this.d;
+                                        if ((hs4Var.f & TLObject.FLAG_14) == 0 && d37.c(i3, cg3Var2.B0) && (z6 || cg3Var2.w0)) {
+                                            b2 = (d37.c(i3, false) || !this.h || !z6 || hs4Var.k == -1 || cg3Var2.G || cg3Var2.F || (i3 & i18) == 0) ? (byte) 1 : (byte) 2;
                                         }
                                         this.K = b2;
                                     }
@@ -237,9 +237,9 @@ public final class gg3 extends fg3 {
                             this.P = z5;
                             z6 = this.e;
                             cg3Var2 = this.f;
-                            fs4Var = this.d;
-                            if ((fs4Var.f & TLObject.FLAG_14) == 0) {
-                                if (a37.c(i3, false)) {
+                            hs4Var = this.d;
+                            if ((hs4Var.f & TLObject.FLAG_14) == 0) {
+                                if (d37.c(i3, false)) {
                                 }
                             }
                             this.K = b2;
@@ -252,24 +252,24 @@ public final class gg3 extends fg3 {
                         this.P = z5;
                         z6 = this.e;
                         cg3Var2 = this.f;
-                        fs4Var = this.d;
-                        if ((fs4Var.f & TLObject.FLAG_14) == 0) {
+                        hs4Var = this.d;
+                        if ((hs4Var.f & TLObject.FLAG_14) == 0) {
                         }
                         this.K = b2;
                     }
                 }
                 z3 = false;
                 this.h = z3;
-                this.n = a37.c(i3, false);
-                fs4 fs4Var42 = this.d;
-                float f32 = fs4Var42.F;
+                this.n = d37.c(i3, false);
+                hs4 hs4Var42 = this.d;
+                float f32 = hs4Var42.F;
                 this.r = f32 == -1.0f && f32 >= 10.0f;
-                this.s = fs4Var42.k;
-                int i192 = fs4Var42.A;
-                this.w = (i192 != -1 || (i11 = fs4Var42.B) == -1) ? -1 : i192 * i11;
+                this.s = hs4Var42.k;
+                int i192 = hs4Var42.A;
+                this.w = (i192 != -1 || (i11 = hs4Var42.B) == -1) ? -1 : i192 * i11;
                 i5 = 0;
                 while (true) {
-                    i6 = fi9Var2.d;
+                    i6 = ii9Var2.d;
                     i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     if (i5 < i6) {
                     }
@@ -279,20 +279,20 @@ public final class gg3 extends fg3 {
                 this.E = i8;
                 int i202 = this.d.f;
                 int i212 = cg3Var.p;
-                n28 n28Var2 = hg3.l;
+                r28 r28Var2 = hg3.l;
                 this.F = (i202 == 0 && i202 == i212) ? Integer.MAX_VALUE : Integer.bitCount(i202 & i212);
                 int i222 = this.d.f;
                 this.H = (i222 == 0 && (i222 & 1) == 0) ? false : true;
                 this.I = hg3.g(this.d, str, hg3.h(str) != null);
-                fs4 fs4Var52 = this.d;
-                str2 = fs4Var52.t;
+                hs4 hs4Var52 = this.d;
+                str2 = hs4Var52.t;
                 i9 = i3 & 384;
                 if (i9 == 256) {
                     str2 = c;
                 }
                 i10 = 0;
                 while (true) {
-                    if (i10 < fi9Var.d) {
+                    if (i10 < ii9Var.d) {
                     }
                     i10++;
                 }
@@ -314,8 +314,8 @@ public final class gg3 extends fg3 {
                 this.P = z5;
                 z6 = this.e;
                 cg3Var2 = this.f;
-                fs4Var = this.d;
-                if ((fs4Var.f & TLObject.FLAG_14) == 0) {
+                hs4Var = this.d;
+                if ((hs4Var.f & TLObject.FLAG_14) == 0) {
                 }
                 this.K = b2;
             }
@@ -323,21 +323,21 @@ public final class gg3 extends fg3 {
         z2 = false;
         this.e = z2;
         if (z) {
-            f = fs4Var2.F;
+            f = hs4Var2.F;
             if (f != -1.0f) {
             }
             z3 = true;
             this.h = z3;
-            this.n = a37.c(i3, false);
-            fs4 fs4Var422 = this.d;
-            float f322 = fs4Var422.F;
+            this.n = d37.c(i3, false);
+            hs4 hs4Var422 = this.d;
+            float f322 = hs4Var422.F;
             this.r = f322 == -1.0f && f322 >= 10.0f;
-            this.s = fs4Var422.k;
-            int i1922 = fs4Var422.A;
-            this.w = (i1922 != -1 || (i11 = fs4Var422.B) == -1) ? -1 : i1922 * i11;
+            this.s = hs4Var422.k;
+            int i1922 = hs4Var422.A;
+            this.w = (i1922 != -1 || (i11 = hs4Var422.B) == -1) ? -1 : i1922 * i11;
             i5 = 0;
             while (true) {
-                i6 = fi9Var2.d;
+                i6 = ii9Var2.d;
                 i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 if (i5 < i6) {
                 }
@@ -347,19 +347,19 @@ public final class gg3 extends fg3 {
             this.E = i8;
             int i2022 = this.d.f;
             int i2122 = cg3Var.p;
-            n28 n28Var22 = hg3.l;
+            r28 r28Var22 = hg3.l;
             this.F = (i2022 == 0 && i2022 == i2122) ? Integer.MAX_VALUE : Integer.bitCount(i2022 & i2122);
             int i2222 = this.d.f;
             this.H = (i2222 == 0 && (i2222 & 1) == 0) ? false : true;
             this.I = hg3.g(this.d, str, hg3.h(str) != null);
-            fs4 fs4Var522 = this.d;
-            str2 = fs4Var522.t;
+            hs4 hs4Var522 = this.d;
+            str2 = hs4Var522.t;
             i9 = i3 & 384;
             if (i9 == 256) {
             }
             i10 = 0;
             while (true) {
-                if (i10 < fi9Var.d) {
+                if (i10 < ii9Var.d) {
                 }
                 i10++;
             }
@@ -381,23 +381,23 @@ public final class gg3 extends fg3 {
             this.P = z5;
             z6 = this.e;
             cg3Var2 = this.f;
-            fs4Var = this.d;
-            if ((fs4Var.f & TLObject.FLAG_14) == 0) {
+            hs4Var = this.d;
+            if ((hs4Var.f & TLObject.FLAG_14) == 0) {
             }
             this.K = b2;
         }
         z3 = false;
         this.h = z3;
-        this.n = a37.c(i3, false);
-        fs4 fs4Var4222 = this.d;
-        float f3222 = fs4Var4222.F;
+        this.n = d37.c(i3, false);
+        hs4 hs4Var4222 = this.d;
+        float f3222 = hs4Var4222.F;
         this.r = f3222 == -1.0f && f3222 >= 10.0f;
-        this.s = fs4Var4222.k;
-        int i19222 = fs4Var4222.A;
-        this.w = (i19222 != -1 || (i11 = fs4Var4222.B) == -1) ? -1 : i19222 * i11;
+        this.s = hs4Var4222.k;
+        int i19222 = hs4Var4222.A;
+        this.w = (i19222 != -1 || (i11 = hs4Var4222.B) == -1) ? -1 : i19222 * i11;
         i5 = 0;
         while (true) {
-            i6 = fi9Var2.d;
+            i6 = ii9Var2.d;
             i7 = ConnectionsManager.DEFAULT_DATACENTER_ID;
             if (i5 < i6) {
             }
@@ -407,19 +407,19 @@ public final class gg3 extends fg3 {
         this.E = i8;
         int i20222 = this.d.f;
         int i21222 = cg3Var.p;
-        n28 n28Var222 = hg3.l;
+        r28 r28Var222 = hg3.l;
         this.F = (i20222 == 0 && i20222 == i21222) ? Integer.MAX_VALUE : Integer.bitCount(i20222 & i21222);
         int i22222 = this.d.f;
         this.H = (i22222 == 0 && (i22222 & 1) == 0) ? false : true;
         this.I = hg3.g(this.d, str, hg3.h(str) != null);
-        fs4 fs4Var5222 = this.d;
-        str2 = fs4Var5222.t;
+        hs4 hs4Var5222 = this.d;
+        str2 = hs4Var5222.t;
         i9 = i3 & 384;
         if (i9 == 256) {
         }
         i10 = 0;
         while (true) {
-            if (i10 < fi9Var.d) {
+            if (i10 < ii9Var.d) {
             }
             i10++;
         }
@@ -441,8 +441,8 @@ public final class gg3 extends fg3 {
         this.P = z5;
         z6 = this.e;
         cg3Var2 = this.f;
-        fs4Var = this.d;
-        if ((fs4Var.f & TLObject.FLAG_14) == 0) {
+        hs4Var = this.d;
+        if ((hs4Var.f & TLObject.FLAG_14) == 0) {
         }
         this.K = b2;
     }
@@ -451,8 +451,8 @@ public final class gg3 extends fg3 {
         as2 c = as2.a.c(gg3Var.n, gg3Var2.n);
         Integer valueOf = Integer.valueOf(gg3Var.y);
         Integer valueOf2 = Integer.valueOf(gg3Var2.y);
-        ar7 ar7Var = ar7.c;
-        return c.b(valueOf, valueOf2, ar7Var).a(gg3Var.E, gg3Var2.E).a(gg3Var.F, gg3Var2.F).b(Integer.valueOf(gg3Var.G), Integer.valueOf(gg3Var2.G), ar7Var).c(gg3Var.H, gg3Var2.H).a(gg3Var.I, gg3Var2.I).c(gg3Var.r, gg3Var2.r).c(gg3Var.e, gg3Var2.e).c(gg3Var.h, gg3Var2.h).b(Integer.valueOf(gg3Var.x), Integer.valueOf(gg3Var2.x), ar7Var).c(gg3Var.L, gg3Var2.L).c(gg3Var.N, gg3Var2.N).e();
+        dr7 dr7Var = dr7.c;
+        return c.b(valueOf, valueOf2, dr7Var).a(gg3Var.E, gg3Var2.E).a(gg3Var.F, gg3Var2.F).b(Integer.valueOf(gg3Var.G), Integer.valueOf(gg3Var2.G), dr7Var).c(gg3Var.H, gg3Var2.H).a(gg3Var.I, gg3Var2.I).c(gg3Var.r, gg3Var2.r).c(gg3Var.e, gg3Var2.e).c(gg3Var.h, gg3Var2.h).b(Integer.valueOf(gg3Var.x), Integer.valueOf(gg3Var2.x), dr7Var).c(gg3Var.L, gg3Var2.L).c(gg3Var.N, gg3Var2.N).e();
     }
 
     @Override // fg3

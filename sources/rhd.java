@@ -1,11 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class rhd {
-    public final /* synthetic */ r37 a;
+    public final rm7 a;
+    public final int b;
+    public final long c;
+    public final int d;
 
-    public rhd(r37 r37Var) {
-        this.a = r37Var;
+    public rhd(rm7 rm7Var, int i, long j, int i2) {
+        this.a = rm7Var;
+        this.b = i;
+        this.c = j;
+        this.d = i2;
     }
 }

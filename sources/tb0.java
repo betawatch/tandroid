@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tb0 extends uv9 {
+public final class tb0 extends xv9 {
     public final String b;
     public final String c;
     public final String d;
@@ -11,18 +11,18 @@ public final class tb0 extends uv9 {
 
     public tb0(String str, String str2, String str3, String str4, long j) {
         if (str == null) {
-            oad.f("Null rolloutId");
+            xad.f("Null rolloutId");
             throw null;
         }
         this.b = str;
         if (str2 == null) {
-            oad.f("Null parameterKey");
+            xad.f("Null parameterKey");
             throw null;
         }
         this.c = str2;
         this.d = str3;
         if (str4 == null) {
-            oad.f("Null variantId");
+            xad.f("Null variantId");
             throw null;
         }
         this.e = str4;
@@ -33,10 +33,10 @@ public final class tb0 extends uv9 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof uv9)) {
+        if (!(obj instanceof xv9)) {
             return false;
         }
-        tb0 tb0Var = (tb0) ((uv9) obj);
+        tb0 tb0Var = (tb0) ((xv9) obj);
         return this.b.equals(tb0Var.b) && this.c.equals(tb0Var.c) && this.d.equals(tb0Var.d) && this.e.equals(tb0Var.e) && this.f == tb0Var.f;
     }
 
@@ -56,6 +56,6 @@ public final class tb0 extends uv9 {
         sb.append(", variantId=");
         sb.append(this.e);
         sb.append(", templateVersion=");
-        return a37.p(sb, this.f, "}");
+        return d37.p(sb, this.f, "}");
     }
 }

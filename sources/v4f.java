@@ -1,24 +1,19 @@
 // default package
 
-import java.io.Serializable;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum v4f {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(yxe.class, yxe.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public class v4f extends IOException {
+    public static v4f a() {
+        return new v4f("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    }
 
-    public final Class a;
+    public static v4f b() {
+        return new v4f("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
 
-    v4f(Class cls, Serializable serializable) {
-        this.a = cls;
+    public static v4f c() {
+        return new v4f("Protocol message had invalid UTF-8.");
     }
 }

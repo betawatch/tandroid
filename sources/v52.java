@@ -2,23 +2,23 @@
 
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class v52 {
     public static final pn i = new pn("headerAlpha", (byte) 9);
     public final a a;
-    public final yua b;
-    public final vv9 c;
+    public final bva b;
+    public final yv9 c;
     public float d;
     public float e;
     public boolean f;
     public boolean g = true;
     public boolean h = true;
 
-    public v52(a aVar, yua yuaVar, vv9 vv9Var) {
+    public v52(a aVar, bva bvaVar, yv9 yv9Var) {
         this.a = aVar;
-        this.b = yuaVar;
-        this.c = vv9Var;
+        this.b = bvaVar;
+        this.c = yv9Var;
         a();
     }
 
@@ -29,9 +29,9 @@ public final class v52 {
         a aVar = this.a;
         aVar.setAlpha(f);
         aVar.setVisibility(f > 0.0f ? 0 : 4);
-        yua yuaVar = this.b;
-        yuaVar.setAlpha(max);
-        yuaVar.setVisibility(max > 0.0f ? 0 : 4);
+        bva bvaVar = this.b;
+        bvaVar.setAlpha(max);
+        bvaVar.setVisibility(max > 0.0f ? 0 : 4);
     }
 
     public final void b(float f) {
@@ -48,7 +48,7 @@ public final class v52 {
                 b32Var.p1(p22Var);
             }
             if ((f2 < 0.5f) != (f < 0.5f) || f == 0.0f) {
-                b32Var.E(true);
+                b32Var.F(true);
             }
             k22 k22Var = b32Var.d;
             v12 v12Var = b32Var.M1;

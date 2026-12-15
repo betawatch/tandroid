@@ -5,21 +5,21 @@ import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class k10 {
-    public final gpb a;
+    public final npb a;
     public final Handler b;
-    public y94 c;
+    public aa4 c;
     public y00 d;
     public byte f;
     public n10 h;
     public float g = 1.0f;
     public byte e = 0;
 
-    public k10(Context context, Looper looper, y94 y94Var) {
-        this.a = naf.a(new j10(context, (byte) 0));
-        this.c = y94Var;
+    public k10(Context context, Looper looper, aa4 aa4Var) {
+        this.a = xaf.a(new j10(context, (byte) 0));
+        this.c = aa4Var;
         this.b = new Handler(looper);
     }
 
@@ -38,9 +38,9 @@ public final class k10 {
             float f = i == 4 ? 0.2f : 1.0f;
             if (this.g != f) {
                 this.g = f;
-                y94 y94Var = this.c;
-                if (y94Var != null) {
-                    y94Var.h.h(34);
+                aa4 aa4Var = this.c;
+                if (aa4Var != null) {
+                    aa4Var.h.h(34);
                 }
             }
         }

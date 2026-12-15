@@ -1,14 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class vya {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class vya extends rya {
+    public final List a;
+
+    public vya(ArrayList arrayList) {
+        this.a = DesugarCollections.unmodifiableList(arrayList);
+    }
 }

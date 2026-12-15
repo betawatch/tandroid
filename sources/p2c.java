@@ -1,24 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public class p2c {
-    public final String c;
-    public int d;
-    public final /* synthetic */ q2c e;
-    public long b = -1;
-    public final long a = System.currentTimeMillis();
+import android.graphics.Bitmap;
 
-    public p2c(q2c q2cVar, String str) {
-        this.e = q2cVar;
-        this.c = str;
-        q2cVar.a++;
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class p2c {
+    public final Bitmap a;
+    public final gn b;
 
-    public String toString() {
-        StringBuilder sb = new StringBuilder(this.c);
-        sb.append(": ");
-        sb.append(this.b < 0 ? "not done" : a37.p(new StringBuilder(), this.b - this.a, "ms"));
-        return sb.toString();
+    public p2c(q2c q2cVar, Bitmap bitmap) {
+        this.b = new gn(0.0f, q2cVar.n, 0L, 240L, f73.h);
+        this.a = bitmap;
     }
 }

@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class f50 extends Exception {
     public final int a;
     public final boolean b;
-    public final fs4 c;
+    public final hs4 c;
 
-    public f50(int i, fs4 fs4Var, boolean z) {
-        super(ms9.j(i, "AudioTrack write failed: "));
+    public f50(int i, hs4 hs4Var, boolean z) {
+        super(ps9.j(i, "AudioTrack write failed: "));
         this.b = z;
         this.a = i;
-        this.c = fs4Var;
+        this.c = hs4Var;
     }
 }

@@ -1,44 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ii9 extends iv5 {
-    public final transient av5 d;
-    public final transient ji9 e;
+public final class ii9 extends yu5 {
+    public static final ii9 e = new ii9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public ii9(av5 av5Var, ji9 ji9Var) {
-        this.d = av5Var;
-        this.e = ji9Var;
+    public ii9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // qu5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        return this.d.get(obj) != null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        k7f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // iv5, qu5
-    public final wu5 h() {
-        return this.e;
-    }
-
-    @Override // qu5
+    @Override // yu5, su5
     public final int i(int i, Object[] objArr) {
-        return this.e.i(i, objArr);
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
-    @Override // qu5
+    @Override // su5
+    public final Object[] j() {
+        return this.c;
+    }
+
+    @Override // su5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // su5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // su5
     public final boolean m() {
-        return true;
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final ujc iterator() {
-        return this.e.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.d.size();
+        return this.d;
     }
 }

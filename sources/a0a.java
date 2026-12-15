@@ -1,48 +1,51 @@
 // default package
 
-import android.os.SystemClock;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
+import android.widget.OverScroller;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class a0a implements VideoSink {
-    public volatile bn8 a;
-    public volatile hwc b;
-    public volatile int c;
-    public volatile int d;
-    public volatile long e;
-    public final fv9 f = new fv9(this, 8);
-    public final /* synthetic */ d0a h;
+public final /* synthetic */ class a0a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b0a b;
 
-    public a0a(d0a d0aVar) {
-        this.h = d0aVar;
+    public /* synthetic */ a0a(b0a b0aVar, byte b) {
+        this.a = b;
+        this.b = b0aVar;
     }
 
-    public final boolean a(long j) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
-    }
-
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = elapsedRealtime - this.e > 5000;
-        this.e = elapsedRealtime;
-        int rotatedWidth = videoFrame.getRotatedWidth();
-        int rotatedHeight = videoFrame.getRotatedHeight();
-        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
-            this.c = rotatedWidth;
-            this.d = rotatedHeight;
-            bm.f3(this.f);
-        }
-        bn8 bn8Var = this.a;
-        hwc hwcVar = this.b;
-        if (bn8Var != null) {
-            bn8Var.onFrame(videoFrame);
-        }
-        if (hwcVar != null) {
-            hwcVar.onFrame(videoFrame);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b0a b0aVar = this.b;
+        switch (b) {
+            case 0:
+                b0aVar.requestLayout();
+                break;
+            default:
+                c0a c0aVar = b0aVar.P;
+                OverScroller overScroller = b0aVar.r;
+                if (!overScroller.computeScrollOffset()) {
+                    if (c0aVar.e0 + c0aVar.i0 < a.getCurrentActionBarHeight() + c0aVar.R.b && c0aVar.i0 > (-b0aVar.f())) {
+                        b0aVar.l(-b0aVar.f(), 0.0f, 180.0f);
+                        break;
+                    }
+                } else {
+                    int currY = overScroller.getCurrY();
+                    float f = -b0aVar.f();
+                    float f2 = currY;
+                    b0aVar.k(f2);
+                    if ((f2 > f && currY < 0) || overScroller.isFinished()) {
+                        b0aVar.postOnAnimation(b0aVar.s);
+                        break;
+                    } else {
+                        float min = currY >= 0 ? Math.min(overScroller.getCurrVelocity(), bm.M(1200.0f)) : -Math.min(overScroller.getCurrVelocity(), bm.M(2400.0f));
+                        overScroller.abortAnimation();
+                        b0aVar.l(currY < 0 ? f : 0.0f, min, 380.0f);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

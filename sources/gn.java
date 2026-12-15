@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class gn {
     public View a;
@@ -39,7 +39,7 @@ public final class gn {
 
     public final float b() {
         if (this.i) {
-            return c4f.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            return m4f.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
         return 0.0f;
     }
@@ -47,7 +47,7 @@ public final class gn {
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = c4f.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            float a = m4f.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 float f = this.k;
                 float f2 = this.d;

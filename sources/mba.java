@@ -1,44 +1,46 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mba implements qmc {
+public final /* synthetic */ class mba implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oba b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ rba b;
 
-    public /* synthetic */ mba(oba obaVar, boolean z, byte b) {
+    public /* synthetic */ mba(rba rbaVar, byte b) {
         this.a = b;
-        this.b = obaVar;
-        this.c = z;
+        this.b = rbaVar;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        oba obaVar = this.b;
+        rba rbaVar = this.b;
         switch (b) {
             case 0:
-                List list = (List) obj;
-                ArrayList arrayList = obaVar.X1;
-                if (z) {
-                    obaVar.Y1.addAll(list);
-                }
-                if (obaVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    obaVar.d1(true, true);
-                    obaVar.Z0(true);
-                    break;
-                }
+                rbaVar.Y0(true);
+                break;
+            case 1:
+                rbaVar.d1(true, false);
+                break;
+            case 2:
+                rbaVar.T0();
+                break;
+            case 3:
+                rbaVar.d1(true, false);
+                break;
+            case 4:
+                rbaVar.d1(true, false);
+                break;
+            case 5:
+                rbaVar.d1(true, false);
+                break;
+            case 6:
+                rbaVar.V1.clear();
+                rbaVar.W1.clear();
+                rbaVar.dismiss();
                 break;
             default:
-                obaVar.U0(z, (Pair) obj);
+                rbaVar.dismiss();
                 break;
         }
     }

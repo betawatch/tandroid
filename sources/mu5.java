@@ -1,41 +1,56 @@
 // default package
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class mu5 extends av5 {
-    public static mu5 g(HashMap hashMap) {
-        Set entrySet = hashMap.entrySet();
-        lu5 lu5Var = new lu5(entrySet != null ? entrySet.size() : 4);
-        lu5Var.E(entrySet);
-        return lu5Var.C();
+public final class mu5 implements ne6 {
+    public static final mu5 b = new mu5(null);
+    public static final y86 c = new y86(mu5.class, (byte) 0);
+    public final Object a;
+
+    public mu5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // av5
-    /* renamed from: f */
-    public final qu5 values() {
-        ei9 ei9Var = ((ei9) this).n;
-        iv5 iv5Var = ei9Var.b;
-        if (iv5Var != null) {
-            return iv5Var;
+    @Override // ne6
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
-        ii9 d = ei9Var.d();
-        ei9Var.b = d;
-        return d;
     }
 
-    @Override // av5, java.util.Map
-    public final Collection values() {
-        ei9 ei9Var = ((ei9) this).n;
-        iv5 iv5Var = ei9Var.b;
-        if (iv5Var != null) {
-            return iv5Var;
-        }
-        ii9 d = ei9Var.d();
-        ei9Var.b = d;
-        return d;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
+    }
+
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

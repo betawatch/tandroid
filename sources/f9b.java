@@ -1,150 +1,358 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_toncenter;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class f9b extends LinearLayout implements kv7 {
-    public final int a;
-    public final vsc b;
-    public final e9b c;
-    public final FrameLayout d;
-    public final eua e;
-    public final long f;
+public final /* synthetic */ class f9b implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public f9b(Context context, int i, boolean z, long j, int i2, rxb rxbVar, eua euaVar) {
-        super(context);
-        this.e = euaVar;
-        this.a = i;
-        this.f = j;
-        setOrientation(1);
-        vsc vscVar = euaVar == null ? new vsc(context, null) : new dg9(context, rxbVar, euaVar);
-        this.b = vscVar;
-        e9b e9bVar = new e9b(context, i, z, j, i2, rxbVar);
-        this.c = e9bVar;
-        e9bVar.g = euaVar == null ? null : (dg9) vscVar;
-        vscVar.setAdapter(e9bVar);
-        View l = vscVar.l(euaVar == null ? 3 : -2, true);
-        View view = new View(context);
-        xyb.h(vxb.X6, rxbVar, view);
-        if (euaVar == null) {
-            this.d = null;
-            addView(l, x2f.o(-1, 48));
-            addView(view, new LinearLayout.LayoutParams(x2f.z(-1.0f), x2f.z(1.0f / bm.p)));
-            setBackgroundColor(vxb.u0(vxb.b5, rxbVar));
-        } else {
-            setClipChildren(false);
-            setClipToPadding(false);
-            FrameLayout frameLayout = new FrameLayout(context);
-            this.d = frameLayout;
-            frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
-            frameLayout.addView(l, x2f.e(-1, 48, 48));
-        }
-        addView(vscVar, x2f.o(-1, -1));
+    public /* synthetic */ f9b(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void a(boolean z) {
-        vsc vscVar = this.b;
-        eua euaVar = this.e;
-        e9b e9bVar = this.c;
-        if (euaVar == null) {
-            e9bVar.i();
-            vscVar.m(z);
-            return;
-        }
-        ArrayList arrayList = e9bVar.i;
-        ArrayList arrayList2 = e9bVar.i;
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            i |= 1 << ((zhc) arrayList.get(i2)).A;
-        }
-        View currentView = vscVar.getCurrentView();
-        int i3 = currentView instanceof d9b ? ((d9b) currentView).d : 0;
-        e9bVar.i();
-        int i4 = 0;
-        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
-            i4 |= 1 << ((zhc) arrayList2.get(i5)).A;
-        }
-        if (i == i4) {
-            if (z) {
-                return;
-            }
-            vscVar.m(false);
-            return;
-        }
-        vscVar.onTouchEvent(null);
-        int i6 = 0;
-        while (true) {
-            if (i6 >= arrayList2.size()) {
-                i6 = 0;
-                break;
-            } else if (((zhc) arrayList2.get(i6)).A == i3) {
-                break;
-            } else {
-                i6++;
-            }
-        }
-        vscVar.setPosition(i6);
-        vscVar.J();
-        vscVar.m(false);
-        euaVar.s();
-    }
-
-    @Override // kv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ov7.C3;
-        long j = this.f;
-        if ((i == i3 && j == 0) || (i == ov7.G3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
-            a(true);
-        }
-    }
-
-    public ag9 getCurrentListView() {
-        View currentView = this.b.getCurrentView();
-        if (currentView instanceof d9b) {
-            return ((d9b) currentView).a;
-        }
-        return null;
-    }
-
-    public FrameLayout getTabsContainer() {
-        return this.d;
-    }
-
-    public vsc getViewPager() {
-        return this.b;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        a(false);
-        ov7.f(this.a).b(this, this.f == 0 ? ov7.C3 : ov7.G3);
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        ov7.f(this.a).n(this, this.f == 0 ? ov7.C3 : ov7.G3);
-        super.onDetachedFromWindow();
-    }
-
-    public void setGlassEngine(j45 j45Var) {
-        if (j45Var != null) {
-            e9b e9bVar = this.c;
-            if (e9bVar.h != j45Var) {
-                e9bVar.h = j45Var;
-                vsc vscVar = this.b;
-                j45Var.c(vscVar);
-                for (View view : vscVar.getViewPages()) {
-                    if (view instanceof d9b) {
-                        j45Var.b(((d9b) view).a);
+    @Override // qmc
+    public final void a(Object obj, Object obj2) {
+        int i;
+        String str;
+        ArrayList arrayList;
+        int i2;
+        String str2;
+        rjc rjcVar;
+        String str3;
+        byte b = this.a;
+        byte b2 = 3;
+        int i3 = 0;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                g9b g9bVar = (g9b) obj3;
+                ArrayList arrayList2 = (ArrayList) obj;
+                boolean z = g9bVar.e;
+                int i4 = g9bVar.d;
+                long j = g9bVar.f;
+                int i5 = g9bVar.c;
+                if (j == 0) {
+                    d7b v = d7b.v(i5, z);
+                    ArrayList[] arrayListArr = v.q;
+                    if (z && u75.c(i5)) {
+                        if (g9bVar.n == null) {
+                            g9bVar.n = new qcc();
+                        }
+                        g9bVar.r = c.D(i5).y();
+                        ArrayList arrayList3 = arrayListArr[i4];
+                        qcc qccVar = g9bVar.n;
+                        t75 t75Var = u75.b[i5];
+                        String y = c.D(i5).y();
+                        HashSet hashSet = qccVar.a;
+                        HashSet hashSet2 = qccVar.a;
+                        HashMap hashMap = qccVar.b;
+                        hashSet.clear();
+                        hashMap.clear();
+                        if (y != null && !y.isEmpty()) {
+                            hashSet2.add(y);
+                        }
+                        hashMap.clear();
+                        qccVar.b(4, new ArrayList(hashSet2));
+                        if (t75Var == null || t75Var.g != null) {
+                            str = "earnings:";
+                        } else if (System.currentTimeMillis() - t75Var.e > 600000 || i4 == 1) {
+                            str = "earnings:";
+                        } else {
+                            TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
+                            str = "earnings:";
+                            wallettransaction.id = str + t75Var.b;
+                            wallettransaction.pending = true;
+                            wallettransaction.amount = t75Var.c;
+                            wallettransaction.date = t75Var.d;
+                            wallettransaction.peer = new ncc(y);
+                            arrayList2.add(pcc.i(wallettransaction, qccVar));
+                        }
+                        HashSet e = u75.e(i5);
+                        int size = arrayList3.size();
+                        int i6 = 0;
+                        while (i6 < size) {
+                            Object obj4 = arrayList3.get(i6);
+                            i6++;
+                            TL_stars.StarsTransaction starsTransaction = (TL_stars.StarsTransaction) obj4;
+                            String str4 = starsTransaction.id;
+                            if (str4 == null || ((!e.contains(str4) && (t75Var == null || !starsTransaction.id.equals(t75Var.g))) || starsTransaction.amount == null)) {
+                                arrayList = arrayList3;
+                                i2 = i4;
+                                int i7 = c9b.b;
+                                gic M = gic.M(c9b.class);
+                                M.H = starsTransaction;
+                                M.r = false;
+                                arrayList2.add(M);
+                            } else {
+                                TL_wallet.walletTransaction wallettransaction2 = new TL_wallet.walletTransaction();
+                                StringBuilder sb = new StringBuilder(str);
+                                if (t75Var != null) {
+                                    arrayList = arrayList3;
+                                    if (starsTransaction.id.equals(t75Var.g)) {
+                                        str2 = t75Var.b;
+                                        sb.append(str2);
+                                        wallettransaction2.id = sb.toString();
+                                        wallettransaction2.pending = (starsTransaction.pending || starsTransaction.failed) ? false : true;
+                                        wallettransaction2.failed = starsTransaction.failed;
+                                        i2 = i4;
+                                        wallettransaction2.amount = Math.abs(starsTransaction.amount.amount);
+                                        wallettransaction2.date = starsTransaction.date;
+                                        wallettransaction2.peer = new ncc(y);
+                                        arrayList2.add(pcc.i(wallettransaction2, qccVar));
+                                    }
+                                } else {
+                                    arrayList = arrayList3;
+                                }
+                                str2 = starsTransaction.id;
+                                sb.append(str2);
+                                wallettransaction2.id = sb.toString();
+                                wallettransaction2.pending = (starsTransaction.pending || starsTransaction.failed) ? false : true;
+                                wallettransaction2.failed = starsTransaction.failed;
+                                i2 = i4;
+                                wallettransaction2.amount = Math.abs(starsTransaction.amount.amount);
+                                wallettransaction2.date = starsTransaction.date;
+                                wallettransaction2.peer = new ncc(y);
+                                arrayList2.add(pcc.i(wallettransaction2, qccVar));
+                            }
+                            arrayList3 = arrayList;
+                            i4 = i2;
+                        }
+                        i = i4;
+                    } else {
+                        i = i4;
+                        ArrayList arrayList4 = arrayListArr[i];
+                        int size2 = arrayList4.size();
+                        int i8 = 0;
+                        while (i8 < size2) {
+                            Object obj5 = arrayList4.get(i8);
+                            i8++;
+                            int i9 = c9b.b;
+                            gic M2 = gic.M(c9b.class);
+                            M2.H = (TL_stars.StarsTransaction) obj5;
+                            M2.r = false;
+                            arrayList2.add(M2);
+                        }
+                    }
+                    if (!v.u[i]) {
+                        arrayList2.add(gic.q(arrayList2.size(), 7));
+                        arrayList2.add(gic.q(arrayList2.size(), 7));
+                        arrayList2.add(gic.q(arrayList2.size(), 7));
+                        break;
+                    }
+                } else {
+                    tu0 g = tu0.g(i5);
+                    ArrayList arrayList5 = g.k(j).a[i4];
+                    int size3 = arrayList5.size();
+                    while (i3 < size3) {
+                        Object obj6 = arrayList5.get(i3);
+                        i3++;
+                        int i10 = c9b.b;
+                        gic M3 = gic.M(c9b.class);
+                        M3.H = (TL_stars.StarsTransaction) obj6;
+                        M3.r = true;
+                        arrayList2.add(M3);
+                    }
+                    if (!g.k(j).e[i4]) {
+                        arrayList2.add(gic.q(arrayList2.size(), 7));
+                        arrayList2.add(gic.q(arrayList2.size(), 7));
+                        arrayList2.add(gic.q(arrayList2.size(), 7));
+                        break;
                     }
                 }
-            }
+                break;
+            case 1:
+                peb pebVar = (peb) obj3;
+                CharSequence charSequence = (CharSequence) obj;
+                pebVar.m1.setText(charSequence);
+                TLRPC.TL_stickers_renameStickerSet tL_stickers_renameStickerSet = new TLRPC.TL_stickers_renameStickerSet();
+                tL_stickers_renameStickerSet.stickerset = py6.b0(pebVar.I1.set);
+                tL_stickers_renameStickerSet.title = charSequence.toString();
+                ConnectionsManager.getInstance(dlc.t0).sendRequest(tL_stickers_renameStickerSet, new gi1((xmc) obj2, b2));
+                break;
+            case 2:
+                sib sibVar = (sib) obj3;
+                ArrayList arrayList6 = (ArrayList) obj;
+                if (sibVar.Y1 || sibVar.X1 != null) {
+                    TLRPC.WebPage webPage = sibVar.X1;
+                    nib nibVar = new nib(sibVar, (byte) 0);
+                    int i11 = qib.b;
+                    gic M4 = gic.M(qib.class);
+                    M4.H = webPage;
+                    M4.E = nibVar;
+                    arrayList6.add(M4);
+                }
+                arrayList6.add(gic.k(sibVar.P1));
+                arrayList6.add(gic.D(1, null));
+                gic i12 = gic.i(2, hi6.M0(2131744194, null));
+                i12.N(sibVar.d2);
+                arrayList6.add(i12);
+                if (sibVar.d2) {
+                    arrayList6.add(gic.k(sibVar.Q1));
+                }
+                arrayList6.add(gic.D(3, null));
+                arrayList6.add(gic.k(sibVar.R1));
+                break;
+            case 3:
+                ulb ulbVar = (ulb) obj3;
+                Float f = (Float) obj2;
+                long duration = ulbVar.Y0.getDuration() < 100 ? ulbVar.L1.h0 : ulbVar.Y0.getDuration();
+                float floatValue = ((f.floatValue() / 0.96f) * 0.04f) + f.floatValue();
+                dib dibVar = ulbVar.L1;
+                float f2 = dibVar.a0;
+                float f3 = dibVar.Z;
+                float f4 = (f2 - f3) * floatValue;
+                float f5 = duration;
+                long j2 = (long) (f4 * f5);
+                jlb jlbVar = ulbVar.Y0;
+                long j3 = (long) ((f3 * f5) + j2);
+                ulbVar.N1 = j3;
+                jlbVar.m(j3);
+                ykb ykbVar = ulbVar.w1;
+                if (ykbVar != null) {
+                    ykbVar.setCoverTime(ulbVar.N1);
+                }
+                dib dibVar2 = ulbVar.L1;
+                if (dibVar2 != null && dibVar2.g) {
+                    dibVar2.j = true;
+                    break;
+                }
+                break;
+            case 4:
+                ((cpb) obj3).a0((ArrayList) obj, (rjc) obj2);
+                break;
+            case 5:
+                ((urb) obj3).E0((ArrayList) obj, (rjc) obj2);
+                break;
+            case 6:
+                trb trbVar = (trb) obj3;
+                ArrayList arrayList7 = (ArrayList) obj;
+                arrayList7.add(gic.k(trbVar.P1));
+                arrayList7.add(gic.k(trbVar.Q1));
+                break;
+            case 7:
+                ((l2c) obj3).b((short[]) obj, ((Integer) obj2).intValue());
+                break;
+            case 8:
+                ((e3c) obj3).a0((ArrayList) obj, (rjc) obj2);
+                break;
+            case 9:
+                s3c s3cVar = (s3c) obj3;
+                h55 h55Var = s3cVar.F;
+                Bitmap bitmap = (Bitmap) obj2;
+                s3cVar.r = (Bitmap) obj;
+                Paint paint = new Paint(1);
+                s3cVar.w = paint;
+                Bitmap bitmap2 = s3cVar.r;
+                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+                BitmapShader bitmapShader = new BitmapShader(bitmap2, tileMode, tileMode);
+                s3cVar.s = bitmapShader;
+                paint.setShader(bitmapShader);
+                ColorMatrix colorMatrix = new ColorMatrix();
+                bm.i(colorMatrix, cyb.I.o() ? 0.05f : 0.25f);
+                bm.h(colorMatrix, cyb.I.o() ? -0.02f : -0.04f);
+                s3cVar.w.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                s3cVar.x = new Matrix();
+                h55Var.c(bitmap);
+                em0.d(h55Var, s3cVar.b);
+                s3cVar.G.d();
+                break;
+            case 10:
+                xdc xdcVar = (xdc) obj3;
+                String str5 = (String) obj;
+                Boolean bool = (Boolean) obj2;
+                hdc hdcVar = xdcVar.u1;
+                wdc wdcVar = xdcVar.D1;
+                if (str5 == null) {
+                    if (!xdcVar.I) {
+                        if (!xdcVar.K1) {
+                            j4c.x(null, bool.booleanValue() ? 2131743505 : 2131743504, new m41((FrameLayout) xdcVar.b, xdcVar.H0), null);
+                            sdc sdcVar = xdcVar.s1.e;
+                            String str6 = xdcVar.r1;
+                            xdcVar.q1 = str6;
+                            sdcVar.setText(xdc.F0(str6, null, null, false));
+                            wdcVar.D(hdcVar);
+                            break;
+                        } else {
+                            xdcVar.dismiss();
+                            rv7.e().k(rv7.U4, 1, hi6.M0(bool.booleanValue() ? 2131743505 : 2131743504, null));
+                            break;
+                        }
+                    }
+                } else {
+                    xdcVar.K1 = false;
+                    xdcVar.v1.setText(xdcVar.I0(str5));
+                    wdcVar.D(hdcVar);
+                    break;
+                }
+                break;
+            case 11:
+                ((tjc) obj3).a0((ArrayList) obj, (rjc) obj2);
+                break;
+            case 12:
+                i1d i1dVar = (i1d) obj3;
+                TL_account.Password password = (TL_account.Password) obj;
+                if (password != null) {
+                    i1dVar.a1 = true;
+                    i1dVar.b1 = password.has_password;
+                    za zaVar = i1dVar.a;
+                    if (zaVar != null && (rjcVar = zaVar.h3) != null) {
+                        rjcVar.O(true);
+                        break;
+                    }
+                }
+                break;
+            case 13:
+                xzc xzcVar = (xzc) obj3;
+                TL_toncenter.onrampSession onrampsession = (TL_toncenter.onrampSession) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                if (onrampsession != null && !TextUtils.isEmpty(onrampsession.url)) {
+                    xzcVar.a(null);
+                    e S = LaunchActivity.S();
+                    if (S != null) {
+                        v11.u(S.getContext(), onrampsession.url);
+                        break;
+                    }
+                } else {
+                    if (tL_error == null || (str3 = tL_error.text) == null) {
+                        str3 = "NO_SESSION";
+                    }
+                    xzcVar.a(str3);
+                    break;
+                }
+                break;
+            case 14:
+                WalletEngine2.HttpTransport.lambda$execute$0((org.telegram.ui.Wallet.e) obj3, (TL_toncenter.apiResponse) obj, (TLRPC.TL_error) obj2);
+                break;
+            case 15:
+                ((b5d) obj3).h = false;
+                break;
+            default:
+                ((so3) obj3).a((TLRPC.TL_messages_botWidgetQueryAnswer) obj, (TLRPC.TL_error) obj2);
+                break;
         }
     }
 }

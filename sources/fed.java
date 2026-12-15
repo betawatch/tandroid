@@ -1,73 +1,73 @@
 // default package
 
-import java.util.Random;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class fed extends Random {
-    public long a;
-    public long b;
+public final class fed {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
+    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
+    public static final /* synthetic */ long d;
+    public static final /* synthetic */ long e;
+    public static final /* synthetic */ long f;
+    public static final /* synthetic */ long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
+    private volatile /* synthetic */ int consumerIndex$volatile;
+    private volatile /* synthetic */ Object lastScheduledTask$volatile;
+    private volatile /* synthetic */ int producerIndex$volatile;
 
-    @Override // java.util.Random
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    static {
+        Unsafe unsafe = cy.a;
+        f = unsafe.objectFieldOffset(fed.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(fed.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(fed.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(fed.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(fed.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(fed.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    @Override // java.util.Random
-    public final boolean nextBoolean() {
-        return nextLong() >= 0;
+    public final int a() {
+        return cy.a.getIntVolatile(this, g) - cy.a.getIntVolatile(this, e);
     }
 
-    @Override // java.util.Random
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
+    public final wtb b() {
+        wtb wtbVar;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
+            }
+            int i = intVolatile & rv7.K1;
+            fed fedVar = this;
+            if (unsafe.compareAndSwapInt(fedVar, j, intVolatile, intVolatile + 1) && (wtbVar = (wtb) fedVar.a.getAndSet(i, null)) != null) {
+                if (wtbVar.b) {
+                    c.decrementAndGet(fedVar);
+                }
+                return wtbVar;
+            }
+            this = fedVar;
+        }
+    }
+
+    public final wtb c(int i, boolean z) {
+        int i2 = i & rv7.K1;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        wtb wtbVar = (wtb) atomicReferenceArray.get(i2);
+        if (wtbVar != null && wtbVar.b == z) {
+            while (!atomicReferenceArray.compareAndSet(i2, wtbVar, null)) {
+                if (atomicReferenceArray.get(i2) != wtbVar) {
                 }
             }
+            if (z) {
+                c.decrementAndGet(this);
+            }
+            return wtbVar;
         }
-    }
-
-    @Override // java.util.Random
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
-    }
-
-    @Override // java.util.Random
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override // java.util.Random
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override // java.util.Random
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override // java.util.Random
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        im4.j("No seed set");
+        return null;
     }
 }

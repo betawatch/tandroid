@@ -21,7 +21,7 @@ import org.telegram.ui.ProxyListActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx implements fw2 {
     public final /* synthetic */ byte a;
@@ -41,9 +41,9 @@ public final /* synthetic */ class dx implements fw2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void accept(Object obj) {
-        ro6 ro6Var;
+        to6 to6Var;
         ImageView imageView;
-        yj6 h;
+        ak6 h;
         int i;
         byte b = this.a;
         byte b2 = 3;
@@ -90,7 +90,7 @@ public final /* synthetic */ class dx implements fw2 {
                 }
                 break;
             case 3:
-                ((nc9) obj2).d((List) obj);
+                ((qc9) obj2).d((List) obj);
                 break;
             case 4:
                 v22 v22Var = ((b32) obj2).d3;
@@ -118,15 +118,15 @@ public final /* synthetic */ class dx implements fw2 {
                 ji2 ji2Var = ((ai2) obj2).b;
                 di2 B0 = ji2Var.B0();
                 ArrayList arrayList = ji2Var.F;
-                ro6 ro6Var2 = ji2Var.M;
-                ArrayList arrayList2 = (ro6Var2 == null || ro6Var2.m() == 0) ? arrayList : ji2Var.H;
-                if (ro6Var2 != null) {
-                    int m = ro6Var2.m();
-                    ro6Var = ro6Var2;
+                to6 to6Var2 = ji2Var.M;
+                ArrayList arrayList2 = (to6Var2 == null || to6Var2.m() == 0) ? arrayList : ji2Var.H;
+                if (to6Var2 != null) {
+                    int m = to6Var2.m();
+                    to6Var = to6Var2;
                     break;
                 }
-                ro6Var = ji2Var.K;
-                if (ro6Var.f(user.id) == null) {
+                to6Var = ji2Var.K;
+                if (to6Var.f(user.id) == null) {
                     if (bf2.T(ji2Var.n)) {
                         TLRPC.TL_channelParticipant tL_channelParticipant = new TLRPC.TL_channelParticipant();
                         tL_channelParticipant.inviter_id = ji2Var.getUserConfig().e();
@@ -135,13 +135,13 @@ public final /* synthetic */ class dx implements fw2 {
                         tL_peerUser.user_id = user.id;
                         tL_channelParticipant.date = ji2Var.getConnectionsManager().getCurrentTime();
                         arrayList2.add(0, tL_channelParticipant);
-                        ro6Var.k(user.id, tL_channelParticipant);
+                        to6Var.k(user.id, tL_channelParticipant);
                     } else {
                         TLRPC.TL_chatParticipant tL_chatParticipant = new TLRPC.TL_chatParticipant();
                         tL_chatParticipant.user_id = user.id;
                         tL_chatParticipant.inviter_id = ji2Var.getUserConfig().e();
                         arrayList2.add(0, tL_chatParticipant);
-                        ro6Var.k(user.id, tL_chatParticipant);
+                        to6Var.k(user.id, tL_chatParticipant);
                     }
                 }
                 if (arrayList2 == arrayList) {
@@ -154,187 +154,187 @@ public final /* synthetic */ class dx implements fw2 {
                 int intValue = ((Integer) obj).intValue();
                 switch (oyVar.a) {
                     case 6:
-                        vk8 vk8Var = (vk8) oyVar.d;
-                        vk8Var.s0(false);
-                        nf8 nf8Var = vk8Var.w1;
-                        nf8Var.h(intValue, true);
-                        nf8Var.g();
-                        vk8Var.setNewColor(intValue);
-                        c56 c56Var = vk8Var.h1;
-                        c56Var.setSelectedColorIndex(nf8Var.d());
-                        c56Var.getAdapter().f();
+                        yk8 yk8Var = (yk8) oyVar.d;
+                        yk8Var.s0(false);
+                        qf8 qf8Var = yk8Var.w1;
+                        qf8Var.h(intValue, true);
+                        qf8Var.g();
+                        yk8Var.setNewColor(intValue);
+                        e56 e56Var = yk8Var.h1;
+                        e56Var.setSelectedColorIndex(qf8Var.d());
+                        e56Var.getAdapter().f();
                         break;
                     default:
-                        rkb rkbVar = (rkb) oyVar.d;
-                        rkbVar.C0(false);
-                        nf8 nf8Var2 = (nf8) oyVar.c;
-                        nf8Var2.h(intValue, true);
-                        nf8Var2.g();
-                        rkbVar.setNewColor(intValue);
-                        y48 y48Var = rkbVar.X0;
-                        y48Var.setSelectedColorIndex(nf8Var2.d());
-                        y48Var.getAdapter().f();
+                        ykb ykbVar = (ykb) oyVar.d;
+                        ykbVar.C0(false);
+                        qf8 qf8Var2 = (qf8) oyVar.c;
+                        qf8Var2.h(intValue, true);
+                        qf8Var2.g();
+                        ykbVar.setNewColor(intValue);
+                        b58 b58Var = ykbVar.X0;
+                        b58Var.setSelectedColorIndex(qf8Var2.d());
+                        b58Var.getAdapter().f();
                         break;
                 }
             case 8:
                 ((ym3) obj2).S.U4(((Float) obj).floatValue());
                 break;
             case 9:
-                lj6 lj6Var = (lj6) obj2;
-                lj6Var.F = (q65) obj;
-                int i2 = bm.B(lj6Var.getThemedColor(vxb.X5)) < 0.721f ? R.raw.mapstyle_night : 0;
+                nj6 nj6Var = (nj6) obj2;
+                nj6Var.F = (s65) obj;
+                int i2 = bm.B(nj6Var.getThemedColor(cyb.X5)) < 0.721f ? R.raw.mapstyle_night : 0;
                 if (i2 != 0) {
-                    lj6Var.i0 = true;
-                    lj6Var.F.i(((oef) a.j()).loadRawResourceStyle(a.b, i2));
+                    nj6Var.i0 = true;
+                    nj6Var.F.i(((yef) a.j()).loadRawResourceStyle(a.b, i2));
                 }
-                lj6Var.F.n(bm.M(70.0f), 0, bm.M(70.0f), lj6Var.p0());
-                if (lj6Var.F != null) {
-                    ((j7a) ((mo2) lj6Var.H).b).animate().alpha(1.0f).setStartDelay(200L).setDuration(100L).setUpdateListener(new qf6(lj6Var, b2)).start();
-                    boolean z = lj6Var.U0;
-                    q65 q65Var = lj6Var.F;
-                    float f5 = z ? q65Var.f() + 4.0f : q65Var.e() - 4.0f;
-                    TLRPC.TL_channelLocation tL_channelLocation = lj6Var.H0;
+                nj6Var.F.n(bm.M(70.0f), 0, bm.M(70.0f), nj6Var.p0());
+                if (nj6Var.F != null) {
+                    ((m7a) ((mo2) nj6Var.H).b).animate().alpha(1.0f).setStartDelay(200L).setDuration(100L).setUpdateListener(new sf6(nj6Var, b2)).start();
+                    boolean z = nj6Var.U0;
+                    s65 s65Var = nj6Var.F;
+                    float f5 = z ? s65Var.f() + 4.0f : s65Var.e() - 4.0f;
+                    TLRPC.TL_channelLocation tL_channelLocation = nj6Var.H0;
                     if (tL_channelLocation != null) {
                         TLRPC.GeoPoint geoPoint = tL_channelLocation.geo_point;
                         double d = geoPoint.lat;
                         double d2 = geoPoint._long;
-                        gj6 gj6Var = new gj6();
-                        if (ri3.D(lj6Var.m0)) {
-                            gj6Var.c = lj6Var.getMessagesController().X1(Long.valueOf(lj6Var.m0));
+                        ij6 ij6Var = new ij6();
+                        if (si3.D(nj6Var.m0)) {
+                            ij6Var.c = nj6Var.getMessagesController().X1(Long.valueOf(nj6Var.m0));
                         } else {
-                            gj6Var.d = lj6Var.getMessagesController().M0(Long.valueOf(-lj6Var.m0));
+                            ij6Var.d = nj6Var.getMessagesController().M0(Long.valueOf(-nj6Var.m0));
                         }
-                        gj6Var.a = lj6Var.m0;
-                        lj6Var.I0(gj6Var);
+                        ij6Var.a = nj6Var.m0;
+                        nj6Var.I0(ij6Var);
                         try {
-                            vl4 vl4Var = (vl4) ((oef) a.j()).onCreateMarkerOptions();
-                            ((ur6) vl4Var.b).a = new LatLng(d, d2);
-                            Bitmap j0 = lj6Var.j0(gj6Var);
+                            xl4 xl4Var = (xl4) ((yef) a.j()).onCreateMarkerOptions();
+                            ((wr6) xl4Var.b).a = new LatLng(d, d2);
+                            Bitmap j0 = nj6Var.j0(ij6Var);
                             if (j0 != null) {
-                                ((ur6) vl4Var.b).d = v3e.a(j0);
-                                ur6 ur6Var = (ur6) vl4Var.b;
-                                ur6Var.e = 0.5f;
-                                ur6Var.f = 0.8010882f;
-                                gj6Var.e = lj6Var.F.a(vl4Var);
-                                if (!klc.D(gj6Var.c)) {
-                                    vl4 vl4Var2 = (vl4) ((oef) a.j()).onCreateMarkerOptions();
-                                    ((ur6) vl4Var2.b).a = new LatLng(d, d2);
-                                    ur6 ur6Var2 = (ur6) vl4Var2.b;
-                                    ur6Var2.r = true;
-                                    ur6Var2.d = v3e.b(R.drawable.map_pin_circle);
-                                    ur6 ur6Var3 = (ur6) vl4Var2.b;
-                                    ur6Var3.e = 0.5f;
-                                    ur6Var3.f = 0.5f;
-                                    gj6Var.f = lj6Var.F.a(vl4Var2);
+                                ((wr6) xl4Var.b).d = f4e.a(j0);
+                                wr6 wr6Var = (wr6) xl4Var.b;
+                                wr6Var.e = 0.5f;
+                                wr6Var.f = 0.8010882f;
+                                ij6Var.e = nj6Var.F.a(xl4Var);
+                                if (!rlc.D(ij6Var.c)) {
+                                    xl4 xl4Var2 = (xl4) ((yef) a.j()).onCreateMarkerOptions();
+                                    ((wr6) xl4Var2.b).a = new LatLng(d, d2);
+                                    wr6 wr6Var2 = (wr6) xl4Var2.b;
+                                    wr6Var2.r = true;
+                                    wr6Var2.d = f4e.b(R.drawable.map_pin_circle);
+                                    wr6 wr6Var3 = (wr6) xl4Var2.b;
+                                    wr6Var3.e = 0.5f;
+                                    wr6Var3.f = 0.5f;
+                                    ij6Var.f = nj6Var.F.a(xl4Var2);
                                 }
-                                lj6Var.o0.add(gj6Var);
-                                lj6Var.p0.k(gj6Var.a, gj6Var);
+                                nj6Var.o0.add(ij6Var);
+                                nj6Var.p0.k(ij6Var.a, ij6Var);
                             }
                         } catch (Exception e) {
-                            zf4.g(e, true);
+                            bg4.g(e, true);
                         }
-                        lj6Var.F.h(((oef) a.j()).newCameraUpdateLatLngZoom(gj6Var.e.a(), f5));
+                        nj6Var.F.h(((yef) a.j()).newCameraUpdateLatLngZoom(ij6Var.e.a(), f5));
                     } else {
-                        xa7 xa7Var = lj6Var.J0;
-                        if (xa7Var == null) {
+                        ab7 ab7Var = nj6Var.J0;
+                        if (ab7Var == null) {
                             Location location2 = new Location("network");
-                            lj6Var.A0 = location2;
-                            TLRPC.TL_channelLocation tL_channelLocation2 = lj6Var.I0;
+                            nj6Var.A0 = location2;
+                            TLRPC.TL_channelLocation tL_channelLocation2 = nj6Var.I0;
                             if (tL_channelLocation2 != null) {
                                 TLRPC.GeoPoint geoPoint2 = tL_channelLocation2.geo_point;
-                                lj6Var.F.h(((oef) a.j()).newCameraUpdateLatLngZoom(new hq5(geoPoint2.lat, geoPoint2._long), f5));
-                                lj6Var.A0.setLatitude(lj6Var.I0.geo_point.lat);
-                                lj6Var.A0.setLongitude(lj6Var.I0.geo_point._long);
-                                lj6Var.A0.setAccuracy(lj6Var.I0.geo_point.accuracy_radius);
-                                lj6Var.Q.L(lj6Var.A0);
+                                nj6Var.F.h(((yef) a.j()).newCameraUpdateLatLngZoom(new jq5(geoPoint2.lat, geoPoint2._long), f5));
+                                nj6Var.A0.setLatitude(nj6Var.I0.geo_point.lat);
+                                nj6Var.A0.setLongitude(nj6Var.I0.geo_point._long);
+                                nj6Var.A0.setAccuracy(nj6Var.I0.geo_point.accuracy_radius);
+                                nj6Var.Q.L(nj6Var.A0);
                             } else {
                                 location2.setLatitude(20.659322d);
-                                lj6Var.A0.setLongitude(-11.40625d);
+                                nj6Var.A0.setLongitude(-11.40625d);
                             }
-                        } else if (xa7Var.E3()) {
-                            gj6 d0 = lj6Var.d0(lj6Var.J0.k);
-                            if (!lj6Var.r0()) {
-                                lj6Var.F.h(((oef) a.j()).newCameraUpdateLatLngZoom(d0.e.a(), f5));
+                        } else if (ab7Var.E3()) {
+                            ij6 d0 = nj6Var.d0(nj6Var.J0.k);
+                            if (!nj6Var.r0()) {
+                                nj6Var.F.h(((yef) a.j()).newCameraUpdateLatLngZoom(d0.e.a(), f5));
                             }
                         } else {
-                            double latitude = lj6Var.A0.getLatitude();
-                            double longitude = lj6Var.A0.getLongitude();
-                            hq5 hq5Var = new hq5(latitude, longitude);
+                            double latitude = nj6Var.A0.getLatitude();
+                            double longitude = nj6Var.A0.getLongitude();
+                            jq5 jq5Var = new jq5(latitude, longitude);
                             try {
-                                q65 q65Var2 = lj6Var.F;
-                                vl4 vl4Var3 = (vl4) ((oef) a.j()).onCreateMarkerOptions();
-                                ((ur6) vl4Var3.b).a = new LatLng(latitude, longitude);
-                                ((ur6) vl4Var3.b).d = v3e.b(R.drawable.map_pin2);
-                                q65Var2.a(vl4Var3);
+                                s65 s65Var2 = nj6Var.F;
+                                xl4 xl4Var3 = (xl4) ((yef) a.j()).onCreateMarkerOptions();
+                                ((wr6) xl4Var3.b).a = new LatLng(latitude, longitude);
+                                ((wr6) xl4Var3.b).d = f4e.b(R.drawable.map_pin2);
+                                s65Var2.a(xl4Var3);
                             } catch (Exception e2) {
-                                zf4.g(e2, true);
+                                bg4.g(e2, true);
                             }
-                            lj6Var.F.h(((oef) a.j()).newCameraUpdateLatLngZoom(hq5Var, f5));
-                            lj6Var.n0 = false;
-                            lj6Var.r0();
+                            nj6Var.F.h(((yef) a.j()).newCameraUpdateLatLngZoom(jq5Var, f5));
+                            nj6Var.n0 = false;
+                            nj6Var.r0();
                         }
                     }
-                    lj6Var.F.g().x0();
-                    lj6Var.F.g().y0();
-                    lj6Var.F.g().w0();
-                    lj6Var.F.l(new ti6(lj6Var, (byte) 7));
-                    lj6Var.F.m(new p32((byte) 7));
-                    q65 q65Var3 = lj6Var.F;
-                    ui6 ui6Var = new ui6(lj6Var, (byte) 6);
-                    vt4 vt4Var = q65Var3.a;
-                    x55 x55Var = new x55(ui6Var, b4);
-                    vt4Var.getClass();
+                    nj6Var.F.g().x0();
+                    nj6Var.F.g().y0();
+                    nj6Var.F.g().w0();
+                    nj6Var.F.l(new vi6(nj6Var, (byte) 7));
+                    nj6Var.F.m(new p32((byte) 7));
+                    s65 s65Var3 = nj6Var.F;
+                    wi6 wi6Var = new wi6(nj6Var, (byte) 6);
+                    xt4 xt4Var = s65Var3.a;
+                    z55 z55Var = new z55(wi6Var, b4);
+                    xt4Var.getClass();
                     try {
-                        ile ileVar = (ile) vt4Var.b;
-                        bkd bkdVar = new bkd(x55Var, (short) 0);
-                        Parcel R = ileVar.R();
-                        zvd.c(R, bkdVar);
-                        ileVar.V(R, 97);
+                        sle sleVar = (sle) xt4Var.b;
+                        kkd kkdVar = new kkd(z55Var, (short) 0);
+                        Parcel R = sleVar.R();
+                        jwd.c(R, kkdVar);
+                        sleVar.V(R, 97);
                         LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
                         List<String> providers = locationManager.getProviders(true);
                         for (int size = providers.size() - 1; size >= 0; size--) {
                             location = locationManager.getLastKnownLocation(providers.get(size));
                             if (location != null) {
-                                lj6Var.z0 = location;
-                                lj6Var.F0(location);
-                                lj6Var.L0();
-                                lj6Var.M0();
-                                if (lj6Var.j0 && lj6Var.getParentActivity() != null) {
-                                    lj6Var.j0 = false;
-                                    lj6Var.h0();
+                                nj6Var.z0 = location;
+                                nj6Var.F0(location);
+                                nj6Var.L0();
+                                nj6Var.M0();
+                                if (nj6Var.j0 && nj6Var.getParentActivity() != null) {
+                                    nj6Var.j0 = false;
+                                    nj6Var.h0();
                                 }
-                                imageView = lj6Var.c;
-                                if (imageView != null && imageView.getVisibility() == 0 && (h = lj6Var.getLocationController().h(lj6Var.m0)) != null && (i = h.f) > 0) {
-                                    lj6Var.i0(i);
+                                imageView = nj6Var.c;
+                                if (imageView != null && imageView.getVisibility() == 0 && (h = nj6Var.getLocationController().h(nj6Var.m0)) != null && (i = h.f) > 0) {
+                                    nj6Var.i0(i);
                                 }
                             }
                         }
-                        lj6Var.z0 = location;
-                        lj6Var.F0(location);
-                        lj6Var.L0();
-                        lj6Var.M0();
-                        if (lj6Var.j0) {
-                            lj6Var.j0 = false;
-                            lj6Var.h0();
+                        nj6Var.z0 = location;
+                        nj6Var.F0(location);
+                        nj6Var.L0();
+                        nj6Var.M0();
+                        if (nj6Var.j0) {
+                            nj6Var.j0 = false;
+                            nj6Var.h0();
                         }
-                        imageView = lj6Var.c;
+                        imageView = nj6Var.c;
                         if (imageView != null) {
-                            lj6Var.i0(i);
+                            nj6Var.i0(i);
                         }
                     } catch (RemoteException e3) {
-                        oad.g(e3);
+                        xad.g(e3);
                         return;
                     }
                 }
-                bm.f3(new ui6(lj6Var, (byte) 5));
+                bm.f3(new wi6(nj6Var, (byte) 5));
                 break;
             case 10:
-                sm3 sm3Var = (sm3) obj2;
+                bi3 bi3Var = (bi3) obj2;
                 int i3 = ((qj0) obj).a;
-                bm.f3(new x76(sm3Var, i3 != 0 ? mj0.i(i3) : null, b3));
+                bm.f3(new z76(bi3Var, i3 != 0 ? mj0.i(i3) : null, b3));
                 break;
             case 11:
-                ((rkb) obj2).q0((Integer) obj);
+                ((ykb) obj2).q0((Integer) obj);
                 break;
             case 12:
                 hh0 hh0Var = (hh0) obj2;
@@ -361,27 +361,27 @@ public final /* synthetic */ class dx implements fw2 {
                 break;
             case 15:
                 View view = ((ProxyListActivity) obj2).b.V((View) obj).a;
-                if (view instanceof j69) {
-                    j69 j69Var = (j69) view;
-                    j69Var.setChecked(j69Var.d == doa.x1);
-                    j69Var.b();
+                if (view instanceof m69) {
+                    m69 m69Var = (m69) view;
+                    m69Var.setChecked(m69Var.d == goa.x1);
+                    m69Var.b();
                     break;
                 }
                 break;
             case 16:
-                vda vdaVar = (vda) obj2;
+                yda ydaVar = (yda) obj2;
                 if (((qj0) obj).a == 0) {
-                    bm.f3(new mda(vdaVar, b5));
+                    bm.f3(new pda(ydaVar, b5));
                     break;
                 }
                 break;
             default:
-                jmc jmcVar = (jmc) obj2;
+                qmc qmcVar = (qmc) obj2;
                 int i5 = ((qj0) obj).a;
                 boolean z2 = i5 == 0;
                 String i6 = z2 ? null : mj0.i(i5);
-                zf4.b("StarsController.buy onResult " + z2 + " " + i6);
-                bm.f3(new ey6((Object) jmcVar, z2, (Object) i6, (byte) 25));
+                bg4.b("StarsController.buy onResult " + z2 + " " + i6);
+                bm.f3(new hy6((Object) qmcVar, z2, (Object) i6, (byte) 25));
                 break;
         }
     }

@@ -1,16 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class q54 implements qv5 {
+    public final boolean a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class q54 extends e {
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        jwa jwaVar = new jwa(context, null);
-        this.fragmentView = jwaVar;
-        return jwaVar;
+    public q54(boolean z) {
+        this.a = z;
+    }
+
+    @Override // qv5
+    public final xu7 b() {
+        return null;
+    }
+
+    @Override // qv5
+    public final boolean isActive() {
+        return this.a;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Empty{");
+        sb.append(this.a ? "Active" : "New");
+        sb.append('}');
+        return sb.toString();
     }
 }

@@ -1,6 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class hm4 extends cm4 {
+public final class hm4 extends BroadcastReceiver {
+    public static final AtomicReference b = new AtomicReference();
+    public final Context a;
+
+    public hm4(Context context) {
+        this.a = context;
+    }
+
+    @Override // android.content.BroadcastReceiver
+    public final void onReceive(Context context, Intent intent) {
+        synchronized (im4.k) {
+            Iterator it = ((jt) im4.l.values()).iterator();
+            while (it.hasNext()) {
+                ((im4) it.next()).e();
+            }
+        }
+        this.a.unregisterReceiver(this);
+    }
 }

@@ -3,7 +3,7 @@
 import java.util.Comparator;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yo3 implements Comparator {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final /* synthetic */ class yo3 implements Comparator {
         Integer num2 = (Integer) obj2;
         switch (b) {
             case 0:
-                hp3[] hp3VarArr = DictationAsr.a;
+                jp3[] jp3VarArr = DictationAsr.a;
                 break;
             case 3:
                 float f = fArr[num.intValue()];

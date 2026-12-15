@@ -1,13 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import androidx.car.app.model.Action;
+import androidx.car.app.model.ActionStrip;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ItemList;
+import androidx.car.app.model.ListTemplate;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public interface je6 {
-    void e2(int i, int i2);
+public final class je6 {
+    public final boolean a;
+    public final ItemList b;
+    public final ArrayList c;
+    public final CarText d;
+    public final Action e;
+    public final ActionStrip f;
+    public final ArrayList g;
 
-    void l1(int i, int i2);
-
-    void q0(int i, int i2);
-
-    void z(int i, int i2);
+    public je6(ListTemplate listTemplate) {
+        this.a = listTemplate.isLoading();
+        this.e = listTemplate.getHeaderAction();
+        this.d = listTemplate.getTitle();
+        this.b = listTemplate.getSingleList();
+        this.c = new ArrayList(listTemplate.getSectionedLists());
+        this.f = listTemplate.getActionStrip();
+        this.g = new ArrayList(listTemplate.getActions());
+    }
 }

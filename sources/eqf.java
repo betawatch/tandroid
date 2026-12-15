@@ -1,29 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class eqf {
-    public static /* synthetic */ void a(int i, int i2) {
-        throw new IllegalArgumentException("Length too large: " + i + i2);
+public final class eqf extends luf {
+    private static final eqf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private rif zzg;
+
+    static {
+        eqf eqfVar = new eqf();
+        zzb = eqfVar;
+        luf.e(eqf.class, eqfVar);
     }
 
-    public static /* synthetic */ void b(int i, int i2, Object obj) {
-        StringBuilder sb = new StringBuilder(i);
-        sb.append(obj);
-        sb.append(i2);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static /* synthetic */ void c(int i, Object obj) {
-        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
-    }
-
-    public static /* synthetic */ void d(long j) {
-        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void e(int i, int i2) {
-        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
+    @Override // luf
+    public final Object h(int i, luf lufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new iwf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", utf.w, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new eqf();
+        }
+        if (i2 == 4) {
+            return new lof(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

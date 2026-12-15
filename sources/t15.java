@@ -1,64 +1,46 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class t15 extends jwa {
-    public final /* synthetic */ y15 U;
+public final /* synthetic */ class t15 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a25 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t15(y15 y15Var, Context context) {
-        super(context, null);
-        this.U = y15Var;
+    public /* synthetic */ t15(a25 a25Var, byte b) {
+        this.a = b;
+        this.b = a25Var;
     }
 
-    @Override // jwa
-    public final boolean H() {
-        return false;
-    }
-
-    @Override // jwa
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // jwa
-    public final void N(Drawable drawable) {
-        y15 y15Var = this.U;
-        y15Var.j1.a = y15Var.i1.c(drawable);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.M) {
-            return super.drawChild(canvas, view, j);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a25 a25Var = this.b;
+        switch (b) {
+            case 0:
+                vdd vddVar = a25Var.m1;
+                ac2 ac2Var = a25Var.l1;
+                if (ac2Var != null) {
+                    ac2Var.d();
+                }
+                y15 y15Var = a25Var.x1;
+                if (y15Var != null) {
+                    y15Var.setTranslationY(-vddVar.d());
+                }
+                jo joVar = a25Var.r1;
+                if (joVar != null) {
+                    joVar.setTranslationY(-vddVar.d());
+                }
+                a25Var.y0();
+                break;
+            case 1:
+                a25Var.x1.performClick();
+                break;
+            case 2:
+                a25Var.n1.o1();
+                break;
+            default:
+                a25Var.dismiss();
+                break;
         }
-        y15 y15Var = this.U;
-        b55 b55Var = y15Var.j1.a;
-        if (b55Var instanceof f55) {
-            f55 f55Var = (f55) b55Var;
-            int width = getWidth();
-            int height = getHeight();
-            f55Var.h = width;
-            f55Var.n = height;
-        }
-        y15Var.j1.J(0.0f, 0.0f, getWidth(), getHeight(), canvas);
-        return false;
-    }
-
-    @Override // jwa
-    public final Drawable getNewDrawable() {
-        Drawable drawable = this.U.t1;
-        return drawable != null ? drawable : super.getNewDrawable();
-    }
-
-    @Override // jwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.U.y0();
     }
 }

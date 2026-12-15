@@ -1,186 +1,75 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.TypefaceSpan;
-import android.text.style.UnderlineSpan;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class nhc implements mob {
-    public final p68 a = new p68();
-    public final boolean b;
-    public final int c;
-    public final int d;
-    public final String e;
-    public final float f;
-    public final int h;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nhc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ thc b;
 
-    public nhc(List list) {
-        if (list.size() != 1 || (((byte[]) list.get(0)).length != 48 && ((byte[]) list.get(0)).length != 53)) {
-            this.c = 0;
-            this.d = -1;
-            this.e = "sans-serif";
-            this.b = false;
-            this.f = 0.85f;
-            this.h = -1;
-            return;
-        }
-        byte[] bArr = (byte[]) list.get(0);
-        this.c = bArr[24];
-        this.d = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-        this.e = "Serif".equals(new String(bArr, 43, bArr.length - 43, StandardCharsets.UTF_8)) ? "serif" : "sans-serif";
-        int i = bArr[25] * 20;
-        this.h = i;
-        boolean z = (bArr[0] & 32) != 0;
-        this.b = z;
-        if (z) {
-            this.f = gmc.h((((bArr[10] & 255) << 8) | (bArr[11] & 255)) / i, 0.0f, 0.95f);
-        } else {
-            this.f = 0.85f;
-        }
+    public /* synthetic */ nhc(thc thcVar, byte b) {
+        this.a = b;
+        this.b = thcVar;
     }
 
-    public static void a(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(((i & ov7.d4) << 24) | (i >>> 8)), i3, i4, i5 | 33);
-        }
-    }
-
-    public static void b(SpannableStringBuilder spannableStringBuilder, int i, int i2, int i3, int i4, int i5) {
-        if (i != i2) {
-            int i6 = i5 | 33;
-            boolean z = (i & 1) != 0;
-            boolean z2 = (i & 2) != 0;
-            if (z) {
-                if (z2) {
-                    spannableStringBuilder.setSpan(new StyleSpan(3), i3, i4, i6);
-                } else {
-                    spannableStringBuilder.setSpan(new StyleSpan(1), i3, i4, i6);
-                }
-            } else if (z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), i3, i4, i6);
-            }
-            if ((i & 4) != 0) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), i3, i4, i6);
-            } else {
-                if (z || z2) {
-                    return;
-                }
-                spannableStringBuilder.setSpan(new StyleSpan(0), i3, i4, i6);
-            }
-        }
-    }
-
-    @Override // mob
-    public final /* synthetic */ cob i(int i, int i2, byte[] bArr) {
-        return ms9.c(this, bArr, i2);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // mob
-    public final void l(byte[] bArr, int i, int i2, lob lobVar, ew2 ew2Var) {
-        String y;
-        int i3;
-        int i4;
-        p68 p68Var = this.a;
-        p68Var.L(i + i2, bArr);
-        p68Var.N(i);
-        int i5 = 1;
-        int i6 = 0;
-        int i7 = 2;
-        a7f.f(p68Var.a() >= 2);
-        int H = p68Var.H();
-        if (H == 0) {
-            y = "";
-        } else {
-            int i8 = p68Var.b;
-            Charset J = p68Var.J();
-            int i9 = H - (p68Var.b - i8);
-            if (J == null) {
-                J = StandardCharsets.UTF_8;
-            }
-            y = p68Var.y(i9, J);
-        }
-        if (y.isEmpty()) {
-            uu5 uu5Var = wu5.b;
-            ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, fi9.e));
-            return;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(y);
-        b(spannableStringBuilder, this.c, 0, 0, spannableStringBuilder.length(), 16711680);
-        a(spannableStringBuilder, this.d, -1, 0, spannableStringBuilder.length(), 16711680);
-        int length = spannableStringBuilder.length();
-        String str = this.e;
-        if (str != "sans-serif") {
-            spannableStringBuilder.setSpan(new TypefaceSpan(str), 0, length, 16711713);
-        }
-        float f = this.f;
-        while (p68Var.a() >= 8) {
-            int i10 = p68Var.b;
-            int m = p68Var.m();
-            int m2 = p68Var.m();
-            if (m2 == 1937013100) {
-                a7f.f(p68Var.a() >= i7 ? i5 : i6);
-                int H2 = p68Var.H();
-                int i11 = i6;
-                while (i11 < H2) {
-                    a7f.f(p68Var.a() >= 12 ? i5 : i6);
-                    int H3 = p68Var.H();
-                    int H4 = p68Var.H();
-                    p68Var.O(i7);
-                    int i12 = i11;
-                    int A = p68Var.A();
-                    p68Var.O(i5);
-                    int m3 = p68Var.m();
-                    if (H4 > spannableStringBuilder.length()) {
-                        StringBuilder l = ms9.l(H4, "Truncating styl end (", ") to cueText.length() (");
-                        l.append(spannableStringBuilder.length());
-                        l.append(").");
-                        zpd.f("Tx3gParser", l.toString());
-                        H4 = spannableStringBuilder.length();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final byte b3 = 1;
+        final thc thcVar = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new Runnable() { // from class: qhc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        thc thcVar2 = thcVar;
+                        switch (b4) {
+                            case 0:
+                                thcVar2.k0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                thcVar2.l0(tLObject2, tL_error2);
+                                break;
+                        }
                     }
-                    if (H3 >= H4) {
-                        zpd.f("Tx3gParser", "Ignoring styl with start (" + H3 + ") >= end (" + H4 + ").");
-                        i4 = i12;
-                    } else {
-                        i4 = i12;
-                        int i13 = H4;
-                        b(spannableStringBuilder, A, this.c, H3, i13, 0);
-                        a(spannableStringBuilder, m3, this.d, H3, i13, 0);
+                });
+                break;
+            case 1:
+                bm.f3(new phc(thcVar, tL_error, b3));
+                break;
+            case 2:
+                bm.f3(new phc(thcVar, tL_error, b2));
+                break;
+            case 3:
+                bm.f3(new phc(thcVar, tL_error, (byte) 3));
+                break;
+            default:
+                thcVar.getClass();
+                bm.f3(new Runnable() { // from class: qhc
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b4 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        thc thcVar2 = thcVar;
+                        switch (b4) {
+                            case 0:
+                                thcVar2.k0(tLObject2, tL_error2);
+                                break;
+                            default:
+                                thcVar2.l0(tLObject2, tL_error2);
+                                break;
+                        }
                     }
-                    i11 = i4 + 1;
-                    i5 = 1;
-                    i6 = 0;
-                    i7 = 2;
-                }
-                i3 = i7;
-            } else if (m2 == 1952608120 && this.b) {
-                i3 = 2;
-                a7f.f(p68Var.a() >= 2);
-                f = gmc.h(p68Var.H() / this.h, 0.0f, 0.95f);
-            } else {
-                i3 = 2;
-            }
-            p68Var.N(i10 + m);
-            i7 = i3;
-            i5 = 1;
-            i6 = 0;
+                });
+                break;
         }
-        ew2Var.accept(new k73(-9223372036854775807L, -9223372036854775807L, wu5.u(new h73(spannableStringBuilder, null, null, null, f, 0, 0, -3.4028235E38f, TLObject.FLAG_31, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0))));
-    }
-
-    @Override // mob
-    public final int p() {
-        return 2;
-    }
-
-    @Override // mob
-    public final void reset() {
     }
 }

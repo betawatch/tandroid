@@ -1,154 +1,320 @@
 // default package
 
-import android.opengl.Matrix;
-import android.util.Log;
-import j$.util.DesugarCollections;
+import android.os.Build;
 import java.io.File;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class eh4 implements v59 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object h;
+public final class eh4 implements dm2 {
+    public final File a;
+    public final sha b;
+    public final wx5 c;
+    public final ah4 d;
+    public final AtomicBoolean e;
+    public final jq7 f;
+
+    public eh4(File file, sha shaVar, wx5 wx5Var, ah4 ah4Var) {
+        shaVar.getClass();
+        wx5Var.getClass();
+        this.a = file;
+        this.b = shaVar;
+        this.c = wx5Var;
+        this.d = ah4Var;
+        this.e = new AtomicBoolean(false);
+        this.f = new jq7();
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(7:5|6|(1:(3:9|10|11)(2:42|43))(2:44|(7:46|47|48|49|50|51|(1:53)(1:54))(2:58|59))|12|13|14|(2:(1:17)|18)(2:20|21)))|60|6|(0)(0)|12|13|14|(0)(0)|(2:(0)|(1:40))) */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0070, code lost:
+    
+        r8 = th;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007b A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(sa3 sa3Var, rz2 rz2Var) {
+        ch4 ch4Var;
+        int i;
+        boolean e;
+        Throwable th;
+        lg4 lg4Var;
+        eh4 eh4Var;
+        boolean z;
+        if (rz2Var instanceof ch4) {
+            ch4Var = (ch4) rz2Var;
+            int i2 = ch4Var.f;
+            if ((i2 & TLObject.FLAG_31) != 0) {
+                ch4Var.f = i2 - TLObject.FLAG_31;
+                Object obj = ch4Var.d;
+                i = ch4Var.f;
+                if (i != 0) {
+                    a9f.b(obj);
+                    if (this.e.get()) {
+                        prb.b("StorageConnection has already been disposed.");
+                        return null;
+                    }
+                    e = this.f.e();
+                    try {
+                        lg4 lg4Var2 = new lg4(this.a, this.b);
+                        try {
+                            Object valueOf = Boolean.valueOf(e);
+                            ch4Var.a = this;
+                            ch4Var.b = lg4Var2;
+                            ch4Var.c = e;
+                            ch4Var.f = 1;
+                            Object a = sa3Var.a(lg4Var2, valueOf, ch4Var);
+                            Object obj2 = m03.a;
+                            if (a == obj2) {
+                                return obj2;
+                            }
+                            eh4Var = this;
+                            z = e;
+                            obj = a;
+                            lg4Var = lg4Var2;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            lg4Var = lg4Var2;
+                            lg4Var.close();
+                            throw th;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                        if (e) {
+                            this.f.f(null);
+                        }
+                        throw th;
+                    }
+                } else {
+                    if (i != 1) {
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    z = ch4Var.c;
+                    lg4Var = ch4Var.b;
+                    eh4Var = ch4Var.a;
+                    try {
+                        a9f.b(obj);
+                    } catch (Throwable th4) {
+                        e = z;
+                        this = eh4Var;
+                        th = th4;
+                        try {
+                            lg4Var.close();
+                            throw th;
+                        } catch (Throwable th5) {
+                            uve.a(th, th5);
+                            throw th;
+                        }
+                    }
+                }
+                lg4Var.close();
+                th = null;
+                if (th != null) {
+                    if (z) {
+                        eh4Var.f.f(null);
+                    }
+                    return obj;
+                }
+                try {
+                    throw th;
+                } catch (Throwable th6) {
+                    th = th6;
+                    e = z;
+                    this = eh4Var;
+                    if (e) {
+                    }
+                    throw th;
+                }
+            }
+        }
+        ch4Var = new ch4(this, rz2Var);
+        Object obj3 = ch4Var.d;
+        i = ch4Var.f;
+        if (i != 0) {
+        }
+        lg4Var.close();
+        th = null;
+        if (th != null) {
+        }
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v3, types: [java.util.Map] */
-    public eh4(Set set, pt ptVar, String str, String str2, hua huaVar) {
-        Set unmodifiableSet = set == null ? Collections.EMPTY_SET : DesugarCollections.unmodifiableSet(set);
-        this.b = unmodifiableSet;
-        pt ptVar2 = ptVar == null ? Collections.EMPTY_MAP : ptVar;
-        this.d = ptVar2;
-        this.a = str;
-        this.e = str2;
-        this.f = huaVar == null ? hua.a : huaVar;
-        HashSet hashSet = new HashSet(unmodifiableSet);
-        Iterator it = ptVar2.values().iterator();
-        if (it.hasNext()) {
-            throw a37.l(it);
-        }
-        this.c = DesugarCollections.unmodifiableSet(hashSet);
-    }
-
-    public static synchronized void c(File file) {
-        synchronized (eh4.class) {
-            if (file.exists()) {
-                if (file.isDirectory()) {
-                    return;
+    /* JADX WARN: Removed duplicated region for block: B:18:0x00cd A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0111 A[Catch: IOException -> 0x011f, all -> 0x012c, TRY_ENTER, TRY_LEAVE, TryCatch #3 {IOException -> 0x011f, blocks: (B:18:0x00cd, B:20:0x00d3, B:22:0x00db, B:24:0x00e6, B:25:0x0106, B:27:0x00e0, B:30:0x0111, B:37:0x011e, B:40:0x011b), top: B:7:0x0023 }] */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0054  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0025  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object b(ib3 ib3Var, rz2 rz2Var) {
+        dh4 dh4Var;
+        int i;
+        m03 m03Var;
+        File file;
+        hq7 hq7Var;
+        gw4 gw4Var;
+        ph4 ph4Var;
+        Throwable th;
+        ph4 ph4Var2;
+        eh4 eh4Var;
+        File file2;
+        try {
+            try {
+                try {
+                    try {
+                        if (rz2Var instanceof dh4) {
+                            dh4Var = (dh4) rz2Var;
+                            int i2 = dh4Var.h;
+                            if ((i2 & TLObject.FLAG_31) != 0) {
+                                dh4Var.h = i2 - TLObject.FLAG_31;
+                                Object obj = dh4Var.e;
+                                i = dh4Var.h;
+                                m03Var = m03.a;
+                                if (i != 0) {
+                                    a9f.b(obj);
+                                    if (this.e.get()) {
+                                        prb.b("StorageConnection has already been disposed.");
+                                        return null;
+                                    }
+                                    File file3 = this.a;
+                                    File parentFile = file3.getCanonicalFile().getParentFile();
+                                    if (parentFile != null) {
+                                        parentFile.mkdirs();
+                                        if (!parentFile.isDirectory()) {
+                                            vg.f(file3, "Unable to create parent directories of ");
+                                            return null;
+                                        }
+                                    }
+                                    dh4Var.a = this;
+                                    dh4Var.b = ib3Var;
+                                    jq7 jq7Var = this.f;
+                                    dh4Var.c = jq7Var;
+                                    dh4Var.h = 1;
+                                    if (jq7Var.d(dh4Var) != m03Var) {
+                                        hq7Var = jq7Var;
+                                        gw4Var = ib3Var;
+                                    }
+                                    return m03Var;
+                                }
+                                if (i != 1) {
+                                    if (i != 2) {
+                                        prb.b("call to 'resume' before 'invoke' with coroutine");
+                                        return null;
+                                    }
+                                    ph4Var2 = dh4Var.d;
+                                    file2 = (File) dh4Var.c;
+                                    hq7Var = (hq7) dh4Var.b;
+                                    eh4Var = dh4Var.a;
+                                    try {
+                                        a9f.b(obj);
+                                        try {
+                                            ph4Var2.close();
+                                            th = null;
+                                        } catch (Throwable th2) {
+                                            th = th2;
+                                        }
+                                        if (th == null) {
+                                            throw th;
+                                        }
+                                        if (file2.exists()) {
+                                            File file4 = eh4Var.a;
+                                            if (!(Build.VERSION.SDK_INT >= 26 ? q10.g(file2, file4) : file2.renameTo(file4))) {
+                                                throw new IOException("Unable to rename " + file2 + " to " + eh4Var.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
+                                            }
+                                        }
+                                        ((jq7) hq7Var).f(null);
+                                        return mjc.a;
+                                    } catch (Throwable th3) {
+                                        th = th3;
+                                        try {
+                                            ph4Var2.close();
+                                        } catch (Throwable th4) {
+                                            uve.a(th, th4);
+                                        }
+                                        throw th;
+                                    }
+                                }
+                                hq7 hq7Var2 = (hq7) dh4Var.c;
+                                gw4 gw4Var2 = (gw4) dh4Var.b;
+                                eh4 eh4Var2 = dh4Var.a;
+                                a9f.b(obj);
+                                hq7Var = hq7Var2;
+                                this = eh4Var2;
+                                gw4Var = gw4Var2;
+                                file = new File(this.a.getAbsolutePath() + ".tmp");
+                                sha shaVar = this.b;
+                                shaVar.getClass();
+                                ph4Var = new ph4(file, shaVar);
+                                dh4Var.a = this;
+                                dh4Var.b = hq7Var;
+                                dh4Var.c = file;
+                                dh4Var.d = ph4Var;
+                                dh4Var.h = 2;
+                                if (gw4Var.invoke(ph4Var, dh4Var) != m03Var) {
+                                    eh4Var = this;
+                                    file2 = file;
+                                    ph4Var2 = ph4Var;
+                                    ph4Var2.close();
+                                    th = null;
+                                    if (th == null) {
+                                    }
+                                }
+                                return m03Var;
+                            }
+                        }
+                        dh4Var.a = this;
+                        dh4Var.b = hq7Var;
+                        dh4Var.c = file;
+                        dh4Var.d = ph4Var;
+                        dh4Var.h = 2;
+                        if (gw4Var.invoke(ph4Var, dh4Var) != m03Var) {
+                        }
+                        return m03Var;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        ph4Var2 = ph4Var;
+                        ph4Var2.close();
+                        throw th;
+                    }
+                    sha shaVar2 = this.b;
+                    shaVar2.getClass();
+                    ph4Var = new ph4(file, shaVar2);
+                } catch (IOException e) {
+                    e = e;
+                    if (file.exists()) {
+                        file.delete();
+                    }
+                    throw e;
                 }
-                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
-                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                    Log.d("FirebaseCrashlytics", str, null);
-                }
-                file.delete();
+                file = new File(this.a.getAbsolutePath() + ".tmp");
+            } catch (Throwable th6) {
+                ((jq7) hq7Var).f(null);
+                throw th6;
             }
-            if (!file.mkdirs()) {
-                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
+            if (i != 0) {
             }
+        } catch (IOException e2) {
+            e = e2;
+            file = ib3Var;
         }
+        dh4Var = new dh4(this, rz2Var);
+        Object obj2 = dh4Var.e;
+        i = dh4Var.h;
+        m03Var = m03.a;
     }
 
-    public static boolean f(File file) {
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                f(file2);
-            }
-        }
-        return file.delete();
-    }
-
-    public static List g(Object[] objArr) {
-        return objArr == null ? Collections.EMPTY_LIST : Arrays.asList(objArr);
-    }
-
-    public final void a(String str) {
-        File file = new File((File) this.b, str);
-        if (file.exists() && f(file)) {
-            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str2, null);
-            }
-        }
-    }
-
-    public final File b(String str, String str2) {
-        File file = new File((File) this.d, str);
-        file.mkdirs();
-        return new File(file, str2);
-    }
-
-    public final void d(int i, int i2, float f, float f2, boolean z, float[] fArr) {
-        float f3;
-        float f4;
-        float[] fArr2 = (float[]) this.d;
-        float[] fArr3 = (float[]) this.c;
-        float[] fArr4 = (float[]) this.b;
-        float[] fArr5 = (float[]) this.a;
-        float f5 = (i - i2) / 0.3902439f;
-        if (f5 <= 0.0f || f5 > i) {
-            f5 = i;
-        }
-        Matrix.perspectiveM(fArr5, 0, (float) Math.toDegrees(Math.atan(0.09100712590841677d * (i2 / Math.max(1.0f, f5 / 1.64f))) * 2.0d), i / Math.max(1, i2), 0.1f, 20.0f);
-        Matrix.setLookAtM(fArr4, 0, 0.0f, 0.0f, 6.7f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
-        Matrix.setIdentityM(fArr3, 0);
-        Matrix.rotateM(fArr3, 0, -f, 1.0f, 0.0f, 0.0f);
-        Matrix.rotateM(fArr3, 0, -f2, 0.0f, 1.0f, 0.0f);
-        Matrix.rotateM(fArr3, 0, 90.0f, 0.0f, 1.0f, 0.0f);
-        Matrix.translateM(fArr3, 0, -0.02f, 0.0f, 0.0f);
-        Matrix.scaleM(fArr3, 0, 0.965f, 0.965f, 0.965f);
-        Matrix.multiplyMM(fArr2, 0, fArr4, 0, fArr3, 0);
-        Matrix.multiplyMM((float[]) this.e, 0, fArr5, 0, fArr2, 0);
-        if (z) {
-            f3 = 0.0125f;
-            f4 = 1.0f;
-        } else {
-            f3 = -0.0125f;
-            f4 = -1.0f;
-        }
-        float f6 = -f4;
-        e(f3, 0.618561f, f4, i, i2, fArr, 0);
-        e(f3, 0.618561f, f6, i, i2, fArr, 2);
-        e(f3, -0.593561f, f6, i, i2, fArr, 4);
-        e(f3, -0.593561f, f4, i, i2, fArr, 6);
-    }
-
-    public final float e(float f, float f2, float f3, int i, int i2, float[] fArr, int i3) {
-        float[] fArr2 = (float[]) this.f;
-        fArr2[0] = f;
-        fArr2[1] = f2;
-        fArr2[2] = f3;
-        fArr2[3] = 1.0f;
-        float[] fArr3 = (float[]) this.h;
-        Matrix.multiplyMV(fArr3, 0, (float[]) this.e, 0, fArr2, 0);
-        float f4 = 1.0f / fArr3[3];
-        fArr[i3] = o40.y(fArr3[0], f4, 0.5f, 0.5f) * i;
-        fArr[i3 + 1] = ds1.i(fArr3[1], f4, 0.5f, 0.5f) * i2;
-        return fArr3[2] * f4;
-    }
-
-    @Override // w59
-    public final Object get() {
-        return new fta((eka) ((v59) this.a).get(), (bja) ((v59) this.b).get(), (aja) ((v59) this.c).get(), (s1c) ((v59) this.d).get(), (ja3) ((v59) this.e).get(), (cx8) ((v59) this.f).get(), (d03) ((vw5) this.h).a);
-    }
-
-    public eh4() {
-        this.a = new float[16];
-        this.b = new float[16];
-        this.c = new float[16];
-        this.d = new float[16];
-        this.e = new float[16];
-        this.f = new float[4];
-        this.h = new float[4];
+    @Override // dm2
+    public final void close() {
+        this.e.set(true);
+        this.d.invoke();
     }
 }

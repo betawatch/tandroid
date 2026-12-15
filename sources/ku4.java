@@ -1,14 +1,129 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ku4 extends RuntimeException {
-    public final bt4 a;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ku4(bt4 bt4Var, String str) {
-        super(str);
-        bt4Var.getClass();
-        this.a = bt4Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ku4 extends wrc {
+    public static final ule h = new ule();
+    public final boolean e;
+    public final HashMap b = new HashMap();
+    public final HashMap c = new HashMap();
+    public final HashMap d = new HashMap();
+    public boolean f = false;
+    public boolean g = false;
+
+    public ku4(boolean z) {
+        this.e = z;
+    }
+
+    @Override // wrc
+    public final void b() {
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "onCleared called for " + this);
+        }
+        this.f = true;
+    }
+
+    public final void c(dt4 dt4Var, boolean z) {
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "Clearing non-config state for " + dt4Var);
+        }
+        e(dt4Var.e, z);
+    }
+
+    public final void d(String str, boolean z) {
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "Clearing non-config state for saved state of Fragment " + str);
+        }
+        e(str, z);
+    }
+
+    public final void e(String str, boolean z) {
+        HashMap hashMap = this.c;
+        ku4 ku4Var = (ku4) hashMap.get(str);
+        if (ku4Var != null) {
+            if (z) {
+                ArrayList arrayList = new ArrayList();
+                arrayList.addAll(ku4Var.c.keySet());
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ku4Var.d((String) obj, true);
+                }
+            }
+            ku4Var.b();
+            hashMap.remove(str);
+        }
+        HashMap hashMap2 = this.d;
+        asc ascVar = (asc) hashMap2.get(str);
+        if (ascVar != null) {
+            ascVar.a();
+            hashMap2.remove(str);
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ku4.class != obj.getClass()) {
+            return false;
+        }
+        ku4 ku4Var = (ku4) obj;
+        return this.b.equals(ku4Var.b) && this.c.equals(ku4Var.c) && this.d.equals(ku4Var.d);
+    }
+
+    public final void f(dt4 dt4Var) {
+        if (this.g) {
+            if (hu4.K(2)) {
+                Log.v("FragmentManager", "Ignoring removeRetainedFragment as the state is already saved");
+            }
+        } else {
+            if (this.b.remove(dt4Var.e) == null || !hu4.K(2)) {
+                return;
+            }
+            Log.v("FragmentManager", "Updating retained Fragments: Removed " + dt4Var);
+        }
+    }
+
+    public final int hashCode() {
+        return this.d.hashCode() + ((this.c.hashCode() + (this.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FragmentManagerViewModel{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append("} Fragments (");
+        Iterator it = this.b.values().iterator();
+        while (it.hasNext()) {
+            sb.append(it.next());
+            if (it.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(") Child Non Config (");
+        Iterator it2 = this.c.keySet().iterator();
+        while (it2.hasNext()) {
+            sb.append((String) it2.next());
+            if (it2.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(") ViewModelStores (");
+        Iterator it3 = this.d.keySet().iterator();
+        while (it3.hasNext()) {
+            sb.append((String) it3.next());
+            if (it3.hasNext()) {
+                sb.append(", ");
+            }
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

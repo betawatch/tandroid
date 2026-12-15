@@ -15,9 +15,9 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class n91 extends View implements nb4 {
+public final class n91 extends View implements pb4 {
     public final /* synthetic */ byte a;
     public Object b;
     public Object c;
@@ -30,7 +30,7 @@ public final class n91 extends View implements nb4 {
         this.b = paint;
         Paint paint2 = new Paint(1);
         this.c = paint2;
-        paint.setColor(vxb.p1(0.13f, i));
+        paint.setColor(cyb.p1(0.13f, i));
         paint2.setColor(i);
         paint2.setStyle(Paint.Style.STROKE);
         paint2.setStrokeWidth(bm.M(1.33f));
@@ -49,14 +49,14 @@ public final class n91 extends View implements nb4 {
     public final void dispatchDraw(Canvas canvas) {
         switch (this.a) {
             case 8:
-                od5 od5Var = (od5) this.c;
-                float measuredWidth = od5Var.e0.getMeasuredWidth();
-                x63 x63Var = od5Var.d0;
-                float measuredWidth2 = (od5Var.f0.getMeasuredWidth() * x63Var.g) + ((1.0f - x63Var.g) * measuredWidth);
+                qd5 qd5Var = (qd5) this.c;
+                float measuredWidth = qd5Var.e0.getMeasuredWidth();
+                x63 x63Var = qd5Var.d0;
+                float measuredWidth2 = (qd5Var.f0.getMeasuredWidth() * x63Var.g) + ((1.0f - x63Var.g) * measuredWidth);
                 canvas.save();
-                tv9 tv9Var = (tv9) this.b;
-                tv9Var.setBounds(0, 0, bm.M(50.0f) + ((int) measuredWidth2), getMeasuredHeight());
-                tv9Var.draw(canvas);
+                wv9 wv9Var = (wv9) this.b;
+                wv9Var.setBounds(0, 0, bm.M(50.0f) + ((int) measuredWidth2), getMeasuredHeight());
+                wv9Var.draw(canvas);
                 super.dispatchDraw(canvas);
                 break;
             case 9:
@@ -65,7 +65,7 @@ public final class n91 extends View implements nb4 {
                 break;
             case 10:
                 super.dispatchDraw(canvas);
-                ((ActionBarLayout) ((dr5) this.b)).n(canvas, ov7.d4, 0);
+                ((ActionBarLayout) ((fr5) this.b)).n(canvas, rv7.d4, 0);
                 break;
         }
     }
@@ -75,7 +75,7 @@ public final class n91 extends View implements nb4 {
         switch (this.a) {
             case 8:
                 super.drawableStateChanged();
-                ((tv9) this.b).setState(getDrawableState());
+                ((wv9) this.b).setState(getDrawableState());
                 break;
             default:
                 super.drawableStateChanged();
@@ -88,7 +88,7 @@ public final class n91 extends View implements nb4 {
         switch (this.a) {
             case 8:
                 super.jumpDrawablesToCurrentState();
-                ((tv9) this.b).jumpToCurrentState();
+                ((wv9) this.b).jumpToCurrentState();
                 break;
             default:
                 super.jumpDrawablesToCurrentState();
@@ -127,7 +127,7 @@ public final class n91 extends View implements nb4 {
             case 2:
                 gm0 gm0Var = (gm0) this.b;
                 Paint paint2 = gm0Var.x;
-                rxb rxbVar = gm0Var.y;
+                yxb yxbVar = gm0Var.y;
                 Paint paint3 = gm0Var.w;
                 boolean z = gm0Var.b;
                 View view2 = gm0Var.c;
@@ -221,19 +221,19 @@ public final class n91 extends View implements nb4 {
                                                 gm0Var.e[i2] = Bitmap.createBitmap((int) (measuredWidth / 15.0f), (int) (measuredHeight / 15.0f), Bitmap.Config.ARGB_8888);
                                                 gm0Var.j[i2] = new Canvas(gm0Var.e[i2]);
                                             } catch (Exception e) {
-                                                zf4.g(e, true);
+                                                bg4.g(e, true);
                                                 bm.f3(new uz(gm0Var, (byte) 12));
                                                 return;
                                             }
                                         }
                                         if (i2 == 1) {
-                                            gm0Var.e[i2].eraseColor(vxb.u0(vxb.X5, rxbVar));
+                                            gm0Var.e[i2].eraseColor(cyb.u0(cyb.X5, yxbVar));
                                         }
                                         gm0Var.j[i2].save();
                                         gm0Var.j[i2].scale(0.06666667f, 0.06666667f, 0.0f, 0.0f);
                                         Drawable background = view.getBackground();
                                         if (background == null) {
-                                            background = rxbVar instanceof ew1 ? ((ew1) rxbVar).m() : vxb.q0();
+                                            background = yxbVar instanceof ew1 ? ((ew1) yxbVar).m() : cyb.q0();
                                         }
                                         View view3 = view;
                                         view3.setTag(67108867, Integer.valueOf(i2));
@@ -259,12 +259,12 @@ public final class n91 extends View implements nb4 {
                                     gm0Var.v.c = n91Var.getMeasuredHeight();
                                     fm0 fm0Var = gm0Var.v;
                                     if (fm0Var.b != 0 && fm0Var.c != 0) {
-                                        rr3 rr3Var = gm0Var.a;
-                                        if (rr3Var == null) {
-                                            rr3Var = new rr3("blur_thread_" + gm0Var, true);
-                                            gm0Var.a = rr3Var;
+                                        tr3 tr3Var = gm0Var.a;
+                                        if (tr3Var == null) {
+                                            tr3Var = new tr3("blur_thread_" + gm0Var, true);
+                                            gm0Var.a = tr3Var;
                                         }
-                                        rr3Var.postRunnable(gm0Var.v);
+                                        tr3Var.postRunnable(gm0Var.v);
                                         break;
                                     } else {
                                         gm0Var.k = false;
@@ -313,11 +313,11 @@ public final class n91 extends View implements nb4 {
                 break;
             case 6:
                 canvas2.drawColor(855638016);
-                fi4 fi4Var = (fi4) this.c;
-                FrameLayout frameLayout = fi4Var.a;
+                hi4 hi4Var = (hi4) this.c;
+                FrameLayout frameLayout = hi4Var.a;
                 FrameLayout frameLayout2 = (FrameLayout) this.b;
-                float[] fArr = fi4Var.E;
-                zh4.a(frameLayout, frameLayout2, fArr);
+                float[] fArr = hi4Var.E;
+                bi4.a(frameLayout, frameLayout2, fArr);
                 canvas2.save();
                 float y = frameLayout.getY() + ((View) frameLayout.getParent()).getY();
                 if (y < 1.0f) {
@@ -329,28 +329,28 @@ public final class n91 extends View implements nb4 {
                 break;
             case 7:
                 Paint paint7 = (Paint) this.b;
-                ah5 ah5Var = (ah5) this.c;
-                boolean z3 = ah5Var.F;
-                float f6 = ah5Var.G;
+                ch5 ch5Var = (ch5) this.c;
+                boolean z3 = ch5Var.F;
+                float f6 = ch5Var.G;
                 if (z3) {
                     if (f6 != 1.0f) {
                         float f7 = f6 + 0.064f;
-                        ah5Var.G = f7;
+                        ch5Var.G = f7;
                         if (f7 > 1.0f) {
-                            ah5Var.G = 1.0f;
+                            ch5Var.G = 1.0f;
                         }
                         invalidate();
                     }
                 } else if (f6 != 0.0f) {
                     float f8 = f6 - 0.064f;
-                    ah5Var.G = f8;
+                    ch5Var.G = f8;
                     if (f8 < 0.0f) {
-                        ah5Var.G = 0.0f;
+                        ch5Var.G = 0.0f;
                     }
                     invalidate();
                 }
-                paint7.setColor(hp2.f(ah5Var.G, 1711607061, 1714752530));
-                canvas2.drawCircle(getMeasuredWidth() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(25.0f), (bm.M(5.0f) * ah5Var.G) + bm.M(35.0f), paint7);
+                paint7.setColor(hp2.f(ch5Var.G, 1711607061, 1714752530));
+                canvas2.drawCircle(getMeasuredWidth() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(25.0f), (bm.M(5.0f) * ch5Var.G) + bm.M(35.0f), paint7);
                 break;
             case 8:
             case 10:
@@ -359,20 +359,20 @@ public final class n91 extends View implements nb4 {
                 break;
             case 9:
                 Paint paint8 = (Paint) this.b;
-                ej5 ej5Var = (ej5) this.c;
-                if (ej5Var.d != null && ej5Var.n.getVisibility() == 0 && ej5Var.d.getImageReceiver().E()) {
-                    paint8.setAlpha((int) (ej5Var.n.getAlpha() * ej5Var.d.getImageReceiver().i1 * 85.0f));
+                gj5 gj5Var = (gj5) this.c;
+                if (gj5Var.d != null && gj5Var.n.getVisibility() == 0 && gj5Var.d.getImageReceiver().E()) {
+                    paint8.setAlpha((int) (gj5Var.n.getAlpha() * gj5Var.d.getImageReceiver().i1 * 85.0f));
                     canvas2.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint8);
                     break;
                 }
                 break;
             case 11:
                 canvas2.drawColor(855638016);
-                xb6 xb6Var = (xb6) this.c;
-                FrameLayout frameLayout3 = xb6Var.n;
+                zb6 zb6Var = (zb6) this.c;
+                FrameLayout frameLayout3 = zb6Var.n;
                 FrameLayout frameLayout4 = (FrameLayout) this.b;
-                float[] fArr2 = xb6Var.J;
-                xb6.a(frameLayout3, frameLayout4, fArr2);
+                float[] fArr2 = zb6Var.J;
+                zb6.a(frameLayout3, frameLayout4, fArr2);
                 canvas2.save();
                 float y2 = frameLayout3.getY() + ((View) frameLayout3.getParent()).getY();
                 if (y2 < 1.0f) {
@@ -398,9 +398,9 @@ public final class n91 extends View implements nb4 {
                 break;
             case 13:
                 Paint paint9 = (Paint) this.b;
-                vm6 vm6Var = (vm6) this.c;
-                pj1 pj1Var = vm6Var.r;
-                vc0 vc0Var3 = vm6Var.e;
+                xm6 xm6Var = (xm6) this.c;
+                pj1 pj1Var = xm6Var.r;
+                vc0 vc0Var3 = xm6Var.e;
                 if (vc0Var3 != null && pj1Var.getVisibility() == 0) {
                     paint9.setAlpha((int) (pj1Var.getAlpha() * vc0Var3.getImageReceiver().i1 * 85.0f));
                     canvas2.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, getMeasuredWidth() / 2.0f, paint9);
@@ -408,7 +408,7 @@ public final class n91 extends View implements nb4 {
                 }
                 break;
             case 14:
-                lh6 lh6Var = (lh6) this.b;
+                nh6 nh6Var = (nh6) this.b;
                 super.onDraw(canvas);
                 gn gnVar = (gn) this.c;
                 gnVar.a = this;
@@ -422,10 +422,10 @@ public final class n91 extends View implements nb4 {
                     }
                     RectF rectF = bm.P;
                     rectF.set(0.0f, 0.0f, getLayoutParams().width, getMeasuredHeight());
-                    lh6Var.f(rectF);
-                    lh6Var.k(24.0f);
-                    lh6Var.h(hp2.o(-1, 20), hp2.o(-1, 50), hp2.o(-1, 50), hp2.o(-1, 70));
-                    lh6Var.draw(canvas2);
+                    nh6Var.f(rectF);
+                    nh6Var.k(24.0f);
+                    nh6Var.h(hp2.o(-1, 20), hp2.o(-1, 50), hp2.o(-1, 50), hp2.o(-1, 70));
+                    nh6Var.draw(canvas2);
                     invalidate();
                     canvas2.restore();
                     break;
@@ -435,19 +435,19 @@ public final class n91 extends View implements nb4 {
                 Paint paint10 = (Paint) this.b;
                 paint10.setStrokeWidth(bm.O(1.66f));
                 canvas2.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, bm.M(10.0f), paint10);
-                do8 do8Var = (do8) this.c;
-                do8Var.setBounds(0, 0, bm.M(10.0f), bm.M(10.0f));
+                go8 go8Var = (go8) this.c;
+                go8Var.setBounds(0, 0, bm.M(10.0f), bm.M(10.0f));
                 canvas2.save();
                 canvas2.translate((getWidth() - bm.M(10.0f)) / 2.0f, (getHeight() - bm.M(10.0f)) / 2.0f);
-                do8Var.draw(canvas2);
+                go8Var.draw(canvas2);
                 canvas2.restore();
                 break;
             case 16:
-                if (!((jaa) this.c).R0) {
+                if (!((maa) this.c).R0) {
                     dispatchDraw(canvas);
                     break;
                 } else {
-                    canvas2.drawColor(vxb.u0(vxb.A8, (rxb) this.b));
+                    canvas2.drawColor(cyb.u0(cyb.A8, (yxb) this.b));
                     break;
                 }
             case 17:
@@ -463,13 +463,13 @@ public final class n91 extends View implements nb4 {
                 canvas2.drawLine(M2 + f10 + bm.M(0.5f), M3 + f10 + bm.M(0.5f), width3 + bm.M(3.6f), height2 + bm.M(3.6f), paint11);
                 break;
             case 18:
-                p0c p0cVar = (p0c) this.c;
-                int currentItem = p0cVar.l0.getCurrentItem();
+                w0c w0cVar = (w0c) this.c;
+                int currentItem = w0cVar.l0.getCurrentItem();
                 Paint paint12 = (Paint) this.b;
-                int i3 = vxb.mf;
-                paint12.setColor(p0cVar.d ? vxb.C0(i3) : p0cVar.getThemedColor(i3));
+                int i3 = cyb.mf;
+                paint12.setColor(w0cVar.d ? cyb.C0(i3) : w0cVar.getThemedColor(i3));
                 while (i < 2) {
-                    paint12.setAlpha(i == currentItem ? ov7.d4 : ov7.K1);
+                    paint12.setAlpha(i == currentItem ? rv7.d4 : rv7.K1);
                     canvas2.drawCircle(bm.M((i * 15) + 3), bm.M(4.0f), bm.M(3.0f), paint12);
                     i++;
                 }
@@ -478,12 +478,12 @@ public final class n91 extends View implements nb4 {
                 super.onDraw(canvas);
                 int save = canvas2.save();
                 canvas2.scale(getWidth() / 336.0f, getHeight() / 205.0f);
-                b1d b1dVar = ((f1d) this.c).b;
+                k1d k1dVar = ((o1d) this.c).b;
                 float[] fArr3 = (float[]) this.b;
-                if (b1dVar != null) {
-                    b1dVar.h(canvas2, fArr3);
+                if (k1dVar != null) {
+                    k1dVar.h(canvas2, fArr3);
                 } else {
-                    canvas2.drawColor(t2d.a(-16216082, fArr3));
+                    canvas2.drawColor(c3d.a(-16216082, fArr3));
                 }
                 canvas2.restoreToCount(save);
                 break;
@@ -535,7 +535,7 @@ public final class n91 extends View implements nb4 {
                 break;
             case 7:
                 super.setAlpha(f);
-                ((ah5) this.c).d.setAlpha(f);
+                ((ch5) this.c).d.setAlpha(f);
                 break;
             default:
                 super.setAlpha(f);
@@ -548,7 +548,7 @@ public final class n91 extends View implements nb4 {
         switch (this.a) {
             case 7:
                 super.setScaleX(f);
-                ((ah5) this.c).d.setScaleX(f);
+                ((ch5) this.c).d.setScaleX(f);
                 break;
             default:
                 super.setScaleX(f);
@@ -561,7 +561,7 @@ public final class n91 extends View implements nb4 {
         switch (this.a) {
             case 7:
                 super.setScaleY(f);
-                ((ah5) this.c).d.setScaleY(f);
+                ((ch5) this.c).d.setScaleY(f);
                 break;
             default:
                 super.setScaleY(f);
@@ -574,7 +574,7 @@ public final class n91 extends View implements nb4 {
         switch (this.a) {
             case 7:
                 super.setTranslationY(f);
-                ((ah5) this.c).d.setTranslationY(f);
+                ((ch5) this.c).d.setTranslationY(f);
                 break;
             default:
                 super.setTranslationY(f);
@@ -599,34 +599,34 @@ public final class n91 extends View implements nb4 {
         }
     }
 
+    @Override // pb4
+    public final void u(int i, float f, float f2, qb4 qb4Var) {
+        setVisibility(f > 0.0f ? 0 : 8);
+        setAlpha(f);
+    }
+
     @Override // android.view.View
     public final boolean verifyDrawable(Drawable drawable) {
         switch (this.a) {
             case 8:
-                return ((tv9) this.b) == drawable || super.verifyDrawable(drawable);
+                return ((wv9) this.b) == drawable || super.verifyDrawable(drawable);
             case 15:
-                return drawable == ((do8) this.c) || super.verifyDrawable(drawable);
+                return drawable == ((go8) this.c) || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
     }
 
-    @Override // nb4
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        setVisibility(f > 0.0f ? 0 : 8);
-        setAlpha(f);
-    }
-
-    @Override // nb4
-    public final void F(float f, int i) {
+    @Override // pb4
+    public final void E(float f, int i) {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(Context context, dr5 dr5Var) {
+    public n91(Context context, fr5 fr5Var) {
         super(context);
         this.a = (byte) 10;
         this.c = new on0(0, this, f73.h, 380L, true);
-        this.b = dr5Var;
+        this.b = fr5Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -635,13 +635,13 @@ public final class n91 extends View implements nb4 {
         this.a = (byte) 15;
         Paint paint = new Paint(1);
         this.b = paint;
-        do8 do8Var = new do8(10);
-        this.c = do8Var;
+        go8 go8Var = new go8(10);
+        this.c = go8Var;
         paint.setColor(-1);
         paint.setShadowLayer(1.0f, 0.0f, 0.0f, 419430400);
         paint.setStyle(Paint.Style.STROKE);
-        do8Var.setCallback(this);
-        do8Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        go8Var.setCallback(this);
+        go8Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -661,10 +661,10 @@ public final class n91 extends View implements nb4 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(ah5 ah5Var, Context context) {
+    public n91(ch5 ch5Var, Context context) {
         super(context);
         this.a = (byte) 7;
-        this.c = ah5Var;
+        this.c = ch5Var;
         this.b = new Paint(1);
     }
 
@@ -676,34 +676,34 @@ public final class n91 extends View implements nb4 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(f1d f1dVar, Context context) {
+    public n91(o1d o1dVar, Context context) {
         super(context);
         this.a = (byte) 19;
-        this.c = f1dVar;
+        this.c = o1dVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(p0c p0cVar, Context context) {
+    public n91(w0c w0cVar, Context context) {
         super(context);
         this.a = (byte) 18;
-        this.c = p0cVar;
+        this.c = w0cVar;
         this.b = new Paint(1);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(bf8 bf8Var, Context context) {
+    public n91(ef8 ef8Var, Context context) {
         super(context);
         this.a = (byte) 14;
-        this.b = new lh6();
+        this.b = new nh6();
         this.c = new gn(250L, f73.f);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n91(gw1 gw1Var, Context context, View view, rxb rxbVar) {
+    public n91(gw1 gw1Var, Context context, View view, yxb yxbVar) {
         super(context);
         this.a = (byte) 2;
         this.c = gw1Var;
-        gm0 gm0Var = new gm0(view, this, rxbVar);
+        gm0 gm0Var = new gm0(view, this, yxbVar);
         this.b = gm0Var;
         gm0Var.p = false;
         gm0Var.n = true;

@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class f6a {
-    public final byte a;
-    public byte b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public interface f6a {
+    void finish();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public f6a(int i) {
-        this.a = i;
-    }
+    void h(float f);
+
+    void w(ki3 ki3Var);
 }

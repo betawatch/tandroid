@@ -1,59 +1,71 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hi9 extends iv5 {
-    public final transient av5 d;
+public final class hi9 extends ou5 {
+    public static final hi9 r = new hi9();
+    public final transient Object d;
     public final transient Object[] e;
     public final transient boolean f;
     public final transient int h;
+    public final transient hi9 n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hi9(av5 av5Var, Object[] objArr, int i, int i2) {
-        this.d = av5Var;
+    public hi9(int i, Object[] objArr) {
         this.e = objArr;
-        this.f = i;
-        this.h = i2;
-    }
-
-    @Override // qu5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.d.get(key))) {
-                return true;
-            }
+        this.h = i;
+        this.f = false;
+        int o = i >= 2 ? kv5.o(i) : 0;
+        Object h = ni9.h(objArr, i, o, 0);
+        if (h instanceof Object[]) {
+            throw ((bv5) ((Object[]) h)[2]).a();
         }
-        return false;
+        this.d = h;
+        Object h2 = ni9.h(objArr, i, o, 1);
+        if (h2 instanceof Object[]) {
+            throw ((bv5) ((Object[]) h2)[2]).a();
+        }
+        this.n = new hi9(h2, objArr, i, this);
     }
 
-    @Override // qu5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    @Override // cv5
+    public final ki9 c() {
+        boolean z = this.f;
+        return new ki9(this, this.e, z ? 1 : 0, this.h);
     }
 
-    @Override // qu5
-    public final boolean m() {
-        return true;
+    @Override // cv5
+    public final li9 d() {
+        boolean z = this.f;
+        return new li9(this, new mi9(z ? 1 : 0, this.h, this.e));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final ujc iterator() {
-        return h().listIterator(0);
+    @Override // cv5, java.util.Map
+    public final Object get(Object obj) {
+        Object i = ni9.i(this.d, this.e, this.h, this.f ? 1 : 0, obj);
+        if (i == null) {
+            return null;
+        }
+        return i;
     }
 
-    @Override // iv5
-    public final wu5 r() {
-        return new gi9(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.Map
     public final int size() {
         return this.h;
+    }
+
+    public hi9() {
+        this.d = null;
+        this.e = new Object[0];
+        this.f = false;
+        this.h = 0;
+        this.n = this;
+    }
+
+    public hi9(Object obj, Object[] objArr, int i, hi9 hi9Var) {
+        this.d = obj;
+        this.e = objArr;
+        this.f = true;
+        this.h = i;
+        this.n = hi9Var;
     }
 }

@@ -1,28 +1,19 @@
 // default package
 
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class xze {
-    public static volatile xze a;
-    public static volatile xze b;
-    public static final xze c;
+public final class xze implements fz7 {
+    public static final xze a = new xze();
 
     static {
-        xze xzeVar = new xze();
-        Map map = Collections.EMPTY_MAP;
-        c = xzeVar;
+        j4c.y(j4c.q(c0e.class, j4c.u(j4c.q(c0e.class, new uyd(1)), 2)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (xze.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

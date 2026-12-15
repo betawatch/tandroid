@@ -34,7 +34,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ee2 {
     public int A;
@@ -59,10 +59,10 @@ public final class ee2 {
     public Drawable h;
     public int i;
     public s03 j;
-    public rq8 k;
-    public np8 l;
-    public dq8 m;
-    public dq8 n;
+    public uq8 k;
+    public qp8 l;
+    public gq8 m;
+    public gq8 n;
     public int o;
     public int p;
     public int q;
@@ -113,9 +113,9 @@ public final class ee2 {
         boolean z4;
         CharacterStyle[] characterStyleArr;
         CharacterStyle[] characterStyleArr2;
-        wj9 wj9Var;
+        zj9 zj9Var;
         yd2 yd2Var = this.a;
-        ad6 ad6Var = yd2Var.x4;
+        cd6 cd6Var = yd2Var.x4;
         fe2 fe2Var = yd2Var.Ab;
         if ((this.d instanceof Spannable) && yd2Var.t3 != null && yd2Var.w4 == -1 && !yd2Var.wc) {
             boolean z5 = true;
@@ -128,117 +128,117 @@ public final class ee2 {
                     float f4 = O1;
                     float f5 = yd2Var.y5;
                     if (f4 >= f5) {
-                        va7 va7Var = yd2Var.t3;
-                        if (f2 <= f3 + va7Var.c && f4 <= f5 + va7Var.c(fe2Var)) {
+                        ya7 ya7Var = yd2Var.t3;
+                        if (f2 <= f3 + ya7Var.c && f4 <= f5 + ya7Var.c(fe2Var)) {
                             int i = (int) (f4 - yd2Var.y5);
                             int i2 = 0;
-                            for (int i3 = 0; i3 < yd2Var.t3.f.size() && ((ua7) yd2Var.t3.f.get(i3)).r(yd2Var.t3.f, fe2Var) <= i; i3++) {
+                            for (int i3 = 0; i3 < yd2Var.t3.f.size() && ((xa7) yd2Var.t3.f.get(i3)).r(yd2Var.t3.f, fe2Var) <= i; i3++) {
                                 i2 = i3;
                             }
                             try {
-                                ua7 ua7Var = (ua7) yd2Var.t3.f.get(i2);
+                                xa7 xa7Var = (xa7) yd2Var.t3.f.get(i2);
                                 float f6 = yd2Var.x5;
-                                if (ua7Var.n()) {
+                                if (xa7Var.n()) {
                                     try {
                                         f = yd2Var.t3.e;
                                     } catch (Exception e) {
                                         e = e;
                                         z = true;
-                                        zf4.g(e, z);
+                                        bg4.g(e, z);
                                         return false;
                                     }
                                 } else {
                                     f = 0.0f;
                                 }
                                 int i4 = (int) (f2 - (f6 - f));
-                                int r = (int) (i - ua7Var.r(yd2Var.t3.f, fe2Var));
-                                int lineForVertical = ua7Var.e.getLineForVertical(r);
+                                int r = (int) (i - xa7Var.r(yd2Var.t3.f, fe2Var));
+                                int lineForVertical = xa7Var.e.getLineForVertical(r);
                                 int i5 = 0;
                                 float f7 = i4;
-                                int offsetForHorizontal = ua7Var.n + ua7Var.e.getOffsetForHorizontal(lineForVertical, f7);
-                                float lineLeft = ua7Var.e.getLineLeft(lineForVertical);
-                                if (lineLeft <= f7 && lineLeft + ua7Var.e.getLineWidth(lineForVertical) >= f7) {
+                                int offsetForHorizontal = xa7Var.n + xa7Var.e.getOffsetForHorizontal(lineForVertical, f7);
+                                float lineLeft = xa7Var.e.getLineLeft(lineForVertical);
+                                if (lineLeft <= f7 && lineLeft + xa7Var.e.getLineWidth(lineForVertical) >= f7) {
                                     Spannable spannable = (Spannable) this.d;
                                     CharacterStyle[] characterStyleArr3 = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
                                     if (characterStyleArr3 == null || characterStyleArr3.length == 0) {
-                                        characterStyleArr3 = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, cic.class);
+                                        characterStyleArr3 = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, jic.class);
                                         z2 = true;
                                     } else {
                                         z2 = false;
                                     }
                                     boolean z6 = characterStyleArr3 != null ? z2 : false;
                                     characterStyleArr3 = (CharacterStyle[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, bn.class);
-                                    if (characterStyleArr3.length != 0 && ((!(characterStyleArr3[0] instanceof aic) || aic.h) && !bm.D1())) {
+                                    if (characterStyleArr3.length != 0 && ((!(characterStyleArr3[0] instanceof hic) || hic.h) && !bm.D1())) {
                                         if (motionEvent.getAction() == 0) {
                                             CharacterStyle characterStyle2 = characterStyleArr3[0];
                                             if (characterStyle2 instanceof bn) {
                                                 bn bnVar2 = yd2Var.t4;
                                                 if (bnVar2 == null || bnVar2 != characterStyle2) {
-                                                    yd2Var.j3(1);
+                                                    yd2Var.k3(1);
                                                     yd2Var.t4 = (bn) characterStyleArr3[0];
                                                     yd2Var.y4 = 1;
                                                 }
                                             } else {
-                                                ed6 ed6Var = yd2Var.u4;
-                                                if (ed6Var == null || ed6Var.i != characterStyle2) {
-                                                    ad6Var.l(ed6Var, true);
+                                                gd6 gd6Var = yd2Var.u4;
+                                                if (gd6Var == null || gd6Var.i != characterStyle2) {
+                                                    cd6Var.l(gd6Var, true);
                                                     float[] fArr = yd2.ge;
-                                                    ed6 ed6Var2 = new ed6(characterStyleArr3[0], yd2Var.ic, f7, r, 0);
-                                                    yd2Var.u4 = ed6Var2;
-                                                    ed6Var2.d(vxb.u0(yd2Var.T5.Q3() ? vxb.xc : vxb.we, yd2Var.ic));
-                                                    if (ua7Var.J && (wj9Var = yd2Var.s8) != null) {
-                                                        yd2Var.u4.d(vxb.p1(vxb.I.o() ? 0.13f : 0.1f, wj9Var.h()));
+                                                    gd6 gd6Var2 = new gd6(characterStyleArr3[0], yd2Var.ic, f7, r, 0);
+                                                    yd2Var.u4 = gd6Var2;
+                                                    gd6Var2.d(cyb.u0(yd2Var.T5.Q3() ? cyb.xc : cyb.we, yd2Var.ic));
+                                                    if (xa7Var.J && (zj9Var = yd2Var.s8) != null) {
+                                                        yd2Var.u4.d(cyb.p1(cyb.I.o() ? 0.13f : 0.1f, zj9Var.h()));
                                                     }
                                                     yd2Var.z0 = i2;
                                                     yd2Var.y0 = -1;
                                                     yd2Var.y4 = 1;
                                                     try {
-                                                        tc6 b = yd2Var.u4.b();
+                                                        vc6 b = yd2Var.u4.b();
                                                         int[] Y1 = yd2.Y1(spannable, yd2Var.u4.i);
                                                         int i6 = Y1[0];
-                                                        int i7 = ua7Var.n;
+                                                        int i7 = xa7Var.n;
                                                         int i8 = i6 - i7;
                                                         Y1[0] = i8;
                                                         Y1[1] = Y1[1] - i7;
-                                                        b.d(ua7Var.e, i8, 0.0f);
-                                                        ua7Var.e.getSelectionPath(Y1[0], Y1[1], b);
-                                                        if (Y1[1] >= ua7Var.r) {
+                                                        b.d(xa7Var.e, i8, 0.0f);
+                                                        xa7Var.e.getSelectionPath(Y1[0], Y1[1], b);
+                                                        if (Y1[1] >= xa7Var.r) {
                                                             int i9 = i2 + 1;
                                                             while (i9 < yd2Var.t3.f.size()) {
-                                                                ua7 ua7Var2 = (ua7) yd2Var.t3.f.get(i9);
+                                                                xa7 xa7Var2 = (xa7) yd2Var.t3.f.get(i9);
                                                                 if (z6) {
                                                                     try {
-                                                                        int i10 = ua7Var2.n;
-                                                                        characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(i10, i10, cic.class);
+                                                                        int i10 = xa7Var2.n;
+                                                                        characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(i10, i10, jic.class);
                                                                     } catch (Exception e2) {
                                                                         e = e2;
                                                                         z4 = z5;
-                                                                        zf4.g(e, z4);
-                                                                        ad6Var.a(yd2Var.u4, Integer.valueOf(z4 ? 1 : 0));
+                                                                        bg4.g(e, z4);
+                                                                        cd6Var.a(yd2Var.u4, Integer.valueOf(z4 ? 1 : 0));
                                                                         yd2Var.vc = z4;
                                                                         yd2Var.invalidate();
                                                                         return z4;
                                                                     }
                                                                 } else {
-                                                                    int i11 = ua7Var2.n;
+                                                                    int i11 = xa7Var2.n;
                                                                     characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(i11, i11, ClickableSpan.class);
                                                                 }
                                                                 if (characterStyleArr2 == null || characterStyleArr2.length == 0) {
                                                                     break;
                                                                 }
                                                                 CharacterStyle characterStyle3 = characterStyleArr2[i5];
-                                                                ed6 ed6Var3 = yd2Var.u4;
-                                                                if (characterStyle3 != ed6Var3.i) {
+                                                                gd6 gd6Var3 = yd2Var.u4;
+                                                                if (characterStyle3 != gd6Var3.i) {
                                                                     z3 = z5;
                                                                     break;
                                                                 }
-                                                                tc6 b2 = ed6Var3.b();
+                                                                vc6 b2 = gd6Var3.b();
                                                                 z3 = z5;
                                                                 try {
-                                                                    b2.d(ua7Var2.e, i5, ua7Var2.r(yd2Var.t3.f, fe2Var) - ua7Var.r(yd2Var.t3.f, fe2Var));
-                                                                    int i12 = (Y1[z3 ? 1 : 0] + ua7Var.n) - ua7Var2.n;
-                                                                    ua7Var2.e.getSelectionPath(0, i12, b2);
-                                                                    if (i12 < ua7Var2.r - 1) {
+                                                                    b2.d(xa7Var2.e, i5, xa7Var2.r(yd2Var.t3.f, fe2Var) - xa7Var.r(yd2Var.t3.f, fe2Var));
+                                                                    int i12 = (Y1[z3 ? 1 : 0] + xa7Var.n) - xa7Var2.n;
+                                                                    xa7Var2.e.getSelectionPath(0, i12, b2);
+                                                                    if (i12 < xa7Var2.r - 1) {
                                                                         break;
                                                                     }
                                                                     i9++;
@@ -247,8 +247,8 @@ public final class ee2 {
                                                                 } catch (Exception e3) {
                                                                     e = e3;
                                                                     z4 = z3;
-                                                                    zf4.g(e, z4);
-                                                                    ad6Var.a(yd2Var.u4, Integer.valueOf(z4 ? 1 : 0));
+                                                                    bg4.g(e, z4);
+                                                                    cd6Var.a(yd2Var.u4, Integer.valueOf(z4 ? 1 : 0));
                                                                     yd2Var.vc = z4;
                                                                     yd2Var.invalidate();
                                                                     return z4;
@@ -257,35 +257,35 @@ public final class ee2 {
                                                         }
                                                         z3 = z5;
                                                         i5 = 0;
-                                                        if (Y1[i5] <= ua7Var.n) {
+                                                        if (Y1[i5] <= xa7Var.n) {
                                                             int i13 = 0;
                                                             for (int i14 = i2 - 1; i14 >= 0; i14--) {
-                                                                ua7 ua7Var3 = (ua7) yd2Var.t3.f.get(i14);
+                                                                xa7 xa7Var3 = (xa7) yd2Var.t3.f.get(i14);
                                                                 if (z6) {
-                                                                    int i15 = ua7Var3.r - 1;
-                                                                    characterStyleArr = (CharacterStyle[]) spannable.getSpans(i15, i15, cic.class);
+                                                                    int i15 = xa7Var3.r - 1;
+                                                                    characterStyleArr = (CharacterStyle[]) spannable.getSpans(i15, i15, jic.class);
                                                                 } else {
-                                                                    int i16 = ua7Var3.r - 1;
+                                                                    int i16 = xa7Var3.r - 1;
                                                                     characterStyleArr = (CharacterStyle[]) spannable.getSpans(i16, i16, ClickableSpan.class);
                                                                 }
                                                                 if (characterStyleArr == null || characterStyleArr.length == 0) {
                                                                     break;
                                                                 }
                                                                 CharacterStyle characterStyle4 = characterStyleArr[0];
-                                                                ed6 ed6Var4 = yd2Var.u4;
-                                                                if (characterStyle4 != ed6Var4.i) {
+                                                                gd6 gd6Var4 = yd2Var.u4;
+                                                                if (characterStyle4 != gd6Var4.i) {
                                                                     break;
                                                                 }
-                                                                tc6 b3 = ed6Var4.b();
-                                                                i13 -= ua7Var3.w;
+                                                                vc6 b3 = gd6Var4.b();
+                                                                i13 -= xa7Var3.w;
                                                                 int i17 = Y1[0];
-                                                                int i18 = ua7Var.n;
-                                                                int i19 = ua7Var3.n;
+                                                                int i18 = xa7Var.n;
+                                                                int i19 = xa7Var3.n;
                                                                 int i20 = (i17 + i18) - i19;
                                                                 int i21 = (Y1[z3 ? 1 : 0] + i18) - i19;
-                                                                b3.d(ua7Var3.e, i20, i13);
-                                                                ua7Var3.e.getSelectionPath(i20, i21, b3);
-                                                                if (i20 > ua7Var3.n) {
+                                                                b3.d(xa7Var3.e, i20, i13);
+                                                                xa7Var3.e.getSelectionPath(i20, i21, b3);
+                                                                if (i20 > xa7Var3.n) {
                                                                     break;
                                                                 }
                                                             }
@@ -295,7 +295,7 @@ public final class ee2 {
                                                         e = e4;
                                                         z3 = z5;
                                                     }
-                                                    ad6Var.a(yd2Var.u4, Integer.valueOf(z4 ? 1 : 0));
+                                                    cd6Var.a(yd2Var.u4, Integer.valueOf(z4 ? 1 : 0));
                                                     yd2Var.vc = z4;
                                                     yd2Var.invalidate();
                                                     return z4;
@@ -311,22 +311,22 @@ public final class ee2 {
                                             if (yd2Var.kb.S1(bnVar)) {
                                                 z = true;
                                                 try {
-                                                    yd2Var.j3(1);
+                                                    yd2Var.k3(1);
                                                     yd2Var.t4 = null;
                                                     return true;
                                                 } catch (Exception e5) {
                                                     e = e5;
-                                                    zf4.g(e, z);
+                                                    bg4.g(e, z);
                                                     return false;
                                                 }
                                             }
-                                            yd2Var.j3(1);
+                                            yd2Var.k3(1);
                                             yd2Var.t4 = null;
                                         } else {
-                                            ed6 ed6Var5 = yd2Var.u4;
-                                            if (ed6Var5 != null && characterStyle5 == (characterStyle = ed6Var5.i)) {
+                                            gd6 gd6Var5 = yd2Var.u4;
+                                            if (gd6Var5 != null && characterStyle5 == (characterStyle = gd6Var5.i)) {
                                                 yd2Var.kb.Q(yd2Var, characterStyle, false);
-                                                yd2Var.j3(1);
+                                                yd2Var.k3(1);
                                                 return true;
                                             }
                                         }
@@ -340,12 +340,12 @@ public final class ee2 {
                         }
                     }
                 }
-                yd2Var.j3(1);
+                yd2Var.k3(1);
                 return false;
             }
             if (motionEvent.getAction() == 1) {
                 yd2Var.v4 = null;
-                yd2Var.g3();
+                yd2Var.h3();
                 return false;
             }
         }
@@ -355,9 +355,9 @@ public final class ee2 {
     public final void b(boolean z) {
         boolean z2;
         yd2 yd2Var = this.a;
-        xa7 xa7Var = yd2Var.T5;
-        if (xa7Var != null) {
-            TLRPC.MessageMedia n1 = xa7.n1(xa7Var);
+        ab7 ab7Var = yd2Var.T5;
+        if (ab7Var != null) {
+            TLRPC.MessageMedia n1 = ab7.n1(ab7Var);
             if (n1 instanceof TLRPC.TL_messageMediaPoll) {
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) n1;
                 byte b = 0;
@@ -381,33 +381,33 @@ public final class ee2 {
                 boolean z6 = poll.public_voters;
                 CharSequence charSequence = null;
                 if (this.t) {
-                    charSequence = fi6.M0(2131746819, null);
+                    charSequence = hi6.M0(2131746819, null);
                     b = 84;
                 } else if (!z4 || (poll.multiple_choice && z5 && z2)) {
                     if (poll.multiple_choice && z5) {
-                        charSequence = fi6.M0(2131746798, null);
+                        charSequence = hi6.M0(2131746798, null);
                         b = 83;
                     } else if (!yd2Var.m6 && z6 && ((z3 && (!this.v || this.w)) || (yd2Var.a5 && pollResults.total_voters != 0))) {
-                        charSequence = fi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
+                        charSequence = hi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
                         b = 80;
                     }
                 } else if (z6) {
-                    charSequence = fi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
+                    charSequence = hi6.a0(null, null, 2131746747, Integer.valueOf(pollResults.total_voters));
                     b = 80;
-                } else if (xa7Var.M0) {
-                    charSequence = bm.I2(fi6.M0(2131746753, null), false, -bm.M(2.6666667f), 0.0f, 1.0f, R.drawable.msg_mini_forumarrow);
+                } else if (ab7Var.M0) {
+                    charSequence = bm.I2(hi6.M0(2131746753, null), false, -bm.M(2.6666667f), 0.0f, 1.0f, R.drawable.msg_mini_forumarrow);
                     b = 82;
                 } else {
-                    charSequence = bm.G2(fi6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
+                    charSequence = bm.G2(hi6.G(pollResults.total_voters, "PollViewVotesAsAdmin", new Object[0]), false);
                     b = 81;
                 }
                 if (b != 0) {
                     if (this.k == null) {
-                        rq8 rq8Var = new rq8(yd2Var, yd2Var.ic);
-                        this.k = rq8Var;
-                        rq8Var.setCallback(yd2Var);
-                        rq8Var.a.setCallback(yd2Var);
-                        rq8Var.d.setCallback(yd2Var);
+                        uq8 uq8Var = new uq8(yd2Var, yd2Var.ic);
+                        this.k = uq8Var;
+                        uq8Var.setCallback(yd2Var);
+                        uq8Var.a.setCallback(yd2Var);
+                        uq8Var.d.setCallback(yd2Var);
                     }
                     yd2Var.z2 = charSequence;
                     this.k.d.t(charSequence, z, true);
@@ -438,7 +438,7 @@ public final class ee2 {
         boolean z;
         sd2 sd2Var;
         int i;
-        np8 np8Var;
+        qp8 qp8Var;
         int i2;
         int[] iArr;
         int i3;
@@ -447,16 +447,16 @@ public final class ee2 {
         int i4;
         int i5;
         yd2 yd2Var2 = this.a;
-        ad6 ad6Var = yd2Var2.x4;
+        cd6 cd6Var = yd2Var2.x4;
         int[] iArr2 = yd2Var2.N2;
         int[] iArr3 = yd2Var2.L2;
         Drawable[] drawableArr = yd2Var2.J2;
         ArrayList arrayList = yd2Var2.T4;
-        xa7 xa7Var = yd2Var2.T5;
+        ab7 ab7Var = yd2Var2.T5;
         int i6 = 0;
-        if (xa7Var.T == 0 && (((!yd2Var2.c5 && !yd2Var2.e5) || xa7Var.E4()) && !arrayList.isEmpty())) {
-            xa7 xa7Var2 = yd2Var2.T5;
-            if (xa7Var2.D == 17 && xa7Var2.r4()) {
+        if (ab7Var.T == 0 && (((!yd2Var2.c5 && !yd2Var2.e5) || ab7Var.E4()) && !arrayList.isEmpty())) {
+            ab7 ab7Var2 = yd2Var2.T5;
+            if (ab7Var2.D == 17 && ab7Var2.r4()) {
                 int x = (int) motionEvent.getX();
                 int O1 = (int) yd2Var2.O1(motionEvent);
                 if (motionEvent.getAction() != 0) {
@@ -498,15 +498,15 @@ public final class ee2 {
                         h();
                         return false;
                     }
-                    ed6 ed6Var = yd2Var2.u4;
-                    if (ed6Var != null) {
-                        CharacterStyle characterStyle = ed6Var.i;
+                    gd6 gd6Var = yd2Var2.u4;
+                    if (gd6Var != null) {
+                        CharacterStyle characterStyle = gd6Var.i;
                         if (characterStyle instanceof URLSpan) {
                             yd2Var2.kb.Q(yd2Var2, characterStyle, false);
                         } else if (characterStyle instanceof ClickableSpan) {
                             ((ClickableSpan) characterStyle).onClick(yd2Var2);
                         }
-                        yd2Var2.j3(4);
+                        yd2Var2.k3(4);
                         return false;
                     }
                     if (yd2Var2.l5 == -1) {
@@ -527,7 +527,7 @@ public final class ee2 {
                             sd2Var2.t(yd2Var2, pollAnswer, messageMedia, i7);
                         }
                     } else if (yd2Var2.T5.r1) {
-                        Toast.makeText(yd2Var2.getContext(), fi6.M0(yd2Var2.T5.E4() ? 2131748211 : 2131748209, null), 1).show();
+                        Toast.makeText(yd2Var2.getContext(), hi6.M0(yd2Var2.T5.E4() ? 2131748211 : 2131748209, null), 1).show();
                     } else {
                         xd2 xd2Var2 = (xd2) arrayList.get(yd2Var2.l5);
                         TLRPC.PollAnswer pollAnswer2 = xd2Var2.s;
@@ -551,7 +551,7 @@ public final class ee2 {
                                     yd2Var2.h5 = 360.0f;
                                     yd2Var2.j5 = false;
                                     if (xd2Var2.t != null) {
-                                        yd2Var2.T3(i8, true);
+                                        yd2Var2.U3(i8, true);
                                     } else {
                                         yd2Var2.d5 = true;
                                         ArrayList arrayList3 = new ArrayList();
@@ -561,14 +561,14 @@ public final class ee2 {
                                     }
                                 } else {
                                     boolean contains = yd2Var2.T5.x1.contains(pollAnswer2);
-                                    xa7 xa7Var3 = yd2Var2.T5;
+                                    ab7 ab7Var3 = yd2Var2.T5;
                                     if (contains) {
-                                        xa7Var3.x1.remove(pollAnswer2);
+                                        ab7Var3.x1.remove(pollAnswer2);
                                         z = true;
                                         yd2Var2.k7[yd2Var2.l5].f(-1, false, true);
                                     } else {
                                         z = true;
-                                        xa7Var3.x1.add(pollAnswer2);
+                                        ab7Var3.x1.add(pollAnswer2);
                                         yd2Var2.k7[yd2Var2.l5].f(-1, true, true);
                                     }
                                     b(z);
@@ -585,7 +585,7 @@ public final class ee2 {
                 yd2Var2.t5 = false;
                 yd2Var2.w5 = -1;
                 yd2Var2.B5 = false;
-                yd2Var2.j3(4);
+                yd2Var2.k3(4);
                 int i9 = yd2Var2.z5;
                 if (i9 != -1 && yd2Var2.A5 != -1 && Math.abs(x - i9) < bm.M(20.0f) && Math.abs(O1 - yd2Var2.A5) < bm.M(20.0f)) {
                     yd2Var2.B5 = true;
@@ -641,16 +641,16 @@ public final class ee2 {
                                     if (lineLeft <= f5 && lineLeft + xd2Var3.p.getLineWidth(lineForVertical) >= f5) {
                                         Spannable spannable = (Spannable) xd2Var3.p.getText();
                                         ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                                        if (clickableSpanArr.length != 0 && ((!(clickableSpanArr[i] instanceof aic) || aic.h) && !bm.D1())) {
-                                            ed6 ed6Var2 = yd2Var2.u4;
-                                            if (ed6Var2 != null) {
+                                        if (clickableSpanArr.length != 0 && ((!(clickableSpanArr[i] instanceof hic) || hic.h) && !bm.D1())) {
+                                            gd6 gd6Var2 = yd2Var2.u4;
+                                            if (gd6Var2 != null) {
                                                 iArr = iArr3;
                                                 try {
                                                     z3 = z4;
                                                 } catch (Exception e2) {
                                                     e = e2;
                                                     z2 = true;
-                                                    zf4.g(e, z2);
+                                                    bg4.g(e, z2);
                                                     i3 = xd2Var3.a;
                                                     if (x >= i3) {
                                                         if (O1 > bm.M(26.0f) + M + xd2Var3.c) {
@@ -665,7 +665,7 @@ public final class ee2 {
                                                     e = e3;
                                                     z4 = z3;
                                                     z2 = true;
-                                                    zf4.g(e, z2);
+                                                    bg4.g(e, z2);
                                                     i3 = xd2Var3.a;
                                                     if (x >= i3) {
                                                     }
@@ -677,32 +677,32 @@ public final class ee2 {
                                                 iArr = iArr3;
                                                 z3 = z4;
                                             }
-                                            ad6Var.l(ed6Var2, true);
+                                            cd6Var.l(gd6Var2, true);
                                             ClickableSpan clickableSpan = clickableSpanArr[i];
-                                            rxb rxbVar = yd2Var2.ic;
+                                            yxb yxbVar = yd2Var2.ic;
                                             float[] fArr = yd2.ge;
-                                            ed6 ed6Var3 = new ed6(clickableSpan, rxbVar, f, f3, 0);
-                                            yd2Var2.u4 = ed6Var3;
-                                            ed6Var3.d(vxb.u0(yd2Var2.T5.Q3() ? vxb.xc : vxb.we, yd2Var2.ic));
+                                            gd6 gd6Var3 = new gd6(clickableSpan, yxbVar, f, f3, 0);
+                                            yd2Var2.u4 = gd6Var3;
+                                            gd6Var3.d(cyb.u0(yd2Var2.T5.Q3() ? cyb.xc : cyb.we, yd2Var2.ic));
                                             yd2Var2.y0 = i10;
                                             yd2Var2.y4 = 4;
-                                            yd2Var2.u();
+                                            yd2Var2.v();
                                             try {
-                                                tc6 b = yd2Var2.u4.b();
+                                                vc6 b = yd2Var2.u4.b();
                                                 int[] Y1 = yd2.Y1(spannable, yd2Var2.u4.i);
                                                 b.d(xd2Var3.p, Y1[i], 0.0f);
                                                 xd2Var3.p.getSelectionPath(Y1[i], Y1[1], b);
                                             } catch (Exception e4) {
-                                                zf4.g(e4, true);
+                                                bg4.g(e4, true);
                                             }
-                                            ad6Var.a(yd2Var2.u4, 4);
+                                            cd6Var.a(yd2Var2.u4, 4);
                                             try {
                                                 yd2Var2.invalidate();
                                             } catch (Exception e5) {
                                                 e = e5;
                                                 z2 = true;
                                                 z4 = true;
-                                                zf4.g(e, z2);
+                                                bg4.g(e, z2);
                                                 i3 = xd2Var3.a;
                                                 if (x >= i3) {
                                                 }
@@ -724,8 +724,8 @@ public final class ee2 {
                     if (x >= i3 && x <= (i3 + yd2Var2.g7) - bm.M(31.0f) && O1 >= M) {
                         if (O1 > bm.M(26.0f) + M + xd2Var3.c) {
                             yd2Var2.l5 = i10;
-                            bq8 bq8Var = xd2Var3.x;
-                            boolean z5 = (bq8Var == null || !bq8Var.h || x <= (xd2Var3.a + yd2Var2.g7) - bm.M(81.0f)) ? i : 1;
+                            eq8 eq8Var = xd2Var3.x;
+                            boolean z5 = (eq8Var == null || !eq8Var.h || x <= (xd2Var3.a + yd2Var2.g7) - bm.M(81.0f)) ? i : 1;
                             this.F = z5;
                             if (z5 == 0) {
                                 iArr[i] = 1;
@@ -742,11 +742,11 @@ public final class ee2 {
                     iArr3 = iArr;
                 }
                 i = i6;
-                if (!z4 && this.s && (np8Var = this.l) != null) {
-                    tv9 tv9Var = np8Var.a;
-                    if (np8Var.getBounds().contains(x, O1)) {
-                        tv9Var.setHotspot(x, O1);
-                        tv9Var.setState(np8Var.e);
+                if (!z4 && this.s && (qp8Var = this.l) != null) {
+                    wv9 wv9Var = qp8Var.a;
+                    if (qp8Var.getBounds().contains(x, O1)) {
+                        wv9Var.setHotspot(x, O1);
+                        wv9Var.setState(qp8Var.e);
                         i2 = i;
                     } else {
                         i2 = -1;
@@ -763,17 +763,17 @@ public final class ee2 {
     }
 
     public final boolean d(MotionEvent motionEvent) {
-        dq8 dq8Var;
-        dq8 dq8Var2;
+        gq8 gq8Var;
+        gq8 gq8Var2;
         yd2 yd2Var = this.a;
-        xa7 xa7Var = yd2Var.T5;
-        if (xa7Var != null && xa7Var.D == 17 && !xa7Var.p4()) {
+        ab7 ab7Var = yd2Var.T5;
+        if (ab7Var != null && ab7Var.D == 17 && !ab7Var.p4()) {
             int action = motionEvent.getAction();
             int x = (int) motionEvent.getX();
             int O1 = (int) yd2Var.O1(motionEvent);
-            dq8 dq8Var3 = this.m;
-            if (dq8Var3 != null) {
-                if (dq8Var3.Y && dq8Var3.a.f && dq8Var3.L.e(x - dq8Var3.M, O1 - dq8Var3.N, action)) {
+            gq8 gq8Var3 = this.m;
+            if (gq8Var3 != null) {
+                if (gq8Var3.Y && gq8Var3.a.f && gq8Var3.L.e(x - gq8Var3.M, O1 - gq8Var3.N, action)) {
                     if (action == 0) {
                         yd2Var.getParent().requestDisallowInterceptTouchEvent(true);
                     }
@@ -781,15 +781,15 @@ public final class ee2 {
                     yd2Var.invalidate();
                     return true;
                 }
-                dq8 dq8Var4 = this.m;
-                if ((dq8Var4.Y || dq8Var4.X) && dq8Var4.k(x, O1, action)) {
+                gq8 gq8Var4 = this.m;
+                if ((gq8Var4.Y || gq8Var4.X) && gq8Var4.k(x, O1, action)) {
                     yd2Var.g1 = true;
                     yd2Var.invalidate();
                     return true;
                 }
             }
-            if (yd2Var.T5.L0 && (dq8Var2 = this.n) != null) {
-                if (dq8Var2.Y && dq8Var2.a.f && dq8Var2.L.e(x - dq8Var2.M, O1 - dq8Var2.N, action)) {
+            if (yd2Var.T5.L0 && (gq8Var2 = this.n) != null) {
+                if (gq8Var2.Y && gq8Var2.a.f && gq8Var2.L.e(x - gq8Var2.M, O1 - gq8Var2.N, action)) {
                     if (action == 0) {
                         yd2Var.getParent().requestDisallowInterceptTouchEvent(true);
                     }
@@ -797,8 +797,8 @@ public final class ee2 {
                     yd2Var.invalidate();
                     return true;
                 }
-                dq8 dq8Var5 = this.n;
-                if ((dq8Var5.Y || dq8Var5.X) && dq8Var5.k(x, O1, action)) {
+                gq8 gq8Var5 = this.n;
+                if ((gq8Var5.Y || gq8Var5.X) && gq8Var5.k(x, O1, action)) {
                     yd2Var.g1 = true;
                     yd2Var.invalidate();
                     return true;
@@ -806,13 +806,13 @@ public final class ee2 {
             }
             if (action == 0) {
                 this.G = (byte) -1;
-                dq8 dq8Var6 = this.m;
-                if (dq8Var6 != null && dq8Var6.T && dq8Var6.getBounds().contains(x, O1)) {
+                gq8 gq8Var6 = this.m;
+                if (gq8Var6 != null && gq8Var6.T && gq8Var6.getBounds().contains(x, O1)) {
                     this.G = (byte) -2;
                     yd2Var.invalidate();
                     return true;
                 }
-                if (yd2Var.T5.L0 && (dq8Var = this.n) != null && dq8Var.T && dq8Var.getBounds().contains(x, O1)) {
+                if (yd2Var.T5.L0 && (gq8Var = this.n) != null && gq8Var.T && gq8Var.getBounds().contains(x, O1)) {
                     this.G = (byte) -3;
                     yd2Var.invalidate();
                     return true;
@@ -825,17 +825,17 @@ public final class ee2 {
                 yd2Var.playSoundEffect(0);
                 byte b = this.G;
                 if (b == -2) {
-                    dq8 dq8Var7 = this.m;
-                    ImageReceiver imageReceiver = dq8Var7.b;
-                    TLRPC.MessageMedia messageMedia = dq8Var7.U;
+                    gq8 gq8Var7 = this.m;
+                    ImageReceiver imageReceiver = gq8Var7.b;
+                    TLRPC.MessageMedia messageMedia = gq8Var7.U;
                     sd2 sd2Var = yd2Var.kb;
                     if (sd2Var != null) {
                         sd2Var.t(yd2Var, null, messageMedia, -2);
                     }
                 } else if (b == -3) {
-                    dq8 dq8Var8 = this.n;
-                    ImageReceiver imageReceiver2 = dq8Var8.b;
-                    TLRPC.MessageMedia messageMedia2 = dq8Var8.U;
+                    gq8 gq8Var8 = this.n;
+                    ImageReceiver imageReceiver2 = gq8Var8.b;
+                    TLRPC.MessageMedia messageMedia2 = gq8Var8.U;
                     sd2 sd2Var2 = yd2Var.kb;
                     if (sd2Var2 != null) {
                         sd2Var2.t(yd2Var, null, messageMedia2, -3);
@@ -983,8 +983,8 @@ public final class ee2 {
         int i17;
         float f10;
         float f11;
-        w97 w97Var;
-        rq8 rq8Var;
+        z97 z97Var;
+        uq8 uq8Var;
         io ioVar;
         byte[] bArr;
         TLRPC.PollAnswer pollAnswer;
@@ -1017,7 +1017,7 @@ public final class ee2 {
         StaticLayout staticLayout;
         TLRPC.Poll poll;
         CheckBoxBase checkBoxBase;
-        bq8 bq8Var;
+        eq8 eq8Var;
         CheckBoxBase checkBoxBase2;
         byte[] bArr2;
         int i36;
@@ -1041,22 +1041,22 @@ public final class ee2 {
         }
         this.D = currentTimeMillis;
         if (yd2Var2.T5.Q3()) {
-            a2 = yd2Var2.a2(vxb.Qc);
-            a22 = yd2Var2.a2(yd2Var2.z2() ? vxb.Yb : vxb.dc);
-            a23 = yd2Var2.a2(vxb.Sc);
+            a2 = yd2Var2.a2(cyb.Qc);
+            a22 = yd2Var2.a2(yd2Var2.A2() ? cyb.Yb : cyb.dc);
+            a23 = yd2Var2.a2(cyb.Sc);
         } else {
-            a2 = yd2Var2.a2(vxb.Pc);
-            a22 = yd2Var2.a2(yd2Var2.z2() ? vxb.Zd : vxb.Yd);
-            a23 = yd2Var2.a2(vxb.Rc);
+            a2 = yd2Var2.a2(cyb.Pc);
+            a22 = yd2Var2.a2(yd2Var2.A2() ? cyb.Zd : cyb.Yd);
+            a23 = yd2Var2.a2(cyb.Rc);
         }
-        vxb.I2.setColor(a2);
-        TextPaint textPaint = vxb.J2;
+        cyb.I2.setColor(a2);
+        TextPaint textPaint = cyb.J2;
         textPaint.linkColor = a23;
         textPaint.setColor(a2);
-        vxb.G2.setColor(a2);
-        vxb.N2.setColor(a22);
-        vxb.z2.setColor(a22);
-        vxb.C2.setColor(a22);
+        cyb.G2.setColor(a2);
+        cyb.N2.setColor(a22);
+        cyb.z2.setColor(a22);
+        cyb.C2.setColor(a22);
         canvas4.save();
         int i37 = yd2Var2.T5.L0 ? this.g : 0;
         if (fe2Var2.i3) {
@@ -1082,7 +1082,7 @@ public final class ee2 {
             if (fe2Var2.u2) {
                 float f21 = yd2Var2.mb;
                 float f22 = fe2Var2.L1;
-                float z = go4.z(1.0f, f22, fe2Var2.v2, f21 * f22);
+                float z = io4.z(1.0f, f22, fe2Var2.v2, f21 * f22);
                 if (yd2Var2.T5.r5()) {
                     z -= yd2Var2.mb;
                 }
@@ -1098,7 +1098,7 @@ public final class ee2 {
         if (yd2Var2.T5.Q3()) {
             M = bm.M(11.0f) + (yd2Var2.i7 - yd2Var2.g7);
         } else {
-            M = yd2Var2.d7 ? bm.M(91.0f) : yd2Var2.c3() ? bm.M(68.0f) : bm.M(20.0f);
+            M = yd2Var2.d7 ? bm.M(91.0f) : yd2Var2.d3() ? bm.M(68.0f) : bm.M(20.0f);
         }
         boolean z2 = fe2Var2.x0;
         if (z2) {
@@ -1115,7 +1115,7 @@ public final class ee2 {
         int M4 = (int) (f26 - bm.M(22.0f));
         if (f > bm.M(8.0f)) {
             if (yd2Var2.s8 == null) {
-                yd2Var2.s8 = new wj9(yd2Var2);
+                yd2Var2.s8 = new zj9(yd2Var2);
             }
             RectF rectF4 = bm.P;
             rectF4.set(0.0f, bm.M(5.0f), f25 - bm.M(33.0f), f - bm.M(3.0f));
@@ -1133,36 +1133,36 @@ public final class ee2 {
             canvas4 = canvas;
             yd2Var2.s8.f(canvas4, rectF4, 1.0f);
             if (yd2Var2.t3 != null) {
-                int color = vxb.U2.getColor();
-                vxb.U2.setColor(i41);
+                int color = cyb.U2.getColor();
+                cyb.U2.setColor(i41);
                 canvas4.save();
                 canvas4.clipRect(rectF4);
-                dq8 dq8Var = this.n;
-                if (dq8Var != null && dq8Var.T) {
+                gq8 gq8Var = this.n;
+                if (gq8Var != null && gq8Var.T) {
                     int M5 = bm.M(10.0f) + ((int) rectF4.left);
                     int M6 = (((int) (rectF4.top + (this.g - bm.M(8.0f)))) - this.f) - bm.M(8.0f);
                     this.n.setBounds(M5, M6, this.e + M5, this.f + M6);
                     this.n.b(yd2Var2.T5.P3());
-                    dq8 dq8Var2 = this.n;
-                    yd2Var2.a2(yd2Var2.T5.P3() ? vxb.yc : vxb.Te);
-                    mub mubVar = dq8Var2.r;
-                    if (mubVar != null) {
-                        mubVar.m(i41);
+                    gq8 gq8Var2 = this.n;
+                    yd2Var2.a2(yd2Var2.T5.P3() ? cyb.yc : cyb.Te);
+                    tub tubVar = gq8Var2.r;
+                    if (tubVar != null) {
+                        tubVar.m(i41);
                     }
-                    mub mubVar2 = dq8Var2.s;
-                    if (mubVar2 != null) {
-                        mubVar2.m(i40);
+                    tub tubVar2 = gq8Var2.s;
+                    if (tubVar2 != null) {
+                        tubVar2.m(i40);
                     }
                     this.n.draw(canvas4);
                 }
                 if (this.c != null) {
-                    int color2 = vxb.S2.getColor();
-                    vxb.S2.setColor(yd2Var2.s8.h());
+                    int color2 = cyb.S2.getColor();
+                    cyb.S2.setColor(yd2Var2.s8.h());
                     canvas4.save();
                     canvas4.translate(rectF4.left + bm.M(10.0f), rectF4.top + bm.M(6.0f));
                     this.c.draw(canvas4);
                     canvas4.restore();
-                    vxb.S2.setColor(color2);
+                    cyb.S2.setColor(color2);
                     if (this.h != null) {
                         if (this.i != yd2Var2.s8.h()) {
                             this.i = yd2Var2.s8.h();
@@ -1180,13 +1180,13 @@ public final class ee2 {
                         canvas4.restore();
                     }
                 }
-                vxb.V2.setColor(vxb.U2.getColor());
-                vxb.V2.linkColor = i39;
+                cyb.V2.setColor(cyb.U2.getColor());
+                cyb.V2.linkColor = i39;
                 float M7 = rectF4.left + bm.M(10.0f);
                 yd2Var2.x5 = M7;
                 float M8 = rectF4.top + bm.M(25.0f);
                 yd2Var2.y5 = M8;
-                va7 va7Var = yd2Var2.t3;
+                ya7 ya7Var = yd2Var2.t3;
                 i6 = i40;
                 i3 = M3;
                 rectF = rectF3;
@@ -1194,15 +1194,15 @@ public final class ee2 {
                 i = i41;
                 f4 = 1.0f;
                 arrayList = arrayList3;
-                yd2Var2.e1(M7, M8, canvas, va7Var.f, va7Var.e, true, 1.0f, true, false, false, true);
+                yd2Var2.e1(M7, M8, canvas, ya7Var.f, ya7Var.e, true, 1.0f, true, false, false, true);
                 float M9 = rectF4.left + bm.M(10.0f);
                 float M10 = rectF4.top + bm.M(25.0f);
-                va7 va7Var2 = yd2Var2.t3;
-                yd2Var2.H0(M9, M10, canvas, va7Var2.f, yd2Var2.Wa, true, 1.0f, va7Var2.e, true);
+                ya7 ya7Var2 = yd2Var2.t3;
+                yd2Var2.H0(M9, M10, canvas, ya7Var2.f, yd2Var2.Wa, true, 1.0f, ya7Var2.e, true);
                 yd2Var = yd2Var2;
                 canvas4 = canvas;
                 canvas4.restore();
-                vxb.U2.setColor(color);
+                cyb.U2.setColor(color);
             } else {
                 f4 = 1.0f;
                 i6 = i40;
@@ -1230,21 +1230,21 @@ public final class ee2 {
         if (yd2Var.o2 != null) {
             canvas4.save();
             canvas4.translate(f23 + yd2Var.getExtraTextX(), bm.M(15.0f) + yd2Var.mb + this.q + yd2Var.x3 + i5);
-            int alpha = vxb.I2.getAlpha();
+            int alpha = cyb.I2.getAlpha();
             if (fe2Var.l3 != null) {
-                vxb.I2.setAlpha((int) (fe2Var.L1 * alpha));
+                cyb.I2.setAlpha((int) (fe2Var.L1 * alpha));
             }
             yd2Var.o2.draw(canvas4);
             StaticLayout staticLayout2 = yd2Var.o2;
             bn.drawAnimatedEmojis(canvas4, staticLayout2, yd2Var.Va, 0.0f, null, 0.0f, 0.0f, 0.0f, fe2Var.l3 != null ? fe2Var.L1 : f4, yd2Var.K1(1, staticLayout2.getPaint().getColor()));
             if (fe2Var.l3 != null) {
-                vxb.I2.setAlpha(alpha);
+                cyb.I2.setAlpha(alpha);
             }
             int height = yd2Var.o2.getHeight();
             if (fe2Var.l3 != null) {
-                vxb.I2.setAlpha((int) ((f4 - fe2Var.L1) * alpha));
+                cyb.I2.setAlpha((int) ((f4 - fe2Var.L1) * alpha));
                 fe2Var.l3.draw(canvas4);
-                vxb.I2.setAlpha(alpha);
+                cyb.I2.setAlpha(alpha);
                 StaticLayout staticLayout3 = fe2Var.l3;
                 bn.drawAnimatedEmojis(canvas4, staticLayout3, fe2Var.m3, 0.0f, null, 0.0f, 0.0f, 0.0f, f4 - fe2Var.L1, yd2Var.K1(1, staticLayout3.getPaint().getColor()));
                 i7 = bm.X1(fe2Var.L1, fe2Var.l3.getHeight(), height);
@@ -1255,8 +1255,8 @@ public final class ee2 {
         } else {
             i7 = 0;
         }
-        dq8 dq8Var3 = this.m;
-        if (dq8Var3 == null || !dq8Var3.T) {
+        gq8 gq8Var3 = this.m;
+        if (gq8Var3 == null || !gq8Var3.T) {
             i8 = i6;
             i9 = i;
             f5 = f23;
@@ -1266,17 +1266,17 @@ public final class ee2 {
             int M12 = bm.M(2.0f) + (((int) f5) - bm.M(9.0f));
             this.m.setBounds(M12, M11, this.o + M12, this.p + M11);
             this.m.b(yd2Var.T5.P3());
-            dq8 dq8Var4 = this.m;
-            yd2Var.a2(yd2Var.T5.P3() ? vxb.yc : vxb.Te);
-            mub mubVar3 = dq8Var4.r;
+            gq8 gq8Var4 = this.m;
+            yd2Var.a2(yd2Var.T5.P3() ? cyb.yc : cyb.Te);
+            tub tubVar3 = gq8Var4.r;
             i9 = i;
-            if (mubVar3 != null) {
-                mubVar3.m(i9);
+            if (tubVar3 != null) {
+                tubVar3.m(i9);
             }
-            mub mubVar4 = dq8Var4.s;
+            tub tubVar4 = gq8Var4.s;
             i8 = i6;
-            if (mubVar4 != null) {
-                mubVar4.m(i8);
+            if (tubVar4 != null) {
+                tubVar4.m(i8);
             }
             this.m.draw(canvas4);
         }
@@ -1286,7 +1286,7 @@ public final class ee2 {
             canvas4.translate(yd2Var.j3 + f5 + yd2Var.getExtraTextX(), M13);
             yd2Var.h3.draw(canvas4);
             canvas4.restore();
-            TLRPC.MessageMedia o1 = xa7.o1(yd2Var.T5.k);
+            TLRPC.MessageMedia o1 = ab7.o1(yd2Var.T5.k);
             if (o1 instanceof TLRPC.TL_messageMediaPoll) {
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) o1;
                 if (!tL_messageMediaPoll.poll.quiz || (!(yd2Var.Z4 || yd2Var.a5 || yd2Var.b5 || (this.x && (!this.v || this.w))) || TextUtils.isEmpty(tL_messageMediaPoll.results.solution))) {
@@ -1299,7 +1299,7 @@ public final class ee2 {
                     if (yd2Var.c5) {
                         b2.setAlpha((int) (this.r * 255.0f));
                     } else {
-                        b2.setAlpha(ov7.d4);
+                        b2.setAlpha(rv7.d4);
                     }
                     yd2Var.r5 = (int) (((f26 - bm.M(23.0f)) - b2.getIntrinsicWidth()) - bm.M(8.0f));
                     yd2Var.s5 = M13 - bm.M(6.0f);
@@ -1356,9 +1356,9 @@ public final class ee2 {
                     if (z4) {
                         f28 = (f4 - f28) / f7;
                     }
-                    ud0Var.setAlpha((int) (c4f.a(f28, 0.0f, f4) * 255.0f));
+                    ud0Var.setAlpha((int) (m4f.a(f28, 0.0f, f4) * 255.0f));
                 } else {
-                    this.I.setAlpha(ov7.d4);
+                    this.I.setAlpha(rv7.d4);
                 }
                 this.I.setBounds((int) f16, M13 - bm.M(1.0f), (int) (this.I.c.d.f.a + f16), bm.M(16.0f) + (M13 - bm.M(1.0f)));
                 ud0 ud0Var2 = this.I;
@@ -1387,7 +1387,7 @@ public final class ee2 {
                 f15 = 1000.0f;
             }
             this.z = bm.i0((int) Math.ceil(max / f15), r12);
-            this.A = (int) Math.ceil(vxb.N2.measureText(r6));
+            this.A = (int) Math.ceil(cyb.N2.measureText(r6));
             this.y = max;
             if (max <= 0 && !yd2Var.a5) {
                 if (yd2Var.T5.w0 + 1000 < SystemClock.elapsedRealtime()) {
@@ -1397,15 +1397,15 @@ public final class ee2 {
             }
             int M14 = (yd2Var.Q6.getBounds().right - this.A) - bm.M(yd2Var.T5.Q3() ? 40.0f : 34.0f);
             if (max <= 5000) {
-                vxb.N2.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.ba : vxb.aa));
+                cyb.N2.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.ba : cyb.aa));
             }
             if (this.B) {
-                vxb.N2.setAlpha((int) ((1.0f - this.r) * 255.0f));
+                cyb.N2.setAlpha((int) ((1.0f - this.r) * 255.0f));
             }
             float f29 = f15;
-            canvas4.drawText(this.z, M14, bm.M(11.0f) + M13, vxb.N2);
-            vxb.X1.setColor(vxb.N2.getColor());
-            int v = ms9.v(13.0f, this.A, M14);
+            canvas4.drawText(this.z, M14, bm.M(11.0f) + M13, cyb.N2);
+            cyb.X1.setColor(cyb.N2.getColor());
+            int v = ps9.v(13.0f, this.A, M14);
             int M15 = bm.M(5.1f);
             int M16 = bm.M(6.0f) + M13;
             if (max <= 60000) {
@@ -1414,22 +1414,22 @@ public final class ee2 {
                 rectF5.set(v - M15, M16 - M15, v + M15, M15 + M16);
                 float min = (max / (Math.min(60, yd2Var.m5.close_period) * f29)) * (-360.0f);
                 i13 = -1;
-                canvas4.drawArc(rectF5, -90.0f, min, false, vxb.X1);
-                yd2Var.p5.a(min, yd2Var.c5 ? 1.0f - this.r : 1.0f, canvas, vxb.X1, rectF5);
+                canvas4.drawArc(rectF5, -90.0f, min, false, cyb.X1);
+                yd2Var.p5.a(min, yd2Var.c5 ? 1.0f - this.r : 1.0f, canvas, cyb.X1, rectF5);
                 canvas4 = canvas;
                 rectF = rectF5;
             } else {
                 f8 = 13.0f;
                 i13 = -1;
-                canvas4.drawCircle(v, M16, M15, vxb.X1);
+                canvas4.drawCircle(v, M16, M15, cyb.X1);
             }
             if (max > 60000 || this.H != 0.0f) {
-                vxb.X1.setAlpha((int) (this.H * 255.0f));
+                cyb.X1.setAlpha((int) (this.H * 255.0f));
                 float f30 = v;
-                canvas4.drawLine(f30 - (bm.M(2.1f) * this.H), M16 - bm.M(7.5f), (bm.M(2.1f) * this.H) + f30, M16 - bm.M(7.5f), vxb.X1);
+                canvas4.drawLine(f30 - (bm.M(2.1f) * this.H), M16 - bm.M(7.5f), (bm.M(2.1f) * this.H) + f30, M16 - bm.M(7.5f), cyb.X1);
                 float f31 = M16;
                 canvas4 = canvas;
-                canvas4.drawLine(f30, f31 - (bm.M(3.0f) * this.H), f30, f31, vxb.X1);
+                canvas4.drawLine(f30, f31 - (bm.M(3.0f) * this.H), f30, f31, cyb.X1);
                 if (max <= 60000) {
                     j2 = j;
                     float f32 = this.H - (j2 / 180.0f);
@@ -1493,12 +1493,12 @@ public final class ee2 {
             if ((todoItem == null || todoItem.id != yd2Var.f6) && (((bArr = yd2Var.h6) == null || Arrays.equals(xd2Var.s.option, bArr)) && ((pollAnswer = xd2Var.s) == null || (bArr2 = pollAnswer.option) == null || !Arrays.equals(bArr2, yd2Var.g6)))) {
                 canvas4.save();
                 int i48 = i12;
-                int p1 = vxb.p1(0.12f, i48);
+                int p1 = cyb.p1(0.12f, i48);
                 if (xd2Var.v != p1) {
-                    tv9 tv9Var = xd2Var.w;
+                    wv9 wv9Var = xd2Var.w;
                     xd2Var.v = p1;
                     i18 = i43;
-                    vxb.F1(tv9Var, p1, false);
+                    cyb.F1(wv9Var, p1, false);
                 } else {
                     i18 = i43;
                 }
@@ -1506,16 +1506,16 @@ public final class ee2 {
                 xd2Var.w.setBounds((int) (f5 - bm.M(8.0f)), (yd2Var.mb + i45) - bm.M(f8), (int) (f26 - bm.M(23.0f)), bm.M(f8) + yd2Var.mb + i45 + i47);
                 xd2Var.w.draw(canvas4);
                 canvas4.restore();
-                bq8 bq8Var2 = xd2Var.x;
-                if (bq8Var2 != null) {
+                eq8 eq8Var2 = xd2Var.x;
+                if (eq8Var2 != null) {
                     i19 = i3;
                     i21 = i4;
-                    bq8Var2.setBounds(i19, (yd2Var.mb + i45) - bm.M(f8), i21, bm.M(f8) + yd2Var.mb + i45 + i47);
+                    eq8Var2.setBounds(i19, (yd2Var.mb + i45) - bm.M(f8), i21, bm.M(f8) + yd2Var.mb + i45 + i47);
                     i20 = i11;
                     xd2Var.x.k(i20);
-                    bq8 bq8Var3 = xd2Var.x;
+                    eq8 eq8Var3 = xd2Var.x;
                     Paint paint2 = yd2Var.Q6.c;
-                    bq8Var3.c(canvas4);
+                    eq8Var3.c(canvas4);
                 } else {
                     i19 = i3;
                     i20 = i11;
@@ -1528,10 +1528,10 @@ public final class ee2 {
                 if (fe2Var.x0) {
                     canvas4.translate(0.0f, fe2Var.k0);
                 }
-                int alpha2 = vxb.J2.getAlpha();
+                int alpha2 = cyb.J2.getAlpha();
                 if (xd2Var.A != null) {
                     i22 = alpha2;
-                    vxb.J2.setAlpha((int) (alpha2 * fe2Var.L1));
+                    cyb.J2.setAlpha((int) (alpha2 * fe2Var.L1));
                 } else {
                     i22 = alpha2;
                 }
@@ -1544,8 +1544,8 @@ public final class ee2 {
                 if (max2 == yd2Var.y0 && yd2Var.x4.h(canvas4, 4)) {
                     yd2Var.invalidate();
                 }
-                if (xd2Var.o && (bq8Var = xd2Var.x) != null) {
-                    canvas4.translate(-bq8Var.d(bm.M(7.0f)), 0.0f);
+                if (xd2Var.o && (eq8Var = xd2Var.x) != null) {
+                    canvas4.translate(-eq8Var.d(bm.M(7.0f)), 0.0f);
                 }
                 xd2Var.p.draw(canvas4);
                 StaticLayout staticLayout4 = xd2Var.p;
@@ -1569,48 +1569,48 @@ public final class ee2 {
                 i28 = i18;
                 bn.drawAnimatedEmojis(canvas, staticLayout4, xmVar, 0.0f, null, 0.0f, 0.0f, 0.0f, f12, yd2Var.K1(1, staticLayout4.getPaint().getColor()));
                 if (xd2Var.A != null) {
-                    vxb.J2.setAlpha((int) ((1.0f - fe2Var.L1) * i50));
+                    cyb.J2.setAlpha((int) ((1.0f - fe2Var.L1) * i50));
                     xd2Var.A.draw(canvas);
                     StaticLayout staticLayout5 = xd2Var.A;
                     bn.drawAnimatedEmojis(canvas, staticLayout5, xd2Var.B, 0.0f, null, 0.0f, 0.0f, 0.0f, 1.0f - fe2Var.L1, yd2Var.K1(1, staticLayout5.getPaint().getColor()));
-                    vxb.J2.setAlpha(i50);
+                    cyb.J2.setAlpha(i50);
                 }
                 canvas.restore();
                 if (E4 && z6 && xd2Var.q != null && (checkBoxBase = yd2Var.k7[i24]) != null) {
                     float progress2 = checkBoxBase.getProgress();
                     if (progress2 > 0.0f) {
-                        mub mubVar5 = xd2Var.q;
-                        mubVar5.p = f25 - bm.M(8.0f);
-                        mubVar5.c(0.0f, (xd2Var.q.h() / f6) + (xd2Var.p.getHeight() - bm.M(6.0f)), progress2, i48, canvas);
+                        tub tubVar5 = xd2Var.q;
+                        tubVar5.p = f25 - bm.M(8.0f);
+                        tubVar5.c(0.0f, (xd2Var.q.h() / f6) + (xd2Var.p.getHeight() - bm.M(6.0f)), progress2, i48, canvas);
                         i29 = i48;
                         canvas2 = canvas;
-                        vxb.J2.setAlpha(i50);
+                        cyb.J2.setAlpha(i50);
                         if (!E4 || ((!yd2Var.Z4 || (!this.w && this.v)) && !yd2Var.a5 && !yd2Var.b5 && ((!this.x || (this.v && !this.w)) && (!this.C || z7)))) {
                             rectF2 = rectF;
                             i30 = 2;
                         } else {
                             TLRPC.Poll poll4 = yd2Var.m5;
                             if (poll4 == null || !poll4.quiz) {
-                                vxb.Q1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.kc : vxb.ie));
+                                cyb.Q1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.kc : cyb.ie));
                             } else {
                                 boolean z9 = xd2Var.l;
-                                xa7 xa7Var = yd2Var.T5;
-                                int i51 = z9 ? xa7Var.Q3() ? vxb.Z9 : vxb.Y9 : xa7Var.Q3() ? vxb.ba : vxb.aa;
-                                if (!yd2Var.Q6.m() || vxb.d1(i51)) {
-                                    vxb.Q1.setColor(yd2Var.a2(i51));
+                                ab7 ab7Var = yd2Var.T5;
+                                int i51 = z9 ? ab7Var.Q3() ? cyb.Z9 : cyb.Y9 : ab7Var.Q3() ? cyb.ba : cyb.aa;
+                                if (!yd2Var.Q6.m() || cyb.d1(i51)) {
+                                    cyb.Q1.setColor(yd2Var.a2(i51));
                                 } else {
-                                    vxb.Q1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.kc : vxb.ie));
+                                    cyb.Q1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.kc : cyb.ie));
                                 }
                             }
                             if (this.C && !z7) {
                                 float f35 = i28;
-                                vxb.G2.setAlpha((int) ((vxb.G2.getAlpha() / 255.0f) * f35));
-                                vxb.Q1.setAlpha((int) (f35 * (vxb.Q1.getAlpha() / 255.0f)));
+                                cyb.G2.setAlpha((int) ((cyb.G2.getAlpha() / 255.0f) * f35));
+                                cyb.Q1.setAlpha((int) (f35 * (cyb.Q1.getAlpha() / 255.0f)));
                             }
                             boolean z10 = xd2Var.i || xd2Var.k || ((poll = yd2Var.m5) != null && poll.quiz && xd2Var.l && (yd2Var.Z4 || yd2Var.a5 || yd2Var.b5 || (this.x && (!this.v || this.w))));
                             int i52 = xd2Var.f;
-                            String format = String.format("%d%%", Integer.valueOf(c4f.b((int) Math.ceil(((xd2Var.d - i52) * this.r) + i52), 0, 100)));
-                            float ceil2 = (-bm.M(6.5f)) - ((int) Math.ceil(vxb.G2.measureText(format)));
+                            String format = String.format("%d%%", Integer.valueOf(m4f.b((int) Math.ceil(((xd2Var.d - i52) * this.r) + i52), 0, 100)));
+                            float ceil2 = (-bm.M(6.5f)) - ((int) Math.ceil(cyb.G2.measureText(format)));
                             float M17 = bm.M(14.0f);
                             if (!z10 || (staticLayout = xd2Var.p) == null) {
                                 i34 = 2;
@@ -1618,24 +1618,24 @@ public final class ee2 {
                                 i34 = 2;
                                 if (staticLayout.getLineCount() < 2) {
                                     f14 = yd2Var.X4;
-                                    canvas2.drawText(format, ceil2, M17 + f14, vxb.G2);
+                                    canvas2.drawText(format, ceil2, M17 + f14, cyb.G2);
                                     int M18 = yd2Var.g7 - bm.M(76.0f);
                                     float f36 = xd2Var.h;
                                     float f37 = ((xd2Var.g - f36) * this.r) + f36;
                                     if (z7) {
-                                        int color3 = vxb.Q1.getColor();
+                                        int color3 = cyb.Q1.getColor();
                                         int alpha3 = Color.alpha(color3);
                                         float M19 = M18 - (this.u ? bm.M(37.33f) : 0);
                                         i35 = i25;
-                                        vxb.Q1.setColor(hp2.o(i35, (alpha3 << 4) / ov7.d4));
+                                        cyb.Q1.setColor(hp2.o(i35, (alpha3 << 4) / rv7.d4));
                                         float f38 = f37 * M19;
                                         i30 = i34;
                                         rectF2 = rectF;
                                         rectF2.set(Math.max(f38 - bm.M(f6), 0.0f), bm.M(6.0f) + i47, M19, bm.M(11.0f) + i47);
-                                        canvas2.drawRoundRect(rectF2, bm.M(f6), bm.M(f6), vxb.Q1);
-                                        vxb.Q1.setColor(color3);
+                                        canvas2.drawRoundRect(rectF2, bm.M(f6), bm.M(f6), cyb.Q1);
+                                        cyb.Q1.setColor(color3);
                                         rectF2.set(0.0f, bm.M(6.0f) + i47, f38, bm.M(11.0f) + i47);
-                                        canvas2.drawRoundRect(rectF2, bm.M(f6), bm.M(f6), vxb.Q1);
+                                        canvas2.drawRoundRect(rectF2, bm.M(f6), bm.M(f6), cyb.Q1);
                                     } else {
                                         i30 = i34;
                                         rectF2 = rectF;
@@ -1654,7 +1654,7 @@ public final class ee2 {
                                         float f42 = centerY + M21;
                                         canvas2.saveLayerAlpha(f39, f40, f41, f42, i28);
                                         TLRPC.Poll poll5 = yd2Var.m5;
-                                        Drawable drawable2 = (poll5 == null || !poll5.quiz || xd2Var.l) ? vxb.E4[yd2Var.T5.Q3() ? 1 : 0] : vxb.F4[yd2Var.T5.Q3() ? 1 : 0];
+                                        Drawable drawable2 = (poll5 == null || !poll5.quiz || xd2Var.l) ? cyb.E4[yd2Var.T5.Q3() ? 1 : 0] : cyb.F4[yd2Var.T5.Q3() ? 1 : 0];
                                         rg0.s(drawable2, M20 - (drawable2.getIntrinsicWidth() / 2), centerY - (drawable2.getIntrinsicHeight() / 2));
                                         drawable2.draw(canvas2);
                                         if (yd2Var.Od == null) {
@@ -1662,7 +1662,7 @@ public final class ee2 {
                                             yd2Var.Od = paint3;
                                             paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_OUT));
                                         }
-                                        yd2Var.Od.setColor(vxb.Q1.getColor());
+                                        yd2Var.Od.setColor(cyb.Q1.getColor());
                                         i25 = i35;
                                         i28 = i28;
                                         canvas2.drawRoundRect(f39, f40, f41, f42, M22, M22, yd2Var.Od);
@@ -1671,7 +1671,7 @@ public final class ee2 {
                                 }
                             }
                             f14 = 0.0f;
-                            canvas2.drawText(format, ceil2, M17 + f14, vxb.G2);
+                            canvas2.drawText(format, ceil2, M17 + f14, cyb.G2);
                             int M182 = yd2Var.g7 - bm.M(76.0f);
                             float f362 = xd2Var.h;
                             float f372 = ((xd2Var.g - f362) * this.r) + f362;
@@ -1681,16 +1681,16 @@ public final class ee2 {
                             }
                         }
                         if (!E4 || (!(yd2Var.Z4 || yd2Var.a5 || yd2Var.b5 || (this.x && (!this.v || this.w))) || z7 || this.C)) {
-                            if (yd2Var.z2()) {
-                                vxb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.lc : vxb.je));
+                            if (yd2Var.A2()) {
+                                cyb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.lc : cyb.je));
                             } else {
-                                vxb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.mc : vxb.ke));
+                                cyb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.mc : cyb.ke));
                             }
                             if (this.C && !z7) {
-                                vxb.Y1.setAlpha((int) ((255 - i28) * (vxb.Y1.getAlpha() / 255.0f)));
+                                cyb.Y1.setAlpha((int) ((255 - i28) * (cyb.Y1.getAlpha() / 255.0f)));
                             }
                             canvas4 = canvas;
-                            canvas4.drawLine(-bm.M(f6), bm.M(f8) + i47, f25 - bm.M(z6 ? 71.0f : 58.0f), bm.M(f8) + i47, vxb.Y1);
+                            canvas4.drawLine(-bm.M(f6), bm.M(f8) + i47, f25 - bm.M(z6 ? 71.0f : 58.0f), bm.M(f8) + i47, cyb.Y1);
                             if (E4) {
                                 if (yd2Var.c5) {
                                     i31 = i24;
@@ -1698,33 +1698,33 @@ public final class ee2 {
                                         rectF = rectF2;
                                         if (this.x || (this.v && !this.w)) {
                                             if (yd2Var.T5.Q3()) {
-                                                vxb.V1.setColor(yd2Var.a2(yd2Var.z2() ? vxb.Fb : vxb.Eb));
+                                                cyb.V1.setColor(yd2Var.a2(yd2Var.A2() ? cyb.Fb : cyb.Eb));
                                             } else {
-                                                vxb.V1.setColor(yd2Var.a2(yd2Var.z2() ? vxb.md : vxb.ld));
+                                                cyb.V1.setColor(yd2Var.a2(yd2Var.A2() ? cyb.md : cyb.ld));
                                             }
                                             if (this.C && !z7) {
-                                                vxb.V1.setAlpha((int) ((255 - i28) * (vxb.V1.getAlpha() / 255.0f)));
+                                                cyb.V1.setAlpha((int) ((255 - i28) * (cyb.V1.getAlpha() / 255.0f)));
                                             }
                                             float f43 = -bm.M(z6 ? 35.0f : 22.0f);
                                             float M23 = bm.M(9.0f);
                                             float M24 = bm.M(z5 ? 8.0f : 8.5f);
                                             if (z5) {
                                                 i24 = i31;
-                                                canvas.drawRoundRect(f43 - M24, M23 - M24, f43 + M24, M24 + M23, bm.M(4.0f), bm.M(4.0f), vxb.V1);
+                                                canvas.drawRoundRect(f43 - M24, M23 - M24, f43 + M24, M24 + M23, bm.M(4.0f), bm.M(4.0f), cyb.V1);
                                                 canvas3 = canvas;
                                             } else {
                                                 i24 = i31;
                                                 canvas3 = canvas;
-                                                canvas3.drawCircle(f43, M23, M24, vxb.V1);
+                                                canvas3.drawCircle(f43, M23, M24, cyb.V1);
                                                 if (!z7) {
                                                 }
                                             }
                                             int M25 = bm.M(z5 ? 8.0f : 8.5f);
-                                            i32 = vxb.e7;
+                                            i32 = cyb.e7;
                                             if (yd2Var.T5.Q3() && yd2Var.a2(i32) == -1) {
-                                                i32 = vxb.lb;
+                                                i32 = cyb.lb;
                                             }
-                                            yd2Var.k7[i24].h(-1, yd2Var.T5.Q3() ? vxb.kc : vxb.ie, i32);
+                                            yd2Var.k7[i24].h(-1, yd2Var.T5.Q3() ? cyb.kc : cyb.ie, i32);
                                             i33 = M25 / 2;
                                             yd2Var.k7[i24].e((-bm.M(z6 ? 35.0f : 22.0f)) - i33, bm.M(9.0f) - i33, M25, M25);
                                             yd2Var.k7[i24].i(z5 ? bm.M(5.0f) : 0.0f);
@@ -1741,7 +1741,7 @@ public final class ee2 {
                                                 xd2Var.z.i0(bm.M(8.0f) + ((-bm.M(!z6 ? 35.0f : 22.0f)) - i33), bm.M(9.0f) - (bm.M(20.0f) / 2), bm.M(20.0f), bm.M(20.0f));
                                                 ImageReceiver imageReceiver = xd2Var.z;
                                                 canvas4 = canvas;
-                                                canvas4.saveLayerAlpha(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), xd2Var.z.x(), ov7.d4, 31);
+                                                canvas4.saveLayerAlpha(imageReceiver.L0, imageReceiver.M0, imageReceiver.w(), xd2Var.z.x(), rv7.d4, 31);
                                                 canvas4.save();
                                                 ImageReceiver imageReceiver2 = xd2Var.z;
                                                 canvas4.scale(U1, U1, imageReceiver2.L0, imageReceiver2.s());
@@ -1759,13 +1759,13 @@ public final class ee2 {
                                         i24 = i31;
                                         canvas4.restore();
                                     } else {
-                                        vxb.V1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.kc : vxb.ie));
+                                        cyb.V1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.kc : cyb.ie));
                                         if (this.C && !z7) {
-                                            vxb.V1.setAlpha((int) ((255 - i28) * (vxb.V1.getAlpha() / 255.0f)));
+                                            cyb.V1.setAlpha((int) ((255 - i28) * (cyb.V1.getAlpha() / 255.0f)));
                                         }
                                         rectF2.set((-bm.M(z6 ? 35.0f : 22.0f)) - bm.M(8.5f), bm.M(9.0f) - bm.M(8.5f), bm.M(8.5f) + (-bm.M(23.0f)), bm.M(8.5f) + bm.M(9.0f));
                                         RectF rectF6 = rectF2;
-                                        canvas4.drawArc(rectF6, this.E, yd2Var.h5, false, vxb.V1);
+                                        canvas4.drawArc(rectF6, this.E, yd2Var.h5, false, cyb.V1);
                                         rectF = rectF6;
                                         canvas4 = canvas;
                                         i24 = i31;
@@ -1789,14 +1789,14 @@ public final class ee2 {
                                         this.K.setStrokeJoin(Paint.Join.ROUND);
                                     }
                                     this.K.setStrokeWidth(bm.M(1.833f));
-                                    this.K.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.kc : vxb.ie));
+                                    this.K.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.kc : cyb.ie));
                                     canvas4.save();
                                     canvas4.translate(-bm.M(z6 ? 35.0f : 22.0f), bm.M(9.0f));
                                     canvas4.drawPath(this.L, this.K);
                                     canvas4.restore();
                                 } else {
-                                    vxb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.kc : vxb.ie));
-                                    canvas4.drawCircle(-bm.M(z6 ? 35.0f : 22.0f), bm.M(9.0f), bm.M(2.5f), vxb.Y1);
+                                    cyb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.kc : cyb.ie));
+                                    canvas4.drawCircle(-bm.M(z6 ? 35.0f : 22.0f), bm.M(9.0f), bm.M(2.5f), cyb.Y1);
                                 }
                             }
                             rectF = rectF2;
@@ -1806,7 +1806,7 @@ public final class ee2 {
                             if (yd2Var.T5.Q3()) {
                             }
                             if (this.C) {
-                                vxb.V1.setAlpha((int) ((255 - i28) * (vxb.V1.getAlpha() / 255.0f)));
+                                cyb.V1.setAlpha((int) ((255 - i28) * (cyb.V1.getAlpha() / 255.0f)));
                             }
                             float f432 = -bm.M(z6 ? 35.0f : 22.0f);
                             float M232 = bm.M(9.0f);
@@ -1814,11 +1814,11 @@ public final class ee2 {
                             if (z5) {
                             }
                             int M252 = bm.M(z5 ? 8.0f : 8.5f);
-                            i32 = vxb.e7;
+                            i32 = cyb.e7;
                             if (yd2Var.T5.Q3()) {
-                                i32 = vxb.lb;
+                                i32 = cyb.lb;
                             }
-                            yd2Var.k7[i24].h(-1, yd2Var.T5.Q3() ? vxb.kc : vxb.ie, i32);
+                            yd2Var.k7[i24].h(-1, yd2Var.T5.Q3() ? cyb.kc : cyb.ie, i32);
                             i33 = M252 / 2;
                             yd2Var.k7[i24].e((-bm.M(z6 ? 35.0f : 22.0f)) - i33, bm.M(9.0f) - i33, M252, M252);
                             yd2Var.k7[i24].i(z5 ? bm.M(5.0f) : 0.0f);
@@ -1832,7 +1832,7 @@ public final class ee2 {
                                 xd2Var.z.i0(bm.M(8.0f) + ((-bm.M(!z6 ? 35.0f : 22.0f)) - i33), bm.M(9.0f) - (bm.M(20.0f) / 2), bm.M(20.0f), bm.M(20.0f));
                                 ImageReceiver imageReceiver3 = xd2Var.z;
                                 canvas4 = canvas;
-                                canvas4.saveLayerAlpha(imageReceiver3.L0, imageReceiver3.M0, imageReceiver3.w(), xd2Var.z.x(), ov7.d4, 31);
+                                canvas4.saveLayerAlpha(imageReceiver3.L0, imageReceiver3.M0, imageReceiver3.w(), xd2Var.z.x(), rv7.d4, 31);
                                 canvas4.save();
                                 ImageReceiver imageReceiver22 = xd2Var.z;
                                 canvas4.scale(U12, U12, imageReceiver22.L0, imageReceiver22.s());
@@ -1854,20 +1854,20 @@ public final class ee2 {
                 }
                 canvas2 = canvas;
                 i29 = i48;
-                vxb.J2.setAlpha(i50);
+                cyb.J2.setAlpha(i50);
                 if (E4) {
                 }
                 rectF2 = rectF;
                 i30 = 2;
                 if (E4) {
                 }
-                if (yd2Var.z2()) {
+                if (yd2Var.A2()) {
                 }
                 if (this.C) {
-                    vxb.Y1.setAlpha((int) ((255 - i28) * (vxb.Y1.getAlpha() / 255.0f)));
+                    cyb.Y1.setAlpha((int) ((255 - i28) * (cyb.Y1.getAlpha() / 255.0f)));
                 }
                 canvas4 = canvas;
-                canvas4.drawLine(-bm.M(f6), bm.M(f8) + i47, f25 - bm.M(z6 ? 71.0f : 58.0f), bm.M(f8) + i47, vxb.Y1);
+                canvas4.drawLine(-bm.M(f6), bm.M(f8) + i47, f25 - bm.M(z6 ? 71.0f : 58.0f), bm.M(f8) + i47, cyb.Y1);
                 if (E4) {
                 }
                 rectF = rectF2;
@@ -1884,10 +1884,10 @@ public final class ee2 {
                 if (z5) {
                 }
                 int M2522 = bm.M(z5 ? 8.0f : 8.5f);
-                i32 = vxb.e7;
+                i32 = cyb.e7;
                 if (yd2Var.T5.Q3()) {
                 }
-                yd2Var.k7[i24].h(-1, yd2Var.T5.Q3() ? vxb.kc : vxb.ie, i32);
+                yd2Var.k7[i24].h(-1, yd2Var.T5.Q3() ? cyb.kc : cyb.ie, i32);
                 i33 = M2522 / 2;
                 yd2Var.k7[i24].e((-bm.M(z6 ? 35.0f : 22.0f)) - i33, bm.M(9.0f) - i33, M2522, M2522);
                 yd2Var.k7[i24].i(z5 ? bm.M(5.0f) : 0.0f);
@@ -1951,9 +1951,9 @@ public final class ee2 {
         } else {
             int M26 = bm.M(f8) + i14;
             int M27 = bm.M(44.33f);
-            np8 np8Var = this.l;
+            qp8 qp8Var = this.l;
             TLRPC.Poll poll6 = yd2Var.m5;
-            np8Var.e(((poll6 == null || poll6.public_voters || poll6.multiple_choice) ? vxb.C2 : vxb.z2).getColor());
+            qp8Var.e(((poll6 == null || poll6.public_voters || poll6.multiple_choice) ? cyb.C2 : cyb.z2).getColor());
             i16 = i56;
             i17 = i55;
             this.l.setBounds(i16, M26, i17, M27 + M26);
@@ -1965,25 +1965,25 @@ public final class ee2 {
                 canvas4.restore();
             }
             if ((!yd2Var.Z4 && !yd2Var.a5 && !yd2Var.b5) || z7 || this.C) {
-                int color4 = vxb.Y1.getColor();
-                if (yd2Var.z2()) {
-                    vxb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.mc : vxb.ke));
+                int color4 = cyb.Y1.getColor();
+                if (yd2Var.A2()) {
+                    cyb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.mc : cyb.ke));
                 } else {
-                    vxb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? vxb.lc : vxb.je));
+                    cyb.Y1.setColor(yd2Var.a2(yd2Var.T5.Q3() ? cyb.lc : cyb.je));
                 }
                 if (this.C && !z7) {
-                    vxb.Y1.setAlpha((int) ((255 - i53) * (vxb.Y1.getAlpha() / 255.0f)));
+                    cyb.Y1.setAlpha((int) ((255 - i53) * (cyb.Y1.getAlpha() / 255.0f)));
                 }
                 float f45 = M26 + i15;
-                canvas4.drawLine((f44 + bm.M(35.0f)) - bm.M(f6), f45, ((f44 + bm.M(35.0f)) + f25) - bm.M(58.0f), f45, vxb.Y1);
-                vxb.Y1.setColor(color4);
+                canvas4.drawLine((f44 + bm.M(35.0f)) - bm.M(f6), f45, ((f44 + bm.M(35.0f)) + f25) - bm.M(58.0f), f45, cyb.Y1);
+                cyb.Y1.setColor(color4);
             }
         }
         if (this.s) {
             i14 += i15;
         }
-        rq8 rq8Var2 = this.k;
-        float b = rq8Var2 != null ? rq8Var2.b() : 0.0f;
+        uq8 uq8Var2 = this.k;
+        float b = uq8Var2 != null ? uq8Var2.b() : 0.0f;
         float f46 = (E4 || (ioVar = yd2Var.C3) == null || !ioVar.isVisible()) ? 0.0f : 1.0f;
         boolean z11 = yd2Var.u2;
         float f47 = z11 ? 1.0f : 0.0f;
@@ -1991,9 +1991,9 @@ public final class ee2 {
             int M28 = bm.M((yd2Var.T5.Q3() || yd2Var.F6 || yd2Var.J) ? f6 : 8.0f) + yd2Var.getCurrentBackgroundLeft();
             int M29 = bm.M(f8) + i14;
             if (yd2Var.T5.Q3()) {
-                vxb.G2.setColor(yd2Var.a2(vxb.Ib));
+                cyb.G2.setColor(yd2Var.a2(cyb.Ib));
             } else {
-                vxb.G2.setColor(yd2Var.a2(vxb.vd));
+                cyb.G2.setColor(yd2Var.a2(cyb.vd));
             }
             f10 = b;
             yd2Var.M2.set(M28, M29, yd2Var.D2 + M28, bm.M(44.0f) + M29);
@@ -2002,8 +2002,8 @@ public final class ee2 {
                 drawable3.setBounds(M28 - bm.M(this.b ? 6.0f : 0.0f), M29, yd2Var.D2 + M28, bm.M(44.0f) + M29);
                 drawableArr[0].draw(canvas4);
             }
-            if (yd2Var.T5.U3() && (rq8Var = this.k) != null) {
-                rq8Var.c(yd2Var.a2(yd2Var.T5.Q3() ? vxb.Ib : vxb.vd));
+            if (yd2Var.T5.U3() && (uq8Var = this.k) != null) {
+                uq8Var.c(yd2Var.a2(yd2Var.T5.Q3() ? cyb.Ib : cyb.vd));
                 this.k.setBounds(i16, M29, i17, bm.M(44.0f) + M29);
                 this.k.d((-bm.M(7.0f)) * f46);
                 this.k.draw(canvas4);
@@ -2026,7 +2026,7 @@ public final class ee2 {
                 yd2Var.B3.setBounds(-1, -1, 1, 1);
                 io ioVar2 = yd2Var.B3;
                 TLRPC.Poll poll7 = yd2Var.m5;
-                ioVar2.u(((poll7 == null || poll7.public_voters || poll7.multiple_choice) ? vxb.C2 : vxb.z2).getColor());
+                ioVar2.u(((poll7 == null || poll7.public_voters || poll7.multiple_choice) ? cyb.C2 : cyb.z2).getColor());
                 yd2Var.B3.draw(canvas4);
                 canvas4.restore();
             }
@@ -2034,7 +2034,7 @@ public final class ee2 {
         if (E4 || yd2Var.C3 == null) {
             f11 = 1.0f;
         } else {
-            float M31 = (bm.M(3.0f) * f47) + go4.z(1.0f, f46, bm.M(6.0f), bm.M(41.0f) + i14);
+            float M31 = (bm.M(3.0f) * f47) + io4.z(1.0f, f46, bm.M(6.0f), bm.M(41.0f) + i14);
             canvas4.save();
             if (fe2Var.x0) {
                 canvas4.translate(((yd2Var.getBackgroundDrawableRight() + fe2Var.i0) + (yd2Var.getBackgroundDrawableLeft() + fe2Var.h0)) / f6, M31);
@@ -2044,9 +2044,9 @@ public final class ee2 {
             yd2Var.C3.setBounds(-1, -1, 1, 1);
             io ioVar3 = yd2Var.C3;
             TLRPC.Poll poll8 = yd2Var.m5;
-            ioVar3.u(((poll8 == null || poll8.public_voters || poll8.multiple_choice) ? vxb.C2 : vxb.z2).getColor());
+            ioVar3.u(((poll8 == null || poll8.public_voters || poll8.multiple_choice) ? cyb.C2 : cyb.z2).getColor());
             f11 = 1.0f;
-            yt3.b(canvas4, yd2Var.C3, 1.0f - f10);
+            au3.b(canvas4, yd2Var.C3, 1.0f - f10);
             canvas4.restore();
         }
         j(j6);
@@ -2054,17 +2054,17 @@ public final class ee2 {
         if (f10 >= f11) {
             yd2Var.Z(true);
         }
-        la9 la9Var = yd2Var.r3;
-        if (la9Var != null) {
-            if ((la9Var.e || la9Var.f) && (w97Var = yd2Var.Q6) != null) {
+        oa9 oa9Var = yd2Var.r3;
+        if (oa9Var != null) {
+            if ((oa9Var.e || oa9Var.f) && (z97Var = yd2Var.Q6) != null) {
                 canvas4.save();
-                canvas4.clipPath(w97Var.o());
+                canvas4.clipPath(z97Var.o());
                 Paint paint6 = yd2Var.r3.i;
-                xa7 xa7Var2 = yd2Var.T5;
-                int a24 = yd2Var.a2((xa7Var2 == null || !xa7Var2.Q3() || yd2Var.T5.t1) ? vxb.Fd : vxb.Lb);
-                vxb.h1();
-                paint6.setColor(vxb.p1(0.2f, a24));
-                yd2Var.r3.c(canvas4, yd2Var.o0, yd2Var.u0, w97Var.getBounds(), yd2Var.Q1(true));
+                ab7 ab7Var2 = yd2Var.T5;
+                int a24 = yd2Var.a2((ab7Var2 == null || !ab7Var2.Q3() || yd2Var.T5.t1) ? cyb.Fd : cyb.Lb);
+                cyb.h1();
+                paint6.setColor(cyb.p1(0.2f, a24));
+                yd2Var.r3.c(canvas4, yd2Var.o0, yd2Var.u0, z97Var.getBounds(), yd2Var.Q1(true));
                 canvas.restore();
             }
         }
@@ -2077,9 +2077,9 @@ public final class ee2 {
                 ((xd2) arrayList.get(i)).w.setState(StateSet.NOTHING);
             }
         }
-        np8 np8Var = this.l;
-        if (np8Var != null) {
-            np8Var.a.setState(StateSet.NOTHING);
+        qp8 qp8Var = this.l;
+        if (qp8Var != null) {
+            qp8Var.a.setState(StateSet.NOTHING);
         }
     }
 
@@ -2093,7 +2093,7 @@ public final class ee2 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void i(xa7 xa7Var, boolean z) {
+    public final void i(ab7 ab7Var, boolean z) {
         boolean z2;
         float f;
         String L0;
@@ -2111,7 +2111,7 @@ public final class ee2 {
         ArrayList arrayList;
         ArrayList arrayList2;
         byte[] bArr;
-        vd9 vd9Var;
+        yd9 yd9Var;
         int i2;
         int i3;
         boolean z10;
@@ -2123,12 +2123,12 @@ public final class ee2 {
         int i6;
         xd2 xd2Var;
         Boolean bool;
-        tv9 V;
+        wv9 V;
         TLRPC.TL_messageMediaToDo tL_messageMediaToDo;
         CharSequence charSequence3;
         int M;
         int i7;
-        vd9 vd9Var2;
+        yd9 yd9Var2;
         ArrayList arrayList3;
         Object obj3;
         Object obj4;
@@ -2154,36 +2154,36 @@ public final class ee2 {
         boolean z15;
         boolean z16;
         TLRPC.Message message;
-        xec xecVar;
+        efc efcVar;
         TLRPC.PollResults pollResults;
         CharSequence ellipsize;
         io ioVar;
         int currentTime;
         int i15;
         TLRPC.Message message2;
-        xec xecVar2;
+        efc efcVar2;
         TLRPC.TL_textWithEntities tL_textWithEntities2;
         String L02;
         TLRPC.TL_textWithEntities tL_textWithEntities3;
         int i16;
         boolean z17;
         int i17;
-        xa7 xa7Var2 = xa7Var;
+        ab7 ab7Var2 = ab7Var;
         yd2 yd2Var = this.a;
-        vd9 vd9Var3 = yd2Var.O;
+        yd9 yd9Var3 = yd2Var.O;
         ArrayList arrayList5 = yd2Var.T4;
         int i18 = yd2Var.d6;
         if (yd2Var.p5 == null) {
-            yd2Var.p5 = new t2c();
+            yd2Var.p5 = new b3c();
         }
         yd2Var.b5 = false;
         yd2Var.A0(0);
         yd2Var.A9 = true;
         yd2Var.K9 = !yd2Var.x6;
         yd2Var.O1 = false;
-        int min = Math.min(bm.M(500.0f), xa7Var2.m1());
+        int min = Math.min(bm.M(500.0f), ab7Var2.m1());
         yd2Var.g7 = bm.M(31.0f) + min;
-        TLRPC.MessageMedia o1 = xa7.o1(xa7Var2.k);
+        TLRPC.MessageMedia o1 = ab7.o1(ab7Var2.k);
         boolean z18 = o1 instanceof TLRPC.TL_messageMediaPoll;
         if (z18) {
             TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) o1;
@@ -2197,26 +2197,26 @@ public final class ee2 {
             boolean z21 = poll2.closed;
             yd2Var.a5 = z21;
             z2 = z18;
-            yd2Var.b5 = xa7Var2.M0;
+            yd2Var.b5 = ab7Var2.M0;
             this.v = poll2.hide_results_until_close;
             TLRPC.TL_textWithEntities tL_textWithEntities4 = poll2.question;
             if (z21) {
-                L02 = fi6.L0(2131750649);
+                L02 = hi6.L0(2131750649);
             } else {
                 boolean z22 = poll2.quiz;
                 boolean z23 = poll2.public_voters;
-                L02 = z22 ? fi6.L0(z23 ? 2131746087 : 2131754233) : z23 ? fi6.L0(2131746230) : fi6.L0(2131754234);
+                L02 = z22 ? hi6.L0(z23 ? 2131746087 : 2131754233) : z23 ? hi6.L0(2131746230) : hi6.L0(2131754234);
             }
             L0 = L02;
             yd2Var.m5 = tL_messageMediaPoll.poll;
             TLRPC.PollResults pollResults2 = tL_messageMediaPoll.results;
             yd2Var.n5 = pollResults2.results;
             yd2Var.o5 = pollResults2.total_voters;
-            CharSequence charSequence6 = xa7Var2.A;
+            CharSequence charSequence6 = ab7Var2.A;
             this.d = charSequence6;
             if (charSequence6 == null && !TextUtils.isEmpty(pollResults2.solution)) {
-                xa7Var2.l0();
-                this.d = xa7Var2.A;
+                ab7Var2.l0();
+                this.d = ab7Var2.A;
             }
             if (this.d != null) {
                 if (this.h == null) {
@@ -2237,7 +2237,7 @@ public final class ee2 {
                     if (this.n == null) {
                         tL_textWithEntities3 = tL_textWithEntities4;
                         i16 = i19;
-                        this.n = new dq8(i18, yd2Var, yd2Var.ic, true);
+                        this.n = new gq8(i18, yd2Var, yd2Var.ic, true);
                     } else {
                         tL_textWithEntities3 = tL_textWithEntities4;
                         i16 = i19;
@@ -2246,23 +2246,23 @@ public final class ee2 {
                     i17 = M2;
                     z6 = z20;
                     f = 1.0f;
-                    this.n.o(xa7Var2, tL_messageMediaPoll.results.solution_media, xa7Var, i17, zp8.c(-3, xa7Var2.k), !z);
-                    dq8 dq8Var = this.n;
-                    if (dq8Var.T) {
-                        this.f = dq8Var.g(i17);
+                    this.n.o(ab7Var2, tL_messageMediaPoll.results.solution_media, ab7Var, i17, cq8.c(-3, ab7Var2.k), !z);
+                    gq8 gq8Var = this.n;
+                    if (gq8Var.T) {
+                        this.f = gq8Var.g(i17);
                     }
                     if (yd2Var.O0) {
                         this.n.a();
                     }
                 }
-                this.c = new StaticLayout(TextUtils.ellipsize(fi6.L0(2131746088), vxb.S2, min - bm.M(30.0f), TextUtils.TruncateAt.END), vxb.S2, min - bm.M(30.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                va7 va7Var = new va7(xa7Var2, this.d, vxb.U2, i17 - bm.M(11.0f));
-                yd2Var.t3 = va7Var;
-                int M3 = bm.M(37.0f) + va7Var.b();
+                this.c = new StaticLayout(TextUtils.ellipsize(hi6.L0(2131746088), cyb.S2, min - bm.M(30.0f), TextUtils.TruncateAt.END), cyb.S2, min - bm.M(30.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                ya7 ya7Var = new ya7(ab7Var2, this.d, cyb.U2, i17 - bm.M(11.0f));
+                yd2Var.t3 = ya7Var;
+                int M3 = bm.M(37.0f) + ya7Var.b();
                 int i20 = this.f;
                 this.g = M3 + (i20 > 0 ? i20 + bm.M(14.0f) : 0);
                 z3 = false;
-                yd2Var.Wa = bn.update(0, (View) yd2Var, false, yd2Var.Wa, (ArrayList<ua7>) yd2Var.t3.f);
+                yd2Var.Wa = bn.update(0, (View) yd2Var, false, yd2Var.Wa, (ArrayList<xa7>) yd2Var.t3.f);
             } else {
                 tL_textWithEntities3 = tL_textWithEntities4;
                 i16 = i19;
@@ -2282,7 +2282,7 @@ public final class ee2 {
             this.v = false;
             TLRPC.TodoList todoList = ((TLRPC.TL_messageMediaToDo) o1).todo;
             TLRPC.TL_textWithEntities tL_textWithEntities5 = todoList.title;
-            L0 = fi6.L0((!todoList.others_can_complete || xa7Var2.A0() == wkc.h(i18).e()) ? 2131748179 : 2131748306);
+            L0 = hi6.L0((!todoList.others_can_complete || ab7Var2.A0() == dlc.h(i18).e()) ? 2131748179 : 2131748306);
             tL_textWithEntities = tL_textWithEntities5;
             i = 0;
             z3 = true;
@@ -2291,32 +2291,32 @@ public final class ee2 {
             z6 = true;
         }
         String str = L0;
-        if (xa7Var2.L2 && (message2 = xa7Var2.k) != null && (xecVar2 = message2.translatedPoll) != null && (tL_textWithEntities2 = xecVar2.a) != null) {
+        if (ab7Var2.L2 && (message2 = ab7Var2.k) != null && (efcVar2 = message2.translatedPoll) != null && (tL_textWithEntities2 = efcVar2.a) != null) {
             tL_textWithEntities = tL_textWithEntities2;
         }
         this.s = false;
         this.t = false;
         this.u = false;
-        yd2Var.Z4 = xa7Var2.X4();
-        this.w = xa7Var2.G2();
+        yd2Var.Z4 = ab7Var2.X4();
+        this.w = ab7Var2.G2();
         float f4 = f;
-        this.x = z3e.a(er8.a(xa7Var2), 7);
+        this.x = j4e.a(hr8.a(ab7Var2), 7);
         if (yd2Var.Z4) {
-            xa7Var2.x1.clear();
+            ab7Var2.x1.clear();
         }
         boolean z24 = z3;
-        CharSequence l = oy3.l(new SpannableStringBuilder(tL_textWithEntities.text), vxb.I2.getFontMetricsInt(), false);
+        CharSequence l = qy3.l(new SpannableStringBuilder(tL_textWithEntities.text), cyb.I2.getFontMetricsInt(), false);
         ArrayList<TLRPC.MessageEntity> arrayList6 = tL_textWithEntities.entities;
         if (arrayList6 != null) {
             z7 = z4;
-            Spannable E5 = xa7.E5(l, arrayList6, vxb.I2.getFontMetricsInt(), true);
-            xa7.a(E5, tL_textWithEntities.entities, yd2Var.T5.Q3());
+            Spannable E5 = ab7.E5(l, arrayList6, cyb.I2.getFontMetricsInt(), true);
+            ab7.a(E5, tL_textWithEntities.entities, yd2Var.T5.Q3());
             charSequence = E5;
         } else {
             z7 = z4;
             charSequence = l;
         }
-        StaticLayout staticLayout = new StaticLayout(charSequence, vxb.I2, (bm.M(2.0f) + min) - (yd2Var.getExtraTextX() << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        StaticLayout staticLayout = new StaticLayout(charSequence, cyb.I2, (bm.M(2.0f) + min) - (yd2Var.getExtraTextX() << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         yd2Var.o2 = staticLayout;
         yd2Var.Va = bn.update(0, (View) yd2Var, false, yd2Var.Va, staticLayout);
         StaticLayout staticLayout2 = yd2Var.o2;
@@ -2333,10 +2333,10 @@ public final class ee2 {
         f2 = 0.0f;
         z8 = false;
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(str, vxb.N2, min, truncateAt), vxb.N2, (bm.M(2.0f) + min) - (yd2Var.getExtraTextX() << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        StaticLayout staticLayout3 = new StaticLayout(TextUtils.ellipsize(str, cyb.N2, min, truncateAt), cyb.N2, (bm.M(2.0f) + min) - (yd2Var.getExtraTextX() << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         yd2Var.h3 = staticLayout3;
         if (staticLayout3.getLineCount() > 0) {
-            boolean z25 = fi6.a0;
+            boolean z25 = hi6.a0;
             if (!z8) {
                 i15 = 0;
                 if (z25) {
@@ -2350,19 +2350,19 @@ public final class ee2 {
                 yd2Var.j3 = (int) Math.ceil(r7 - yd2Var.h3.getLineWidth(0));
             }
         }
-        int M4 = min - bm.M(xa7Var2.Q3() ? 28.0f : 8.0f);
+        int M4 = min - bm.M(ab7Var2.Q3() ? 28.0f : 8.0f);
         float f5 = f2;
         if (yd2Var.m6) {
             z9 = z5;
         } else {
-            TextPaint textPaint = (z5 || z6) ? vxb.C2 : vxb.z2;
+            TextPaint textPaint = (z5 || z6) ? cyb.C2 : cyb.z2;
             if (z24) {
                 TLRPC.TL_messageMediaToDo tL_messageMediaToDo2 = (TLRPC.TL_messageMediaToDo) o1;
-                ellipsize = (yd2Var.T5.Q3() || yd2Var.T5.A0() < 0 || tL_messageMediaToDo2.todo.others_can_complete) ? fi6.J(tL_messageMediaToDo2.todo.list.size(), "TodoCompleted", Integer.valueOf(xa7.z0(tL_messageMediaToDo2))) : fi6.J(tL_messageMediaToDo2.todo.list.size(), "TodoCompletedBy", Integer.valueOf(xa7.z0(tL_messageMediaToDo2)), ri3.k(wkc.t0, yd2Var.T5.a1()));
+                ellipsize = (yd2Var.T5.Q3() || yd2Var.T5.A0() < 0 || tL_messageMediaToDo2.todo.others_can_complete) ? hi6.J(tL_messageMediaToDo2.todo.list.size(), "TodoCompleted", Integer.valueOf(ab7.z0(tL_messageMediaToDo2))) : hi6.J(tL_messageMediaToDo2.todo.list.size(), "TodoCompletedBy", Integer.valueOf(ab7.z0(tL_messageMediaToDo2)), si3.k(dlc.t0, yd2Var.T5.a1()));
             } else if (z7) {
-                ellipsize = TextUtils.ellipsize(i == 0 ? fi6.L0(2131747775) : fi6.G(i, "Answer", new Object[0]), textPaint, M4, truncateAt);
+                ellipsize = TextUtils.ellipsize(i == 0 ? hi6.L0(2131747775) : hi6.G(i, "Answer", new Object[0]), textPaint, M4, truncateAt);
             } else {
-                ellipsize = TextUtils.ellipsize(i == 0 ? fi6.L0(2131747776) : fi6.G(i, "Vote", new Object[0]), textPaint, M4, truncateAt);
+                ellipsize = TextUtils.ellipsize(i == 0 ? hi6.L0(2131747776) : hi6.G(i, "Vote", new Object[0]), textPaint, M4, truncateAt);
             }
             if (!yd2Var.a5 && z2) {
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll2 = (TLRPC.TL_messageMediaPoll) o1;
@@ -2387,8 +2387,8 @@ public final class ee2 {
                         ioVar2.N = bm.q.x;
                     }
                     ioVar2.w(bm.M(11.0f));
-                    yd2Var.C3.u(((z9 || z6) ? vxb.C2 : vxb.z2).getColor());
-                    yd2Var.C3.t(fi6.M(currentTime, z26), !z, true);
+                    yd2Var.C3.u(((z9 || z6) ? cyb.C2 : cyb.z2).getColor());
+                    yd2Var.C3.t(hi6.M(currentTime, z26), !z, true);
                     ioVar = yd2Var.B3;
                     if (ioVar == null) {
                         io ioVar4 = new io(false, true, true);
@@ -2399,7 +2399,7 @@ public final class ee2 {
                         ioVar.N = bm.q.x;
                     }
                     ioVar.w(bm.M(13.0f));
-                    yd2Var.B3.u(((!z9 || z6) ? vxb.C2 : vxb.z2).getColor());
+                    yd2Var.B3.u(((!z9 || z6) ? cyb.C2 : cyb.z2).getColor());
                     yd2Var.B3.t(ellipsize, !z, true);
                     yd2Var.A3 = null;
                 }
@@ -2414,12 +2414,12 @@ public final class ee2 {
             if (ioVar == null) {
             }
             ioVar.w(bm.M(13.0f));
-            yd2Var.B3.u(((!z9 || z6) ? vxb.C2 : vxb.z2).getColor());
+            yd2Var.B3.u(((!z9 || z6) ? cyb.C2 : cyb.z2).getColor());
             yd2Var.B3.t(ellipsize, !z, true);
             yd2Var.A3 = null;
         }
-        yd2Var.Z2(xa7Var2);
-        e(z24 ? 30 : ij7.s1(i18).n4.T.f());
+        yd2Var.a3(ab7Var2);
+        e(z24 ? 30 : lj7.s1(i18).n4.T.f());
         if (!z2 || (pollResults = ((TLRPC.TL_messageMediaPoll) o1).results) == null) {
             ud0 ud0Var = this.I;
             if (ud0Var != null) {
@@ -2483,11 +2483,11 @@ public final class ee2 {
         } else {
             yd2Var.c5 = false;
             yd2Var.g5 = -1;
-            nga B = nga.B(i18);
-            xa7 xa7Var3 = yd2Var.T5;
-            bArr = xa7Var3 == null ? null : (byte[]) B.w.get("poll_" + xa7Var3.E1());
+            qga B = qga.B(i18);
+            ab7 ab7Var3 = yd2Var.T5;
+            bArr = ab7Var3 == null ? null : (byte[]) B.w.get("poll_" + ab7Var3.E1());
         }
-        int i26 = xa7Var2.L0 ? this.g : 0;
+        int i26 = ab7Var2.L0 ? this.g : 0;
         StaticLayout staticLayout4 = yd2Var.o2;
         int height = i26 + (staticLayout4 != null ? staticLayout4.getHeight() : 0);
         int i27 = 100;
@@ -2496,21 +2496,21 @@ public final class ee2 {
             TLRPC.TL_messageMediaPoll tL_messageMediaPoll3 = (TLRPC.TL_messageMediaPoll) o1;
             if (tL_messageMediaPoll3.attached_media != null) {
                 if (this.m == null) {
-                    dq8 dq8Var2 = new dq8(i18, yd2Var, yd2Var.ic, false);
-                    this.m = dq8Var2;
-                    dq8Var2.b.s0(yd2Var.T0);
+                    gq8 gq8Var2 = new gq8(i18, yd2Var, yd2Var.ic, false);
+                    this.m = gq8Var2;
+                    gq8Var2.b.s0(yd2Var.T0);
                 }
                 int M5 = ((yd2Var.g7 - bm.M(13.0f)) - bm.M(2.0f)) - bm.M(2.0f);
                 arrayList3 = arrayList2;
-                vd9Var = vd9Var3;
+                yd9Var = yd9Var3;
                 i2 = min;
                 obj3 = bn.class;
-                obj4 = ly3.class;
-                this.m.o(xa7Var2, tL_messageMediaPoll3.attached_media, xa7Var, M5, zp8.c(-2, xa7Var2.k), !z);
-                dq8 dq8Var3 = this.m;
-                if (dq8Var3.T) {
+                obj4 = ny3.class;
+                this.m.o(ab7Var2, tL_messageMediaPoll3.attached_media, ab7Var, M5, cq8.c(-2, ab7Var2.k), !z);
+                gq8 gq8Var3 = this.m;
+                if (gq8Var3.T) {
                     this.o = M5;
-                    int g = dq8Var3.g(M5);
+                    int g = gq8Var3.g(M5);
                     this.p = g;
                     int M6 = bm.M(4.0f) + bm.M(4.0f) + g;
                     this.q = M6;
@@ -2521,12 +2521,12 @@ public final class ee2 {
                 }
             } else {
                 arrayList3 = arrayList2;
-                vd9Var = vd9Var3;
+                yd9Var = yd9Var3;
                 i2 = min;
                 obj3 = bn.class;
-                obj4 = ly3.class;
+                obj4 = ny3.class;
             }
-            b3c.b(tL_messageMediaPoll3.poll, wkc.h(i18).e());
+            j3c.b(tL_messageMediaPoll3.poll, dlc.h(i18).e());
             TLRPC.Poll poll4 = tL_messageMediaPoll3.poll;
             ArrayList<TLRPC.PollAnswer> arrayList9 = poll4.shuffled_answers;
             if (arrayList9 == null) {
@@ -2554,12 +2554,12 @@ public final class ee2 {
             while (i29 < size4) {
                 TLRPC.PollAnswer pollAnswer2 = arrayList10.get(i29);
                 int i32 = size4;
-                xa7 xa7Var4 = yd2Var.T5;
+                ab7 ab7Var4 = yd2Var.T5;
                 int i33 = i29;
-                if (!xa7Var4.L2 || (message = xa7Var4.k) == null || (xecVar = message.translatedPoll) == null) {
+                if (!ab7Var4.L2 || (message = ab7Var4.k) == null || (efcVar = message.translatedPoll) == null) {
                     i8 = i30;
                 } else {
-                    ArrayList arrayList11 = xecVar.b;
+                    ArrayList arrayList11 = efcVar.b;
                     int size5 = arrayList11.size();
                     i8 = i30;
                     int i34 = 0;
@@ -2582,12 +2582,12 @@ public final class ee2 {
                 pollAnswer = pollAnswer2;
                 z11 = false;
                 int i36 = i31;
-                CharSequence n = oy3.n(new SpannableStringBuilder(pollAnswer.text.text), vxb.I2.getFontMetricsInt(), false, null, 0, 1.0f, i36);
+                CharSequence n = qy3.n(new SpannableStringBuilder(pollAnswer.text.text), cyb.I2.getFontMetricsInt(), false, null, 0, 1.0f, i36);
                 ArrayList<TLRPC.MessageEntity> arrayList13 = pollAnswer.text.entities;
                 if (arrayList13 != null) {
-                    Spannable F5 = xa7.F5(n, arrayList13, vxb.J2.getFontMetricsInt(), true, 1.2f, i36);
+                    Spannable F5 = ab7.F5(n, arrayList13, cyb.J2.getFontMetricsInt(), true, 1.2f, i36);
                     z12 = z11;
-                    xa7.a(F5, pollAnswer.text.entities, yd2Var.T5.Q3());
+                    ab7.a(F5, pollAnswer.text.entities, yd2Var.T5.Q3());
                     charSequence4 = F5;
                 } else {
                     z12 = z11;
@@ -2597,7 +2597,7 @@ public final class ee2 {
                     Spannable spannable = (Spannable) charSequence4;
                     charSequence5 = charSequence4;
                     bArr2 = bArr3;
-                    i9 = ((bn[]) spannable.getSpans(0, charSequence5.length(), obj3)).length + ((ly3[]) spannable.getSpans(0, charSequence4.length(), obj4)).length;
+                    i9 = ((bn[]) spannable.getSpans(0, charSequence5.length(), obj3)).length + ((ny3[]) spannable.getSpans(0, charSequence4.length(), obj4)).length;
                 } else {
                     charSequence5 = charSequence4;
                     bArr2 = bArr3;
@@ -2621,16 +2621,16 @@ public final class ee2 {
                     xd2Var5.x = xd2Var2.x;
                     xd2Var2.x = null;
                 } else {
-                    int a2 = yd2Var.a2(vxb.c6);
+                    int a2 = yd2Var.a2(cyb.c6);
                     xd2Var5.v = a2;
-                    xd2Var5.w = vxb.V(a2, 0, 0);
+                    xd2Var5.w = cyb.V(a2, 0, 0);
                 }
                 if (xd2Var5.x == null) {
-                    xd2Var5.x = new bq8(i18, yd2Var);
+                    xd2Var5.x = new eq8(i18, yd2Var);
                 }
-                String c = zp8.c(pollAnswer.unshuffled_index, xa7Var2.k);
-                bq8 bq8Var = xd2Var5.x;
-                bq8Var.f = this.u;
+                String c = cq8.c(pollAnswer.unshuffled_index, ab7Var2.k);
+                eq8 eq8Var = xd2Var5.x;
+                eq8Var.f = this.u;
                 xd2 xd2Var6 = xd2Var2;
                 TLRPC.PollAnswer pollAnswer5 = pollAnswer;
                 byte[] bArr4 = bArr2;
@@ -2642,14 +2642,14 @@ public final class ee2 {
                 int i40 = i18;
                 boolean z29 = z12;
                 Object obj8 = obj4;
-                xa7Var2 = xa7Var;
-                bq8Var.g(xa7Var2, pollAnswer.media, xa7Var, c, !z);
+                ab7Var2 = ab7Var;
+                eq8Var.g(ab7Var2, pollAnswer.media, ab7Var, c, !z);
                 if (yd2Var.O0) {
                     xd2Var5.a();
                 }
                 xd2Var5.w.setCallback(yd2Var);
                 xd2Var5.s = pollAnswer5;
-                StaticLayout staticLayout5 = new StaticLayout(charSequence5, vxb.J2, i2 - bm.M((this.u ? 48 : 0) + 48), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                StaticLayout staticLayout5 = new StaticLayout(charSequence5, cyb.J2, i2 - bm.M((this.u ? 48 : 0) + 48), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                 xd2Var5.p = staticLayout5;
                 xd2Var5.o = false;
                 xd2Var5.r = bn.update(0, (View) yd2Var, false, xd2Var5.r, staticLayout5);
@@ -2665,7 +2665,7 @@ public final class ee2 {
                 }
                 arrayList5.add(xd2Var5);
                 arrayList8.add(xd2Var5);
-                int v = ms9.v(26.66f, xd2Var5.c, i39);
+                int v = ps9.v(26.66f, xd2Var5.c, i39);
                 int lineCount2 = xd2Var5.p.getLineCount();
                 float lineWidth = lineCount2 > 0 ? xd2Var5.p.getLineWidth(lineCount2 - 1) : f5;
                 boolean z30 = lineCount2 > 0 && xd2Var5.p.getParagraphDirection(0) == -1;
@@ -2678,11 +2678,11 @@ public final class ee2 {
                         int i42 = v;
                         int i43 = size6;
                         if (Arrays.equals(xd2Var5.s.option, pollAnswerVoters.option)) {
-                            bq8 bq8Var2 = xd2Var5.x;
-                            if (bq8Var2 != null) {
+                            eq8 eq8Var2 = xd2Var5.x;
+                            if (eq8Var2 != null) {
                                 boolean z31 = !yd2Var.m6 && (yd2Var.Z4 || yd2Var.b5 || yd2Var.a5 || (this.x && (!this.v || this.w)));
-                                bq8Var2.E.a(z31, (xd2Var6 == null || z) ? false : true);
-                                bq8 bq8Var3 = xd2Var5.x;
+                                eq8Var2.E.a(z31, (xd2Var6 == null || z) ? false : true);
+                                eq8 eq8Var3 = xd2Var5.x;
                                 int i44 = pollAnswerVoters.voters;
                                 if (xd2Var6 == null || z) {
                                     z15 = z31;
@@ -2691,7 +2691,7 @@ public final class ee2 {
                                     z15 = z31;
                                     z16 = true;
                                 }
-                                bq8Var3.j(i44, z16);
+                                eq8Var3.j(i44, z16);
                                 xd2Var5.x.h(pollAnswerVoters.recent_voters, (xd2Var6 == null || z) ? false : true);
                                 float e = xd2Var5.x.e();
                                 boolean z32 = z30 && lineCount2 == 1 && M7 - ((float) bm.M(10.0f)) > e;
@@ -2713,7 +2713,7 @@ public final class ee2 {
                             xd2Var5.l = pollAnswerVoters.correct;
                             if ((yd2Var.Z4 || yd2Var.a5 || yd2Var.b5 || (this.x && (!this.v || this.w))) && (i13 = tL_messageMediaPoll3.results.total_voters) > 0) {
                                 f3 = f5;
-                                float a = c4f.a(i45 / i13, f3, f4) * 100.0f;
+                                float a = m4f.a(i45 / i13, f3, f4) * 100.0f;
                                 i14 = (int) a;
                                 xd2Var5.d = i14;
                                 xd2Var5.e = a - i14;
@@ -2854,14 +2854,14 @@ public final class ee2 {
             ArrayList arrayList16 = arrayList;
             int i48 = height;
             sd2 sd2Var = yd2Var.kb;
-            if (sd2Var == null || !sd2Var.f0() || !tL_messageMediaPoll3.poll.open_answers || yd2Var.a5 || xa7Var2.r1 || xa7Var2.l3() || tL_messageMediaPoll3.poll.answers.size() >= ij7.s1(i47).n4.T.f()) {
+            if (sd2Var == null || !sd2Var.f0() || !tL_messageMediaPoll3.poll.open_answers || yd2Var.a5 || ab7Var2.r1 || ab7Var2.l3() || tL_messageMediaPoll3.poll.answers.size() >= lj7.s1(i47).n4.T.f()) {
                 height = i48;
             } else {
                 if (this.l == null) {
-                    np8 np8Var = new np8(yd2Var.getContext(), yd2Var.ic);
-                    this.l = np8Var;
-                    np8Var.setCallback(yd2Var);
-                    np8Var.a.setCallback(yd2Var);
+                    qp8 qp8Var = new qp8(yd2Var.getContext(), yd2Var.ic);
+                    this.l = qp8Var;
+                    qp8Var.setCallback(yd2Var);
+                    qp8Var.a.setCallback(yd2Var);
                 }
                 this.s = true;
                 sd2 sd2Var2 = yd2Var.kb;
@@ -2887,8 +2887,8 @@ public final class ee2 {
             i3 = i27;
         } else {
             Object obj10 = bn.class;
-            Object obj11 = ly3.class;
-            vd9Var = vd9Var3;
+            Object obj11 = ny3.class;
+            yd9Var = yd9Var3;
             ArrayList arrayList17 = arrayList;
             i2 = min;
             if (o1 instanceof TLRPC.TL_messageMediaToDo) {
@@ -2900,11 +2900,11 @@ public final class ee2 {
                 while (i51 < size9) {
                     TLRPC.TodoItem todoItem = tL_messageMediaToDo3.todo.list.get(i51);
                     int i53 = i52;
-                    CharSequence n2 = oy3.n(new SpannableStringBuilder(todoItem.title.text), vxb.I2.getFontMetricsInt(), false, null, 0, 1.0f, i53);
+                    CharSequence n2 = qy3.n(new SpannableStringBuilder(todoItem.title.text), cyb.I2.getFontMetricsInt(), false, null, 0, 1.0f, i53);
                     ArrayList<TLRPC.MessageEntity> arrayList18 = todoItem.title.entities;
                     if (arrayList18 != null) {
-                        Spannable F52 = xa7.F5(n2, arrayList18, vxb.J2.getFontMetricsInt(), true, 1.2f, i53);
-                        xa7.a(F52, todoItem.title.entities, yd2Var.T5.Q3());
+                        Spannable F52 = ab7.F5(n2, arrayList18, cyb.J2.getFontMetricsInt(), true, 1.2f, i53);
+                        ab7.a(F52, todoItem.title.entities, yd2Var.T5.Q3());
                         charSequence2 = F52;
                     } else {
                         charSequence2 = n2;
@@ -2915,7 +2915,7 @@ public final class ee2 {
                         i4 = size9;
                         i5 = i51;
                         obj = obj10;
-                        i6 = ((bn[]) spannable2.getSpans(0, charSequence2.length(), obj)).length + ((ly3[]) spannable2.getSpans(0, charSequence2.length(), obj2)).length;
+                        i6 = ((bn[]) spannable2.getSpans(0, charSequence2.length(), obj)).length + ((ny3[]) spannable2.getSpans(0, charSequence2.length(), obj2)).length;
                     } else {
                         i4 = size9;
                         i5 = i51;
@@ -2934,7 +2934,7 @@ public final class ee2 {
                         }
                     }
                     xd2Var = null;
-                    Boolean E = nga.B(i18).E(xa7Var2, todoItem);
+                    Boolean E = qga.B(i18).E(ab7Var2, todoItem);
                     xd2 xd2Var9 = new xd2(yd2Var);
                     xd2Var9.q = xd2Var != null ? xd2Var.q : null;
                     if (xd2Var != null) {
@@ -2943,10 +2943,10 @@ public final class ee2 {
                         xd2Var9.w = V;
                         bool = E;
                     } else {
-                        int a22 = yd2Var.a2(vxb.c6);
+                        int a22 = yd2Var.a2(cyb.c6);
                         xd2Var9.v = a22;
                         bool = E;
-                        V = vxb.V(a22, 0, 0);
+                        V = cyb.V(a22, 0, 0);
                         xd2Var9.w = V;
                     }
                     V.setCallback(yd2Var);
@@ -2985,10 +2985,10 @@ public final class ee2 {
                                 xd2Var9.i = true;
                                 obj11 = obj2;
                                 tL_messageMediaToDo = tL_messageMediaToDo3;
-                                TLObject b2 = ij7.s1(i18).b2(ri3.n(todoCompletion2.completed_by));
+                                TLObject b2 = lj7.s1(i18).b2(si3.n(todoCompletion2.completed_by));
                                 xd2Var9.y.k(b2);
                                 xd2Var9.z.U(b2, xd2Var9.y, null);
-                                xd2Var9.q = new mub(ri3.l(b2), 12.0f);
+                                xd2Var9.q = new tub(si3.l(b2), 12.0f);
                                 break;
                             }
                             i55 = i56;
@@ -3001,7 +3001,7 @@ public final class ee2 {
                     if (bool != null) {
                         xd2Var9.i = bool.booleanValue();
                     }
-                    if (!xd2Var9.i || xa7Var2.q()) {
+                    if (!xd2Var9.i || ab7Var2.q()) {
                         charSequence3 = charSequence2;
                     } else {
                         boolean z34 = charSequence2 instanceof SpannableStringBuilder;
@@ -3013,7 +3013,7 @@ public final class ee2 {
                         charSequence3 = charSequence7;
                     }
                     xd2Var9.t = todoItem;
-                    StaticLayout staticLayout7 = new StaticLayout(charSequence3, vxb.J2, i2 - bm.M(46.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    StaticLayout staticLayout7 = new StaticLayout(charSequence3, cyb.J2, i2 - bm.M(46.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                     xd2Var9.p = staticLayout7;
                     xd2Var9.r = bn.update(0, (View) yd2Var, false, xd2Var9.r, staticLayout7);
                     xd2Var9.b = bm.M(52.0f) + i50;
@@ -3028,7 +3028,7 @@ public final class ee2 {
                     }
                     arrayList5.add(xd2Var9);
                     arrayList8.add(xd2Var9);
-                    i50 = ms9.v(26.66f, xd2Var9.c, i50);
+                    i50 = ps9.v(26.66f, xd2Var9.c, i50);
                     yd2Var.k7[i5].g(xd2Var9.i, !z);
                     yd2Var.k7[i5].e = 1.0f;
                     i51 = i5 + 1;
@@ -3058,7 +3058,7 @@ public final class ee2 {
         for (int i59 = 0; i59 < size12; i59++) {
             ((xd2) arrayList5.get(i59)).g = Math.max(bm.M(5.0f) / M8, r6.d / 100.0f);
         }
-        yd2Var.setMessageObjectInternal(xa7Var2);
+        yd2Var.setMessageObjectInternal(ab7Var2);
         this.b = false;
         if (!yd2Var.m6 || yd2Var.u2) {
             this.b = true;
@@ -3078,37 +3078,37 @@ public final class ee2 {
             int i62 = 0;
             i7 = 3;
             while (i61 < 3) {
-                i62 = Math.max(i62, (int) Math.ceil(vxb.G2.measureText(i61 == 0 ? fi6.L0(2131746752) : i61 == 1 ? fi6.L0(2131746798) : fi6.L0(2131747776))));
+                i62 = Math.max(i62, (int) Math.ceil(cyb.G2.measureText(i61 == 0 ? hi6.L0(2131746752) : i61 == 1 ? hi6.L0(2131746798) : hi6.L0(2131747776))));
                 i61++;
             }
-            int extraTimeX = yd2Var.getExtraTimeX() + yd2Var.S9 + (xa7Var2.Q3() ? bm.M(20.0f) : 0);
-            vd9Var.getClass();
-            vd9Var2 = vd9Var;
-            if (vd9Var2.p && !yd2Var.x2() && extraTimeX >= ((yd2Var.g7 - bm.M(76.0f)) - i62) / 2) {
+            int extraTimeX = yd2Var.getExtraTimeX() + yd2Var.S9 + (ab7Var2.Q3() ? bm.M(20.0f) : 0);
+            yd9Var.getClass();
+            yd9Var2 = yd9Var;
+            if (yd9Var2.p && !yd2Var.y2() && extraTimeX >= ((yd2Var.g7 - bm.M(76.0f)) - i62) / 2) {
                 yd2Var.v0 = bm.M(18.0f) + yd2Var.v0;
                 yd2Var.E2 = true;
             }
         } else {
-            vd9Var2 = vd9Var;
+            yd9Var2 = yd9Var;
             i7 = 3;
         }
-        vd9Var2.getClass();
-        if (vd9Var2.p) {
+        yd9Var2.getClass();
+        if (yd9Var2.p) {
             return;
         }
-        vd9Var2.o(i2, i7);
-        yd2Var.v0 = ms9.v(12.0f, vd9Var2.m, yd2Var.v0);
-        int extraTimeX2 = yd2Var.getExtraTimeX() + yd2Var.S9 + (xa7Var2.Q3() ? bm.M(20.0f) : 0);
-        if (yd2Var.x2() || extraTimeX2 < (yd2Var.g7 - bm.M(24.0f)) - vd9Var2.r) {
+        yd9Var2.o(i2, i7);
+        yd2Var.v0 = ps9.v(12.0f, yd9Var2.m, yd2Var.v0);
+        int extraTimeX2 = yd2Var.getExtraTimeX() + yd2Var.S9 + (ab7Var2.Q3() ? bm.M(20.0f) : 0);
+        if (yd2Var.y2() || extraTimeX2 < (yd2Var.g7 - bm.M(24.0f)) - yd9Var2.r) {
             return;
         }
         yd2Var.v0 = bm.M(16.0f) + yd2Var.v0;
-        vd9Var2.k -= bm.M(16.0f);
+        yd9Var2.k -= bm.M(16.0f);
     }
 
     public final void j(long j) {
         ud0 ud0Var;
-        xa7 xa7Var;
+        ab7 ab7Var;
         yd2 yd2Var = this.a;
         ArrayList arrayList = yd2Var.T4;
         if (yd2Var.c5) {
@@ -3122,7 +3122,7 @@ public final class ee2 {
             if (yd2Var.j5) {
                 yd2Var.h5 = (bm.G.getInterpolation(f / 500.0f) * 266.0f) + 4.0f;
             } else {
-                yd2Var.h5 = 4.0f - ((1.0f - bm.F.getInterpolation(f / 500.0f)) * (yd2Var.i5 ? 360 : ov7.s4));
+                yd2Var.h5 = 4.0f - ((1.0f - bm.F.getInterpolation(f / 500.0f)) * (yd2Var.i5 ? 360 : rv7.s4));
             }
             if (yd2Var.k5 == 500.0f) {
                 boolean z = yd2Var.j5;
@@ -3138,7 +3138,7 @@ public final class ee2 {
             }
             yd2Var.invalidate();
         }
-        if (!yd2Var.u5 || ((xa7Var = yd2Var.T5) != null && xa7Var.L0)) {
+        if (!yd2Var.u5 || ((ab7Var = yd2Var.T5) != null && ab7Var.L0)) {
             float f2 = yd2Var.v5;
             if (f2 > 0.0f) {
                 float f3 = f2 - (j / 180.0f);

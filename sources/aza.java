@@ -1,51 +1,318 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
+import android.graphics.SurfaceTexture;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import javax.microedition.khronos.egl.EGL10;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.egl.EGLContext;
+import javax.microedition.khronos.egl.EGLDisplay;
+import javax.microedition.khronos.egl.EGLSurface;
 import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aza implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cza b;
-    public final /* synthetic */ int c;
+public final class aza extends Thread {
+    public EGLSurface E;
+    public EGLContext F;
+    public int G;
+    public int H;
+    public int I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public int[] P;
+    public float Q;
+    public final /* synthetic */ bza R;
+    public final zya c;
+    public final SurfaceTexture d;
+    public boolean f;
+    public int h;
+    public int n;
+    public int r;
+    public EGL10 w;
+    public EGLDisplay x;
+    public EGLConfig y;
+    public volatile boolean a = true;
+    public volatile boolean b = false;
+    public final Object e = new Object();
+    public final float s = bm.O(1.2f);
+    public boolean N = true;
+    public int O = 0;
 
-    public /* synthetic */ aza(cza czaVar, int i, byte b) {
-        this.a = b;
-        this.b = czaVar;
-        this.c = i;
+    public aza(bza bzaVar, SurfaceTexture surfaceTexture, int i, int i2, zya zyaVar) {
+        this.R = bzaVar;
+        this.c = zyaVar;
+        this.d = surfaceTexture;
+        this.h = i;
+        this.n = i2;
+        this.r = (int) Utilities.i(((i * i2) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        cza czaVar = this.b;
-        switch (b) {
-            case 0:
-                int i2 = czaVar.k;
-                bza[] bzaVarArr = czaVar.c;
-                if (bzaVarArr[i] == null) {
-                    bzaVarArr[i] = new bza(i2);
-                }
-                Bitmap bitmap = czaVar.e;
-                if (bitmap == null) {
-                    czaVar.e = Bitmap.createBitmap(i2, i2, Bitmap.Config.ALPHA_8);
-                    czaVar.f = new Canvas(czaVar.e);
-                } else {
-                    bitmap.eraseColor(0);
-                }
-                czaVar.a(czaVar.f);
-                Utilities.copyBitmaps(czaVar.e, (Bitmap) bzaVarArr[i].b);
-                bm.f3(new aza(czaVar, i, (byte) 1));
-                break;
-            default:
-                czaVar.d = i;
-                czaVar.g.setShader((BitmapShader) czaVar.c[i].c);
-                czaVar.j = false;
-                break;
+    public static void a() {
+        while (true) {
+            int glGetError = GLES20.glGetError();
+            if (glGetError == 0) {
+                return;
+            }
+            bg4.d("spoiler gles error " + glGetError);
         }
+    }
+
+    public final void b() {
+        int[] iArr = this.P;
+        if (iArr != null) {
+            GLES20.glDeleteBuffers(2, iArr, 0);
+        }
+        int[] iArr2 = new int[2];
+        this.P = iArr2;
+        GLES20.glGenBuffers(2, iArr2, 0);
+        for (int i = 0; i < 2; i++) {
+            GLES20.glBindBuffer(34962, this.P[i]);
+            GLES20.glBufferData(34962, this.r * 24, null, 35048);
+        }
+        a();
+    }
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        int i;
+        int i2;
+        EGL10 egl10 = (EGL10) EGLContext.getEGL();
+        this.w = egl10;
+        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
+        this.x = eglGetDisplay;
+        int i3 = 3;
+        int i4 = 2;
+        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
+            this.a = false;
+        } else {
+            if (this.w.eglInitialize(eglGetDisplay, new int[2])) {
+                EGLConfig[] eGLConfigArr = new EGLConfig[1];
+                if (this.w.eglChooseConfig(this.x, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
+                    EGLConfig eGLConfig = eGLConfigArr[0];
+                    this.y = eGLConfig;
+                    EGLContext eglCreateContext = this.w.eglCreateContext(this.x, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
+                    this.F = eglCreateContext;
+                    if (eglCreateContext == null) {
+                        this.a = false;
+                    } else {
+                        EGLSurface eglCreateWindowSurface = this.w.eglCreateWindowSurface(this.x, this.y, this.d, null);
+                        this.E = eglCreateWindowSurface;
+                        if (eglCreateWindowSurface == null) {
+                            this.a = false;
+                        } else if (this.w.eglMakeCurrent(this.x, eglCreateWindowSurface, eglCreateWindowSurface, this.F)) {
+                            b();
+                            int glCreateShader = GLES20.glCreateShader(35633);
+                            int glCreateShader2 = GLES20.glCreateShader(35632);
+                            if (glCreateShader == 0 || glCreateShader2 == 0) {
+                                this.a = false;
+                            } else {
+                                GLES20.glShaderSource(glCreateShader, bm.y2(null, R.raw.spoiler_vertex));
+                                GLES20.glCompileShader(glCreateShader);
+                                int[] iArr = new int[1];
+                                GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+                                if (iArr[0] == 0) {
+                                    bg4.d("SpoilerEffect2, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
+                                    GLES20.glDeleteShader(glCreateShader);
+                                    this.a = false;
+                                } else {
+                                    GLES20.glShaderSource(glCreateShader2, bm.y2(null, R.raw.spoiler_fragment));
+                                    GLES20.glCompileShader(glCreateShader2);
+                                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
+                                    if (iArr[0] == 0) {
+                                        bg4.d("SpoilerEffect2, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
+                                        GLES20.glDeleteShader(glCreateShader2);
+                                        this.a = false;
+                                    } else {
+                                        int glCreateProgram = GLES20.glCreateProgram();
+                                        this.G = glCreateProgram;
+                                        if (glCreateProgram == 0) {
+                                            this.a = false;
+                                        } else {
+                                            GLES20.glAttachShader(glCreateProgram, glCreateShader);
+                                            GLES20.glAttachShader(this.G, glCreateShader2);
+                                            GLES30.glTransformFeedbackVaryings(this.G, new String[]{"outPosition", "outVelocity", "outTime", "outDuration"}, 35980);
+                                            GLES20.glLinkProgram(this.G);
+                                            GLES20.glGetProgramiv(this.G, 35714, iArr, 0);
+                                            int i5 = iArr[0];
+                                            int i6 = this.G;
+                                            if (i5 == 0) {
+                                                bg4.d("SpoilerEffect2, link draw program error: " + GLES20.glGetProgramInfoLog(i6));
+                                                this.a = false;
+                                            } else {
+                                                this.H = GLES20.glGetUniformLocation(i6, "reset");
+                                                this.I = GLES20.glGetUniformLocation(this.G, "time");
+                                                this.J = GLES20.glGetUniformLocation(this.G, "deltaTime");
+                                                this.K = GLES20.glGetUniformLocation(this.G, "size");
+                                                this.L = GLES20.glGetUniformLocation(this.G, "r");
+                                                this.M = GLES20.glGetUniformLocation(this.G, "seed");
+                                                GLES20.glViewport(0, 0, this.h, this.n);
+                                                GLES20.glEnable(3042);
+                                                GLES20.glBlendFunc(770, 771);
+                                                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                                                GLES20.glUseProgram(this.G);
+                                                GLES20.glUniform2f(this.K, this.h, this.n);
+                                                GLES20.glUniform1f(this.H, this.N ? 1.0f : 0.0f);
+                                                GLES20.glUniform1f(this.L, this.s);
+                                                GLES20.glUniform1f(this.M, Utilities.c.nextInt(256) / 256.0f);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            this.a = false;
+                        }
+                    }
+                } else {
+                    this.a = false;
+                }
+            } else {
+                this.a = false;
+            }
+        }
+        long nanoTime = System.nanoTime();
+        while (this.a) {
+            long nanoTime2 = System.nanoTime();
+            double d = (nanoTime2 - nanoTime) / 1.0E9d;
+            bza bzaVar = this.R;
+            double d2 = bzaVar.a;
+            if (d < d2) {
+                double d3 = d2 - d;
+                long j = (long) (d3 * 1000.0d);
+                i = i3;
+                i2 = i4;
+                try {
+                    Thread.sleep(j, (int) ((d3 - (j / 1000.0d)) * 1.0E9d));
+                } catch (Exception unused) {
+                }
+                d = this.R.a;
+            } else {
+                i = i3;
+                i2 = i4;
+                double d4 = bzaVar.b;
+                if (d > d4) {
+                    d = d4;
+                }
+            }
+            while (this.b) {
+                try {
+                    Thread.sleep(1000L);
+                } catch (Exception unused2) {
+                }
+            }
+            synchronized (this.e) {
+                if (this.f) {
+                    GLES20.glUniform2f(this.K, this.h, this.n);
+                    GLES20.glViewport(0, 0, this.h, this.n);
+                    int i7 = (int) Utilities.i(((this.h * this.n) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
+                    if (i7 > this.r) {
+                        this.N = true;
+                        b();
+                    }
+                    this.r = i7;
+                    this.f = false;
+                }
+            }
+            float f = (float) d;
+            EGL10 egl102 = this.w;
+            EGLDisplay eGLDisplay = this.x;
+            EGLSurface eGLSurface = this.E;
+            if (egl102.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.F)) {
+                float f2 = f * 0.65f;
+                float f3 = this.Q + f2;
+                this.Q = f3;
+                if (f3 > 1000.0f) {
+                    this.Q = 0.0f;
+                }
+                GLES20.glClear(TLObject.FLAG_14);
+                GLES20.glBindBuffer(34962, this.P[this.O]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
+                GLES20.glEnableVertexAttribArray(i2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
+                GLES20.glEnableVertexAttribArray(i);
+                GLES30.glBindBufferBase(35982, 0, this.P[1 - this.O]);
+                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
+                GLES20.glEnableVertexAttribArray(0);
+                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
+                GLES20.glEnableVertexAttribArray(1);
+                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
+                GLES20.glEnableVertexAttribArray(i2);
+                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
+                GLES20.glEnableVertexAttribArray(i);
+                GLES20.glUniform1f(this.I, this.Q);
+                GLES20.glUniform1f(this.J, f2);
+                GLES30.glBeginTransformFeedback(0);
+                GLES20.glDrawArrays(0, 0, this.r);
+                GLES30.glEndTransformFeedback();
+                if (this.N) {
+                    this.N = false;
+                    GLES20.glUniform1f(this.H, 0.0f);
+                }
+                this.O = 1 - this.O;
+                this.w.eglSwapBuffers(this.x, this.E);
+                a();
+            } else {
+                this.a = false;
+            }
+            bm.r(this.c);
+            bm.f3(this.c);
+            i3 = i;
+            nanoTime = nanoTime2;
+            i4 = i2;
+        }
+        int i8 = i4;
+        int[] iArr2 = this.P;
+        if (iArr2 != null) {
+            try {
+                GLES20.glDeleteBuffers(i8, iArr2, 0);
+            } catch (Exception e) {
+                bg4.g(e, true);
+            }
+            this.P = null;
+        }
+        int i9 = this.G;
+        if (i9 != 0) {
+            try {
+                GLES20.glDeleteProgram(i9);
+            } catch (Exception e2) {
+                bg4.g(e2, true);
+            }
+            this.G = 0;
+        }
+        EGL10 egl103 = this.w;
+        if (egl103 != null) {
+            try {
+                EGLDisplay eGLDisplay2 = this.x;
+                EGLSurface eGLSurface2 = EGL10.EGL_NO_SURFACE;
+                egl103.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL10.EGL_NO_CONTEXT);
+            } catch (Exception e3) {
+                bg4.g(e3, true);
+            }
+            try {
+                this.w.eglDestroySurface(this.x, this.E);
+            } catch (Exception e4) {
+                bg4.g(e4, true);
+            }
+            try {
+                this.w.eglDestroyContext(this.x, this.F);
+            } catch (Exception e5) {
+                bg4.g(e5, true);
+            }
+        }
+        try {
+            this.d.release();
+        } catch (Exception e6) {
+            bg4.g(e6, true);
+        }
+        a();
     }
 }

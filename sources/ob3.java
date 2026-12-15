@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ob3 implements lf9, vd {
+public final /* synthetic */ class ob3 implements of9, vd {
     public final /* synthetic */ sb3 a;
 
     public /* synthetic */ ob3(sb3 sb3Var) {
@@ -26,11 +26,11 @@ public final /* synthetic */ class ob3 implements lf9, vd {
             rb3[] rb3VarArr = sb3Var.p3;
             if (i5 >= rb3VarArr.length) {
                 i2 = ((e) vb3Var).currentAccount;
-                tbb.c(i2).l(0);
+                wbb.c(i2).l(0);
                 i3 = ((e) vb3Var).currentAccount;
-                tbb.c(i3).l(1);
+                wbb.c(i3).l(1);
                 i4 = ((e) vb3Var).currentAccount;
-                tbb.c(i4).l(2);
+                wbb.c(i4).l(2);
                 sb3Var.g3 = true;
                 sb3Var.J1();
                 sb3Var.K1(true);
@@ -44,7 +44,7 @@ public final /* synthetic */ class ob3 implements lf9, vd {
         }
     }
 
-    @Override // lf9
+    @Override // of9
     public final int run() {
         sb3 sb3Var = this.a;
         ArrayList arrayList = sb3Var.l3;

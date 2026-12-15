@@ -9,7 +9,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nx0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -31,21 +31,21 @@ public final /* synthetic */ class nx0 implements RequestDelegate {
                 break;
             case 1:
                 String str = LaunchActivity.D1;
-                bm.f3(new l76(tLObject, i, b2));
+                bm.f3(new n76(tLObject, i, b2));
                 break;
             case 2:
                 String str2 = LaunchActivity.D1;
-                bm.f3(new l76(tLObject, i, (byte) 1));
+                bm.f3(new n76(tLObject, i, (byte) 1));
                 break;
             case 3:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    bu7.a(i, (TL_feed.FeedSettings) tLObject);
+                    eu7.a(i, (TL_feed.FeedSettings) tLObject);
                     break;
                 }
                 break;
             case 4:
                 if (tLObject instanceof TL_feed.FeedSettings) {
-                    bu7.a(i, (TL_feed.FeedSettings) tLObject);
+                    eu7.a(i, (TL_feed.FeedSettings) tLObject);
                     break;
                 }
                 break;
@@ -53,14 +53,14 @@ public final /* synthetic */ class nx0 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 break;
             case 6:
-                bm.f3(new l76(i, tLObject));
+                bm.f3(new n76(i, tLObject));
                 break;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
                 break;
             case 8:
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    ij7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
+                    lj7.s1(i).Z3((TLRPC.TL_updates) tLObject, false);
                     break;
                 }
                 break;

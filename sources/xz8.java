@@ -1,16 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class xz8 extends ij4 {
-    @Override // ij4, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        canvas.save();
-        canvas.translate(bm.M(2.0f), 0.0f);
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.restore();
+public final class xz8 extends tna {
+    public final /* synthetic */ ProfileActivity Q2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xz8(ProfileActivity profileActivity, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = profileActivity;
+    }
+
+    @Override // tna
+    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            bm.g3(new wz8(this, to6Var, i), 250L);
+        }
     }
 }

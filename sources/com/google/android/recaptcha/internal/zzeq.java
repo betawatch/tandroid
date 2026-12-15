@@ -6,29 +6,29 @@ import com.google.android.recaptcha.RecaptchaClient;
 import com.google.android.recaptcha.RecaptchaTasksClient;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
-    private static final qh9 zza = new qh9("^[a-zA-Z0-9/_]{1,100}$");
+    private static final th9 zza = new th9("^[a-zA-Z0-9/_]{1,100}$");
     private final zzdw zzb;
     private final String zzc;
     private final zzhh zzd;
-    private final u86 zze;
+    private final w86 zze;
 
     public zzeq(zzdw zzdwVar, String str, zzhh zzhhVar) {
         this.zzb = zzdwVar;
         this.zzc = str;
         this.zzd = zzhhVar;
         int i = zzby.zza;
-        this.zze = y2f.b(zzep.zza);
+        this.zze = i3f.b(zzep.zza);
     }
 
     public static final void zzd(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction) {
-        qh9 qh9Var = zza;
+        th9 th9Var = zza;
         String action = recaptchaAction.getAction();
-        qh9Var.getClass();
+        th9Var.getClass();
         action.getClass();
-        zzcg zzcgVar = !qh9Var.a.matcher(action).matches() ? new zzcg(zzce.zzg, zzcd.zzh, null, null, 12, null) : null;
+        zzcg zzcgVar = !th9Var.a.matcher(action).matches() ? new zzcg(zzce.zzg, zzcd.zzh, null, null, 12, null) : null;
         if (j < 5000) {
             zzcgVar = new zzcg(zzce.zzb, zzcd.zzI, null, null, 12, null);
         }
@@ -54,7 +54,7 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
                 Object obj = zzekVar.zza;
                 i = zzekVar.zzc;
                 if (i != 0) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     zzhh zzhhVar = this.zzd;
                     zzem zzemVar = new zzem(this, j, recaptchaAction, null);
                     zzekVar.zzc = 1;
@@ -65,12 +65,12 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
                     }
                 } else {
                     if (i != 1) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    q8f.b(obj);
+                    a9f.b(obj);
                 }
-                return ((zm9) obj).a;
+                return ((cn9) obj).a;
             }
         }
         zzekVar = new zzek(this, qz2Var);
@@ -78,7 +78,7 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
         i = zzekVar.zzc;
         if (i != 0) {
         }
-        return ((zm9) obj2).a;
+        return ((cn9) obj2).a;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:14:0x0030  */
@@ -99,13 +99,13 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
                 i = zzeiVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        q8f.b(obj);
-                        return ((zm9) obj).a;
+                        a9f.b(obj);
+                        return ((cn9) obj).a;
                     }
-                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    prb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                q8f.b(obj);
+                a9f.b(obj);
                 zzeiVar.zzc = 1;
                 Object zze = zze(recaptchaAction, j, zzeiVar);
                 Object obj2 = m03.a;
@@ -137,13 +137,13 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
                 i = zzejVar.zzc;
                 if (i == 0) {
                     if (i == 1) {
-                        q8f.b(obj);
-                        return ((zm9) obj).a;
+                        a9f.b(obj);
+                        return ((cn9) obj).a;
                     }
-                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                    prb.b("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                q8f.b(obj);
+                a9f.b(obj);
                 zzejVar.zzc = 1;
                 Object obj2 = execute-0E7RQCE(recaptchaAction, 10000L, zzejVar);
                 Object obj3 = m03.a;
@@ -159,7 +159,7 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
 
     @Override // com.google.android.recaptcha.RecaptchaTasksClient
     public final Task<String> executeTask(RecaptchaAction recaptchaAction) {
-        return zzbv.zza(i5e.a(((zzcr) this.zze.getValue()).zzb(), new zzen(this, recaptchaAction, 10000L, null)));
+        return zzbv.zza(s5e.a(((zzcr) this.zze.getValue()).zzb(), new zzen(this, recaptchaAction, 10000L, null)));
     }
 
     public final String zzc() {
@@ -168,6 +168,6 @@ public final class zzeq implements RecaptchaClient, RecaptchaTasksClient {
 
     @Override // com.google.android.recaptcha.RecaptchaTasksClient
     public final Task<String> executeTask(RecaptchaAction recaptchaAction, long j) {
-        return zzbv.zza(i5e.a(((zzcr) this.zze.getValue()).zzb(), new zzen(this, recaptchaAction, j, null)));
+        return zzbv.zza(s5e.a(((zzcr) this.zze.getValue()).zzb(), new zzen(this, recaptchaAction, j, null)));
     }
 }

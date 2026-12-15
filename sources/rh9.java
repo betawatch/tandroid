@@ -1,16 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class rh9 extends c4 {
-    public static final Parcelable.Creator<rh9> CREATOR = new n37((byte) 14);
+public abstract class rh9 {
+    public static final sh9 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        c9f.s(parcel, c9f.r(parcel, 20293));
+    static {
+        sh9 sh9Var = null;
+        try {
+            sh9Var = (sh9) Class.forName("kotlin.reflect.jvm.internal.ReflectionFactoryImpl").newInstance();
+        } catch (ClassCastException | ClassNotFoundException | IllegalAccessException | InstantiationException unused) {
+        }
+        if (sh9Var == null) {
+            sh9Var = new sh9();
+        }
+        a = sh9Var;
+    }
+
+    public static uk2 a(Class cls) {
+        a.getClass();
+        return new uk2(cls);
     }
 }

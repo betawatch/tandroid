@@ -8,7 +8,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class td2 {
     public final boolean a;
@@ -21,9 +21,9 @@ public final class td2 {
     public StaticLayout h;
     public boolean i;
     public int j;
-    public tv9 k;
+    public wv9 k;
     public int l;
-    public lh6 m;
+    public nh6 m;
     public boolean n;
     public final float[] o;
     public final /* synthetic */ yd2 p;
@@ -32,7 +32,7 @@ public final class td2 {
         this.p = yd2Var;
         ImageReceiver imageReceiver = new ImageReceiver(yd2Var);
         this.b = imageReceiver;
-        this.c = new ad0((rxb) null);
+        this.c = new ad0((yxb) null);
         this.d = new RectF();
         this.e = new e61(yd2Var);
         this.o = new float[8];
@@ -48,12 +48,12 @@ public final class td2 {
         TLRPC.UserProfilePhoto userProfilePhoto;
         int M = i - bm.M(22.0f);
         this.j = bm.M(16.0f);
-        StaticLayout X2 = yd2.X2(M, yd2.he, str);
-        this.f = X2;
-        if (X2 != null) {
-            int M2 = bm.M(4.0f) + yd2.M1(X2);
+        StaticLayout Y2 = yd2.Y2(M, yd2.he, str);
+        this.f = Y2;
+        if (Y2 != null) {
+            int M2 = bm.M(4.0f) + yd2.M1(Y2);
             M -= M2;
-            this.j = ms9.v(6.0f, M2, this.j);
+            this.j = ps9.v(6.0f, M2, this.j);
         }
         int i2 = 0;
         boolean z = tLObject != null && (!(tLObject instanceof TLRPC.User) ? !(tLObject instanceof TLRPC.Chat) || (chatPhoto = ((TLRPC.Chat) tLObject).photo) == null || chatPhoto.photo_small == null : (userProfilePhoto = ((TLRPC.User) tLObject).photo) == null || userProfilePhoto.photo_small == null);
@@ -65,16 +65,16 @@ public final class td2 {
             ad0Var.o(tLObject);
             imageReceiver.U(tLObject, ad0Var, null);
             M -= bm.M(21.0f);
-            this.j = ms9.v(21.0f, this.f == null ? bm.M(6.0f) : 0, this.j);
+            this.j = ps9.v(21.0f, this.f == null ? bm.M(6.0f) : 0, this.j);
         } else {
             imageReceiver.f();
         }
-        SpannableStringBuilder S3 = yd2.S3(charSequence2);
+        SpannableStringBuilder T3 = yd2.T3(charSequence2);
         int i3 = i / 2;
-        StaticLayout X22 = yd2.X2(M - (S3 == null ? 0 : bm.M(4.0f) + Math.min(i3, (int) Math.ceil(yd2.ie.measureText(S3, 0, S3.length())))), textPaint, charSequence);
-        this.g = X22;
-        if (X22 != null) {
-            int M3 = bm.M(4.0f) + yd2.M1(X22);
+        StaticLayout Y22 = yd2.Y2(M - (T3 == null ? 0 : bm.M(4.0f) + Math.min(i3, (int) Math.ceil(yd2.ie.measureText(T3, 0, T3.length())))), textPaint, charSequence);
+        this.g = Y22;
+        if (Y22 != null) {
+            int M3 = bm.M(4.0f) + yd2.M1(Y22);
             M -= M3;
             this.j = ((this.f != null || this.i) ? 0 : bm.M(6.0f)) + M3 + this.j;
         }
@@ -83,7 +83,7 @@ public final class td2 {
             if (this.p.N6 == null) {
                 M = Math.min(i3, M);
             }
-            staticLayout = yd2.X2(M, textPaint2, S3);
+            staticLayout = yd2.Y2(M, textPaint2, T3);
         }
         this.h = staticLayout;
         if (staticLayout == null) {

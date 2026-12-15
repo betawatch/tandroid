@@ -1,158 +1,133 @@
 // default package
 
-import android.os.Handler;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.IdentityHashMap;
-import java.util.Iterator;
-import java.util.concurrent.CopyOnWriteArrayList;
+import android.util.Pair;
+import java.io.IOException;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class j67 {
-    public final zo8 a;
-    public final gd3 b;
-    public final y94 f;
-    public final zc3 i;
-    public final rqb j;
-    public boolean l;
-    public wta k = new wta();
-    public final IdentityHashMap d = new IdentityHashMap();
-    public final HashMap e = new HashMap();
-    public final ArrayList c = new ArrayList();
-    public final HashMap g = new HashMap();
-    public final HashSet h = new HashSet();
+public final class j67 implements d67, mu3 {
+    public final l67 a;
+    public final /* synthetic */ m67 b;
 
-    public j67(y94 y94Var, zc3 zc3Var, rqb rqbVar, zo8 zo8Var, gd3 gd3Var) {
-        this.a = zo8Var;
-        this.b = gd3Var;
-        this.f = y94Var;
-        this.i = zc3Var;
-        this.j = rqbVar;
+    public j67(m67 m67Var, l67 l67Var) {
+        this.b = m67Var;
+        this.a = l67Var;
     }
 
-    public final a2c a(int i, ArrayList arrayList, wta wtaVar) {
-        if (!arrayList.isEmpty()) {
-            this.k = wtaVar;
-            for (int i2 = i; i2 < arrayList.size() + i; i2++) {
-                i67 i67Var = (i67) arrayList.get(i2 - i);
-                ArrayList arrayList2 = this.c;
-                if (i2 > 0) {
-                    i67 i67Var2 = (i67) arrayList2.get(i2 - 1);
-                    i67Var.d = i67Var2.a.o.e.o() + i67Var2.d;
-                    i67Var.e = false;
-                    i67Var.c.clear();
-                } else {
-                    i67Var.d = 0;
-                    i67Var.e = false;
-                    i67Var.c.clear();
+    @Override // mu3
+    public final void I(int i, z57 z57Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new i67(this, b, (byte) 0));
+        }
+    }
+
+    @Override // mu3
+    public final void N(int i, z57 z57Var, bm2 bm2Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new tn6((Object) this, (Object) b, (Object) bm2Var, (byte) 14));
+        }
+    }
+
+    @Override // d67
+    public final void O(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var, int i2) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new ae7((Object) this, (Object) b, (Object) bh6Var, (Object) oz6Var, i2, (byte) 22));
+        }
+    }
+
+    @Override // mu3
+    public final void a(int i, z57 z57Var, Exception exc) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new tn6((Object) this, (Object) b, (Object) exc, (byte) 15));
+        }
+    }
+
+    public final Pair b(int i, z57 z57Var) {
+        z57 z57Var2;
+        l67 l67Var = this.a;
+        z57 z57Var3 = null;
+        if (z57Var != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= l67Var.c.size()) {
+                    z57Var2 = null;
+                    break;
                 }
-                int o = i67Var.a.o.e.o();
-                for (int i3 = i2; i3 < arrayList2.size(); i3++) {
-                    ((i67) arrayList2.get(i3)).d += o;
+                if (((z57) l67Var.c.get(i2)).d == z57Var.d) {
+                    Object obj = z57Var.a;
+                    Object obj2 = l67Var.b;
+                    int i3 = lp8.n;
+                    z57Var2 = z57Var.a(Pair.create(obj2, obj));
+                    break;
                 }
-                arrayList2.add(i2, i67Var);
-                this.e.put(i67Var.b, i67Var);
-                if (this.l) {
-                    e(i67Var);
-                    if (this.d.isEmpty()) {
-                        this.h.add(i67Var);
-                    } else {
-                        h67 h67Var = (h67) this.g.get(i67Var);
-                        if (h67Var != null) {
-                            h67Var.a.d(h67Var.b);
-                        }
-                    }
-                }
+                i2++;
             }
+            if (z57Var2 == null) {
+                return null;
+            }
+            z57Var3 = z57Var2;
         }
-        return b();
+        return Pair.create(Integer.valueOf(i + l67Var.d), z57Var3);
     }
 
-    public final a2c b() {
-        ArrayList arrayList = this.c;
-        if (arrayList.isEmpty()) {
-            return a2c.a;
-        }
-        int i = 0;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            i67 i67Var = (i67) arrayList.get(i2);
-            i67Var.d = i;
-            i += i67Var.a.o.e.o();
-        }
-        return new ip8(arrayList, this.k);
-    }
-
-    public final void c() {
-        Iterator it = this.h.iterator();
-        while (it.hasNext()) {
-            i67 i67Var = (i67) it.next();
-            if (i67Var.c.isEmpty()) {
-                h67 h67Var = (h67) this.g.get(i67Var);
-                if (h67Var != null) {
-                    h67Var.a.d(h67Var.b);
-                }
-                it.remove();
-            }
+    @Override // d67
+    public final void i(int i, z57 z57Var, oz6 oz6Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new g67(this, b, oz6Var, (byte) 1));
         }
     }
 
-    public final void d(i67 i67Var) {
-        if (i67Var.e && i67Var.c.isEmpty()) {
-            h67 h67Var = (h67) this.g.remove(i67Var);
-            h67Var.getClass();
-            g67 g67Var = h67Var.c;
-            bi0 bi0Var = h67Var.a;
-            bi0Var.p(h67Var.b);
-            bi0Var.s(g67Var);
-            bi0Var.r(g67Var);
-            this.h.remove(i67Var);
+    @Override // d67
+    public final void k(int i, z57 z57Var, oz6 oz6Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new g67(this, b, oz6Var, (byte) 0));
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v0, types: [c67, x57] */
-    public final void e(i67 i67Var) {
-        cs6 cs6Var = i67Var.a;
-        ?? r1 = new x57() { // from class: c67
-            @Override // x57
-            public final void a(bi0 bi0Var, a2c a2cVar) {
-                rqb rqbVar = j67.this.f.h;
-                rqbVar.g(2);
-                rqbVar.h(22);
-            }
-        };
-        g67 g67Var = new g67(this, i67Var);
-        this.g.put(i67Var, new h67(cs6Var, r1, g67Var));
-        Handler handler = new Handler(gmc.z(), null);
-        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) cs6Var.c.d;
-        z57 z57Var = new z57();
-        z57Var.a = handler;
-        z57Var.b = g67Var;
-        copyOnWriteArrayList.add(z57Var);
-        Handler handler2 = new Handler(gmc.z(), null);
-        CopyOnWriteArrayList copyOnWriteArrayList2 = cs6Var.d.c;
-        iu3 iu3Var = new iu3();
-        iu3Var.a = handler2;
-        iu3Var.b = g67Var;
-        copyOnWriteArrayList2.add(iu3Var);
-        cs6Var.l(r1, this.a, this.b);
+    @Override // mu3
+    public final void n(int i, z57 z57Var, int i2) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new rf4((Object) this, (Object) b, i2, (byte) 9));
+        }
     }
 
-    public final void f(int i, int i2) {
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            ArrayList arrayList = this.c;
-            i67 i67Var = (i67) arrayList.remove(i3);
-            this.e.remove(i67Var.b);
-            int i4 = -i67Var.a.o.e.o();
-            for (int i5 = i3; i5 < arrayList.size(); i5++) {
-                ((i67) arrayList.get(i5)).d += i4;
-            }
-            i67Var.e = true;
-            if (this.l) {
-                d(i67Var);
-            }
+    @Override // d67
+    public final void s(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new h67(this, b, bh6Var, oz6Var, (byte) 0));
+        }
+    }
+
+    @Override // d67
+    public final void u(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new h67(this, b, bh6Var, oz6Var, (byte) 1));
+        }
+    }
+
+    @Override // d67
+    public final void w(int i, z57 z57Var, bh6 bh6Var, oz6 oz6Var, IOException iOException, boolean z) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new xfa((Object) this, (Object) b, (Object) bh6Var, (Object) oz6Var, (Serializable) iOException, z, (byte) 10));
+        }
+    }
+
+    @Override // mu3
+    public final void y(int i, z57 z57Var) {
+        Pair b = b(i, z57Var);
+        if (b != null) {
+            this.b.j.e(new i67(this, b, (byte) 1));
         }
     }
 }

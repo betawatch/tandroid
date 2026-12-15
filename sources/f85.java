@@ -1,173 +1,120 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f85 implements nmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f85 implements smc {
+    public final /* synthetic */ c a;
+    public final /* synthetic */ kp1 b;
+    public final /* synthetic */ qga c;
+    public final /* synthetic */ ab7 d;
+    public final /* synthetic */ TL_wallet.walletTransaction e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ b g;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ TLRPC.User i;
+    public final /* synthetic */ w85 j;
 
-    public /* synthetic */ f85(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    public /* synthetic */ f85(c cVar, kp1 kp1Var, qga qgaVar, ab7 ab7Var, TL_wallet.walletTransaction wallettransaction, String str, b bVar, long j, TLRPC.User user, w85 w85Var) {
+        this.a = cVar;
+        this.b = kp1Var;
+        this.c = qgaVar;
+        this.d = ab7Var;
+        this.e = wallettransaction;
+        this.f = str;
+        this.g = bVar;
+        this.h = j;
+        this.i = user;
+        this.j = w85Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00e2  */
-    @Override // nmc
+    /* JADX WARN: Removed duplicated region for block: B:22:0x00b1  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00dd  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b3  */
+    @Override // smc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        jj3 jj3Var;
-        cl3 cl3Var;
-        e eVar;
-        dr5 parentLayout;
-        byte b = this.a;
-        Object obj5 = this.c;
-        Object obj6 = this.b;
-        switch (b) {
-            case 0:
-                c cVar = (c) obj6;
-                j3d j3dVar = (j3d) obj5;
-                TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
-                w85 w85Var = (w85) obj2;
-                byte[] bArr = (byte[]) obj3;
-                String str = (String) obj4;
-                if (sendtransfer != null && w85Var != null && bArr != null) {
-                    c.S("prepare disable backup: transfer ready, initing storage with new secret phrase!");
-                    t85 t85Var = new t85();
-                    t85Var.c = bArr;
-                    t85Var.b = w85Var.b();
-                    t85Var.a = sendtransfer;
-                    cVar.c.q(wkc.h(cVar.a).e(), bArr, w85Var, new tx1(cVar, t85Var, j3dVar));
-                    break;
-                } else {
-                    c.m("prepare disable backup, failed to prepare transfer: ".concat(str == null ? "NULL_ERROR" : str));
-                    if (str == null) {
-                        str = "NULL_ERROR";
-                    }
-                    j3dVar.a(null, str);
-                    break;
-                }
-            case 1:
-                bf8 bf8Var = (bf8) obj6;
-                nlb nlbVar = (nlb) obj5;
-                Long l = (Long) obj;
-                Runnable runnable = (Runnable) obj2;
-                Boolean bool = (Boolean) obj3;
-                Long l2 = (Long) obj4;
-                gmb gmbVar = bf8Var.k0;
-                if (!bool.booleanValue()) {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    k40 k40Var = bf8Var.n2;
-                    if (k40Var == null || ((fmb) k40Var.c) != null) {
-                        fmb fmbVar = (fmb) k40Var.c;
-                        fmbVar.firstFrameRendered = false;
-                        k40Var.a = false;
-                        fmbVar.setOnReadyListener(new nd8(runnable, currentTimeMillis, null == true ? 1 : 0));
-                        ((xlb) bf8Var.r1).g(false);
-                        db9 db9Var = bf8Var.a0;
-                        if (db9Var != null) {
-                            db9Var.setAnimation(bf8Var.Y0.u);
-                        }
-                        if (bf8Var.s2 > 0 && l.longValue() > bf8Var.s2 - 1400) {
-                            l = 0L;
-                        }
-                        bf8Var.I0(l.longValue(), true);
-                        bf8Var.u3 = false;
-                        bm.g3(runnable, 400L);
-                        if (bool.booleanValue()) {
-                            bf8Var.W0(false);
-                            break;
-                        }
-                    } else {
-                        ((xlb) bf8Var.r1).g(false);
-                        bf8Var.setActive(true);
-                        bf8Var.u3 = false;
-                        bf8Var.J0 = new uv2(runnable, (byte) 4);
-                        if (bool.booleanValue()) {
-                            bf8Var.W0(false);
-                        }
-                        bm.g3(runnable, 400L);
-                        break;
-                    }
-                } else {
-                    e eVar2 = gmbVar.f;
-                    if (eVar2 != null && (parentLayout = eVar2.getParentLayout()) != null) {
-                        List fragmentStack = parentLayout.getFragmentStack();
-                        ArrayList arrayList = new ArrayList();
-                        for (int size = fragmentStack.size() - 1; size >= 0; size--) {
-                            e eVar3 = (e) fragmentStack.get(size);
-                            if (eVar3 instanceof nm3) {
-                                nm3 nm3Var = (nm3) eVar3;
-                                nm3Var.g3();
-                                cl3 cl3Var2 = nm3Var.F0;
-                                jj3 e = cl3Var2 != null ? cl3Var2.e(l2.longValue()) : null;
-                                for (int i = 0; i < arrayList.size(); i++) {
-                                    ((ActionBarLayout) parentLayout).b0((e) arrayList.get(i), false);
-                                }
-                                jj3Var = e;
-                                cl3Var = cl3Var2;
-                                eVar = gmbVar.f;
-                                if (eVar != null) {
-                                    eVar.clearSheets();
-                                }
-                                gmbVar.z();
-                                bf8Var.u3 = false;
-                                if (cl3Var != null || !cl3Var.k(l2.longValue())) {
-                                    nlbVar.Y(ilb.c(jj3Var));
-                                    bm.g3(runnable, 400L);
-                                    break;
-                                } else {
-                                    cl3Var.c0.add(new y88((Object) jj3Var, (Object) cl3Var, (Object) l2, (Object) nlbVar, (Object) runnable, (byte) 4));
-                                    break;
-                                }
-                            } else {
-                                arrayList.add(eVar3);
-                            }
-                        }
-                    }
-                    jj3Var = null;
-                    cl3Var = null;
-                    eVar = gmbVar.f;
-                    if (eVar != null) {
-                    }
-                    gmbVar.z();
-                    bf8Var.u3 = false;
-                    if (cl3Var != null) {
-                    }
-                    nlbVar.Y(ilb.c(jj3Var));
-                    bm.g3(runnable, 400L);
-                }
-                break;
-            default:
-                zra zraVar = (zra) obj6;
-                i09 i09Var = (i09) obj5;
-                ArrayList arrayList2 = (ArrayList) obj;
-                int i2 = zraVar.d;
-                ij7.s1(i2).k4((ArrayList) obj2, true);
-                ij7.s1(i2).d4((ArrayList) obj3, true);
-                qm.g(i2).d((ArrayList) obj4);
-                for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                    xa7 xa7Var = (xa7) arrayList2.get(i3);
-                    if (xa7Var.B2() && xa7Var.k.reactions != null) {
-                        xa7Var.T2 = true;
-                    }
-                    xa7Var.O5(zraVar.x, true);
-                    zraVar.n.add(xa7Var);
-                }
-                zraVar.G(true);
-                bm.g3(i09Var, 540L);
-                break;
+    public final void a(Object obj, Object obj2, Object obj3) {
+        boolean z;
+        c cVar = this.a;
+        kp1 kp1Var = this.b;
+        qga qgaVar = this.c;
+        ab7 ab7Var = this.d;
+        TL_wallet.walletTransaction wallettransaction = this.e;
+        String str = this.f;
+        b bVar = this.g;
+        long j = this.h;
+        TLRPC.User user = this.i;
+        w85 w85Var = this.j;
+        TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
+        String str2 = (String) obj2;
+        String str3 = (String) obj3;
+        if (sendtransfer == null) {
+            kp1Var.run();
+            qgaVar.k(ab7Var, null, false);
+            if (str3 == null) {
+                str3 = "NULL_ERROR";
+            }
+            c.m("failed sending: ".concat(str3));
+            return;
         }
+        if (str2 != null) {
+            wallettransaction.comment = str2;
+            wallettransaction.comment_encrypted = true;
+        }
+        if (c.b(cVar.y(), str)) {
+            sendtransfer.data_gasless = null;
+        }
+        wallettransaction.comment_encrypted_preparing = false;
+        String str4 = wallettransaction.comment;
+        boolean z2 = wallettransaction.comment_encrypted;
+        if (ab7Var != null) {
+            TLRPC.MessageAction messageAction = ab7Var.k.action;
+            if (messageAction instanceof TLRPC.TL_messageActionGramTransfer) {
+                TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = (TLRPC.TL_messageActionGramTransfer) messageAction;
+                tL_messageActionGramTransfer.comment = str4;
+                tL_messageActionGramTransfer.comment_encrypted = z2;
+                tL_messageActionGramTransfer.comment_encrypted_preparing = false;
+                ab7Var.M1 = true;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(ab7Var.k);
+                qgaVar.getMessagesStorage().n1(arrayList, false, true, false, 0, false, 0, 0L);
+                z = false;
+                qgaVar.getNotificationCenter().k(rv7.o0, Long.valueOf(ab7.B0(ab7Var.k)), io4.t(ab7Var));
+                wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
+                wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
+                wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
+                bVar.l();
+                bVar.j();
+                sendtransfer.random_id = j;
+                sendtransfer.user_id = lj7.s1(cVar.a).q1(user);
+                cVar.d0();
+                c.S("prepared sendTransfer, sending");
+                if (w85Var != null) {
+                    w85Var.m = true;
+                }
+                ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new tc(z ? (byte) 1 : (byte) 0), new xn1(cVar, wallettransaction, qgaVar, ab7Var, kp1Var, (byte) 4));
+            }
+        }
+        z = false;
+        wallettransaction.gasless = sendtransfer.data_gasless == null ? true : z;
+        wallettransaction.gaslessMessageBodyHash = sendtransfer.gaslessMessageBodyHash;
+        wallettransaction.normalMessageBodyHash = sendtransfer.normalMessageBodyHash;
+        bVar.l();
+        bVar.j();
+        sendtransfer.random_id = j;
+        sendtransfer.user_id = lj7.s1(cVar.a).q1(user);
+        cVar.d0();
+        c.S("prepared sendTransfer, sending");
+        if (w85Var != null) {
+        }
+        ConnectionsManager.getInstance(cVar.a).sendRequestTyped(sendtransfer, new tc(z ? (byte) 1 : (byte) 0), new xn1(cVar, wallettransaction, qgaVar, ab7Var, kp1Var, (byte) 4));
     }
 }

@@ -1,59 +1,72 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zv6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ my6 b;
-    public final /* synthetic */ vl7 c;
-    public final /* synthetic */ TLRPC.Message d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ py6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
 
-    public /* synthetic */ zv6(my6 my6Var, vl7 vl7Var, TLRPC.Message message) {
-        this.b = my6Var;
-        this.c = vl7Var;
-        this.d = message;
+    public /* synthetic */ zv6(py6 py6Var, ArrayList arrayList, int i, int i2, byte b) {
+        this.a = b;
+        this.b = py6Var;
+        this.c = arrayList;
+        this.d = i;
+        this.e = i2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.Message message = this.d;
-        vl7 vl7Var = this.c;
-        my6 my6Var = this.b;
+        int i = this.e;
+        int i2 = this.d;
+        ArrayList arrayList = this.c;
+        py6 py6Var = this.b;
         switch (b) {
             case 0:
-                my6Var.getNotificationCenter().k(72, message, vl7Var);
+                py6Var.z1(i2, i, arrayList, true);
                 break;
             default:
-                ro6 ro6Var = my6Var.B1;
-                HashMap hashMap = my6Var.A1;
-                TLRPC.Message message2 = (TLRPC.Message) hashMap.get(vl7Var);
-                hashMap.put(vl7Var, message);
-                ro6 ro6Var2 = my6Var.z1;
-                ArrayList arrayList = (ArrayList) ro6Var2.f(vl7Var.a);
-                if (arrayList == null) {
-                    arrayList = new ArrayList();
-                }
-                arrayList.add(message);
-                ro6Var2.k(vl7Var.a, arrayList);
-                if (xa7.v0(message) == 0) {
-                    if (message2 != null) {
-                        ro6Var.e(message2.id);
+                try {
+                    if (arrayList != null) {
+                        py6Var.getMessagesStorage().b.executeFast("DELETE FROM reactions").stepThis().dispose();
+                        SQLitePreparedStatement executeFast = py6Var.getMessagesStorage().b.executeFast("REPLACE INTO reactions VALUES(?, ?, ?)");
+                        executeFast.requery();
+                        int i3 = 4;
+                        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                            i3 += ((TLRPC.TL_availableReaction) arrayList.get(i4)).getObjectSize();
+                        }
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(i3);
+                        nativeByteBuffer.writeInt32(arrayList.size());
+                        for (int i5 = 0; i5 < arrayList.size(); i5++) {
+                            ((TLRPC.TL_availableReaction) arrayList.get(i5)).serializeToStream(nativeByteBuffer);
+                        }
+                        executeFast.bindByteBuffer(1, nativeByteBuffer);
+                        executeFast.bindInteger(2, i2);
+                        executeFast.bindInteger(3, i);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                        executeFast.dispose();
+                        break;
+                    } else {
+                        SQLitePreparedStatement executeFast2 = py6Var.getMessagesStorage().b.executeFast("UPDATE reactions SET date = ?");
+                        executeFast2.requery();
+                        executeFast2.bindLong(1, i);
+                        executeFast2.step();
+                        executeFast2.dispose();
+                        break;
                     }
-                    ro6Var.k(message.id, vl7Var);
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return;
                 }
-                my6Var.getNotificationCenter().k(72, message, vl7Var);
-                break;
         }
-    }
-
-    public /* synthetic */ zv6(my6 my6Var, TLRPC.Message message, vl7 vl7Var) {
-        this.b = my6Var;
-        this.d = message;
-        this.c = vl7Var;
     }
 }

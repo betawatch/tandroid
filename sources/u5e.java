@@ -1,36 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class u5e extends jhe {
-    private static final u5e zzb;
-    private int zzd;
-    private String zze = "";
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        u5e u5eVar = new u5e();
-        zzb = u5eVar;
-        jhe.k(u5e.class, u5eVar);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class u5e extends c4 {
+    public static final Parcelable.Creator<u5e> CREATOR = new i5e((byte) 1);
+    public final int a;
+    public final int b;
+
+    public u5e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // jhe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new bqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new u5e();
-        }
-        if (i2 == 4) {
-            return new l4e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        m9f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        m9f.s(parcel, r);
     }
 }

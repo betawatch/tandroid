@@ -1,27 +1,45 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k89 implements vd {
-    public final /* synthetic */ s89 a;
+public final /* synthetic */ class k89 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ xmc c;
+    public final /* synthetic */ e d;
 
-    public /* synthetic */ k89(s89 s89Var) {
-        this.a = s89Var;
+    public /* synthetic */ k89(String str, xmc xmcVar, e eVar) {
+        this.b = str;
+        this.c = xmcVar;
+        this.d = eVar;
     }
 
-    @Override // vd
-    public final void o(de deVar, int i) {
-        s89 s89Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            s89Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            zf4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.d;
+        xmc xmcVar = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                m89.p(eVar, 0, new k89(str, xmcVar, eVar));
+                break;
+            default:
+                if (str == null) {
+                    m41.b0(eVar).N(hi6.M0(2131745501, null), hi6.M0(2131751064, null)).j();
+                    break;
+                } else {
+                    xmcVar.a(str);
+                    break;
+                }
         }
+    }
+
+    public /* synthetic */ k89(e eVar, String str, xmc xmcVar) {
+        this.d = eVar;
+        this.b = str;
+        this.c = xmcVar;
     }
 }

@@ -2,7 +2,7 @@ package com.google.android.recaptcha;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 final class Recaptcha$getClient$1 extends rz2 {
     /* synthetic */ Object zza;
@@ -20,6 +20,6 @@ final class Recaptcha$getClient$1 extends rz2 {
         this.zza = obj;
         this.zzc |= TLObject.FLAG_31;
         Object obj2 = this.zzb.getClient-BWLJW6A(null, null, 0L, this);
-        return obj2 == m03.a ? obj2 : new zm9(obj2);
+        return obj2 == m03.a ? obj2 : new cn9(obj2);
     }
 }

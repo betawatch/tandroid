@@ -3,7 +3,7 @@
 import android.text.Editable;
 import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class rj1 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final class rj1 implements TextWatcher {
         switch (this.a) {
             case 0:
                 sj1 sj1Var = this.b;
-                bva bvaVar = sj1Var.a;
-                if (bvaVar != null && sj1Var.i0 == 0 && (qj1Var = sj1Var.c) != null) {
-                    bvaVar.a(qj1Var.a.length() > 0, true);
+                eva evaVar = sj1Var.a;
+                if (evaVar != null && sj1Var.i0 == 0 && (qj1Var = sj1Var.c) != null) {
+                    evaVar.a(qj1Var.a.length() > 0, true);
                     break;
                 }
                 break;

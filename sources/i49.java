@@ -1,516 +1,300 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.TransitionDrawable;
+import android.os.SystemClock;
+import android.util.StateSet;
 import android.view.View;
-import android.widget.FrameLayout;
-import j$.util.Objects;
+import android.view.ViewGroup;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.a;
+import org.telegram.messenger.b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.RLottieNative;
+import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class i49 extends FrameLayout implements kv7 {
-    public final ds0 a;
-    public final usc b;
-    public final nfb c;
-    public final h49 d;
-    public int e;
-    public boolean f;
-    public ArrayList h;
-    public ValueAnimator n;
-    public float r;
-    public boolean s;
-    public final Rect w;
-    public final f49 x;
+public final /* synthetic */ class i49 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public i49(Context context, nfb nfbVar, final lpa lpaVar, rxb rxbVar) {
-        super(context);
-        this.w = new Rect();
-        this.c = nfbVar;
-        Objects.requireNonNull(nfbVar);
-        final byte b = 0;
-        this.x = new f49(nfbVar, b);
-        final mpa mpaVar = (mpa) this;
-        ds0 ds0Var = new ds0(mpaVar, context, rxbVar, lpaVar, (byte) 2);
-        this.a = ds0Var;
-        final byte b2 = 1;
-        ds0Var.setAllowDisallowInterceptTouch(true);
-        h49 h49Var = new h49(mpaVar);
-        this.d = h49Var;
-        h49Var.a = nfbVar.a();
-        ds0Var.setAdapter(h49Var);
-        ds0Var.setTranslationY(bm.M(42.0f));
-        usc l = ds0Var.l(10, true);
-        this.b = l;
-        l.i(vxb.pi, vxb.A6, vxb.ni, vxb.qi, vxb.m8);
-        l.r = 12;
-        l.setPreTabClick(new kmc() { // from class: g49
-            @Override // kmc
-            public final Object f(Integer num, Object obj) {
-                yfb storiesController;
-                byte b3 = b;
-                final lpa lpaVar2 = lpaVar;
-                mpa mpaVar2 = mpaVar;
-                final byte b4 = 0;
-                switch (b3) {
-                    case 0:
-                        if (!mpaVar2.f) {
-                            if (num.intValue() != -1) {
-                                break;
-                            } else {
-                                dk.P(lpaVar2.a, lpaVar2.b, lpaVar2.c, new jpa(lpaVar2, (byte) 0));
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    default:
-                        View view = (View) obj;
-                        if (num.intValue() != -1 && num.intValue() != 0 && !mpaVar2.f) {
-                            final int intValue = num.intValue();
-                            nsa nsaVar = lpaVar2.d;
-                            e eVar = nsaVar.y1;
-                            storiesController = nsaVar.getStoriesController();
-                            if (storiesController.h(nsaVar.m1)) {
-                                q06 K = q06.K(eVar, view);
-                                K.Z(new q29(lpaVar2));
-                                K.b(R.drawable.menu_add_stories, fi6.M0(2131744358, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b5 = b4;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b5) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, false);
-                                nsaVar.h(new fv8(K, (byte) 15), eVar, nsaVar.m1, intValue);
-                                final byte b5 = 1;
-                                K.b(R.drawable.msg_edit, fi6.M0(2131744353, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b5;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, false);
-                                final byte b6 = 2;
-                                K.b(R.drawable.tabs_reorder, fi6.M0(2131744350, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b6;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, false);
-                                final byte b7 = 3;
-                                K.b(R.drawable.msg_delete, fi6.M0(2131744356, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b7;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, true);
-                                K.c0();
-                            }
-                            break;
-                        } else {
-                            break;
-                        }
-                        break;
-                }
-                return Boolean.FALSE;
-            }
-        });
-        l.setOnTabLongClick(new kmc() { // from class: g49
-            @Override // kmc
-            public final Object f(Integer num, Object obj) {
-                yfb storiesController;
-                byte b3 = b2;
-                final lpa lpaVar2 = lpaVar;
-                mpa mpaVar2 = mpaVar;
-                final byte b4 = 0;
-                switch (b3) {
-                    case 0:
-                        if (!mpaVar2.f) {
-                            if (num.intValue() != -1) {
-                                break;
-                            } else {
-                                dk.P(lpaVar2.a, lpaVar2.b, lpaVar2.c, new jpa(lpaVar2, (byte) 0));
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    default:
-                        View view = (View) obj;
-                        if (num.intValue() != -1 && num.intValue() != 0 && !mpaVar2.f) {
-                            final int intValue = num.intValue();
-                            nsa nsaVar = lpaVar2.d;
-                            e eVar = nsaVar.y1;
-                            storiesController = nsaVar.getStoriesController();
-                            if (storiesController.h(nsaVar.m1)) {
-                                q06 K = q06.K(eVar, view);
-                                K.Z(new q29(lpaVar2));
-                                K.b(R.drawable.menu_add_stories, fi6.M0(2131744358, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b4;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, false);
-                                nsaVar.h(new fv8(K, (byte) 15), eVar, nsaVar.m1, intValue);
-                                final byte b5 = 1;
-                                K.b(R.drawable.msg_edit, fi6.M0(2131744353, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b5;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, false);
-                                final byte b6 = 2;
-                                K.b(R.drawable.tabs_reorder, fi6.M0(2131744350, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b6;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, false);
-                                final byte b7 = 3;
-                                K.b(R.drawable.msg_delete, fi6.M0(2131744356, null), new Runnable() { // from class: kpa
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b52 = b7;
-                                        int i = intValue;
-                                        lpa lpaVar3 = lpaVar2;
-                                        switch (b52) {
-                                            case 0:
-                                                nsa nsaVar2 = lpaVar3.d;
-                                                nsaVar2.Y0(i, nsaVar2.m1, nsaVar2.y1);
-                                                break;
-                                            case 1:
-                                                nsa nsaVar3 = lpaVar3.d;
-                                                nsaVar3.a1(i, nsaVar3.m1, nsaVar3.y1);
-                                                break;
-                                            case 2:
-                                                lpaVar3.d.s1(i);
-                                                break;
-                                            default:
-                                                nsa nsaVar4 = lpaVar3.d;
-                                                nsaVar4.Z0(i, nsaVar4.m1, nsaVar4.y1);
-                                                break;
-                                        }
-                                    }
-                                }, true);
-                                K.c0();
-                            }
-                            break;
-                        } else {
-                            break;
-                        }
-                        break;
-                }
-                return Boolean.FALSE;
-            }
-        });
-        addView(l, x2f.e(-1, 42, 48));
-        e(!nfbVar.h.isEmpty(), false, true);
+    public /* synthetic */ i49(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    private ArrayList<Integer> getAlbumIds() {
-        ArrayList<Integer> arrayList = new ArrayList<>();
-        ArrayList arrayList2 = this.c.h;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            arrayList.add(Integer.valueOf(((sfb) obj).a));
-        }
-        return arrayList;
-    }
-
-    public final boolean a() {
-        ArrayList arrayList;
-        return (!this.f || (arrayList = this.h) == null || arrayList.equals(getAlbumIds())) ? false : true;
-    }
-
-    public final void b() {
-        usc uscVar = this.b;
-        int currentTabId = uscVar != null ? uscVar.getCurrentTabId() : 0;
-        nfb nfbVar = this.c;
-        boolean a = nfbVar.a();
-        h49 h49Var = this.d;
-        h49Var.a = a;
-        byte b = 1;
-        this.a.m(true);
-        e(!nfbVar.h.isEmpty(), true, false);
-        int i = this.e;
-        if (i > 0) {
-            if (h49Var.i(i) != -1) {
-                bm.g3(new e49(this, this.e, b), 500L);
-                this.e = 0;
+    /* JADX WARN: Removed duplicated region for block: B:96:0x0152  */
+    /* JADX WARN: Removed duplicated region for block: B:99:0x015d  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        FirebaseMessaging firebaseMessaging;
+        Task task;
+        byte b = this.a;
+        boolean z = false;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qfb) obj).f();
                 return;
-            }
-            return;
-        }
-        if (uscVar == null || currentTabId <= 0 || nfbVar.b(currentTabId) != null) {
-            return;
-        }
-        uscVar.f(0, 0);
-    }
-
-    public abstract void c();
-
-    public final void d(boolean z, boolean z2) {
-        if (this.f != z) {
-            this.f = z;
-            usc uscVar = this.b;
-            uscVar.setReordering(z);
-            if (z) {
-                this.h = getAlbumIds();
-            }
-            boolean z3 = this.f;
-            nsa nsaVar = ((mpa) this).y;
-            nsaVar.setReorderSaveShown(z3);
-            boolean z4 = true;
-            nsaVar.L1(true);
-            nsaVar.U0();
-            if (z) {
+            case 1:
+                int i = ProfileStoriesView.t0;
+                bm.Z3((ProfileStoriesView) obj);
                 return;
-            }
-            bm.r(this.x);
-            int currentPosition = uscVar.getCurrentPosition();
-            h49 h49Var = this.d;
-            int f = h49Var.f(currentPosition);
-            ArrayList arrayList = this.h;
-            boolean z5 = arrayList == null || !arrayList.equals(getAlbumIds());
-            nfb nfbVar = this.c;
-            if (z2) {
-                if (z5) {
-                    nfbVar.f();
-                    nfbVar.g(false);
+            case 2:
+                try {
+                    g69 g69Var = ((f69) obj).b;
+                    if (g69Var.getParent() instanceof ViewGroup) {
+                        ((ViewGroup) g69Var.getParent()).removeView(g69Var);
+                    }
+                    g69Var.R.run();
+                    return;
+                } catch (Exception e) {
+                    bg4.g(e, true);
+                    return;
                 }
-            } else if (z5) {
-                nfbVar.e(this.h);
-            }
-            this.h = null;
-            if (!z2 && z5) {
-                z4 = false;
-            }
-            this.a.m(z4);
-            int i = h49Var.i(f);
-            uscVar.g(0.0f, i, i);
-        }
-    }
-
-    @Override // kv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ov7.m3 && ((Long) objArr[0]).longValue() == this.c.b) {
-            b();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return this.s && super.dispatchTouchEvent(motionEvent);
-    }
-
-    public final void e(boolean z, boolean z2, boolean z3) {
-        if (this.s != z || z3) {
-            this.s = z;
-            setEnabled(z);
-            ValueAnimator valueAnimator = this.n;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.n = null;
-            }
-            if (!z2) {
-                this.r = z ? 1.0f : 0.0f;
-                c();
+            case 3:
+                n69 n69Var = (n69) obj;
+                n69Var.a = true;
+                int i2 = dlc.t0;
+                int i3 = 0;
+                boolean z2 = false;
+                while (true) {
+                    ArrayList arrayList = goa.v1;
+                    if (i3 >= arrayList.size()) {
+                        if (z2) {
+                            return;
+                        }
+                        n69Var.a = false;
+                        n69Var.a();
+                        return;
+                    }
+                    foa foaVar = (foa) arrayList.get(i3);
+                    if (!foaVar.c && SystemClock.elapsedRealtime() - foaVar.e >= 120000) {
+                        foaVar.c = true;
+                        ConnectionsManager.getInstance(i2).checkProxy(foaVar.a, new k69(foaVar, b2));
+                        z2 = true;
+                    }
+                    i3++;
+                }
+                break;
+            case 4:
+                b bVar = (b) obj;
+                try {
+                    goa.h = SystemClock.elapsedRealtime();
+                    im4.f(a.b);
+                    synchronized (FirebaseMessaging.class) {
+                        firebaseMessaging = FirebaseMessaging.getInstance(im4.c());
+                    }
+                    if (firebaseMessaging.d.r()) {
+                        task = Tasks.forException(new IllegalStateException("API disabled. Please use {@link #register()} instead or enable this API by removing {@code <meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\" />} from your app's manifest."));
+                    } else {
+                        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+                        firebaseMessaging.g.execute(new ri4(firebaseMessaging, taskCompletionSource, (byte) 5));
+                        task = taskCompletionSource.getTask();
+                    }
+                    task.addOnCompleteListener(new id8(bVar, (byte) 15));
+                    return;
+                } catch (Throwable th) {
+                    bg4.g(th, true);
+                    return;
+                }
+            case 5:
+                ((tv0) obj).a(Boolean.FALSE);
                 return;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.r, z ? 1.0f : 0.0f);
-            this.n = ofFloat;
-            ofFloat.setDuration(480L);
-            this.n.setInterpolator(f73.h);
-            this.n.addUpdateListener(new b29(this, (byte) 1));
-            this.n.start();
+            case 6:
+                rv7.f(((da9) obj).a).k(rv7.H1, new Object[0]);
+                return;
+            case 7:
+                ((RLottieNative) obj).d();
+                return;
+            case 8:
+                jd9 jd9Var = (jd9) obj;
+                jd9Var.y0 = null;
+                jd9Var.g();
+                id9 id9Var = jd9Var.h0;
+                if (id9Var != null) {
+                    id9Var.u();
+                    return;
+                }
+                return;
+            case 9:
+                ((gd9) obj).I.a.setVisibility(4);
+                return;
+            case 10:
+                ((se9) obj).c.h3.O(true);
+                return;
+            case 11:
+                ((re9) obj).a();
+                return;
+            case 12:
+                ve9 ve9Var = (ve9) ((lz0) obj).q;
+                ve9Var.R = System.currentTimeMillis();
+                ve9Var.S = 0L;
+                ve9Var.s0 = true;
+                ((ukb) ve9Var.a).a.K0.a(0L, true);
+                ve9Var.invalidate();
+                return;
+            case 13:
+                ((py1) obj).a();
+                return;
+            case 14:
+                xe9 xe9Var = (xe9) obj;
+                tpc tpcVar = xe9Var.n;
+                if (tpcVar != null) {
+                    boolean c0 = tpcVar.c0();
+                    float S = xe9Var.n.S() / xe9Var.n.U();
+                    float f = xe9Var.s;
+                    if (S < f) {
+                        xe9Var.n.p0((long) (f * r1.U()), false);
+                    } else if (S > xe9Var.w || (xe9Var.d0 && !c0 && xe9Var.x && xe9Var.n.S() >= xe9Var.n.U() - 50)) {
+                        xe9Var.setPlaying(false);
+                        if (z) {
+                            bm.g3(xe9Var.y, 16L);
+                        }
+                        if (xe9Var.d0) {
+                            xe9Var.i(true);
+                        }
+                    }
+                    z = c0;
+                    if (z) {
+                    }
+                    if (xe9Var.d0) {
+                    }
+                }
+                xe9Var.invalidate();
+                return;
+            case 15:
+                dg9 dg9Var = (dg9) obj;
+                dg9Var.U1 = null;
+                dg9Var.T1 = null;
+                wv9 wv9Var = dg9Var.C1;
+                if (wv9Var != null) {
+                    Drawable current = wv9Var.getCurrent();
+                    if (current instanceof TransitionDrawable) {
+                        ((TransitionDrawable) current).resetTransition();
+                    }
+                }
+                wv9 wv9Var2 = dg9Var.C1;
+                if (wv9Var2 == null || !wv9Var2.isStateful()) {
+                    return;
+                }
+                dg9Var.C1.setState(StateSet.NOTHING);
+                return;
+            case 16:
+                ((mj9) ((gd7) obj).b).E.a.s();
+                return;
+            case 17:
+                ((x25) obj).a(new j9b());
+                return;
+            case 18:
+                ((xl9) obj).d.a(Boolean.TRUE);
+                return;
+            case 19:
+                xmc xmcVar = ((xmc[]) obj)[0];
+                if (xmcVar != null) {
+                    xmcVar.a(Boolean.FALSE);
+                    return;
+                }
+                return;
+            case 20:
+                bm.H3(((qn9) obj).V1.d);
+                return;
+            case 21:
+                ((xn9) obj).invalidate();
+                return;
+            case 22:
+                x7c x7cVar = (x7c) obj;
+                x7cVar.c = null;
+                x7cVar.d = null;
+                x7cVar.e = null;
+                x7cVar.f = null;
+                x7cVar.c(null);
+                return;
+            case 23:
+                ((qp9) obj).invalidateSelf();
+                return;
+            case 24:
+                ((xp9) obj).c();
+                return;
+            case 25:
+                us9 us9Var = (us9) obj;
+                cu9 cu9Var = us9Var.e;
+                if (cu9Var == null || !cu9Var.G()) {
+                    us9Var.w.k0();
+                    return;
+                }
+                return;
+            case 26:
+                View view = ((at9) obj).Y;
+                if (view != null) {
+                    view.invalidate();
+                    return;
+                }
+                return;
+            case 27:
+                View view2 = ((bt9) obj).h;
+                if (view2 != null) {
+                    view2.invalidate();
+                    return;
+                }
+                return;
+            case 28:
+                sd2 sd2Var = ((cu9) obj).F;
+                if (sd2Var != null) {
+                    sd2Var.q();
+                    return;
+                }
+                return;
+            default:
+                bu9 bu9Var = (bu9) obj;
+                bu9Var.K = null;
+                if (bu9Var.R == null) {
+                    if (bu9Var.N != null) {
+                        bu9Var.L = true;
+                        View view3 = bu9Var.T;
+                        if (view3 != null) {
+                            try {
+                                view3.performHapticFeedback(0);
+                            } catch (Exception unused) {
+                            }
+                        }
+                        bu9Var.g(bu9Var.N, true);
+                        cd6 cd6Var = bu9Var.J;
+                        if (cd6Var != null) {
+                            cd6Var.e(true);
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
+                bu9Var.L = true;
+                View view4 = bu9Var.T;
+                if (view4 != null) {
+                    try {
+                        view4.performHapticFeedback(0);
+                    } catch (Exception unused2) {
+                    }
+                }
+                bt9 bt9Var = bu9Var.R;
+                cu9 cu9Var2 = bu9Var.a;
+                yd2 yd2Var = cu9Var2.E;
+                sd2 sd2Var2 = cu9Var2.F;
+                bt9Var.getClass();
+                if (yd2Var == null || sd2Var2 == null) {
+                    return;
+                }
+                sd2Var2.x0(yd2Var, bt9Var.b);
+                return;
         }
-    }
-
-    public int getCurrentAlbumId() {
-        return this.d.f(this.b.getCurrentPosition());
-    }
-
-    public float getVisibilityFactor() {
-        return this.r;
-    }
-
-    public float getVisualHeight() {
-        return getMeasuredHeight() * this.r;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        nfb nfbVar = this.c;
-        ov7.f(nfbVar.a).b(this, ov7.m3);
-        if (this.s == nfbVar.h.isEmpty() || this.d.a != nfbVar.a()) {
-            b();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ov7.f(this.c.a).n(this, ov7.m3);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int measuredWidth = getMeasuredWidth();
-        int visualHeight = (int) getVisualHeight();
-        Rect rect = this.w;
-        rect.set(0, 0, measuredWidth, visualHeight);
-        setClipBounds(rect);
-    }
-
-    public void setInitialTabId(int i) {
-        if (this.d.i(i) != -1) {
-            bm.g3(new e49(this, i, (byte) 0), 500L);
-        } else {
-            this.e = i;
-        }
-    }
-
-    public void setReorderingAlbums(boolean z) {
-        d(z, true);
     }
 }

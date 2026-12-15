@@ -1,18 +1,22 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface usb {
-    nsb c(TL_iv.pageTableCell pagetablecell, int i);
+public interface usb extends pwb {
+    int b();
 
-    Paint getHeaderPaint();
+    void d(Canvas canvas, View view);
 
-    Paint getLinePaint();
+    void h(View view);
 
-    Paint getStripPaint();
+    void i(int i);
 
-    void k(nsb nsbVar, int i);
+    void j(int i);
+
+    void k(View view);
+
+    void l(int i);
 }

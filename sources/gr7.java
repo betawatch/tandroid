@@ -1,83 +1,110 @@
 // default package
 
-import android.graphics.Rect;
-import android.os.Bundle;
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ScrollView;
-import androidx.core.widget.NestedScrollView;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class gr7 extends r4 {
-    @Override // r4
-    public final void b(View view, AccessibilityEvent accessibilityEvent) {
-        super.b(view, accessibilityEvent);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        accessibilityEvent.setClassName(ScrollView.class.getName());
-        accessibilityEvent.setScrollable(nestedScrollView.getScrollRange() > 0);
-        accessibilityEvent.setScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setScrollY(nestedScrollView.getScrollY());
-        accessibilityEvent.setMaxScrollX(nestedScrollView.getScrollX());
-        accessibilityEvent.setMaxScrollY(nestedScrollView.getScrollRange());
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class gr7 extends vy0 {
+    public final rs1 h1;
+    public final ArrayList i1;
+    public boolean j1;
+    public FrameLayout k1;
+    public Integer l1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gr7(Context context, yxb yxbVar, View... viewArr) {
+        super(1, yxbVar, context, true);
+        List asList = Arrays.asList(viewArr);
+        ArrayList arrayList = new ArrayList();
+        this.i1 = arrayList;
+        if (asList != null) {
+            arrayList.addAll(asList);
+        }
+        er7 er7Var = new er7(this, context);
+        this.b = er7Var;
+        rs1 rs1Var = new rs1((byte) 3, context, this);
+        this.h1 = rs1Var;
+        int i = this.s0;
+        rs1Var.setPadding(i, 0, i, bm.n);
+        er7Var.addView(rs1Var, h3f.e(-1, -1, rv7.D1));
     }
 
-    @Override // r4
-    public final void c(View view, v4 v4Var) {
-        int scrollRange;
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        this.a.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfo);
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        v4Var.i("android.widget.ScrollView");
-        if (!nestedScrollView.isEnabled() || (scrollRange = nestedScrollView.getScrollRange()) <= 0) {
+    @Override // vy0
+    public final boolean A() {
+        return this.h1.getCurrentPosition() == 0;
+    }
+
+    public final void A0(LinearLayout linearLayout) {
+        FrameLayout frameLayout = this.k1;
+        if (frameLayout == null) {
+            FrameLayout frameLayout2 = new FrameLayout(getContext());
+            this.k1 = frameLayout2;
+            frameLayout2.setClipChildren(false);
+            this.k1.setClipToPadding(false);
+            this.b.addView(this.k1, h3f.e(-1, -2, 80));
+        } else {
+            frameLayout.removeAllViews();
+        }
+        this.k1.addView(linearLayout, h3f.e(-1, -2, 80));
+        rs1 rs1Var = this.h1;
+        int i = this.s0;
+        rs1Var.setPadding(i, 0, i, 0);
+        ((er7) this.b).requestLayout();
+    }
+
+    @Override // vy0
+    public final boolean D(MotionEvent motionEvent) {
+        return this.h1.getCurrentPosition() == 0;
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void onBackPressed() {
+        rs1 rs1Var = this.h1;
+        if (rs1Var.getCurrentPosition() <= 0) {
+            super.onBackPressed();
             return;
         }
-        accessibilityNodeInfo.setScrollable(true);
-        if (nestedScrollView.getScrollY() > 0) {
-            v4Var.b(s4.g);
-            v4Var.b(s4.h);
+        for (View view : rs1Var.getViewPages()) {
+            if (view != null) {
+                bm.w1(view);
+            }
         }
-        if (nestedScrollView.getScrollY() < scrollRange) {
-            v4Var.b(s4.f);
-            v4Var.b(s4.i);
+        rs1Var.E(rs1Var.getCurrentPosition() - 1);
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        if (!this.j1) {
+            this.j1 = true;
+            this.h1.setAdapter(new yo2(this, (byte) 3));
+        }
+        super.show();
+        Integer num = this.l1;
+        if (num != null) {
+            t0(num.intValue());
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x003e, code lost:
-    
-        if (r5 != 16908346) goto L29;
-     */
-    @Override // r4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(View view, int i, Bundle bundle) {
-        if (super.d(view, i, bundle)) {
-            return true;
+    public final void y0(fr7 fr7Var) {
+        this.i1.add(fr7Var);
+        if (this.j1) {
+            rs1 rs1Var = this.h1;
+            rs1Var.D(false);
+            rs1Var.m(false);
         }
-        NestedScrollView nestedScrollView = (NestedScrollView) view;
-        if (nestedScrollView.isEnabled()) {
-            int height = nestedScrollView.getHeight();
-            Rect rect = new Rect();
-            if (nestedScrollView.getMatrix().isIdentity() && nestedScrollView.getGlobalVisibleRect(rect)) {
-                height = rect.height();
-            }
-            if (i != 4096) {
-                if (i == 8192 || i == 16908344) {
-                    int max = Math.max(nestedScrollView.getScrollY() - ((height - nestedScrollView.getPaddingBottom()) - nestedScrollView.getPaddingTop()), 0);
-                    if (max != nestedScrollView.getScrollY()) {
-                        nestedScrollView.z(0 - nestedScrollView.getScrollX(), max - nestedScrollView.getScrollY(), true);
-                        return true;
-                    }
-                }
-            }
-            int min = Math.min(nestedScrollView.getScrollY() + ((height - nestedScrollView.getPaddingBottom()) - nestedScrollView.getPaddingTop()), nestedScrollView.getScrollRange());
-            if (min != nestedScrollView.getScrollY()) {
-                nestedScrollView.z(0 - nestedScrollView.getScrollX(), min - nestedScrollView.getScrollY(), true);
-                return true;
-            }
-        }
-        return false;
+    }
+
+    public final void z0(int i) {
+        this.l1 = Integer.valueOf(i);
+        o0(i);
+        H(i);
+        ((er7) this.b).invalidate();
     }
 }

@@ -1,49 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kyd implements szd {
-    public final byte a;
+public final class kyd implements g6e {
+    public static final kyd b = new kyd(0);
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kyd(int i) {
-        this.a = i;
+    public /* synthetic */ kyd(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return szd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // g6e
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return nyd.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        if (!(obj instanceof szd)) {
-            return false;
+    }
+
+    @Override // g6e
+    public final w9e zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!nyd.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (w9e) nyd.d(cls.asSubclass(nyd.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        szd szdVar = (szd) obj;
-        return this.a == szdVar.zza() && mzd.a.equals(szdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (mzd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + mzd.a + ')';
-    }
-
-    @Override // szd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // szd
-    public final mzd zzb() {
-        return mzd.a;
     }
 }

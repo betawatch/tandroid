@@ -1,16 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class z94 {
-    public final sbc a;
-    public final int[] b;
+    public final h2c a;
+    public final int b;
+    public final long c;
 
-    public z94(sbc sbcVar, int... iArr) {
-        if (iArr.length == 0) {
-            zpd.d("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
-        }
-        this.a = sbcVar;
-        this.b = iArr;
+    public z94(h2c h2cVar, int i, long j) {
+        this.a = h2cVar;
+        this.b = i;
+        this.c = j;
     }
 }

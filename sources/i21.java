@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class i21 implements kg1 {
     public static final /* synthetic */ long E;
@@ -58,7 +58,7 @@ public class i21 implements kg1 {
     public i21(int i) {
         this.a = i;
         if (i < 0) {
-            gja.j(go4.n(i, "Invalid channel capacity: ", ", should be >=0"));
+            jja.j(io4.n(i, "Invalid channel capacity: ", ", should be >=0"));
             throw null;
         }
         cl1 cl1Var = k21.a;
@@ -77,12 +77,12 @@ public class i21 implements kg1 {
 
     public static boolean B(Object obj) {
         if (!(obj instanceof hc1)) {
-            e95.j(obj, "Unexpected waiter: ");
+            g95.j(obj, "Unexpected waiter: ");
             return false;
         }
         hc1 hc1Var = (hc1) obj;
         cl1 cl1Var = k21.a;
-        vk9 b2 = hc1Var.b(fjc.a, null);
+        yk9 b2 = hc1Var.b(mjc.a, null);
         if (b2 == null) {
             return false;
         }
@@ -93,12 +93,12 @@ public class i21 implements kg1 {
     public final boolean A(Object obj, Object obj2) {
         if (!(obj instanceof h21)) {
             if (!(obj instanceof hc1)) {
-                e95.j(obj, "Unexpected receiver type: ");
+                g95.j(obj, "Unexpected receiver type: ");
                 return false;
             }
             hc1 hc1Var = (hc1) obj;
             cl1 cl1Var = k21.a;
-            vk9 b2 = hc1Var.b(obj2, null);
+            yk9 b2 = hc1Var.b(obj2, null);
             if (b2 == null) {
                 return false;
             }
@@ -112,7 +112,7 @@ public class i21 implements kg1 {
         h21Var.a = obj2;
         Boolean bool = Boolean.TRUE;
         cl1 cl1Var2 = k21.a;
-        vk9 b3 = jc1Var.b(bool, null);
+        yk9 b3 = jc1Var.b(bool, null);
         if (b3 == null) {
             return false;
         }
@@ -158,8 +158,8 @@ public class i21 implements kg1 {
                     }
                 }
             } else if (l2 != k21.d) {
-                vk9 vk9Var = k21.j;
-                if (l2 == vk9Var) {
+                yk9 yk9Var = k21.j;
+                if (l2 == yk9Var) {
                     return k21.o;
                 }
                 if (l2 == k21.h) {
@@ -170,9 +170,9 @@ public class i21 implements kg1 {
                     return k21.o;
                 }
                 if (l2 != k21.g && cl1Var.k(i, l2, k21.f)) {
-                    boolean z = l2 instanceof syc;
+                    boolean z = l2 instanceof bzc;
                     if (z) {
-                        l2 = ((syc) l2).a;
+                        l2 = ((bzc) l2).a;
                     }
                     if (B(l2)) {
                         cl1Var.o(i, k21.i);
@@ -181,7 +181,7 @@ public class i21 implements kg1 {
                         cl1Var.n(i, null);
                         return obj3;
                     }
-                    cl1Var.o(i, vk9Var);
+                    cl1Var.o(i, yk9Var);
                     cl1Var.i();
                     if (z) {
                         g();
@@ -216,14 +216,14 @@ public class i21 implements kg1 {
                     return 2;
                 }
             }
-        } else if (l instanceof ryc) {
+        } else if (l instanceof azc) {
             cl1Var.n(i, null);
             if (A(l, obj)) {
                 cl1Var.o(i, k21.i);
                 return 0;
             }
-            vk9 vk9Var = k21.k;
-            if (cl1Var.h.getAndSet((i << 1) + 1, vk9Var) == vk9Var) {
+            yk9 yk9Var = k21.k;
+            if (cl1Var.h.getAndSet((i << 1) + 1, yk9Var) == yk9Var) {
                 return 5;
             }
             cl1Var.m(i, true);
@@ -255,8 +255,8 @@ public class i21 implements kg1 {
                 }
             } else {
                 if (l != k21.e) {
-                    vk9 vk9Var = k21.k;
-                    if (l == vk9Var) {
+                    yk9 yk9Var = k21.k;
+                    if (l == yk9Var) {
                         cl1Var.n(i, null);
                         return 5;
                     }
@@ -270,14 +270,14 @@ public class i21 implements kg1 {
                         return 4;
                     }
                     cl1Var.n(i, null);
-                    if (l instanceof syc) {
-                        l = ((syc) l).a;
+                    if (l instanceof bzc) {
+                        l = ((bzc) l).a;
                     }
                     if (A(l, obj)) {
                         cl1Var.o(i, k21.i);
                         return 0;
                     }
-                    if (cl1Var.h.getAndSet((i << 1) + 1, vk9Var) != vk9Var) {
+                    if (cl1Var.h.getAndSet((i << 1) + 1, yk9Var) != yk9Var) {
                         cl1Var.m(i, true);
                     }
                     return 5;
@@ -350,7 +350,7 @@ public class i21 implements kg1 {
 
     /* JADX WARN: Removed duplicated region for block: B:51:0x014f  */
     /* JADX WARN: Removed duplicated region for block: B:53:0x0152 A[RETURN] */
-    @Override // jda
+    @Override // mda
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -376,7 +376,7 @@ public class i21 implements kg1 {
             int i3 = (int) (j2 % j3);
             long j5 = cl1Var.d;
             Object obj5 = m03.a;
-            obj2 = fjc.a;
+            obj2 = mjc.a;
             if (j5 != j4) {
                 cl1 i4 = i21Var.i(j4, cl1Var);
                 if (i4 != null) {
@@ -398,7 +398,7 @@ public class i21 implements kg1 {
             }
             if (D != 2) {
                 if (D == 3) {
-                    jc1 a = z5e.a(t0f.a(qz2Var));
+                    jc1 a = j6e.a(d1f.a(qz2Var));
                     try {
                         int D2 = D(cl1Var, i3, obj, j2, a, false);
                         if (D2 != 0) {
@@ -559,15 +559,15 @@ public class i21 implements kg1 {
                 i21Var = this;
             }
         }
-        vk9 vk9Var = k21.s;
+        yk9 yk9Var = k21.s;
         while (true) {
             Unsafe unsafe5 = cy.a;
             long j5 = h;
-            if (unsafe5.compareAndSwapObject(this, j5, vk9Var, th)) {
+            if (unsafe5.compareAndSwapObject(this, j5, yk9Var, th)) {
                 z2 = true;
                 break;
             }
-            if (unsafe5.getObjectVolatile(this, j5) != vk9Var) {
+            if (unsafe5.getObjectVolatile(this, j5) != yk9Var) {
                 z2 = false;
                 break;
             }
@@ -600,17 +600,17 @@ public class i21 implements kg1 {
                 Unsafe unsafe6 = cy.a;
                 long j6 = s;
                 objectVolatile = unsafe6.getObjectVolatile(this, j6);
-                vk9 vk9Var2 = objectVolatile == null ? k21.q : k21.r;
+                yk9 yk9Var2 = objectVolatile == null ? k21.q : k21.r;
                 do {
                     unsafe2 = cy.a;
-                    if (unsafe2.compareAndSwapObject(this, s, objectVolatile, vk9Var2)) {
+                    if (unsafe2.compareAndSwapObject(this, s, objectVolatile, yk9Var2)) {
                         break loop3;
                     }
                 } while (unsafe2.getObjectVolatile(this, j6) == objectVolatile);
             }
             if (objectVolatile != null) {
-                ohc.a(1, objectVolatile);
-                ((qv4) objectVolatile).invoke(k());
+                vhc.a(1, objectVolatile);
+                ((sv4) objectVolatile).invoke(k());
                 return z2;
             }
         }
@@ -625,7 +625,7 @@ public class i21 implements kg1 {
         c(cancellationException, true);
     }
 
-    @Override // jda
+    @Override // mda
     public Object d(Object obj) {
         i21 i21Var = this;
         Unsafe unsafe = cy.a;
@@ -657,28 +657,28 @@ public class i21 implements kg1 {
                 }
             }
             int D = i21Var.D(cl1Var, i2, obj, j2, obj2, r2);
-            fjc fjcVar = fjc.a;
+            mjc mjcVar = mjc.a;
             if (D == 0) {
                 cl1Var.b();
-                return fjcVar;
+                return mjcVar;
             }
             if (D == 1) {
-                return fjcVar;
+                return mjcVar;
             }
             if (D == 2) {
                 if (r2) {
                     cl1Var.i();
                     return new zk1(n());
                 }
-                ryc rycVar = obj2 instanceof ryc ? (ryc) obj2 : null;
-                if (rycVar != null) {
-                    rycVar.a(cl1Var, i2 + i);
+                azc azcVar = obj2 instanceof azc ? (azc) obj2 : null;
+                if (azcVar != null) {
+                    azcVar.a(cl1Var, i2 + i);
                 }
                 cl1Var.i();
                 return al1Var;
             }
             if (D == 3) {
-                irb.b("unexpected");
+                prb.b("unexpected");
                 return null;
             }
             if (D == 4) {
@@ -724,8 +724,8 @@ public class i21 implements kg1 {
                 int i = du2.c;
                 du2Var.getClass();
                 Object objectVolatile2 = cy.a.getObjectVolatile(du2Var, du2.a);
-                vk9 vk9Var = pg3.a;
-                if (objectVolatile2 == vk9Var) {
+                yk9 yk9Var = pg3.a;
+                if (objectVolatile2 == yk9Var) {
                     break loop0;
                 }
                 du2Var2 = (du2) objectVolatile2;
@@ -733,7 +733,7 @@ public class i21 implements kg1 {
                     do {
                         unsafe = cy.a;
                         j3 = du2.a;
-                        if (unsafe.compareAndSwapObject(du2Var, j3, (Object) null, vk9Var)) {
+                        if (unsafe.compareAndSwapObject(du2Var, j3, (Object) null, yk9Var)) {
                             break loop0;
                         }
                     } while (unsafe.getObjectVolatile(du2Var, j3) == null);
@@ -783,18 +783,18 @@ public class i21 implements kg1 {
                 while (true) {
                     Object l2 = cl1Var5.l(i3);
                     if (l2 != null && l2 != k21.e) {
-                        if (!(l2 instanceof syc)) {
-                            if (!(l2 instanceof ryc)) {
+                        if (!(l2 instanceof bzc)) {
+                            if (!(l2 instanceof azc)) {
                                 break;
                             }
                             if (cl1Var5.k(i3, l2, k21.l)) {
-                                obj = n0f.a(obj, l2);
+                                obj = x0f.a(obj, l2);
                                 cl1Var5.m(i3, true);
                                 break;
                             }
                         } else {
                             if (cl1Var5.k(i3, l2, k21.l)) {
-                                obj = n0f.a(obj, ((syc) l2).a);
+                                obj = x0f.a(obj, ((bzc) l2).a);
                                 cl1Var5.m(i3, true);
                                 break;
                             }
@@ -810,12 +810,12 @@ public class i21 implements kg1 {
         }
         if (obj != null) {
             if (!(obj instanceof ArrayList)) {
-                z((ryc) obj, true);
+                z((azc) obj, true);
                 return cl1Var3;
             }
             ArrayList arrayList = (ArrayList) obj;
             for (int size = arrayList.size() - 1; -1 < size; size--) {
-                z((ryc) arrayList.get(size), true);
+                z((azc) arrayList.get(size), true);
             }
         }
         return cl1Var3;
@@ -877,24 +877,24 @@ public class i21 implements kg1 {
                 j21 j21Var = j21.a;
                 while (true) {
                     b2 = pg3.b(cl1Var, j2, j21Var);
-                    if (l9f.b(b2)) {
+                    if (v9f.b(b2)) {
                         break;
                     }
-                    c8a a = l9f.a(b2);
+                    f8a a = v9f.a(b2);
                     while (true) {
-                        c8a c8aVar = (c8a) cy.a.getObjectVolatile(this, j);
-                        if (c8aVar.d >= a.d) {
+                        f8a f8aVar = (f8a) cy.a.getObjectVolatile(this, j);
+                        if (f8aVar.d >= a.d) {
                             break;
                         }
                         if (a.j()) {
                             do {
                                 unsafe = cy.a;
-                                if (unsafe.compareAndSwapObject(this, r, c8aVar, a)) {
-                                    if (c8aVar.f()) {
-                                        c8aVar.e();
+                                if (unsafe.compareAndSwapObject(this, r, f8aVar, a)) {
+                                    if (f8aVar.f()) {
+                                        f8aVar.e();
                                     }
                                 }
-                            } while (unsafe.getObjectVolatile(this, j) == c8aVar);
+                            } while (unsafe.getObjectVolatile(this, j) == f8aVar);
                             if (a.f()) {
                                 a.e();
                             }
@@ -902,12 +902,12 @@ public class i21 implements kg1 {
                     }
                 }
                 cl1 cl1Var2 = null;
-                if (l9f.b(b2)) {
+                if (v9f.b(b2)) {
                     t();
                     w(j2, cl1Var);
                     p(1L);
                 } else {
-                    cl1 cl1Var3 = (cl1) l9f.a(b2);
+                    cl1 cl1Var3 = (cl1) v9f.a(b2);
                     long j3 = cl1Var3.d;
                     if (j3 > j2) {
                         long j4 = k21.b * j3;
@@ -928,18 +928,18 @@ public class i21 implements kg1 {
             }
             int i = (int) (andIncrement % k21.b);
             Object l = cl1Var.l(i);
-            boolean z = l instanceof ryc;
+            boolean z = l instanceof azc;
             long j5 = y;
             if (!z || andIncrement < cy.a.getLongVolatile(this, j5) || !cl1Var.k(i, l, k21.g)) {
                 while (true) {
                     Object l2 = cl1Var.l(i);
-                    if (!(l2 instanceof ryc)) {
+                    if (!(l2 instanceof azc)) {
                         if (l2 != k21.j) {
                             if (l2 != null) {
                                 if (l2 == k21.d || l2 == k21.h || l2 == k21.i || l2 == k21.k || l2 == k21.l) {
                                     break loop0;
                                 } else if (l2 != k21.f) {
-                                    e95.j(l2, "Unexpected cell state: ");
+                                    g95.j(l2, "Unexpected cell state: ");
                                     return;
                                 }
                             } else if (cl1Var.k(i, l2, k21.e)) {
@@ -949,7 +949,7 @@ public class i21 implements kg1 {
                             break;
                         }
                     } else if (andIncrement < cy.a.getLongVolatile(this, j5)) {
-                        if (cl1Var.k(i, l2, new syc((ryc) l2))) {
+                        if (cl1Var.k(i, l2, new bzc((azc) l2))) {
                             break loop0;
                         }
                     } else if (cl1Var.k(i, l2, k21.g)) {
@@ -997,58 +997,58 @@ public class i21 implements kg1 {
         j21 j21Var = j21.a;
         loop0: while (true) {
             b2 = pg3.b(cl1Var, j, j21Var);
-            if (l9f.b(b2)) {
+            if (v9f.b(b2)) {
                 break;
             }
-            c8a a = l9f.a(b2);
+            f8a a = v9f.a(b2);
             while (true) {
                 Unsafe unsafe3 = cy.a;
                 long j3 = x;
-                c8a c8aVar = (c8a) unsafe3.getObjectVolatile(this, j3);
-                if (c8aVar.d >= a.d) {
+                f8a f8aVar = (f8a) unsafe3.getObjectVolatile(this, j3);
+                if (f8aVar.d >= a.d) {
                     break loop0;
                 }
                 if (a.j()) {
                     do {
                         unsafe2 = cy.a;
-                        if (unsafe2.compareAndSwapObject(this, x, c8aVar, a)) {
-                            if (c8aVar.f()) {
-                                c8aVar.e();
+                        if (unsafe2.compareAndSwapObject(this, x, f8aVar, a)) {
+                            if (f8aVar.f()) {
+                                f8aVar.e();
                             }
                         }
-                    } while (unsafe2.getObjectVolatile(this, j3) == c8aVar);
+                    } while (unsafe2.getObjectVolatile(this, j3) == f8aVar);
                     if (a.f()) {
                         a.e();
                     }
                 }
             }
         }
-        if (l9f.b(b2)) {
+        if (v9f.b(b2)) {
             t();
             if (cl1Var.d * k21.b < o()) {
                 cl1Var.b();
                 return null;
             }
         } else {
-            cl1 cl1Var4 = (cl1) l9f.a(b2);
+            cl1 cl1Var4 = (cl1) v9f.a(b2);
             long j4 = cl1Var4.d;
             if (!v() && j <= j() / k21.b) {
                 while (true) {
                     Unsafe unsafe4 = cy.a;
                     long j5 = r;
-                    c8a c8aVar2 = (c8a) unsafe4.getObjectVolatile(this, j5);
-                    if (c8aVar2.d >= j4 || !cl1Var4.j()) {
+                    f8a f8aVar2 = (f8a) unsafe4.getObjectVolatile(this, j5);
+                    if (f8aVar2.d >= j4 || !cl1Var4.j()) {
                         break;
                     }
                     while (true) {
                         Unsafe unsafe5 = cy.a;
                         cl1Var2 = cl1Var4;
-                        if (unsafe5.compareAndSwapObject(this, r, c8aVar2, cl1Var4)) {
-                            if (c8aVar2.f()) {
-                                c8aVar2.e();
+                        if (unsafe5.compareAndSwapObject(this, r, f8aVar2, cl1Var4)) {
+                            if (f8aVar2.f()) {
+                                f8aVar2.e();
                             }
                         } else {
-                            if (unsafe5.getObjectVolatile(this, j5) != c8aVar2) {
+                            if (unsafe5.getObjectVolatile(this, j5) != f8aVar2) {
                                 break;
                             }
                             cl1Var4 = cl1Var2;
@@ -1087,26 +1087,26 @@ public class i21 implements kg1 {
         j21 j21Var = j21.a;
         loop0: while (true) {
             b2 = pg3.b(cl1Var, j, j21Var);
-            if (l9f.b(b2)) {
+            if (v9f.b(b2)) {
                 break;
             }
-            c8a a = l9f.a(b2);
+            f8a a = v9f.a(b2);
             while (true) {
                 Unsafe unsafe2 = cy.a;
                 long j3 = E;
-                c8a c8aVar = (c8a) unsafe2.getObjectVolatile(i21Var, j3);
-                if (c8aVar.d >= a.d) {
+                f8a f8aVar = (f8a) unsafe2.getObjectVolatile(i21Var, j3);
+                if (f8aVar.d >= a.d) {
                     break loop0;
                 }
                 if (a.j()) {
                     do {
                         unsafe = cy.a;
-                        if (unsafe.compareAndSwapObject(i21Var, E, c8aVar, a)) {
-                            if (c8aVar.f()) {
-                                c8aVar.e();
+                        if (unsafe.compareAndSwapObject(i21Var, E, f8aVar, a)) {
+                            if (f8aVar.f()) {
+                                f8aVar.e();
                             }
                         }
-                    } while (unsafe.getObjectVolatile(i21Var, j3) == c8aVar);
+                    } while (unsafe.getObjectVolatile(i21Var, j3) == f8aVar);
                     if (a.f()) {
                         a.e();
                     }
@@ -1114,7 +1114,7 @@ public class i21 implements kg1 {
             }
         }
         cl1 cl1Var4 = null;
-        if (l9f.b(b2)) {
+        if (v9f.b(b2)) {
             i21Var.t();
             if (cl1Var.d * k21.b >= i21Var.m()) {
                 return null;
@@ -1122,7 +1122,7 @@ public class i21 implements kg1 {
             cl1Var.b();
             return null;
         }
-        cl1 cl1Var5 = (cl1) l9f.a(b2);
+        cl1 cl1Var5 = (cl1) v9f.a(b2);
         long j4 = cl1Var5.d;
         if (j4 <= j) {
             return cl1Var5;
@@ -1253,7 +1253,7 @@ public class i21 implements kg1 {
                 }
             } else {
                 if (i != 3) {
-                    throw new IllegalStateException(ms9.j(i, "unexpected close status: ").toString());
+                    throw new IllegalStateException(ps9.j(i, "unexpected close status: ").toString());
                 }
                 cl1 e2 = e(j & 1152921504606846975L);
                 Object obj = null;
@@ -1279,21 +1279,21 @@ public class i21 implements kg1 {
                                     break;
                                 }
                             } else if (l2 != k21.e && l2 != null) {
-                                if (!(l2 instanceof ryc) && !(l2 instanceof syc)) {
-                                    vk9 vk9Var = k21.g;
-                                    if (l2 == vk9Var || l2 == k21.f) {
+                                if (!(l2 instanceof azc) && !(l2 instanceof bzc)) {
+                                    yk9 yk9Var = k21.g;
+                                    if (l2 == yk9Var || l2 == k21.f) {
                                         break loop0;
                                     }
-                                    if (l2 != vk9Var) {
+                                    if (l2 != yk9Var) {
                                         break;
                                     }
                                 } else {
                                     if (j5 < m()) {
                                         break loop0;
                                     }
-                                    ryc rycVar = l2 instanceof syc ? ((syc) l2).a : (ryc) l2;
+                                    azc azcVar = l2 instanceof bzc ? ((bzc) l2).a : (azc) l2;
                                     if (e2.k(i3, l2, k21.l)) {
-                                        obj = n0f.a(obj, rycVar);
+                                        obj = x0f.a(obj, azcVar);
                                         e2.n(i3, null);
                                         e2.i();
                                         break;
@@ -1311,10 +1311,10 @@ public class i21 implements kg1 {
                     if (obj instanceof ArrayList) {
                         ArrayList arrayList = (ArrayList) obj;
                         for (int size = arrayList.size() - 1; -1 < size; size--) {
-                            z((ryc) arrayList.get(size), false);
+                            z((azc) arrayList.get(size), false);
                         }
                     } else {
-                        z((ryc) obj, false);
+                        z((azc) obj, false);
                     }
                 }
             }
@@ -1365,7 +1365,7 @@ public class i21 implements kg1 {
         }
         Iterator it = arrayList.iterator();
         if (!it.hasNext()) {
-            e95.p();
+            g95.p();
             return null;
         }
         Object next = it.next();
@@ -1398,9 +1398,9 @@ public class i21 implements kg1 {
                 Object obj2 = cl1Var.h.get(i3 << 1);
                 if (l instanceof hc1) {
                     str = (j3 >= m || j3 < o) ? (j3 >= o || j3 < m) ? "cont" : "send" : "receive";
-                } else if (l instanceof syc) {
+                } else if (l instanceof bzc) {
                     str = "EB(" + l + ')';
-                } else if (by5.a(l, k21.f) || by5.a(l, k21.g)) {
+                } else if (dy5.a(l, k21.f) || dy5.a(l, k21.g)) {
                     str = "resuming_sender";
                 } else {
                     if (l != null && !l.equals(k21.e) && !l.equals(k21.i) && !l.equals(k21.h) && !l.equals(k21.k) && !l.equals(k21.j) && !l.equals(k21.l)) {
@@ -1462,8 +1462,8 @@ public class i21 implements kg1 {
             while (true) {
                 Unsafe unsafe = cy.a;
                 long j2 = r;
-                c8a c8aVar = (c8a) unsafe.getObjectVolatile(this, j2);
-                if (c8aVar.d >= cl1Var4.d) {
+                f8a f8aVar = (f8a) unsafe.getObjectVolatile(this, j2);
+                if (f8aVar.d >= cl1Var4.d) {
                     return;
                 }
                 if (!cl1Var4.j()) {
@@ -1472,13 +1472,13 @@ public class i21 implements kg1 {
                 while (true) {
                     Unsafe unsafe2 = cy.a;
                     i21Var = this;
-                    if (unsafe2.compareAndSwapObject(i21Var, r, c8aVar, cl1Var4)) {
-                        if (c8aVar.f()) {
-                            c8aVar.e();
+                    if (unsafe2.compareAndSwapObject(i21Var, r, f8aVar, cl1Var4)) {
+                        if (f8aVar.f()) {
+                            f8aVar.e();
                             return;
                         }
                         return;
-                    } else if (unsafe2.getObjectVolatile(i21Var, j2) != c8aVar) {
+                    } else if (unsafe2.getObjectVolatile(i21Var, j2) != f8aVar) {
                         break;
                     } else {
                         this = i21Var;
@@ -1491,27 +1491,27 @@ public class i21 implements kg1 {
     }
 
     public final Object x(qz2 qz2Var, Object obj) {
-        jc1 jc1Var = new jc1(1, t0f.a(qz2Var));
+        jc1 jc1Var = new jc1(1, d1f.a(qz2Var));
         jc1Var.s();
-        jc1Var.resumeWith(new xm9(n()));
+        jc1Var.resumeWith(new an9(n()));
         Object q = jc1Var.q();
-        return q == m03.a ? q : fjc.a;
+        return q == m03.a ? q : mjc.a;
     }
 
     public final void y(Object obj, jc1 jc1Var) {
-        jc1Var.resumeWith(new xm9(n()));
+        jc1Var.resumeWith(new an9(n()));
     }
 
-    public final void z(ryc rycVar, boolean z) {
-        if (rycVar instanceof hc1) {
-            ((qz2) rycVar).resumeWith(new xm9(z ? l() : n()));
+    public final void z(azc azcVar, boolean z) {
+        if (azcVar instanceof hc1) {
+            ((qz2) azcVar).resumeWith(new an9(z ? l() : n()));
             return;
         }
-        if (!(rycVar instanceof h21)) {
-            e95.j(rycVar, "Unexpected waiter: ");
+        if (!(azcVar instanceof h21)) {
+            g95.j(azcVar, "Unexpected waiter: ");
             return;
         }
-        h21 h21Var = (h21) rycVar;
+        h21 h21Var = (h21) azcVar;
         jc1 jc1Var = h21Var.b;
         jc1Var.getClass();
         h21Var.b = null;
@@ -1520,7 +1520,7 @@ public class i21 implements kg1 {
         if (k == null) {
             jc1Var.resumeWith(Boolean.FALSE);
         } else {
-            jc1Var.resumeWith(new xm9(k));
+            jc1Var.resumeWith(new an9(k));
         }
     }
 }

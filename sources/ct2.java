@@ -10,17 +10,17 @@ import android.view.Window;
 import android.window.OnBackInvokedDispatcher;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class ct2 extends Dialog implements v96, p2a {
-    public x96 a;
+public class ct2 extends Dialog implements x96, s2a {
+    public z96 a;
     public final oy b;
-    public final a08 c;
+    public final d08 c;
 
     public ct2(Context context, int i) {
         super(context, i);
         this.b = new oy(this);
-        this.c = new a08(new pe2(this, (byte) 13));
+        this.c = new d08(new pe2(this, (byte) 13));
     }
 
     public static final void b(ct2 ct2Var) {
@@ -52,20 +52,20 @@ public class ct2 extends Dialog implements v96, p2a {
         super.addContentView(view, layoutParams);
     }
 
-    @Override // p2a
+    @Override // s2a
     public final op g() {
         return (op) this.b.d;
     }
 
-    @Override // v96
-    public final x96 m() {
-        x96 x96Var = this.a;
-        if (x96Var != null) {
-            return x96Var;
+    @Override // x96
+    public final z96 m() {
+        z96 z96Var = this.a;
+        if (z96Var != null) {
+            return z96Var;
         }
-        x96 x96Var2 = new x96(this);
-        this.a = x96Var2;
-        return x96Var2;
+        z96 z96Var2 = new z96(this);
+        this.a = z96Var2;
+        return z96Var2;
     }
 
     @Override // android.app.Dialog
@@ -79,18 +79,18 @@ public class ct2 extends Dialog implements v96, p2a {
         if (Build.VERSION.SDK_INT >= 33) {
             OnBackInvokedDispatcher onBackInvokedDispatcher = getOnBackInvokedDispatcher();
             onBackInvokedDispatcher.getClass();
-            a08 a08Var = this.c;
-            a08Var.getClass();
-            a08Var.e = onBackInvokedDispatcher;
-            a08Var.b(a08Var.g);
+            d08 d08Var = this.c;
+            d08Var.getClass();
+            d08Var.e = onBackInvokedDispatcher;
+            d08Var.b(d08Var.g);
         }
         this.b.g(bundle);
-        x96 x96Var = this.a;
-        if (x96Var == null) {
-            x96Var = new x96(this);
-            this.a = x96Var;
+        z96 z96Var = this.a;
+        if (z96Var == null) {
+            z96Var = new z96(this);
+            this.a = z96Var;
         }
-        x96Var.e(l96.ON_CREATE);
+        z96Var.e(n96.ON_CREATE);
     }
 
     @Override // android.app.Dialog
@@ -104,22 +104,22 @@ public class ct2 extends Dialog implements v96, p2a {
     @Override // android.app.Dialog
     public final void onStart() {
         super.onStart();
-        x96 x96Var = this.a;
-        if (x96Var == null) {
-            x96Var = new x96(this);
-            this.a = x96Var;
+        z96 z96Var = this.a;
+        if (z96Var == null) {
+            z96Var = new z96(this);
+            this.a = z96Var;
         }
-        x96Var.e(l96.ON_RESUME);
+        z96Var.e(n96.ON_RESUME);
     }
 
     @Override // android.app.Dialog
     public void onStop() {
-        x96 x96Var = this.a;
-        if (x96Var == null) {
-            x96Var = new x96(this);
-            this.a = x96Var;
+        z96 z96Var = this.a;
+        if (z96Var == null) {
+            z96Var = new z96(this);
+            this.a = z96Var;
         }
-        x96Var.e(l96.ON_DESTROY);
+        z96Var.e(n96.ON_DESTROY);
         this.a = null;
         super.onStop();
     }

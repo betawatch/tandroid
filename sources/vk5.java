@@ -1,29 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vk5 extends c4 {
-    public static final Parcelable.Creator<vk5> CREATOR = new pvd(3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+public abstract class vk5 {
+    private static volatile Choreographer choreographer;
 
-    public vk5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
+    static {
+        Object an9Var;
+        try {
+            an9Var = new uk5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            an9Var = new an9(th);
+        }
+        if (an9Var instanceof an9) {
+            an9Var = null;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.l(parcel, 2, this.a);
-        c9f.c(parcel, 3, this.b);
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        c9f.s(parcel, r);
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT < 28) {
+            try {
+                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+            } catch (NoSuchMethodException unused) {
+                return new Handler(looper);
+            }
+        }
+        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        invoke.getClass();
+        return (Handler) invoke;
     }
 }

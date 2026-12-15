@@ -1,39 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oj3 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class oj3 implements xmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nm3 b;
+    public final /* synthetic */ om3 b;
 
-    public /* synthetic */ oj3(nm3 nm3Var, byte b) {
+    public /* synthetic */ oj3(om3 om3Var, byte b) {
         this.a = b;
-        this.b = nm3Var;
+        this.b = om3Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // xmc
+    public final void a(Object obj) {
         byte b = this.a;
-        nm3 nm3Var = this.b;
+        om3 om3Var = this.b;
         switch (b) {
             case 0:
-                nm3Var.Y3();
-                break;
-            case 1:
-                if (nm3Var.Y3 != null) {
-                    nm3Var.getMessagesController().w4(0L, nm3Var.Y3);
-                    nm3Var.Y3 = null;
-                    nm3Var.h5();
-                    break;
-                }
-                break;
-            case 2:
-                nm3Var.A3(true);
+                om3Var.Q1 = (Long) obj;
+                om3Var.r5();
                 break;
             default:
-                nm3Var.A3(true);
+                om3Var.r4((TL_account.TL_birthday) obj);
                 break;
         }
     }

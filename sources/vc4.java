@@ -1,46 +1,77 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import j$.util.Objects;
-import java.util.ArrayList;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class vc4 extends yhc {
-    public static final /* synthetic */ int b = 0;
+public final class vc4 extends HorizontalScrollView {
+    public final /* synthetic */ byte a;
 
-    static {
-        yhc.h(new vc4());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ vc4(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        cd4 cd4Var = (cd4) view;
-        cd4Var.b0 = z;
-        cd4Var.setHost(pjcVar instanceof yc4 ? (yc4) pjcVar : null);
-        if (cd4Var.J0 != 0.0f) {
-            cd4Var.J0 = 0.0f;
-            cd4Var.invalidate();
+    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent);
+            default:
+                return super.onInterceptTouchEvent(motionEvent);
         }
-        cd4Var.setScrimHidden(false);
-        cd4Var.x((xa7) zhcVar.H, (ArrayList) zhcVar.I);
-        cd4Var.invalidate();
     }
 
-    @Override // yhc
-    public final boolean c(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.H == zhcVar2.H && Objects.equals(zhcVar.I, zhcVar2.I) && zhcVar.j == zhcVar2.j;
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                int mode = View.MeasureSpec.getMode(i);
+                int size = View.MeasureSpec.getSize(i);
+                if (mode != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
+                    int measuredWidth = getMeasuredWidth();
+                    if (mode == Integer.MIN_VALUE) {
+                        measuredWidth = Math.min(measuredWidth, size);
+                    }
+                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            case 2:
+                int mode2 = View.MeasureSpec.getMode(i);
+                int size2 = View.MeasureSpec.getSize(i);
+                if (mode2 != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
+                    int measuredWidth2 = getMeasuredWidth();
+                    if (mode2 == Integer.MIN_VALUE) {
+                        measuredWidth2 = Math.min(measuredWidth2, size2);
+                    }
+                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        return new cd4(i, rxbVar, context);
-    }
-
-    @Override // yhc
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.d == zhcVar2.d && zhcVar.C == zhcVar2.C;
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
     }
 }

@@ -3,9 +3,9 @@
 import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class ec3 extends qna {
+public final class ec3 extends tna {
     public final /* synthetic */ fc3 Q2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -14,10 +14,10 @@ public final class ec3 extends qna {
         this.Q2 = fc3Var;
     }
 
-    @Override // qna
-    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    @Override // tna
+    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         if (z) {
-            bm.g3(new ty2(this, ro6Var, i), 250L);
+            bm.g3(new ty2(this, to6Var, i), 250L);
         }
     }
 }

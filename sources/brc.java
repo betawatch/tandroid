@@ -1,72 +1,79 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.os.Build;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.WindowInsets;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class brc {
-    public static void a(WindowInsets windowInsets, View view) {
-        View.OnApplyWindowInsetsListener onApplyWindowInsetsListener = (View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback);
-        if (onApplyWindowInsetsListener != null) {
-            onApplyWindowInsetsListener.onApplyWindowInsets(view, windowInsets);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class brc extends View implements no4 {
+    public Paint a;
+    public Paint b;
+    public io c;
+    public boolean d;
+    public gn e;
+
+    public final void a(long j, boolean z) {
+        long j2 = j % 60;
+        long j3 = (j - j2) / 60;
+        StringBuilder sb = new StringBuilder(5);
+        if (j3 < 10) {
+            sb.append('0');
         }
-    }
-
-    public static edd b(View view, edd eddVar, Rect rect) {
-        WindowInsets g = eddVar.g();
-        if (g != null) {
-            return edd.h(view, view.computeSystemWindowInsets(g, rect));
+        sb.append(j3);
+        sb.append(':');
+        if (j2 < 10) {
+            sb.append('0');
         }
-        rect.setEmpty();
-        return eddVar;
+        sb.append(j2);
+        this.c.t(sb, z, true);
     }
 
-    public static ColorStateList c(View view) {
-        return view.getBackgroundTintList();
-    }
-
-    public static PorterDuff.Mode d(View view) {
-        return view.getBackgroundTintMode();
-    }
-
-    public static float e(View view) {
-        return view.getElevation();
-    }
-
-    public static void f(View view, ColorStateList colorStateList) {
-        view.setBackgroundTintList(colorStateList);
-    }
-
-    public static void g(View view, PorterDuff.Mode mode) {
-        view.setBackgroundTintMode(mode);
-    }
-
-    public static void h(View view, float f) {
-        view.setElevation(f);
-    }
-
-    public static void i(View view, sz7 sz7Var) {
-        arc arcVar = sz7Var != null ? new arc(view, sz7Var) : null;
-        if (Build.VERSION.SDK_INT < 30) {
-            view.setTag(R.id.tag_on_apply_window_listener, arcVar);
+    public final void b(boolean z, boolean z2) {
+        this.d = z;
+        if (!z2) {
+            this.e.e(true, z ? 1.0f : 0.0f);
         }
-        if (view.getTag(R.id.tag_compat_insets_dispatch) != null) {
-            return;
-        }
-        if (arcVar != null) {
-            view.setOnApplyWindowInsetsListener(arcVar);
-        } else {
-            view.setOnApplyWindowInsetsListener((View.OnApplyWindowInsetsListener) view.getTag(R.id.tag_window_insets_animation_callback));
-        }
+        invalidate();
     }
 
-    public static void j(View view) {
-        view.stopNestedScroll();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.b;
+        io ioVar = this.c;
+        super.onDraw(canvas);
+        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
+        float M = bm.M(12.66f) * e;
+        float c = ioVar.c() + M;
+        RectF rectF = bm.P;
+        rectF.set(((getWidth() - c) / 2.0f) - bm.M(8.0f), bm.M(18.0f), ((getWidth() + c) / 2.0f) + bm.M(8.0f), bm.M(40.0f));
+        canvas.drawRoundRect(rectF, bm.M(18.0f), bm.M(18.0f), this.a);
+        if (e > 0.0f) {
+            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
+            invalidate();
+            canvas.drawCircle(rectF.left + bm.M(10.66f), rectF.centerY(), bm.M(4.0f) * e, paint);
+        }
+        ioVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - bm.M(1.0f), (int) rectF.right, (int) rectF.bottom);
+        ioVar.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(45.0f), TLObject.FLAG_30));
+    }
+
+    @Override // no4
+    public void setInvert(float f) {
+        this.a.setColor(hp2.f(f, 1056964608, TLObject.FLAG_28));
+        this.c.u(hp2.f(f, -1, -16777216));
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.c == drawable || super.verifyDrawable(drawable);
     }
 }

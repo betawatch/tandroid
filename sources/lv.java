@@ -13,10 +13,10 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.AnimatedArrowDrawable;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class lv extends View implements Drawable.Callback, xvb {
-    public final ep5 a;
+public final class lv extends View implements Drawable.Callback, ewb {
+    public final gp5 a;
     public final ay b;
     public yw c;
     public int d;
@@ -24,11 +24,11 @@ public final class lv extends View implements Drawable.Callback, xvb {
     public final AnimatedArrowDrawable f;
     public TL_iv.pageBlockDetails h;
 
-    public lv(Activity activity, ep5 ep5Var, ay ayVar) {
+    public lv(Activity activity, gp5 gp5Var, ay ayVar) {
         super(activity);
-        this.a = ep5Var;
+        this.a = gp5Var;
         this.b = ayVar;
-        this.f = new AnimatedArrowDrawable(vxb.v0(null, vxb.s6, false), true);
+        this.f = new AnimatedArrowDrawable(cyb.v0(null, cyb.s6, false), true);
     }
 
     @Override // android.view.View, android.graphics.drawable.Drawable.Callback
@@ -36,7 +36,7 @@ public final class lv extends View implements Drawable.Callback, xvb {
         invalidate();
     }
 
-    @Override // xvb
+    @Override // ewb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.c;
         if (ywVar != null) {
@@ -68,15 +68,15 @@ public final class lv extends View implements Drawable.Callback, xvb {
             return;
         }
         canvas.save();
-        ep5 ep5Var = this.a;
-        ep5Var.getClass();
+        gp5 gp5Var = this.a;
+        gp5Var.getClass();
         canvas.translate(bm.M(18.0f), ((getMeasuredHeight() - bm.M(13.0f)) - 1) / 2);
         this.f.draw(canvas);
         canvas.restore();
         if (this.c != null) {
             canvas.save();
             canvas.translate(this.d, this.e);
-            o.s(ep5Var, canvas, this, 0);
+            o.s(gp5Var, canvas, this, 0);
             this.c.d(canvas, this);
             canvas.restore();
         }
@@ -95,9 +95,9 @@ public final class lv extends View implements Drawable.Callback, xvb {
         if (ywVar != null && (g = o.g(this.a, this.b, ywVar)) != null) {
             spannableStringBuilder.append(g).append((CharSequence) ", ");
         }
-        spannableStringBuilder.append((CharSequence) fi6.M0(2131754864, null)).append((CharSequence) ", ");
+        spannableStringBuilder.append((CharSequence) hi6.M0(2131754864, null)).append((CharSequence) ", ");
         TL_iv.pageBlockDetails pageblockdetails = this.h;
-        spannableStringBuilder.append((CharSequence) fi6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
+        spannableStringBuilder.append((CharSequence) hi6.M0((pageblockdetails == null || !pageblockdetails.open) ? 2131754865 : 2131754861, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -111,12 +111,12 @@ public final class lv extends View implements Drawable.Callback, xvb {
         TL_iv.pageBlockDetails pageblockdetails = this.h;
         if (pageblockdetails != null) {
             TL_iv.RichText richText = pageblockdetails.title;
-            ep5 ep5Var = this.a;
-            int h = zs8.h(ep5Var, 54.0f, size);
+            gp5 gp5Var = this.a;
+            int h = ct8.h(gp5Var, 54.0f, size);
             TL_iv.pageBlockDetails pageblockdetails2 = this.h;
             ay ayVar = this.b;
             lvVar = this;
-            yw n = o.n(ep5Var, lvVar, null, richText, h, 0, pageblockdetails2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : hab.a(), 0, this.b);
+            yw n = o.n(gp5Var, lvVar, null, richText, h, 0, pageblockdetails2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : kab.a(), 0, this.b);
             lvVar.c = n;
             if (n != null) {
                 M = Math.max(M, lvVar.c.d.getHeight() + bm.M(21.0f));

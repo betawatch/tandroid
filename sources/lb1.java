@@ -2,7 +2,7 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class lb1 {
     public final float a;
@@ -22,7 +22,7 @@ public final class lb1 {
     }
 
     public static lb1 a(int i) {
-        gtc gtcVar = gtc.k;
+        otc otcVar = otc.k;
         float b = y13.b(Color.red(i));
         float b2 = y13.b(Color.green(i));
         float b3 = y13.b(Color.blue(i));
@@ -40,14 +40,14 @@ public final class lb1 {
         float f5 = (fArr7[2] * f3) + (fArr7[1] * f2) + (fArr7[0] * f);
         float[] fArr8 = fArr5[2];
         float f6 = (f3 * fArr8[2]) + (f2 * fArr8[1]) + (f * fArr8[0]);
-        float[] fArr9 = gtcVar.g;
-        float f7 = gtcVar.i;
-        float f8 = gtcVar.d;
-        float f9 = gtcVar.a;
+        float[] fArr9 = otcVar.g;
+        float f7 = otcVar.i;
+        float f8 = otcVar.d;
+        float f9 = otcVar.a;
         float f10 = fArr9[0] * f4;
         float f11 = fArr9[1] * f5;
         float f12 = fArr9[2] * f6;
-        float f13 = gtcVar.h;
+        float f13 = otcVar.h;
         float pow = (float) Math.pow((Math.abs(f10) * f13) / 100.0d, 0.42d);
         float pow2 = (float) Math.pow((Math.abs(f11) * f13) / 100.0d, 0.42d);
         float pow3 = (float) Math.pow((Math.abs(f12) * f13) / 100.0d, 0.42d);
@@ -67,8 +67,8 @@ public final class lb1 {
             atan2 -= 360.0f;
         }
         float f18 = (3.1415927f * atan2) / 180.0f;
-        float pow4 = ((float) Math.pow((f17 * gtcVar.b) / f9, f8 * gtcVar.j)) * 100.0f;
-        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, gtcVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * gtcVar.e) * gtcVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (A + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
+        float pow4 = ((float) Math.pow((f17 * otcVar.b) / f9, f8 * otcVar.j)) * 100.0f;
+        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, otcVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * otcVar.e) * otcVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (A + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
         float f19 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
         float log = ((float) Math.log((f7 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
         double d2 = f18;
@@ -76,14 +76,14 @@ public final class lb1 {
     }
 
     public static lb1 b(float f, float f2, float f3) {
-        float f4 = gtc.k.d;
+        float f4 = otc.k.d;
         float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
         float log = ((float) Math.log((r0.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
         double d = (3.1415927f * f3) / 180.0f;
         return new lb1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
     }
 
-    public final int c(gtc gtcVar) {
+    public final int c(otc otcVar) {
         float f;
         float f2 = this.b;
         double d = f2;
@@ -92,14 +92,14 @@ public final class lb1 {
             double d2 = f3;
             if (d2 != 0.0d) {
                 f = f2 / ((float) Math.sqrt(d2 / 100.0d));
-                float f4 = gtcVar.f;
-                float f5 = gtcVar.h;
+                float f4 = otcVar.f;
+                float f5 = otcVar.h;
                 float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
                 double d3 = (this.a * 3.1415927f) / 180.0f;
                 float cos = ((float) (Math.cos(2.0d + d3) + 3.8d)) * 0.25f;
-                float pow2 = gtcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / gtcVar.d) / gtcVar.j));
-                float f6 = cos * 3846.1538f * gtcVar.e * gtcVar.c;
-                float f7 = pow2 / gtcVar.b;
+                float pow2 = otcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / otcVar.d) / otcVar.j));
+                float f6 = cos * 3846.1538f * otcVar.e * otcVar.c;
+                float f7 = pow2 / otcVar.b;
                 float sin = (float) Math.sin(d3);
                 float cos2 = (float) Math.cos(d3);
                 float y = (((0.305f + f7) * 23.0f) * pow) / (((pow * 108.0f) * sin) + o40.y(pow, 11.0f, cos2, f6 * 23.0f));
@@ -113,7 +113,7 @@ public final class lb1 {
                 float signum = Math.signum(A) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A) * 27.13d) / (400.0d - Math.abs(A))), 2.380952380952381d));
                 float signum2 = Math.signum(c) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
                 float signum3 = Math.signum(c2) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d));
-                float[] fArr = gtcVar.g;
+                float[] fArr = otcVar.g;
                 float f12 = signum / fArr[0];
                 float f13 = signum2 / fArr[1];
                 float f14 = signum3 / fArr[2];
@@ -127,14 +127,14 @@ public final class lb1 {
             }
         }
         f = 0.0f;
-        float f42 = gtcVar.f;
-        float f52 = gtcVar.h;
+        float f42 = otcVar.f;
+        float f52 = otcVar.h;
         float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
         double d32 = (this.a * 3.1415927f) / 180.0f;
         float cos3 = ((float) (Math.cos(2.0d + d32) + 3.8d)) * 0.25f;
-        float pow22 = gtcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / gtcVar.d) / gtcVar.j));
-        float f62 = cos3 * 3846.1538f * gtcVar.e * gtcVar.c;
-        float f72 = pow22 / gtcVar.b;
+        float pow22 = otcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / otcVar.d) / otcVar.j));
+        float f62 = cos3 * 3846.1538f * otcVar.e * otcVar.c;
+        float f72 = pow22 / otcVar.b;
         float sin2 = (float) Math.sin(d32);
         float cos22 = (float) Math.cos(d32);
         float y2 = (((0.305f + f72) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + o40.y(pow3, 11.0f, cos22, f62 * 23.0f));
@@ -148,7 +148,7 @@ public final class lb1 {
         float signum4 = Math.signum(A2) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A2) * 27.13d) / (400.0d - Math.abs(A2))), 2.380952380952381d));
         float signum22 = Math.signum(c3) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
         float signum32 = Math.signum(c22) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d));
-        float[] fArr6 = gtcVar.g;
+        float[] fArr6 = otcVar.g;
         float f122 = signum4 / fArr6[0];
         float f132 = signum22 / fArr6[1];
         float f142 = signum32 / fArr6[2];

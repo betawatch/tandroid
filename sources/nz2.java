@@ -7,9 +7,9 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class nz2 extends View implements oxb {
+public final class nz2 extends View implements vxb {
     public final Paint a;
     public final Paint b;
     public final RectF c;
@@ -35,17 +35,17 @@ public final class nz2 extends View implements oxb {
         paint2.setStrokeWidth(bm.M(2.0f));
         paint2.setStrokeCap(Paint.Cap.ROUND);
         if (i == 0) {
-            this.f = vxb.v7;
-            this.h = vxb.w7;
+            this.f = cyb.v7;
+            this.h = cyb.w7;
         } else if (i == 1) {
-            this.f = vxb.x7;
-            this.h = vxb.y7;
+            this.f = cyb.x7;
+            this.h = cyb.y7;
         } else if (i == 2) {
-            this.f = vxb.z7;
-            this.h = vxb.A7;
+            this.f = cyb.z7;
+            this.h = cyb.A7;
         } else if (i == 3) {
-            this.f = vxb.B7;
-            this.h = vxb.C7;
+            this.f = cyb.B7;
+            this.h = cyb.C7;
         }
         updateColors();
     }
@@ -94,26 +94,26 @@ public final class nz2 extends View implements oxb {
         invalidate();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         int i = this.f;
         Paint paint = this.a;
         if (i >= 0) {
-            paint.setColor(vxb.v0(null, i, false));
+            paint.setColor(cyb.v0(null, i, false));
         } else {
             paint.setColor(this.n);
         }
         int i2 = this.h;
         Paint paint2 = this.b;
         if (i2 >= 0) {
-            paint2.setColor(vxb.v0(null, i2, false));
+            paint2.setColor(cyb.v0(null, i2, false));
         } else {
             paint2.setColor(this.r);
         }
         invalidate();
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class d0f {
-    public final Long a;
-    public final uze b;
-    public final tye c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ d0f(it2 it2Var) {
-        this.a = (Long) it2Var.a;
-        this.b = (uze) it2Var.b;
-        this.c = (tye) it2Var.c;
-        this.d = (Integer) it2Var.d;
-        this.e = (Integer) it2Var.e;
-        this.f = (Integer) it2Var.f;
-        this.g = (Integer) it2Var.h;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class d0f {
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

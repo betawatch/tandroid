@@ -1,27 +1,6 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class wjf implements ejf {
-    public final v86 a;
-    public final nif b;
-
-    public wjf(Context context, nif nifVar) {
-        this.b = nifVar;
-        c71 c71Var = c71.e;
-        ifc.b(context);
-        ffc c = ifc.a().c(c71Var);
-        if (c71.d.contains(new l64("json"))) {
-            new v86(new pdf(c, (byte) 4));
-        }
-        this.a = new v86(new pdf(c, (byte) 5));
-    }
-
-    @Override // ejf
-    public final void a(oy oyVar) {
-        this.b.getClass();
-        ((hfc) this.a.get()).a(oyVar.b ? ya0.a(oyVar.k()) : new ya0(null, oyVar.k(), jv8.b, null), new gfc((byte) 0));
-    }
+public final class wjf extends kuf {
 }

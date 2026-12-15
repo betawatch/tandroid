@@ -8,7 +8,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class pd0 extends ReplacementSpan {
     public final Paint a;
@@ -26,13 +26,13 @@ public final class pd0 extends ReplacementSpan {
     public pd0(float f, int i, View view) {
         this.h = true;
         this.n = new id(this, (byte) 2);
-        this.s = ov7.d4;
+        this.s = rv7.d4;
         this.w = true;
         this.e = i;
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.b = imageReceiver;
         imageReceiver.K0 = true;
-        this.c = new ad0((rxb) null);
+        this.c = new ad0((yxb) null);
         imageReceiver.q0(bm.M(f));
         this.d = f;
         Paint paint = new Paint(1);
@@ -41,13 +41,13 @@ public final class pd0 extends ReplacementSpan {
         d(view);
     }
 
-    public static void a(CharSequence charSequence, tub tubVar) {
+    public static void a(CharSequence charSequence, avb avbVar) {
         if (charSequence == null || !(charSequence instanceof Spannable)) {
             return;
         }
         Spannable spannable = (Spannable) charSequence;
         for (pd0 pd0Var : (pd0[]) spannable.getSpans(0, spannable.length(), pd0.class)) {
-            pd0Var.d(tubVar);
+            pd0Var.d(avbVar);
         }
     }
 
@@ -60,9 +60,9 @@ public final class pd0 extends ReplacementSpan {
     public final void c(long j) {
         int i = this.e;
         if (j >= 0) {
-            e(ij7.s1(i).X1(Long.valueOf(j)));
+            e(lj7.s1(i).X1(Long.valueOf(j)));
         } else {
-            b(ij7.s1(i).M0(Long.valueOf(-j)));
+            b(lj7.s1(i).M0(Long.valueOf(-j)));
         }
     }
 
@@ -99,7 +99,7 @@ public final class pd0 extends ReplacementSpan {
                 int alpha2 = paint.getAlpha();
                 this.s = alpha2;
                 paint2.setAlpha(alpha2);
-                paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), vxb.p1(this.s / 255.0f, 855638016));
+                paint2.setShadowLayer(bm.M(1.0f), 0.0f, bm.M(0.66f), cyb.p1(this.s / 255.0f, 855638016));
             }
             canvas.drawCircle((bm.M(this.d) / 2.0f) + 0.0f + f, ((i3 + i5) / 2.0f) + this.r, bm.M(this.d) / 2.0f, paint2);
         }

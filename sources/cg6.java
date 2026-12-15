@@ -1,70 +1,53 @@
 // default package
 
 import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class cg6 extends FrameLayout {
-    public final zf6 a;
-    public final mf0 b;
-    public final ad0 c;
-    public final ImageView d;
-    public final ag6 e;
-    public eg6 f;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class cg6 extends TextView {
+    public int a;
+    public final lp3 b;
 
     public cg6(Context context) {
         super(context);
-        h9f.a(this);
-        zf6 zf6Var = new zf6(this, context);
-        this.a = zf6Var;
-        zf6Var.setOrientation(0);
-        addView(zf6Var, x2f.d(-2, -2.0f, ov7.D1, 0.0f, 0.0f, 6.0f, 0.0f));
-        this.c = new ad0((rxb) null);
-        mf0 mf0Var = new mf0(context);
-        this.b = mf0Var;
-        mf0Var.setRoundRadius(bm.M(11.0f));
-        zf6Var.addView(mf0Var, x2f.q(22, 22, 0.0f, 51, 3, 2, 7, 2));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setVisibility(8);
-        zf6Var.addView(imageView, x2f.t(18, 18, 19, 0, 0, 3, 0));
-        ag6 ag6Var = new ag6(context);
-        this.e = ag6Var;
-        ag6Var.setLines(1);
-        ag6Var.setSingleLine();
-        ag6Var.setTextColor(-1);
-        ag6Var.setTextSize(1, 14.0f);
-        ag6Var.setTypeface(bm.o());
-        zf6Var.addView(ag6Var, x2f.t(-2, -2, 16, 0, 0, 7, 0));
+        this.a = -1;
+        this.b = new lp3((byte) 8);
     }
 
-    public void set(eg6 eg6Var) {
-        this.f = eg6Var;
-        long j = eg6Var.b;
-        int i = wkc.t0;
-        mf0 mf0Var = this.b;
-        ad0 ad0Var = this.c;
-        if (j >= 0) {
-            TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(eg6Var.b));
-            ad0Var.q(X1);
-            mf0Var.g(X1, ad0Var);
-        } else {
-            TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-eg6Var.b));
-            ad0Var.p(M0);
-            mf0Var.g(M0, ad0Var);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.a;
+        if (i < 0) {
+            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
+            this.a = i;
         }
-        int i2 = eg6Var.e;
-        ImageView imageView = this.d;
-        if (i2 > 0) {
-            imageView.setImageDrawable(new sf1(getContext(), eg6Var.e));
-            imageView.setVisibility(0);
-        } else {
-            imageView.setVisibility(8);
+        if (i <= bm.M(100.0f)) {
+            super.onDraw(canvas);
+            return;
         }
-        this.e.setText(ri3.k(wkc.t0, eg6Var.b));
-        this.a.invalidate();
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
+        super.onDraw(canvas);
+        canvas.save();
+        RectF rectF = bm.P;
+        rectF.set(getWidth() - bm.M(15.0f), 0.0f, getWidth(), getHeight());
+        this.b.q(canvas, rectF, 2, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_31), i2);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        this.a = -1;
     }
 }

@@ -6,7 +6,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final /* synthetic */ class nx2 implements Runnable {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ nx2(nm3 nm3Var, boolean z, boolean z2, boolean z3, Activity activity) {
+    public /* synthetic */ nx2(om3 om3Var, boolean z, boolean z2, boolean z3, Activity activity) {
         this.a = (byte) 1;
-        this.e = nm3Var;
+        this.e = om3Var;
         this.b = z;
         this.c = z2;
         this.d = z3;
@@ -37,39 +37,39 @@ public final /* synthetic */ class nx2 implements Runnable {
                 by2 by2Var = (by2) obj2;
                 HashMap hashMap = (HashMap) obj;
                 if (o21.a) {
-                    zf4.b("sync contacts by alert");
+                    bg4.b("sync contacts by alert");
                 }
                 by2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
                 break;
             case 1:
-                nm3 nm3Var = (nm3) obj2;
+                om3 om3Var = (om3) obj2;
                 Activity activity = (Activity) obj;
-                if (nm3Var.getParentActivity() != null) {
+                if (om3Var.getParentActivity() != null) {
                     byte b2 = 0;
-                    nm3Var.v2 = false;
+                    om3Var.v2 = false;
                     boolean z2 = this.c;
                     boolean z3 = this.d;
                     if (z || z2 || z3) {
-                        nm3Var.B0 = true;
-                        if (!z || !xw7.z0(activity)) {
-                            if (!z2 || !nm3Var.W1 || !nm3Var.getUserConfig().V || !activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
+                        om3Var.B0 = true;
+                        if (!z || !ax7.z0(activity)) {
+                            if (!z2 || !om3Var.W1 || !om3Var.getUserConfig().V || !activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
                                 if (!z3 || !activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
-                                    nm3Var.C2(true);
+                                    om3Var.C2(true);
                                     break;
                                 } else if (activity instanceof di0) {
-                                    de x = ((di0) activity).x(R.raw.permission_request_folder, fi6.M0(2131746941, null));
-                                    nm3Var.V1 = x;
-                                    nm3Var.showDialog(x);
+                                    de x = ((di0) activity).x(R.raw.permission_request_folder, hi6.M0(2131746941, null));
+                                    om3Var.V1 = x;
+                                    om3Var.showDialog(x);
                                     break;
                                 }
                             } else {
-                                de deVar = dk.v(activity, new lj3(nm3Var, b2)).a;
-                                nm3Var.V1 = deVar;
-                                nm3Var.showDialog(deVar);
+                                de deVar = dk.v(activity, new mj3(om3Var, b2)).a;
+                                om3Var.V1 = deVar;
+                                om3Var.showDialog(deVar);
                                 break;
                             }
                         } else {
-                            n6f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new g82(new tx1((Object) nm3Var, (Object) activity, (byte) 14), (byte) 3));
+                            x6f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new g82(new ux1((Object) om3Var, (Object) activity, (byte) 14), (byte) 3));
                             break;
                         }
                     }
@@ -77,32 +77,32 @@ public final /* synthetic */ class nx2 implements Runnable {
                 break;
             default:
                 c cVar = (c) obj2;
-                jmc jmcVar = (jmc) obj;
+                qmc qmcVar = (qmc) obj;
                 c.S("getSecretPhrase: ready!");
                 TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
                 byte b3 = 2;
                 if (!cVar.c.f(tL_walletState.public_key)) {
                     if (!tL_walletState.backup_enabled) {
                         c.m("getSecretPhrase: no server backup!");
-                        jmcVar.a(null, "NO_LOCAL_BACKUP");
+                        qmcVar.a(null, "NO_LOCAL_BACKUP");
                         break;
                     } else {
                         c.S("getSecretPhrase: exportSecretPhrase through password request");
-                        v98.a(cVar.a, new vb((byte) 5), null, null, null, new zp0(cVar, jmcVar, b3), this.c, this.d, new a64((il4) null, !z ? null : new z75(cVar, jmcVar)));
+                        y98.a(cVar.a, new vb((byte) 5), null, null, null, new zp0(cVar, qmcVar, b3), this.c, this.d, new c64((kl4) null, !z ? null : new b85(cVar, qmcVar)));
                         break;
                     }
                 } else {
                     c.S("getSecretPhrase: device has secured phrase, requesting");
-                    n95 n95Var = cVar.c;
+                    p95 p95Var = cVar.c;
                     byte[] bArr = tL_walletState.public_key;
-                    u62 u62Var = new u62(cVar, jmcVar, z, b3);
+                    u62 u62Var = new u62(cVar, qmcVar, z, b3);
                     if (bArr == null) {
                         p = "";
                     } else {
-                        n95Var.getClass();
-                        p = n95.p(bArr);
+                        p95Var.getClass();
+                        p = p95.p(bArr);
                     }
-                    n95.i.execute(new yg2(n95Var, n95Var.l(), p, true, (qmc) u62Var));
+                    p95.i.execute(new yg2(p95Var, p95Var.l(), p, true, (xmc) u62Var));
                     break;
                 }
         }

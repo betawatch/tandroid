@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public enum n93 implements ny7 {
+public enum n93 implements qy7 {
     /* JADX INFO: Fake field, exist only in values array */
     EF0(0),
     b(1),
@@ -20,7 +20,7 @@ public enum n93 implements ny7 {
         this.a = i;
     }
 
-    @Override // ny7
+    @Override // qy7
     public final int a() {
         return this.a;
     }

@@ -1,30 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class gr1 implements Runnable {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ int c;
     public final /* synthetic */ boolean d;
-    public final /* synthetic */ gd9 e;
+    public final /* synthetic */ jd9 e;
     public final /* synthetic */ float f;
     public final /* synthetic */ float h;
-    public final /* synthetic */ ud9 n;
-    public final /* synthetic */ xa7 r;
+    public final /* synthetic */ xd9 n;
+    public final /* synthetic */ ab7 r;
     public final /* synthetic */ gw1 s;
 
-    public gr1(gw1 gw1Var, boolean z, boolean z2, int i, boolean z3, gd9 gd9Var, float f, float f2, ud9 ud9Var, xa7 xa7Var) {
+    public gr1(gw1 gw1Var, boolean z, boolean z2, int i, boolean z3, jd9 jd9Var, float f, float f2, xd9 xd9Var, ab7 ab7Var) {
         this.s = gw1Var;
         this.a = z;
         this.b = z2;
         this.c = i;
         this.d = z3;
-        this.e = gd9Var;
+        this.e = jd9Var;
         this.f = f;
         this.h = f2;
-        this.n = ud9Var;
-        this.r = xa7Var;
+        this.n = xd9Var;
+        this.r = ab7Var;
     }
 
     @Override // java.lang.Runnable

@@ -4,25 +4,25 @@ import android.content.Context;
 import android.widget.LinearLayout;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class hz2 extends LinearLayout {
     public final mf0 a;
-    public final sva b;
-    public final rxb c;
+    public final vva b;
+    public final yxb c;
     public TLRPC.StickerSetCovered d;
 
-    public hz2(Context context, rxb rxbVar) {
+    public hz2(Context context, yxb yxbVar) {
         super(context);
-        this.c = rxbVar;
+        this.c = yxbVar;
         mf0 mf0Var = new mf0(context);
         this.a = mf0Var;
-        sva svaVar = new sva(context);
-        this.b = svaVar;
-        svaVar.setTextSize(16);
-        svaVar.setTextColor(-1);
+        vva vvaVar = new vva(context);
+        this.b = vvaVar;
+        vvaVar.setTextSize(16);
+        vvaVar.setTextColor(-1);
         setOrientation(0);
-        addView(mf0Var, x2f.t(24, 24, 17, 17, 0, 17, 0));
-        addView(svaVar, x2f.t(-2, -2, 17, 0, 0, 12, 0));
+        addView(mf0Var, h3f.t(24, 24, 17, 17, 0, 17, 0));
+        addView(vvaVar, h3f.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

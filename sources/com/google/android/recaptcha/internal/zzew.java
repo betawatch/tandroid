@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzew extends spb implements ew4 {
+final class zzew extends zpb implements gw4 {
     Object zza;
     int zzb;
     final /* synthetic */ long zzc;
@@ -24,9 +24,9 @@ final class zzew extends spb implements ew4 {
         return new zzew(this.zzc, this.zzd, this.zze, this.zzf, qz2Var);
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzew) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzew) create((l03) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:14:0x004e  */
@@ -36,49 +36,49 @@ final class zzew extends spb implements ew4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        lh9 lh9Var;
-        lh9 lh9Var2;
+        oh9 oh9Var;
+        oh9 oh9Var2;
         long j;
         zzev zzevVar;
         Object zzc;
         zzcg zzcgVar;
         if (this.zzb != 0) {
-            lh9Var2 = (lh9) this.zza;
+            oh9Var2 = (oh9) this.zza;
             try {
-                q8f.b(obj);
+                a9f.b(obj);
                 zzc = obj;
             } catch (Exception e) {
                 e = e;
-                zzcgVar = (zzcg) lh9Var2.a;
+                zzcgVar = (zzcg) oh9Var2.a;
                 if (zzcgVar != null) {
                     throw zzfp.zzd(this.zzd, e);
                 }
                 throw zzcgVar;
             }
         } else {
-            q8f.b(obj);
-            lh9 lh9Var3 = new lh9();
+            a9f.b(obj);
+            oh9 oh9Var3 = new oh9();
             try {
                 j = this.zzc;
-                zzevVar = new zzev(this.zze, this.zzd, this.zzf, lh9Var3, null);
-                lh9Var = lh9Var3;
+                zzevVar = new zzev(this.zze, this.zzd, this.zzf, oh9Var3, null);
+                oh9Var = oh9Var3;
             } catch (Exception e2) {
                 e = e2;
-                lh9Var = lh9Var3;
+                oh9Var = oh9Var3;
             }
             try {
-                this.zza = lh9Var;
+                this.zza = oh9Var;
                 this.zzb = 1;
                 zzc = zzcx.zzc(j, 20, 100L, 1000L, 2.0d, zzevVar, this);
                 m03 m03Var = m03.a;
                 if (zzc == m03Var) {
                     return m03Var;
                 }
-                lh9Var2 = lh9Var;
+                oh9Var2 = oh9Var;
             } catch (Exception e3) {
                 e = e3;
-                lh9Var2 = lh9Var;
-                zzcgVar = (zzcg) lh9Var2.a;
+                oh9Var2 = oh9Var;
+                zzcgVar = (zzcg) oh9Var2.a;
                 if (zzcgVar != null) {
                 }
             }

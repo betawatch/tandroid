@@ -1,100 +1,337 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
+import android.content.Context;
 import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class tz3 extends sz3 {
-    public Drawable i;
-    public Drawable j;
-    public StaticLayout k;
-    public float l;
-    public float m;
-    public Paint n;
-    public final /* synthetic */ wz3 o;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class tz3 extends FrameLayout implements vxb {
+    public final yxb a;
+    public final FrameLayout b;
+    public final ImageView c;
+    public final a5a d;
+    public final n7 e;
+    public final int f;
+    public sz3 h;
+    public boolean n;
+    public final ImageView r;
+    public boolean s;
+    public boolean w;
+    public qmc x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public tz3(wz3 wz3Var, int i, int i2, String str) {
-        super(wz3Var);
-        this.o = wz3Var;
-        this.a = i;
-        Drawable mutate = wz3Var.getContext().getResources().getDrawable(i2).mutate();
-        this.i = mutate;
-        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        String upperCase = str.toUpperCase();
-        TextPaint textPaint = wz3Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(upperCase, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = bm.O(45.6f) + this.l;
-        this.c = bm.O(36.0f);
-    }
+    public tz3(Context context, yxb yxbVar) {
+        super(context);
+        this.f = -1;
+        this.a = yxbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        int M = bm.M(18.0f);
+        int i = cyb.uf;
+        Drawable Y = cyb.Y(M, cyb.u0(i, yxbVar));
+        azb M2 = ezb.M(i);
+        frameLayout.setBackground(Y);
+        ezb.j(frameLayout, Y, M2, null, yxbVar);
+        final byte b = 1;
+        frameLayout.setClipToOutline(true);
+        frameLayout.setOutlineProvider(new sj((byte) 3));
+        addView(frameLayout, h3f.d(-1, 36.0f, rv7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout.addView(frameLayout2, h3f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        a5a a5aVar = new a5a();
+        this.d = a5aVar;
+        final byte b2 = 0;
+        a5aVar.c(0, false, false);
+        int i2 = cyb.vf;
+        a5aVar.a(cyb.u0(i2, yxbVar));
+        imageView.setImageDrawable(a5aVar);
+        frameLayout.addView(imageView, h3f.e(36, 36, 51));
+        n7 n7Var = new n7((byte) 2, context, this);
+        this.e = n7Var;
+        n7Var.setTextSize(1, 16.0f);
+        ezb.D(n7Var, i2, yxbVar);
+        ezb.X(n7Var, cyb.A6, yxbVar);
+        n7Var.setBackgroundDrawable(null);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setMaxLines(1);
+        n7Var.setLines(1);
+        n7Var.setSingleLine(true);
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(hi6.M0(2131745476, null));
+        int i3 = cyb.vi;
+        ezb.l(n7Var, 30, i3, yxbVar);
+        ezb.l(n7Var, 36, i3, yxbVar);
+        n7Var.setCursorSize(bm.M(20.0f));
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setTranslationY(bm.M(-2.0f));
+        frameLayout2.addView(n7Var, h3f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        n7Var.addTextChangedListener(new d7(this, (byte) 19));
+        ImageView imageView2 = new ImageView(context);
+        this.r = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageDrawable(new f7(yxbVar));
+        int i4 = cyb.c6;
+        wv9 c0 = cyb.c0(cyb.u0(i4, yxbVar), 1, bm.M(15.0f));
+        azb M3 = ezb.M(i4);
+        imageView2.setBackground(c0);
+        ezb.j(imageView2, c0, null, M3, yxbVar);
+        imageView2.setAlpha(0.0f);
+        imageView2.setScaleX(0.7f);
+        imageView2.setScaleY(0.7f);
+        imageView2.setVisibility(8);
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: qz3
+            public final /* synthetic */ tz3 b;
 
-    @Override // sz3
-    public final void a(Canvas canvas, float f, float f2) {
-        float f3 = this.b + f;
-        float f4 = this.c + f2;
-        RectF rectF = this.f;
-        rectF.set(f, f2, f3, f4);
-        float a = this.g.a(0.05f);
-        canvas.save();
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), this.o.a);
-        if (this.j != null) {
-            canvas.saveLayerAlpha(rectF, ov7.d4, 31);
-        }
-        Drawable drawable = this.i;
-        Drawable drawable2 = drawable;
-        if (drawable == null) {
-            ky3 f5 = oy3.f(null);
-            this.i = f5;
-            boolean B = zs8.B(f5);
-            drawable2 = f5;
-            if (B) {
-                f5.a = false;
-                drawable2 = f5;
+            {
+                this.b = this;
             }
-        }
-        if (drawable2 != null) {
-            float M = bm.M(24.0f) / 2;
-            this.i.setBounds((int) ((rectF.left + bm.M(18.0f)) - M), (int) (((this.c / 2.0f) + rectF.top) - M), (int) (rectF.left + bm.M(18.0f) + M), (int) ((this.c / 2.0f) + rectF.top + M));
-            this.i.draw(canvas);
-        }
-        if (this.j != null) {
-            RectF rectF2 = bm.P;
-            rectF2.set(rectF.left + bm.M(18.55f), ((rectF.top + this.c) - bm.M(5.0f)) - bm.M(12.55f), rectF.left + bm.M(29.45f), rectF.left + bm.M(31.0f));
-            canvas.drawRoundRect(rectF2, bm.M(6.0f), bm.M(6.0f), this.n);
-            this.j.setBounds((int) (rectF.left + bm.M(18.0f)), (int) (((rectF.top + this.c) - bm.M(5.0f)) - bm.M(12.0f)), (int) (rectF.left + bm.M(30.0f)), (int) ((rectF.top + this.c) - bm.M(5.0f)));
-            this.j.draw(canvas);
-            canvas.restore();
-        }
-        ms9.m(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + bm.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
-        this.k.draw(canvas);
-        canvas.restore();
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                tz3 tz3Var = this.b;
+                switch (b3) {
+                    case 0:
+                        tz3Var.b();
+                        break;
+                    default:
+                        byte b4 = tz3Var.d.k;
+                        if (b4 != 1) {
+                            if (b4 == 0) {
+                                tz3Var.e.requestFocus();
+                                break;
+                            }
+                        } else {
+                            tz3Var.b();
+                            sz3 sz3Var = tz3Var.h;
+                            if (sz3Var != null) {
+                                sz3Var.N1();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        frameLayout.addView(imageView2, h3f.e(36, 36, 53));
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: qz3
+            public final /* synthetic */ tz3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                tz3 tz3Var = this.b;
+                switch (b3) {
+                    case 0:
+                        tz3Var.b();
+                        break;
+                    default:
+                        byte b4 = tz3Var.d.k;
+                        if (b4 != 1) {
+                            if (b4 == 0) {
+                                tz3Var.e.requestFocus();
+                                break;
+                            }
+                        } else {
+                            tz3Var.b();
+                            sz3 sz3Var = tz3Var.h;
+                            if (sz3Var != null) {
+                                sz3Var.N1();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tz3(wz3 wz3Var, CharSequence charSequence) {
-        super(wz3Var);
-        this.o = wz3Var;
-        this.a = (byte) 5;
-        TextPaint textPaint = wz3Var.b;
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(charSequence, textPaint, bm.q.x * 0.8f, TextUtils.TruncateAt.END), textPaint, 99999, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.k = staticLayout;
-        this.l = staticLayout.getLineCount() > 0 ? this.k.getLineWidth(0) : 0.0f;
-        this.m = this.k.getLineCount() > 0 ? this.k.getLineLeft(0) : 0.0f;
-        this.b = bm.O(12.0f) + this.l;
-        this.c = bm.O(36.0f);
+    public final void a(int i, boolean z) {
+        if (this.f != i || this.h == null) {
+            sz3 sz3Var = this.h;
+            FrameLayout frameLayout = this.b;
+            if (sz3Var != null) {
+                frameLayout.removeView(sz3Var);
+            }
+            final byte b = 0;
+            final byte b2 = 1;
+            sz3 sz3Var2 = new sz3(this, getContext(), i == 1 ? 3 : 0, this.a, z);
+            this.h = sz3Var2;
+            n7 n7Var = this.e;
+            sz3Var2.setDontOccupyWidth(bm.M(16.0f) + ((int) n7Var.getPaint().measureText(((Object) n7Var.getHint()) + "")));
+            this.h.setOnScrollIntoOccupiedWidth(new xmc(this) { // from class: rz3
+                public final /* synthetic */ tz3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // xmc
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    tz3 tz3Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            n7 n7Var2 = tz3Var.e;
+                            n7Var2.animate().cancel();
+                            n7Var2.setTranslationX(-Math.max(0, ((Integer) obj).intValue()));
+                            tz3Var.d(false);
+                            break;
+                        default:
+                            ncb ncbVar = (ncb) obj;
+                            sz3 sz3Var3 = tz3Var.h;
+                            if (sz3Var3 != null) {
+                                ncb selectedCategory = sz3Var3.getSelectedCategory();
+                                sz3 sz3Var4 = tz3Var.h;
+                                if (selectedCategory != ncbVar) {
+                                    sz3Var4.P1(ncbVar);
+                                    String str = ncbVar.a;
+                                    int categoryIndex = tz3Var.h.getCategoryIndex();
+                                    qmc qmcVar = tz3Var.x;
+                                    if (qmcVar != null) {
+                                        qmcVar.a(str, Integer.valueOf(categoryIndex));
+                                        break;
+                                    }
+                                } else {
+                                    sz3Var4.P1(null);
+                                    qmc qmcVar2 = tz3Var.x;
+                                    if (qmcVar2 != null) {
+                                        qmcVar2.a(null, -1);
+                                        break;
+                                    }
+                                }
+                            }
+                            break;
+                    }
+                }
+            });
+            this.h.setOnCategoryClick(new xmc(this) { // from class: rz3
+                public final /* synthetic */ tz3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // xmc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    tz3 tz3Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            n7 n7Var2 = tz3Var.e;
+                            n7Var2.animate().cancel();
+                            n7Var2.setTranslationX(-Math.max(0, ((Integer) obj).intValue()));
+                            tz3Var.d(false);
+                            break;
+                        default:
+                            ncb ncbVar = (ncb) obj;
+                            sz3 sz3Var3 = tz3Var.h;
+                            if (sz3Var3 != null) {
+                                ncb selectedCategory = sz3Var3.getSelectedCategory();
+                                sz3 sz3Var4 = tz3Var.h;
+                                if (selectedCategory != ncbVar) {
+                                    sz3Var4.P1(ncbVar);
+                                    String str = ncbVar.a;
+                                    int categoryIndex = tz3Var.h.getCategoryIndex();
+                                    qmc qmcVar = tz3Var.x;
+                                    if (qmcVar != null) {
+                                        qmcVar.a(str, Integer.valueOf(categoryIndex));
+                                        break;
+                                    }
+                                } else {
+                                    sz3Var4.P1(null);
+                                    qmc qmcVar2 = tz3Var.x;
+                                    if (qmcVar2 != null) {
+                                        qmcVar2.a(null, -1);
+                                        break;
+                                    }
+                                }
+                            }
+                            break;
+                    }
+                }
+            });
+            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), h3f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
+        }
+    }
+
+    public final void b() {
+        this.e.setText("");
+        qmc qmcVar = this.x;
+        if (qmcVar != null) {
+            qmcVar.a(null, -1);
+        }
+        sz3 sz3Var = this.h;
+        if (sz3Var != null) {
+            sz3Var.P1(null);
+        }
+    }
+
+    public final void c(boolean z) {
+        this.w = z;
+        if (z) {
+            this.d.b(2);
+        } else {
+            d(true);
+        }
+    }
+
+    public final void d(boolean z) {
+        sz3 sz3Var;
+        sz3 sz3Var2;
+        boolean z2 = this.w;
+        n7 n7Var = this.e;
+        if (!z2 || ((n7Var.length() == 0 && ((sz3Var2 = this.h) == null || sz3Var2.getSelectedCategory() == null)) || z)) {
+            this.d.b((n7Var.length() > 0 || ((sz3Var = this.h) != null && sz3Var.x3 > 0.5f && ((sz3Var != null && sz3Var.s3) || sz3Var.getSelectedCategory() != null))) ? 1 : 0);
+            this.w = false;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // vxb
+    public final void updateColors() {
+        try {
+            a5a a5aVar = this.d;
+            yxb yxbVar = this.a;
+            if (a5aVar != null) {
+                a5aVar.a(cyb.u0(cyb.vf, yxbVar));
+            }
+            ImageView imageView = this.c;
+            if (imageView != null) {
+                imageView.invalidate();
+            }
+            n7 n7Var = this.e;
+            if (n7Var != null) {
+                int i = cyb.vi;
+                n7Var.setCursorColor(cyb.u0(i, yxbVar));
+                n7Var.setHandlesColor(cyb.u0(i, yxbVar));
+            }
+            ImageView imageView2 = this.r;
+            if (imageView2 != null) {
+                imageView2.invalidate();
+            }
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+    }
+
+    @Override // vxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

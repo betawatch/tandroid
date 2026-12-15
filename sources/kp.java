@@ -14,34 +14,34 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.AutoCompleteTextView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class kp extends AutoCompleteTextView implements a3c {
+public class kp extends AutoCompleteTextView implements i3c {
     public static final int[] d = {R.attr.popupBackground};
-    public final oy4 a;
+    public final qy4 a;
     public final pr b;
-    public final r37 c;
+    public final u37 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public kp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
-        y2c.a(context);
-        c1c.a(getContext(), this);
-        ym9 v = ym9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        g3c.a(context);
+        j1c.a(getContext(), this);
+        bn9 v = bn9.v(getContext(), attributeSet, d, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         if (((TypedArray) v.c).hasValue(0)) {
             setDropDownBackgroundDrawable(v.o(0));
         }
         v.z();
-        oy4 oy4Var = new oy4(this);
-        this.a = oy4Var;
-        oy4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        qy4 qy4Var = new qy4(this);
+        this.a = qy4Var;
+        qy4Var.h(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         pr prVar = new pr(this);
         this.b = prVar;
         prVar.f(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         prVar.b();
-        r37 r37Var = new r37(this, (byte) 4);
-        this.c = r37Var;
-        r37Var.D(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
+        u37 u37Var = new u37(this, (byte) 4);
+        this.c = u37Var;
+        u37Var.D(attributeSet, org.telegram.messenger.beta.R.attr.autoCompleteTextViewStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -50,7 +50,7 @@ public class kp extends AutoCompleteTextView implements a3c {
         boolean isClickable = super.isClickable();
         boolean isLongClickable = super.isLongClickable();
         int inputType = super.getInputType();
-        KeyListener C = r37Var.C(keyListener);
+        KeyListener C = u37Var.C(keyListener);
         if (C != keyListener) {
             super.setKeyListener(C);
             super.setRawInputType(inputType);
@@ -63,9 +63,9 @@ public class kp extends AutoCompleteTextView implements a3c {
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.b();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.b();
         }
         pr prVar = this.b;
         if (prVar != null) {
@@ -75,21 +75,21 @@ public class kp extends AutoCompleteTextView implements a3c {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return cbf.d(super.getCustomSelectionActionModeCallback());
+        return mbf.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            return oy4Var.f();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            return qy4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            return oy4Var.g();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            return qy4Var.g();
         }
         return null;
     }
@@ -105,25 +105,25 @@ public class kp extends AutoCompleteTextView implements a3c {
     @Override // android.widget.TextView, android.view.View
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
-        t1e.a(editorInfo, onCreateInputConnection, this);
+        d2e.a(editorInfo, onCreateInputConnection, this);
         return this.c.I(onCreateInputConnection, editorInfo);
     }
 
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.i();
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.j(i);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.j(i);
         }
     }
 
@@ -147,12 +147,12 @@ public class kp extends AutoCompleteTextView implements a3c {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(cbf.e(callback, this));
+        super.setCustomSelectionActionModeCallback(mbf.e(callback, this));
     }
 
     @Override // android.widget.AutoCompleteTextView
     public void setDropDownBackgroundResource(int i) {
-        setDropDownBackgroundDrawable(u1e.a(getContext(), i));
+        setDropDownBackgroundDrawable(e2e.a(getContext(), i));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -165,27 +165,27 @@ public class kp extends AutoCompleteTextView implements a3c {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.p(colorStateList);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        oy4 oy4Var = this.a;
-        if (oy4Var != null) {
-            oy4Var.q(mode);
+        qy4 qy4Var = this.a;
+        if (qy4Var != null) {
+            qy4Var.q(mode);
         }
     }
 
-    @Override // a3c
+    @Override // i3c
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         pr prVar = this.b;
         prVar.l(colorStateList);
         prVar.b();
     }
 
-    @Override // a3c
+    @Override // i3c
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         pr prVar = this.b;
         prVar.m(mode);

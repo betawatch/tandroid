@@ -1,25 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class b2e {
-    public static final d3e a = new d3e();
-    public static final e3e b = new e3e();
+public final class b2e implements fz7 {
+    public static final b2e a = new b2e();
 
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) bfe.l(j, obj);
-        if (list instanceof w1e) {
-            unmodifiableList = ((w1e) list).g();
-        } else if (d3e.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        bfe.d(j, obj, unmodifiableList);
+    static {
+        j4c.y(j4c.o(bod.class, j4c.s(j4c.o(bod.class, new umd(1)), 2)));
     }
 
-    public abstract void b(dyd dydVar, dyd dydVar2, long j);
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

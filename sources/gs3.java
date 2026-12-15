@@ -1,70 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class gs3 extends y1 {
-    public final /* synthetic */ byte a;
-    public final rl0 b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-    public gs3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new fxb();
-                break;
-            default:
-                this.b = new fs3();
-                break;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class gs3 extends View {
+    public boolean a;
+    public final Paint b;
+    public final k09 c;
+
+    public gs3(Context context, k09 k09Var) {
+        super(context);
+        this.b = new Paint();
+        this.c = k09Var;
+        setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z = this.a;
+        k09 k09Var = this.c;
+        Paint paint = this.b;
+        if (z) {
+            paint.setColor(hp2.f(0.2f, -16777216, cyb.u0(cyb.dh, k09Var)));
+        } else {
+            paint.setColor(cyb.u0(cyb.X6, k09Var));
         }
+        canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), getPaddingBottom() + getPaddingTop() + 1);
     }
 
-    @Override // y1
-    public final boolean b(rl0 rl0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(rl0Var);
-        }
-    }
-
-    @Override // y1
-    public final rl0 e() {
-        byte b = this.a;
-        rl0 rl0Var = this.b;
-        switch (b) {
-            case 0:
-                return (fs3) rl0Var;
-            default:
-                return (fxb) rl0Var;
-        }
-    }
-
-    @Override // y1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
-    }
-
-    @Override // y1
-    public final cn2 h(js3 js3Var) {
-        switch (this.a) {
-            case 0:
-                return cn2.a(js3Var.b);
-            default:
-                return null;
-        }
-    }
-
-    private final void i(CharSequence charSequence) {
+    public void setForceDarkTheme(boolean z) {
+        this.a = z;
     }
 }

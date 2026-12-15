@@ -2,9 +2,9 @@
 
 import org.telegram.messenger.voip.VoIPPendingCall;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dy2 implements kv7 {
+public final /* synthetic */ class dy2 implements nv7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class dy2 implements kv7 {
         this.b = obj;
     }
 
-    @Override // kv7
+    @Override // nv7
     public final void didReceivedNotification(int i, int i2, Object[] objArr) {
         za zaVar;
         byte b = this.a;
@@ -28,9 +28,9 @@ public final /* synthetic */ class dy2 implements kv7 {
                 }
                 break;
             case 1:
-                nwb nwbVar = (nwb) obj;
+                uwb uwbVar = (uwb) obj;
                 if (i == 265) {
-                    nwbVar.getTextView().invalidate();
+                    uwbVar.getTextView().invalidate();
                     break;
                 }
                 break;
@@ -38,16 +38,16 @@ public final /* synthetic */ class dy2 implements kv7 {
                 ((ny0) obj).invalidate();
                 break;
             case 3:
-                g99 g99Var = (g99) obj;
-                if (objArr.length > 1 && objArr[1] == g99Var.k2) {
-                    g99Var.y0();
+                j99 j99Var = (j99) obj;
+                if (objArr.length > 1 && objArr[1] == j99Var.k2) {
+                    j99Var.y0();
                     break;
                 }
                 break;
             case 4:
-                aub aubVar = (aub) obj;
+                hub hubVar = (hub) obj;
                 if (i == 259) {
-                    bm.f3(new vtb(aubVar, b2));
+                    bm.f3(new cub(hubVar, b2));
                     break;
                 }
                 break;
@@ -55,8 +55,8 @@ public final /* synthetic */ class dy2 implements kv7 {
                 ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
                 break;
             default:
-                r4d r4dVar = (r4d) obj;
-                if (!r4dVar.r && (zaVar = r4dVar.a) != null) {
+                b5d b5dVar = (b5d) obj;
+                if (!b5dVar.r && (zaVar = b5dVar.a) != null) {
                     zaVar.h3.O(true);
                     break;
                 }

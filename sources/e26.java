@@ -1,30 +1,25 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class e26 extends sw4 implements iw4 {
+    public static final e26 a = new e26(3, f26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class e26 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ k5 b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ e26(k5 k5Var, int i, byte b) {
-        this.a = b;
-        this.b = k5Var;
-        this.c = i;
-    }
-
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        switch (this.a) {
-            case 0:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
-            default:
-                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
-                break;
+    @Override // iw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        f26 f26Var = (f26) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
+        int i = f26.c;
+        do {
+            v = f26Var.v();
+            if (!(v instanceof qv5)) {
+                throw null;
+            }
+        } while (f26Var.K(v) < 0);
+        s1f.c(f26Var, true, new a26());
+        throw null;
     }
 }

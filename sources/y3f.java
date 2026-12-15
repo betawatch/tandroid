@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class y3f implements cz7 {
-    public static final y3f a = new y3f();
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class y3f {
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        s7e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(f1f.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static AbstractList b(List list, cw4 cw4Var) {
+        return list instanceof RandomAccess ? new we6(list, cw4Var) : new xe6(list, cw4Var);
     }
 }

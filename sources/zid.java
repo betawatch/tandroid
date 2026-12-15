@@ -1,41 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zid extends a65 {
-    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new yx5(8), new yo());
-    public final String l;
+public final class zid extends y55 {
+    public final nub F;
 
-    public zid(Context context, tjd tjdVar) {
-        super(context, m, tjdVar, z55.c);
-        this.l = bjd.a();
+    public zid(Context context, Looper looper, gh4 gh4Var, nub nubVar, f65 f65Var, g65 g65Var) {
+        super(rv7.s4, gh4Var, f65Var, g65Var, context, looper);
+        this.F = nubVar;
     }
 
-    public static gua f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new bp(status);
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : d9f.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new bp(Status.r);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof qid ? (qid) queryLocalInterface : new qid(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // rh0
+    public final xb4[] f() {
+        return std.c;
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        nub nubVar = this.F;
+        nubVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = nubVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
         }
-        if (!status2.b()) {
-            throw new bp(status2);
-        }
-        Parcelable.Creator<gua> creator2 = gua.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        gua guaVar = (gua) (byteArrayExtra2 != null ? d9f.a(byteArrayExtra2, creator2) : null);
-        if (guaVar != null) {
-            return guaVar;
-        }
-        throw new bp(status);
+        return bundle;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
     }
 }

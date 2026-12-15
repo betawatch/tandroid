@@ -1,16 +1,9 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.database.Cursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class oif {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, ekf ekfVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(ekfVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(ekfVar) != obj && atomicReferenceFieldUpdater.get(ekfVar) != obj) {
-                return false;
-            }
-        }
-        return true;
-    }
+public final class oif {
+    public Cursor a;
 }

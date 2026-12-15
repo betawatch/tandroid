@@ -1,23 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class eaf implements cz7 {
-    public static final eaf a = new eaf();
-    public static final pe4 b = new pe4("inferenceCommonLogEvent", o40.o(c4c.p(nxd.class, new ivd(1))));
-    public static final pe4 c = new pe4("imageInfo", o40.o(c4c.p(nxd.class, new ivd(2))));
-    public static final pe4 d = new pe4("subjectSegmenterOptions", o40.o(c4c.p(nxd.class, new ivd(3))));
-    public static final pe4 e = new pe4("subjectInfos", o40.o(c4c.p(nxd.class, new ivd(4))));
-    public static final pe4 f = new pe4("qualityScores", o40.o(c4c.p(nxd.class, new ivd(5))));
+import android.content.SharedPreferences;
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        pqf pqfVar = (pqf) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, pqfVar.a);
-        dz7Var.a(c, pqfVar.b);
-        dz7Var.a(d, pqfVar.c);
-        dz7Var.a(e, pqfVar.d);
-        dz7Var.a(f, pqfVar.e);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class eaf {
+    public static SharedPreferences a;
+
+    public static void a(int i) {
+        SharedPreferences sharedPreferences = a;
+        if (sharedPreferences != null) {
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            for (String str : a.getAll().keySet()) {
+                if (str.startsWith("confirm_shown_" + i + "_")) {
+                    edit.remove(str);
+                }
+            }
+            edit.apply();
+        }
+    }
+
+    public static boolean b(int i, long j) {
+        return a.getBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), false);
+    }
+
+    public static void c(int i, long j) {
+        a.edit().putBoolean(String.format("confirm_shown_%d_%d", Integer.valueOf(i), Long.valueOf(j)), true).apply();
     }
 }

@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class tae implements cz7 {
+public final class tae implements fz7 {
     public static final tae a = new tae();
-    public static final pe4 b = new pe4("errorCode", o40.o(c4c.q(szd.class, new kyd(1))));
-    public static final pe4 c = new pe4("isColdCall", o40.o(c4c.q(szd.class, new kyd(2))));
-    public static final pe4 d = new pe4("imageInfo", o40.o(c4c.q(szd.class, new kyd(3))));
-    public static final pe4 e = new pe4("detectorOptions", o40.o(c4c.q(szd.class, new kyd(4))));
 
-    @Override // j64
-    public final void a(Object obj, Object obj2) {
-        j4e j4eVar = (j4e) obj;
-        dz7 dz7Var = (dz7) obj2;
-        dz7Var.a(b, j4eVar.a);
-        dz7Var.a(c, j4eVar.b);
-        dz7Var.a(d, null);
-        dz7Var.a(e, j4eVar.c);
+    static {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

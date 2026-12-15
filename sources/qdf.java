@@ -1,11 +1,24 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public abstract class qdf {
-    public static boolean a() {
-        return ij7.e1().getBoolean("asr_live_text", true) && DictationAsr.O();
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class qdf {
+    public final pe4 a;
+    public final AtomicLong b;
+
+    public qdf(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new pe4(context, pe4.o, new nub("mlkit:vision"), b65.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new pe4(context, pe4.o, new nub("mlkit:natural_language"), b65.c);
+                break;
+        }
     }
 }

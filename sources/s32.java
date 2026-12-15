@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s32 implements nv3 {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s32 implements pv3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
     public final /* synthetic */ Object c;
@@ -13,8 +13,8 @@ public final /* synthetic */ class s32 implements nv3 {
         this.b = f;
     }
 
-    @Override // nv3
-    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    @Override // pv3
+    public final void a(mza mzaVar, boolean z, float f, float f2) {
         byte b = this.a;
         float f3 = this.b;
         Object obj = this.c;
@@ -31,23 +31,23 @@ public final /* synthetic */ class s32 implements nv3 {
                     break;
                 }
             case 1:
-                yz9 yz9Var = (yz9) obj;
-                zz9 zz9Var = yz9Var.P;
-                if (zz9Var.l0 == jzaVar) {
-                    zz9Var.l0 = null;
+                b0a b0aVar = (b0a) obj;
+                c0a c0aVar = b0aVar.P;
+                if (c0aVar.l0 == mzaVar) {
+                    c0aVar.l0 = null;
                     if (!z) {
-                        yz9Var.k(f3);
+                        b0aVar.k(f3);
                         break;
                     }
                 }
                 break;
             default:
-                nlb nlbVar = (nlb) obj;
+                ulb ulbVar = (ulb) obj;
                 if (!z) {
-                    nlbVar.N0.setTranslationY(f3);
-                    nlbVar.N0.L = false;
-                    nlbVar.p2 = null;
-                    nlbVar.q2 = null;
+                    ulbVar.N0.setTranslationY(f3);
+                    ulbVar.N0.L = false;
+                    ulbVar.p2 = null;
+                    ulbVar.q2 = null;
                     break;
                 }
                 break;

@@ -1,55 +1,15 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class nx7 {
+    public final long a;
+    public final long b;
+    public final boolean c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nx7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ NotificationsCustomSettingsActivity b;
-    public final /* synthetic */ zx7 c;
-    public final /* synthetic */ View d;
-
-    public /* synthetic */ nx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, zx7 zx7Var, View view, int i, byte b) {
-        this.a = b;
-        this.b = notificationsCustomSettingsActivity;
-        this.c = zx7Var;
-        this.d = view;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        View view = this.d;
-        zx7 zx7Var = this.c;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
-        switch (b) {
-            case 0:
-                notificationsCustomSettingsActivity.q0(zx7Var, view, false);
-                break;
-            case 1:
-                notificationsCustomSettingsActivity.g0(zx7Var, view);
-                break;
-            case 2:
-                notificationsCustomSettingsActivity.m0(zx7Var, view);
-                break;
-            case 3:
-                notificationsCustomSettingsActivity.n0(zx7Var, view);
-                break;
-            case 4:
-                notificationsCustomSettingsActivity.g0(zx7Var, view);
-                break;
-            default:
-                notificationsCustomSettingsActivity.q0(zx7Var, view, true);
-                break;
-        }
-    }
-
-    public /* synthetic */ nx7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, zx7 zx7Var, View view, boolean z, byte b) {
-        this.a = b;
-        this.b = notificationsCustomSettingsActivity;
-        this.c = zx7Var;
-        this.d = view;
+    public nx7(long j, long j2, boolean z) {
+        this.a = j;
+        this.b = j2;
+        this.c = z;
     }
 }

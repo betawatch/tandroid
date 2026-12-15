@@ -1,69 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
-import j$.util.Objects;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class jia {
-    public static final fi9 d;
-    public static final fi9 e;
-    public static final fi9 f;
-    public static final fi9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class jia implements View.OnClickListener {
+    public final /* synthetic */ aka a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ SessionsActivity c;
+    public final /* synthetic */ kia d;
 
-    static {
-        uu5 uu5Var = wu5.b;
-        fi9 fi9Var = fi9.e;
-        d = fi9Var;
-        e = wu5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        r5f.a(7, objArr);
-        f = wu5.o(7, objArr);
-        g = fi9Var;
-        String str = gmc.a;
-        h = "0";
-        i = "1";
-        j = "2";
+    public jia(kia kiaVar, aka akaVar, TLRPC.TL_authorization tL_authorization, SessionsActivity sessionsActivity) {
+        this.d = kiaVar;
+        this.a = akaVar;
+        this.b = tL_authorization;
+        this.c = sessionsActivity;
     }
 
-    public jia(int i2) {
-        a7f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof jia)) {
-            return false;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.d.i1.getParentActivity());
+        String M0 = hi6.M0(2131743760, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.U = M0;
+        deVar.S = hi6.M0(2131754058, null);
+        alertDialog$Builder.j(hi6.M0(2131743765, null), new ed8((Object) this, (Object) this.a, (Object) this.b, (byte) 12));
+        alertDialog$Builder.g(hi6.M0(2131752564, null), null);
+        this.c.showDialog(deVar);
+        TextView textView = (TextView) deVar.d(-1);
+        if (textView != null) {
+            ezb.X(textView, cyb.k7, null);
         }
-        jia jiaVar = (jia) obj;
-        return this.a == jiaVar.a && TextUtils.equals(this.b, jiaVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public jia(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
     }
 }

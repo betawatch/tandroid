@@ -1,53 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.Build;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class q19 implements b55, k45 {
-    public final tm0 a;
+public final class q19 implements xt5 {
+    public final /* synthetic */ Runnable[] a;
 
-    public q19(tm0 tm0Var) {
-        this.a = tm0Var;
+    public q19(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
-    @Override // b55
-    public final void J(float f, float f2, float f3, float f4, Canvas canvas) {
-        b().J(f, f2, f3, f4, canvas);
+    @Override // xt5
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.B()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                db9 y = imageReceiver.y();
+                if (y == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (y.u()) {
+                    y.B0 = new gl8(runnableArr, (byte) 27);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
+        }
     }
 
-    @Override // k45
-    public final int a() {
-        return ((k45) b()).a();
+    @Override // xt5
+    public final void q(ImageReceiver imageReceiver) {
     }
 
-    public final b55 b() {
-        a55 f = j45.f();
-        boolean z = f.a;
-        tm0 tm0Var = this.a;
-        return !z ? tm0Var.c : (!f.b || Build.VERSION.SDK_INT < 33) ? tm0Var.b : tm0Var.a;
-    }
-
-    @Override // k45
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        ((k45) b()).d(f, f2, i, canvas, rectF);
-    }
-
-    @Override // k45
-    public final int e() {
-        return ((k45) b()).e();
-    }
-
-    @Override // k45
-    public final int f() {
-        return ((k45) b()).f();
-    }
-
-    @Override // k45
-    public final boolean g() {
-        b55 b = b();
-        return (b instanceof k45) && ((k45) b).g();
+    @Override // xt5
+    public final void x(int i, Drawable drawable) {
     }
 }

@@ -1,13 +1,27 @@
 // default package
 
-import java.util.concurrent.TimeoutException;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class o3e extends TimeoutException {
-    @Override // java.lang.Throwable
-    public final synchronized Throwable fillInStackTrace() {
-        setStackTrace(new StackTraceElement[0]);
-        return this;
+public final class o3e extends l2e {
+    @Override // l2e
+    public final void a(long j, Object obj) {
+        ((xpd) ((e0e) lfe.l(j, obj))).a = false;
+    }
+
+    @Override // l2e
+    public final void b(nyd nydVar, nyd nydVar2, long j) {
+        e0e e0eVar = (e0e) lfe.l(j, nydVar);
+        e0e e0eVar2 = (e0e) lfe.l(j, nydVar2);
+        int size = e0eVar.size();
+        int size2 = e0eVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((xpd) e0eVar).a) {
+                e0eVar = e0eVar.f(size2 + size);
+            }
+            e0eVar.addAll(e0eVar2);
+        }
+        if (size > 0) {
+            e0eVar2 = e0eVar;
+        }
+        lfe.d(j, nydVar, e0eVar2);
     }
 }

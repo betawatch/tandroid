@@ -4,23 +4,26 @@ import android.graphics.Canvas;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class aq8 extends qp8 {
-    public final TLRPC.Document b;
-    public final Object c;
+public final class aq8 extends tp8 {
+    public final TLRPC.MessageMedia b;
 
-    public aq8(Object obj, TLRPC.Document document) {
-        this.b = document;
-        this.c = obj;
-        xa7.J2(document);
+    public aq8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.q0(bm.M(7.0f));
         ImageReceiver imageReceiver = this.a;
-        boolean z = xa7.v4(document) || xa7.P4(document);
-        xa7.M2(document, true);
-        imageReceiver.c0(qt5.b(document), "38_38", is3.f(document, vxb.Wc, 1.0f, null), document.size, z ? "webp" : null, obj, 0);
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
+        }
+        int min = Math.min(2, (int) Math.ceil(bm.p));
+        int i = k8d.i;
+        imageReceiver.a0(st5.p(k8d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
-    @Override // qp8
+    @Override // tp8
     public final void c(Canvas canvas, int i, int i2) {
         ImageReceiver imageReceiver = this.a;
         imageReceiver.i0(0.0f, 0.0f, i, i2);

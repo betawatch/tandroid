@@ -1,42 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class oqf extends buf {
-    private static final fuf zzb = new ild();
-    private static final oqf zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzi;
-    private long zzk;
-    private euf zzh = cuf.d;
-    private juf zzj = xvf.d;
-
-    static {
-        oqf oqfVar = new oqf();
-        zzd = oqfVar;
-        buf.e(oqf.class, oqfVar);
+public final /* synthetic */ class oqf {
+    public static /* synthetic */ void a(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
     }
 
-    @Override // buf
-    public final Object h(int i, buf bufVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new yvf(zzd, "\u0001\u0006\u0000\u0001\u0001\u0007\u0006\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003ࠞ\u0005᠌\u0002\u0006\u001b\u0007ဂ\u0003", new Object[]{"zze", "zzf", kle.x, "zzg", bm2.r, "zzh", en7.y, "zzi", en7.n, "zzj", cqf.class, "zzk"});
-        }
-        if (i2 == 3) {
-            return new oqf();
-        }
-        if (i2 == 4) {
-            return new bof(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+    public static /* synthetic */ void b(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static /* synthetic */ void c(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
+    }
+
+    public static /* synthetic */ void d(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ void e(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
     }
 }

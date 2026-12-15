@@ -1,26 +1,40 @@
 // default package
 
-import java.util.List;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class xn4 extends fi0 {
-    @Override // aa4
-    public final int d() {
-        return 0;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class xn4 extends View {
+    public final /* synthetic */ byte a;
+    public final byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public xn4(Context context, int i, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = i;
+                super(context);
+                break;
+            default:
+                this.b = i;
+                break;
+        }
     }
 
-    @Override // aa4
-    public final int o() {
-        return 0;
-    }
-
-    @Override // aa4
-    public final Object r() {
-        return null;
-    }
-
-    @Override // aa4
-    public final void b(long j, long j2, long j3, List list, ws6[] ws6VarArr) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(this.b), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(this.b), TLObject.FLAG_30));
+                break;
+        }
     }
 }

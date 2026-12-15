@@ -1,71 +1,122 @@
 // default package
 
+import android.view.KeyEvent;
 import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f88 implements View.OnTouchListener {
+public final /* synthetic */ class f88 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o98 b;
+    public final /* synthetic */ r98 b;
 
-    public /* synthetic */ f88(o98 o98Var, byte b) {
+    public /* synthetic */ f88(r98 r98Var, byte b) {
         this.a = b;
-        this.b = o98Var;
+        this.b = r98Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
         byte b = this.a;
-        byte b2 = 2;
-        byte b3 = 3;
-        o98 o98Var = this.b;
+        r98 r98Var = this.b;
         switch (b) {
             case 0:
-                if (o98Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        b13 b13Var = new b13(null, false);
-                        b13Var.r = new et6(o98Var, view, (byte) 16);
-                        o98Var.presentFragment(b13Var);
+                if (i != 5) {
+                    if (i != 6) {
+                        break;
+                    } else {
+                        r98Var.M.callOnClick();
+                        break;
                     }
+                } else {
+                    r98Var.Z[2].requestFocus();
                     break;
                 }
-                break;
             case 1:
-                if (o98Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(o98Var.getParentActivity());
-                        String M0 = fi6.M0(2131747108, null);
-                        de deVar = alertDialog$Builder.a;
-                        deVar.S = M0;
-                        alertDialog$Builder.e(new CharSequence[]{fi6.M0(2131747150, null), fi6.M0(2131747211, null)}, new y30(o98Var, b3));
-                        alertDialog$Builder.j(fi6.M0(2131752564, null), null);
-                        o98Var.showDialog(deVar);
-                    }
+                if (i != 5) {
                     break;
+                } else {
+                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr = r98Var.Z;
+                    if (intValue < editTextBoldCursorArr.length) {
+                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr2 = r98Var.Z;
+                        if (!isFocusable) {
+                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            bm.w1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr2[intValue].requestFocus();
+                            break;
+                        }
+                    }
                 }
                 break;
             case 2:
-                if (o98Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        b13 b13Var2 = new b13(null, false);
-                        b13Var2.r = new g88(o98Var, b2);
-                        o98Var.presentFragment(b13Var2);
-                    }
+                if (i != 5) {
                     break;
+                } else {
+                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr3 = r98Var.b0;
+                    if (intValue2 < editTextBoldCursorArr3.length) {
+                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr4 = r98Var.b0;
+                        if (!isFocusable2) {
+                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            bm.w1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr4[intValue2].requestFocus();
+                            break;
+                        }
+                    }
                 }
                 break;
+            case 3:
+                if (i != 6 && i != 5) {
+                    break;
+                } else {
+                    r98Var.M.callOnClick();
+                    break;
+                }
+            case 4:
+                if (i != 5) {
+                    break;
+                } else {
+                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
+                    EditTextBoldCursor[] editTextBoldCursorArr5 = r98Var.Z;
+                    if (intValue3 < editTextBoldCursorArr5.length) {
+                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
+                        EditTextBoldCursor[] editTextBoldCursorArr6 = r98Var.Z;
+                        if (!isFocusable3) {
+                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
+                            textView.clearFocus();
+                            bm.w1(textView);
+                            break;
+                        } else {
+                            editTextBoldCursorArr6[intValue3].requestFocus();
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 5:
+                if (i != 5 && i != 6) {
+                    break;
+                } else {
+                    r98Var.M.callOnClick();
+                    break;
+                }
             default:
-                if (o98Var.getParentActivity() != null) {
-                    if (motionEvent.getAction() == 1) {
-                        b13 b13Var3 = new b13(null, false);
-                        b13Var3.r = new g88(o98Var, b3);
-                        o98Var.presentFragment(b13Var3);
-                    }
+                if (i != 6 && i != 5) {
+                    break;
+                } else {
+                    r98Var.M.callOnClick();
                     break;
                 }
-                break;
         }
         return true;
     }

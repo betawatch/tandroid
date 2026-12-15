@@ -1,32 +1,25 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class dl3 extends bn0 {
-    @Override // bn0
-    public final int G1() {
-        return bm.M(48.0f);
+public final class dl3 extends lj3 {
+    public final /* synthetic */ om3 P0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dl3(om3 om3Var, Context context, om3 om3Var2, int i, int i2) {
+        super(context, om3Var2, i, i2);
+        this.P0 = om3Var;
     }
 
-    @Override // ag9, android.view.ViewGroup, android.view.View
+    @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
-    }
-
-    @Override // bn0, ag9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        aVar = ((e) this.P0).actionBar;
+        return !aVar.C() && super.dispatchTouchEvent(motionEvent);
     }
 }

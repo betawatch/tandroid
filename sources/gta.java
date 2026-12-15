@@ -1,90 +1,127 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.a;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gta implements Runnable {
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class gta extends zpb implements gw4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ ita c;
 
-    public /* synthetic */ gta(FrameLayout frameLayout, double d, double d2, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ gta(ita itaVar, qz2 qz2Var, byte b) {
+        super(2, qz2Var);
         this.a = b;
-        this.b = frameLayout;
-        this.c = d;
-        this.d = d2;
+        this.c = itaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // yg0
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        byte b = this.a;
+        ita itaVar = this.c;
+        switch (b) {
             case 0:
-                hta htaVar = (hta) this.b;
-                double d = this.c;
-                double d2 = this.d;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, fi6.D0().y).getFromLocation(d, d2, 1);
-                    if (fromLocation.isEmpty()) {
-                        String c = zj6.c(d2, d);
-                        htaVar.L = c;
-                        if (c == null) {
-                            htaVar.L = "";
-                        } else {
-                            htaVar.L = "🌊 " + ((Object) htaVar.L);
-                        }
-                    } else {
-                        Address address = fromLocation.get(0);
-                        StringBuilder sb = new StringBuilder();
-                        HashSet hashSet = new HashSet();
-                        hashSet.add(address.getSubAdminArea());
-                        hashSet.add(address.getAdminArea());
-                        hashSet.add(address.getLocality());
-                        hashSet.add(address.getCountryName());
-                        Iterator it = hashSet.iterator();
-                        while (it.hasNext()) {
-                            String str = (String) it.next();
-                            if (!TextUtils.isEmpty(str)) {
-                                if (sb.length() > 0) {
-                                    sb.append(", ");
-                                }
-                                sb.append(str);
+                gta gtaVar = new gta(itaVar, qz2Var, (byte) 0);
+                gtaVar.b = obj;
+                return gtaVar;
+            default:
+                gta gtaVar2 = new gta(itaVar, qz2Var, (byte) 1);
+                gtaVar2.b = obj;
+                return gtaVar2;
+        }
+    }
+
+    @Override // gw4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        mjc mjcVar = mjc.a;
+        tia tiaVar = (tia) obj;
+        qz2 qz2Var = (qz2) obj2;
+        switch (b) {
+        }
+        return ((gta) create(tiaVar, qz2Var)).invokeSuspend(mjcVar);
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        boolean z;
+        byte b = this.a;
+        ita itaVar = this.c;
+        switch (b) {
+            case 0:
+                a9f.b(obj);
+                tia tiaVar = (tia) this.b;
+                itaVar.d.getClass();
+                return tia.a(tiaVar, null, z1c.a(), null, 5);
+            default:
+                a9f.b(obj);
+                tia tiaVar2 = (tia) this.b;
+                fx8 fx8Var = itaVar.f;
+                boolean d = itaVar.d(tiaVar2);
+                Map map = tiaVar2.c;
+                if (map != null) {
+                    fx8Var.getClass();
+                    z = false;
+                    if (!fx8Var.f) {
+                        ArrayList d2 = t4.d(fx8Var.a);
+                        ArrayList arrayList = new ArrayList();
+                        int size = d2.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = d2.get(i);
+                            i++;
+                            gx8 gx8Var = (gx8) obj2;
+                            dx8 dx8Var = (dx8) map.get(gx8Var.a);
+                            f68 f68Var = dx8Var != null ? new f68(gx8Var, dx8Var) : null;
+                            if (f68Var != null) {
+                                arrayList.add(f68Var);
                             }
                         }
-                        htaVar.L = sb.toString();
-                        String b = zj6.b(address.getCountryCode());
-                        if (b != null && oy3.g(b) != null) {
-                            htaVar.L = b + " " + ((Object) htaVar.L);
+                        if (!arrayList.isEmpty()) {
+                            int size2 = arrayList.size();
+                            int i2 = 0;
+                            while (i2 < size2) {
+                                Object obj3 = arrayList.get(i2);
+                                i2++;
+                                f68 f68Var2 = (f68) obj3;
+                                gx8 gx8Var2 = (gx8) f68Var2.a;
+                                dx8 dx8Var2 = (dx8) f68Var2.b;
+                                boolean a = dy5.a(fx8Var.a(), gx8Var2.a);
+                                int i3 = gx8Var2.b;
+                                if (a) {
+                                    if (i3 == dx8Var2.a && dy5.a((String) fx8Var.d.getValue(), dx8Var2.b)) {
+                                    }
+                                } else if (i3 != dx8Var2.a) {
+                                }
+                            }
                         }
+                        z = true;
                     }
-                } catch (Exception unused) {
+                    if (z) {
+                        Log.d("FirebaseSessions", "Cold app start detected");
+                    }
+                } else {
+                    Log.d("FirebaseSessions", "No process data map");
+                    z = true;
                 }
-                bm.f3(new gta(htaVar, d, d2, (byte) 1));
-                break;
-            case 1:
-                hta htaVar2 = (hta) this.b;
-                double d3 = this.c;
-                double d4 = this.d;
-                htaVar2.I = d3;
-                htaVar2.J = d4;
-                htaVar2.H = false;
-                CharSequence charSequence = htaVar2.L;
-                sva svaVar = htaVar2.d;
-                CharSequence m = oy3.m(charSequence, svaVar.getPaint().getFontMetricsInt(), false, null, 0);
-                htaVar2.L = m;
-                svaVar.l(m, false);
-                break;
-            default:
-                ((i62) this.b).w0(this.c, this.d);
-                break;
+                boolean c = itaVar.c(tiaVar2);
+                if (z) {
+                    map = fx8Var.b(y54.a);
+                } else if (c) {
+                    map = fx8Var.b(map);
+                }
+                xia xiaVar = z ? null : tiaVar2.a;
+                if (!d && !z) {
+                    return c ? tia.a(tiaVar2, null, null, fx8Var.b(map), 3) : tiaVar2;
+                }
+                xia a2 = itaVar.b.a(xiaVar);
+                dja djaVar = itaVar.c;
+                s5e.b(vpe.a(djaVar.e), new bja(djaVar, a2, null));
+                fx8Var.f = true;
+                return new tia(a2, null, map);
         }
     }
 }

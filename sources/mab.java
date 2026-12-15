@@ -1,100 +1,82 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mab implements qf9, nb4 {
-    public final /* synthetic */ pbb a;
+public final /* synthetic */ class mab implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sbb b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ mab(pbb pbbVar) {
-        this.a = pbbVar;
+    public /* synthetic */ mab(sbb sbbVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = sbbVar;
+        this.c = arrayList;
     }
 
-    @Override // qf9
-    public final boolean c(int i, View view) {
-        final pbb pbbVar = this.a;
-        de[] deVarArr = pbbVar.h0;
-        uab uabVar = pbbVar.X;
-        int i2 = uabVar.J;
-        final byte b = 0;
-        final byte b2 = 1;
-        if (i < i2 || i > uabVar.K) {
-            int i3 = uabVar.V;
-            if (i >= i3 && i <= uabVar.W) {
-                ((ibb) pbbVar.R.get(i - i3)).c(pbbVar.a, pbbVar, deVarArr, true);
-                return true;
-            }
-            int i4 = uabVar.S;
-            if (i >= i4 && i <= uabVar.T) {
-                ((ibb) pbbVar.P.get(i - i4)).c(pbbVar.a, pbbVar, deVarArr, true);
-                return true;
-            }
-            int i5 = uabVar.Y;
-            if (i >= i5 && i <= uabVar.Z) {
-                ((ibb) pbbVar.Q.get(i - i5)).c(pbbVar.a, pbbVar, deVarArr, true);
-                return true;
-            }
-        } else {
-            final xa7 xa7Var = ((mbb) pbbVar.z0.get(i - i2)).b;
-            if (!xa7Var.y4()) {
-                q06 K = q06.K(pbbVar, view);
-                K.b(R.drawable.msg_stats, fi6.M0(2131743104, null), new Runnable() { // from class: lab
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b;
-                        xa7 xa7Var2 = xa7Var;
-                        pbb pbbVar2 = pbbVar;
-                        switch (b3) {
-                            case 0:
-                                pbbVar2.presentFragment(new id7(xa7Var2));
-                                break;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", pbbVar2.b);
-                                bundle.putInt("message_id", xa7Var2.f1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                pbbVar2.presentFragment(new gw1(bundle), false);
-                                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
+        byte b = this.a;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        sbb sbbVar = this.b;
+        switch (b) {
+            case 0:
+                ufb ufbVar = sbbVar.D0;
+                ufbVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!ufbVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!ufbVar.q(0, arrayList, z)) {
+                    sbbVar.n0();
+                    sbbVar.s0();
+                    break;
+                }
+                break;
+            default:
+                ArrayList arrayList2 = sbbVar.w0;
+                ArrayList arrayList3 = sbbVar.v0;
+                sbbVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        ab7 ab7Var = (ab7) arrayList.get(i3);
+                        int i4 = sbbVar.t0.get(ab7Var.f1(), -1);
+                        if (i4 >= 0 && ((pbb) arrayList3.get(i4)).b() == ab7Var.f1()) {
+                            ((pbb) arrayList3.get(i4)).b = ab7Var;
                         }
                     }
-                }, false);
-                K.b(R.drawable.msg_msgbubble3, fi6.M0(2131743105, null), new Runnable() { // from class: lab
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        xa7 xa7Var2 = xa7Var;
-                        pbb pbbVar2 = pbbVar;
-                        switch (b3) {
-                            case 0:
-                                pbbVar2.presentFragment(new id7(xa7Var2));
-                                break;
-                            default:
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", pbbVar2.b);
-                                bundle.putInt("message_id", xa7Var2.f1());
-                                bundle.putBoolean("need_remove_previous_same_chat_activity", false);
-                                pbbVar2.presentFragment(new gw1(bundle), false);
-                                break;
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            pbb pbbVar = (pbb) arrayList3.get(i);
+                            if (pbbVar.b == null) {
+                                sbbVar.s0 = pbbVar.b();
+                            } else {
+                                arrayList2.add(pbbVar);
+                                i++;
+                            }
                         }
                     }
-                }, false);
-                K.Z(pbbVar.T.b1(view, false));
-                K.c0();
-                return true;
-            }
+                    sbbVar.s0();
+                    sbbVar.T.setItemAnimator(null);
+                    sbbVar.C0.e();
+                    break;
+                }
+                break;
         }
-        return false;
-    }
-
-    @Override // nb4
-    public final void w(int i, float f, float f2, ob4 ob4Var) {
-        this.a.u0();
-    }
-
-    @Override // nb4
-    public final void F(float f, int i) {
     }
 }

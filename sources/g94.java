@@ -1,70 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.NativeLifecycleLock;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g94 implements pe6, bz4, ew2, NativeLifecycleLock.NativePointerCallable, nw4 {
+public final /* synthetic */ class g94 implements re6, ew2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
+    public final /* synthetic */ float b;
 
-    public /* synthetic */ g94(byte b, boolean z) {
+    public /* synthetic */ g94(float f, byte b) {
         this.a = b;
-        this.b = z;
-    }
-
-    @Override // nw4
-    public final e41 a(m41 m41Var) {
-        return m41Var.k(this.b);
+        this.b = f;
     }
 
     @Override // ew2
     public final void accept(Object obj) {
         byte b = this.a;
-        boolean z = this.b;
-        fp8 fp8Var = (fp8) obj;
+        float f = this.b;
+        ip8 ip8Var = (ip8) obj;
         switch (b) {
-            case 3:
-                fp8Var.V(z);
-                break;
-            case 4:
-                fp8Var.o0(z);
+            case 1:
+                ip8Var.c(f);
                 break;
             default:
-                fp8Var.v(z);
+                ip8Var.R(f);
                 break;
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$setEnabled$3;
-        lambda$setEnabled$3 = MediaStreamTrack.lambda$setEnabled$3(this.b, j);
-        return lambda$setEnabled$3;
-    }
-
-    @Override // pe6
+    @Override // re6
     public final void invoke(Object obj) {
-        byte b = this.a;
-        boolean z = this.b;
-        so8 so8Var = (so8) obj;
-        switch (b) {
-            case 0:
-                so8Var.v(z);
-                break;
-            default:
-                so8Var.j(z);
-                break;
-        }
-    }
-
-    @Override // bz4
-    public final Object n(Object obj) {
-        Bundle j = zu2.j("afterSignup", this.b);
-        wp6 wp6Var = new wp6();
-        wp6Var.u0(j);
-        return wp6Var;
+        ((vo8) obj).q(this.b);
     }
 }

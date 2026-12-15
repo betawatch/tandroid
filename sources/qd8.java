@@ -1,42 +1,36 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qd8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class qd8 extends lp2 {
-    public final /* synthetic */ byte E;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qd8(Drawable drawable, Drawable drawable2, int i, int i2) {
-        super(drawable, drawable2, i, i2);
-        this.E = (byte) 3;
+    public /* synthetic */ qd8(Runnable runnable, long j, byte b) {
+        this.a = b;
+        this.b = runnable;
+        this.c = j;
     }
 
-    @Override // lp2, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.E;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qd8(Drawable drawable, Drawable drawable2, byte b) {
-        super(drawable, drawable2);
-        this.E = b;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
-    }
-
-    private final void d(ColorFilter colorFilter) {
-    }
-
-    private final void e(ColorFilter colorFilter) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                Runnable runnable = this.b;
+                bm.r(runnable);
+                bm.g3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
+            case 1:
+                Runnable runnable2 = this.b;
+                bm.r(runnable2);
+                bm.g3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
+            default:
+                Runnable runnable3 = this.b;
+                bm.r(runnable3);
+                bm.g3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
+                break;
+        }
     }
 }

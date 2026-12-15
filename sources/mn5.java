@@ -1,73 +1,42 @@
 // default package
 
-import java.util.List;
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class mn5 extends rn5 {
-    public final byte d;
+public abstract class mn5 implements Comparable {
+    public final String a;
+    public final ln5 b;
+    public final long c;
+    public final int d;
     public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final long h;
-    public final boolean i;
-    public final int j;
-    public final long k;
-    public final int l;
-    public final long m;
-    public final long n;
-    public final boolean o;
-    public final boolean p;
-    public final eu3 q;
-    public final wu5 r;
-    public final wu5 s;
-    public final av5 t;
-    public final long u;
-    public final ln5 v;
-    public final wu5 w;
-    public final jn5 x;
+    public final gu3 f;
+    public final String h;
+    public final String n;
+    public final long r;
+    public final long s;
+    public final boolean w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mn5(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, eu3 eu3Var, List list2, List list3, ln5 ln5Var, Map map, List list4, jn5 jn5Var) {
-        super(str, list, z3);
-        long j6;
+    public mn5(String str, ln5 ln5Var, long j, int i, long j2, gu3 gu3Var, String str2, String str3, long j3, long j4, boolean z) {
+        this.a = str;
+        this.b = ln5Var;
+        this.c = j;
         this.d = i;
-        this.h = j2;
-        this.g = z;
-        this.i = z2;
-        this.j = i2;
-        this.k = j3;
-        this.l = i3;
-        this.m = j4;
-        this.n = j5;
-        this.o = z4;
-        this.p = z5;
-        this.q = eu3Var;
-        this.r = wu5.q(list2);
-        this.s = wu5.q(list3);
-        this.t = av5.b(map);
-        this.w = wu5.q(list4);
-        this.x = jn5Var;
-        if (!list3.isEmpty()) {
-            hn5 hn5Var = (hn5) b1f.b(list3);
-            j6 = hn5Var.e + hn5Var.c;
-            this.u = j6;
-        } else if (list2.isEmpty()) {
-            this.u = 0L;
-            j6 = 0;
-        } else {
-            jn5 jn5Var2 = (jn5) b1f.b(list2);
-            j6 = jn5Var2.e + jn5Var2.c;
-            this.u = j6;
-        }
-        this.e = j != -9223372036854775807L ? j >= 0 ? Math.min(j6, j) : Math.max(0L, j6 + j) : -9223372036854775807L;
-        this.f = j >= 0;
-        this.v = ln5Var;
+        this.e = j2;
+        this.f = gu3Var;
+        this.h = str2;
+        this.n = str3;
+        this.r = j3;
+        this.s = j4;
+        this.w = z;
     }
 
-    @Override // ek4
-    public final Object a(List list) {
-        return this;
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        Long l = (Long) obj;
+        long longValue = l.longValue();
+        long j = this.e;
+        if (j > longValue) {
+            return 1;
+        }
+        return j < l.longValue() ? -1 : 0;
     }
 }

@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class rx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class rx2 implements Runnable {
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
     
-        zf4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
+        bg4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
      */
     /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
     
@@ -65,7 +65,7 @@ public final /* synthetic */ class rx2 implements Runnable {
                         if (!(a.b.checkSelfPermission("android.permission.WRITE_CONTACTS") == 0)) {
                             return;
                         }
-                        SharedPreferences sharedPreferences = ij7.s1(by2Var.currentAccount).a4;
+                        SharedPreferences sharedPreferences = lj7.s1(by2Var.currentAccount).a4;
                         boolean z = sharedPreferences.getBoolean("contacts_updated_v7", false);
                         boolean z2 = !z;
                         if (!z) {
@@ -75,13 +75,13 @@ public final /* synthetic */ class rx2 implements Runnable {
                         Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
                         try {
                             try {
-                                ro6 ro6Var = new ro6();
+                                to6 to6Var = new to6();
                                 if (query == null) {
                                     j = currentTimeMillis;
                                     cursor = query;
                                     break;
                                 } else {
-                                    ro6 ro6Var2 = new ro6();
+                                    to6 to6Var2 = new to6();
                                     ArrayList arrayList2 = new ArrayList();
                                     while (query.moveToNext()) {
                                         long j2 = query.getLong(i);
@@ -90,13 +90,13 @@ public final /* synthetic */ class rx2 implements Runnable {
                                             long j3 = query.getLong(1);
                                             if (j3 != 0) {
                                                 if (account.name.equals(query.getString(2))) {
-                                                    if (!z || ro6Var2.h(j3) >= 0) {
+                                                    if (!z || to6Var2.h(j3) >= 0) {
                                                         arrayList2.add(Long.valueOf(j2));
                                                     } else {
-                                                        ro6Var2.k(j3, Long.valueOf(j2));
+                                                        to6Var2.k(j3, Long.valueOf(j2));
                                                     }
                                                 }
-                                                ro6Var.k(j3, Long.valueOf(j2));
+                                                to6Var.k(j3, Long.valueOf(j2));
                                             }
                                             currentTimeMillis = j;
                                             i = 0;
@@ -104,7 +104,7 @@ public final /* synthetic */ class rx2 implements Runnable {
                                             e = e;
                                             cursor = query;
                                             try {
-                                                zf4.g(e, true);
+                                                bg4.g(e, true);
                                                 break;
                                             } catch (Throwable th) {
                                                 th = th;
@@ -118,14 +118,14 @@ public final /* synthetic */ class rx2 implements Runnable {
                                     j = currentTimeMillis;
                                     query.close();
                                     try {
-                                        zf4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + ro6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + by2Var.currentAccount);
+                                        bg4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + to6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + by2Var.currentAccount);
                                         if (!arrayList2.isEmpty()) {
-                                            by2Var.k(contentResolver, account, arrayList2, ro6Var2, ro6Var);
+                                            by2Var.k(contentResolver, account, arrayList2, to6Var2, to6Var);
                                         }
                                         ArrayList arrayList3 = null;
                                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
                                             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
-                                            if (!z || ro6Var.h(tL_contact.user_id) < 0) {
+                                            if (!z || to6Var.h(tL_contact.user_id) < 0) {
                                                 if (arrayList3 == null) {
                                                     arrayList3 = new ArrayList();
                                                 }
@@ -145,7 +145,7 @@ public final /* synthetic */ class rx2 implements Runnable {
                                     } catch (Exception e2) {
                                         e = e2;
                                         cursor = null;
-                                        zf4.g(e, true);
+                                        bg4.g(e, true);
                                     }
                                 }
                             } catch (Throwable th2) {

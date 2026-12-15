@@ -3,34 +3,34 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class co2 extends yhc {
+public final class co2 extends fic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        yhc.h(new co2());
+        fic.h(new co2());
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
         view.requestLayout();
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        do2 do2Var = new do2(context, rxbVar, (byte) 0);
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        do2 do2Var = new do2(context, yxbVar, (byte) 0);
         do2Var.setIsSingleCell(true);
         do2Var.setViewType(35);
         return do2Var;
     }
 
-    @Override // yhc
-    public final boolean e(zhc zhcVar, zhc zhcVar2) {
-        return zhcVar.d == zhcVar2.d;
+    @Override // fic
+    public final boolean e(gic gicVar, gic gicVar2) {
+        return gicVar.d == gicVar2.d;
     }
 
-    @Override // yhc
+    @Override // fic
     public final boolean f() {
         return false;
     }

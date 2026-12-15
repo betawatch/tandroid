@@ -1,32 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.text.Editable;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class glc implements Runnable {
-    public final /* synthetic */ hlc a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class glc extends zw3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ UserInfoActivity G;
 
-    public glc(hlc hlcVar) {
-        this.a = hlcVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public glc(UserInfoActivity userInfoActivity, Context context, String str, int i, yxb yxbVar) {
+        super(context, str, true, false, i, yxbVar);
+        this.F = (byte) 2;
+        this.G = userInfoActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        hlc hlcVar = this.a;
-        int i = hlcVar.a;
-        ArrayList arrayList = hlcVar.d;
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // zw3
+    public final void b(Editable editable) {
+        byte b = this.F;
+        UserInfoActivity userInfoActivity = this.G;
+        switch (b) {
+            case 0:
+                userInfoActivity.g0(true);
+                break;
+            case 1:
+                userInfoActivity.g0(true);
+                break;
+            default:
+                userInfoActivity.g0(true);
+                userInfoActivity.k0();
+                break;
         }
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        arrayList.clear();
-        TL_stories.TL_stories_getPeerMaxIDs tL_stories_getPeerMaxIDs = new TL_stories.TL_stories_getPeerMaxIDs();
-        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-            tL_stories_getPeerMaxIDs.id.add(ij7.s1(i).j1(((Long) arrayList2.get(i2)).longValue()));
-        }
-        ConnectionsManager.getInstance(i).sendRequestTyped(tL_stories_getPeerMaxIDs, new tc((byte) 0), new yg7(this, arrayList2, (byte) 18));
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ glc(UserInfoActivity userInfoActivity, Context context, String str, yxb yxbVar, byte b) {
+        super(context, str, false, false, -1, yxbVar);
+        this.F = b;
+        this.G = userInfoActivity;
     }
 }

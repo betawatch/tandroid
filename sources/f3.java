@@ -5,16 +5,16 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class f3 extends ika {
+public class f3 extends lka {
     public final Map b;
-    public final /* synthetic */ op7 c;
+    public final /* synthetic */ rp7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f3(op7 op7Var, Map map) {
+    public f3(rp7 rp7Var, Map map) {
         super((byte) 0);
-        this.c = op7Var;
+        this.c = rp7Var;
         map.getClass();
         this.b = map;
     }

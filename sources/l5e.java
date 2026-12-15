@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class l5e {
-    public static final f5e a;
-    public static final f5e b;
+public final class l5e implements fz7 {
+    public static final l5e a = new l5e();
 
     static {
-        f5e f5eVar = null;
-        try {
-            f5eVar = (f5e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        j4c.y(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, j4c.r(j4c.n(zmd.class, new wld(1)), 2)), 3)));
+    }
+
+    @Override // l64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = f5eVar;
-        b = new f5e();
+        throw null;
     }
 }

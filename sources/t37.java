@@ -1,65 +1,64 @@
 // default package
 
-import android.os.RemoteException;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class t37 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a47 b;
+public final class t37 implements Parcelable {
+    public static final Parcelable.Creator<t37> CREATOR = new q37(2);
+    public final MediaSession.Token b;
+    public wq5 c;
+    public final Object a = new Object();
+    public ioc d = null;
 
-    public /* synthetic */ t37(a47 a47Var, byte b) {
-        this.a = b;
-        this.b = a47Var;
+    public t37(MediaSession.Token token, j37 j37Var) {
+        this.b = token;
+        this.c = j37Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a47 a47Var = this.b;
-        switch (b) {
-            case 0:
-                a47Var.getClass();
-                return;
-            case 1:
-                synchronized (a47Var.a) {
-                    if (a47Var.v) {
-                        return;
-                    }
-                    final fja R0 = a47Var.t.R0();
-                    if (!a47Var.c.hasMessages(1)) {
-                        fja fjaVar = a47Var.s.c;
-                        to8 to8Var = R0.a;
-                        int i = to8Var.b;
-                        to8 to8Var2 = fjaVar.a;
-                        if (i == to8Var2.b && to8Var.e == to8Var2.e && to8Var.h == to8Var2.h && to8Var.i == to8Var2.i) {
-                            s37 s37Var = a47Var.g.b;
-                            wu5 L = s37Var.L();
-                            for (int i2 = 0; i2 < L.size(); i2++) {
-                                final x27 x27Var = (x27) L.get(i2);
-                                s37Var.y0();
-                                final boolean Z = s37Var.Z(x27Var, 16);
-                                final boolean Z2 = s37Var.Z(x27Var, 17);
-                                a47Var.c(x27Var, new z37() { // from class: v37
-                                    @Override // z37
-                                    public final void d(w27 w27Var, int i3) {
-                                        w27Var.i(i3, fja.this, Z, Z2, x27Var.c);
-                                    }
-                                });
-                            }
-                            try {
-                                a47Var.h.l.i(0, R0, true, true, 0);
-                            } catch (RemoteException e) {
-                                zpd.d("MediaSessionImpl", "Exception in using media1 API", e);
-                            }
-                        }
-                    }
-                    a47Var.r();
-                    return;
-                }
-            default:
-                a47Var.r();
-                return;
+    public final wq5 a() {
+        wq5 wq5Var;
+        synchronized (this.a) {
+            wq5Var = this.c;
         }
+        return wq5Var;
+    }
+
+    public final void b(wq5 wq5Var) {
+        synchronized (this.a) {
+            this.c = wq5Var;
+        }
+    }
+
+    public final void c(ioc iocVar) {
+        synchronized (this.a) {
+            this.d = iocVar;
+        }
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof t37) {
+            return this.b.equals(((t37) obj).b);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeParcelable(this.b, i);
     }
 }

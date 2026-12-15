@@ -1,16 +1,16 @@
 // default package
 
-import org.telegram.ui.Components.NumberTextView;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class d6a extends ve3 {
+    public final /* synthetic */ vl3 F;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class d6a extends NumberTextView {
-    public static final /* synthetic */ int x = 0;
-    public int w;
+    public d6a(vl3 vl3Var) {
+        this.F = vl3Var;
+    }
 
-    @Override // org.telegram.ui.Components.NumberTextView
-    public final void setTextColor(int i) {
-        super.setTextColor(i);
-        this.w = i;
+    @Override // ve3
+    public final void P(eh9 eh9Var) {
+        this.F.invalidate();
     }
 }

@@ -1,71 +1,46 @@
 // default package
 
-import java.util.Map;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class bxa implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final /* synthetic */ axa c;
+public final class bxa {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public bxa(axa axaVar, Comparable comparable, Object obj) {
-        this.c = axaVar;
-        this.a = comparable;
-        this.b = obj;
+    public bxa(long j, int i, long j2) {
+        k7f.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((bxa) obj).a);
-    }
-
-    @Override // java.util.Map.Entry
     public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null ? key == null : comparable.equals(key)) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null ? value == null : obj2.equals(value)) {
-                    }
-                }
-            }
-            return false;
+        if (this == obj) {
+            return true;
         }
-        return true;
+        if (obj != null && bxa.class == obj.getClass()) {
+            bxa bxaVar = (bxa) obj;
+            if (this.a == bxaVar.a && this.b == bxaVar.b && this.c == bxaVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
     public final int hashCode() {
-        Comparable comparable = this.a;
-        int hashCode = comparable == null ? 0 : comparable.hashCode();
-        Object obj = this.b;
-        return hashCode ^ (obj != null ? obj.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
     }
 
     public final String toString() {
-        return this.a + "=" + this.b;
+        String str = nmc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = ct8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

@@ -1,33 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class dld extends ur2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ wr2 h;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dld(wr2 wr2Var, byte b) {
-        super(wr2Var, (byte) 0);
-        this.f = b;
-        this.h = wr2Var;
-    }
-
-    @Override // ur2
-    public final Object b(int i) {
-        byte b = this.f;
-        wr2 wr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = wr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new umd(wr2Var, i);
-            default:
-                Object[] objArr2 = wr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
-        }
-    }
+public final class dld extends m3 implements RandomAccess {
 }

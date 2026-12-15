@@ -1,171 +1,79 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class u28 extends Dialog implements zq5 {
-    public final ActionBarLayout a;
-    public final FrameLayout b;
-    public final q78 c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class u28 extends o10 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    public u28(Context context) {
-        super(context, R.style.TransparentDialog);
-        ActionBarLayout actionBarLayout = new ActionBarLayout(context, false);
-        this.a = actionBarLayout;
-        actionBarLayout.setFragmentStack(new ArrayList());
-        ar5 ar5Var = new ar5(new zv0(this, (byte) 7));
-        ar5Var.c = true;
-        actionBarLayout.Q(ar5Var);
-        actionBarLayout.setDelegate(this);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
-        frameLayout.addView(actionBarLayout.getView(), new FrameLayout.LayoutParams(-1, -1, 17));
-        if (bm.R1() && !bm.E && !bm.Q1()) {
-            frameLayout.setBackgroundColor(-1728053248);
-            frameLayout.setOnClickListener(new zb7(this, (byte) 5));
-            actionBarLayout.setRemoveActionBarExtraHeight(true);
-            ym9.e(actionBarLayout.getView());
-        }
-        q78 q78Var = new q78(context);
-        this.c = q78Var;
-        frameLayout.addView(q78Var, x2f.c(-1.0f, -1));
-        setContentView(frameLayout);
-    }
-
-    public final void c(e eVar) {
-        this.a.S(eVar, (!bm.R1() || bm.E || bm.Q1()) ? false : true);
-    }
-
-    @Override // zq5
-    public final void e(int[] iArr) {
-        if (!bm.R1() || bm.E || bm.Q1()) {
-            return;
-        }
-        iArr[0] = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(530.0f), View.MeasureSpec.getSize(iArr[0])), TLObject.FLAG_30);
-        iArr[1] = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(528.0f), View.MeasureSpec.getSize(iArr[1])), TLObject.FLAG_30);
-    }
-
-    @Override // zq5
-    public final boolean h(e eVar, ActionBarLayout actionBarLayout) {
-        return true;
-    }
-
-    @Override // zq5
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // zq5
-    public final boolean k(ActionBarLayout actionBarLayout) {
-        if (actionBarLayout.getFragmentStack().size() <= 1) {
-            dismiss();
-        }
-        return true;
-    }
-
-    @Override // zq5
-    public final boolean l(ActionBarLayout actionBarLayout, ar5 ar5Var) {
-        e eVar = ar5Var.a;
-        return true;
-    }
-
-    @Override // android.app.Dialog
-    public final void onBackPressed() {
-        if (this.c.getVisibility() == 0) {
-            if (getOwnerActivity() != null) {
-                getOwnerActivity().finish();
+    public u28(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
             }
-        } else {
-            ActionBarLayout actionBarLayout = this.a;
-            actionBarLayout.F();
-            if (actionBarLayout.getFragmentStack().size() <= 1) {
-                dismiss();
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
             }
+            if (this.o != null) {
+                float max = Math.max(r5.getWidth(), this.o.getHeight()) / 120.0f;
+                Bitmap bitmap = this.o;
+                if (max > 0.0f) {
+                    this.p = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max), (int) (this.o.getHeight() / max), true);
+                } else {
+                    this.p = bitmap;
+                }
+            }
+        } catch (Exception e) {
+            this.s = true;
+            bg4.g(e, true);
+        }
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                d37.r(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            bg4.g(e2, true);
         }
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        if (i >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        boolean R1 = bm.R1();
-        FrameLayout frameLayout = this.b;
-        if (!R1 || bm.E || bm.Q1()) {
-            frameLayout.setSystemUiVisibility(1792);
-        } else {
-            frameLayout.setSystemUiVisibility(1280);
-            frameLayout.setOnApplyWindowInsetsListener(new tt((byte) 2));
-        }
-        if (i >= 26) {
-            bm.l3(this, hp2.h(vxb.v0(null, vxb.X5, true)) >= 0.9d);
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
         }
     }
 
-    @Override // android.app.Dialog
-    public final void onStart() {
-        super.onStart();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
         }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.add(this.c);
-        }
-    }
-
-    @Override // android.app.Dialog
-    public final void onStop() {
-        super.onStop();
-        Context context = getContext();
-        if ((context instanceof ContextWrapper) && !(context instanceof LaunchActivity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        if (context instanceof LaunchActivity) {
-            ((LaunchActivity) context).A0.remove(this.c);
-        }
-    }
-
-    @Override // zq5
-    public final void a(float f) {
-    }
-
-    @Override // zq5
-    public final void b(ActionBarLayout actionBarLayout, boolean z) {
     }
 }

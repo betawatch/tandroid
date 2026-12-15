@@ -1,33 +1,29 @@
 // default package
 
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class n17 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x17 b;
+public final class n17 extends eh9 {
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final /* synthetic */ o17 z;
 
-    public /* synthetic */ n17(x17 x17Var, byte b) {
-        this.a = b;
-        this.b = x17Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        x17 x17Var = this.b;
-        switch (b) {
-            case 0:
-                x17Var.dismiss();
-                break;
-            default:
-                if (x17Var.r.g()) {
-                    x17Var.f.getClass();
-                    l27.j(2);
-                }
-                x17Var.dismiss();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n17(o17 o17Var, View view) {
+        super(view);
+        this.z = o17Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_picker_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_picker_route_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_picker_route_name);
+        t4f.i(o17Var.r.n, progressBar);
     }
 }

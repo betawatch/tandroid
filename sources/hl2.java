@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hl2 implements lwa {
+public final class hl2 implements owa {
     public final /* synthetic */ fl2 a;
     public final /* synthetic */ jl2 b;
 
@@ -11,14 +11,14 @@ public final class hl2 implements lwa {
         this.a = fl2Var;
     }
 
-    @Override // lwa
+    @Override // owa
     public final void k(int i) {
         jl2 jl2Var = this.b;
         jl2Var.p1 = i;
         jl2Var.z0(true);
     }
 
-    @Override // lwa
+    @Override // owa
     public final void p() {
         int measuredHeight = this.b.j1.getMeasuredHeight();
         fl2 fl2Var = this.a;

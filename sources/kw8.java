@@ -1,45 +1,43 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.Iterator;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kw8 implements bz4, qf9, ui5 {
-    public final /* synthetic */ nw8 a;
+public final /* synthetic */ class kw8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    public /* synthetic */ kw8(nw8 nw8Var) {
-        this.a = nw8Var;
+    public /* synthetic */ kw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    @Override // ui5
-    public final void b(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                break;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                break;
+            default:
+                privacySettingsActivity.getClass();
+                l31 l31Var = new l31(privacySettingsActivity.getParentActivity(), null);
+                l31Var.h(R.raw.email_check_inbox, new String[0]);
+                l31Var.b.setText(hi6.M0(2131742268, null));
+                e41.g(privacySettingsActivity, l31Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.F0();
+                break;
         }
-        this.a.b0();
-    }
-
-    @Override // qf9
-    public final boolean c(int i, View view) {
-        nw8 nw8Var = this.a;
-        if (i < nw8Var.r || i >= nw8Var.s) {
-            return false;
-        }
-        if (!nw8Var.E) {
-            throw null;
-        }
-        nw8Var.a0(Long.valueOf(nw8Var.getMessagesController().z0.keyAt(i - nw8Var.r)), view);
-        return true;
-    }
-
-    @Override // bz4
-    public final Object n(Object obj) {
-        if (((Integer) obj).intValue() == this.a.x) {
-            return Integer.valueOf(vxb.p1(0.12f, vxb.v0(null, vxb.j7, false)));
-        }
-        return null;
     }
 }

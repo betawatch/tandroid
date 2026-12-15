@@ -8,16 +8,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class ConversationItem implements a06 {
+public class ConversationItem implements c06 {
     private final List<Action> mActions;
     private final tz2 mConversationCallbackDelegate;
     private final CarIcon mIcon;
     private final String mId;
     private final boolean mIsGroupConversation;
     private final List<CarMessage> mMessages;
-    private final of8 mSelf;
+    private final rf8 mSelf;
     private final CarText mTitle;
 
     public ConversationItem(uz2 uz2Var) {
@@ -30,25 +30,25 @@ public class ConversationItem implements a06 {
         this.mSelf = validateSender(uz2Var.c);
         this.mIcon = uz2Var.d;
         this.mIsGroupConversation = uz2Var.e;
-        List<CarMessage> a = l7e.a(uz2Var.f);
+        List<CarMessage> a = v7e.a(uz2Var.f);
         Objects.requireNonNull(a);
         List<CarMessage> list = a;
         this.mMessages = list;
         if (list.isEmpty()) {
-            irb.b("Message list cannot be empty.");
+            prb.b("Message list cannot be empty.");
             throw null;
         }
         tz2 tz2Var = uz2Var.g;
         Objects.requireNonNull(tz2Var);
         this.mConversationCallbackDelegate = tz2Var;
-        this.mActions = l7e.a(uz2Var.h);
+        this.mActions = v7e.a(uz2Var.h);
     }
 
-    public static of8 validateSender(of8 of8Var) {
-        Objects.requireNonNull(of8Var);
-        Objects.requireNonNull(of8Var.a);
-        Objects.requireNonNull(of8Var.d);
-        return of8Var;
+    public static rf8 validateSender(rf8 rf8Var) {
+        Objects.requireNonNull(rf8Var);
+        Objects.requireNonNull(rf8Var.a);
+        Objects.requireNonNull(rf8Var.d);
+        return rf8Var;
     }
 
     public boolean equals(Object obj) {
@@ -59,7 +59,7 @@ public class ConversationItem implements a06 {
             return false;
         }
         ConversationItem conversationItem = (ConversationItem) obj;
-        return Objects.equals(this.mId, conversationItem.mId) && Objects.equals(this.mTitle, conversationItem.mTitle) && Objects.equals(this.mIcon, conversationItem.mIcon) && q6f.a(getSelf(), conversationItem.getSelf()) && this.mIsGroupConversation == conversationItem.mIsGroupConversation && Objects.equals(this.mMessages, conversationItem.mMessages) && Objects.equals(this.mActions, conversationItem.mActions);
+        return Objects.equals(this.mId, conversationItem.mId) && Objects.equals(this.mTitle, conversationItem.mTitle) && Objects.equals(this.mIcon, conversationItem.mIcon) && a7f.a(getSelf(), conversationItem.getSelf()) && this.mIsGroupConversation == conversationItem.mIsGroupConversation && Objects.equals(this.mMessages, conversationItem.mMessages) && Objects.equals(this.mActions, conversationItem.mActions);
     }
 
     public List<Action> getActions() {
@@ -82,7 +82,7 @@ public class ConversationItem implements a06 {
         return this.mMessages;
     }
 
-    public of8 getSelf() {
+    public rf8 getSelf() {
         return this.mSelf;
     }
 
@@ -91,7 +91,7 @@ public class ConversationItem implements a06 {
     }
 
     public int hashCode() {
-        return Objects.hash(Integer.valueOf(q6f.b(getSelf())), this.mId, this.mTitle, this.mIcon, Boolean.valueOf(this.mIsGroupConversation), this.mMessages, this.mActions);
+        return Objects.hash(Integer.valueOf(a7f.b(getSelf())), this.mId, this.mTitle, this.mIcon, Boolean.valueOf(this.mIsGroupConversation), this.mMessages, this.mActions);
     }
 
     public boolean isGroupConversation() {
@@ -101,18 +101,18 @@ public class ConversationItem implements a06 {
     private ConversationItem() {
         this.mId = "";
         this.mTitle = new CarText.Builder("").build();
-        of8 of8Var = new of8();
-        of8Var.a = "";
-        of8Var.b = null;
-        of8Var.c = null;
-        of8Var.d = null;
-        of8Var.e = false;
-        of8Var.f = false;
-        this.mSelf = of8Var;
+        rf8 rf8Var = new rf8();
+        rf8Var.a = "";
+        rf8Var.b = null;
+        rf8Var.c = null;
+        rf8Var.d = null;
+        rf8Var.e = false;
+        rf8Var.f = false;
+        this.mSelf = rf8Var;
         this.mIcon = null;
         this.mIsGroupConversation = false;
         this.mMessages = new ArrayList();
-        this.mConversationCallbackDelegate = new ConversationCallbackDelegateImpl(new iuf((byte) 15));
+        this.mConversationCallbackDelegate = new ConversationCallbackDelegateImpl(new suf((byte) 15));
         this.mActions = Collections.EMPTY_LIST;
     }
 }

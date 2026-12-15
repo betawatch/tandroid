@@ -1,57 +1,26 @@
 // default package
 
-import android.app.Activity;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class t5a extends tcb {
-    public final /* synthetic */ byte L;
-    public final /* synthetic */ ul3 M;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class t5a extends x1 {
+    public static final Parcelable.Creator<t5a> CREATOR = new w1((byte) 2);
+    public boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t5a(ul3 ul3Var, Activity activity, oo4 oo4Var, byte b) {
-        super(activity, oo4Var, 1, null);
-        this.L = b;
-        this.M = ul3Var;
+    public t5a(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = ((Boolean) parcel.readValue(null)).booleanValue();
     }
 
-    @Override // tcb, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.L;
-        ul3 ul3Var = this.M;
-        switch (b) {
-            case 0:
-                if (ul3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 1:
-                if (ul3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 2:
-                if (ul3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            default:
-                if (ul3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-        }
+    public final String toString() {
+        return "SearchView.SavedState{" + Integer.toHexString(System.identityHashCode(this)) + " isIconified=" + this.c + "}";
+    }
+
+    @Override // x1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeValue(Boolean.valueOf(this.c));
     }
 }

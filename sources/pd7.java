@@ -1,101 +1,37 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pd7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ij7 b;
-    public final /* synthetic */ ro6 c;
-    public final /* synthetic */ ro6 d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class pd7 {
+    public final ik a;
+    public final long b;
 
-    public /* synthetic */ pd7(ij7 ij7Var, ro6 ro6Var, ro6 ro6Var2, byte b) {
-        this.a = b;
-        this.b = ij7Var;
-        this.c = ro6Var;
-        this.d = ro6Var2;
+    public pd7(ik ikVar, long j) {
+        this.a = ikVar;
+        this.b = j;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        ArrayList arrayList;
-        byte b = 2;
-        boolean z2 = false;
-        switch (this.a) {
-            case 0:
-                ij7 ij7Var = this.b;
-                ro6 ro6Var = this.c;
-                ro6 ro6Var2 = this.d;
-                if (ro6Var != null) {
-                    int m = ro6Var.m();
-                    for (int i = 0; i < m; i++) {
-                        ArrayList arrayList2 = (ArrayList) ro6Var.n(i);
-                        ij7Var.Y(arrayList2, null, null, ro6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
-                    }
-                }
-                if (ro6Var2 != null) {
-                    Object[] objArr = SecretMediaViewer.e() && SecretMediaViewer.d().s;
-                    xa7 xa7Var = objArr == true ? SecretMediaViewer.d().g0 : null;
-                    int m2 = ro6Var2.m();
-                    int i2 = 0;
-                    while (i2 < m2) {
-                        long j = ro6Var2.j(i2);
-                        ArrayList arrayList3 = (ArrayList) ro6Var2.n(i2);
-                        if (objArr == true && xa7Var != null && xa7Var.K1 == ij7Var.currentAccount && xa7.B0(xa7Var.k) == j && arrayList3.contains(Integer.valueOf(xa7Var.f1()))) {
-                            int f1 = xa7Var.f1();
-                            arrayList3.remove(Integer.valueOf(f1));
-                            xa7Var.I0 = true;
-                            long T = ij7Var.T(f1, j);
-                            arrayList = arrayList3;
-                            ij7 ij7Var2 = ij7Var;
-                            z = z2;
-                            ij7Var = ij7Var2;
-                            SecretMediaViewer.d().o1 = new u40((zg0) ij7Var2, T, j, f1, (byte) 4);
-                            ov7 notificationCenter = ij7Var.getNotificationCenter();
-                            Object[] objArr2 = new Object[1];
-                            objArr2[z ? 1 : 0] = xa7Var.k;
-                            notificationCenter.k(51, objArr2);
-                        } else {
-                            z = z2;
-                            arrayList = arrayList3;
-                        }
-                        if (!arrayList.isEmpty()) {
-                            wl7 messagesStorage = ij7Var.getMessagesStorage();
-                            messagesStorage.a.b(new el7(messagesStorage, arrayList, j, (byte) 2));
-                        }
-                        i2++;
-                        z2 = z;
-                    }
-                }
-                Utilities.d.b(new pd7(ij7Var, ro6Var, ro6Var2, (byte) 3));
-                break;
-            case 1:
-                ij7 ij7Var3 = this.b;
-                ro6 ro6Var3 = this.c;
-                ro6 ro6Var4 = this.d;
-                ij7Var3.Z = ro6Var3;
-                ij7Var3.a0 = ro6Var4;
-                break;
-            case 2:
-                ij7 ij7Var4 = this.b;
-                ro6 ro6Var5 = this.c;
-                ro6 ro6Var6 = this.d;
-                ij7Var4.O1 = true;
-                wl7 messagesStorage2 = ij7Var4.getMessagesStorage();
-                messagesStorage2.a.b(new cj7(messagesStorage2, ro6Var5, ro6Var6, (byte) 2));
-                break;
-            default:
-                ij7 ij7Var5 = this.b;
-                Utilities.d.b(new pd7(ij7Var5, this.c, this.d, b));
-                ij7Var5.P1 = 0;
-                ij7Var5.Q1 = null;
-                ij7Var5.R1 = null;
-                break;
+    public static pd7 a() {
+        return new pd7(ik.h(0L, jk.a), 0L);
+    }
+
+    public static pd7 b(TLRPC.SuggestedPost suggestedPost) {
+        return suggestedPost == null ? a() : new pd7(ik.m(suggestedPost.price), suggestedPost.schedule_date);
+    }
+
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        ik ikVar = this.a;
+        if (ikVar != null && !ikVar.l()) {
+            suggestedPost.price = ikVar.q();
         }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

@@ -1,12 +1,11 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_iv;
+import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qx1 implements qmc {
+public final /* synthetic */ class qx1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
@@ -15,24 +14,22 @@ public final /* synthetic */ class qx1 implements qmc {
         this.b = chatActivityEnterView;
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
                 int i = ChatActivityEnterView.U7;
-                chatActivityEnterView.w0((Canvas) obj, false);
-                break;
-            case 1:
-                chatActivityEnterView.B1((TL_iv.RichMessage) obj);
                 break;
             default:
-                CharSequence charSequence = (CharSequence) obj;
                 int i2 = ChatActivityEnterView.U7;
-                chatActivityEnterView.F0.setText(charSequence);
-                chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
+                az1 az1Var = chatActivityEnterView.F0;
+                if (az1Var != null && az1Var.length() > 0) {
+                    break;
+                }
                 break;
         }
+        return chatActivityEnterView.j1(view);
     }
 }

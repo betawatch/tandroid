@@ -1,66 +1,103 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.Arrays;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class hxc {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class hxc extends um5 {
+    public final /* synthetic */ byte l1 = 1;
+    public final Object m1;
+    public final Object n1;
 
-    public static int a(int[] iArr, int i) {
-        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
-    }
-
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
-    }
-
-    public final void b(nf1 nf1Var, boolean z, Rect rect, int[] iArr) {
-        int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (nf1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
-                        break;
-                    }
-                    i6 = (i6 << 4) | nf1Var.f(4);
-                }
-                i = i6 & 3;
-                i2 = i6 < 4 ? width : i6 >> 2;
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
-                }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
+    public hxc(Activity activity) {
+        super(activity, 3);
+        this.m1 = new db9[2];
+        this.n1 = new int[2];
+        q(true);
+        this.L = Layout.Alignment.ALIGN_NORMAL;
+        this.d = 3200L;
+        this.U = true;
+        this.e = true;
+        n(8.0f, 6.0f, 10.0f, 6.0f);
+        this.v0 = 0.0f;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        int i = 0;
+        while (i < 2) {
+            ((db9[]) this.m1)[i] = new db9(i == 0 ? R.raw.ticks_single : R.raw.ticks_double, bm.M(24.0f), bm.M(24.0f));
+            ((db9[]) this.m1)[i].setCallback(this);
+            if (i > 0) {
+                spannableStringBuilder.append((CharSequence) "\n");
             }
-            i4 = i3 * width;
-            nf1Var.c();
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) "x");
+            spannableStringBuilder.setSpan(new ej2(((db9[]) this.m1)[i]), length, spannableStringBuilder.length(), 33);
+            spannableStringBuilder.append((CharSequence) hi6.M0(i == 0 ? 2131749019 : 2131749020, null));
+            i++;
+        }
+        u(spannableStringBuilder);
+    }
+
+    @Override // um5
+    public final void c(Canvas canvas, float f) {
+        switch (this.l1) {
+            case 0:
+                Paint paint = (Paint) this.m1;
+                stc stcVar = (stc) this.n1;
+                paint.setShader(stcVar.b().getShader());
+                canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), (int) (Math.min(this.G.getAlpha(), stcVar.b().getAlpha()) * f), 31);
+                canvas.drawPath(this.F0, paint);
+                if (stcVar.e) {
+                    paint.setShader(((Paint) stcVar.d.a).getShader());
+                    canvas.drawPath(this.F0, paint);
+                }
+                canvas.restore();
+                break;
+            default:
+                super.c(canvas, f);
+                break;
+        }
+    }
+
+    @Override // um5, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.l1) {
+            case 0:
+                ((stc) this.n1).d(getX(), getY());
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // um5, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.l1) {
+            case 1:
+                db9[] db9VarArr = (db9[]) this.m1;
+                return (db9VarArr != null && (drawable == db9VarArr[0] || drawable == db9VarArr[1])) || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
+        }
+    }
+
+    public hxc(Activity activity, int i, stc stcVar, boolean z) {
+        super(activity, i);
+        Paint paint = new Paint(1);
+        this.m1 = paint;
+        this.n1 = stcVar;
+        stcVar.a(this);
+        paint.setPathEffect(new CornerPathEffect(this.w));
+        if (z) {
+            j(true);
         }
     }
 }

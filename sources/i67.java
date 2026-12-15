@@ -1,27 +1,32 @@
 // default package
 
-import java.util.ArrayList;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class i67 implements b67 {
-    public final cs6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
+public final /* synthetic */ class i67 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j67 b;
+    public final /* synthetic */ Pair c;
 
-    public i67(bi0 bi0Var, boolean z) {
-        this.a = new cs6(bi0Var, z);
+    public /* synthetic */ i67(j67 j67Var, Pair pair, byte b) {
+        this.a = b;
+        this.b = j67Var;
+        this.c = pair;
     }
 
-    @Override // b67
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // b67
-    public final a2c b() {
-        return this.a.o;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Pair pair = this.c;
+        j67 j67Var = this.b;
+        switch (b) {
+            case 0:
+                j67Var.b.i.I(((Integer) pair.first).intValue(), (z57) pair.second);
+                break;
+            default:
+                j67Var.b.i.y(((Integer) pair.first).intValue(), (z57) pair.second);
+                break;
+        }
     }
 }

@@ -1,25 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class vu7 implements bs3, hj2 {
-    public static final vu7 a = new vu7();
-
-    @Override // hj2
-    public final boolean a(Throwable th) {
-        return false;
-    }
-
-    @Override // hj2
-    public final p16 getParent() {
-        return null;
-    }
-
-    public final String toString() {
-        return "NonDisposableHandle";
-    }
-
-    @Override // bs3
-    public final void dispose() {
+public final class vu7 extends oz4 {
+    public vu7(CharSequence charSequence) {
+        super(charSequence, "android.credentials.GetCredentialException.TYPE_NO_CREDENTIAL");
     }
 }

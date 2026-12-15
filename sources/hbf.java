@@ -1,37 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class hbf {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
-        }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case ov7.u0 /* 58 */:
-                    case ov7.v0 /* 59 */:
-                    case ov7.w0 /* 60 */:
-                    case ov7.x0 /* 61 */:
-                    case ov7.y0 /* 62 */:
-                    case ov7.z0 /* 63 */:
-                    case '@':
+    public static String a(z61 z61Var) {
+        StringBuilder sb = new StringBuilder(z61Var.size());
+        for (int i = 0; i < z61Var.size(); i++) {
+            byte h = z61Var.h(i);
+            if (h == 34) {
+                sb.append("\\\"");
+            } else if (h == 39) {
+                sb.append("\\'");
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
                         break;
                     default:
-                        switch (charAt) {
-                            case ov7.b1 /* 91 */:
-                            case ov7.c1 /* 92 */:
-                            case ov7.d1 /* 93 */:
-                                break;
-                            default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            sb.append((char) ((h & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) h);
+                            break;
                         }
+                        break;
                 }
+            } else {
+                sb.append("\\\\");
             }
-            return false;
         }
-        return true;
+        return sb.toString();
     }
 }

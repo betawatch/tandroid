@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class ContentFrameLayout extends FrameLayout {
     public TypedValue a;
@@ -101,11 +101,11 @@ public class ContentFrameLayout extends FrameLayout {
         super.onDetachedFromWindow();
         ky2 ky2Var = this.n;
         if (ky2Var != null) {
-            bq bqVar = (bq) ((rjd) ky2Var).a;
+            bq bqVar = (bq) ((akd) ky2Var).a;
             ActionBarOverlayLayout actionBarOverlayLayout = bqVar.s;
             if (actionBarOverlayLayout != null) {
                 actionBarOverlayLayout.e();
-                ActionMenuView actionMenuView = ((l7c) actionBarOverlayLayout.e).a.a;
+                ActionMenuView actionMenuView = ((s7c) actionBarOverlayLayout.e).a.a;
                 if (actionMenuView != null && (e9Var = actionMenuView.K) != null) {
                     e9Var.d();
                     b9 b9Var = e9Var.K;
@@ -124,13 +124,13 @@ public class ContentFrameLayout extends FrameLayout {
                 }
                 bqVar.F = null;
             }
-            zsc zscVar = bqVar.H;
-            if (zscVar != null) {
-                zscVar.b();
+            htc htcVar = bqVar.H;
+            if (htcVar != null) {
+                htcVar.b();
             }
-            h87 h87Var = bqVar.o(0).h;
-            if (h87Var != null) {
-                h87Var.c(true);
+            k87 k87Var = bqVar.o(0).h;
+            if (k87Var != null) {
+                k87Var.c(true);
             }
         }
     }

@@ -1,14 +1,22 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class uqa extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), bm.M(24.0f) + view.getHeight(), bm.M(24.0f));
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class uqa extends tna {
+    public final /* synthetic */ e Q2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uqa(Context context, String str, String str2, yxb yxbVar, e eVar) {
+        super(context, null, str, false, str2, false, yxbVar);
+        this.Q2 = eVar;
+    }
+
+    @Override // tna
+    public final void G0(to6 to6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        bm.g3(new iy8(this.Q2, to6Var, i, (byte) 12), 100L);
     }
 }

@@ -1,64 +1,77 @@
 // default package
 
-import java.util.List;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class uld extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public final class uld extends bkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final kmd d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uld(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
+    public uld(kmd kmdVar, int i) {
+        super((byte) 6);
+        int size = kmdVar.size();
+        plf.b(i, size);
+        this.b = size;
+        this.c = i;
+        this.d = kmdVar;
+    }
+
+    public final Object a(int i) {
+        return this.d.get(i);
     }
 
     @Override // java.util.ListIterator
     public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((tmd) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
-        }
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
     }
 
     @Override // java.util.ListIterator
     public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            g95.p();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
     @Override // java.util.ListIterator
     public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+        return this.c;
     }
 
     @Override // java.util.ListIterator
     public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
+        if (!hasPrevious()) {
+            g95.p();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
     @Override // java.util.ListIterator
     public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
+        return this.c - 1;
     }
 
     @Override // java.util.ListIterator
     public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uld(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+        throw new UnsupportedOperationException();
     }
 }

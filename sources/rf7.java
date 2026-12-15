@@ -1,140 +1,85 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rf7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ij7 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ long f;
-    public final /* synthetic */ int g;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int i;
-    public final /* synthetic */ int j;
-    public final /* synthetic */ int k;
-    public final /* synthetic */ int l;
-    public final /* synthetic */ int m;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ long o;
-    public final /* synthetic */ int p;
-    public final /* synthetic */ boolean q;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ boolean s;
-    public final /* synthetic */ boolean t;
+public final /* synthetic */ class rf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lj7 b;
+    public final /* synthetic */ to6 c;
 
-    public /* synthetic */ rf7(ij7 ij7Var, int i, int i2, long j, long j2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = ij7Var;
-        this.c = i;
-        this.d = i2;
-        this.e = j;
-        this.f = j2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
+    public /* synthetic */ rf7(lj7 lj7Var, to6 to6Var, byte b) {
+        this.a = b;
+        this.b = lj7Var;
+        this.c = to6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.Message message;
+        byte b = 0;
         switch (this.a) {
             case 0:
-                ij7 ij7Var = this.b;
-                long j = this.e;
-                long j2 = this.f;
-                int i2 = this.c;
-                int i3 = this.d;
-                int i4 = this.g;
-                int i5 = this.h;
-                int i6 = this.i;
-                int i7 = this.j;
-                int i8 = this.k;
-                int i9 = this.l;
-                int i10 = this.m;
-                int i11 = this.n;
-                long j3 = this.o;
-                int i12 = this.p;
-                boolean z = this.q;
-                int i13 = this.r;
-                boolean z2 = this.s;
-                boolean z3 = this.t;
-                if (tLObject == null) {
-                    if (tL_error != null && "SHORTCUT_INVALID".equals(tL_error.text)) {
-                        ij7Var.V3(new TLRPC.TL_messages_messages(), 0, j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
-                        break;
-                    }
-                } else {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    if (!(messages_messages instanceof TLRPC.TL_messages_messagesNotModified)) {
-                        ij7Var.V3(messages_messages, messages_messages.messages.size(), j, j2, i2, i3, i4, false, i5, i6, i7, i8, i9, i10, false, i11, j3, i12, z, i13, z2, z3, null);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (tLObject != null) {
-                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
-                    if (!(messages_messages2 instanceof TLRPC.TL_messages_messagesNotModified)) {
-                        int i14 = this.d;
-                        if (i14 == 0 || messages_messages2.messages.isEmpty()) {
-                            i = this.c;
-                        } else {
-                            i = ((TLRPC.Message) o40.h(1, messages_messages2.messages)).id;
-                            int size = messages_messages2.messages.size() - 1;
-                            while (true) {
-                                if (size >= 0) {
-                                    TLRPC.Message message = messages_messages2.messages.get(size);
-                                    if (message.date > i14) {
-                                        i = message.id;
-                                    } else {
-                                        size--;
+                lj7 lj7Var = this.b;
+                to6 to6Var = this.c;
+                px7 notificationsController = lj7Var.getNotificationsController();
+                notificationsController.getClass();
+                if (to6Var.m() != 0) {
+                    for (int i = 0; i < to6Var.m(); i++) {
+                        ArrayList arrayList = (ArrayList) to6Var.n(i);
+                        if (arrayList != null) {
+                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                ab7 ab7Var = (ab7) arrayList.get(i2);
+                                if (ab7Var != null && (message = ab7Var.k) != null) {
+                                    TLRPC.MessageAction messageAction = message.action;
+                                    if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
+                                        TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
+                                        if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
+                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, ab7Var.f1());
+                                        }
                                     }
                                 }
                             }
                         }
-                        this.b.V3(messages_messages2, messages_messages2.messages.size(), this.e, this.f, this.g, i, i14, false, this.h, this.i, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
-                        break;
+                    }
+                    new ArrayList(0);
+                    px7.l0.b(new fl7(notificationsController, to6Var, (byte) 25));
+                }
+                z8c z8cVar = lj7Var.j4;
+                z8cVar.getClass();
+                HashSet hashSet = new HashSet();
+                for (int i3 = 0; i3 < to6Var.m(); i3++) {
+                    ArrayList arrayList2 = (ArrayList) to6Var.n(i3);
+                    for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) z8cVar.e.f(z8c.p(((ab7) arrayList2.get(i4)).f1(), -ab7.B0(((ab7) arrayList2.get(i4)).k)));
+                        if (tL_forumTopic != null) {
+                            tL_forumTopic.topMessage = ((ab7) arrayList2.get(i4)).k;
+                            hashSet.add(Long.valueOf(-ab7.B0(((ab7) arrayList2.get(i4)).k)));
+                        }
                     }
                 }
+                Iterator it = hashSet.iterator();
+                while (it.hasNext()) {
+                    z8cVar.y(((Long) it.next()).longValue(), true);
+                }
+                break;
+            case 1:
+                bm.f3(new rf7(this.b, this.c, b));
+                break;
+            default:
+                lj7 lj7Var2 = this.b;
+                to6 to6Var2 = this.c;
+                for (int i5 = 0; i5 < to6Var2.m(); i5++) {
+                    lj7Var2.A5(0, to6Var2.j(i5), (ArrayList) to6Var2.n(i5));
+                }
+                lj7Var2.getNotificationCenter().k(3, new Object[0]);
                 break;
         }
-    }
-
-    public /* synthetic */ rf7(ij7 ij7Var, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3) {
-        this.b = ij7Var;
-        this.e = j;
-        this.f = j2;
-        this.c = i;
-        this.d = i2;
-        this.g = i3;
-        this.h = i4;
-        this.i = i5;
-        this.j = i6;
-        this.k = i7;
-        this.l = i8;
-        this.m = i9;
-        this.n = i10;
-        this.o = j3;
-        this.p = i11;
-        this.q = z;
-        this.r = i12;
-        this.s = z2;
-        this.t = z3;
     }
 }

@@ -1,72 +1,54 @@
 // default package
 
+import android.graphics.RectF;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class az8 extends rg9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
+public final class az8 extends nb6 {
+    public final /* synthetic */ ProfileActivity I;
 
-    public /* synthetic */ az8(ProfileActivity profileActivity, byte b) {
-        this.a = b;
-        this.b = profileActivity;
+    public az8(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
-    @Override // rg9
-    public final void a(RecyclerView recyclerView, int i) {
-        View m;
-        byte b = this.a;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
-                    break;
+    @Override // nb6, pg9
+    public final int n0(int i, yj2 yj2Var, bh9 bh9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.G0) {
+            int top = m.getTop() - profileActivity.o2();
+            if (profileActivity.p2) {
+                if (i >= top) {
+                    profileActivity.p2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
+                    i /= 2;
                 }
-                break;
-            default:
-                if (i == 1) {
-                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
+            } else if (top > i) {
+                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !bm.D1() && ((!profileActivity.o2 && !bm.R1()) || profileActivity.J0)) {
+                    profileActivity.p2 = profileActivity.K2 == null;
                 }
-                if (profileActivity.G0 && i != 2) {
-                    profileActivity.G0 = false;
-                }
-                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
-                    profileActivity.L3(m, 0.0f);
-                }
-                fva fvaVar = profileActivity.U0;
-                if (fvaVar != null) {
-                    boolean z = i != 0;
-                    profileActivity.z1 = z;
-                    fvaVar.setEnabled((z || profileActivity.q2) ? false : true);
-                }
-                sy8 sy8Var = profileActivity.O;
-                boolean z2 = profileActivity.a.J1;
-                sy8Var.getClass();
-                break;
+                i = top;
+            }
         }
+        if (!profileActivity.O1 || profileActivity.a.Q0) {
+            return super.n0(i, yj2Var, bh9Var);
+        }
+        return 0;
     }
 
-    @Override // rg9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ProfileActivity profileActivity = this.b;
-                sm5 sm5Var = profileActivity.X;
-                if (sm5Var != null) {
-                    sm5Var.f(true);
-                }
-                profileActivity.M1();
-                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
-                    profileActivity.i2(false);
-                }
-                sy8 sy8Var = profileActivity.O;
-                sy8Var.setPinnedToTop(sy8Var.getY() <= 0.0f);
-                profileActivity.U3();
-                break;
-        }
+    @Override // nb6, pg9
+    public final boolean x0() {
+        return this.I.r0 != null;
+    }
+
+    @Override // nb6
+    public final void y0(bh9 bh9Var, int[] iArr) {
+        super.y0(bh9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.s7;
+        iArr[0] = Math.max(i, this.I.m2());
     }
 }

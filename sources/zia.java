@@ -1,24 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zia extends rz2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ aja b;
-    public int c;
+public final class zia {
+    public final fja a;
+    public final rs b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zia(aja ajaVar, rz2 rz2Var) {
-        super(rz2Var);
-        this.b = ajaVar;
+    public zia(fja fjaVar, rs rsVar) {
+        this.a = fjaVar;
+        this.b = rsVar;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.a(this);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof zia)) {
+            return false;
+        }
+        zia ziaVar = (zia) obj;
+        return this.a.equals(ziaVar.a) && this.b.equals(ziaVar.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + (h84.b.hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "SessionEvent(eventType=" + h84.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

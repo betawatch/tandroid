@@ -1,53 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class gjb extends ve3 {
-    public final /* synthetic */ ljb F;
-
-    public gjb(ljb ljbVar) {
-        this.F = ljbVar;
-    }
-
-    @Override // ve3
-    public final void M() {
-        ljb ljbVar = this.F;
-        rjb rjbVar = ljbVar.a0;
-        int i = rjb.T1;
-        rjbVar.b.invalidate();
-        ljbVar.e.invalidate();
-    }
-
-    @Override // ve3
-    public final void O() {
-        ljb ljbVar = this.F;
-        rjb rjbVar = ljbVar.a0;
-        int i = rjb.T1;
-        rjbVar.b.invalidate();
-        ljbVar.e.invalidate();
-    }
-
-    @Override // ve3
-    public final void P(bh9 bh9Var) {
-        ljb ljbVar = this.F;
-        rjb rjbVar = ljbVar.a0;
-        int i = rjb.T1;
-        rjbVar.b.invalidate();
-        ljbVar.e.invalidate();
-        ljbVar.f.invalidate();
-    }
-
-    @Override // ve3
-    public final void Q() {
-        ljb ljbVar = this.F;
-        rjb rjbVar = ljbVar.a0;
-        int i = rjb.T1;
-        rjbVar.b.invalidate();
-        ljbVar.e.invalidate();
-    }
-
-    @Override // qva
-    public final boolean t(bh9 bh9Var) {
-        return true;
-    }
+public interface gjb {
+    void c(wjb wjbVar, boolean z, boolean z2, boolean z3, boolean z4, TLRPC.InputPeer inputPeer, int i, seb sebVar, x8b x8bVar);
 }

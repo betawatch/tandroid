@@ -1,51 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.util.Log;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ipd extends kpd {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ kpd r;
+public final class ipd extends gtd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ ui9 s;
+    public final /* synthetic */ Object t;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ipd(kpd kpdVar, int i, int i2) {
-        super((byte) 0);
-        this.r = kpdVar;
-        this.h = i;
-        this.n = i2;
+    public ipd(ui9 ui9Var, int[] iArr) {
+        super(ui9Var, true);
+        this.r = (byte) 0;
+        this.s = ui9Var;
+        this.t = iArr;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        lif.a(i, this.n);
-        return this.r.get(i + this.h);
+    @Override // gtd
+    public final void n() {
+        byte b = this.r;
+        Object obj = this.t;
+        ui9 ui9Var = this.s;
+        switch (b) {
+            case 0:
+                sod sodVar = ui9Var.c;
+                zod o = o();
+                int[] iArr = (int[]) obj;
+                sodVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = sodVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
+                    jSONObject.put("mediaSessionId", sodVar.p());
+                    JSONArray jSONArray = new JSONArray();
+                    for (int i : iArr) {
+                        jSONArray.put(i);
+                    }
+                    jSONObject.put("itemIds", jSONArray);
+                } catch (JSONException unused) {
+                }
+                sodVar.n(l, jSONObject.toString());
+                sodVar.s.a(l, o);
+                break;
+            case 1:
+                sod sodVar2 = ui9Var.c;
+                zod o2 = o();
+                pz6 pz6Var = (pz6) obj;
+                sodVar2.getClass();
+                MediaInfo mediaInfo = pz6Var.a;
+                i07 i07Var = pz6Var.b;
+                if (mediaInfo != null || i07Var != null) {
+                    long[] jArr = pz6Var.f;
+                    JSONObject jSONObject2 = new JSONObject();
+                    try {
+                        MediaInfo mediaInfo2 = pz6Var.a;
+                        if (mediaInfo2 != null) {
+                            jSONObject2.put("media", mediaInfo2.b());
+                        }
+                        if (i07Var != null) {
+                            jSONObject2.put("queueData", i07Var.b());
+                        }
+                        jSONObject2.putOpt("autoplay", pz6Var.c);
+                        long j = pz6Var.d;
+                        if (j != -1) {
+                            Pattern pattern = ef1.a;
+                            jSONObject2.put("currentTime", j / 1000.0d);
+                        }
+                        jSONObject2.put("playbackRate", pz6Var.e);
+                        jSONObject2.putOpt("credentials", pz6Var.r);
+                        jSONObject2.putOpt("credentialsType", pz6Var.s);
+                        jSONObject2.putOpt("atvCredentials", pz6Var.w);
+                        jSONObject2.putOpt("atvCredentialsType", pz6Var.x);
+                        if (jArr != null) {
+                            JSONArray jSONArray2 = new JSONArray();
+                            for (int i2 = 0; i2 < jArr.length; i2++) {
+                                jSONArray2.put(i2, jArr[i2]);
+                            }
+                            jSONObject2.put("activeTrackIds", jSONArray2);
+                        }
+                        jSONObject2.putOpt("customData", pz6Var.n);
+                        jSONObject2.put("requestId", pz6Var.y);
+                    } catch (JSONException e) {
+                        bl6 bl6Var = pz6.E;
+                        Log.e(bl6Var.a, bl6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
+                        jSONObject2 = new JSONObject();
+                    }
+                    long l2 = sodVar2.l();
+                    try {
+                        jSONObject2.put("requestId", l2);
+                        jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
+                    } catch (JSONException unused2) {
+                    }
+                    sodVar2.n(l2, jSONObject2.toString());
+                    sodVar2.j.a(l2, o2);
+                    break;
+                } else {
+                    gi6.j("MediaInfo and MediaQueueData should not be both null");
+                    break;
+                }
+            default:
+                sod sodVar3 = ui9Var.c;
+                zod o3 = o();
+                sodVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = sodVar3.l();
+                long j2 = ((v27) obj).a;
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
+                    jSONObject3.put("mediaSessionId", sodVar3.p());
+                    Pattern pattern2 = ef1.a;
+                    jSONObject3.put("currentTime", j2 / 1000.0d);
+                } catch (JSONException unused3) {
+                }
+                sodVar3.n(l3, jSONObject3.toString());
+                sodVar3.g = Long.valueOf(j2);
+                sodVar3.m.a(l3, new qgc(sodVar3, o3, (byte) 11));
+                break;
+        }
     }
 
-    @Override // hod
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // hod
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // hod
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // kpd, java.util.List
-    /* renamed from: l */
-    public final kpd subList(int i, int i2) {
-        lif.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ipd(ui9 ui9Var, Object obj, byte b) {
+        super(ui9Var, false);
+        this.r = b;
+        this.s = ui9Var;
+        this.t = obj;
     }
 }

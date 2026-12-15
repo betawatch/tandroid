@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tb1 implements ov3 {
+public final /* synthetic */ class tb1 implements qv3 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zb1 b;
 
@@ -11,8 +11,8 @@ public final /* synthetic */ class tb1 implements ov3 {
         this.b = zb1Var;
     }
 
-    @Override // ov3
-    public final void a(jza jzaVar, float f, float f2) {
+    @Override // qv3
+    public final void a(mza mzaVar, float f, float f2) {
         byte b = this.a;
         zb1 zb1Var = this.b;
         switch (b) {

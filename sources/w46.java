@@ -1,46 +1,49 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class w46 extends gw1 {
-    public final /* synthetic */ h56 Yd;
+public final class w46 implements t58 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wvb b;
+    public final /* synthetic */ float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w46(h56 h56Var) {
-        super(null);
-        this.Yd = h56Var;
+    public /* synthetic */ w46(wvb wvbVar, float f, byte b) {
+        this.a = b;
+        this.b = wvbVar;
+        this.c = f;
     }
 
-    @Override // gw1
-    public final boolean U7() {
-        return false;
+    @Override // t58
+    public final void K1(float f) {
+        byte b = this.a;
+        float f2 = this.c;
+        wvb wvbVar = this.b;
+        switch (b) {
+            case 0:
+                wvbVar.B0 = true;
+                wvbVar.setBaseFontSize((int) (f2 * f));
+                break;
+            default:
+                wvbVar.B0 = true;
+                wvbVar.setBaseFontSize((int) (f2 * f));
+                break;
+        }
     }
 
-    @Override // gw1, r02
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, fx5
-    public final Activity getParentActivity() {
-        return bm.X(this.Yd.getContext());
-    }
-
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final rxb getResourceProvider() {
-        return this.Yd.r1;
-    }
-
-    @Override // gw1, r02
-    public final TLRPC.User h() {
-        return wkc.h(this.currentAccount).f();
-    }
-
-    @Override // gw1, org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return false;
+    @Override // t58
+    public final float get() {
+        float baseFontSize;
+        float f;
+        switch (this.a) {
+            case 0:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+            default:
+                baseFontSize = this.b.getBaseFontSize();
+                f = this.c;
+                break;
+        }
+        return baseFontSize / f;
     }
 }

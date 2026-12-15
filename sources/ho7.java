@@ -1,27 +1,48 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ho7 {
-    public final obc a;
-    public final xbc b;
-    public final wbc c;
-    public final ggc d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public fs4 h;
+public final class ho7 extends v06 {
+    public final long e;
+    public final ArrayList f;
+    public final ArrayList g;
 
-    public ho7(obc obcVar, xbc xbcVar, wbc wbcVar) {
-        this.a = obcVar;
-        this.b = xbcVar;
-        this.c = wbcVar;
-        int i = obcVar.b;
-        fs4 fs4Var = obcVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(fs4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(fs4Var.t) ? new ggc() : null;
+    public ho7(int i, long j) {
+        super(i, (byte) 1);
+        this.e = j;
+        this.f = new ArrayList();
+        this.g = new ArrayList();
+    }
+
+    @Override // v06
+    public final String toString() {
+        return v06.e(this.b) + " leaves: " + Arrays.toString(this.f.toArray()) + " containers: " + Arrays.toString(this.g.toArray());
+    }
+
+    public final ho7 u(int i) {
+        ArrayList arrayList = this.g;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            ho7 ho7Var = (ho7) arrayList.get(i2);
+            if (ho7Var.b == i) {
+                return ho7Var;
+            }
+        }
+        return null;
+    }
+
+    public final io7 v(int i) {
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            io7 io7Var = (io7) arrayList.get(i2);
+            if (io7Var.b == i) {
+                return io7Var;
+            }
+        }
+        return null;
     }
 }

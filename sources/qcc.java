@@ -1,36 +1,53 @@
 // default package
 
-import java.io.File;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class qcc implements kv7 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ ov7 b;
-    public final /* synthetic */ xa7 c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public final class qcc {
+    public final HashSet a = new HashSet();
+    public final HashMap b = new HashMap();
 
-    public qcc(String str, ov7 ov7Var, xa7 xa7Var, sd2 sd2Var) {
-        this.a = str;
-        this.b = ov7Var;
-        this.c = xa7Var;
+    public static String c(int i, String str) {
+        if (str.length() <= (i << 1) + 1) {
+            return str;
+        }
+        return str.substring(0, i) + "…" + str.substring(str.length() - i);
     }
 
-    @Override // kv7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (this.a.equals(objArr[0])) {
-            ov7 ov7Var = this.b;
-            int i3 = ov7.a2;
-            ov7Var.n(this, i3);
-            ov7Var.n(this, ov7.b2);
-            xa7 xa7Var = this.c;
-            if (i == i3 && objArr.length > 1) {
-                Object obj = objArr[1];
-                if (obj instanceof File) {
-                    tcc.D(xa7Var, ((File) obj).getAbsolutePath());
-                    return;
-                }
+    public final String a(String str) {
+        if (str == null) {
+            return null;
+        }
+        String str2 = (String) this.b.get(str);
+        return str2 == null ? str : str2;
+    }
+
+    public final void b(int i, ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            String str = (String) obj;
+            String c = c(i, str);
+            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap.put(c, arrayList2);
             }
-            tcc.r(xa7Var);
+            arrayList2.add(str);
+        }
+        for (ArrayList arrayList3 : hashMap.values()) {
+            if (arrayList3.size() == 1) {
+                String str2 = (String) arrayList3.get(0);
+                this.b.put(str2, c(i, str2));
+            } else {
+                b(i + 1, arrayList3);
+            }
         }
     }
 }

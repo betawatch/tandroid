@@ -1,46 +1,43 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class c8b extends ol8 {
-    public final /* synthetic */ mf0 a;
-    public final /* synthetic */ LinearLayout b;
-    public final /* synthetic */ long c;
+public final /* synthetic */ class c8b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ w8b b;
 
-    public c8b(mf0 mf0Var, LinearLayout linearLayout, long j) {
-        this.a = mf0Var;
-        this.b = linearLayout;
-        this.c = j;
+    public /* synthetic */ c8b(w8b w8bVar, byte b) {
+        this.a = b;
+        this.b = w8bVar;
     }
 
-    @Override // ol8, ul8
-    public final boolean K() {
-        return true;
-    }
-
-    @Override // ol8, ul8
-    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        mf0 mf0Var = this.a;
-        ImageReceiver imageReceiver = mf0Var.getImageReceiver();
-        int[] iArr = new int[2];
-        mf0Var.getLocationInWindow(iArr);
-        vl8 vl8Var = new vl8();
-        vl8Var.b = iArr[0];
-        vl8Var.c = iArr[1];
-        vl8Var.d = this.b;
-        vl8Var.m = null;
-        vl8Var.a = imageReceiver;
-        if (z) {
-            vl8Var.e = imageReceiver.p();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
+        byte b = this.a;
+        w8b w8bVar = this.b;
+        switch (b) {
+            case 0:
+                if (w8bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    Q.showAsSheet(new j9b(), kh0Var);
+                    break;
+                }
+                break;
+            default:
+                if (w8bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
+                    kh0 kh0Var2 = new kh0();
+                    kh0Var2.a = true;
+                    Q2.showAsSheet(new j9b(), kh0Var2);
+                    break;
+                }
+                break;
         }
-        vl8Var.h = imageReceiver.z();
-        vl8Var.f = this.c;
-        vl8Var.j = 0;
-        vl8Var.i = 0;
-        return vl8Var;
     }
 }

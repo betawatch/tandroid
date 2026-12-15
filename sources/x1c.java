@@ -1,161 +1,42 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class x1c {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+public final class x1c implements x1a {
+    public final x1a a;
+    public final long b;
 
-    static {
-        String str = gmc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
+    public x1c(x1a x1aVar, long j) {
+        this.a = x1aVar;
+        this.b = j;
     }
 
-    public x1c() {
-        ha haVar = ha.c;
+    @Override // x1a
+    public final int a() {
+        return this.a.a();
     }
 
-    public final long a(int i2, int i3) {
-        fa a = ha.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
+    @Override // x1a
+    public final void b() {
+        this.a.b();
+    }
+
+    @Override // x1a
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override // x1a
+    public final int o(long j) {
+        return this.a.o(j - this.b);
+    }
+
+    @Override // x1a
+    public final int t(qq4 qq4Var, nc3 nc3Var, int i) {
+        int t = this.a.t(qq4Var, nc3Var, i);
+        if (t == -4) {
+            nc3Var.e += this.b;
         }
-        return -9223372036854775807L;
-    }
-
-    public final int b(long j2) {
-        fa a;
-        int i2;
-        ha haVar = ha.c;
-        long j3 = this.d;
-        int i3 = haVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i4 = 0;
-            while (i4 < i3) {
-                haVar.a(i4).getClass();
-                haVar.a(i4).getClass();
-                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
-                    break;
-                }
-                i4++;
-            }
-            if (i4 < i3) {
-                if (j3 != -9223372036854775807L) {
-                    haVar.a(i4).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i4;
-            }
-        }
-        return -1;
-    }
-
-    public final int c(long j2) {
-        int i2;
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        int i4 = i3 - 1;
-        if (i4 == i3 - 1) {
-            haVar.a(i4).getClass();
-        }
-        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
-            haVar.a(i4).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i4--;
-        }
-        if (i4 >= 0) {
-            fa a = haVar.a(i4);
-            int i5 = a.a;
-            if (i5 != -1) {
-                while (i2 < i5) {
-                    int i6 = a.d[i2];
-                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
-                }
-            }
-            return i4;
-        }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ha.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ha.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !x1c.class.equals(obj.getClass())) {
-            return false;
-        }
-        x1c x1cVar = (x1c) obj;
-        if (!Objects.equals(this.a, x1cVar.a) || !Objects.equals(this.b, x1cVar.b) || this.c != x1cVar.c || this.d != x1cVar.d || this.e != x1cVar.e || this.f != x1cVar.f) {
-            return false;
-        }
-        ha haVar = ha.c;
-        return haVar.equals(haVar);
-    }
-
-    public final boolean f(int i2) {
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        if (i2 != i3 - 1 || i2 != i3 - 1) {
-            return false;
-        }
-        haVar.a(i2).getClass();
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ha.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ha haVar = ha.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (ov7.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
-        Object obj2 = this.b;
-        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
-        long j2 = this.d;
-        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.e;
-        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+        return t;
     }
 }

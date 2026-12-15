@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class sw extends View implements xvb, ax {
+public final class sw extends View implements ewb, ax {
     public yw a;
     public TL_iv.pageBlockTitle b;
     public int c;
     public int d;
-    public final ep5 e;
+    public final gp5 e;
     public final ay f;
 
-    public sw(Activity activity, ep5 ep5Var, ay ayVar) {
+    public sw(Activity activity, gp5 gp5Var, ay ayVar) {
         super(activity);
-        this.e = ep5Var;
+        this.e = gp5Var;
         this.f = ayVar;
     }
 
@@ -32,7 +32,7 @@ public final class sw extends View implements xvb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return zs8.h(this.e, 18.0f, ywVar.m() + ywVar.s);
+        return ct8.h(this.e, 18.0f, ywVar.m() + ywVar.s);
     }
 
     @Override // ax
@@ -41,7 +41,7 @@ public final class sw extends View implements xvb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return zs8.D(this.e, 18.0f, ywVar.n() + ywVar.s);
+        return ct8.D(this.e, 18.0f, ywVar.n() + ywVar.s);
     }
 
     @Override // ax
@@ -50,14 +50,14 @@ public final class sw extends View implements xvb, ax {
         if (ywVar == null) {
             return -1;
         }
-        return zs8.D(this.e, 18.0f, ywVar.o() + ywVar.s);
+        return ct8.D(this.e, 18.0f, ywVar.o() + ywVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return zs8.a(this);
+        return ct8.a(this);
     }
 
-    @Override // xvb
+    @Override // ewb
     public final void j(ArrayList arrayList) {
         yw ywVar = this.a;
         if (ywVar != null) {
@@ -114,31 +114,31 @@ public final class sw extends View implements xvb, ax {
         sw swVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        ep5 ep5Var = this.e;
-        ep5Var.getClass();
+        gp5 gp5Var = this.e;
+        gp5Var.getClass();
         this.c = bm.M(18.0f);
         TL_iv.pageBlockTitle pageblocktitle = this.b;
         if (pageblocktitle != null) {
             if (pageblocktitle.first) {
-                ep5Var.getClass();
+                gp5Var.getClass();
                 i3 = bm.M(8.0f);
-                ep5Var.getClass();
+                gp5Var.getClass();
                 this.d = bm.M(16.0f);
             } else {
-                ep5Var.getClass();
+                gp5Var.getClass();
                 this.d = bm.M(8.0f);
                 i3 = 0;
             }
             TL_iv.RichText richText = this.b.text;
-            ep5 ep5Var2 = this.e;
-            int h = zs8.h(ep5Var2, 36.0f, size);
+            gp5 gp5Var2 = this.e;
+            int h = ct8.h(gp5Var2, 36.0f, size);
             TL_iv.pageBlockTitle pageblocktitle2 = this.b;
             ay ayVar = this.f;
             swVar = this;
-            yw n = o.n(ep5Var2, swVar, null, richText, h, 0, pageblocktitle2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : hab.a(), 0, this.f);
+            yw n = o.n(gp5Var2, swVar, null, richText, h, 0, pageblocktitle2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : kab.a(), 0, this.f);
             swVar.a = n;
             if (n != null) {
-                ep5Var.getClass();
+                gp5Var.getClass();
                 i3 += swVar.a.d.getHeight() + bm.M(16.0f);
                 yw ywVar = swVar.a;
                 ywVar.s = swVar.c;

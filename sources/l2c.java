@@ -1,21 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class l2c extends ss4 {
-    public final hz6 f;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader;
 
-    public l2c(a2c a2cVar, hz6 hz6Var) {
-        super(a2cVar);
-        this.f = hz6Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class l2c {
+    public final gn a;
+    public final int b;
+    public final short[] d;
+    public short e;
+    public final MediaExtractor f;
+    public final MediaFormat g;
+    public final long h;
+    public final FfmpegAudioWaveformLoader k;
+    public final /* synthetic */ s2c l;
+    public int c = 0;
+    public final Object i = new Object();
+    public boolean j = false;
+
+    public l2c(s2c s2cVar, String str, int i) {
+        this.l = s2cVar;
+        this.a = new gn(s2cVar, 0L, 600L, f73.h);
+        int i2 = 0;
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        this.f = mediaExtractor;
+        String str2 = null;
+        try {
+            mediaExtractor.setDataSource(str);
+            int trackCount = mediaExtractor.getTrackCount();
+            while (true) {
+                if (i2 < trackCount) {
+                    MediaFormat trackFormat = this.f.getTrackFormat(i2);
+                    str2 = trackFormat.getString("mime");
+                    if (str2 != null && str2.startsWith("audio/")) {
+                        this.f.selectTrack(i2);
+                        this.g = trackFormat;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+            MediaFormat mediaFormat = this.g;
+            if (mediaFormat != null) {
+                this.h = mediaFormat.getLong("durationUs") / 1000000;
+            }
+        } catch (Exception e) {
+            bg4.g(e, true);
+        }
+        int min = Math.min(Math.round((((this.h * 1000) / Math.min(s2cVar.h != null ? r8.e : !s2cVar.s.isEmpty() ? s2cVar.getBaseDuration() : s2cVar.F ? s2cVar.I : this.h * 1000, s2cVar.getMaxScrollDuration())) * i) / Math.round(bm.O(3.3333f))), 4000);
+        this.b = min;
+        this.d = new short[min];
+        if (this.h <= 0 || this.g == null) {
+            return;
+        }
+        if ("audio/mpeg".equals(str2) || "audio/mp3".equals(str2) || "audio/mp4a".equals(str2) || "audio/mp4a-latm".equals(str2)) {
+            this.k = new FfmpegAudioWaveformLoader(str, min, new f9b(this, (byte) 7));
+        } else {
+            Utilities.h.b(new cub(this, (byte) 11));
+        }
     }
 
-    @Override // ss4, a2c
-    public final z1c m(int i, z1c z1cVar, long j) {
-        super.m(i, z1cVar, j);
-        hz6 hz6Var = this.f;
-        z1cVar.b = hz6Var;
-        cz6 cz6Var = hz6Var.b;
-        return z1cVar;
+    public final void a() {
+        FfmpegAudioWaveformLoader ffmpegAudioWaveformLoader = this.k;
+        if (ffmpegAudioWaveformLoader != null) {
+            ffmpegAudioWaveformLoader.destroy();
+        }
+        Utilities.h.a(new cub(this, (byte) 11));
+        synchronized (this.i) {
+            this.j = true;
+        }
+    }
+
+    public final void b(short[] sArr, int i) {
+        for (int i2 = 0; i2 < i; i2++) {
+            int i3 = this.c + i2;
+            short[] sArr2 = this.d;
+            if (i3 >= sArr2.length) {
+                break;
+            }
+            sArr2[i3] = sArr[i2];
+            short s = this.e;
+            short s2 = sArr[i2];
+            if (s < s2) {
+                this.e = s2;
+            }
+        }
+        this.c += i;
+        this.l.invalidate();
     }
 }

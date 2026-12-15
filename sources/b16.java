@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class b16 extends ujc {
-    public final Object b;
-    public boolean c;
+public final class b16 extends v2 {
+    public static final b16 e = new b16(new Object[0]);
+    public final Object[] d;
 
-    public b16(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+    public b16(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            e95.p();
-            return null;
-        }
-        this.c = true;
-        return this.b;
+    @Override // v2
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

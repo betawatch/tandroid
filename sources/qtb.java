@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class qtb {
-    public oi9 a;
-    public boolean b;
-    public vb4[] c;
-    public char d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class qtb extends yd2 {
+    @Override // yd2
+    public final int getParentWidth() {
+        return ct8.E(128.0f, bm.q.x, 2);
+    }
 
-    public final qhd a() {
-        z6f.a("execute parameter required", this.a != null);
-        return new qhd(this, this.c, this.b, this.d);
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override // yd2
+    public final void i4() {
     }
 }

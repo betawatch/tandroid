@@ -1,148 +1,72 @@
 // default package
 
-import android.content.Context;
+import android.graphics.RectF;
+import android.location.Location;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class cj5 extends zf9 {
-    public final Context c;
-    public int d;
-    public final ArrayList e = new ArrayList();
-    public final /* synthetic */ ej5 f;
+public final /* synthetic */ class cj5 implements sf9, jj6 {
+    public final /* synthetic */ gj5 a;
 
-    public cj5(ej5 ej5Var, Context context) {
-        this.f = ej5Var;
-        this.c = context;
+    public /* synthetic */ cj5(gj5 gj5Var) {
+        this.a = gj5Var;
     }
 
-    @Override // fg9
-    public final void A(bh9 bh9Var) {
-        if (bh9Var.f == 2) {
-            ((hj5) bh9Var.a).a.getImageReceiver().c();
-        }
+    @Override // jj6
+    public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        gj5 gj5Var = this.a;
+        Location location = gj5Var.T;
+        location.setLatitude(messageMedia.geo.lat);
+        location.setLongitude(messageMedia.geo._long);
+        gj5Var.S = messageMedia.address;
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        int i = bh9Var.f;
-        if (i == 3 || i == 4) {
-            return true;
-        }
-        return i == 6 && this.f.P;
-    }
-
-    @Override // fg9
-    public final int b() {
-        return this.e.size();
-    }
-
-    @Override // fg9
-    public final int d(int i) {
-        return ((bj5) this.e.get(i)).a;
-    }
-
-    @Override // fg9
-    public final void f() {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        arrayList.add(new bj5(7, true));
-        arrayList.add(new bj5(0, true));
-        ej5 ej5Var = this.f;
-        if (ej5Var.O == 5) {
-            arrayList.add(new bj5(6, true));
-            arrayList.add(new bj5(5, fi6.M0(2131750542, null)));
-        } else {
-            arrayList.add(new bj5(4, true));
-            arrayList.add(new bj5(5, fi6.M0(2131749176, null)));
-        }
-        if (ej5Var.S != null) {
-            arrayList.add(new bj5(1, fi6.M0(2131753946, null)));
-            arrayList.add(new bj5(3, true));
-            arrayList.add(new bj5(0, true));
-        }
-        if (ej5Var.J.size() > 0) {
-            arrayList.add(new bj5(1, fi6.G(ej5Var.J.size(), "Members", new Object[0])));
-            this.d = arrayList.size();
-            for (int i = 0; i < ej5Var.J.size(); i++) {
-                arrayList.add(new bj5(2, true));
+    @Override // sf9
+    public final void g(float f, float f2, int i, View view) {
+        RectF rectF;
+        boolean z = view instanceof uwb;
+        gj5 gj5Var = this.a;
+        if (z) {
+            if (!bm.K1(gj5Var)) {
+                return;
             }
+            nj6 nj6Var = new nj6(4);
+            nj6Var.m0 = 0L;
+            nj6Var.M0 = new cj5(gj5Var);
+            gj5Var.presentFragment(nj6Var);
         }
-        super.f();
-    }
-
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        boolean z;
-        int i2 = bh9Var.f;
-        View view = bh9Var.a;
-        ArrayList arrayList = this.e;
-        ej5 ej5Var = this.f;
-        switch (i2) {
-            case 1:
-                ((tl5) view).setText(((bj5) arrayList.get(i)).c);
-                break;
-            case 2:
-                hj5 hj5Var = (hj5) view;
-                hj5Var.d(ej5Var.getMessagesController().X1((Long) ej5Var.J.get(i - this.d)), null, null);
-                hj5Var.setDrawDivider(i != arrayList.size() - 1);
-                break;
-            case 3:
-                ((nwb) view).b(ej5Var.S, false);
-                break;
-            case 4:
-                pub pubVar = (pub) view;
-                int i3 = ej5Var.V;
-                String M0 = i3 == 0 ? fi6.M0(2131747081, null) : fi6.c0(i3);
-                String M02 = fi6.M0(2131753836, null);
-                z = ((e) ej5Var).fragmentBeginToShow;
-                pubVar.u(M02, M0, z, R.drawable.msg_autodelete, false);
-                break;
-            case 5:
-                ((fvb) view).setText(((bj5) arrayList.get(i)).c);
-                break;
-            case 6:
-                pub pubVar2 = (pub) view;
-                pubVar2.n(R.drawable.msg_topics, fi6.M0(2131752241, null), true);
-                pubVar2.getCheckBox().setAlpha(0.75f);
-                break;
+        if (!(view instanceof wub) || gj5Var.O == 5) {
+            return;
         }
-    }
-
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        View view;
-        Context context = this.c;
-        if (i == 0) {
-            view = new wla(context, (ms9) null);
-        } else if (i == 1) {
-            tl5 tl5Var = new tl5(context);
-            tl5Var.setHeight(46);
-            view = tl5Var;
-        } else if (i == 2) {
-            view = new hj5(context, 0, 3, false);
-        } else if (i == 4) {
-            view = new pub(context);
-        } else if (i != 5) {
-            ej5 ej5Var = this.f;
-            if (i == 6) {
-                view = new pub(23, ej5Var.getResourceProvider(), this.c, false, true);
-            } else {
-                if (i == 7) {
-                    bm.E2(ej5Var.s);
-                    kf9 kf9Var = new kf9(ej5Var.s);
-                    kf9Var.q(false);
-                    return kf9Var;
-                }
-                view = new nwb(context);
-            }
+        wub wubVar = (wub) view;
+        j80 j80Var = new j80(gj5Var.getParentActivity(), null, new xl4((Object) gj5Var, (byte) 8), false, 1, gj5Var.getResourceProvider());
+        j80Var.u(gj5Var.V);
+        jo joVar = wubVar.c;
+        float d = joVar.d();
+        float height = wubVar.getHeight();
+        float M = bm.M(12.0f);
+        float max = Math.max(height, (M * 2.0f) + d);
+        float height2 = joVar.getHeight() / 2.0f;
+        if (hi6.a0) {
+            float f3 = -M;
+            float f4 = height / 2.0f;
+            rectF = new RectF(f3, height2 - f4, max + f3, height2 + f4);
         } else {
-            view = new fvb(context);
+            float f5 = height / 2.0f;
+            rectF = new RectF((joVar.getWidth() + M) - max, height2 - f5, joVar.getWidth() + M, height2 + f5);
         }
-        return new kf9(view);
+        gj5Var.showSimpleMenu(joVar, rectF, -bm.M(8.0f), bm.M(8.0f), (ActionBarPopupWindow$ActionBarPopupWindowLayout) j80Var.b, true, null);
+    }
+
+    @Override // sf9
+    public final boolean z(View view) {
+        return false;
+    }
+
+    @Override // sf9
+    public final void l(View view, float f, float f2) {
     }
 }

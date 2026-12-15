@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class tf1 {
     public final Paint a;
@@ -25,8 +25,8 @@ public final class tf1 {
     public boolean l;
     public float m;
     public float n;
-    public aqc o;
-    public dl8 p;
+    public iqc o;
+    public gl8 p;
 
     public tf1(int i, int i2, int i3) {
         Paint paint = new Paint(1);
@@ -70,7 +70,7 @@ public final class tf1 {
         int[] iArr = {0, hp2.o(i, i2), 0};
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         this.b = new LinearGradient(0.0f, 0.0f, f, 0.0f, iArr, (float[]) null, tileMode);
-        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, hp2.o(i, ov7.h3), 0}, (float[]) null, tileMode);
+        this.d = new LinearGradient(0.0f, 0.0f, f, 0.0f, new int[]{0, hp2.o(i, rv7.h3), 0}, (float[]) null, tileMode);
         this.a.setShader(this.b);
         this.c.setShader(this.d);
     }
@@ -89,9 +89,9 @@ public final class tf1 {
                     this.g = f;
                     if (f > this.m) {
                         this.g = 0.0f;
-                        dl8 dl8Var = this.p;
-                        if (dl8Var != null) {
-                            dl8Var.run();
+                        gl8 gl8Var = this.p;
+                        if (gl8Var != null) {
+                            gl8Var.run();
                         }
                     }
                     this.h = currentTimeMillis;
@@ -110,10 +110,10 @@ public final class tf1 {
     }
 
     public tf1(int i, int i2) {
-        this(i, i2, ov7.p2);
+        this(i, i2, rv7.p2);
     }
 
     public tf1() {
-        this(64, ov7.h3, ov7.p2);
+        this(64, rv7.h3, rv7.p2);
     }
 }

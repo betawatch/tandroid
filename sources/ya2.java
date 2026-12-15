@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ya2 implements vd, ql7, hj6, nl7 {
+public final /* synthetic */ class ya2 implements vd, tl7, jj6, ql7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ fb2 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class ya2 implements vd, ql7, hj6, nl7 {
         this.b = fb2Var;
     }
 
-    @Override // hj6
+    @Override // jj6
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
         tL_channelLocation.address = messageMedia.address;
@@ -26,10 +26,10 @@ public final /* synthetic */ class ya2 implements vd, ql7, hj6, nl7 {
         fb2Var.getMessagesController().e3(0, fb2Var.w0, true);
     }
 
-    @Override // nl7
+    @Override // ql7
     public final void n(boolean z) {
         boolean R1 = bm.R1();
-        int i = ov7.s;
+        int i = rv7.s;
         fb2 fb2Var = this.b;
         if (R1) {
             fb2Var.getNotificationCenter().k(i, Long.valueOf(-fb2Var.w0));
@@ -37,7 +37,7 @@ public final /* synthetic */ class ya2 implements vd, ql7, hj6, nl7 {
             fb2Var.getNotificationCenter().k(i, new Object[0]);
         }
         fb2Var.finishFragment();
-        fb2Var.getNotificationCenter().k(ov7.L2, Long.valueOf(-fb2Var.x0.id), null, fb2Var.x0, Boolean.valueOf(z));
+        fb2Var.getNotificationCenter().k(rv7.L2, Long.valueOf(-fb2Var.x0.id), null, fb2Var.x0, Boolean.valueOf(z));
     }
 
     @Override // vd
@@ -60,7 +60,7 @@ public final /* synthetic */ class ya2 implements vd, ql7, hj6, nl7 {
         }
     }
 
-    @Override // ql7
+    @Override // tl7
     public final void run(long j) {
         byte b = this.a;
         fb2 fb2Var = this.b;

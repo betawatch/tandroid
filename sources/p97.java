@@ -1,24 +1,18 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class p97 {
+    public final gw4 a;
+    public final gs2 b;
+    public final eab c;
+    public final d03 d;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class p97 extends bn {
-    public final /* synthetic */ s97 a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p97(s97 s97Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = s97Var;
-    }
-
-    @Override // bn, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+    public p97(gw4 gw4Var, gs2 gs2Var, eab eabVar, d03 d03Var) {
+        d03Var.getClass();
+        this.a = gw4Var;
+        this.b = gs2Var;
+        this.c = eabVar;
+        this.d = d03Var;
     }
 }

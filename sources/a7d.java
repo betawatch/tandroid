@@ -1,53 +1,19 @@
 // default package
 
-import android.app.Activity;
-import android.net.Uri;
-import com.google.android.gms.tasks.OnSuccessListener;
-import org.telegram.utils.twidget.w;
+import java.io.File;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class a7d implements OnSuccessListener, vd, gbd {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class a7d {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
 
-    public /* synthetic */ a7d(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
-    }
-
-    @Override // vd
-    public final void o(de deVar, int i) {
-        v11.r((Activity) this.a, Uri.parse((String) this.b), true, false);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        mo2 mo2Var = (mo2) this.a;
-        o61 o61Var = (o61) this.b;
-        zf4.b("wear-auth: /token delivered to " + ((String) mo2Var.e));
-        o61Var.setLoading(false);
-        c7d.d = null;
-        vy0 vy0Var = c7d.c;
-        if (vy0Var != null) {
-            vy0Var.dismiss();
-            c7d.c = null;
-        }
-    }
-
-    @Override // gbd
-    public final Object run() {
-        w wVar = (w) this.a;
-        byte[] bArr = (byte[]) this.b;
-        synchronized (wVar) {
-            if (bArr != null) {
-                if (wVar.d.size() + bArr.length <= 16777216) {
-                    wVar.d.write(bArr, 0, bArr.length);
-                }
-            }
-            wVar.d.reset();
-            throw new IllegalStateException("Widget engine: argument too large");
-        }
-        return null;
+    public a7d(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
     }
 }

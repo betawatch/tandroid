@@ -1,39 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class sba extends FrameLayout {
-    public final rxb a;
-    public final TextView b;
+public final class sba extends ReplacementSpan {
+    public final byte a;
 
-    public sba(Context context, rxb rxbVar) {
-        super(context);
-        this.a = rxbVar;
-        xyb.h(vxb.Y6, rxbVar, this);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        zu2.r(textView, 1, 14.0f);
-        xyb.X(textView, vxb.Z6, rxbVar);
-        textView.setGravity((fi6.a0 ? 5 : 3) | 16);
-        addView(textView, x2f.d(-1, -1.0f, (fi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    /* JADX WARN: Multi-variable type inference failed */
+    public sba(int i) {
+        this.a = i;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.a);
     }
 
-    public void setLetter(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        xyb.X(this.b, i, this.a);
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

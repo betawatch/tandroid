@@ -1,25 +1,35 @@
 // default package
 
-import android.graphics.PointF;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class n79 {
-    public final String a;
-    public final PointF[] b;
-    public final float c;
-    public final float d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n79 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ long d;
 
-    public n79(String str, PointF[] pointFArr) {
-        this.a = str;
-        this.b = pointFArr;
-        float f = 0.0f;
-        float f2 = 0.0f;
-        for (PointF pointF : pointFArr) {
-            f += pointF.x;
-            f2 += pointF.y;
+    public /* synthetic */ n79(String str, String str2, long j, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = str2;
+        this.d = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        String str = this.c;
+        String str2 = this.b;
+        switch (b) {
+            case 0:
+                PushListenerController.lambda$processRemoteMessage$6(str2, str, j);
+                break;
+            default:
+                PushListenerController.lambda$processRemoteMessage$7(str2, str, j);
+                break;
         }
-        this.c = f / pointFArr.length;
-        this.d = f2 / pointFArr.length;
     }
 }

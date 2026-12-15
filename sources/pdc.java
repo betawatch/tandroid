@@ -1,40 +1,24 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pdc extends fg9 {
-    public Context c;
-    public View d;
-    public int e;
+public final class pdc extends xdc {
+    public final /* synthetic */ cub P1;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pdc(Context context, String str, String str2, CharSequence charSequence, cub cubVar) {
+        super(context, str, str2, charSequence, null, 0, false, null);
+        this.P1 = cubVar;
+    }
+
+    @Override // xdc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        cub cubVar = this.P1;
+        if (cubVar != null) {
+            cubVar.run();
         }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
-
-    @Override // fg9
-    public final int b() {
-        return 2;
-    }
-
-    @Override // fg9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new kf9(new odc(this.c, (byte) 0)) : new kf9(this.d);
     }
 }

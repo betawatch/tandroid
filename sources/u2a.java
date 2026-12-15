@@ -1,45 +1,46 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.app.Application;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class u2a extends w2a {
-    public final /* synthetic */ TLRPC.User b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class u2a {
+    public static final List a = fo2.b(Application.class, l2a.class);
+    public static final List b = fo2.a(l2a.class);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u2a(String str, TLRPC.User user) {
-        super(str);
-        this.b = user;
-    }
-
-    @Override // w2a
-    public final String b() {
-        return klc.r(this.b);
-    }
-
-    @Override // w2a
-    public final void c(e eVar) {
-        TLRPC.User user = this.b;
-        if (user.id != wkc.h(wkc.t0).e()) {
-            eVar.presentFragment(ProfileActivity.b3(user.id));
-            return;
+    public static final Constructor a(Class cls, List list) {
+        list.getClass();
+        Constructor<?>[] constructors = cls.getConstructors();
+        constructors.getClass();
+        for (Constructor<?> constructor : constructors) {
+            Class<?>[] parameterTypes = constructor.getParameterTypes();
+            parameterTypes.getClass();
+            List h = st.h(parameterTypes);
+            if (list.equals(h)) {
+                return constructor;
+            }
+            if (list.size() == h.size() && h.containsAll(list)) {
+                throw new UnsupportedOperationException("Class " + cls.getSimpleName() + " must have parameters in the proper order: " + list);
+            }
         }
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", user.id);
-        bundle.putBoolean("my_profile", true);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
+        return null;
     }
 
-    @Override // w2a
-    public final void d(ImageReceiver imageReceiver) {
-        ad0 ad0Var = new ad0((rxb) null);
-        TLRPC.User user = this.b;
-        ad0Var.q(user);
-        imageReceiver.U(user, ad0Var, null);
+    public static final wrc b(Class cls, Constructor constructor, Object... objArr) {
+        try {
+            return (wrc) constructor.newInstance(Arrays.copyOf(objArr, objArr.length));
+        } catch (IllegalAccessException e) {
+            gy9.d("Failed to access ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            throw new RuntimeException("A " + cls + " cannot be instantiated.", e2);
+        } catch (InvocationTargetException e3) {
+            nfc.h("An exception happened in constructor of " + cls, e3.getCause());
+            return null;
+        }
     }
 }

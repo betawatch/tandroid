@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class dx8 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+    public static final cx8 Companion = new cx8();
+    public final int a;
+    public final String b;
 
-    public dx8(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    public /* synthetic */ dx8(int i, int i2, String str) {
+        if (3 != (i & 3)) {
+            f7f.a(i, 3, bx8.a.d());
+            throw null;
+        }
+        this.a = i2;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
@@ -23,14 +24,20 @@ public final class dx8 {
             return false;
         }
         dx8 dx8Var = (dx8) obj;
-        return this.a.equals(dx8Var.a) && this.b == dx8Var.b && this.c == dx8Var.c && this.d == dx8Var.d;
+        return this.a == dx8Var.a && dy5.a(this.b, dx8Var.b);
     }
 
     public final int hashCode() {
-        return (((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + (this.d ? 1231 : 1237);
+        return this.b.hashCode() + (this.a * 31);
     }
 
     public final String toString() {
-        return "ProcessDetails(processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", isDefaultProcess=" + this.d + ')';
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public dx8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

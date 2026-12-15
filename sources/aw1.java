@@ -7,7 +7,7 @@ import java.util.Random;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aw1 implements ResultCallback, vd {
     public final /* synthetic */ int a;
@@ -16,62 +16,62 @@ public final /* synthetic */ class aw1 implements ResultCallback, vd {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ aw1(ew1 ew1Var, c24 c24Var, boolean z, un7 un7Var, int i) {
+    public /* synthetic */ aw1(ew1 ew1Var, e24 e24Var, boolean z, xn7 xn7Var, int i) {
         this.c = ew1Var;
-        this.d = c24Var;
+        this.d = e24Var;
         this.b = z;
-        this.e = un7Var;
+        this.e = xn7Var;
         this.a = i;
     }
 
     @Override // vd
     public final void o(de deVar, int i) {
-        lb4 lb4Var = (lb4) this.c;
-        hb4 hb4Var = (hb4) this.d;
-        xa7 xa7Var = (xa7) this.e;
-        if (hb4Var.getText().toString().length() > this.a) {
-            bm.C3(hb4Var);
+        nb4 nb4Var = (nb4) this.c;
+        jb4 jb4Var = (jb4) this.d;
+        ab7 ab7Var = (ab7) this.e;
+        if (jb4Var.getText().toString().length() > this.a) {
+            bm.C3(jb4Var);
             return;
         }
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {hb4Var.getText()};
-        tL_textWithEntities.entities = my6.d0(lb4Var.a).Y(charSequenceArr, true, true);
+        CharSequence[] charSequenceArr = {jb4Var.getText()};
+        tL_textWithEntities.entities = py6.d0(nb4Var.a).Y(charSequenceArr, true, true);
         CharSequence charSequence = charSequenceArr[0];
         tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
-        lb4Var.a(xa7Var, tL_textWithEntities, this.b);
+        nb4Var.a(ab7Var, tL_textWithEntities, this.b);
         deVar.dismiss();
     }
 
     @Override // org.telegram.tgnet.ResultCallback
     public final void onComplete(Object obj) {
         ew1 ew1Var = (ew1) this.c;
-        c24 c24Var = (c24) this.d;
-        un7 un7Var = (un7) this.e;
+        e24 e24Var = (e24) this.d;
+        xn7 xn7Var = (xn7) this.e;
         Pair pair = (Pair) obj;
         if (pair != null) {
             long longValue = ((Long) pair.first).longValue();
-            Bitmap bitmap = ((n5d) pair.second).a;
-            c24 c24Var2 = ew1Var.f;
-            if (c24Var2 == null || longValue != c24Var2.h(ew1Var.j ? 1 : 0) || bitmap == null) {
+            Bitmap bitmap = ((x5d) pair.second).a;
+            e24 e24Var2 = ew1Var.f;
+            if (e24Var2 == null || longValue != e24Var2.h(ew1Var.j ? 1 : 0) || bitmap == null) {
                 return;
             }
             ValueAnimator valueAnimator = ew1Var.i;
             if (valueAnimator != null) {
                 valueAnimator.cancel();
             }
-            int i = c24Var.j(this.b ? 1 : 0).settings.intensity;
-            un7Var.J = ((n5d) pair.second).b;
-            un7Var.i();
+            int i = e24Var.j(this.b ? 1 : 0).settings.intensity;
+            xn7Var.J = ((x5d) pair.second).b;
+            xn7Var.i();
             long j = ew1Var.z.tb;
-            if (un7Var.J != null) {
-                un7Var.K = new Random(j).nextInt(un7Var.J.size());
-                un7Var.i();
+            if (xn7Var.J != null) {
+                xn7Var.K = new Random(j).nextInt(xn7Var.J.size());
+                xn7Var.i();
             }
-            un7Var.v(i, bitmap);
-            un7Var.w(this.a);
+            xn7Var.v(i, bitmap);
+            xn7Var.w(this.a);
             ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             ew1Var.i = ofFloat;
-            ofFloat.addUpdateListener(new zv1(un7Var, (byte) 2));
+            ofFloat.addUpdateListener(new zv1(xn7Var, (byte) 2));
             ew1Var.i.setDuration(250L);
             ew1Var.i.start();
         }
@@ -81,11 +81,11 @@ public final /* synthetic */ class aw1 implements ResultCallback, vd {
     public final void onError(TLRPC.TL_error tL_error) {
     }
 
-    public /* synthetic */ aw1(lb4 lb4Var, hb4 hb4Var, int i, xa7 xa7Var, boolean z) {
-        this.c = lb4Var;
-        this.d = hb4Var;
+    public /* synthetic */ aw1(nb4 nb4Var, jb4 jb4Var, int i, ab7 ab7Var, boolean z) {
+        this.c = nb4Var;
+        this.d = jb4Var;
         this.a = i;
-        this.e = xa7Var;
+        this.e = ab7Var;
         this.b = z;
     }
 

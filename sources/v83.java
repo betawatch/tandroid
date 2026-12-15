@@ -2,22 +2,22 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class v83 {
-    public final fs4 a;
-    public final wu5 b;
-    public final i8a c;
+    public final hs4 a;
+    public final yu5 b;
+    public final l8a c;
     public final String d;
     public final ArrayList e;
     public final ArrayList f;
     public final ArrayList g;
     public final ArrayList h;
 
-    public v83(fs4 fs4Var, ArrayList arrayList, i8a i8aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = fs4Var;
-        this.b = wu5.q(arrayList);
-        this.c = i8aVar;
+    public v83(hs4 hs4Var, ArrayList arrayList, l8a l8aVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
+        this.a = hs4Var;
+        this.b = yu5.q(arrayList);
+        this.c = l8aVar;
         this.d = str;
         this.e = arrayList2;
         this.f = arrayList3;

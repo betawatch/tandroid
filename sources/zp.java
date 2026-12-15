@@ -4,7 +4,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import androidx.appcompat.widget.ContentFrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zp extends ContentFrameLayout {
     public final /* synthetic */ bq r;
@@ -36,6 +36,6 @@ public final class zp extends ContentFrameLayout {
 
     @Override // android.view.View
     public final void setBackgroundResource(int i) {
-        setBackgroundDrawable(u1e.a(getContext(), i));
+        setBackgroundDrawable(e2e.a(getContext(), i));
     }
 }

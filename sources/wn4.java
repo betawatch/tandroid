@@ -1,29 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class wn4 extends ir {
-    public static final wn4 e;
+public final class wn4 {
+    public boolean c;
+    public int e;
+    public long h;
+    public final un4 i;
+    public vn4 a = new vn4();
+    public vn4 b = new vn4();
+    public long d = -9223372036854775807L;
+    public float f = -1.0f;
+    public float g = -1.0f;
 
-    static {
-        int[] iArr = new int[ov7.K4];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
+    public wn4(un4 un4Var) {
+        this.i = un4Var;
+    }
+
+    public final long a() {
+        if (!this.a.a()) {
+            return -9223372036854775807L;
         }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
+        vn4 vn4Var = this.a;
+        long j = vn4Var.e;
+        if (j == 0) {
+            return 0L;
         }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
+        return vn4Var.f / j;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0044, code lost:
+    
+        if ((r5 == 0 ? false : r0.g[(int) ((r5 - 1) % 15)]) != false) goto L17;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(long j) {
+        if (j == this.d) {
+            return;
         }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
+        this.h++;
+        this.a.b(j);
+        if (this.a.a()) {
+            this.c = false;
+        } else if (this.d != -9223372036854775807L) {
+            if (this.c) {
+                vn4 vn4Var = this.b;
+                long j2 = vn4Var.d;
+            }
+            this.b.c();
+            this.b.b(this.d);
+            this.c = true;
+            this.b.b(j);
         }
-        e = new wn4(iArr);
+        if (this.c && this.b.a()) {
+            vn4 vn4Var2 = this.a;
+            this.a = this.b;
+            this.b = vn4Var2;
+            this.c = false;
+        }
+        this.d = j;
+        this.e = this.a.a() ? 0 : this.e + 1;
+        c();
+    }
+
+    public final void c() {
+        float f;
+        boolean a = this.a.a();
+        if (a) {
+            f = (float) (1.0E9d / (this.a.e != 0 ? r1.f / r2 : 0L));
+        } else {
+            f = this.f;
+        }
+        float f2 = this.g;
+        if (f != f2) {
+            if (f != -1.0f) {
+                if (f2 != -1.0f) {
+                    if (Math.abs(f - f2) < ((!a || this.a.f < 5000000000L) ? 1.0f : 0.1f)) {
+                        return;
+                    }
+                }
+            } else if (this.e < 30) {
+                return;
+            }
+            this.g = f;
+            this.i.h(f);
+        }
     }
 }

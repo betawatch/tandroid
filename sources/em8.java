@@ -1,30 +1,100 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class em8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fm8 b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class em8 extends FrameLayout {
+    public final s2c a;
+    public final o61 b;
+    public final kw3 c;
+    public tpc d;
+    public long e;
+    public float f;
+    public iy4 h;
+    public xmc n;
+    public Runnable r;
 
-    public /* synthetic */ em8(fm8 fm8Var, byte b) {
-        this.a = b;
-        this.b = fm8Var;
+    public em8(Context context, yxb yxbVar, cn0 cn0Var) {
+        super(context);
+        this.e = -1L;
+        this.f = 1.39f;
+        a aVar = new a(context, yxbVar);
+        aVar.setBackButtonImage(R.drawable.ic_ab_back);
+        aVar.setTitle(hi6.M0(2131751164, null));
+        aVar.L(-1, false);
+        aVar.K(587202559, false);
+        aVar.setActionBarMenuOnItemClick(new ny5(this, (byte) 22));
+        addView(aVar, h3f.e(-1, -2, 55));
+        s2c s2cVar = new s2c(context, null, null, yxbVar, cn0Var);
+        this.a = s2cVar;
+        s2cVar.Y0 = true;
+        addView(s2cVar, h3f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
+        o61 o61Var = new o61(yxbVar, context, true);
+        this.b = o61Var;
+        o61Var.i(hi6.M0(2131751165, null), false, true);
+        o61Var.f();
+        addView(o61Var, h3f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
+        kw3 kw3Var = new kw3(context, hi6.M0(2131751166, null));
+        this.c = kw3Var;
+        kw3Var.setOnClickListener(new tx4(this, context, yxbVar, (byte) 17));
+        addView(kw3Var, h3f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
+        s2cVar.setDelegate(new xt4(this));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        fm8 fm8Var = this.b;
-        switch (b) {
-            case 0:
-                fm8Var.a.n.setVisibility(8);
-                break;
-            default:
-                fm8Var.a.h.setVisibility(8);
-                break;
+    public final void a(tu6 tu6Var, tpc tpcVar, yxb yxbVar) {
+        int i;
+        o61 o61Var = this.b;
+        o61Var.a = yxbVar;
+        o61Var.F = false;
+        o61Var.updateColors();
+        int i2 = tu6Var.F;
+        if (i2 <= 0 || (i = tu6Var.G) <= 0) {
+            this.f = 1.39f;
+        } else {
+            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
         }
+        this.d = tpcVar;
+        long j = tu6Var.d;
+        if (j >= 0) {
+            this.e = j;
+            tpcVar.p0(j, false);
+        } else {
+            this.e = tpcVar.S();
+        }
+        String path = tpcVar.G.getPath();
+        long U = tpcVar.U();
+        q94 q94Var = tpcVar.d;
+        q94Var.y1();
+        this.a.o(false, path, U, q94Var.b0);
+        long U2 = tpcVar.U();
+        float max = 2.8f / Math.max(60L, U2);
+        float max2 = (1.0f - max) * (this.e / Math.max(1L, tpcVar.U()));
+        s2c s2cVar = this.a;
+        s2cVar.setVideoLeft(max2);
+        s2cVar.setVideoRight(max2 + max);
+        s2cVar.a1 = 0L;
+        s2cVar.b1 = U2;
+        n2c n2cVar = s2cVar.h;
+        if (n2cVar != null) {
+            n2cVar.a(true);
+        }
+        s2cVar.k();
+    }
+
+    public long getTime() {
+        return this.e;
+    }
+
+    public void setOnClose(Runnable runnable) {
+        this.r = runnable;
+    }
+
+    public void setOnGalleryImage(xmc xmcVar) {
+        this.n = xmcVar;
     }
 }

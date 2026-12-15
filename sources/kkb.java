@@ -1,15 +1,44 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class kkb extends rib {
-    public final /* synthetic */ nlb E;
+public final /* synthetic */ class kkb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ulb b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kkb(nlb nlbVar, Activity activity) {
-        super(activity);
-        this.E = nlbVar;
+    public /* synthetic */ kkb(ulb ulbVar, byte b) {
+        this.a = b;
+        this.b = ulbVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ulb ulbVar = this.b;
+        switch (b) {
+            case 0:
+                ulbVar.N0.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                ulbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                ulbVar.s1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 3:
+                ulbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 4:
+                ulbVar.t1.setAppearProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                ulbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ulbVar.m();
+                ulbVar.r.invalidate();
+                ulbVar.n.invalidate();
+                break;
+        }
     }
 }

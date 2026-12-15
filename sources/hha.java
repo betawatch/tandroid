@@ -1,26 +1,7 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class hha extends jha {
-    public static List a(cha chaVar) {
-        chaVar.getClass();
-        Iterator it = chaVar.iterator();
-        if (!it.hasNext()) {
-            return v54.a;
-        }
-        Object next = it.next();
-        if (!it.hasNext()) {
-            return fo2.a(next);
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(next);
-        while (it.hasNext()) {
-            arrayList.add(it.next());
-        }
-        return arrayList;
-    }
+public interface hha {
+    void c(iha ihaVar);
 }

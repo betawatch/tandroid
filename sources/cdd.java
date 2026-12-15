@@ -1,35 +1,27 @@
 // default package
 
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class cdd {
-    public static int a(int i) {
-        int statusBars;
-        int i2 = 0;
-        for (int i3 = 1; i3 <= 512; i3 <<= 1) {
-            if ((i & i3) != 0) {
-                if (i3 == 1) {
-                    statusBars = WindowInsets.Type.statusBars();
-                } else if (i3 == 2) {
-                    statusBars = WindowInsets.Type.navigationBars();
-                } else if (i3 == 4) {
-                    statusBars = WindowInsets.Type.captionBar();
-                } else if (i3 == 8) {
-                    statusBars = WindowInsets.Type.ime();
-                } else if (i3 == 16) {
-                    statusBars = WindowInsets.Type.systemGestures();
-                } else if (i3 == 32) {
-                    statusBars = WindowInsets.Type.mandatorySystemGestures();
-                } else if (i3 == 64) {
-                    statusBars = WindowInsets.Type.tappableElement();
-                } else if (i3 == 128) {
-                    statusBars = WindowInsets.Type.displayCutout();
-                }
-                i2 |= statusBars;
-            }
-        }
-        return i2;
+public final class cdd extends bdd {
+    public cdd() {
+    }
+
+    @Override // bdd, ddd
+    public void c(int i, uw5 uw5Var) {
+        this.c.setInsets(mdd.a(i), uw5Var.d());
+    }
+
+    @Override // bdd, ddd
+    public void d(int i, uw5 uw5Var) {
+        this.c.setInsetsIgnoringVisibility(mdd.a(i), uw5Var.d());
+    }
+
+    @Override // bdd, ddd
+    public void j(int i, boolean z) {
+        this.c.setVisible(mdd.a(i), z);
+    }
+
+    public cdd(ndd nddVar) {
+        super(nddVar);
     }
 }

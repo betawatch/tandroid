@@ -1,59 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zq8 extends yd2 {
-    public final /* synthetic */ byte je;
-    public final /* synthetic */ int ke;
-    public final /* synthetic */ int le;
+public final class zq8 implements View.OnClickListener {
+    public final /* synthetic */ lc7 a;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ dg9 c;
+    public final /* synthetic */ LinearLayout d;
+    public final /* synthetic */ s06 e;
+    public final /* synthetic */ s06 f;
+    public final /* synthetic */ dr8 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zq8(Context context, int i, rxb rxbVar, int i2, int i3, byte b) {
-        super(context, i, false, null, rxbVar);
-        this.je = b;
-        this.ke = i2;
-        this.le = i3;
+    public zq8(dr8 dr8Var, lc7 lc7Var, gw1 gw1Var, dg9 dg9Var, LinearLayout linearLayout, s06 s06Var, s06 s06Var2) {
+        this.h = dr8Var;
+        this.a = lc7Var;
+        this.b = gw1Var;
+        this.c = dg9Var;
+        this.d = linearLayout;
+        this.e = s06Var;
+        this.f = s06Var2;
     }
 
-    @Override // yd2
-    public final void i1(Canvas canvas) {
-        switch (this.je) {
-            case 0:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
-                break;
-            default:
-                this.V4 = 0;
-                this.W4 = this.T4.size() - 1;
-                super.i1(canvas);
-                break;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        lc7 lc7Var = this.a;
+        ArrayList arrayList = lc7Var.b;
+        ArrayList arrayList2 = lc7Var.c;
+        if (arrayList2.isEmpty()) {
+            return;
         }
-    }
-
-    @Override // yd2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.je) {
-            case 0:
-                setMeasuredDimension(this.ke, this.le);
-                break;
-            default:
-                setMeasuredDimension(this.ke, this.le);
-                break;
+        int size = arrayList2.size();
+        dr8 dr8Var = this.h;
+        gw1 gw1Var = this.b;
+        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
+            TLObject tLObject = (TLObject) arrayList2.get(0);
+            if (tLObject == null) {
+                return;
+            }
+            Bundle bundle = new Bundle();
+            if (tLObject instanceof TLRPC.User) {
+                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
+            } else if (tLObject instanceof TLRPC.Chat) {
+                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
+            }
+            gw1Var.presentFragment(new ProfileActivity(bundle, null));
+            dr8Var.b(false);
+            return;
         }
-    }
-
-    @Override // yd2, android.view.View
-    public final void setPressed(boolean z) {
-        byte b = this.je;
-    }
-
-    private final void l4(boolean z) {
-    }
-
-    private final void m4(boolean z) {
+        if (goa.Y0 > 0 && gw1Var.m1.getKeyboardHeight() < bm.M(20.0f)) {
+            e41 t = new m41(x21.a(dr8Var.getContext()), dr8Var.b).t(bm.V2(hi6.M0(2131748206, null)), null);
+            gw1Var.C1 = t;
+            t.j = 4000;
+            t.j();
+            goa.O(goa.Y0 - 1);
+        }
+        dg9 dg9Var = this.c;
+        dg9Var.requestLayout();
+        this.d.requestLayout();
+        dg9Var.getAdapter().f();
+        this.e.N(this.f);
     }
 }

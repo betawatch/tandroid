@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class xgd {
-    public final wgd a;
+import java.lang.ref.WeakReference;
 
-    public xgd(wgd wgdVar) {
-        this.a = wgdVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class xgd extends pgd {
+    public final WeakReference c;
+
+    public xgd(zgd zgdVar) {
+        super((byte) 1);
+        this.c = new WeakReference(zgdVar);
     }
 
-    public abstract void a();
+    @Override // pgd
+    public final void U(sid sidVar) {
+        zgd zgdVar = (zgd) this.c.get();
+        if (zgdVar == null) {
+            return;
+        }
+        vgd vgdVar = new vgd(this, zgdVar, zgdVar, sidVar);
+        ahd ahdVar = zgdVar.a.e;
+        ahdVar.sendMessage(ahdVar.obtainMessage(1, vgdVar));
+    }
 }

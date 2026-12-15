@@ -1,18 +1,21 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class fte {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
-        }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 31 || !(i == 26 || i == 27)) {
-            return i2 >= 33 && i == 30;
-        }
-        return true;
+public final class fte implements fz7 {
+    public static final fte a = new fte();
+    public static final re4 b = new re4("imageFormat", o40.o(j4c.p(xxd.class, new svd(1))));
+    public static final re4 c = new re4("originalImageSize", o40.o(j4c.p(xxd.class, new svd(2))));
+    public static final re4 d = new re4("compressedImageSize", o40.o(j4c.p(xxd.class, new svd(3))));
+    public static final re4 e = new re4("isOdmlImage", o40.o(j4c.p(xxd.class, new svd(4))));
+
+    @Override // l64
+    public final void a(Object obj, Object obj2) {
+        gjf gjfVar = (gjf) obj;
+        gz7 gz7Var = (gz7) obj2;
+        gz7Var.a(b, gjfVar.a);
+        gz7Var.a(c, gjfVar.b);
+        gz7Var.a(d, null);
+        gz7Var.a(e, null);
     }
 }

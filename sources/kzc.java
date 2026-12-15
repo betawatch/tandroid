@@ -1,85 +1,47 @@
 // default package
 
-import android.view.View;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kzc implements qmc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z0d b;
+public final class kzc extends nh6 {
+    public final Paint M;
+    public final /* synthetic */ mzc N;
 
-    public /* synthetic */ kzc(z0d z0dVar, byte b) {
-        this.a = b;
-        this.b = z0dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kzc(mzc mzcVar, yxb yxbVar) {
+        super(yxbVar);
+        this.N = mzcVar;
+        Paint paint = new Paint(1);
+        this.M = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // qmc
-    public final void a(Object obj) {
-        byte b = this.a;
-        z0d z0dVar = this.b;
-        switch (b) {
-            case 0:
-                Boolean bool = (Boolean) obj;
-                z0dVar.J0.setClickable(!bool.booleanValue());
-                z0dVar.K0.setClickable(!bool.booleanValue());
-                if (bool.booleanValue()) {
-                    z0dVar.k0 = 1;
-                    z0dVar.x0.setPosition(1);
-                    z0dVar.x0.post(new gzc(z0dVar, (byte) 9));
-                    break;
-                }
-                break;
-            case 1:
-                z0dVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
-                pjc[] pjcVarArr = z0dVar.z0;
-                pjc pjcVar = pjcVarArr[1];
-                if (pjcVar != null) {
-                    z0d.h1(pjcVar, true);
-                    pjcVarArr[1].A0(0);
-                    pjcVarArr[1].post(new gzc(z0dVar, (byte) 9));
-                    break;
-                }
-                break;
-            case 2:
-                float floatValue = ((Float) obj).floatValue();
-                if (z0dVar.I0 != floatValue) {
-                    z0dVar.I0 = floatValue;
-                    float w = ds1.w(floatValue, 0.6f, 1.0f, 0.0f);
-                    int i = 0;
-                    while (true) {
-                        int childCount = z0dVar.H0.getChildCount();
-                        jyb jybVar = z0dVar.H0;
-                        if (i >= childCount) {
-                            jybVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
-                            z0dVar.H0.requestLayout();
-                            break;
-                        } else {
-                            View childAt = jybVar.getChildAt(i);
-                            childAt.setAlpha(w);
-                            childAt.setPivotY(0.0f);
-                            childAt.setScaleY(1.0f - floatValue);
-                            i++;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                z0dVar.I0((String) obj);
-                break;
-            default:
-                TLRPC.User user = (TLRPC.User) obj;
-                if (!z0dVar.isFinished) {
-                    if (user != null) {
-                        z0dVar.presentFragment(new j4d(user));
-                        break;
-                    } else {
-                        bm.f3(new gzc(z0dVar, (byte) 17));
-                        break;
-                    }
-                }
-                break;
+    @Override // nh6
+    public final void b(Canvas canvas, Path path) {
+        super.b(canvas, path);
+        mzc mzcVar = this.N;
+        RectF rectF = mzcVar.f;
+        if (mzcVar.o0 != null) {
+            canvas.saveLayer(rectF, null);
+            mzcVar.o0.c((mzcVar.getWidth() - mzcVar.o0.j()) / 2.0f, (rectF.bottom - bm.M(7.0f)) - mzcVar.o0.h(), 1.0f, -1, canvas);
+            Shader shader = this.x.getShader();
+            Paint paint = this.M;
+            paint.setShader(shader);
+            canvas.drawRect(rectF, paint);
+            canvas.restore();
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        super.invalidateSelf();
+        this.N.a.invalidate();
     }
 }

@@ -3,9 +3,9 @@
 import android.os.Handler;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class j40 implements so8 {
+public final class j40 implements vo8 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -14,64 +14,64 @@ public final class j40 implements so8 {
         this.b = obj;
     }
 
-    @Override // so8
-    public final void A(int i, to8 to8Var, to8 to8Var2) {
+    @Override // vo8
+    public final void A(int i, wo8 wo8Var, wo8 wo8Var2) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void B(pz6 pz6Var) {
+    @Override // vo8
+    public final void B(sz6 sz6Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void C(pz6 pz6Var) {
+    @Override // vo8
+    public final void C(sz6 sz6Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void D(a2c a2cVar, int i) {
+    @Override // vo8
+    public final void D(h2c h2cVar, int i) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void E(a94 a94Var) {
+    @Override // vo8
+    public final void E(c94 c94Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void F(a94 a94Var) {
+    @Override // vo8
+    public final void F(c94 c94Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((q40) obj).h(a94Var);
+                ((q40) obj).h(c94Var);
                 break;
             case 1:
-                cy9 cy9Var = (cy9) obj;
-                cy9Var.m.b("preview player error: code=" + a94Var.a);
-                cy9Var.h(a94Var);
+                fy9 fy9Var = (fy9) obj;
+                fy9Var.m.b("preview player error: code=" + c94Var.a);
+                fy9Var.h(c94Var);
                 break;
             case 2:
-                zf4.e("[RtmpStream] player error", a94Var);
-                l0a l0aVar = (l0a) obj;
-                l0aVar.j.clear();
-                o94 o94Var = l0aVar.f;
-                if (o94Var != null) {
-                    o94Var.t();
-                    l0aVar.f.a();
+                bg4.e("[RtmpStream] player error", c94Var);
+                o0a o0aVar = (o0a) obj;
+                o0aVar.j.clear();
+                q94 q94Var = o0aVar.f;
+                if (q94Var != null) {
+                    q94Var.t();
+                    o0aVar.f.a();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // so8
-    public final void G(fi9 fi9Var) {
+    @Override // vo8
+    public final void G(ii9 ii9Var) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void H(int i, boolean z) {
         switch (this.a) {
             case 0:
@@ -80,11 +80,11 @@ public final class j40 implements so8 {
             case 3:
                 break;
             default:
-                mpc mpcVar = (mpc) this.b;
-                if (!mpcVar.I && i == 3) {
-                    mpcVar.I = true;
-                    if (mpcVar.H && mpcVar.J) {
-                        mpcVar.g0();
+                tpc tpcVar = (tpc) this.b;
+                if (!tpcVar.I && i == 3) {
+                    tpcVar.I = true;
+                    if (tpcVar.H && tpcVar.J) {
+                        tpcVar.g0();
                         break;
                     }
                 }
@@ -92,27 +92,27 @@ public final class j40 implements so8 {
         }
     }
 
-    @Override // so8
-    public final void J(fo8 fo8Var) {
+    @Override // vo8
+    public final void J(io8 io8Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void K(qo8 qo8Var) {
+    @Override // vo8
+    public final void K(to8 to8Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void L(hm7 hm7Var) {
+    @Override // vo8
+    public final void L(km7 km7Var) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void M(int i, int i2) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void P(boolean z) {
         byte b = this.a;
         Object obj = this.b;
@@ -133,172 +133,172 @@ public final class j40 implements so8 {
                 }
                 break;
             case 1:
-                cy9 cy9Var = (cy9) obj;
-                if (cy9Var.b0 == 5) {
-                    cy9Var.z(z);
+                fy9 fy9Var = (fy9) obj;
+                if (fy9Var.b0 == 5) {
+                    fy9Var.z(z);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // so8
-    public final void b(iqc iqcVar) {
+    @Override // vo8
+    public final void b(qqc qqcVar) {
         int i;
         int i2;
         switch (this.a) {
             case 2:
-                k0a k0aVar = ((l0a) this.b).g;
-                if (k0aVar != null && (i = iqcVar.a) > 0 && (i2 = iqcVar.b) > 0) {
-                    k0aVar.a(i, i2);
+                n0a n0aVar = ((o0a) this.b).g;
+                if (n0aVar != null && (i = qqcVar.a) > 0 && (i2 = qqcVar.b) > 0) {
+                    n0aVar.a(i, i2);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // so8
+    @Override // vo8
     public final void c(int i) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void d(ro8 ro8Var) {
+    @Override // vo8
+    public final void d(uo8 uo8Var) {
         switch (this.a) {
             case 3:
                 za0 za0Var = (za0) this.b;
-                ((pnb) za0Var.g).a();
-                ((qnb) za0Var.h).a();
-                ((rnb) za0Var.i).a();
-                ((snb) za0Var.j).a();
+                ((wnb) za0Var.g).a();
+                ((xnb) za0Var.h).a();
+                ((ynb) za0Var.i).a();
+                ((znb) za0Var.j).a();
                 break;
         }
     }
 
-    @Override // so8
+    @Override // vo8
     public final void e(int i) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void f(boolean z) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void g(int i) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void h(int i) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void j(boolean z) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void l(y00 y00Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void m(bcc bccVar) {
+    @Override // vo8
+    public final void m(icc iccVar) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void o(boolean z) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void onRenderedFirstFrame() {
         switch (this.a) {
             case 1:
-                cy9 cy9Var = (cy9) this.b;
-                if (cy9Var.b0 == 5) {
-                    ((r) cy9Var.d.b).o();
+                fy9 fy9Var = (fy9) this.b;
+                if (fy9Var.b0 == 5) {
+                    ((r) fy9Var.d.b).o();
                     break;
                 }
                 break;
         }
     }
 
-    @Override // so8
+    @Override // vo8
     public final void p(int i, boolean z) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void q(float f) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void r(int i, hz6 hz6Var) {
+    @Override // vo8
+    public final void r(int i, kz6 kz6Var) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void t(int i) {
-        o94 o94Var;
-        o94 o94Var2;
+        q94 q94Var;
+        q94 q94Var2;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 q40 q40Var = (q40) obj;
-                if (i == 4 && q40Var.G == 5 && (o94Var = q40Var.A) != null) {
-                    o94Var.k1(q40Var.r);
+                if (i == 4 && q40Var.G == 5 && (q94Var = q40Var.A) != null) {
+                    q94Var.k1(q40Var.r);
                     q40Var.A.V(false);
                     break;
                 }
                 break;
             case 1:
-                cy9 cy9Var = (cy9) obj;
-                cy9Var.m.b("preview playback state=" + i);
-                if (cy9Var.b0 == 5 && i == 4 && (o94Var2 = cy9Var.X) != null) {
-                    o94Var2.k1(cy9Var.L);
-                    cy9Var.X.V(true);
+                fy9 fy9Var = (fy9) obj;
+                fy9Var.m.b("preview playback state=" + i);
+                if (fy9Var.b0 == 5 && i == 4 && (q94Var2 = fy9Var.X) != null) {
+                    q94Var2.k1(fy9Var.L);
+                    fy9Var.X.V(true);
                     break;
                 }
                 break;
             case 2:
-                l0a l0aVar = (l0a) obj;
-                l0aVar.l = i == 4;
-                if (l0aVar.f != null) {
+                o0a o0aVar = (o0a) obj;
+                o0aVar.l = i == 4;
+                if (o0aVar.f != null) {
                     StringBuilder sb = new StringBuilder("player state ");
                     sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? String.valueOf(i) : "ended" : "ready" : "buffering" : "idle");
                     sb.append(" at item ");
-                    sb.append(l0aVar.f.l0());
+                    sb.append(o0aVar.f.l0());
                     sb.append("/");
-                    sb.append(l0aVar.j.size());
+                    sb.append(o0aVar.j.size());
                     sb.append(" +");
-                    sb.append(l0aVar.f.n());
+                    sb.append(o0aVar.f.n());
                     sb.append(" ms");
-                    l0aVar.a(sb.toString());
+                    o0aVar.a(sb.toString());
                     break;
                 }
                 break;
         }
     }
 
-    @Override // so8
+    @Override // vo8
     public final void v(boolean z) {
         byte b = this.a;
     }
 
-    @Override // so8
+    @Override // vo8
     public final void x(i73 i73Var) {
         byte b = this.a;
     }
 
-    @Override // so8
-    public final void z(ecc eccVar) {
+    @Override // vo8
+    public final void z(lcc lccVar) {
         byte b = this.a;
     }
 
@@ -314,34 +314,34 @@ public final class j40 implements so8 {
     private final void E1() {
     }
 
-    private final void A0(pz6 pz6Var) {
+    private final void A0(sz6 sz6Var) {
     }
 
-    private final void B0(pz6 pz6Var) {
+    private final void B0(sz6 sz6Var) {
     }
 
-    private final void C0(pz6 pz6Var) {
+    private final void C0(sz6 sz6Var) {
     }
 
-    private final void D0(pz6 pz6Var) {
+    private final void D0(sz6 sz6Var) {
     }
 
-    private final void E0(pz6 pz6Var) {
+    private final void E0(sz6 sz6Var) {
     }
 
-    private final void F0(hm7 hm7Var) {
+    private final void F0(km7 km7Var) {
     }
 
     private final void F1(int i) {
     }
 
-    private final void G0(hm7 hm7Var) {
+    private final void G0(km7 km7Var) {
     }
 
     private final void G1(int i) {
     }
 
-    private final void H0(hm7 hm7Var) {
+    private final void H0(km7 km7Var) {
     }
 
     private final void H1(int i) {
@@ -350,13 +350,13 @@ public final class j40 implements so8 {
     private final void I(int i) {
     }
 
-    private final void I0(hm7 hm7Var) {
+    private final void I0(km7 km7Var) {
     }
 
     private final void I1(int i) {
     }
 
-    private final void J0(hm7 hm7Var) {
+    private final void J0(km7 km7Var) {
     }
 
     private final void J1(int i) {
@@ -377,49 +377,49 @@ public final class j40 implements so8 {
     private final void N1(boolean z) {
     }
 
-    private final void O(qo8 qo8Var) {
+    private final void O(to8 to8Var) {
     }
 
     private final void O1(boolean z) {
     }
 
-    private final void P0(fo8 fo8Var) {
+    private final void P0(io8 io8Var) {
     }
 
     private final void P1(boolean z) {
     }
 
-    private final void Q(qo8 qo8Var) {
+    private final void Q(to8 to8Var) {
     }
 
-    private final void Q0(fo8 fo8Var) {
+    private final void Q0(io8 io8Var) {
     }
 
     private final void Q1(boolean z) {
     }
 
-    private final void R(qo8 qo8Var) {
+    private final void R(to8 to8Var) {
     }
 
-    private final void R0(fo8 fo8Var) {
+    private final void R0(io8 io8Var) {
     }
 
     private final void R1(boolean z) {
     }
 
-    private final void S(qo8 qo8Var) {
+    private final void S(to8 to8Var) {
     }
 
-    private final void S0(fo8 fo8Var) {
+    private final void S0(io8 io8Var) {
     }
 
     private final void S1(boolean z) {
     }
 
-    private final void T(qo8 qo8Var) {
+    private final void T(to8 to8Var) {
     }
 
-    private final void T0(fo8 fo8Var) {
+    private final void T0(io8 io8Var) {
     }
 
     private final void T1(boolean z) {
@@ -431,7 +431,7 @@ public final class j40 implements so8 {
     private final void U0(int i) {
     }
 
-    private final void V(fi9 fi9Var) {
+    private final void V(ii9 ii9Var) {
     }
 
     private final void V0(int i) {
@@ -443,7 +443,7 @@ public final class j40 implements so8 {
     private final void W0(int i) {
     }
 
-    private final void X(fi9 fi9Var) {
+    private final void X(ii9 ii9Var) {
     }
 
     private final void X0(int i) {
@@ -455,7 +455,7 @@ public final class j40 implements so8 {
     private final void Y0(int i) {
     }
 
-    private final void Z(fi9 fi9Var) {
+    private final void Z(ii9 ii9Var) {
     }
 
     private final void Z0(int i) {
@@ -470,58 +470,58 @@ public final class j40 implements so8 {
     private final void a1(int i) {
     }
 
-    private final void b0(fi9 fi9Var) {
+    private final void b0(ii9 ii9Var) {
     }
 
-    private final void b1(a94 a94Var) {
+    private final void b1(c94 c94Var) {
     }
 
     private final void c0(i73 i73Var) {
     }
 
-    private final void c1(a94 a94Var) {
+    private final void c1(c94 c94Var) {
     }
 
-    private final void d0(fi9 fi9Var) {
+    private final void d0(ii9 ii9Var) {
     }
 
-    private final void d1(a94 a94Var) {
+    private final void d1(c94 c94Var) {
     }
 
-    private final void e0(ro8 ro8Var) {
+    private final void e0(uo8 uo8Var) {
     }
 
-    private final void e1(a94 a94Var) {
+    private final void e1(c94 c94Var) {
     }
 
-    private final void e2(bcc bccVar) {
+    private final void e2(icc iccVar) {
     }
 
-    private final void f0(ro8 ro8Var) {
+    private final void f0(uo8 uo8Var) {
     }
 
-    private final void f1(a94 a94Var) {
+    private final void f1(c94 c94Var) {
     }
 
-    private final void f2(bcc bccVar) {
+    private final void f2(icc iccVar) {
     }
 
-    private final void g0(ro8 ro8Var) {
+    private final void g0(uo8 uo8Var) {
     }
 
-    private final void g1(a94 a94Var) {
+    private final void g1(c94 c94Var) {
     }
 
-    private final void g2(bcc bccVar) {
+    private final void g2(icc iccVar) {
     }
 
-    private final void h0(ro8 ro8Var) {
+    private final void h0(uo8 uo8Var) {
     }
 
-    private final void h1(a94 a94Var) {
+    private final void h1(c94 c94Var) {
     }
 
-    private final void h2(bcc bccVar) {
+    private final void h2(icc iccVar) {
     }
 
     private final void i(y00 y00Var) {
@@ -530,13 +530,13 @@ public final class j40 implements so8 {
     private final void i0(boolean z) {
     }
 
-    private final void i2(bcc bccVar) {
+    private final void i2(icc iccVar) {
     }
 
     private final void j0(boolean z) {
     }
 
-    private final void j2(ecc eccVar) {
+    private final void j2(lcc lccVar) {
     }
 
     private final void k(y00 y00Var) {
@@ -545,22 +545,22 @@ public final class j40 implements so8 {
     private final void k0(boolean z) {
     }
 
-    private final void k2(ecc eccVar) {
+    private final void k2(lcc lccVar) {
     }
 
     private final void l0(boolean z) {
     }
 
-    private final void l2(ecc eccVar) {
+    private final void l2(lcc lccVar) {
     }
 
     private final void m0(boolean z) {
     }
 
-    private final void m1(pz6 pz6Var) {
+    private final void m1(sz6 sz6Var) {
     }
 
-    private final void m2(ecc eccVar) {
+    private final void m2(lcc lccVar) {
     }
 
     private final void n(y00 y00Var) {
@@ -569,37 +569,37 @@ public final class j40 implements so8 {
     private final void n0(boolean z) {
     }
 
-    private final void n1(pz6 pz6Var) {
+    private final void n1(sz6 sz6Var) {
     }
 
-    private final void n2(ecc eccVar) {
+    private final void n2(lcc lccVar) {
     }
 
     private final void o0(boolean z) {
     }
 
-    private final void o1(pz6 pz6Var) {
+    private final void o1(sz6 sz6Var) {
     }
 
-    private final void o2(iqc iqcVar) {
+    private final void o2(qqc qqcVar) {
     }
 
     private final void p0(boolean z) {
     }
 
-    private final void p1(pz6 pz6Var) {
+    private final void p1(sz6 sz6Var) {
     }
 
-    private final void p2(iqc iqcVar) {
+    private final void p2(qqc qqcVar) {
     }
 
     private final void q0(boolean z) {
     }
 
-    private final void q1(pz6 pz6Var) {
+    private final void q1(sz6 sz6Var) {
     }
 
-    private final void q2(iqc iqcVar) {
+    private final void q2(qqc qqcVar) {
     }
 
     private final void r0(boolean z) {
@@ -608,7 +608,7 @@ public final class j40 implements so8 {
     private final void r1(int i) {
     }
 
-    private final void r2(iqc iqcVar) {
+    private final void r2(qqc qqcVar) {
     }
 
     private final void s(y00 y00Var) {
@@ -689,19 +689,19 @@ public final class j40 implements so8 {
     private final void Y1(int i, int i2) {
     }
 
-    private final void Z1(a2c a2cVar, int i) {
+    private final void Z1(h2c h2cVar, int i) {
     }
 
-    private final void a2(a2c a2cVar, int i) {
+    private final void a2(h2c h2cVar, int i) {
     }
 
-    private final void b2(a2c a2cVar, int i) {
+    private final void b2(h2c h2cVar, int i) {
     }
 
-    private final void c2(a2c a2cVar, int i) {
+    private final void c2(h2c h2cVar, int i) {
     }
 
-    private final void d2(a2c a2cVar, int i) {
+    private final void d2(h2c h2cVar, int i) {
     }
 
     private final void i1(int i, boolean z) {
@@ -716,33 +716,33 @@ public final class j40 implements so8 {
     private final void l1(int i, boolean z) {
     }
 
-    private final void v0(int i, hz6 hz6Var) {
+    private final void v0(int i, kz6 kz6Var) {
     }
 
-    private final void w0(int i, hz6 hz6Var) {
+    private final void w0(int i, kz6 kz6Var) {
     }
 
-    private final void x0(int i, hz6 hz6Var) {
+    private final void x0(int i, kz6 kz6Var) {
     }
 
-    private final void y0(int i, hz6 hz6Var) {
+    private final void y0(int i, kz6 kz6Var) {
     }
 
-    private final void z0(int i, hz6 hz6Var) {
+    private final void z0(int i, kz6 kz6Var) {
     }
 
-    private final void A1(int i, to8 to8Var, to8 to8Var2) {
+    private final void A1(int i, wo8 wo8Var, wo8 wo8Var2) {
     }
 
-    private final void s1(int i, to8 to8Var, to8 to8Var2) {
+    private final void s1(int i, wo8 wo8Var, wo8 wo8Var2) {
     }
 
-    private final void u1(int i, to8 to8Var, to8 to8Var2) {
+    private final void u1(int i, wo8 wo8Var, wo8 wo8Var2) {
     }
 
-    private final void w1(int i, to8 to8Var, to8 to8Var2) {
+    private final void w1(int i, wo8 wo8Var, wo8 wo8Var2) {
     }
 
-    private final void y1(int i, to8 to8Var, to8 to8Var2) {
+    private final void y1(int i, wo8 wo8Var, wo8 wo8Var2) {
     }
 }

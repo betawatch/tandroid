@@ -9,24 +9,24 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class hi1 implements Runnable {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ TLObject b;
     public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ qmc d;
+    public final /* synthetic */ xmc d;
 
-    public /* synthetic */ hi1(a7b a7bVar, TLObject tLObject, TLRPC.TL_error tL_error, qmc qmcVar) {
+    public /* synthetic */ hi1(d7b d7bVar, TLObject tLObject, TLRPC.TL_error tL_error, xmc xmcVar) {
         this.b = tLObject;
         this.c = tL_error;
-        this.d = qmcVar;
+        this.d = xmcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qmc qmcVar = this.d;
+        xmc xmcVar = this.d;
         TLRPC.TL_error tL_error = this.c;
         TLObject tLObject = this.b;
         switch (b) {
@@ -39,42 +39,42 @@ public final /* synthetic */ class hi1 implements Runnable {
                         LaunchActivity launchActivity = LaunchActivity.I1;
                         if (launchActivity == null || !launchActivity.isFinishing()) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                            String M0 = fi6.M0(R.string.AppName, null);
+                            String M0 = hi6.M0(R.string.AppName, null);
                             de deVar = alertDialog$Builder.a;
                             deVar.S = M0;
                             HashMap hashMap = new HashMap();
-                            int i = vxb.F5;
-                            hashMap.put("info1", Integer.valueOf(vxb.v0(null, i, false)));
-                            hashMap.put("info2", Integer.valueOf(vxb.v0(null, i, false)));
-                            alertDialog$Builder.l(R.raw.not_available, 52, vxb.v0(null, i, false), hashMap);
+                            int i = cyb.F5;
+                            hashMap.put("info1", Integer.valueOf(cyb.v0(null, i, false)));
+                            hashMap.put("info2", Integer.valueOf(cyb.v0(null, i, false)));
+                            alertDialog$Builder.l(R.raw.not_available, 52, cyb.v0(null, i, false), hashMap);
                             deVar.X = true;
-                            deVar.S = fi6.M0(2131752293, null);
-                            deVar.U = fi6.M0(2131752409, null);
+                            deVar.S = hi6.M0(2131752293, null);
+                            deVar.U = hi6.M0(2131752409, null);
                             o40.v(null, 2131752000, alertDialog$Builder, null);
                         }
                     }
-                    qmcVar.a(null);
+                    xmcVar.a(null);
                     break;
                 } else {
-                    qmcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
+                    xmcVar.a((TL_stories.TL_premium_boostsStatus) tLObject);
                     break;
                 }
                 break;
             default:
                 if (!(tLObject instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    a7b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
-                    qmcVar.a(null);
+                    d7b.c(tL_error == null ? "NO_PAYMENT_FORM" : tL_error.text);
+                    xmcVar.a(null);
                     break;
                 } else {
-                    qmcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+                    xmcVar.a((TLRPC.TL_payments_paymentFormStarGift) tLObject);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ hi1(TLObject tLObject, qmc qmcVar, TLRPC.TL_error tL_error) {
+    public /* synthetic */ hi1(TLObject tLObject, xmc xmcVar, TLRPC.TL_error tL_error) {
         this.b = tLObject;
-        this.d = qmcVar;
+        this.d = xmcVar;
         this.c = tL_error;
     }
 }

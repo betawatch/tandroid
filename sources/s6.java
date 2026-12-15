@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public class s6 extends LinearLayout {
     public boolean a;
@@ -32,14 +32,14 @@ public class s6 extends LinearLayout {
         return b(i, i2, null, z ? aVar.r0 : aVar.q0, null, bm.M(48.0f), null, null);
     }
 
-    public final t7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, rxb rxbVar) {
+    public final t7 b(int i, int i2, String str, int i3, Drawable drawable, int i4, String str2, yxb yxbVar) {
         ArrayList arrayList = this.e;
         if (arrayList == null) {
             arrayList = new ArrayList();
             this.e = arrayList;
         }
         arrayList.add(Integer.valueOf(i));
-        return e(-1, i, i2, str, i3, drawable, i4, str2, rxbVar);
+        return e(-1, i, i2, str, i3, drawable, i4, str2, yxbVar);
     }
 
     public final t7 c(int i, Drawable drawable) {
@@ -54,11 +54,11 @@ public class s6 extends LinearLayout {
         return b(i, 0, str, z ? aVar.r0 : aVar.q0, null, 0, str, null);
     }
 
-    public final t7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, rxb rxbVar) {
+    public final t7 e(int i, int i2, int i3, String str, int i4, Drawable drawable, int i5, String str2, yxb yxbVar) {
         Context context = getContext();
         boolean z = this.c;
         a aVar = this.b;
-        t7 t7Var = new t7(context, this, i4, z ? aVar.t0 : aVar.s0, str != null, rxbVar);
+        t7 t7Var = new t7(context, this, i4, z ? aVar.t0 : aVar.s0, str != null, yxbVar);
         t7Var.setTag(Integer.valueOf(i2));
         if (str != null) {
             t7Var.F.setText(str);
@@ -68,15 +68,15 @@ public class s6 extends LinearLayout {
             layoutParams.leftMargin = M;
             addView(t7Var, i, layoutParams);
         } else {
-            db9 db9Var = t7Var.y;
+            gb9 gb9Var = t7Var.y;
             if (drawable != null) {
-                if (drawable instanceof ab9) {
-                    db9Var.setAnimation((ab9) drawable);
+                if (drawable instanceof db9) {
+                    gb9Var.setAnimation((db9) drawable);
                 } else {
-                    db9Var.setImageDrawable(drawable);
+                    gb9Var.setImageDrawable(drawable);
                 }
             } else if (i3 != 0) {
-                db9Var.setImageResource(i3);
+                gb9Var.setImageResource(i3);
             }
             addView(t7Var, i, new LinearLayout.LayoutParams(i5, -1));
         }
@@ -214,7 +214,7 @@ public class s6 extends LinearLayout {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final r6 k(int i, int i2, int i3, Drawable drawable, int i4, rxb rxbVar) {
+    public final r6 k(int i, int i2, int i3, Drawable drawable, int i4, yxb yxbVar) {
         ArrayList arrayList = this.e;
         if (arrayList == null) {
             arrayList = new ArrayList();
@@ -230,20 +230,20 @@ public class s6 extends LinearLayout {
         r6Var.e = i3;
         r6Var.f = drawable;
         r6Var.g = i4;
-        r6Var.h = rxbVar;
+        r6Var.h = yxbVar;
         return r6Var;
     }
 
-    public final r6 l(rxb rxbVar) {
+    public final r6 l(yxb yxbVar) {
         boolean z = this.c;
         a aVar = this.b;
-        return k(32, R.drawable.call, z ? aVar.r0 : aVar.q0, null, bm.M(48.0f), rxbVar);
+        return k(32, R.drawable.call, z ? aVar.r0 : aVar.q0, null, bm.M(48.0f), yxbVar);
     }
 
-    public final r6 m(Drawable drawable, rxb rxbVar) {
+    public final r6 m(Drawable drawable, yxb yxbVar) {
         boolean z = this.c;
         a aVar = this.b;
-        return k(14, 0, z ? aVar.r0 : aVar.q0, drawable, bm.M(48.0f), rxbVar);
+        return k(14, 0, z ? aVar.r0 : aVar.q0, drawable, bm.M(48.0f), yxbVar);
     }
 
     public final void n(int i) {
@@ -323,7 +323,7 @@ public class s6 extends LinearLayout {
             if (childAt instanceof t7) {
                 boolean z = this.c;
                 a aVar = this.b;
-                childAt.setBackgroundDrawable(vxb.c0(z ? aVar.r0 : aVar.q0, 1, -1));
+                childAt.setBackgroundDrawable(cyb.c0(z ? aVar.r0 : aVar.q0, 1, -1));
             }
         }
     }
@@ -350,14 +350,14 @@ public class s6 extends LinearLayout {
         }
     }
 
-    public void setFilter(nl4 nl4Var) {
+    public void setFilter(pl4 pl4Var) {
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             if (childAt instanceof t7) {
                 t7 t7Var = (t7) childAt;
                 if (t7Var.v()) {
-                    t7Var.h0.add(nl4Var);
+                    t7Var.h0.add(pl4Var);
                     if (t7Var.G.getTag() != null) {
                         t7Var.i0 = r4.size() - 1;
                     }

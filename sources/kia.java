@@ -1,35 +1,37 @@
 // default package
 
-import j$.util.Objects;
-import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class kia {
-    public static final kia b = new kia(new HashSet());
-    public static final String c;
-    public final iv5 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class kia extends vy0 {
+    public TLRPC.TL_authorization h1;
+    public SessionsActivity i1;
+    public gb9 j1;
 
-    static {
-        String str = gmc.a;
-        c = "0";
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        this.j1.d();
     }
 
-    public kia(HashSet hashSet) {
-        this.a = iv5.q(hashSet);
+    public final void y0(String str) {
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
+        alertDialog$Builder.e(new CharSequence[]{hi6.M0(2131751726, null)}, new ii((Object) this, (Object) str, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof kia) {
-            return this.a.equals(((kia) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a);
+    public final void z0() {
+        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
+        TLRPC.TL_authorization tL_authorization = this.h1;
+        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
+        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
+        changeauthorizationsettings.flags = 3;
+        changeauthorizationsettings.hash = tL_authorization.hash;
+        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new eh2((byte) 0));
     }
 }

@@ -7,9 +7,9 @@ import java.util.EnumMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hm2 implements ced {
+public final class hm2 implements led {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -31,9 +31,9 @@ public final class hm2 implements ced {
     }
 
     public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % ov7.n1;
+        int i2 = i % rv7.n1;
         if (i2 < 0) {
-            ei6.j("Unable to compute a valid input checksum");
+            gi6.j("Unable to compute a valid input checksum");
             return null;
         }
         int[][] iArr = m93.a;
@@ -95,7 +95,7 @@ public final class hm2 implements ced {
     
         if (r6 == 3) goto L170;
      */
-    @Override // ced
+    @Override // led
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -113,7 +113,7 @@ public final class hm2 implements ced {
         boolean z;
         Object obj = null;
         if (str.isEmpty()) {
-            ei6.j("Found empty contents");
+            gi6.j("Found empty contents");
             return null;
         }
         Set singleton = Collections.singleton(kg0.b);
@@ -121,14 +121,14 @@ public final class hm2 implements ced {
             p32.g("Can only encode ", singleton, ", but got ", kg0Var);
             return null;
         }
-        g64 g64Var = g64.c;
-        int parseInt = enumMap.containsKey(g64Var) ? Integer.parseInt(enumMap.get(g64Var).toString()) : 10;
-        g64 g64Var2 = g64.y;
+        i64 i64Var = i64.c;
+        int parseInt = enumMap.containsKey(i64Var) ? Integer.parseInt(enumMap.get(i64Var).toString()) : 10;
+        i64 i64Var2 = i64.y;
         int i9 = -1;
         int i10 = 0;
         int i11 = 2;
-        if (enumMap.containsKey(g64Var2)) {
-            String obj2 = enumMap.get(g64Var2).toString();
+        if (enumMap.containsKey(i64Var2)) {
+            String obj2 = enumMap.get(i64Var2).toString();
             obj2.getClass();
             switch (obj2.hashCode()) {
                 case 65:
@@ -138,14 +138,14 @@ public final class hm2 implements ced {
                     }
                     z = -1;
                     break;
-                case ov7.C0 /* 66 */:
+                case rv7.C0 /* 66 */:
                     if (obj2.equals("B")) {
                         z = true;
                         break;
                     }
                     z = -1;
                     break;
-                case ov7.D0 /* 67 */:
+                case rv7.D0 /* 67 */:
                     if (obj2.equals("C")) {
                         z = 2;
                         break;
@@ -167,7 +167,7 @@ public final class hm2 implements ced {
                     i = 99;
                     break;
                 default:
-                    ei6.j("Unsupported code set hint: ".concat(obj2));
+                    gi6.j("Unsupported code set hint: ".concat(obj2));
                     return null;
             }
         } else {
@@ -177,44 +177,44 @@ public final class hm2 implements ced {
         for (int i12 = 0; i12 < length; i12++) {
             char charAt = str.charAt(i12);
             switch (charAt) {
-                case ov7.P3 /* 241 */:
-                case ov7.Q3 /* 242 */:
-                case ov7.R3 /* 243 */:
-                case ov7.S3 /* 244 */:
+                case rv7.P3 /* 241 */:
+                case rv7.Q3 /* 242 */:
+                case rv7.R3 /* 243 */:
+                case rv7.S3 /* 244 */:
                     break;
                 default:
                     if (charAt > 127) {
-                        ei6.j(ms9.j(charAt, "Bad character in input: ASCII value="));
+                        gi6.j(ps9.j(charAt, "Bad character in input: ASCII value="));
                         return null;
                     }
                     break;
             }
             switch (i) {
-                case ov7.j1 /* 99 */:
+                case rv7.j1 /* 99 */:
                     if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        ei6.j(ms9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
+                        gi6.j(ps9.j(charAt, "Bad character in input for forced code set C: ASCII value="));
                         return null;
                     }
                     break;
                     break;
-                case ov7.k1 /* 100 */:
+                case rv7.k1 /* 100 */:
                     if (charAt < ' ') {
-                        ei6.j(ms9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
+                        gi6.j(ps9.j(charAt, "Bad character in input for forced code set B: ASCII value="));
                         return null;
                     }
                     break;
                 case 101:
                     if (charAt > '_' && charAt <= 127) {
-                        ei6.j(ms9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
+                        gi6.j(ps9.j(charAt, "Bad character in input for forced code set A: ASCII value="));
                         return null;
                     }
                     break;
             }
         }
-        g64 g64Var3 = g64.E;
+        i64 i64Var3 = i64.E;
         char c = 241;
         char c2 = ' ';
-        if (enumMap.containsKey(g64Var3) && Boolean.parseBoolean(enumMap.get(g64Var3).toString())) {
+        if (enumMap.containsKey(i64Var3) && Boolean.parseBoolean(enumMap.get(i64Var3).toString())) {
             vj2 vj2Var = new vj2((byte) 15, false);
             int[] iArr = {4, str.length()};
             Class cls = Integer.TYPE;
@@ -228,8 +228,8 @@ public final class hm2 implements ced {
             i2 = 0;
             int i13 = 4;
             while (i10 < length2) {
-                int i14 = ((int[][]) vj2Var.c)[zs8.F(i13)][i10];
-                int F = zs8.F(i14);
+                int i14 = ((int[][]) vj2Var.c)[ct8.F(i13)][i10];
+                int F = ct8.F(i14);
                 if (F == 0) {
                     vj2.b(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
                     i7 = 1;
@@ -247,16 +247,16 @@ public final class hm2 implements ced {
                 }
                 if (i7 != 3) {
                     switch (str.charAt(i10)) {
-                        case ov7.P3 /* 241 */:
+                        case rv7.P3 /* 241 */:
                             i8 = 102;
                             break;
-                        case ov7.Q3 /* 242 */:
+                        case rv7.Q3 /* 242 */:
                             i8 = 97;
                             break;
-                        case ov7.R3 /* 243 */:
+                        case rv7.R3 /* 243 */:
                             i8 = 96;
                             break;
-                        case ov7.S3 /* 244 */:
+                        case rv7.S3 /* 244 */:
                             if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
                                 i8 = 100;
                                 break;
@@ -273,7 +273,7 @@ public final class hm2 implements ced {
                     }
                     vj2.b(arrayList, i8, iArr2, iArr3, i10);
                 } else if (str.charAt(i10) == 241) {
-                    vj2.b(arrayList, ov7.m1, iArr2, iArr3, i10);
+                    vj2.b(arrayList, rv7.m1, iArr2, iArr3, i10);
                 } else {
                     vj2.b(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
                     int i15 = i10 + 1;
@@ -351,19 +351,19 @@ public final class hm2 implements ced {
                 }
                 if (i4 == i19) {
                     switch (str.charAt(i17)) {
-                        case ov7.P3 /* 241 */:
+                        case rv7.P3 /* 241 */:
                             c2 = ' ';
-                            i6 = ov7.m1;
+                            i6 = rv7.m1;
                             break;
-                        case ov7.Q3 /* 242 */:
+                        case rv7.Q3 /* 242 */:
                             c2 = ' ';
                             i6 = 97;
                             break;
-                        case ov7.R3 /* 243 */:
+                        case rv7.R3 /* 243 */:
                             c2 = ' ';
                             i6 = i3;
                             break;
-                        case ov7.S3 /* 244 */:
+                        case rv7.S3 /* 244 */:
                             c2 = ' ';
                             if (i19 == 101) {
                                 i6 = 101;
@@ -377,7 +377,7 @@ public final class hm2 implements ced {
                                 if (i19 != 101) {
                                     int i22 = i17 + 1;
                                     if (i22 == length3) {
-                                        ei6.j("Bad number of characters for digit only encoding.");
+                                        gi6.j("Bad number of characters for digit only encoding.");
                                         return null;
                                     }
                                     i6 = Integer.parseInt(str.substring(i17, i17 + 2));

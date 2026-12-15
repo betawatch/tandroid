@@ -1,159 +1,54 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class af6 extends n7a {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ View e;
+public final class af6 extends na {
+    public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    public /* synthetic */ af6(View view, byte b) {
-        this.d = b;
-        this.e = view;
+    /* JADX WARN: Multi-variable type inference failed */
+    public af6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // n7a
-    public final boolean a() {
-        return i() > 0;
+    public static af6 b(int i, String str) {
+        return new af6(4, 0, i, 0, str);
     }
 
-    @Override // n7a
-    public final boolean b() {
-        return i() < h();
+    public static af6 c(int i, int i2, String str) {
+        return new af6(3, i, i2, 0, str);
     }
 
-    @Override // n7a
-    public final void c(boolean z) {
-        int i;
-        int max;
-        switch (this.d) {
-            case 0:
-                i = 5;
-                break;
-            default:
-                i = 1;
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (z) {
-            i *= -1;
+        if (!(obj instanceof af6)) {
+            return false;
         }
-        int min = Math.min(h(), Math.max(0, i() + i));
-        switch (this.d) {
-            case 0:
-                p7a p7aVar = ((cf6) this.e).h;
-                float f = min / 100.0f;
-                p7aVar.y.k(true, f);
-                p7aVar.setProgress(f);
-                break;
-            case 1:
-                if (((wl8) this.e).s.g8 > 0 && (max = Math.max(0, Math.min(((wl8) this.e).s.g8 - 1, min))) != ((wl8) this.e).s.f8) {
-                    wl8 wl8Var = (wl8) this.e;
-                    wl8Var.r = wl8Var.s.f8;
-                    ((wl8) this.e).s.f8 = max;
-                    ((wl8) this.e).s.O();
-                    ((wl8) this.e).invalidate();
-                    int i2 = ((wl8) this.e).s.f8;
-                    wl8 wl8Var2 = (wl8) this.e;
-                    if (i2 != wl8Var2.r) {
-                        wl8Var2.s.x1(1);
-                        break;
-                    }
-                }
-                break;
-            default:
-                ((mwa) this.e).setOption(min);
-                break;
+        af6 af6Var = (af6) obj;
+        int i = af6Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
         }
-    }
-
-    @Override // n7a
-    public final CharSequence d() {
-        switch (this.d) {
-            case 1:
-                StringBuilder sb = new StringBuilder(fi6.M0(2131754730, "AccDescrVideoQuality"));
-                if (((wl8) this.e).s.g8 > 0) {
-                    sb.append(", ");
-                    sb.append(((wl8) this.e).s.f8 + 1);
-                    sb.append(" / ");
-                    sb.append(((wl8) this.e).s.g8);
-                }
-                sb.append(", ");
-                sb.append(((wl8) this.e).h);
-                sb.append(" – ");
-                sb.append(((wl8) this.e).n);
-                return sb.toString();
-            case 2:
-                mwa mwaVar = (mwa) this.e;
-                int i = mwaVar.J;
-                String[] strArr = mwaVar.G;
-                if (i < strArr.length) {
-                    return strArr[i];
-                }
-                return null;
-            default:
-                return super.d();
+        if (i2 == 3 && af6Var.d != this.d) {
+            return false;
         }
-    }
-
-    @Override // n7a
-    public final void e(View view, AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.d) {
-            case 0:
-                super.e(view, accessibilityNodeInfo);
-                accessibilityNodeInfo.setEnabled(true);
-                break;
-            default:
-                super.e(view, accessibilityNodeInfo);
-                break;
+        if (i2 == 5 && af6Var.f != this.f) {
+            return false;
         }
-    }
-
-    public final int h() {
-        switch (this.d) {
-            case 0:
-                return 100;
-            case 1:
-                return Math.max(0, ((wl8) this.e).s.g8 - 1);
-            default:
-                return ((mwa) this.e).G.length - 1;
+        if ((i2 == 3 || i2 == 4) && af6Var.e != this.e) {
+            return false;
         }
-    }
-
-    public final int i() {
-        switch (this.d) {
-            case 0:
-                return we6.c();
-            case 1:
-                return ((wl8) this.e).s.f8;
-            default:
-                return ((mwa) this.e).J;
-        }
-    }
-
-    @Override // android.view.View.AccessibilityDelegate
-    public final void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
-        switch (this.d) {
-            case 0:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                StringBuilder sb = new StringBuilder(fi6.M0(2131748586, null));
-                sb.append(", ");
-                int c = we6.c();
-                if (c <= 0) {
-                    sb.append(fi6.M0(2131748594, null));
-                } else if (c >= 100) {
-                    sb.append(fi6.M0(2131748593, null));
-                } else {
-                    sb.append(fi6.a0(null, null, 2131754844, Integer.valueOf(Math.round(c))));
-                }
-                accessibilityEvent.setContentDescription(sb);
-                ((cf6) this.e).setContentDescription(sb);
-                break;
-            default:
-                super.onPopulateAccessibilityEvent(view, accessibilityEvent);
-                break;
-        }
+        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(af6Var.c, this.c);
     }
 }

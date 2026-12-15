@@ -1,43 +1,6 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class hk6 extends c4 {
-    public static final Parcelable.Creator<hk6> CREATOR = new dkd((byte) 8);
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-
-    public hk6(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6) {
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
-        this.e = z5;
-        this.f = z6;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        c9f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        c9f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        c9f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        c9f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        c9f.s(parcel, r);
-    }
+public final class hk6 extends x43 {
 }

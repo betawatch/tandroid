@@ -6,7 +6,7 @@ import android.widget.TextView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vf implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -36,13 +36,13 @@ public final /* synthetic */ class vf implements TextView.OnEditorActionListener
         switch (b) {
             case 0:
                 ck ckVar = (ck) editTextBoldCursor;
-                ul7 ul7Var = (ul7) obj;
+                xl7 xl7Var = (xl7) obj;
                 if (i == 6) {
                     String obj2 = ckVar.getText().toString();
                     if (obj2.length() > i2) {
                         bm.C3(ckVar);
                     } else {
-                        ul7Var.a(obj2);
+                        xl7Var.a(obj2);
                         de deVar = deVarArr[0];
                         if (deVar != null) {
                             deVar.dismiss();

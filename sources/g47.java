@@ -1,59 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g47 implements q47 {
+public final /* synthetic */ class g47 implements t47 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r47 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ u47 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ g47(r47 r47Var, int i, byte b) {
+    public /* synthetic */ g47(u47 u47Var, long j, byte b) {
         this.a = b;
-        this.b = r47Var;
-        this.c = i;
+        this.b = u47Var;
+        this.c = j;
     }
 
-    @Override // q47
-    public final void a(x27 x27Var) {
+    @Override // t47
+    public final void a(a37 a37Var) {
         byte b = this.a;
-        int i = 0;
-        r0 = false;
-        boolean z = false;
-        i = 0;
-        i = 0;
-        int i2 = this.c;
-        r47 r47Var = this.b;
+        long j = this.c;
+        u47 u47Var = this.b;
         switch (b) {
             case 0:
-                a47 a47Var = r47Var.j;
-                a47Var.t();
-                fp8 fp8Var = a47Var.t;
-                int i3 = a96.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 == 1) {
-                        i = 1;
-                    } else if (i2 == 2 || i2 == 3) {
-                        i = 2;
-                    } else {
-                        zpd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
-                    }
-                }
-                fp8Var.n0(i);
+                d47 d47Var = u47Var.j;
+                d47Var.t();
+                d47Var.t.W((int) j);
                 break;
             default:
-                a47 a47Var2 = r47Var.j;
-                a47Var2.t();
-                fp8 fp8Var2 = a47Var2.t;
-                int i4 = a96.a;
-                if (i2 != -1 && i2 != 0) {
-                    if (i2 != 1 && i2 != 2) {
-                        ei6.j(ms9.j(i2, "Unrecognized ShuffleMode: "));
-                        break;
-                    } else {
-                        z = true;
-                    }
-                }
-                fp8Var2.v(z);
+                d47 d47Var2 = u47Var.j;
+                d47Var2.t();
+                d47Var2.t.g(j);
                 break;
         }
     }

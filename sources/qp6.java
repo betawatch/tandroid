@@ -1,50 +1,90 @@
 // default package
 
-import android.os.Looper;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
+import java.io.DataInputStream;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class qp6 {
-    public static final sk5 a;
+public final class qp6 extends rp6 {
+    public final /* synthetic */ byte g;
 
-    static {
-        Object obj;
-        int i = wqb.a;
-        try {
-            System.getProperty("kotlinx.coroutines.fast.service.loader");
-        } catch (SecurityException unused) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qp6(u61 u61Var, rp6 rp6Var, String str, byte b) {
+        super(u61Var, rp6Var, str);
+        this.g = b;
+    }
+
+    public static void h(StringBuffer stringBuffer, rp6 rp6Var) {
+        rp6 rp6Var2 = (rp6) rp6Var.c;
+        if (rp6Var2 != null) {
+            h(stringBuffer, rp6Var2);
+            stringBuffer.append("/");
         }
-        try {
-            Iterator it = Arrays.asList(new xk()).iterator();
-            it.getClass();
-            Iterator it2 = hha.a(new bw2(new iha(it, (byte) 1))).iterator();
-            if (it2.hasNext()) {
-                Object next = it2.next();
-                if (it2.hasNext()) {
-                    ((xk) next).getClass();
-                    do {
-                        ((xk) it2.next()).getClass();
-                    } while (it2.hasNext());
-                }
-                obj = next;
-            } else {
-                obj = null;
+        stringBuffer.append((String) rp6Var.d);
+    }
+
+    public final long i() {
+        return ((ob9) ((u61) this.b)).e();
+    }
+
+    public final boolean j() {
+        qp6 qp6Var = (qp6) this.f;
+        return (qp6Var != null ? qp6Var.i() : 0L) < i();
+    }
+
+    public final qp6 k(String str) {
+        while (i() > 0) {
+            qp6 c = c();
+            if (((String) c.d).matches(str)) {
+                return c;
             }
-            if (((xk) obj) == null) {
-                irb.b("Module with the Main dispatcher is missing. Add dependency providing the Main dispatcher, e.g. 'kotlinx-coroutines-android' and ensure it has the same version as 'kotlinx-coroutines-core'");
-                return;
+        }
+        vu3.d("atom type mismatch, not found: ".concat(str));
+        return null;
+    }
+
+    public final short l() {
+        return ((DataInputStream) this.e).readShort();
+    }
+
+    public final String m() {
+        byte[] bArr = new byte[(int) i()];
+        ((DataInputStream) this.e).readFully(bArr);
+        String str = new String(bArr, "UTF-8");
+        int indexOf = str.indexOf(0);
+        return indexOf < 0 ? str : str.substring(0, indexOf);
+    }
+
+    public final void n(int i) {
+        int i2 = 0;
+        while (i2 < i) {
+            int skipBytes = ((DataInputStream) this.e).skipBytes(i - i2);
+            if (skipBytes <= 0) {
+                throw new EOFException();
             }
-            Looper mainLooper = Looper.getMainLooper();
-            if (mainLooper != null) {
-                a = new sk5(tk5.a(mainLooper), false);
-            } else {
-                irb.b("The main looper is not available");
-            }
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+            i2 += skipBytes;
+        }
+    }
+
+    @Override // rp6
+    public final String toString() {
+        switch (this.g) {
+            case 0:
+                StringBuffer stringBuffer = new StringBuffer();
+                h(stringBuffer, this);
+                stringBuffer.append("[off=");
+                long j = ((u61) ((rp6) this.c).b).b;
+                u61 u61Var = (u61) this.b;
+                stringBuffer.append(j - u61Var.b);
+                stringBuffer.append(",pos=");
+                stringBuffer.append(u61Var.b);
+                stringBuffer.append(",len=");
+                ob9 ob9Var = (ob9) u61Var;
+                stringBuffer.append(ob9Var.e() + ob9Var.b);
+                stringBuffer.append("]");
+                return stringBuffer.toString();
+            default:
+                return d37.p(new StringBuilder("mp4[pos="), ((u61) this.b).b, "]");
         }
     }
 }

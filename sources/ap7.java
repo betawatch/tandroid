@@ -1,28 +1,9 @@
 // default package
 
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ap7 {
-    public final HashMap a = new HashMap();
-
-    public ap7(Set set) {
-        HashMap hashMap = new HashMap();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            zo7 zo7Var = (zo7) it.next();
-            zo7Var.getClass();
-            if (this.a.containsKey(ss5.class)) {
-                Integer num = (Integer) hashMap.get(ss5.class);
-                z6f.h(num);
-                if (num.intValue() <= 0) {
-                }
-            }
-            this.a.put(ss5.class, zo7Var.a);
-            hashMap.put(ss5.class, 0);
-        }
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public interface ap7 {
+    void a(ArrayList arrayList);
 }

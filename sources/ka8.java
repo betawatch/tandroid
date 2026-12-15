@@ -1,52 +1,34 @@
 // default package
 
-import org.telegram.ui.p;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ka8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ka8 extends c4 {
+    public static final Parcelable.Creator<ka8> CREATOR = new mkd(4);
+    public String a;
+    public pe1 b;
+    public UserAddress c;
+    public sb8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    public /* synthetic */ ka8(p pVar, byte b) {
-        this.a = b;
-        this.b = pVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p pVar = this.b;
-        switch (b) {
-            case 0:
-                pVar.f[0].requestFocus();
-                bm.H3(pVar.f[0]);
-                break;
-            case 1:
-                if (pVar.e0 != null) {
-                    pVar.B0();
-                    pVar.e0 = null;
-                    break;
-                }
-                break;
-            case 2:
-                pVar.j0();
-                break;
-            default:
-                pVar.getMessagesController().e4 = null;
-                if (pVar.g1 == 3 && !pVar.isFinishing()) {
-                    pVar.g1 = 4;
-                    nb8 nb8Var = pVar.a1;
-                    if (nb8Var != null) {
-                        nb8Var.c(4);
-                    }
-                    pVar.finishFragment();
-                    break;
-                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
-                    pVar.finishFragment();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.l(parcel, 1, this.a);
+        m9f.k(parcel, 2, this.b, i);
+        m9f.k(parcel, 3, this.c, i);
+        m9f.k(parcel, 4, this.d, i);
+        m9f.l(parcel, 5, this.e);
+        m9f.b(parcel, 6, this.f);
+        m9f.l(parcel, 7, this.h);
+        m9f.b(parcel, 8, this.n);
+        m9f.s(parcel, r);
     }
 }

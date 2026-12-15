@@ -2,10 +2,10 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class nc3 extends f21 {
-    public fs4 a;
+    public hs4 a;
     public final b73 b = new b73();
     public ByteBuffer c;
     public boolean d;
@@ -15,7 +15,7 @@ public class nc3 extends f21 {
     public final int n;
 
     static {
-        iz6.a("media3.decoder");
+        lz6.a("media3.decoder");
     }
 
     /* JADX WARN: Multi-variable type inference failed */

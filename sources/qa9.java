@@ -1,371 +1,84 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.drawable.Drawable;
-import android.text.Editable;
-import android.text.Layout;
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.LeadingMarginSpan;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.TreeSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class qa9 implements LeadingMarginSpan {
-    public final float[] E;
-    private final Path F;
-    public final Paint G;
-    public final float[] H;
-    private final Path I;
-    public int J;
-    public wf4 K;
-    public SpannableString L;
-    public final boolean a;
-    public boolean b = true;
-    public int c;
+public final class qa9 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
     public int d;
     public boolean e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final pa9 s;
-    public tl w;
-    public final Drawable x;
-    public final Paint y;
+    public final gn f;
 
-    public qa9(boolean z, boolean z2, pa9 pa9Var) {
+    public qa9(View view) {
         Paint paint = new Paint(1);
-        this.y = paint;
-        this.E = new float[8];
-        this.F = new Path();
-        Paint paint2 = new Paint(1);
-        this.G = paint2;
-        this.H = new float[8];
-        this.I = new Path();
-        this.J = -1;
-        this.a = z;
-        this.s = pa9Var;
-        this.e = z2;
-        this.x = o40.e(a.b, R.drawable.mini_quote);
-        paint2.setColor(this.J);
-        paint.setColor(hp2.o(this.J, 30));
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = rv7.d4;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(1.0f));
+        this.f = new gn(view, 0L, 350L, f73.h);
+        float O = bm.O(4.66f);
+        float O2 = bm.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
     }
 
-    public static void c(SpannableStringBuilder spannableStringBuilder) {
-        TreeSet treeSet = new TreeSet();
-        HashMap hashMap = new HashMap();
-        pa9[] pa9VarArr = (pa9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pa9.class);
-        int i = 0;
-        while (true) {
-            if (i >= pa9VarArr.length) {
-                break;
-            }
-            pa9 pa9Var = pa9VarArr[i];
-            int spanStart = spannableStringBuilder.getSpanStart(pa9Var);
-            int spanEnd = spannableStringBuilder.getSpanEnd(pa9Var);
-            treeSet.add(Integer.valueOf(spanStart));
-            hashMap.put(Integer.valueOf(spanStart), Integer.valueOf((hashMap.containsKey(Integer.valueOf(spanStart)) ? ((Integer) hashMap.get(Integer.valueOf(spanStart))).intValue() : 0) | (pa9Var.a.e ? 16 : 1)));
-            treeSet.add(Integer.valueOf(spanEnd));
-            hashMap.put(Integer.valueOf(spanEnd), Integer.valueOf((hashMap.containsKey(Integer.valueOf(spanEnd)) ? ((Integer) hashMap.get(Integer.valueOf(spanEnd))).intValue() : 0) | 2));
-            spannableStringBuilder.removeSpan(pa9Var);
-            spannableStringBuilder.removeSpan(pa9Var.a);
-            i++;
-        }
-        Iterator it = treeSet.iterator();
-        int i2 = 0;
-        int i3 = 0;
-        boolean z = false;
-        while (it.hasNext()) {
-            Integer num = (Integer) it.next();
-            int intValue = num.intValue();
-            int intValue2 = ((Integer) hashMap.get(num)).intValue();
-            if (i2 != intValue) {
-                int i4 = intValue - 1;
-                int i5 = (i4 < 0 || i4 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(i4) != '\n') ? intValue : intValue - 1;
-                if (i3 > 0) {
-                    e(spannableStringBuilder, i2, i5, z);
-                }
-                i2 = intValue + 1;
-                if (i2 >= spannableStringBuilder.length() || spannableStringBuilder.charAt(intValue) != '\n') {
-                    i2 = intValue;
-                }
-            }
-            if ((intValue2 & 2) != 0) {
-                i3--;
-            }
-            if ((intValue2 & 1) != 0 || (intValue2 & 16) != 0) {
-                i3++;
-                z = (intValue2 & 16) != 0;
-            }
-        }
-        if (i2 >= spannableStringBuilder.length() || i3 <= 0) {
-            return;
-        }
-        e(spannableStringBuilder, i2, spannableStringBuilder.length(), z);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float d = this.f.d(this.e);
+        float O = bm.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(bm.U1(-1.0f, 1.0f, d), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
     }
 
-    public static void d(Spannable spannable, int i, int i2, boolean z) {
-        qa9[] qa9VarArr = (qa9[]) spannable.getSpans(i, i2, qa9.class);
-        if (qa9VarArr == null || qa9VarArr.length <= 0) {
-            int j = Utilities.j(i, spannable.length(), 0);
-            int j2 = Utilities.j(i2, spannable.length(), 0);
-            pa9 pa9Var = new pa9();
-            qa9 qa9Var = new qa9(false, z, pa9Var);
-            pa9Var.a = qa9Var;
-            qa9Var.c = j;
-            qa9Var.d = j2;
-            spannable.setSpan(pa9Var, j, j2, 33);
-            spannable.setSpan(qa9Var, j, j2, 33);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public static int e(Editable editable, int i, int i2, boolean z) {
-        if (editable == null) {
-            return -1;
-        }
-        int j = Utilities.j(i, editable.length(), 0);
-        int j2 = Utilities.j(i2, editable.length(), 0);
-        if (j > 0 && editable.charAt(j - 1) != '\n') {
-            editable.insert(j, "\n");
-            j++;
-            j2++;
-        }
-        int i3 = j2 + 1;
-        if (j2 >= editable.length() || editable.charAt(j2) != '\n') {
-            editable.insert(j2, "\n");
-        }
-        pa9 pa9Var = new pa9();
-        qa9 qa9Var = new qa9(true, z, pa9Var);
-        pa9Var.a = qa9Var;
-        qa9Var.c = j;
-        qa9Var.d = j2;
-        editable.setSpan(qa9Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.setSpan(pa9Var, Utilities.j(j, editable.length(), 0), Utilities.j(j2, editable.length(), 0), 33);
-        editable.insert(Utilities.j(j2, editable.length(), 0), "\ufeff");
-        editable.delete(Utilities.j(j2, editable.length(), 0), Utilities.j(i3, editable.length(), 0));
-        return i3;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:105:0x01bb  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0125  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ArrayList f(zw3 zw3Var, Layout layout, ArrayList arrayList, boolean[] zArr) {
-        CharSequence charSequence;
-        qa9[] qa9VarArr;
-        boolean z;
-        boolean z2;
-        int lineStart;
-        int i;
-        boolean z3;
-        int i2;
-        zw3 zw3Var2 = zw3Var;
-        if (layout != null) {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spannable)) {
-                Spannable spannable = (Spannable) text;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                boolean z4 = false;
-                qa9[] qa9VarArr2 = (qa9[]) spannable.getSpans(0, spannable.length(), qa9.class);
-                ArrayList arrayList2 = arrayList;
-                int i3 = 0;
-                while (i3 < qa9VarArr2.length) {
-                    qa9 qa9Var = qa9VarArr2[i3];
-                    boolean z5 = qa9Var.n;
-                    ma9 ma9Var = new ma9(zw3Var2, layout, spannable, qa9Var);
-                    if (qa9Var.a) {
-                        int i4 = qa9Var.c;
-                        if (i4 == 0 || text.charAt(i4 - 1) == '\n') {
-                            if (qa9Var.d != text.length() && text.charAt(qa9Var.d) != '\n') {
-                                int i5 = qa9Var.d;
-                                while (i5 <= text.length() && i5 != text.length() && text.charAt(i5) != '\n') {
-                                    i5++;
-                                }
-                                spannable.removeSpan(qa9VarArr2[i3]);
-                                spannable.removeSpan(qa9VarArr2[i3].s);
-                                spannable.setSpan(qa9VarArr2[i3], qa9Var.c, i5, 33);
-                                spannable.setSpan(qa9VarArr2[i3].s, qa9Var.c, i5, 33);
-                                ma9Var = new ma9(zw3Var2, layout, spannable, qa9VarArr2[i3]);
-                            }
-                            boolean z6 = spannable instanceof SpannableStringBuilder;
-                            qa9 qa9Var2 = ma9Var.e;
-                            if (z6) {
-                                SpannableStringBuilder spannableStringBuilder = (SpannableStringBuilder) spannable;
-                                int i6 = qa9Var2.d - 1;
-                                boolean z7 = (i6 < 0 || spannableStringBuilder.charAt(i6) != '\n') ? z4 : true;
-                                if (ma9Var.b()) {
-                                    int i7 = qa9Var2.d;
-                                    if (i7 - 2 >= 0) {
-                                        z = true;
-                                        if (layout.getLineRight(layout.getLineForOffset(i7 - 1)) - bm.M(12.0f) > ma9Var.d - (qa9Var2.K != null ? (bm.M(23.66f) + r12.a) + (bm.M(3.333f) << 1) : bm.M(23.66f) + (bm.M(3.333f) << 1))) {
-                                            z3 = true;
-                                            if (z7 != z3) {
-                                                int i8 = qa9Var2.d;
-                                                if (z7) {
-                                                    i2 = i8 - 1;
-                                                    spannableStringBuilder.delete(i8 - 1, i8);
-                                                    charSequence = text;
-                                                    qa9VarArr = qa9VarArr2;
-                                                } else {
-                                                    i2 = i8 + 2;
-                                                    boolean z8 = (Selection.getSelectionStart(spannableStringBuilder) == qa9Var2.d && Selection.getSelectionStart(spannableStringBuilder) == Selection.getSelectionEnd(spannableStringBuilder)) ? z : z4;
-                                                    int i9 = qa9Var2.d;
-                                                    if (qa9Var2.L == null) {
-                                                        SpannableString spannableString = new SpannableString("\n");
-                                                        qa9Var2.L = spannableString;
-                                                        charSequence = text;
-                                                        qa9VarArr = qa9VarArr2;
-                                                        spannableString.setSpan(new oa9(), 0, qa9Var2.L.length(), 33);
-                                                    } else {
-                                                        charSequence = text;
-                                                        qa9VarArr = qa9VarArr2;
-                                                    }
-                                                    spannableStringBuilder.insert(i9, (CharSequence) qa9Var2.L);
-                                                    if (z8) {
-                                                        int selectionStart = Selection.getSelectionStart(spannableStringBuilder);
-                                                        int i10 = qa9Var2.d;
-                                                        if (selectionStart != i10) {
-                                                            Selection.setSelection(spannableStringBuilder, i10, i10);
-                                                        }
-                                                    }
-                                                }
-                                                qa9Var2.d = Math.min(i2, spannable.length());
-                                                spannable.removeSpan(qa9VarArr[i3]);
-                                                spannable.removeSpan(qa9VarArr[i3].s);
-                                                spannable.setSpan(qa9VarArr[i3], qa9Var2.c, qa9Var2.d, 33);
-                                                spannable.setSpan(qa9VarArr[i3].s, qa9Var2.c, qa9Var2.d, 33);
-                                                if (zArr != null) {
-                                                    zArr[0] = z;
-                                                }
-                                            } else {
-                                                charSequence = text;
-                                                qa9VarArr = qa9VarArr2;
-                                            }
-                                        }
-                                        z3 = z4;
-                                        if (z7 != z3) {
-                                        }
-                                    }
-                                }
-                                z = true;
-                                z3 = z4;
-                                if (z7 != z3) {
-                                }
-                            } else {
-                                charSequence = text;
-                                qa9VarArr = qa9VarArr2;
-                                z = true;
-                            }
-                            tl tlVar = qa9Var2.w;
-                            if (tlVar != null) {
-                                spannable.removeSpan(tlVar);
-                            }
-                            if (qa9Var2.e && (lineStart = layout.getLineStart(Math.min(layout.getLineForOffset(qa9Var2.c) + 3, layout.getLineCount()))) < (i = qa9Var2.d)) {
-                                tl tlVar2 = qa9Var2.w;
-                                if (tlVar2 == null) {
-                                    tlVar2 = new tl(qa9Var2);
-                                    qa9Var2.w = tlVar2;
-                                }
-                                spannable.setSpan(tlVar2, lineStart, i, 33);
-                            }
-                        } else {
-                            spannable.removeSpan(qa9VarArr2[i3]);
-                            spannable.removeSpan(qa9VarArr2[i3].s);
-                            tl tlVar3 = qa9VarArr2[i3].w;
-                            if (tlVar3 != null) {
-                                spannable.removeSpan(tlVar3);
-                            }
-                            charSequence = text;
-                            qa9VarArr = qa9VarArr2;
-                            z2 = z4;
-                            i3++;
-                            zw3Var2 = zw3Var;
-                            z4 = z2;
-                            text = charSequence;
-                            qa9VarArr2 = qa9VarArr;
-                        }
-                    } else {
-                        charSequence = text;
-                        qa9VarArr = qa9VarArr2;
-                        z = true;
-                    }
-                    if (arrayList2 == null) {
-                        arrayList2 = new ArrayList();
-                    }
-                    if (qa9VarArr[i3].n == z5 || zArr == null) {
-                        z2 = false;
-                    } else {
-                        z2 = false;
-                        zArr[0] = z;
-                    }
-                    arrayList2.add(ma9Var);
-                    i3++;
-                    zw3Var2 = zw3Var;
-                    z4 = z2;
-                    text = charSequence;
-                    qa9VarArr2 = qa9VarArr;
-                }
-                return arrayList2;
-            }
-            if (arrayList != null) {
-                arrayList.clear();
-            }
-        } else if (arrayList != null) {
-            arrayList.clear();
-            return arrayList;
-        }
-        return arrayList;
-    }
-
-    public static ArrayList g(Layout layout, ArrayList arrayList) {
-        if (layout != null) {
-            CharSequence text = layout.getText();
-            if (text != null && (text instanceof Spanned)) {
-                Spanned spanned = (Spanned) text;
-                if (arrayList != null) {
-                    arrayList.clear();
-                }
-                for (qa9 qa9Var : (qa9[]) spanned.getSpans(0, spanned.length(), qa9.class)) {
-                    boolean z = qa9Var.n;
-                    ma9 ma9Var = new ma9(null, layout, spanned, qa9Var);
-                    if (arrayList == null) {
-                        arrayList = new ArrayList();
-                    }
-                    arrayList.add(ma9Var);
-                }
-                return arrayList;
-            }
-            if (arrayList != null) {
-                arrayList.clear();
-            }
-        } else if (arrayList != null) {
-            arrayList.clear();
-            return arrayList;
-        }
-        return arrayList;
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final int getLeadingMargin(boolean z) {
-        return bm.M(this.b ? 8.0f : 10.0f);
-    }
-
-    @Override // android.text.style.LeadingMarginSpan
-    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

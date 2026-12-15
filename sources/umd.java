@@ -1,79 +1,49 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class umd extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ wr2 d;
+public final class umd implements bod {
+    public final byte a;
 
-    public umd(wr2 wr2Var, int i) {
-        super((byte) 2, false);
-        this.d = wr2Var;
-        Object[] objArr = wr2Var.d;
-        objArr.getClass();
-        this.b = objArr[i];
-        this.c = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public umd(int i) {
+        this.a = i;
     }
 
-    public final void a() {
-        int i = this.c;
-        Object obj = this.b;
-        wr2 wr2Var = this.d;
-        if (i != -1 && i < wr2Var.size()) {
-            int i2 = this.c;
-            Object[] objArr = wr2Var.d;
-            objArr.getClass();
-            if (bhf.a(obj, objArr[i2])) {
-                return;
-            }
-        }
-        Object obj2 = wr2.w;
-        this.c = wr2Var.s(obj);
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return bod.class;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof bod)) {
+            return false;
+        }
+        bod bodVar = (bod) obj;
+        return this.a == bodVar.zza() && vnd.a.equals(bodVar.zzb());
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        wr2 wr2Var = this.d;
-        Map m = wr2Var.m();
-        if (m != null) {
-            return m.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        Object[] objArr = wr2Var.e;
-        objArr.getClass();
-        return objArr[i];
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (vnd.a.hashCode() ^ 2041407134);
     }
 
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        wr2 wr2Var = this.d;
-        Map m = wr2Var.m();
-        Object obj2 = this.b;
-        if (m != null) {
-            return m.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            wr2Var.put(obj2, obj);
-            return null;
-        }
-        Object[] objArr = wr2Var.e;
-        objArr.getClass();
-        Object obj3 = objArr[i];
-        objArr[i] = obj;
-        return obj3;
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + vnd.a + ')';
+    }
+
+    @Override // bod
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // bod
+    public final vnd zzb() {
+        return vnd.a;
     }
 }

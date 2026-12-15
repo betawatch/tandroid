@@ -2,33 +2,33 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class c01 implements qz7 {
+public final class c01 implements tz7 {
     public long a;
     public long b;
     public Object c;
     public Object d;
 
     public c01(long j, int i) {
-        a7f.p(((hk) this.c) == null);
+        k7f.p(((hk) this.c) == null);
         this.a = j;
         this.b = j + i;
     }
 
-    @Override // qz7
+    @Override // tz7
     public final void T(long j) {
-        long[] jArr = (long[]) ((r37) this.d).b;
-        this.b = jArr[gmc.f(jArr, j, true)];
+        long[] jArr = (long[]) ((u37) this.d).b;
+        this.b = jArr[nmc.f(jArr, j, true)];
     }
 
-    public final ce4 a(int i, long j) {
+    public final ee4 a(int i, long j) {
         boolean z = j != 0 && j == this.a;
         for (int i2 : (int[]) this.d) {
             z |= i2 == i;
         }
-        ce4 ce4Var = (ce4) this.c;
-        return new ce4(ce4Var.a, ce4Var.b, z ? "opened" : "neighbour");
+        ee4 ee4Var = (ee4) this.c;
+        return new ee4(ee4Var.a, ee4Var.b, z ? "opened" : "neighbour");
     }
 
     public final void b(Exception exc) {
@@ -62,7 +62,7 @@ public final class c01 implements qz7 {
         throw exc3;
     }
 
-    @Override // qz7
+    @Override // tz7
     public final long g(yd3 yd3Var) {
         long j = this.b;
         if (j < 0) {
@@ -73,10 +73,10 @@ public final class c01 implements qz7 {
         return j2;
     }
 
-    @Override // qz7
-    public final u7a j() {
-        a7f.p(this.a != -1);
-        return new zd0((bo4) this.c, this.a, (byte) 1);
+    @Override // tz7
+    public final x7a j() {
+        k7f.p(this.a != -1);
+        return new zd0((do4) this.c, this.a, (byte) 1);
     }
 
     public /* synthetic */ c01(Object obj, Object obj2, long j, long j2) {

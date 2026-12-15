@@ -1,43 +1,19 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b09 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c09 b;
+public final class b09 extends nj6 {
+    public final /* synthetic */ byte X0;
 
-    public /* synthetic */ b09(c09 c09Var, byte b) {
-        this.a = b;
-        this.b = c09Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ b09(int i, byte b) {
+        super(i);
+        this.X0 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c09 c09Var = this.b;
-        switch (b) {
-            case 0:
-                ProfileActivity profileActivity = c09Var.e0;
-                oz8 oz8Var = profileActivity.k6;
-                if (oz8Var != null) {
-                    oz8Var.dismiss();
-                    profileActivity.k6 = null;
-                    break;
-                }
-                break;
-            default:
-                try {
-                    ag9 currentListView = c09Var.V.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-        }
+    @Override // nj6
+    public final boolean k0() {
+        byte b = this.X0;
+        return true;
     }
 }

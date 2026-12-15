@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vy2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -49,7 +49,7 @@ public final /* synthetic */ class vy2 implements View.OnClickListener {
             default:
                 gz2 gz2Var2 = iz2Var.l;
                 if (gz2Var2 != null) {
-                    gz2Var2.p();
+                    gz2Var2.q();
                 }
                 iz2Var.d();
                 break;

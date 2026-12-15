@@ -1,44 +1,41 @@
 // default package
 
-import java.io.File;
-import org.telegram.messenger.MediaController;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class xs3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ct3 b;
-    public final /* synthetic */ File c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class xs3 extends LinearLayout {
+    public final TextView a;
+    public final TextView b;
+    public final LimitPreviewView c;
 
-    public /* synthetic */ xs3(ct3 ct3Var, File file, byte b) {
-        this.a = b;
-        this.b = ct3Var;
-        this.c = file;
+    public xs3(Context context, yxb yxbVar) {
+        super(context);
+        setOrientation(1);
+        setPadding(bm.M(6.0f), 0, bm.M(6.0f), 0);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        zu2.r(textView, 1, 15.0f);
+        ezb.X(textView, cyb.A6, yxbVar);
+        addView(textView, h3f.q(-1, -2, 0.0f, 0, 16, 0, 16, 0));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        ezb.X(textView2, cyb.s6, yxbVar);
+        textView2.setTextSize(1, 14.0f);
+        addView(textView2, h3f.q(-1, -2, 0.0f, 0, 16, 1, 16, 0));
+        LimitPreviewView limitPreviewView = new LimitPreviewView(context, 0, 10, 20, yxbVar);
+        this.c = limitPreviewView;
+        addView(limitPreviewView, h3f.q(-1, -2, 0.0f, 0, 0, 8, 0, 21));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        File file = this.c;
-        ct3 ct3Var = this.b;
-        switch (b) {
-            case 0:
-                if (ct3Var.c && ct3Var.r != null) {
-                    MediaController.b0(file.getAbsolutePath(), ct3Var.getContext(), 1, null, null, new ys3(ct3Var, (byte) 1));
-                    break;
-                }
-                break;
-            case 1:
-                ct3Var.r.c(file);
-                if (ct3Var.c && ct3Var.r != null) {
-                    bm.f3(new xs3(ct3Var, file, b2));
-                    break;
-                }
-                break;
-            default:
-                MediaController.b0(file.getAbsolutePath(), ct3Var.getContext(), 0, null, null, new ys3(ct3Var, (byte) 2));
-                break;
-        }
+    public final void a(ws3 ws3Var) {
+        this.a.setText(ws3Var.a);
+        this.b.setText(ws3Var.b);
+        LimitPreviewView limitPreviewView = this.c;
+        limitPreviewView.w.setText(String.format("%d", Integer.valueOf(ws3Var.d)));
+        limitPreviewView.x.setText(String.format("%d", Integer.valueOf(ws3Var.c)));
     }
 }

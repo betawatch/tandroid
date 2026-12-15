@@ -2,16 +2,16 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzhf {
-    private final ew4 zza;
+    private final gw4 zza;
     private final Integer zzb;
     private final int zzc;
 
-    public zzhf(int i, ew4 ew4Var, Integer num) {
+    public zzhf(int i, gw4 gw4Var, Integer num) {
         this.zzc = i;
-        this.zza = ew4Var;
+        this.zza = gw4Var;
         this.zzb = num;
     }
 
@@ -33,13 +33,13 @@ public final class zzhf {
                 Object obj = zzheVar.zza;
                 i = zzheVar.zzc;
                 if (i != 0) {
-                    q8f.b(obj);
+                    a9f.b(obj);
                     zzgr zzgrVar2 = new zzgr(zzhkVar, this.zzc, this.zzb);
                     try {
-                        ew4 ew4Var = this.zza;
+                        gw4 gw4Var = this.zza;
                         zzheVar.zzd = zzgrVar2;
                         zzheVar.zzc = 1;
-                        obj = ew4Var.invoke(zzgrVar2, zzheVar);
+                        obj = gw4Var.invoke(zzgrVar2, zzheVar);
                         m03 m03Var = m03.a;
                         if (obj == m03Var) {
                             return m03Var;
@@ -53,12 +53,12 @@ public final class zzhf {
                     }
                 } else {
                     if (i != 1) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     zzgrVar = zzheVar.zzd;
                     try {
-                        q8f.b(obj);
+                        a9f.b(obj);
                     } catch (zzcg e3) {
                         e = e3;
                         zzgrVar.zzc(e);

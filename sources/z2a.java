@@ -1,23 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public interface z2a {
-    xy4 a();
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
 
-    void b(Object obj, Object obj2);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public abstract class z2a {
+    public final String a;
 
-    void c(Object obj);
+    public z2a(String str) {
+        this.a = str;
+    }
 
-    boolean d(Object obj);
+    public String a() {
+        return hi6.M0(2131743101, null);
+    }
 
-    boolean e(xy4 xy4Var, xy4 xy4Var2);
+    public abstract String b();
 
-    int f(xy4 xy4Var);
+    public abstract void c(e eVar);
 
-    int g(xy4 xy4Var);
-
-    void h(Object obj, lg0 lg0Var, ra4 ra4Var);
-
-    void i(Object obj, ui9 ui9Var);
+    public abstract void d(ImageReceiver imageReceiver);
 }

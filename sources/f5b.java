@@ -1,49 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f5b implements jmc {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ jmc c;
-    public final /* synthetic */ qmc d;
+import java.util.ArrayList;
 
-    public /* synthetic */ f5b(qmc qmcVar, boolean[] zArr, jmc jmcVar) {
-        this.d = qmcVar;
-        this.b = zArr;
-        this.c = jmcVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g5b b;
+
+    public /* synthetic */ f5b(g5b g5bVar, byte b) {
+        this.a = b;
+        this.b = g5bVar;
     }
 
-    @Override // jmc
-    public final void a(Object obj, Object obj2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qmc qmcVar = this.d;
-        jmc jmcVar = this.c;
-        boolean[] zArr = this.b;
-        Long l = (Long) obj;
-        Boolean bool = (Boolean) obj2;
+        int i = 0;
+        g5b g5bVar = this.b;
         switch (b) {
             case 0:
-                if (qmcVar != null) {
-                    qmcVar.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                jmcVar.a(bool.booleanValue() ? "paid" : "failed", l);
+                g5bVar.r = false;
+                g5bVar.invalidate();
+                g5bVar.a();
+                g5bVar.c();
+                break;
+            case 1:
+                g5bVar.invalidate();
                 break;
             default:
-                zArr[0] = true;
-                jmcVar.a(bool.booleanValue() ? "paid" : "failed", l);
-                if (qmcVar != null) {
-                    qmcVar.a(Boolean.TRUE);
-                    break;
+                g5bVar.setMessageCell(null);
+                ArrayList arrayList = g5bVar.K;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((db9) obj).y(true);
                 }
+                arrayList.clear();
                 break;
         }
-    }
-
-    public /* synthetic */ f5b(boolean[] zArr, jmc jmcVar, qmc qmcVar) {
-        this.b = zArr;
-        this.c = jmcVar;
-        this.d = qmcVar;
     }
 }

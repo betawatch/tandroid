@@ -1,23 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class zud extends c4 {
-    public static final Parcelable.Creator<zud> CREATOR = new tod((byte) 27);
-    public final int a;
+public final class zud extends hsd {
+    public static final zud r = new zud(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public zud(int i) {
-        this.a = i;
+    public zud(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        c9f.s(parcel, r);
+    @Override // java.util.List
+    public final Object get(int i) {
+        mlf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // hsd, rod
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // rod
+    public final int i() {
+        return this.n;
+    }
+
+    @Override // rod
+    public final int j() {
+        return 0;
+    }
+
+    @Override // rod
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

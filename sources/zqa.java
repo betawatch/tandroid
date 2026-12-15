@@ -1,148 +1,148 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zqa extends zf9 {
-    public final Context c;
-    public final ArrayList d = new ArrayList();
-    public boolean e;
-    public boolean f;
-    public boolean h;
-    public int n;
-    public final /* synthetic */ nsa r;
+public final class zqa extends v06 {
+    public tpa e;
+    public final /* synthetic */ qsa f;
 
-    public zqa(nsa nsaVar, Context context) {
-        this.r = nsaVar;
-        this.c = context;
+    public zqa(qsa qsaVar) {
+        this.f = qsaVar;
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        int i = bh9Var.f;
-        return i == 14 || i == 25;
+    @Override // v06
+    public final void a(RecyclerView recyclerView, eh9 eh9Var) {
+        super.a(recyclerView, eh9Var);
+        eh9Var.a.setPressed(false);
     }
 
-    public final void E(long j) {
-        e eVar = this.r.y1;
-        if (this.e) {
-            return;
+    @Override // v06
+    public final int f(RecyclerView recyclerView, eh9 eh9Var) {
+        ig9 adapter = recyclerView.getAdapter();
+        nsa nsaVar = adapter instanceof nsa ? (nsa) adapter : null;
+        if (!l() || nsaVar == null || !nsaVar.M(eh9Var.b())) {
+            return v06.m(0, 0);
         }
-        TLRPC.TL_messages_getCommonChats tL_messages_getCommonChats = new TLRPC.TL_messages_getCommonChats();
-        TLRPC.InputUser o1 = eVar.getMessagesController().o1(F());
-        tL_messages_getCommonChats.user_id = o1;
-        if (o1 instanceof TLRPC.TL_inputUserEmpty) {
-            return;
+        kra kraVar = this.f.n0[0];
+        tpa tpaVar = kraVar != null ? kraVar.h : null;
+        this.e = tpaVar;
+        if (tpaVar != null) {
+            tpaVar.setItemAnimator(kraVar.d);
         }
-        tL_messages_getCommonChats.limit = 100;
-        tL_messages_getCommonChats.max_id = j;
-        this.e = true;
-        f();
-        this.n = eVar.getConnectionsManager().sendRequest(tL_messages_getCommonChats, new rv9(this, (byte) 3));
-        eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
+        return v06.m(15, 0);
     }
 
-    public final long F() {
-        nsa nsaVar = this.r;
-        long j = nsaVar.m1;
-        return ri3.B(j) ? nsaVar.y1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
+    @Override // v06
+    public final boolean l() {
+        qsa qsaVar = this.f;
+        if (qsaVar.F1) {
+            return true;
+        }
+        ppa ppaVar = qsaVar.c0;
+        return ppaVar != null && ppaVar.f;
     }
 
-    public final boolean G() {
-        TLRPC.User X1;
-        return (this.d.isEmpty() || (X1 = this.r.y1.getMessagesController().X1(Long.valueOf(F()))) == null || X1.bot || X1.self || klc.z(X1)) ? false : true;
-    }
-
-    @Override // fg9
-    public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 1;
+    @Override // v06
+    public final boolean o(RecyclerView recyclerView, eh9 eh9Var, eh9 eh9Var2) {
+        ufb ufbVar;
+        ArrayList arrayList;
+        ig9 adapter = recyclerView.getAdapter();
+        nsa nsaVar = adapter instanceof nsa ? (nsa) adapter : null;
+        if (nsaVar == null || !nsaVar.M(eh9Var.b()) || !nsaVar.M(eh9Var2.b())) {
+            return false;
         }
-        int size = arrayList.size();
-        if (arrayList.isEmpty()) {
-            return size;
-        }
-        if (G()) {
-            size++;
-        }
-        return !this.h ? size + 1 : size;
-    }
-
-    @Override // fg9
-    public final int d(int i) {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty() && !this.e) {
-            return 15;
-        }
-        if (G()) {
-            if (i == 0) {
-                return 25;
+        int b = eh9Var.b();
+        int b2 = eh9Var2.b();
+        ArrayList arrayList2 = nsaVar.E;
+        if (!nsaVar.h && (ufbVar = nsaVar.s) != null && b >= 0 && b < ufbVar.i.size() && b2 >= 0 && b2 < nsaVar.s.i.size()) {
+            if ((nsaVar.s instanceof ofb) || nsaVar.n > 0) {
+                arrayList = new ArrayList();
+                for (int i = 0; i < nsaVar.s.i.size(); i++) {
+                    arrayList.add(Integer.valueOf(((ab7) nsaVar.s.i.get(i)).f1()));
+                }
+            } else {
+                arrayList = new ArrayList(nsaVar.s.g);
             }
-            i--;
+            if (!nsaVar.F) {
+                arrayList2.clear();
+                arrayList2.addAll(arrayList);
+                nsaVar.F = true;
+            }
+            ab7 ab7Var = (ab7) nsaVar.s.i.get(b);
+            arrayList.remove(Integer.valueOf(ab7Var.f1()));
+            arrayList.add(Utilities.j(b2, arrayList.size(), 0), Integer.valueOf(ab7Var.f1()));
+            nsaVar.s.C(arrayList, false);
+            nsaVar.j(b, b2);
         }
-        return i < arrayList.size() ? 14 : 16;
+        return true;
     }
 
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        int i2 = bh9Var.f;
-        View view = bh9Var.a;
-        if (i2 != 14) {
-            if (i2 == 25 && (view instanceof zp6)) {
-                ((zp6) view).b(R.drawable.msg_groups_create, 5, fi6.a0(null, null, 2131751704, klc.k(this.r.y1.getMessagesController().X1(Long.valueOf(F())), true)), true);
+    @Override // v06
+    public final void q(eh9 eh9Var, int i) {
+        ufb ufbVar;
+        ArrayList arrayList;
+        tpa tpaVar = this.e;
+        if (tpaVar != null && eh9Var != null) {
+            tpaVar.i1(false);
+        }
+        tpa tpaVar2 = this.e;
+        if (i != 0) {
+            if (tpaVar2 != null) {
+                tpaVar2.O0(false);
+            }
+            if (eh9Var != null) {
+                eh9Var.a.setPressed(true);
                 return;
             }
             return;
         }
-        if (view instanceof d49) {
-            d49 d49Var = (d49) view;
-            if (G()) {
-                i--;
+        if (tpaVar2 != null && (tpaVar2.getAdapter() instanceof nsa)) {
+            nsa nsaVar = (nsa) this.e.getAdapter();
+            ArrayList arrayList2 = nsaVar.E;
+            if (!nsaVar.h && (ufbVar = nsaVar.s) != null && nsaVar.F) {
+                if (nsaVar.y) {
+                    nsaVar.F = false;
+                } else {
+                    if ((ufbVar instanceof ofb) || nsaVar.n > 0) {
+                        arrayList = new ArrayList();
+                        for (int i2 = 0; i2 < nsaVar.s.i.size(); i2++) {
+                            arrayList.add(Integer.valueOf(((ab7) nsaVar.s.i.get(i2)).f1()));
+                        }
+                    } else {
+                        arrayList = ufbVar.g;
+                    }
+                    boolean z = arrayList2.size() != arrayList.size();
+                    if (!z) {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= arrayList2.size()) {
+                                break;
+                            }
+                            if (arrayList2.get(i3) != arrayList.get(i3)) {
+                                z = true;
+                                break;
+                            }
+                            i3++;
+                        }
+                    }
+                    if (z) {
+                        nsaVar.s.C(arrayList, true);
+                    }
+                    nsaVar.F = false;
+                }
             }
-            ArrayList arrayList = this.d;
-            d49Var.z((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
-            d49Var.M = (i == arrayList.size() - 1 && this.h) ? false : true;
+        }
+        tpa tpaVar3 = this.e;
+        if (tpaVar3 != null) {
+            tpaVar3.setItemAnimator(null);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        d49 d49Var;
-        nsa nsaVar = this.r;
-        rxb rxbVar = nsaVar.I1;
-        Context context = this.c;
-        if (i == 14) {
-            d49 d49Var2 = new d49(context, rxbVar);
-            d49Var2.F0 = true;
-            d49Var = d49Var2;
-        } else {
-            if (i == 15) {
-                wi H = nsa.H(6, nsaVar.m1, rxbVar, context);
-                H.setLayoutParams(new ng9(-1, -1));
-                return new kf9(H);
-            }
-            if (i != 25) {
-                oo4 oo4Var = new oo4(context, rxbVar);
-                oo4Var.setIsSingleCell(true);
-                oo4Var.x = false;
-                oo4Var.setViewType(1);
-                d49Var = oo4Var;
-            } else {
-                zp6 zp6Var = new zp6(context, rxbVar);
-                zp6Var.a(vxb.p6, vxb.o6);
-                zp6Var.setTextLeft(bm.C);
-                d49Var = zp6Var;
-            }
-        }
-        return a37.h(d49Var, d49Var, -1, -2);
+    @Override // v06
+    public final void r(eh9 eh9Var) {
     }
 }

@@ -1,47 +1,54 @@
 // default package
 
-import android.animation.ValueAnimator;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sw8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xw8 b;
+public final class sw8 implements lsc {
+    public int a = 0;
+    public byte b;
+    public final /* synthetic */ uw8 c;
 
-    public /* synthetic */ sw8(xw8 xw8Var, byte b) {
-        this.a = b;
-        this.b = xw8Var;
+    public sw8(uw8 uw8Var) {
+        this.c = uw8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        xw8 xw8Var = this.b;
-        switch (b) {
-            case 0:
-                xw8Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw8Var.invalidate();
-                break;
-            case 1:
-                xw8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = xw8Var.J + bm.M(28.0f);
-                float M2 = xw8Var.K + bm.M(52.0f);
-                float f = xw8Var.E;
-                xw8Var.H = M - (M * f);
-                xw8Var.I = M2 - (f * M2);
-                xw8Var.invalidate();
-                break;
-            case 2:
-                xw8Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
-                vw8 vw8Var = xw8Var.c;
-                vw8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M3 * xw8Var.F));
-                vw8Var.requestLayout();
-                break;
-            default:
-                xw8Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xw8Var.e();
-                break;
+    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
+    @Override // lsc
+    public final void a(int i) {
+        int i2 = this.a;
+        uw8 uw8Var = this.c;
+        ?? r2 = uw8Var.E;
+        if (i2 == 0) {
+            if (i <= r2) {
+                uw8Var.n = (byte) 1;
+            } else {
+                uw8Var.n = (byte) 2;
+            }
+            uw8Var.b();
+            return;
+        }
+        if (i <= r2) {
+            this.b = (byte) 1;
+        } else {
+            this.b = (byte) 2;
+        }
+    }
+
+    @Override // lsc
+    public final void b(float f, int i, int i2) {
+        uw8 uw8Var = this.c;
+        uw8Var.y = i;
+        uw8Var.x = f;
+        uw8Var.d();
+    }
+
+    @Override // lsc
+    public final void c(int i) {
+        this.a = i;
+        if (i == 0) {
+            byte b = this.b;
+            uw8 uw8Var = this.c;
+            uw8Var.n = b;
+            uw8Var.b();
         }
     }
 }

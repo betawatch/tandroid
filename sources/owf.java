@@ -1,158 +1,209 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.internal.BinderWrapper;
+import java.util.HashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class owf {
-    public static final vqd a;
+public final class owf extends y55 {
+    public static final bl6 X = new bl6("CastClientImpl", null);
+    public static final Object Y = new Object();
+    public static final Object Z = new Object();
+    public vs F;
+    public final CastDevice G;
+    public final kxf H;
+    public final HashMap I;
+    public final Bundle J;
+    public xvf K;
+    public String L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public double P;
+    public vpd Q;
+    public int R;
+    public int S;
+    public String T;
+    public String U;
+    public Bundle V;
+    public final HashMap W;
 
-    static {
-        if (mwf.e && mwf.d) {
-            int i = tsf.a;
-        }
-        a = new vqd((byte) 4);
+    public owf(Context context, Looper looper, gh4 gh4Var, CastDevice castDevice, kxf kxfVar, Bundle bundle, f65 f65Var, g65 g65Var) {
+        super(10, gh4Var, f65Var, g65Var, context, looper);
+        this.G = castDevice;
+        this.H = kxfVar;
+        this.J = bundle;
+        this.I = new HashMap();
+        new AtomicLong(0L);
+        this.W = new HashMap();
+        this.R = -1;
+        this.S = -1;
+        this.F = null;
+        this.L = null;
+        this.P = 0.0d;
+        E();
+        this.M = false;
+        this.Q = null;
+        E();
     }
 
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
-            }
-            return -1;
+    public final void B() {
+        X.b("removing all MessageReceivedCallbacks", new Object[0]);
+        synchronized (this.I) {
+            this.I.clear();
         }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i4 != 2) {
-                e95.i();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
-        }
-        return i5 ^ i3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
-    
-        return r11 + r0;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
+    public final void C(int i, long j) {
+        uh0 uh0Var;
+        synchronized (this.W) {
+            uh0Var = (uh0) this.W.remove(Long.valueOf(j));
         }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new nwf(i6, length);
-                        }
-                        eqf.e(charAt2, i7);
-                        return 0;
+        if (uh0Var != null) {
+            uh0Var.a(new Status(i, null, null, null));
+        }
+    }
+
+    public final void D(int i) {
+        synchronized (Z) {
+        }
+    }
+
+    public final void E() {
+        CastDevice castDevice = this.G;
+        j7f.i(castDevice, "device should not be null");
+        if (castDevice.c(2048) || !castDevice.c(4) || castDevice.c(1)) {
+            return;
+        }
+        "Chromecast Audio".equals(castDevice.e);
+    }
+
+    @Override // rh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        return queryLocalInterface instanceof qmd ? (qmd) queryLocalInterface : new qmd(iBinder);
+    }
+
+    @Override // rh0
+    public final void c() {
+        Object[] objArr = {this.K, Boolean.valueOf(q())};
+        bl6 bl6Var = X;
+        bl6Var.b("disconnect(); ServiceListener=%s, isConnected=%b", objArr);
+        xvf xvfVar = this.K;
+        owf owfVar = null;
+        this.K = null;
+        if (xvfVar != null) {
+            owf owfVar2 = (owf) xvfVar.c.getAndSet(null);
+            if (owfVar2 != null) {
+                owfVar2.R = -1;
+                owfVar2.S = -1;
+                owfVar2.F = null;
+                owfVar2.L = null;
+                owfVar2.P = 0.0d;
+                owfVar2.E();
+                owfVar2.M = false;
+                owfVar2.Q = null;
+                owfVar = owfVar2;
+            }
+            if (owfVar != null) {
+                B();
+                try {
+                    try {
+                        ((qmd) k()).Z();
+                    } finally {
+                        super.c();
                     }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | ov7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
-                        }
-                    }
-                    throw new nwf(i6 - 1, length);
+                } catch (RemoteException | IllegalStateException e) {
+                    bl6Var.a(e, "Error while disconnecting the controller interface", new Object[0]);
                 }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
+                return;
             }
-            i6++;
         }
-        return i7;
+        bl6Var.b("already disposed, so short-circuiting", new Object[0]);
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    @Override // rh0
+    public final Bundle g() {
+        Bundle bundle = this.V;
+        if (bundle == null) {
+            return null;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new nwf(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
+        this.V = null;
+        return bundle;
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        X.b("getRemoteService(): mLastApplicationId=%s, mLastSessionId=%s", this.T, this.U);
+        CastDevice castDevice = this.G;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        Bundle bundle2 = this.J;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        xvf xvfVar = new xvf(this);
+        this.K = xvfVar;
+        bundle.putParcelable("listener", new BinderWrapper(xvfVar));
+        String str = this.T;
+        if (str != null) {
+            bundle.putString("last_application_id", str);
+            String str2 = this.U;
+            if (str2 != null) {
+                bundle.putString("last_session_id", str2);
             }
         }
-        if (i2 >= length) {
-            return i2;
+        return bundle;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // rh0
+    public final void s(mv2 mv2Var) {
+        super.s(mv2Var);
+        B();
+    }
+
+    @Override // rh0
+    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
+        X.b("in onPostInitHandler; statusCode=%d", Integer.valueOf(i));
+        if (i == 0 || i == 2300) {
+            this.N = true;
+            this.O = true;
         }
-        eqf.d(i2 + 4294967296L);
-        return 0;
+        if (i == 2300) {
+            Bundle bundle2 = new Bundle();
+            this.V = bundle2;
+            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_APP_NO_LONGER_RUNNING", true);
+            i = 0;
+        }
+        super.u(i, iBinder, bundle, i2);
     }
 }

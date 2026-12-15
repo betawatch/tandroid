@@ -1,42 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final class ou9 extends ViewGroup {
-    public final int a;
-    public final /* synthetic */ pu9 b;
+public final class ou9 implements pwb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ TL_iv.pageTableCell e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ou9(pu9 pu9Var, Context context) {
-        super(context);
-        this.b = pu9Var;
-        this.a = bm.M(16.0f);
-        setClipChildren(false);
-        setClipToPadding(false);
+    public ou9(Layout layout, int i, int i2, int i3, TL_iv.pageTableCell pagetablecell) {
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = pagetablecell;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ru9 ru9Var = this.b.w;
-        int measuredWidth = ru9Var.getMeasuredWidth();
-        int measuredHeight = ru9Var.getMeasuredHeight();
-        int i5 = this.a;
-        ru9Var.layout(-i5, 0, measuredWidth - i5, measuredHeight);
+    @Override // pwb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int i3 = this.a;
-        int max = Math.max(0, size + i3);
-        ru9 ru9Var = this.b.w;
-        ru9Var.measure(View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_31), i2);
-        int measuredWidth = ru9Var.getMeasuredWidth();
-        setMeasuredDimension(Math.max(0, measuredWidth - i3), ru9Var.getMeasuredHeight());
+    @Override // pwb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // pwb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // pwb
+    public final int getRow() {
+        return this.d;
+    }
+
+    @Override // pwb
+    public final CharSequence getText() {
+        return dtb.h(this.e);
+    }
+
+    @Override // pwb
+    public final int getX() {
+        return this.b;
+    }
+
+    @Override // pwb
+    public final int getY() {
+        return this.c;
     }
 }

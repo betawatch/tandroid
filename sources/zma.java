@@ -1,79 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zma extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ qna c;
+public final class zma implements jo3 {
+    public final /* synthetic */ tna a;
 
-    public /* synthetic */ zma(qna qnaVar, boolean z, byte b) {
-        this.a = b;
-        this.c = qnaVar;
-        this.b = z;
+    public zma(tna tnaVar) {
+        this.a = tnaVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        qna qnaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = qnaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    animatorSetArr[0] = null;
-                    break;
-                }
-                break;
-            default:
-                if (animator.equals(qnaVar.u1)) {
-                    qnaVar.u1 = null;
-                    break;
-                }
-                break;
+    @Override // jo3
+    public final void a(to6 to6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((ko3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !bf2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
         }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        boolean z = this.b;
-        qna qnaVar = this.c;
-        switch (b) {
-            case 0:
-                AnimatorSet[] animatorSetArr = qnaVar.K1;
-                AnimatorSet animatorSet = animatorSetArr[0];
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    if (!z) {
-                        qnaVar.J1[0].setVisibility(4);
-                    }
-                    animatorSetArr[0] = null;
-                    break;
-                }
-                break;
-            default:
-                FrameLayout frameLayout = qnaVar.m1;
-                if (animator.equals(qnaVar.u1)) {
-                    if (!z) {
-                        qnaVar.i1.setVisibility(4);
-                        FrameLayout frameLayout2 = qnaVar.T1;
-                        if (frameLayout2 != null && frameLayout == null) {
-                            frameLayout2.setVisibility(4);
-                        }
-                        qnaVar.l1.setVisibility(4);
-                    } else if (frameLayout != null) {
-                        frameLayout.setVisibility(4);
-                    }
-                    qnaVar.u1 = null;
-                    break;
-                }
-                break;
+        tna tnaVar = this.a;
+        tnaVar.v2 = arrayList;
+        for (int i2 = 0; i2 < tnaVar.v2.size(); i2++) {
+            ko3 ko3Var = (ko3) tnaVar.v2.get(i2);
+            TLObject tLObject2 = ko3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                lj7.s1(tnaVar.a).j4((TLRPC.User) ko3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                lj7.s1(tnaVar.a).b4((TLRPC.Chat) ko3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                lj7.s1(tnaVar.a).g4((TLRPC.EncryptedChat) ko3Var.a, true);
+            }
         }
+        tnaVar.D1.f();
     }
 }

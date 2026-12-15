@@ -1,48 +1,7 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class u8e implements ServiceConnection {
-    public final int a;
-    public final /* synthetic */ rh0 b;
-
-    public u8e(rh0 rh0Var, int i) {
-        this.b = rh0Var;
-        this.a = i;
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        rh0 rh0Var = this.b;
-        if (iBinder == null) {
-            rh0Var.z();
-            return;
-        }
-        synchronized (rh0Var.m) {
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
-            rh0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof pkd)) ? new pkd(iBinder) : (pkd) queryLocalInterface;
-        }
-        rh0 rh0Var2 = this.b;
-        int i = this.a;
-        mle mleVar = new mle(rh0Var2, 0, null);
-        zqd zqdVar = rh0Var2.k;
-        zqdVar.sendMessage(zqdVar.obtainMessage(7, i, -1, mleVar));
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        rh0 rh0Var = this.b;
-        synchronized (rh0Var.m) {
-            rh0Var.n = null;
-        }
-        rh0 rh0Var2 = this.b;
-        int i = this.a;
-        zqd zqdVar = rh0Var2.k;
-        zqdVar.sendMessage(zqdVar.obtainMessage(6, i, 1));
-    }
+public abstract class u8e {
+    public static final ap a = new ap("AppDataSearch.LIGHTWEIGHT_API", new ay5((byte) 15), new yo());
 }

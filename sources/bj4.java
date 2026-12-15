@@ -1,90 +1,93 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.content.Context;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class bj4 extends na {
-    public View.OnClickListener c;
-    public String d;
-    public String e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public String i;
-    public short j;
-    public int k;
-    public boolean l;
-    public TL_chatlists.TL_exportedChatlistInvite m;
+public final class bj4 extends vl5 {
+    public final /* synthetic */ mj4 E;
+    public final TextView r;
+    public final aj4 s;
+    public int w;
+    public final fm x;
+    public boolean y;
 
-    public static bj4 b(int i, String str, boolean z) {
-        bj4 bj4Var = new bj4(4, false);
-        bj4Var.k = i;
-        bj4Var.d = str;
-        bj4Var.l = z;
-        return bj4Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public bj4(mj4 mj4Var, Context context) {
+        super(context, r2, 22, 15, false, r6);
+        yxb yxbVar;
+        this.E = mj4Var;
+        int i = cyb.F6;
+        yxbVar = ((e) mj4Var).resourceProvider;
+        TextView textView = new TextView(getContext());
+        this.r = textView;
+        textView.setTextSize(1, 14.0f);
+        ezb.X(textView, cyb.t6, mj4Var.getResourceProvider());
+        textView.setText(hi6.M0(mj4Var.getUserConfig().p() ? 2131750574 : 2131750573, null));
+        textView.setGravity(5);
+        int i2 = (hi6.a0 ? 3 : 5) | 48;
+        float f = this.b;
+        addView(textView, h3f.d(-1, -1.0f, i2, f, 16.66f, f, this.c));
+        textView.setAlpha(0.0f);
+        aj4 aj4Var = new aj4(this, getContext());
+        this.s = aj4Var;
+        this.x = new fm(aj4Var, 320L, f73.h, 0);
+        aj4Var.setTextSize(bm.M(10.0f));
+        aj4Var.setTypeface(bm.o());
+        aj4Var.setGravity(5);
+        aj4Var.setPadding(bm.M(4.66f), 0, bm.M(4.66f), 0);
+        int i3 = hi6.a0 ? 3 : 5;
+        float f2 = this.b;
+        addView(aj4Var, h3f.d(-1, -1.0f, i3 | 48, f2, 16.66f, f2, this.c));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static bj4 c(int i, String str, String str2, boolean z) {
-        bj4 bj4Var = new bj4(1, false);
-        bj4Var.g = z;
-        bj4Var.d = str;
-        bj4Var.i = str2;
-        bj4Var.j = i;
-        return bj4Var;
-    }
-
-    public static bj4 d(String str) {
-        bj4 bj4Var = new bj4(TextUtils.isEmpty(str) ? 3 : 6, false);
-        bj4Var.d = str;
-        return bj4Var;
-    }
-
-    public final boolean equals(Object obj) {
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite;
-        TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite2;
-        if (this != obj) {
-            if (obj == null || bj4.class != obj.getClass()) {
-                return false;
-            }
-            bj4 bj4Var = (bj4) obj;
-            int i = this.a;
-            if (i != bj4Var.a) {
-                return false;
-            }
-            if (i == 11) {
-                if (!TextUtils.equals(this.d, bj4Var.d) || !TextUtils.equals(this.e, bj4Var.e)) {
-                    return false;
-                }
-            } else {
-                if ((i == 0 || i == 1 || i == 3 || i == 4) && !TextUtils.equals(this.d, bj4Var.d)) {
-                    return false;
-                }
-                int i2 = this.a;
-                if (i2 == 0) {
-                    if (this.f != bj4Var.f) {
-                        return false;
-                    }
-                } else if (i2 == 1) {
-                    if (this.h != bj4Var.h || !TextUtils.equals(this.i, bj4Var.i) || this.j != bj4Var.j) {
-                        return false;
-                    }
-                } else if (i2 == 7 && (tL_exportedChatlistInvite = this.m) != (tL_exportedChatlistInvite2 = bj4Var.m)) {
-                    if (!TextUtils.equals(tL_exportedChatlistInvite.url, tL_exportedChatlistInvite2.url)) {
-                        return false;
-                    }
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite3 = this.m;
-                    boolean z = tL_exportedChatlistInvite3.revoked;
-                    TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite4 = bj4Var.m;
-                    if (z != tL_exportedChatlistInvite4.revoked || !TextUtils.equals(tL_exportedChatlistInvite3.title, tL_exportedChatlistInvite4.title) || this.m.peers.size() != bj4Var.m.peers.size()) {
-                        return false;
-                    }
-                }
-            }
+    public final void d(int i, boolean z) {
+        mj4 mj4Var = this.E;
+        String M0 = hi6.M0(mj4Var.getUserConfig().p() ? 2131750574 : 2131750573, null);
+        TextView textView = this.r;
+        textView.setText(M0);
+        int i2 = 0;
+        boolean z2 = i < 0;
+        if (!z2) {
+            int[] iArr = cyb.l8;
+            i2 = mj4Var.getThemedColor(iArr[i % iArr.length]);
         }
-        return true;
+        this.w = i2;
+        aj4 aj4Var = this.s;
+        if (!z2) {
+            aj4Var.setEmojiColor(i2);
+        }
+        if (!z) {
+            this.x.a(this.w, true);
+        }
+        if (z2 != this.y) {
+            this.y = z2;
+            ViewPropertyAnimator duration = textView.animate().alpha(z2 ? 1.0f : 0.0f).setDuration(320L);
+            f73 f73Var = f73.h;
+            duration.setInterpolator(f73Var).start();
+            aj4Var.animate().alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(f73Var).start();
+        }
+    }
+
+    public final void e(CharSequence charSequence, boolean z) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        boolean z2 = false;
+        if (charSequence.length() > 12) {
+            charSequence = charSequence.subSequence(0, 12);
+        }
+        aj4 aj4Var = this.s;
+        CharSequence m = qy3.m(charSequence, aj4Var.getPaint().getFontMetricsInt(), false, null, 0);
+        if (z && !hi6.a0) {
+            z2 = true;
+        }
+        aj4Var.c(m, z2, true);
     }
 }

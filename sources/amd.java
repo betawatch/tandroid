@@ -1,60 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class amd extends kmd {
-    public final transient kmd r;
+public final class amd extends bkc implements ListIterator {
+    public final int b;
+    public int c;
+    public final tmd d;
 
-    public amd(kmd kmdVar) {
-        super((byte) 3);
-        this.r = kmdVar;
-    }
-
-    @Override // kmd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        kmd kmdVar = this.r;
-        xjf.a(i, kmdVar.size());
-        return kmdVar.get((kmdVar.size() - 1) - i);
-    }
-
-    @Override // kmd, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public amd(tmd tmdVar, int i) {
+        super((byte) 5);
+        int size = tmdVar.size();
+        if (i < 0 || i > size) {
+            vu3.g(hkf.c(i, size, "index"));
+            throw null;
         }
-        return -1;
+        this.b = size;
+        this.c = i;
+        this.d = tmdVar;
     }
 
-    @Override // kmd, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            g95.p();
+            return null;
         }
-        return -1;
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // kmd
-    public final kmd y() {
-        return this.r;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            g95.p();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // kmd, java.util.List
-    /* renamed from: z */
-    public final kmd subList(int i, int i2) {
-        kmd kmdVar = this.r;
-        xjf.b(i, i2, kmdVar.size());
-        return kmdVar.subList(kmdVar.size() - i2, kmdVar.size() - i).y();
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

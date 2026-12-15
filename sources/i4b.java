@@ -1,45 +1,102 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class i4b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l4b b;
+public final class i4b extends FrameLayout {
+    public final g1b a;
+    public final h4b b;
+    public final h4b c;
+    public final h4b d;
+    public boolean e;
+    public final lp3 f;
+    public final RectF h;
 
-    public /* synthetic */ i4b(l4b l4bVar, byte b) {
-        this.a = b;
-        this.b = l4bVar;
+    public i4b(Context context, yxb yxbVar, g1b g1bVar) {
+        super(context);
+        this.f = new lp3((byte) 8);
+        this.h = new RectF();
+        this.a = g1bVar;
+        h4b h4bVar = new h4b(context, yxbVar);
+        this.b = h4bVar;
+        h4b h4bVar2 = new h4b(context, yxbVar);
+        this.c = h4bVar2;
+        h4b h4bVar3 = new h4b(context, yxbVar);
+        this.d = h4bVar3;
+        addView(h4bVar, h3f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(h4bVar2, h3f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+        addView(h4bVar3, h3f.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l4b l4bVar = this.b;
-        switch (b) {
-            case 0:
-                l4bVar.l0 = false;
-                break;
-            case 1:
-                l4bVar.l0 = false;
-                break;
-            case 2:
-                l4bVar.Q.setVisibility(4);
-                break;
-            case 3:
-                l4bVar.A0 = l4bVar.z0;
-                l4bVar.d(l4bVar.c0);
-                break;
-            default:
-                l4bVar.B0 = 1.0f;
-                FrameLayout frameLayout = l4bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(l4bVar.B0);
-                l4bVar.invalidate();
-                break;
+    public final void a(y3b y3bVar, float f, boolean z, y3b y3bVar2, float f2, boolean z2, y3b y3bVar3, float f3, boolean z3) {
+        g1b g1bVar = this.a;
+        h4b h4bVar = this.b;
+        if (y3bVar != null) {
+            if (z) {
+                f = Math.max(0.5f, f);
+            }
+            h4bVar.setVisibility(0);
+            h4bVar.e(y3bVar.a, y3bVar.b, g1bVar);
+            h4bVar.setTranslationY(bm.M(36.0f) * ((f - 0.5f) / 1.5f));
+        } else {
+            h4bVar.setVisibility(4);
         }
+        h4b h4bVar2 = this.c;
+        if (y3bVar2 != null) {
+            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
+            h4bVar2.setVisibility(0);
+            h4bVar2.e(y3bVar2.a, y3bVar2.b, g1bVar);
+            h4bVar2.setTranslationY(bm.M(36.0f) * max);
+            if (z2 && max <= 0.0f && !this.e) {
+                this.e = true;
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                ofFloat.addUpdateListener(new il(h4bVar2, (byte) 1));
+                ofFloat.setDuration(180L);
+                ofFloat.start();
+            }
+        } else {
+            h4bVar2.setVisibility(4);
+        }
+        h4b h4bVar3 = this.d;
+        if (y3bVar3 == null) {
+            h4bVar3.setVisibility(4);
+            return;
+        }
+        float f4 = f3;
+        if (z3) {
+            f4 = Math.max(0.5f, f4);
+        }
+        h4bVar3.setVisibility(0);
+        h4bVar3.e(y3bVar3.a, y3bVar3.b, g1bVar);
+        h4bVar3.setTranslationY(bm.M(36.0f) * ((f4 - 0.5f) / 1.5f));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), rv7.d4, 31);
+        super.dispatchDraw(canvas);
+        canvas.save();
+        float width = getWidth();
+        float M = bm.M(8.0f);
+        RectF rectF = this.h;
+        rectF.set(0.0f, 0.0f, width, M);
+        lp3 lp3Var = this.f;
+        lp3Var.q(canvas, rectF, 1, 1.0f);
+        rectF.set(0.0f, getHeight() - bm.M(8.0f), getWidth(), getHeight());
+        lp3Var.q(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(37.66f), TLObject.FLAG_30));
     }
 }

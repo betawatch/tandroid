@@ -5,7 +5,7 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bm1 implements View.OnLayoutChangeListener {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class bm1 implements View.OnLayoutChangeListener {
                 cm1Var.b.setPivotX(r3.getMeasuredWidth() * 0.7f);
                 break;
             case 1:
-                view.post((sg7) obj);
+                view.post((vg7) obj);
                 break;
             case 2:
                 ((gw1) obj).Rc();
@@ -43,76 +43,76 @@ public final /* synthetic */ class bm1 implements View.OnLayoutChangeListener {
                 }
                 break;
             case 4:
-                r25 r25Var = (r25) obj;
+                t25 t25Var = (t25) obj;
                 if (i4 - i2 != i8 - i6) {
-                    bm.f3(new g25(r25Var, b2));
+                    bm.f3(new i25(t25Var, b2));
                     break;
                 }
                 break;
             case 5:
                 d83 d83Var = (d83) obj;
                 if (i4 - i2 != i8 - i6) {
-                    d83Var.post(new ub5(d83Var, (byte) 17));
+                    d83Var.post(new wb5(d83Var, (byte) 17));
                     break;
                 }
                 break;
             case 6:
-                q06 q06Var = (q06) obj;
-                if (q06Var.G()) {
-                    q06Var.R();
+                s06 s06Var = (s06) obj;
+                if (s06Var.G()) {
+                    s06Var.R();
                     break;
                 }
                 break;
             case 7:
-                ((b46) obj).d();
+                ((d46) obj).d();
                 break;
             case 8:
-                ((ra8) obj).run();
+                ((ua8) obj).run();
                 break;
             case 9:
-                ((jw9) obj).c0();
+                ((mw9) obj).c0();
                 break;
             case 10:
-                ((wka) obj).q0();
+                ((zka) obj).q0();
                 break;
             case 11:
-                nsa nsaVar = (nsa) obj;
-                if (i4 - i2 != i8 - i6 && nsaVar.S1 != 0) {
-                    view.post(new loa(nsaVar, b2));
+                qsa qsaVar = (qsa) obj;
+                if (i4 - i2 != i8 - i6 && qsaVar.S1 != 0) {
+                    view.post(new ooa(qsaVar, b2));
                     break;
                 }
                 break;
             case 12:
-                pdb pdbVar = (pdb) obj;
-                ba9 ba9Var = pdbVar.h;
-                if (ba9Var != null && ba9Var.getLayout() != null) {
-                    pdbVar.G = ba9Var.getLayout().getLineWidth(0);
+                sdb sdbVar = (sdb) obj;
+                ea9 ea9Var = sdbVar.h;
+                if (ea9Var != null && ea9Var.getLayout() != null) {
+                    sdbVar.G = ea9Var.getLayout().getLineWidth(0);
                     break;
                 }
                 break;
             case 13:
-                e3d e3dVar = (e3d) obj;
+                n3d n3dVar = (n3d) obj;
                 if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
-                    Iterator it = e3dVar.f.values().iterator();
+                    Iterator it = n3dVar.f.values().iterator();
                     while (it.hasNext()) {
-                        ((d3d) it.next()).K = false;
+                        ((m3d) it.next()).K = false;
                     }
-                    e3dVar.h0();
+                    n3dVar.h0();
                     break;
                 }
                 break;
             default:
-                h3d h3dVar = (h3d) obj;
+                r3d r3dVar = (r3d) obj;
                 if (i4 - i2 < i8 - i6) {
-                    ArrayList arrayList = h3dVar.w;
+                    ArrayList arrayList = r3dVar.w;
                     int size = arrayList.size();
                     int i9 = 0;
                     while (i9 < size) {
                         Object obj2 = arrayList.get(i9);
                         i9++;
-                        m5d m5dVar = (m5d) obj2;
-                        if (m5dVar.hasFocus()) {
-                            m5dVar.requestRectangleOnScreen(new Rect(0, 0, m5dVar.getWidth(), m5dVar.getHeight()), true);
+                        w5d w5dVar = (w5d) obj2;
+                        if (w5dVar.hasFocus()) {
+                            w5dVar.requestRectangleOnScreen(new Rect(0, 0, w5dVar.getWidth(), w5dVar.getHeight()), true);
                             break;
                         }
                     }

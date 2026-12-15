@@ -13,9 +13,9 @@ import android.view.MenuItem;
 import android.view.SubMenu;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class y8 implements opb {
+public final class y8 implements vpb {
     public CharSequence a;
     public CharSequence b;
     public Intent c;
@@ -33,13 +33,13 @@ public final class y8 implements opb {
     public boolean o;
     public int p;
 
-    @Override // opb
-    public final opb a(m87 m87Var) {
+    @Override // vpb
+    public final vpb a(p87 p87Var) {
         throw new UnsupportedOperationException();
     }
 
-    @Override // opb
-    public final m87 b() {
+    @Override // vpb
+    public final p87 b() {
         return null;
     }
 
@@ -80,7 +80,7 @@ public final class y8 implements opb {
         return null;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final int getAlphabeticModifiers() {
         return this.g;
     }
@@ -90,7 +90,7 @@ public final class y8 implements opb {
         return this.f;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final CharSequence getContentDescription() {
         return this.j;
     }
@@ -105,12 +105,12 @@ public final class y8 implements opb {
         return this.h;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final ColorStateList getIconTintList() {
         return this.l;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final PorterDuff.Mode getIconTintMode() {
         return this.m;
     }
@@ -130,7 +130,7 @@ public final class y8 implements opb {
         return null;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final int getNumericModifiers() {
         return this.e;
     }
@@ -161,7 +161,7 @@ public final class y8 implements opb {
         return charSequence != null ? charSequence : this.a;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final CharSequence getTooltipText() {
         return this.k;
     }
@@ -206,7 +206,7 @@ public final class y8 implements opb {
         throw new UnsupportedOperationException();
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final MenuItem setAlphabeticShortcut(char c, int i) {
         this.f = Character.toLowerCase(c);
         this.g = KeyEvent.normalizeMetaState(i);
@@ -225,8 +225,8 @@ public final class y8 implements opb {
         return this;
     }
 
-    @Override // opb, android.view.MenuItem
-    public final opb setContentDescription(CharSequence charSequence) {
+    @Override // vpb, android.view.MenuItem
+    public final vpb setContentDescription(CharSequence charSequence) {
         this.j = charSequence;
         return this;
     }
@@ -244,7 +244,7 @@ public final class y8 implements opb {
         return this;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final MenuItem setIconTintList(ColorStateList colorStateList) {
         this.l = colorStateList;
         this.n = true;
@@ -252,7 +252,7 @@ public final class y8 implements opb {
         return this;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final MenuItem setIconTintMode(PorterDuff.Mode mode) {
         this.m = mode;
         this.o = true;
@@ -266,7 +266,7 @@ public final class y8 implements opb {
         return this;
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final MenuItem setNumericShortcut(char c, int i) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -278,7 +278,7 @@ public final class y8 implements opb {
         throw new UnsupportedOperationException();
     }
 
-    @Override // opb, android.view.MenuItem
+    @Override // vpb, android.view.MenuItem
     public final MenuItem setShortcut(char c, char c2, int i, int i2) {
         this.d = c;
         this.e = KeyEvent.normalizeMetaState(i);
@@ -299,8 +299,8 @@ public final class y8 implements opb {
         return this;
     }
 
-    @Override // opb, android.view.MenuItem
-    public final opb setTooltipText(CharSequence charSequence) {
+    @Override // vpb, android.view.MenuItem
+    public final vpb setTooltipText(CharSequence charSequence) {
         this.k = charSequence;
         return this;
     }

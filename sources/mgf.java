@@ -1,32 +1,29 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class mgf {
-    public static boolean a(ika ikaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof gud) {
-            collection = ((gud) collection).zza();
+public final class mgf implements fgf {
+    public final ArrayList a;
+
+    public mgf(Context context, agf agfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        agfVar.getClass();
+        arrayList.add(new jhf(context, agfVar));
+    }
+
+    @Override // fgf
+    public final void a(qgc qgcVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((fgf) obj).a(qgcVar);
         }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= ikaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= ikaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = ikaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
-            }
-        }
-        return z;
     }
 }

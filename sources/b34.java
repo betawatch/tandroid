@@ -1,63 +1,108 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.util.Property;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class b34 extends fsc {
-    public final /* synthetic */ m54 x0;
+public final class b34 extends w34 {
+    public final /* synthetic */ e F0;
+    public final /* synthetic */ boolean G0;
+    public final /* synthetic */ o54 H0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b34(m54 m54Var, Context context) {
-        super(context);
-        this.x0 = m54Var;
+    public b34(o54 o54Var, Context context, yxb yxbVar, e eVar, boolean z) {
+        super(o54Var, context, yxbVar);
+        this.H0 = o54Var;
+        this.F0 = eVar;
+        this.G0 = z;
     }
 
-    @Override // fsc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.x0.f) {
-            return false;
-        }
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-        }
-        try {
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (IllegalArgumentException unused) {
-            return false;
+    @Override // u3a
+    public final void j() {
+        c34 c34Var = this.H0.D0;
+        if (c34Var != null) {
+            c34Var.invalidate();
         }
     }
 
-    @Override // fsc
-    public final void x(int i, boolean z) {
-        m54 m54Var = this.x0;
-        r34 r34Var = m54Var.J;
-        m54Var.R(i == 1);
-        if (i != getCurrentItem()) {
-            super.x(i, z);
-            return;
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // u3a
+    public final void o(int i, int i2) {
+        o54 o54Var = this.H0;
+        dx3 dx3Var = o54Var.g2;
+        int i3 = o54Var.F1;
+        int i4 = i - i3;
+        int i5 = i2 - i3;
+        int i6 = o54Var.d1;
+        py6 d0 = py6.d0(i6);
+        ArrayList arrayList = o54Var.e1;
+        arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
+        byte b = 0;
+        Collections.sort(d0.t0(0), new s01(this, (byte) 4));
+        ArrayList arrayList2 = o54Var.F2;
+        if (arrayList2 != null) {
+            arrayList2.clear();
+            o54Var.F2.addAll(arrayList);
         }
-        if (i != 0) {
-            if (i == 1) {
-                m54Var.i0.D0(0);
-                return;
-            } else {
-                m54Var.E0.D0(1);
+        o54Var.C();
+        bm.r(dx3Var);
+        bm.g3(dx3Var, 1500L);
+        py6 d02 = py6.d0(i6);
+        d02.Y[0] = py6.s(d02.H[0]);
+        TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
+        tL_messages_reorderStickerSets.masks = false;
+        tL_messages_reorderStickerSets.emojis = false;
+        for (int i7 = o54Var.f0; i7 < arrayList.size(); i7 = caf.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order)) {
+        }
+        ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new eh2(b));
+        rv7 f = rv7.f(i6);
+        byte b2 = 2;
+        f.k(rv7.z0, 0, Boolean.TRUE);
+        o54Var.Y(true);
+        if (goa.W) {
+            goa.N();
+            e eVar = this.F0;
+            if (eVar != null) {
+                m41.b0(eVar).L(R.raw.filter_reorder, hi6.M0(2131751296, null), hi6.M0(2131751295, null), hi6.N0("Settings"), new hh0(eVar, b2)).j();
                 return;
             }
+            FrameLayout frameLayout = o54Var.r;
+            if (frameLayout != null) {
+                new m41(frameLayout, o54Var.a2).I(R.raw.filter_reorder, hi6.M0(2131751296, null), hi6.M0(2131751295, null)).j();
+            }
         }
-        m54Var.R0[1] = 0;
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(r34Var, (Property<r34, Float>) ViewGroup.TRANSLATION_Y, 0.0f);
-        ofFloat.setDuration(150L);
-        ofFloat.setInterpolator(f73.h);
-        ofFloat.start();
-        m54Var.E(1, 0);
-        if (r34Var != null) {
-            r34Var.j(0, true);
+    }
+
+    @Override // u3a
+    public final void p() {
+        o54 o54Var = this.H0;
+        o54Var.Z();
+        c34 c34Var = o54Var.D0;
+        if (c34Var != null) {
+            c34Var.invalidate();
+        }
+        invalidate();
+        p44 p44Var = o54Var.u1;
+        if (p44Var != null) {
+            p44Var.t();
+        }
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            if (this.G0) {
+                return;
+            }
+            this.H0.y0.invalidate();
         }
     }
 }

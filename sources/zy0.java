@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class zy0 extends View implements oxb {
+public final class zy0 extends View implements vxb {
     public final /* synthetic */ bz0 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -28,14 +28,14 @@ public final class zy0 extends View implements oxb {
         setTranslationY(bm.n);
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         bz0 bz0Var = this.a;
         Paint paint = bz0Var.d;
         try {
             mz0 mz0Var = bz0Var.a;
             if (mz0Var != null) {
-                int e = mz0Var.e(vxb.v0(null, vxb.U6, false));
+                int e = mz0Var.e(cyb.v0(null, cyb.U6, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -44,11 +44,11 @@ public final class zy0 extends View implements oxb {
                 }
             }
         } catch (Exception e2) {
-            zf4.g(e2, true);
+            bg4.g(e2, true);
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

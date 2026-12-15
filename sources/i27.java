@@ -1,39 +1,16 @@
 // default package
 
-import android.content.ComponentName;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class i27 {
-    public final c27 a;
-    public final ArrayList b = new ArrayList();
-    public final boolean c;
-    public final vl4 d;
-    public as4 e;
+    public final o27 a;
+    public final h27 b;
+    public g27 c = g27.c;
+    public int d;
+    public long e;
 
-    public i27(c27 c27Var, boolean z) {
-        this.a = c27Var;
-        this.d = (vl4) c27Var.d;
-        this.c = z;
-    }
-
-    public final j27 a(String str) {
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            j27 j27Var = (j27) obj;
-            if (j27Var.b.equals(str)) {
-                return j27Var;
-            }
-        }
-        return null;
-    }
-
-    public final String toString() {
-        return "MediaRouter.RouteProviderInfo{ packageName=" + ((ComponentName) this.d.b).getPackageName() + " }";
+    public i27(o27 o27Var, h27 h27Var) {
+        this.a = o27Var;
+        this.b = h27Var;
     }
 }

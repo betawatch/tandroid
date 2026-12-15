@@ -1,157 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.identitycredentials.GetCredentialRequest;
-import com.google.android.gms.location.LocationRequest;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class ne4 extends a65 implements ie9 {
-    public static final ap l = new ap("Fido.FIDO2_API", new yx5(22), new yo());
-    public static final ap m = new ap("IdentityCredentials.API", new yx5(0), new yo());
-    public static final ap n = new ap("ClientNotification.API", new yx5(5), new yo());
-    public static final ap o = new ap("ClientTelemetry.API", new yx5(6), new yo());
-    public static final ap p = new ap("ModuleInstall.API", new yx5(4), new yo());
-    public static final ap q = new ap("SmsRetriever.API", new yx5(11), new yo());
-    public static final ap r = new ap("LocationServices.API", new yx5(14), new yo());
-    public static final ap s = new ap("RecaptchaBase.API", new yx5(19), new yo());
-    public static final ap t = new ap("CloudMessaging.API", new yx5(17), new yo());
-    public static final ap u = new ap("CastApi.API", new yx5(20), new yo());
-    public static byte v = 1;
+public final class ne4 extends rl0 {
+    public char g;
+    public int h;
+    public int i;
+    public String j;
+    public String k;
 
-    public ne4(Context context, z55 z55Var) {
-        super(context, f7d.a, e7d.a, z55Var);
-    }
-
-    public final Task f(h28... h28VarArr) {
-        z6f.a("Please provide at least one OptionalModuleApi.", h28VarArr.length > 0);
-        for (h28 h28Var : h28VarArr) {
-            z6f.i(h28Var, "Requested API must not be null.");
-        }
-        fp b = fp.b(Arrays.asList(h28VarArr), false);
-        if (b.a.isEmpty()) {
-            return Tasks.forResult(new hn7(0, true));
-        }
-        qtb b2 = rtb.b();
-        b2.c = new vb4[]{jtd.a};
-        b2.d = (char) 27301;
-        b2.b = false;
-        b2.a = new bza(this, b, (byte) 12);
-        return e(0, b2.a());
-    }
-
-    public final Task g(GetCredentialRequest getCredentialRequest) {
-        qtb b = rtb.b();
-        b.c = new vb4[]{ytd.a};
-        b.a = new rid((Object) getCredentialRequest, (byte) 10);
-        b.d = (char) 32701;
-        Task e = e(0, b.a());
-        e.getClass();
-        return e;
-    }
-
-    public final Intent h() {
-        int l2 = l();
-        int i = l2 - 1;
-        if (l2 == 0) {
-            throw null;
-        }
-        xo xoVar = this.e;
-        Context context = this.a;
-        if (i == 2) {
-            qjd.a.a("getFallbackSignInIntent()", new Object[0]);
-            Intent a = qjd.a(context, (GoogleSignInOptions) xoVar);
-            a.setAction("com.google.android.gms.auth.APPAUTH_SIGN_IN");
-            return a;
-        }
-        if (i == 3) {
-            return qjd.a(context, (GoogleSignInOptions) xoVar);
-        }
-        qjd.a.a("getNoImplementationSignInIntent()", new Object[0]);
-        Intent a2 = qjd.a(context, (GoogleSignInOptions) xoVar);
-        a2.setAction("com.google.android.gms.auth.NO_IMPL");
-        return a2;
-    }
-
-    public final Task i(fub fubVar) {
-        qtb b = rtb.b();
-        b.c = new vb4[]{itd.a};
-        b.b = false;
-        b.a = new uz8(fubVar, (byte) 25);
-        return e(2, b.a());
-    }
-
-    public final void j(LocationRequest locationRequest, k65 k65Var, Looper looper) {
-        if (looper == null) {
-            looper = Looper.myLooper();
-            z6f.i(looper, "invalid null looper");
-        }
-        oe6 j0 = t64.j0(looper, k65Var, k65.class.getSimpleName());
-        oy oyVar = new oy(this, j0);
-        bza bzaVar = new bza(oyVar, locationRequest, (byte) 16);
-        ci9 ci9Var = new ci9();
-        ci9Var.e = true;
-        ci9Var.a = bzaVar;
-        ci9Var.b = oyVar;
-        ci9Var.c = j0;
-        ci9Var.f = (short) 2436;
-        b(ci9Var.a());
-    }
-
-    public final Task k() {
-        BasePendingResult basePendingResult;
-        byte b = 0;
-        boolean z = l() == 3;
-        qjd.a.a("Signing out", new Object[0]);
-        qjd.b(this.a);
-        ehd ehdVar = this.i;
-        if (z) {
-            BasePendingResult xbbVar = new xbb(ehdVar, b);
-            xbbVar.a(Status.e);
-            basePendingResult = xbbVar;
-        } else {
-            ojd ojdVar = new ojd(ehdVar, (byte) 0);
-            ehdVar.b.d(1, ojdVar);
-            basePendingResult = ojdVar;
-        }
-        return krd.a(basePendingResult, new ktf((byte) 29));
-    }
-
-    public final synchronized int l() {
-        byte b;
-        b = v;
-        if (b == 1) {
-            Context context = this.a;
-            b65 b65Var = b65.e;
-            int c = b65Var.c(context, 12451000);
-            if (c == 0) {
-                b = 4;
-                v = (byte) 4;
-            } else if (b65Var.a(c, context, null) != null || tv3.a(context, "com.google.android.gms.auth.api.fallback") == 0) {
-                b = 2;
-                v = (byte) 2;
-            } else {
-                b = 3;
-                v = (byte) 3;
-            }
-        }
-        return b;
-    }
-
-    public final Task m(String[] strArr) {
-        qtb b = rtb.b();
-        b.a = new rid(this, strArr);
-        b.c = new vb4[]{ttd.b};
-        b.b = false;
-        b.d = (char) 8425;
-        return e(0, b.a());
+    @Override // rp6
+    public final void a(j1e j1eVar) {
+        j1eVar.f(this);
     }
 }

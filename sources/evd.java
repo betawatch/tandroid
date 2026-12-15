@@ -1,55 +1,33 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class evd extends vtd implements Set, j$.util.Set {
-    public transient mud b;
+public final class evd extends hsd {
+    public final /* synthetic */ ivd h;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public evd(ivd ivdVar) {
+        super((byte) 1);
+        this.h = ivdVar;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
-        }
-        return i;
+    @Override // java.util.List
+    public final /* synthetic */ Object get(int i) {
+        ivd ivdVar = this.h;
+        mlf.a(i, ivdVar.r ? 1 : 0);
+        int i2 = i << 1;
+        Object[] objArr = ivdVar.n;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // vtd
-    public mud k() {
-        mud mudVar = this.b;
-        if (mudVar != null) {
-            return mudVar;
-        }
-        mud n = n();
-        this.b = n;
-        return n;
-    }
-
-    public mud n() {
-        Object[] array = toArray(vtd.a);
-        aud audVar = mud.b;
-        return mud.o(array.length, array);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.h.r ? 1 : 0;
     }
 }

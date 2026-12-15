@@ -4,9 +4,9 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class na3 extends spb implements qv4 {
+public final class na3 extends zpb implements sv4 {
     public Object a;
     public Serializable b;
     public Object c;
@@ -15,13 +15,13 @@ public final class na3 extends spb implements qv4 {
     public int f;
     public byte h;
     public final /* synthetic */ jb3 n;
-    public final /* synthetic */ wha r;
+    public final /* synthetic */ zha r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na3(jb3 jb3Var, wha whaVar, qz2 qz2Var) {
+    public na3(jb3 jb3Var, zha zhaVar, qz2 qz2Var) {
         super(1, qz2Var);
         this.n = jb3Var;
-        this.r = whaVar;
+        this.r = zhaVar;
     }
 
     @Override // yg0
@@ -29,9 +29,9 @@ public final class na3 extends spb implements qv4 {
         return new na3(this.n, this.r, qz2Var);
     }
 
-    @Override // qv4
+    @Override // sv4
     public final Object invoke(Object obj) {
-        return ((na3) create((qz2) obj)).invokeSuspend(fjc.a);
+        return ((na3) create((qz2) obj)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:18:0x00e5  */
@@ -44,39 +44,39 @@ public final class na3 extends spb implements qv4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        eq7 gq7Var;
-        ih9 ih9Var;
+        hq7 jq7Var;
         lh9 lh9Var;
-        lh9 lh9Var2;
+        oh9 oh9Var;
+        oh9 oh9Var2;
         Iterator it;
-        eq7 eq7Var;
-        ih9 ih9Var2;
-        lh9 lh9Var3;
+        hq7 hq7Var;
+        lh9 lh9Var2;
+        oh9 oh9Var3;
         ma3 ma3Var;
-        gq7 gq7Var2;
-        lh9 lh9Var4;
-        ih9 ih9Var3;
+        jq7 jq7Var2;
+        oh9 oh9Var4;
+        lh9 lh9Var3;
         Object obj2;
         int hashCode;
         Object b;
         Object obj3;
         byte b2 = this.h;
-        wha whaVar = this.r;
+        zha zhaVar = this.r;
         jb3 jb3Var = this.n;
         m03 m03Var = m03.a;
         if (b2 == 0) {
-            q8f.b(obj);
-            gq7Var = new gq7();
-            ih9Var = new ih9();
+            a9f.b(obj);
+            jq7Var = new jq7();
             lh9Var = new lh9();
-            this.a = gq7Var;
-            this.b = ih9Var;
-            this.c = lh9Var;
-            this.d = lh9Var;
+            oh9Var = new oh9();
+            this.a = jq7Var;
+            this.b = lh9Var;
+            this.c = oh9Var;
+            this.d = oh9Var;
             this.h = (byte) 1;
             obj = jb3Var.h(true, this);
             if (obj != m03Var) {
-                lh9Var2 = lh9Var;
+                oh9Var2 = oh9Var;
             }
             return m03Var;
         }
@@ -84,25 +84,25 @@ public final class na3 extends spb implements qv4 {
             if (b2 != 2) {
                 if (b2 != 3) {
                     if (b2 != 4) {
-                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        prb.b("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     hashCode = this.f;
                     obj3 = this.a;
-                    q8f.b(obj);
+                    a9f.b(obj);
                     return new f93(hashCode, ((Number) obj).intValue(), obj3);
                 }
-                Object obj4 = (eq7) this.c;
-                lh9Var4 = (lh9) this.b;
-                ih9Var3 = (ih9) this.a;
-                q8f.b(obj);
+                Object obj4 = (hq7) this.c;
+                oh9Var4 = (oh9) this.b;
+                lh9Var3 = (lh9) this.a;
+                a9f.b(obj);
                 obj2 = obj4;
                 try {
-                    ih9Var3.a = true;
-                    ((gq7) obj2).f(null);
-                    Object obj5 = lh9Var4.a;
+                    lh9Var3.a = true;
+                    ((jq7) obj2).f(null);
+                    Object obj5 = oh9Var4.a;
                     hashCode = obj5 == null ? obj5.hashCode() : 0;
-                    ux5 c = jb3Var.c();
+                    wx5 c = jb3Var.c();
                     this.a = obj5;
                     this.b = null;
                     this.c = null;
@@ -116,49 +116,49 @@ public final class na3 extends spb implements qv4 {
                     }
                     return m03Var;
                 } catch (Throwable th) {
-                    ((gq7) obj2).f(null);
+                    ((jq7) obj2).f(null);
                     throw th;
                 }
             }
             it = this.e;
             ma3Var = (ma3) this.d;
-            lh9Var3 = (lh9) this.c;
-            ih9Var2 = (ih9) this.b;
-            eq7Var = (eq7) this.a;
-            q8f.b(obj);
+            oh9Var3 = (oh9) this.c;
+            lh9Var2 = (lh9) this.b;
+            hq7Var = (hq7) this.a;
+            a9f.b(obj);
             while (it.hasNext()) {
-                ew4 ew4Var = (ew4) it.next();
-                this.a = eq7Var;
-                this.b = ih9Var2;
-                this.c = lh9Var3;
+                gw4 gw4Var = (gw4) it.next();
+                this.a = hq7Var;
+                this.b = lh9Var2;
+                this.c = oh9Var3;
                 this.d = ma3Var;
                 this.e = it;
                 this.h = (byte) 2;
-                if (ew4Var.invoke(ma3Var, this) == m03Var) {
+                if (gw4Var.invoke(ma3Var, this) == m03Var) {
                     break;
                 }
             }
-            lh9Var2 = lh9Var3;
-            ih9Var = ih9Var2;
-            gq7Var = eq7Var;
-            whaVar.d = null;
-            this.a = ih9Var;
-            this.b = lh9Var2;
-            this.c = gq7Var;
+            oh9Var2 = oh9Var3;
+            lh9Var = lh9Var2;
+            jq7Var = hq7Var;
+            zhaVar.d = null;
+            this.a = lh9Var;
+            this.b = oh9Var2;
+            this.c = jq7Var;
             this.d = null;
             this.e = null;
             this.h = (byte) 3;
-            gq7Var2 = (gq7) gq7Var;
-            if (gq7Var2.d(this) != m03Var) {
-                lh9Var4 = lh9Var2;
-                ih9Var3 = ih9Var;
-                obj2 = gq7Var2;
-                ih9Var3.a = true;
-                ((gq7) obj2).f(null);
-                Object obj52 = lh9Var4.a;
+            jq7Var2 = (jq7) jq7Var;
+            if (jq7Var2.d(this) != m03Var) {
+                oh9Var4 = oh9Var2;
+                lh9Var3 = lh9Var;
+                obj2 = jq7Var2;
+                lh9Var3.a = true;
+                ((jq7) obj2).f(null);
+                Object obj52 = oh9Var4.a;
                 if (obj52 == null) {
                 }
-                ux5 c2 = jb3Var.c();
+                wx5 c2 = jb3Var.c();
                 this.a = obj52;
                 this.b = null;
                 this.c = null;
@@ -170,35 +170,35 @@ public final class na3 extends spb implements qv4 {
             }
             return m03Var;
         }
-        lh9Var = (lh9) this.d;
-        lh9Var2 = (lh9) this.c;
-        ih9Var = (ih9) this.b;
-        gq7Var = (eq7) this.a;
-        q8f.b(obj);
-        lh9Var.a = ((f93) obj).b;
-        ma3 ma3Var2 = new ma3(gq7Var, ih9Var, lh9Var2, jb3Var);
-        List list = (List) whaVar.d;
+        oh9Var = (oh9) this.d;
+        oh9Var2 = (oh9) this.c;
+        lh9Var = (lh9) this.b;
+        jq7Var = (hq7) this.a;
+        a9f.b(obj);
+        oh9Var.a = ((f93) obj).b;
+        ma3 ma3Var2 = new ma3(jq7Var, lh9Var, oh9Var2, jb3Var);
+        List list = (List) zhaVar.d;
         if (list != null) {
             it = list.iterator();
-            eq7Var = gq7Var;
-            ih9Var2 = ih9Var;
-            lh9Var3 = lh9Var2;
+            hq7Var = jq7Var;
+            lh9Var2 = lh9Var;
+            oh9Var3 = oh9Var2;
             ma3Var = ma3Var2;
             while (it.hasNext()) {
             }
-            lh9Var2 = lh9Var3;
-            ih9Var = ih9Var2;
-            gq7Var = eq7Var;
+            oh9Var2 = oh9Var3;
+            lh9Var = lh9Var2;
+            jq7Var = hq7Var;
         }
-        whaVar.d = null;
-        this.a = ih9Var;
-        this.b = lh9Var2;
-        this.c = gq7Var;
+        zhaVar.d = null;
+        this.a = lh9Var;
+        this.b = oh9Var2;
+        this.c = jq7Var;
         this.d = null;
         this.e = null;
         this.h = (byte) 3;
-        gq7Var2 = (gq7) gq7Var;
-        if (gq7Var2.d(this) != m03Var) {
+        jq7Var2 = (jq7) jq7Var;
+        if (jq7Var2.d(this) != m03Var) {
         }
         return m03Var;
     }

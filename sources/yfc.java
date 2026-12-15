@@ -1,46 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yfc implements keb {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ dgc b;
+public final class yfc {
+    public final /* synthetic */ hgc a;
+    public final /* synthetic */ kgc b;
 
-    public yfc(dgc dgcVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = dgcVar;
-        this.a = inputStickerSet;
+    public yfc(kgc kgcVar, hgc hgcVar) {
+        this.b = kgcVar;
+        this.a = hgcVar;
     }
 
-    @Override // keb
-    public final void a() {
-        dgc dgcVar = this.b;
-        fg9 adapter = dgcVar.n.getAdapter();
-        cgc cgcVar = dgcVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == cgcVar) {
-            while (i < cgcVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) cgcVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    cgcVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        teb tebVar = dgcVar.w;
-        ArrayList arrayList = tebVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                tebVar.F(stickerSetCovered2, null);
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        kgc kgcVar = this.b;
+        agc agcVar = kgcVar.n;
+        if (z) {
+            ig9 adapter = agcVar.getAdapter();
+            xeb xebVar = kgcVar.w;
+            if (adapter == xebVar) {
                 return;
+            } else {
+                agcVar.setAdapter(xebVar);
             }
-            i++;
+        } else {
+            ig9 adapter2 = agcVar.getAdapter();
+            jgc jgcVar = kgcVar.s;
+            if (adapter2 == jgcVar) {
+                return;
+            } else {
+                agcVar.setAdapter(jgcVar);
+            }
+        }
+        if (agcVar.getAdapter().b() > 0) {
+            kgcVar.r.h1(0, bm.M(58.0f) + (-agcVar.getPaddingTop()) + kgcVar.F, false);
         }
     }
 }

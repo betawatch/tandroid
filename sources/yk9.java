@@ -1,47 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.util.Log;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class yk9 {
-    public static final /* synthetic */ Throwable a;
-    public static final /* synthetic */ yk9 b;
+public final class yk9 implements znd {
+    public final /* synthetic */ byte a;
+    public final String b;
 
-    static {
-        try {
-            b = new yk9();
-        } catch (Throwable th) {
-            a = th;
+    public /* synthetic */ yk9(String str, byte b) {
+        this.a = b;
+        this.b = str;
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 1:
+                return "<" + this.b + '>';
+            default:
+                return super.toString();
         }
     }
 
-    public static yk9 a() {
-        String stringBuffer;
-        yk9 yk9Var = b;
-        if (yk9Var != null) {
-            return yk9Var;
+    @Override // znd
+    public final Object zzp() {
+        Object obj;
+        boolean z;
+        String str = this.b;
+        ContentResolver contentResolver = zld.g.getContentResolver();
+        Uri uri = gxf.a;
+        synchronized (gxf.class) {
+            gxf.c(contentResolver);
+            obj = gxf.k;
         }
-        Throwable th = a;
-        if (th == null) {
-            stringBuffer = "com.googlecode.mp4parser.RequiresParseDetailAspect";
+        HashMap hashMap = gxf.g;
+        Boolean bool = Boolean.FALSE;
+        Boolean bool2 = (Boolean) gxf.a(hashMap, str, bool);
+        if (bool2 != null) {
+            z = bool2.booleanValue();
         } else {
-            StringBuffer stringBuffer2 = new StringBuffer("Exception while initializing com.googlecode.mp4parser.RequiresParseDetailAspect: ");
-            stringBuffer2.append(th);
-            stringBuffer = stringBuffer2.toString();
-        }
-        qu7 qu7Var = new qu7(stringBuffer);
-        qu7Var.a = th;
-        throw qu7Var;
-    }
-
-    public static void b(wha whaVar) {
-        Object obj = whaVar.c;
-        if (obj instanceof z1) {
-            if (((z1) obj).isParsed()) {
-                return;
+            String b = gxf.b(contentResolver, str);
+            boolean z2 = false;
+            if (b != null && !b.equals("")) {
+                if (gxf.c.matcher(b).matches()) {
+                    bool = Boolean.TRUE;
+                    z2 = true;
+                } else if (!gxf.d.matcher(b).matches()) {
+                    Log.w("Gservices", o40.k("attempt to read gservices key ", str, " (value \"", b, "\") as boolean"));
+                }
+                gxf.e(obj, hashMap, str, bool);
+                z = z2;
             }
-            ((z1) obj).parseDetails();
-        } else {
-            throw new RuntimeException("Only methods in subclasses of " + z1.class.getName() + " can  be annotated with ParseDetail");
+            bool = bool2;
+            gxf.e(obj, hashMap, str, bool);
+            z = z2;
         }
+        return Boolean.valueOf(z);
     }
 }

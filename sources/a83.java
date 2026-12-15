@@ -3,59 +3,59 @@
 import android.text.Spanned;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public abstract class a83 {
-    public static void a(owb owbVar, StringBuilder sb) {
-        if (owbVar != null) {
-            if ((owbVar.a & 768) > 0) {
+    public static void a(vwb vwbVar, StringBuilder sb) {
+        if (vwbVar != null) {
+            if ((vwbVar.a & 768) > 0) {
                 sb.append("<spoiler>");
             }
-            if ((owbVar.a & 1) > 0) {
+            if ((vwbVar.a & 1) > 0) {
                 sb.append("<b>");
             }
-            if ((owbVar.a & 2) > 0) {
+            if ((vwbVar.a & 2) > 0) {
                 sb.append("<i>");
             }
-            if ((owbVar.a & 16) > 0) {
+            if ((vwbVar.a & 16) > 0) {
                 sb.append("<u>");
             }
-            if ((owbVar.a & 8) > 0) {
+            if ((vwbVar.a & 8) > 0) {
                 sb.append("<s>");
             }
-            if ((owbVar.a & 4) > 0) {
+            if ((vwbVar.a & 4) > 0) {
                 sb.append("<code>");
             }
-            if ((owbVar.a & 128) <= 0 || owbVar.d == null) {
+            if ((vwbVar.a & 128) <= 0 || vwbVar.d == null) {
                 return;
             }
             sb.append("<a href=\"");
-            sb.append(owbVar.d.url);
+            sb.append(vwbVar.d.url);
             sb.append("\">");
         }
     }
 
-    public static void b(owb owbVar, StringBuilder sb) {
-        if (owbVar != null) {
-            if ((owbVar.a & 128) > 0 && owbVar.d != null) {
+    public static void b(vwb vwbVar, StringBuilder sb) {
+        if (vwbVar != null) {
+            if ((vwbVar.a & 128) > 0 && vwbVar.d != null) {
                 sb.append("</a>");
             }
-            if ((owbVar.a & 4) > 0) {
+            if ((vwbVar.a & 4) > 0) {
                 sb.append("</code>");
             }
-            if ((owbVar.a & 8) > 0) {
+            if ((vwbVar.a & 8) > 0) {
                 sb.append("</s>");
             }
-            if ((owbVar.a & 16) > 0) {
+            if ((vwbVar.a & 16) > 0) {
                 sb.append("</u>");
             }
-            if ((owbVar.a & 2) > 0) {
+            if ((vwbVar.a & 2) > 0) {
                 sb.append("</i>");
             }
-            if ((owbVar.a & 1) > 0) {
+            if ((vwbVar.a & 1) > 0) {
                 sb.append("</b>");
             }
-            if ((owbVar.a & 768) > 0) {
+            if ((vwbVar.a & 768) > 0) {
                 sb.append("</spoiler>");
             }
         }
@@ -73,54 +73,54 @@ public abstract class a83 {
         int length = spanned.length();
         int i6 = 0;
         while (i6 < length) {
-            int nextSpanTransition = spanned.nextSpanTransition(i6, length, qa9.class);
+            int nextSpanTransition = spanned.nextSpanTransition(i6, length, ta9.class);
             if (nextSpanTransition < 0) {
                 nextSpanTransition = length;
             }
-            qa9[] qa9VarArr = (qa9[]) spanned.getSpans(i6, nextSpanTransition, qa9.class);
-            if (qa9VarArr != null) {
-                for (qa9 qa9Var : qa9VarArr) {
-                    sb.append(qa9Var.e ? "<blockquote collapsed>" : "<blockquote>");
+            ta9[] ta9VarArr = (ta9[]) spanned.getSpans(i6, nextSpanTransition, ta9.class);
+            if (ta9VarArr != null) {
+                for (ta9 ta9Var : ta9VarArr) {
+                    sb.append(ta9Var.e ? "<blockquote collapsed>" : "<blockquote>");
                 }
             }
             while (i6 < nextSpanTransition) {
-                int nextSpanTransition2 = spanned.nextSpanTransition(i6, nextSpanTransition, pwb.class);
+                int nextSpanTransition2 = spanned.nextSpanTransition(i6, nextSpanTransition, wwb.class);
                 if (nextSpanTransition2 < 0) {
                     nextSpanTransition2 = nextSpanTransition;
                 }
-                pwb[] pwbVarArr = (pwb[]) spanned.getSpans(i6, nextSpanTransition2, pwb.class);
+                wwb[] wwbVarArr = (wwb[]) spanned.getSpans(i6, nextSpanTransition2, wwb.class);
                 String str3 = "<pre>";
-                if (pwbVarArr != null) {
-                    for (pwb pwbVar : pwbVarArr) {
-                        if (pwbVar != null) {
-                            a(pwbVar.b, sb);
+                if (wwbVarArr != null) {
+                    for (wwb wwbVar : wwbVarArr) {
+                        if (wwbVar != null) {
+                            a(wwbVar.b, sb);
                         }
                     }
                 }
                 while (i6 < nextSpanTransition2) {
-                    int nextSpanTransition3 = spanned.nextSpanTransition(i6, nextSpanTransition2, fic.class);
+                    int nextSpanTransition3 = spanned.nextSpanTransition(i6, nextSpanTransition2, mic.class);
                     if (nextSpanTransition3 < 0) {
                         nextSpanTransition3 = nextSpanTransition2;
                     }
-                    fic[] ficVarArr = (fic[]) spanned.getSpans(i6, nextSpanTransition3, fic.class);
+                    mic[] micVarArr = (mic[]) spanned.getSpans(i6, nextSpanTransition3, mic.class);
                     String str4 = "\">";
-                    if (ficVarArr != null) {
-                        for (fic ficVar : ficVarArr) {
-                            a(ficVar.a, sb);
+                    if (micVarArr != null) {
+                        for (mic micVar : micVarArr) {
+                            a(micVar.a, sb);
                             sb.append("<a href=\"");
-                            sb.append(ficVar.getURL());
+                            sb.append(micVar.getURL());
                             sb.append("\">");
                         }
                     }
                     while (i6 < nextSpanTransition3) {
-                        int nextSpanTransition4 = spanned.nextSpanTransition(i6, nextSpanTransition3, cic.class);
+                        int nextSpanTransition4 = spanned.nextSpanTransition(i6, nextSpanTransition3, jic.class);
                         if (nextSpanTransition4 < 0) {
                             nextSpanTransition4 = nextSpanTransition3;
                         }
-                        cic[] cicVarArr = (cic[]) spanned.getSpans(i6, nextSpanTransition4, cic.class);
-                        if (cicVarArr != null) {
-                            for (cic cicVar : cicVarArr) {
-                                if (cicVar != null) {
+                        jic[] jicVarArr = (jic[]) spanned.getSpans(i6, nextSpanTransition4, jic.class);
+                        if (jicVarArr != null) {
+                            for (jic jicVar : jicVarArr) {
+                                if (jicVar != null) {
                                     sb.append(str3);
                                 }
                             }
@@ -142,7 +142,7 @@ public abstract class a83 {
                                             sb.append(str3);
                                         } else {
                                             i5 = i11;
-                                            zs8.A("<pre lang=\"", str5, str4, sb);
+                                            ct8.A("<pre lang=\"", str5, str4, sb);
                                             i11 = i5 + 1;
                                         }
                                     }
@@ -292,9 +292,9 @@ public abstract class a83 {
                         String str10 = str3;
                         int i27 = nextSpanTransition3;
                         String str11 = str4;
-                        if (cicVarArr != null) {
-                            for (cic cicVar2 : cicVarArr) {
-                                if (cicVar2 != null) {
+                        if (jicVarArr != null) {
+                            for (jic jicVar2 : jicVarArr) {
+                                if (jicVar2 != null) {
                                     sb.append("</pre>");
                                 }
                             }
@@ -312,10 +312,10 @@ public abstract class a83 {
                     int i30 = nextSpanTransition2;
                     String str12 = str3;
                     int i31 = nextSpanTransition3;
-                    if (ficVarArr != null) {
-                        for (fic ficVar2 : ficVarArr) {
+                    if (micVarArr != null) {
+                        for (mic micVar2 : micVarArr) {
                             sb.append("</a>");
-                            b(ficVar2.a, sb);
+                            b(micVar2.a, sb);
                         }
                     }
                     length = i28;
@@ -327,10 +327,10 @@ public abstract class a83 {
                 int i32 = length;
                 int i33 = nextSpanTransition;
                 int i34 = nextSpanTransition2;
-                if (pwbVarArr != null) {
-                    for (pwb pwbVar2 : pwbVarArr) {
-                        if (pwbVar2 != null) {
-                            b(pwbVar2.b, sb);
+                if (wwbVarArr != null) {
+                    for (wwb wwbVar2 : wwbVarArr) {
+                        if (wwbVar2 != null) {
+                            b(wwbVar2.b, sb);
                         }
                     }
                 }
@@ -340,8 +340,8 @@ public abstract class a83 {
             }
             int i35 = length;
             int i36 = nextSpanTransition;
-            if (qa9VarArr != null) {
-                for (int length2 = qa9VarArr.length - 1; length2 >= 0; length2--) {
+            if (ta9VarArr != null) {
+                for (int length2 = ta9VarArr.length - 1; length2 >= 0; length2--) {
                     sb.append("</blockquote>");
                 }
             }

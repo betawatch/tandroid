@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class q01 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,7 +33,7 @@ public final /* synthetic */ class q01 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        ru6 ru6Var;
+        uu6 uu6Var;
         String[] strArr;
         int i;
         byte b = this.a;
@@ -140,7 +140,7 @@ public final /* synthetic */ class q01 implements Runnable {
                                 g11Var2.i(w01Var, h);
                                 break;
                             } else {
-                                h84 k = g11Var2.k();
+                                j84 k = g11Var2.k();
                                 double max = h - Math.max(w01Var.f, g11Var2.w);
                                 if (w01Var.g) {
                                     max -= k.b();
@@ -161,126 +161,126 @@ public final /* synthetic */ class q01 implements Runnable {
                 MediaController mediaController = (MediaController) obj3;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 TLObject tLObject = (TLObject) obj;
-                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
                 ArrayList arrayList3 = mediaController.S0;
                 HashMap hashMap2 = mediaController.T0;
-                if (mediaController.a1 == i3 && (ru6Var = mediaController.D0) != null && mediaController.v0 != null && tL_error == null) {
+                if (mediaController.a1 == i3 && (uu6Var = mediaController.D0) != null && mediaController.v0 != null && tL_error == null) {
                     mediaController.Y0 = false;
                     TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    ru6Var.h = messages_messages.next_rate;
-                    wl7.a0(i4).p1(messages_messages.users, messages_messages.chats, true, true);
-                    ij7.s1(i4).k4(messages_messages.users, false);
-                    ij7.s1(i4).d4(messages_messages.chats, false);
+                    uu6Var.h = messages_messages.next_rate;
+                    zl7.a0(i4).q1(messages_messages.users, messages_messages.chats, true, true);
+                    lj7.s1(i4).k4(messages_messages.users, false);
+                    lj7.s1(i4).d4(messages_messages.chats, false);
                     int size = messages_messages.messages.size();
                     int i9 = 0;
                     for (int i10 = 0; i10 < size; i10++) {
-                        xa7 xa7Var = new xa7(i4, messages_messages.messages.get(i10), false, true);
-                        if (!xa7Var.U4() && !hashMap2.containsKey(Integer.valueOf(xa7Var.f1()))) {
-                            arrayList3.add(0, xa7Var);
-                            hashMap2.put(Integer.valueOf(xa7Var.f1()), xa7Var);
+                        ab7 ab7Var = new ab7(i4, messages_messages.messages.get(i10), false, true);
+                        if (!ab7Var.U4() && !hashMap2.containsKey(Integer.valueOf(ab7Var.f1()))) {
+                            arrayList3.add(0, ab7Var);
+                            hashMap2.put(Integer.valueOf(ab7Var.f1()), ab7Var);
                             i9++;
                         }
                     }
                     mediaController.s0();
                     mediaController.Y0 = false;
                     mediaController.D0.g = arrayList3.size() == mediaController.D0.f;
-                    if (doa.J0) {
+                    if (goa.J0) {
                         mediaController.a();
                     }
                     if (i9 != 0) {
-                        ov7.f(mediaController.v0.K1).k(77, Integer.valueOf(i9));
+                        rv7.f(mediaController.v0.K1).k(77, Integer.valueOf(i9));
                         break;
                     }
                 }
                 break;
             case 3:
-                vo9 vo9Var = (vo9) obj2;
-                yvb yvbVar = (yvb) obj;
-                io9 io9Var = ((fo9) obj3).a;
-                if (vo9Var.length() >= i3 && vo9Var.getSelectionStart() != vo9Var.getSelectionEnd() && yvbVar.i0(io9Var, 0, i4, i3)) {
-                    io9Var.n = true;
-                    vo9Var.setSelection(i3);
-                    io9Var.n = false;
+                yo9 yo9Var = (yo9) obj2;
+                fwb fwbVar = (fwb) obj;
+                lo9 lo9Var = ((io9) obj3).a;
+                if (yo9Var.length() >= i3 && yo9Var.getSelectionStart() != yo9Var.getSelectionEnd() && fwbVar.i0(lo9Var, 0, i4, i3)) {
+                    lo9Var.n = true;
+                    yo9Var.setSelection(i3);
+                    lo9Var.n = false;
                     break;
                 }
                 break;
             case 4:
-                vo9 vo9Var2 = (vo9) obj2;
-                yvb yvbVar2 = (yvb) obj;
-                hu9 hu9Var = (hu9) ((fv8) obj3).b;
-                if (vo9Var2.length() >= i3 && vo9Var2.getSelectionStart() != vo9Var2.getSelectionEnd()) {
-                    if (yvbVar2.w()) {
-                        hu9Var.x = true;
-                        vo9Var2.setSelection(i3);
-                        hu9Var.x = false;
+                yo9 yo9Var2 = (yo9) obj2;
+                fwb fwbVar2 = (fwb) obj;
+                ku9 ku9Var = (ku9) ((iv8) obj3).b;
+                if (yo9Var2.length() >= i3 && yo9Var2.getSelectionStart() != yo9Var2.getSelectionEnd()) {
+                    if (fwbVar2.w()) {
+                        ku9Var.x = true;
+                        yo9Var2.setSelection(i3);
+                        ku9Var.x = false;
                         break;
-                    } else if (yvbVar2.i0(hu9Var, 0, i4, i3)) {
-                        hu9Var.x = true;
-                        vo9Var2.setSelection(i3);
-                        hu9Var.x = false;
+                    } else if (fwbVar2.i0(ku9Var, 0, i4, i3)) {
+                        ku9Var.x = true;
+                        yo9Var2.setSelection(i3);
+                        ku9Var.x = false;
                         break;
                     }
                 }
                 break;
             case 5:
-                vo9 vo9Var3 = (vo9) obj2;
-                yvb yvbVar3 = (yvb) obj;
-                pu9 pu9Var = (pu9) ((hx8) obj3).b;
-                if (vo9Var3.length() >= i3 && vo9Var3.getSelectionStart() != vo9Var3.getSelectionEnd() && yvbVar3.i0(pu9Var, 0, i4, i3)) {
-                    pu9Var.H = true;
-                    vo9Var3.setSelection(i3);
-                    pu9Var.H = false;
+                yo9 yo9Var3 = (yo9) obj2;
+                fwb fwbVar3 = (fwb) obj;
+                su9 su9Var = (su9) ((kx8) obj3).b;
+                if (yo9Var3.length() >= i3 && yo9Var3.getSelectionStart() != yo9Var3.getSelectionEnd() && fwbVar3.i0(su9Var, 0, i4, i3)) {
+                    su9Var.H = true;
+                    yo9Var3.setSelection(i3);
+                    su9Var.H = false;
                     break;
                 }
                 break;
             case 6:
-                vo9 vo9Var4 = (vo9) obj2;
-                yvb yvbVar4 = (yvb) obj;
-                cv9 cv9Var = ((xu9) obj3).a;
-                if (vo9Var4.length() >= i3 && vo9Var4.getSelectionStart() != vo9Var4.getSelectionEnd()) {
-                    if (yvbVar4.w()) {
-                        cv9Var.G = true;
-                        vo9Var4.setSelection(i3);
-                        cv9Var.G = false;
+                yo9 yo9Var4 = (yo9) obj2;
+                fwb fwbVar4 = (fwb) obj;
+                fv9 fv9Var = ((av9) obj3).a;
+                if (yo9Var4.length() >= i3 && yo9Var4.getSelectionStart() != yo9Var4.getSelectionEnd()) {
+                    if (fwbVar4.w()) {
+                        fv9Var.G = true;
+                        yo9Var4.setSelection(i3);
+                        fv9Var.G = false;
                         break;
-                    } else if (yvbVar4.i0(cv9Var, 0, i4, i3)) {
-                        cv9Var.G = true;
-                        vo9Var4.setSelection(i3);
-                        cv9Var.G = false;
+                    } else if (fwbVar4.i0(fv9Var, 0, i4, i3)) {
+                        fv9Var.G = true;
+                        yo9Var4.setSelection(i3);
+                        fv9Var.G = false;
                         break;
                     }
                 }
                 break;
             case 7:
-                vo9 vo9Var5 = (vo9) obj2;
-                yvb yvbVar5 = (yvb) obj;
-                cv9 cv9Var2 = ((yu9) obj3).a;
-                if (vo9Var5.length() >= i3 && vo9Var5.getSelectionStart() != vo9Var5.getSelectionEnd()) {
-                    if (yvbVar5.w()) {
-                        cv9Var2.n = true;
-                        vo9Var5.setSelection(i3);
-                        cv9Var2.n = false;
+                yo9 yo9Var5 = (yo9) obj2;
+                fwb fwbVar5 = (fwb) obj;
+                fv9 fv9Var2 = ((bv9) obj3).a;
+                if (yo9Var5.length() >= i3 && yo9Var5.getSelectionStart() != yo9Var5.getSelectionEnd()) {
+                    if (fwbVar5.w()) {
+                        fv9Var2.n = true;
+                        yo9Var5.setSelection(i3);
+                        fv9Var2.n = false;
                         break;
-                    } else if (yvbVar5.i0(cv9Var2, 1, i4, i3)) {
-                        cv9Var2.n = true;
-                        vo9Var5.setSelection(i3);
-                        cv9Var2.n = false;
+                    } else if (fwbVar5.i0(fv9Var2, 1, i4, i3)) {
+                        fv9Var2.n = true;
+                        yo9Var5.setSelection(i3);
+                        fv9Var2.n = false;
                         break;
                     }
                 }
                 break;
             case 8:
-                f4a f4aVar = (f4a) obj3;
+                i4a i4aVar = (i4a) obj3;
                 ArrayList arrayList4 = (ArrayList) obj;
-                f4aVar.getClass();
+                i4aVar.getClass();
                 String lowerCase = ((String) obj2).trim().toLowerCase();
                 int length = lowerCase.length();
                 int i11 = this.c;
                 if (length == 0) {
-                    bm.f3(new xd7((Object) f4aVar, i11, (Object) new ArrayList(), (Object) new ArrayList(), (Object) f4aVar.I, (byte) 25));
+                    bm.f3(new ae7((Object) i4aVar, i11, (Object) new ArrayList(), (Object) new ArrayList(), (Object) i4aVar.I, (byte) 25));
                     break;
                 } else {
-                    String S0 = fi6.D0().S0(lowerCase, true, false);
+                    String S0 = hi6.D0().S0(lowerCase, true, false);
                     if (lowerCase.equals(S0) || S0.length() == 0) {
                         S0 = null;
                     }
@@ -296,20 +296,20 @@ public final /* synthetic */ class q01 implements Runnable {
                     int i13 = 0;
                     while (i13 < arrayList4.size()) {
                         int i14 = i13;
-                        TLRPC.User X1 = ij7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList4.get(i13)).user_id));
-                        if (f4aVar.w || !X1.self) {
+                        TLRPC.User X1 = lj7.s1(i4).X1(Long.valueOf(((TLRPC.TL_contact) arrayList4.get(i13)).user_id));
+                        if (i4aVar.w || !X1.self) {
                             String[] strArr3 = new String[i2];
                             strArr3[0] = by2.m(0, X1.first_name, X1.last_name).toLowerCase();
                             strArr = strArr2;
-                            String S02 = fi6.D0().S0(strArr3[0], true, false);
+                            String S02 = hi6.D0().S0(strArr3[0], true, false);
                             strArr3[1] = S02;
                             if (strArr3[0].equals(S02)) {
                                 strArr3[1] = null;
                             }
-                            if (klc.B(X1)) {
-                                strArr3[2] = fi6.M0(2131745906, null).toLowerCase();
+                            if (rlc.B(X1)) {
+                                strArr3[2] = hi6.M0(2131745906, null).toLowerCase();
                             } else if (X1.self) {
-                                strArr3[2] = fi6.M0(2131745541, null).toLowerCase();
+                                strArr3[2] = hi6.M0(2131745541, null).toLowerCase();
                             }
                             boolean z2 = false;
                             int i15 = 0;
@@ -319,9 +319,9 @@ public final /* synthetic */ class q01 implements Runnable {
                                     i = i12;
                                     for (int i16 = 0; i16 < 3; i16++) {
                                         String str2 = strArr3[i16];
-                                        if (str2 != null && (str2.startsWith(str) || ms9.s(" ", str, str2))) {
+                                        if (str2 != null && (str2.startsWith(str) || ps9.s(" ", str, str2))) {
                                             z2 = true;
-                                            String p = klc.p(X1);
+                                            String p = rlc.p(X1);
                                             if (!z2 && p != null && p.startsWith(str)) {
                                                 z2 = 2;
                                             }
@@ -332,13 +332,13 @@ public final /* synthetic */ class q01 implements Runnable {
                                                 if (z2) {
                                                     arrayList6.add(bm.s0(X1.first_name, X1.last_name, str));
                                                 } else {
-                                                    arrayList6.add(bm.s0("@" + klc.p(X1), null, "@" + str));
+                                                    arrayList6.add(bm.s0("@" + rlc.p(X1), null, "@" + str));
                                                 }
                                                 arrayList5.add(X1);
                                             }
                                         }
                                     }
-                                    String p2 = klc.p(X1);
+                                    String p2 = rlc.p(X1);
                                     if (!z2) {
                                         z2 = 2;
                                     }
@@ -357,8 +357,8 @@ public final /* synthetic */ class q01 implements Runnable {
                         i12 = i;
                         i2 = 3;
                     }
-                    if (f4aVar.H == null) {
-                        f4aVar.H = new ArrayList();
+                    if (i4aVar.H == null) {
+                        i4aVar.H = new ArrayList();
                         ArrayList arrayList8 = by2.r(i4).b0;
                         int size2 = arrayList8.size();
                         int i17 = 0;
@@ -366,26 +366,26 @@ public final /* synthetic */ class q01 implements Runnable {
                             Object obj4 = arrayList8.get(i17);
                             i17++;
                             yx2 yx2Var = (yx2) obj4;
-                            e4a e4aVar = new e4a();
-                            e4aVar.b = yx2Var;
-                            e4aVar.a = (yx2Var.i + " " + yx2Var.j).toLowerCase();
+                            h4a h4aVar = new h4a();
+                            h4aVar.b = yx2Var;
+                            h4aVar.a = (yx2Var.i + " " + yx2Var.j).toLowerCase();
                             (yx2Var.j + " " + yx2Var.i).toLowerCase();
-                            f4aVar.H.add(e4aVar);
+                            i4aVar.H.add(h4aVar);
                         }
                     }
-                    for (int i18 = 0; i18 < f4aVar.H.size(); i18++) {
-                        e4a e4aVar2 = (e4a) f4aVar.H.get(i18);
-                        if ((S0 != null && (e4aVar2.a.toLowerCase().contains(S0) || e4aVar2.a.toLowerCase().contains(S0))) || e4aVar2.a.toLowerCase().contains(lowerCase) || e4aVar2.a.toLowerCase().contains(lowerCase)) {
-                            arrayList7.add(e4aVar2.b);
+                    for (int i18 = 0; i18 < i4aVar.H.size(); i18++) {
+                        h4a h4aVar2 = (h4a) i4aVar.H.get(i18);
+                        if ((S0 != null && (h4aVar2.a.toLowerCase().contains(S0) || h4aVar2.a.toLowerCase().contains(S0))) || h4aVar2.a.toLowerCase().contains(lowerCase) || h4aVar2.a.toLowerCase().contains(lowerCase)) {
+                            arrayList7.add(h4aVar2.b);
                         }
                     }
-                    bm.f3(new xd7((Object) f4aVar, i11, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (byte) 25));
+                    bm.f3(new ae7((Object) i4aVar, i11, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (byte) 25));
                     break;
                 }
                 break;
             default:
                 TLRPC.Document document = (TLRPC.Document) obj2;
-                sla.g(i3, (TLRPC.User) obj3, document, i4, new kla((hv0) obj, document, (byte) 0));
+                vla.g(i3, (TLRPC.User) obj3, document, i4, new nla((hv0) obj, document, (byte) 0));
                 break;
         }
     }

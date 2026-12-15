@@ -1,47 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cja {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final o93 e;
-    public final String f;
-    public final String g;
+public final class cja extends rz2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ dja b;
+    public int c;
 
-    public cja(String str, String str2, int i, long j, o93 o93Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = o93Var;
-        this.f = str3;
-        this.g = str4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cja(dja djaVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.b = djaVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof cja)) {
-            return false;
-        }
-        cja cjaVar = (cja) obj;
-        return by5.a(this.a, cjaVar.a) && by5.a(this.b, cjaVar.b) && this.c == cjaVar.c && this.d == cjaVar.d && this.e.equals(cjaVar.e) && this.f.equals(cjaVar.f) && by5.a(this.g, cjaVar.g);
-    }
-
-    public final int hashCode() {
-        int h = (zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j = this.d;
-        return this.g.hashCode() + zu2.h((this.e.hashCode() + ((h + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
-    }
-
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.a(this);
     }
 }

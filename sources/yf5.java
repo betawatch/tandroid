@@ -1,134 +1,70 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.graphics.LinearGradient;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class yf5 extends zf9 {
-    public ze2 c;
-    public final int d;
-    public ArrayList h;
-    public od5 n;
-    public final sf5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+public final /* synthetic */ class yf5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ View f;
 
-    public yf5(ze2 ze2Var, int i, sf5 sf5Var) {
-        this.c = ze2Var;
-        this.d = i;
-        this.r = sf5Var;
+    public /* synthetic */ yf5(View view, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = view;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        return false;
-    }
-
-    public final void E(ArrayList arrayList, od5 od5Var) {
-        this.h = arrayList;
-        this.n = od5Var;
-    }
-
-    public final void F(kd5 kd5Var, boolean z) {
-        this.s = z;
-        for (int i = 0; i < kd5Var.getChildCount(); i++) {
-            View childAt = kd5Var.getChildAt(i);
-            if (childAt instanceof xf5) {
-                xf5 xf5Var = (xf5) childAt;
-                if (xf5Var.getVideoParticipant() != null) {
-                    xf5Var.b(z);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        View view = this.f;
+        switch (b) {
+            case 0:
+                zf5 zf5Var = (zf5) view;
+                zf5Var.M = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i4, i3);
+                zf5Var.N = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                zf5Var.G.setColorFilter(new PorterDuffColorFilter(zf5Var.M, PorterDuff.Mode.MULTIPLY));
+                zf5Var.F.setColor(zf5Var.M);
+                zf5Var.r.setColor(zf5Var.N);
+                zf5Var.K.d(hp2.o(zf5Var.N, 38));
+                zf5Var.invalidate();
+                break;
+            case 1:
+                vg5 vg5Var = (vg5) view;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                vg5Var.B0 = hp2.f(floatValue, i4, i3);
+                int f = hp2.f(floatValue, i2, i);
+                vg5Var.D0 = f;
+                vg5Var.T.setColor(f);
+                if (vg5Var.S > 0.0f) {
+                    vg5Var.invalidate();
+                    break;
                 }
-            }
+                break;
+            default:
+                x9b x9bVar = (x9b) view;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                x9bVar.r = hp2.f(floatValue2, i4, i3);
+                x9bVar.s = hp2.f(floatValue2, i2, i);
+                x9bVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{x9bVar.r, x9bVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+                x9bVar.invalidate();
+                break;
         }
-    }
-
-    public final void G(ag9 ag9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (!z) {
-            arrayList2.clear();
-            ze2 ze2Var = this.c;
-            if (!ze2Var.b.rtmp_stream) {
-                arrayList2.addAll(ze2Var.g);
-            }
-            arrayList.clear();
-            ze2 ze2Var2 = this.c;
-            if (!ze2Var2.b.rtmp_stream) {
-                arrayList.addAll(ze2Var2.f);
-            }
-            f();
-            return;
-        }
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        ArrayList arrayList4 = new ArrayList(arrayList);
-        arrayList2.clear();
-        ze2 ze2Var3 = this.c;
-        if (!ze2Var3.b.rtmp_stream) {
-            arrayList2.addAll(ze2Var3.g);
-        }
-        arrayList.clear();
-        ze2 ze2Var4 = this.c;
-        if (!ze2Var4.b.rtmp_stream) {
-            arrayList.addAll(ze2Var4.f);
-        }
-        n68.a(new vf5(this, arrayList4, arrayList3), true).c(this);
-        bm.Y3(ag9Var);
-    }
-
-    @Override // fg9
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override // fg9
-    public final void t(bh9 bh9Var, int i) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        af2 af2Var;
-        xf5 xf5Var = (xf5) bh9Var.a;
-        af2 af2Var2 = xf5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            af2Var = (af2) arrayList.get(i);
-            groupCallParticipant = ((af2) arrayList.get(i)).a;
-        } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size >= arrayList2.size()) {
-                return;
-            }
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
-            af2Var = null;
-        }
-        xf5Var.e(af2Var, groupCallParticipant);
-        if (af2Var2 != null && !af2Var2.equals(af2Var) && xf5Var.L && xf5Var.getRenderer() != null) {
-            xf5Var.b(false);
-            if (af2Var != null) {
-                xf5Var.b(true);
-                return;
-            }
-            return;
-        }
-        if (xf5Var.L) {
-            if (xf5Var.getRenderer() == null && af2Var != null && this.s) {
-                xf5Var.b(true);
-            } else {
-                if (xf5Var.getRenderer() == null || af2Var != null) {
-                    return;
-                }
-                xf5Var.b(false);
-            }
-        }
-    }
-
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
-        return new kf9(new xf5(this, viewGroup.getContext()));
     }
 }

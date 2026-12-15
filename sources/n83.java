@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class n83 {
-    public final j99 a;
+    public final m99 a;
     public final boolean b;
 
-    public n83(j99 j99Var, boolean z) {
-        this.a = j99Var;
+    public n83(m99 m99Var, boolean z) {
+        this.a = m99Var;
         this.b = z;
     }
 

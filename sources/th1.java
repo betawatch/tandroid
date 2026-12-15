@@ -4,7 +4,7 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class th1 extends ClickableSpan {
     public final /* synthetic */ byte a = 1;
@@ -25,7 +25,7 @@ public final class th1 extends ClickableSpan {
         switch (b) {
             case 0:
                 final ru0 ru0Var = (ru0) this.c;
-                q06 K = q06.K((zh1) obj, view);
+                s06 K = s06.K((zh1) obj, view);
                 final byte b2 = 0;
                 char c = 1;
                 int i = this.b;
@@ -76,10 +76,10 @@ public final class th1 extends ClickableSpan {
                                 break;
                         }
                     }
-                }, fi6.M0(2131752447, null), i == 3);
+                }, hi6.M0(2131752447, null), i == 3);
                 final byte b3 = 2;
                 boolean z = i == 2;
-                String M0 = fi6.M0(2131752445, null);
+                String M0 = hi6.M0(2131752445, null);
                 final char c2 = c == true ? 1 : 0;
                 K.h(new Runnable() { // from class: sh1
                     @Override // java.lang.Runnable
@@ -176,7 +176,7 @@ public final class th1 extends ClickableSpan {
                                 break;
                         }
                     }
-                }, fi6.M0(2131752446, null), i == 1);
+                }, hi6.M0(2131752446, null), i == 1);
                 K.Y(5);
                 K.t = false;
                 K.s = (short) 0;
@@ -203,14 +203,14 @@ public final class th1 extends ClickableSpan {
             default:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                textPaint.setColor(vxb.u0(this.b, (rxb) this.c));
+                textPaint.setColor(cyb.u0(this.b, (yxb) this.c));
                 break;
         }
     }
 
-    public th1(int i, rxb rxbVar, Runnable runnable) {
+    public th1(int i, yxb yxbVar, Runnable runnable) {
         this.b = i;
-        this.c = rxbVar;
+        this.c = yxbVar;
         this.d = runnable;
     }
 }

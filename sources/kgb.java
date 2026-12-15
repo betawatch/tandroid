@@ -1,30 +1,51 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class kgb extends ImageReceiver {
-    public final /* synthetic */ Runnable[] K1;
-    public final /* synthetic */ ww0 L1;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kgb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mgb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kgb(Runnable[] runnableArr, ww0 ww0Var) {
-        super(null);
-        this.K1 = runnableArr;
-        this.L1 = ww0Var;
+    public /* synthetic */ kgb(mgb mgbVar, long j, int i, byte b) {
+        this.a = b;
+        this.b = mgbVar;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean h0 = super.h0(drawable, str, i, z, i2);
-        Runnable runnable = this.K1[0];
-        if (runnable != null) {
-            bm.r(runnable);
-            ((efb) this.L1.d).run();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        long j = this.c;
+        mgb mgbVar = this.b;
+        switch (b) {
+            case 0:
+                zl7 zl7Var = mgbVar.b;
+                SQLiteDatabase sQLiteDatabase = zl7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    zl7Var.p(th, true);
+                    return;
+                }
+            default:
+                zl7 zl7Var2 = mgbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = zl7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    zl7Var2.p(th2, true);
+                }
         }
-        bm.f3(new u8b(this, (byte) 12));
-        return h0;
     }
 }

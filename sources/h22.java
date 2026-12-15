@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class h22 extends so {
     public final /* synthetic */ byte b;
@@ -47,8 +47,8 @@ public final class h22 extends so {
                     } else {
                         p22Var.setAlpha(f);
                         b32Var.H1.setAlpha(1.0f - f);
-                        b32Var.I1.E(f);
-                        b32Var.H1.E(1.0f - Math.min(1.0f, f / 0.7f));
+                        b32Var.I1.F(f);
+                        b32Var.H1.F(1.0f - Math.min(1.0f, f / 0.7f));
                         iz izVar = b32Var.f3;
                         if (izVar.m) {
                             izVar.n = f;

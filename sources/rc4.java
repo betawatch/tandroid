@@ -1,33 +1,10 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rc4 implements hd4, vt5 {
-    public final /* synthetic */ cd4 a;
-
-    public /* synthetic */ rc4(cd4 cd4Var) {
-        this.a = cd4Var;
-    }
-
-    @Override // vt5
-    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        if (!z || z2) {
-            return;
-        }
-        cd4 cd4Var = this.a;
-        if (cd4Var.d0 >= 1.0f) {
-            cd4Var.post(new qc4(cd4Var, (byte) 1));
-        }
-    }
-
-    @Override // vt5
-    public final void q(ImageReceiver imageReceiver) {
-    }
-
-    @Override // vt5
-    public final void x(int i, Drawable drawable) {
-    }
+public final class rc4 extends ud4 {
+    public static final /* synthetic */ int S = 0;
+    public ArrayList R;
 }

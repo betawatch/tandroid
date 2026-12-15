@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class if0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oy4 b;
+    public final /* synthetic */ qy4 b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ if0(oy4 oy4Var, Object obj, byte b) {
+    public /* synthetic */ if0(qy4 qy4Var, Object obj, byte b) {
         this.a = b;
-        this.b = oy4Var;
+        this.b = qy4Var;
         this.c = obj;
     }
 
@@ -17,19 +17,19 @@ public final /* synthetic */ class if0 implements Runnable {
     public final void run() {
         byte b = this.a;
         Object obj = this.c;
-        oy4 oy4Var = this.b;
+        qy4 qy4Var = this.b;
         switch (b) {
             case 0:
-                if (oy4Var.a == 0) {
-                    oy4Var.t(obj);
+                if (qy4Var.a == 0) {
+                    qy4Var.t(obj);
                     break;
                 }
                 break;
             default:
-                int i = oy4Var.a - 1;
-                oy4Var.a = i;
+                int i = qy4Var.a - 1;
+                qy4Var.a = i;
                 if (i == 0) {
-                    oy4Var.t(obj);
+                    qy4Var.t(obj);
                     break;
                 }
                 break;

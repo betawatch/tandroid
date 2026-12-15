@@ -1,48 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cva implements ld6, o7 {
-    public final /* synthetic */ eva a;
+public final class cva {
+    public static final cva a;
+    public static final cva b;
+    public static final /* synthetic */ cva[] c;
 
-    public /* synthetic */ cva(eva evaVar) {
-        this.a = evaVar;
+    static {
+        cva cvaVar = new cva("ICON", 0);
+        a = cvaVar;
+        cva cvaVar2 = new cva("TEXT", 1);
+        b = cvaVar2;
+        c = new cva[]{cvaVar, cvaVar2};
     }
 
-    @Override // ld6
-    public final void C() {
-        eva evaVar = this.a;
-        evaVar.d();
-        evaVar.a.invalidate();
+    public static cva valueOf(String str) {
+        return (cva) Enum.valueOf(cva.class, str);
     }
 
-    @Override // ld6
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // o7
-    public final void l(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override // ld6
-    public final boolean p(float f) {
-        return false;
-    }
-
-    @Override // ld6
-    public final void e() {
-    }
-
-    @Override // ld6
-    public final void i(boolean z) {
-    }
-
-    @Override // ld6
-    public final void r() {
+    public static cva[] values() {
+        return (cva[]) c.clone();
     }
 }

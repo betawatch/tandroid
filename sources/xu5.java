@@ -1,76 +1,72 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Collection;
 import java.util.Iterator;
-import java.util.Set;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class xu5 extends sh0 implements Serializable {
-    public final transient ki9 e;
-    public final transient int f;
+public final class xu5 extends yu5 {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ yu5 e;
 
-    public xu5(ki9 ki9Var, int i) {
-        this.e = ki9Var;
-        this.f = i;
+    public xu5(yu5 yu5Var, int i, int i2) {
+        this.e = yu5Var;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // r3
-    public final boolean c(Object obj) {
-        return obj != null && super.c(obj);
+    @Override // java.util.List
+    public final Object get(int i) {
+        k7f.j(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    @Override // r3
-    public final Collection e() {
-        return new cv5(this);
+    @Override // yu5, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return listIterator(0);
     }
 
-    @Override // r3
-    public final Collection g() {
-        return (qu5) super.g();
+    @Override // su5
+    public final Object[] j() {
+        return this.e.j();
     }
 
-    @Override // r3
-    public final Iterator h() {
-        return new bv5(this);
+    @Override // su5
+    public final int k() {
+        return this.e.l() + this.c + this.d;
     }
 
-    @Override // r3
-    public final Collection i(Object obj) {
-        wu5 wu5Var = (wu5) this.e.get(obj);
-        if (wu5Var != null) {
-            return wu5Var;
-        }
-        uu5 uu5Var = wu5.b;
-        return fi9.e;
-    }
-
-    @Override // r3
-    public final Set j() {
-        ki9 ki9Var = this.e;
-        iv5 iv5Var = ki9Var.b;
-        if (iv5Var != null) {
-            return iv5Var;
-        }
-        ii9 d = ki9Var.d();
-        ki9Var.b = d;
-        return d;
-    }
-
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // r3
+    @Override // su5
     public final int l() {
-        return this.f;
+        return this.e.l() + this.c;
     }
 
-    @Override // r3
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public av5 a() {
-        return this.e;
+    @Override // yu5, java.util.List
+    public final ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // su5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
+
+    @Override // yu5, java.util.List
+    /* renamed from: x */
+    public final yu5 subList(int i, int i2) {
+        k7f.n(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // yu5, java.util.List
+    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
+        return listIterator(i);
     }
 }

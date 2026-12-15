@@ -9,16 +9,16 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class e03 implements qv4 {
+public final /* synthetic */ class e03 implements sv4 {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ e03(bm5 bm5Var) {
+    public /* synthetic */ e03(dm5 dm5Var) {
         this.a = (byte) 2;
     }
 
-    @Override // qv4
+    @Override // sv4
     public final Object invoke(Object obj) {
         switch (this.a) {
             case 0:
@@ -31,45 +31,45 @@ public final /* synthetic */ class e03 implements qv4 {
                 q03 q03Var = (q03) obj;
                 q03Var.getClass();
                 Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", q03Var);
-                return iuf.e;
+                return suf.e;
             default:
-                aq7 aq7Var = (aq7) obj;
-                Map a = aq7Var.a();
-                LinkedHashMap linkedHashMap = aq7Var.a;
+                dq7 dq7Var = (dq7) obj;
+                Map a = dq7Var.a();
+                LinkedHashMap linkedHashMap = dq7Var.a;
                 Iterator it = a.entrySet().iterator();
                 long j = 0;
                 while (true) {
                     if (it.hasNext()) {
                         Map.Entry entry = (Map.Entry) it.next();
                         if (entry.getValue() instanceof Set) {
-                            qs8 qs8Var = (qs8) entry.getKey();
+                            ts8 ts8Var = (ts8) entry.getKey();
                             Set set = (Set) entry.getValue();
-                            String c = bm5.c(System.currentTimeMillis());
+                            String c = dm5.c(System.currentTimeMillis());
                             if (set.contains(c)) {
                                 Object[] objArr = {c};
                                 HashSet hashSet = new HashSet(1);
                                 Object obj2 = objArr[0];
                                 Objects.requireNonNull(obj2);
                                 if (hashSet.add(obj2)) {
-                                    aq7Var.c(qs8Var, DesugarCollections.unmodifiableSet(hashSet));
+                                    dq7Var.c(ts8Var, DesugarCollections.unmodifiableSet(hashSet));
                                     j++;
                                 } else {
-                                    ei6.i(obj2, "duplicate element: ");
+                                    gi6.i(obj2, "duplicate element: ");
                                 }
                             } else {
-                                qs8Var.getClass();
-                                aq7Var.b();
-                                linkedHashMap.remove(qs8Var);
+                                ts8Var.getClass();
+                                dq7Var.b();
+                                linkedHashMap.remove(ts8Var);
                             }
                         }
                     } else {
-                        qs8 qs8Var2 = bm5.c;
+                        ts8 ts8Var2 = dm5.c;
                         if (j == 0) {
-                            qs8Var2.getClass();
-                            aq7Var.b();
-                            linkedHashMap.remove(qs8Var2);
+                            ts8Var2.getClass();
+                            dq7Var.b();
+                            linkedHashMap.remove(ts8Var2);
                         } else {
-                            aq7Var.c(qs8Var2, Long.valueOf(j));
+                            dq7Var.c(ts8Var2, Long.valueOf(j));
                         }
                     }
                 }

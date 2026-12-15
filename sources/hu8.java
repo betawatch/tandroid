@@ -1,29 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class hu8 extends xu8 {
-    public final /* synthetic */ iu8 O;
+public final class hu8 extends maa {
+    public final /* synthetic */ bh7 f2;
+    public final /* synthetic */ baa[] g2;
+    public final /* synthetic */ PremiumPreviewFragment h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hu8(iu8 iu8Var, Context context) {
-        super(context);
-        this.O = iu8Var;
+    public hu8(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, yxb yxbVar, int i2, bh7 bh7Var, baa[] baaVarArr) {
+        super(premiumPreviewFragment2, activity, true, num, i, true, yxbVar, i2);
+        this.h2 = premiumPreviewFragment;
+        this.f2 = bh7Var;
+        this.g2 = baaVarArr;
     }
 
-    @Override // xu8, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ju8 ju8Var = this.O.d;
-        if (this.r.getVisibility() == 0) {
-            RectF rectF = bm.P;
-            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
-            ju8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, ju8Var.n.P);
-            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), ju8Var.n.o0.f);
+    @Override // maa
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override // maa
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(l, num);
+        baa baaVar = this.g2[0];
+        if (baaVar != null) {
+            this.h2.v0 = null;
+            baaVar.dismiss();
         }
-        super.dispatchDraw(canvas);
     }
 }

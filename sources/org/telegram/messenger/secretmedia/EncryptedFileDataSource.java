@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class EncryptedFileDataSource extends ah0 {
     private int bytesRemaining;
@@ -16,7 +16,7 @@ public final class EncryptedFileDataSource extends ah0 {
     private boolean opened;
     private Uri uri;
 
-    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+    /* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
     public static class EncryptedFileDataSourceException extends IOException {
         public EncryptedFileDataSourceException(Throwable th) {
             super(th);
@@ -24,10 +24,10 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(ucc uccVar) {
+    public EncryptedFileDataSource(bdc bdcVar) {
         this();
-        if (uccVar != null) {
-            addTransferListener(uccVar);
+        if (bdcVar != null) {
+            addTransferListener(bdcVar);
         }
     }
 
@@ -61,8 +61,8 @@ public final class EncryptedFileDataSource extends ah0 {
         this.uri = ia3Var.a;
         File file = new File(ia3Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = uf4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), go4.o(name, ".key")));
+        Pattern pattern = wf4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), io4.o(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
         encryptedFileInputStream.skip(ia3Var.e);
         int length = (int) file.length();

@@ -1,133 +1,115 @@
 // default package
 
-import android.media.MediaCodecInfo;
-import android.media.MediaRoute2Info;
-import android.os.Build;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ei6 implements lt6, bz4, z37, q57, ew2, o57 {
-    public final /* synthetic */ byte a;
+public final class ei6 {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public String f;
+    public boolean g;
+    public int h;
+    public int i;
+    public boolean j;
+    public int k;
 
-    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint f(Object obj) {
-        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
-    }
-
-    public static /* bridge */ /* synthetic */ MediaRoute2Info g(Object obj) {
-        return (MediaRoute2Info) obj;
-    }
-
-    public static /* synthetic */ void h(int i, StringBuilder sb) {
-        sb.append(i);
-        throw new IndexOutOfBoundsException(sb.toString());
-    }
-
-    public static /* synthetic */ void i(Object obj, String str) {
-        throw new IllegalArgumentException(str + obj);
-    }
-
-    public static /* synthetic */ void j(String str) {
-        throw new IllegalArgumentException(str);
-    }
-
-    @Override // lt6
-    public final int a(Object obj) {
-        String str = ((dt6) obj).a;
-        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
-            return 1;
+    public static ei6 a(String str) {
+        ei6 ei6Var = null;
+        if (str != null && str.length() != 0) {
+            String[] split = str.split("\\|");
+            if (split.length >= 4) {
+                ei6Var = new ei6();
+                ei6Var.a = split[0];
+                ei6Var.b = split[1];
+                ei6Var.c = split[2].toLowerCase();
+                ei6Var.d = split[3];
+                if (split.length >= 5) {
+                    ei6Var.h = Utilities.z(split[4]).intValue();
+                }
+                ei6Var.e = split.length >= 6 ? split[5] : "";
+                ei6Var.f = split.length >= 7 ? split[6] : ei6Var.c;
+                if (split.length >= 8) {
+                    ei6Var.g = Utilities.z(split[7]).intValue() == 1;
+                }
+                if (split.length >= 9) {
+                    ei6Var.i = Utilities.z(split[8]).intValue();
+                }
+                if (split.length >= 10) {
+                    ei6Var.k = Utilities.z(split[9]).intValue();
+                } else {
+                    ei6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                }
+                if (!TextUtils.isEmpty(ei6Var.e)) {
+                    ei6Var.e = ei6Var.e.replace("-", "_");
+                }
+            }
         }
-        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
+        return ei6Var;
     }
 
-    @Override // ew2
-    public final void accept(Object obj) {
-        fp8 fp8Var = (fp8) obj;
-        switch (this.a) {
-            case 20:
-                fp8Var.C0();
-                break;
-            case 21:
-                fp8Var.d0();
-                break;
-            case 22:
-            default:
-                fp8Var.I();
-                break;
-            case 23:
-                fp8Var.E0();
-                break;
-            case 24:
-                fp8Var.C();
-                break;
+    public final String b() {
+        if (this.d == null || i() || j()) {
+            boolean j = j();
+            String str = this.c;
+            return j ? o40.j("unofficial_", str) : str;
         }
+        return "local_" + this.c;
     }
 
-    @Override // o57
-    public final void b(fp8 fp8Var, x27 x27Var, List list) {
-        switch (this.a) {
-            case 28:
-                fp8Var.w0(list);
-                break;
-            default:
-                fp8Var.w0(list);
-                break;
+    public final String c() {
+        return this.c.replace("_", "-");
+    }
+
+    public final File d() {
+        if (j()) {
+            return new File(a.h(), o40.l(new StringBuilder("unofficial_base_"), this.c, ".xml"));
         }
+        return null;
     }
 
-    @Override // z37
-    public final void d(w27 w27Var, int i) {
-        switch (this.a) {
-            case 15:
-                w27Var.getClass();
-                break;
-            case 16:
-                w27Var.b(i);
-                break;
-            default:
-                w27Var.getClass();
-                break;
+    public final File e() {
+        if (i()) {
+            return new File(a.h(), o40.l(new StringBuilder("remote_"), this.c, ".xml"));
         }
-    }
-
-    @Override // q57
-    public final Object k(a47 a47Var, x27 x27Var, int i) {
-        switch (this.a) {
-            case 18:
-                a47Var.getClass();
-                throw new ClassCastException();
-            case 19:
-                a47Var.getClass();
-                throw new ClassCastException();
-            case 22:
-                return a47Var.m(x27Var);
-            case 25:
-                a47Var.getClass();
-                throw new ClassCastException();
-            default:
-                iuf iufVar = a47Var.e;
-                a47Var.q(x27Var);
-                iufVar.getClass();
-                return dye.c(new jja(-6));
+        if (j()) {
+            return new File(a.h(), o40.l(new StringBuilder("unofficial_"), this.c, ".xml"));
         }
-    }
-
-    @Override // bz4
-    public final Object n(Object obj) {
-        switch (this.a) {
-            case 9:
-                return new TLRPC.TL_messageEntityBold();
-            case 10:
-                return new TLRPC.TL_messageEntityItalic();
-            case 11:
-                return new TLRPC.TL_messageEntitySpoiler();
-            default:
-                return new TLRPC.TL_messageEntityStrike();
+        if (TextUtils.isEmpty(this.d)) {
+            return null;
         }
+        return new File(this.d);
     }
 
-    public /* synthetic */ ei6(byte b) {
-        this.a = b;
+    public final String f() {
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        TextUtils.isEmpty(this.f);
+        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
+    }
+
+    public final boolean g() {
+        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
+    }
+
+    public final boolean h() {
+        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
+    }
+
+    public final boolean i() {
+        return "remote".equals(this.d);
+    }
+
+    public final boolean j() {
+        return "unofficial".equals(this.d);
     }
 }

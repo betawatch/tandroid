@@ -1,27 +1,23 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class r2f {
-    public static t56 a() {
-        s56 s56Var = (s56) wm7.c().a(s56.class);
-        lle lleVar = s56Var.b;
-        lleVar.getClass();
-        zcf zcfVar = s56Var.a;
-        t56 t56Var = new t56(lleVar, zcfVar, (Executor) s56Var.c.a.get());
-        f9d f9dVar = new f9d();
-        f9dVar.c = t56Var.f;
-        pxd pxdVar = new pxd((byte) 9);
-        pxdVar.c = t56.e();
-        f9dVar.d = new n3f(pxdVar);
-        oy oyVar = new oy(f9dVar, 1);
-        Task task = zcfVar.e;
-        c4c.c(1, new re1(zcfVar, oyVar, pwe.c, task.isSuccessful() ? (String) task.getResult() : i96.c.a(zcfVar.g), (byte) 3));
-        ((AtomicInteger) ((lle) t56Var.d.get()).b).incrementAndGet();
-        return t56Var;
+public final class r2f extends c4 {
+    public static final Parcelable.Creator<r2f> CREATOR = new hxe((byte) 19);
+    public final boolean a;
+
+    public r2f(boolean z) {
+        this.a = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = m9f.r(parcel, 20293);
+        m9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        m9f.s(parcel, r);
     }
 }

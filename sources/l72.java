@@ -7,9 +7,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.Arrays;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class l72 extends lg9 {
+public final class l72 extends og9 {
     public int d;
     public int n;
     public final /* synthetic */ ChatAttachAlertPhotoLayout r;
@@ -24,7 +24,7 @@ public final class l72 extends lg9 {
         this.r = chatAttachAlertPhotoLayout;
     }
 
-    @Override // lg9
+    @Override // og9
     public final void f(Canvas canvas, RecyclerView recyclerView) {
         float[] fArr;
         int h;
@@ -41,8 +41,8 @@ public final class l72 extends lg9 {
             int childCount = recyclerView.getChildCount();
             for (int i2 = 0; i2 < childCount; i2++) {
                 View childAt = recyclerView.getChildAt(i2);
-                if (childAt instanceof qg8) {
-                    ((qg8) childAt).setSquareFilledByGrid(false);
+                if (childAt instanceof tg8) {
+                    ((tg8) childAt).setSquareFilledByGrid(false);
                 }
             }
             if (Float.isNaN(f) || f >= height) {
@@ -56,8 +56,8 @@ public final class l72 extends lg9 {
             int childCount2 = recyclerView.getChildCount();
             for (int i3 = 0; i3 < childCount2; i3++) {
                 View childAt2 = recyclerView.getChildAt(i3);
-                if (childAt2 instanceof qg8) {
-                    ((qg8) childAt2).setSquareFilledByGrid(false);
+                if (childAt2 instanceof tg8) {
+                    ((tg8) childAt2).setSquareFilledByGrid(false);
                 }
             }
             return;
@@ -68,18 +68,18 @@ public final class l72 extends lg9 {
         int i4 = 0;
         while (i4 < childCount3) {
             View childAt3 = recyclerView.getChildAt(i4);
-            if (childAt3 instanceof qg8) {
-                qg8 qg8Var = (qg8) childAt3;
+            if (childAt3 instanceof tg8) {
+                tg8 tg8Var = (tg8) childAt3;
                 float x = childAt3.getX();
                 float y = childAt3.getY();
                 float width2 = x + childAt3.getWidth();
                 float width3 = childAt3.getWidth() + y;
-                mg8 mg8Var = qg8Var.a;
-                q86 q86Var = qg8Var.b;
+                pg8 pg8Var = tg8Var.a;
+                s86 s86Var = tg8Var.b;
                 i = childCount3;
-                boolean z2 = qg8Var.E && qg8Var.getVisibility() == 0 && qg8Var.getAlpha() == 1.0f && qg8Var.getScaleX() == 1.0f && qg8Var.getScaleY() == 1.0f && q86Var.getVisibility() == 0 && q86Var.getAlpha() == 1.0f && q86Var.getScaleX() == 1.0f && q86Var.getScaleY() == 1.0f && q86Var.getTranslationX() == 0.0f && q86Var.getTranslationY() == 0.0f && mg8Var.getVisibility() == 0 && mg8Var.getAlpha() == 1.0f && mg8Var.getLeft() == 0 && mg8Var.getTop() == 0 && mg8Var.getWidth() >= qg8Var.getWidth() && mg8Var.getHeight() >= qg8Var.getWidth();
-                int gridSquareColor = z2 ? 0 : qg8Var.getGridSquareColor();
-                qg8Var.setSquareFilledByGrid(gridSquareColor != 0);
+                boolean z2 = tg8Var.E && tg8Var.getVisibility() == 0 && tg8Var.getAlpha() == 1.0f && tg8Var.getScaleX() == 1.0f && tg8Var.getScaleY() == 1.0f && s86Var.getVisibility() == 0 && s86Var.getAlpha() == 1.0f && s86Var.getScaleX() == 1.0f && s86Var.getScaleY() == 1.0f && s86Var.getTranslationX() == 0.0f && s86Var.getTranslationY() == 0.0f && pg8Var.getVisibility() == 0 && pg8Var.getAlpha() == 1.0f && pg8Var.getLeft() == 0 && pg8Var.getTop() == 0 && pg8Var.getWidth() >= tg8Var.getWidth() && pg8Var.getHeight() >= tg8Var.getWidth();
+                int gridSquareColor = z2 ? 0 : tg8Var.getGridSquareColor();
+                tg8Var.setSquareFilledByGrid(gridSquareColor != 0);
                 if (z2 || gridSquareColor != 0) {
                     if (childAt3.getClipToOutline()) {
                         y += bm.M(16.0f);

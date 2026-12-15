@@ -1,97 +1,65 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class h19 extends Drawable {
-    public final io a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final wk1 f;
-    public lm1 g;
+public final /* synthetic */ class h19 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public h19(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new wk1(this);
-        io ioVar = new io(false, false, false);
-        this.a = ioVar;
-        ioVar.setCallback(new ko(this, (byte) 7));
-        ioVar.t(str, true, true);
-        ioVar.w(bm.M(11.0f));
-        ioVar.b = 17;
-        paint.setColor(520093696);
+    public /* synthetic */ h19(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 1:
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 2:
+                eVar.presentFragment(new od9());
+                break;
+            case 3:
+                eVar.presentFragment(new i1d());
+                break;
+            case 4:
+                i1d.O0(eVar.getContext(), eVar.getResourceProvider());
+                break;
+            case 5:
+                dk.q0(7, null, eVar);
+                break;
+            case 6:
+                dk.q0(8, null, eVar);
+                break;
+            case 7:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.Y0 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 8:
+                ps9.n(1, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
+                break;
+            default:
+                if (m41.a(eVar)) {
+                    m41.b0(eVar).I(R.raw.contact_check, hi6.M0(2131742703, null), hi6.M0(2131742702, null)).j();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
-        }
-        RectF rectF = bm.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, bm.M(20.0f), bm.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        io ioVar = this.a;
-        ioVar.u(i);
-        ioVar.C = (int) (f * 255.0f);
-        ioVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        ioVar.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return bm.M(17.33f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + bm.M(11.0f));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

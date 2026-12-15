@@ -1,266 +1,36 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class f04 {
-    public static final Object i = new Object();
-    public static volatile f04 j;
-    public final ReentrantReadWriteLock a;
-    public final rt b;
-    public volatile byte c;
-    public final Handler d;
-    public final nk e;
-    public final e04 f;
-    public final boolean g;
-    public final ae3 h;
+public final class f04 implements Runnable {
+    public final ArrayList a;
+    public final byte b;
 
-    public f04(rr4 rr4Var) {
-        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
-        this.a = reentrantReadWriteLock;
-        this.c = (byte) 3;
-        e04 e04Var = rr4Var.a;
-        this.f = e04Var;
-        boolean z = rr4Var.b;
-        this.g = z;
-        this.h = rr4Var.c;
-        this.d = new Handler(Looper.getMainLooper());
-        this.b = new rt(0);
-        nk nkVar = new nk(this);
-        this.e = nkVar;
-        reentrantReadWriteLock.writeLock().lock();
-        if (!z) {
-            try {
-                this.c = (byte) 0;
-            } catch (Throwable th) {
-                this.a.writeLock().unlock();
-                throw th;
-            }
-        }
-        reentrantReadWriteLock.writeLock().unlock();
-        if (b() == 0) {
-            try {
-                e04Var.b(new b04(nkVar));
-            } catch (Throwable th2) {
-                d(th2);
-            }
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public f04(List list, int i, Throwable th) {
+        x7f.a(list, "initCallbacks cannot be null");
+        this.a = new ArrayList(list);
+        this.b = i;
     }
 
-    public static f04 a() {
-        f04 f04Var;
-        synchronized (i) {
-            f04Var = j;
-            if (!(f04Var != null)) {
-                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
+    @Override // java.lang.Runnable
+    public final void run() {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        if (this.b != 1) {
+            while (i < size) {
+                ((e04) arrayList.get(i)).getClass();
+                i++;
             }
-        }
-        return f04Var;
-    }
-
-    public final int b() {
-        this.a.readLock().lock();
-        try {
-            return this.c;
-        } finally {
-            this.a.readLock().unlock();
-        }
-    }
-
-    public final void c() {
-        if (!(this.g)) {
-            irb.b("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
-            return;
-        }
-        if (b() == 1) {
-            return;
-        }
-        this.a.writeLock().lock();
-        try {
-            if (this.c == 0) {
-                return;
+        } else {
+            while (i < size) {
+                ((e04) arrayList.get(i)).a();
+                i++;
             }
-            this.c = (byte) 0;
-            this.a.writeLock().unlock();
-            nk nkVar = this.e;
-            f04 f04Var = (f04) nkVar.b;
-            try {
-                f04Var.f.b(new b04(nkVar));
-            } catch (Throwable th) {
-                f04Var.d(th);
-            }
-        } finally {
-            this.a.writeLock().unlock();
-        }
-    }
-
-    public final void d(Throwable th) {
-        ArrayList arrayList = new ArrayList();
-        this.a.writeLock().lock();
-        try {
-            this.c = (byte) 2;
-            arrayList.addAll(this.b);
-            this.b.clear();
-            this.a.writeLock().unlock();
-            this.d.post(new d04(arrayList, this.c, th));
-        } catch (Throwable th2) {
-            this.a.writeLock().unlock();
-            throw th2;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x0163, code lost:
-    
-        if (r0 != false) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
-    
-        ((wxa) r13).b();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
-    
-        return r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x0166, code lost:
-    
-        if (r0 == false) goto L104;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0086 A[Catch: all -> 0x016f, TryCatch #0 {all -> 0x016f, blocks: (B:28:0x0054, B:30:0x0075, B:32:0x007f, B:34:0x0082, B:36:0x0086, B:38:0x0096, B:40:0x0099, B:44:0x00a6, B:46:0x00ac, B:51:0x00cb, B:73:0x00d6, B:77:0x00e4, B:78:0x00ee, B:63:0x00ff, B:66:0x0106, B:54:0x010b, B:56:0x0116, B:84:0x011d, B:86:0x0121, B:88:0x0129, B:90:0x012d, B:93:0x0135, B:96:0x0143, B:97:0x0149, B:99:0x0159, B:114:0x0050, B:116:0x005d, B:118:0x0061, B:120:0x006e), top: B:113:0x0050 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence e(int i2, int i3, CharSequence charSequence) {
-        int i4;
-        vhc[] vhcVarArr;
-        wjc wjcVar = null;
-        if (!(b() == 1)) {
-            irb.b("Not initialized yet");
-            return null;
-        }
-        if (i2 < 0) {
-            ei6.j("start cannot be negative");
-            return null;
-        }
-        if (i3 < 0) {
-            ei6.j("end cannot be negative");
-            return null;
-        }
-        if (!(i2 <= i3)) {
-            ei6.j("start should be <= than end");
-            return null;
-        }
-        if (charSequence == null) {
-            return null;
-        }
-        if (!(i2 <= charSequence.length())) {
-            ei6.j("start should be < than charSequence length");
-            return null;
-        }
-        if (!(i3 <= charSequence.length())) {
-            ei6.j("end should be < than charSequence length");
-            return null;
-        }
-        if (charSequence.length() != 0 && i2 != i3) {
-            vj2 vj2Var = (vj2) this.e.a;
-            vj2Var.getClass();
-            boolean z = charSequence instanceof wxa;
-            if (z) {
-                ((wxa) charSequence).a();
-            } else {
-                try {
-                    if (!(charSequence instanceof Spannable)) {
-                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, vhc.class) <= i3) {
-                            wjcVar = new wjc(charSequence);
-                        }
-                        if (wjcVar != null && (vhcVarArr = (vhc[]) wjcVar.b.getSpans(i2, i3, vhc.class)) != null && vhcVarArr.length > 0) {
-                            for (vhc vhcVar : vhcVarArr) {
-                                int spanStart = wjcVar.b.getSpanStart(vhcVar);
-                                int spanEnd = wjcVar.b.getSpanEnd(vhcVar);
-                                if (spanStart != i3) {
-                                    wjcVar.removeSpan(vhcVar);
-                                }
-                                i2 = Math.min(spanStart, i2);
-                                i3 = Math.max(spanEnd, i3);
-                            }
-                        }
-                        if (i2 == i3 && i2 < charSequence.length()) {
-                            m14 m14Var = new m14((nm7) ((f9d) vj2Var.b).c);
-                            int codePointAt = Character.codePointAt(charSequence, i2);
-                            wjc wjcVar2 = wjcVar;
-                            int i5 = 0;
-                            loop1: while (true) {
-                                i4 = i2;
-                                while (i2 < i3 && i5 < Integer.MAX_VALUE) {
-                                    int a = m14Var.a(codePointAt);
-                                    if (a == 1) {
-                                        i4 += Character.charCount(Character.codePointAt(charSequence, i4));
-                                        if (i4 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i4);
-                                        }
-                                        i2 = i4;
-                                    } else if (a == 2) {
-                                        i2 += Character.charCount(codePointAt);
-                                        if (i2 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i2);
-                                        }
-                                    } else if (a == 3) {
-                                        if (!vj2Var.v(charSequence, i4, i2, ((nm7) m14Var.f).b)) {
-                                            if (wjcVar2 == null) {
-                                                wjcVar2 = new wjc((Spannable) new SpannableString(charSequence));
-                                            }
-                                            wjcVar2.setSpan(new vhc(((nm7) m14Var.f).b), i4, i2, 33);
-                                            i5++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (m14Var.a == 2 && ((nm7) m14Var.e).b != null && ((m14Var.c > 1 || m14Var.d()) && i5 < Integer.MAX_VALUE && !vj2Var.v(charSequence, i4, i2, ((nm7) m14Var.e).b))) {
-                                if (wjcVar2 == null) {
-                                    wjcVar2 = new wjc(charSequence);
-                                }
-                                wjcVar2.setSpan(new vhc(((nm7) m14Var.e).b), i4, i2, 33);
-                            }
-                            if (wjcVar2 != null) {
-                                return wjcVar2.b;
-                            }
-                        }
-                    }
-                } finally {
-                    if (z) {
-                        ((wxa) charSequence).b();
-                    }
-                }
-            }
-            wjcVar = new wjc((Spannable) charSequence);
-            if (wjcVar != null) {
-                while (r6 < r5) {
-                }
-            }
-            if (i2 == i3) {
-            }
-        }
-        return charSequence;
-    }
-
-    public final void f(c04 c04Var) {
-        n7f.a(c04Var, "initCallback cannot be null");
-        this.a.writeLock().lock();
-        try {
-            if (this.c == 1 || this.c == 2) {
-                this.d.post(new d04(Arrays.asList(c04Var), this.c, null));
-            } else {
-                this.b.add(c04Var);
-            }
-        } finally {
-            this.a.writeLock().unlock();
         }
     }
 }

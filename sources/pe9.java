@@ -1,70 +1,22 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class pe9 extends FrameLayout {
-    public final ud0 a;
-    public final TextView b;
-    public ke9 c;
+public final class pe9 extends fic {
+    public static final /* synthetic */ int b = 0;
 
-    public pe9(int i, rxb rxbVar, Context context) {
-        super(context);
-        this.a = new ud0(i, this, bm.M(24.0f), bm.M(10.0f), bm.O(1.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        xyb.X(textView, vxb.y8, rxbVar);
-        textView.setLines(1);
-        textView.setSingleLine(true);
-        textView.setGravity(19);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextSize(1, 16.0f);
-        setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
-        addView(textView, x2f.g());
+    static {
+        fic.h(new pe9());
     }
 
-    public final pjc a(e eVar, long j, int i, byte[] bArr, int i2, qmc qmcVar) {
-        ke9 ke9Var = this.c;
-        if (ke9Var != null) {
-            return ke9Var;
-        }
-        oe9 oe9Var = new oe9(eVar.getCurrentAccount(), eVar.getMessagesController().j1(j), i, bArr, new f49(this, (byte) 10), qmcVar);
-        bm.g3(new f49(oe9Var, (byte) 11), 1000L);
-        ke9 ke9Var2 = new ke9(eVar, new je9(oe9Var, (byte) 0), i2);
-        this.c = ke9Var2;
-        ke9Var2.h3.r = false;
-        ke9Var2.k(new ok1(this, oe9Var, (byte) 10));
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int width = getWidth() - bm.M(11.0f);
-        ud0 ud0Var = this.a;
-        ud0Var.setBounds(width - ((int) ud0Var.c.d.f.a), bm.M(12.0f), getWidth() - bm.M(11.0f), bm.M(24.0f) + bm.M(12.0f));
-        ud0Var.c(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
-    }
-
-    public void setText(String str) {
-        this.b.setText(str);
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        qo4 qo4Var = new qo4(context, null);
+        qo4Var.setViewType(16);
+        qo4Var.setMinimumHeight(bm.M(48.0f));
+        return qo4Var;
     }
 }

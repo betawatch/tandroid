@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ol0 {
     public static int A;
@@ -65,7 +65,7 @@ public final class ol0 {
             int i4 = y;
             z = new ThreadPoolExecutor(i4, i4, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue());
         }
-        File file2 = new File(uf4.k(4), "acache");
+        File file2 = new File(wf4.k(4), "acache");
         if (!v) {
             file2.mkdir();
             v = true;
@@ -77,10 +77,10 @@ public final class ol0 {
         sb.append("_");
         sb.append(i2);
         sb.append(z2 ? "_nolimit" : " ");
-        File file3 = new File(file2, o40.l(sb, i3 != 0 ? ms9.j(i3, "_fitz") : "", ".pcache2"));
+        File file3 = new File(file2, o40.l(sb, i3 != 0 ? ps9.j(i3, "_fitz") : "", ".pcache2"));
         this.m = file3;
         this.f = i < bm.M(60.0f) && i2 < bm.M(60.0f);
-        if (doa.o() < 2) {
+        if (goa.o() < 2) {
             this.k = false;
             this.q = false;
             return;
@@ -158,7 +158,7 @@ public final class ol0 {
         A = i;
         if (i <= 0) {
             A = 0;
-            ab9.U0.postRunnable(new vc((byte) 9));
+            db9.U0.postRunnable(new vc((byte) 9));
         }
     }
 
@@ -231,7 +231,7 @@ public final class ol0 {
         RandomAccessFile randomAccessFile;
         kq kqVar;
         Bitmap[] bitmapArr;
-        nu5[] nu5VarArr;
+        pu5[] pu5VarArr;
         ArrayList arrayList;
         CountDownLatch[] countDownLatchArr;
         AtomicBoolean atomicBoolean;
@@ -265,7 +265,7 @@ public final class ol0 {
                                     kqVar.a(this.c, this.b);
                                     kq kqVar2 = B;
                                     bitmapArr = (Bitmap[]) kqVar2.d;
-                                    nu5VarArr = (nu5[]) kqVar2.c;
+                                    pu5VarArr = (pu5[]) kqVar2.c;
                                     CountDownLatch[] countDownLatchArr3 = new CountDownLatch[y];
                                     arrayList = new ArrayList();
                                     countDownLatchArr = countDownLatchArr3;
@@ -288,7 +288,7 @@ public final class ol0 {
                                     }
                                     countDownLatchArr2 = countDownLatchArr;
                                     boolean z2 = o21.a;
-                                    zf4.b("cancelled cache generation");
+                                    bg4.b("cancelled cache generation");
                                     atomicBoolean.set(true);
                                     a(countDownLatchArr2);
                                     randomAccessFile.close();
@@ -359,8 +359,8 @@ public final class ol0 {
                         try {
                             Bitmap bitmap = bitmapArr[i];
                             try {
-                                nu5 nu5Var = nu5VarArr[i];
-                                if (bitmap == null || bitmap.isRecycled() || nu5Var == null) {
+                                pu5 pu5Var = pu5VarArr[i];
+                                if (bitmap == null || bitmap.isRecycled() || pu5Var == null) {
                                     countDownLatchArr2 = countDownLatchArr4;
                                     atomicBoolean.set(true);
                                 } else {
@@ -376,7 +376,7 @@ public final class ol0 {
                                         try {
                                             CountDownLatch countDownLatch2 = new CountDownLatch(1);
                                             countDownLatchArr2[i] = countDownLatch2;
-                                            z.execute(new kl0(this, atomicBoolean, bitmap, nu5Var, i22, randomAccessFile, arrayList, countDownLatch2));
+                                            z.execute(new kl0(this, atomicBoolean, bitmap, pu5Var, i22, randomAccessFile, arrayList, countDownLatch2));
                                             int i3 = i + 1;
                                             i22++;
                                             i = i3 >= y ? 0 : i3;
@@ -409,7 +409,7 @@ public final class ol0 {
                     }
                     countDownLatchArr2 = countDownLatchArr;
                     boolean z22 = o21.a;
-                    zf4.b("cancelled cache generation");
+                    bg4.b("cancelled cache generation");
                     atomicBoolean.set(true);
                     a(countDownLatchArr2);
                     randomAccessFile.close();
@@ -427,7 +427,7 @@ public final class ol0 {
                 kqVar.a(this.c, this.b);
                 kq kqVar22 = B;
                 bitmapArr = (Bitmap[]) kqVar22.d;
-                nu5VarArr = (nu5[]) kqVar22.c;
+                pu5VarArr = (pu5[]) kqVar22.c;
                 CountDownLatch[] countDownLatchArr32 = new CountDownLatch[y];
                 arrayList = new ArrayList();
                 countDownLatchArr = countDownLatchArr32;
@@ -516,7 +516,7 @@ public final class ol0 {
                         } catch (Throwable th) {
                             th = th;
                             randomAccessFile2 = randomAccessFile;
-                            zf4.g(th, false);
+                            bg4.g(th, false);
                             int i2 = this.n + 1;
                             this.n = i2;
                             if (i2 > 10) {

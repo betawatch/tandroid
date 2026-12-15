@@ -1,46 +1,47 @@
 // default package
 
-import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public class wcd extends vcd {
-    public sw5 n;
+public final class wcd extends xcd {
+    public final WindowInsetsAnimation e;
 
-    public wcd(edd eddVar, WindowInsets windowInsets) {
-        super(eddVar, windowInsets);
-        this.n = null;
+    public wcd(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    @Override // bdd
-    public edd b() {
-        return edd.h(null, this.c.consumeStableInsets());
+    public static uw5 e(WindowInsetsAnimation.Bounds bounds) {
+        return uw5.c(bounds.getUpperBound());
     }
 
-    @Override // bdd
-    public edd c() {
-        return edd.h(null, this.c.consumeSystemWindowInsets());
+    public static uw5 f(WindowInsetsAnimation.Bounds bounds) {
+        return uw5.c(bounds.getLowerBound());
     }
 
-    @Override // bdd
-    public final sw5 i() {
-        sw5 sw5Var = this.n;
-        if (sw5Var != null) {
-            return sw5Var;
-        }
-        WindowInsets windowInsets = this.c;
-        sw5 b = sw5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
+    public static void g(FrameLayout frameLayout, lcd lcdVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new vcd(lcdVar));
     }
 
-    @Override // bdd
-    public boolean n() {
-        return this.c.isConsumed();
+    @Override // xcd
+    public final long a() {
+        return this.e.getDurationMillis();
     }
 
-    @Override // bdd
-    public void s(sw5 sw5Var) {
-        this.n = sw5Var;
+    @Override // xcd
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // xcd
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // xcd
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

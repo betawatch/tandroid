@@ -1,17 +1,25 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class la4 extends BitmapDrawable {
-    public final int a;
-    public final int b;
+public final class la4 extends c4 {
+    public static final Parcelable.Creator<la4> CREATOR = new p41((byte) 17);
+    public final Bundle a;
 
-    public la4(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+    public la4(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = m9f.r(parcel, 20293);
+        m9f.b(parcel, 1, this.a);
+        m9f.s(parcel, r);
     }
 }

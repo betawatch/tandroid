@@ -1,22 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class x74 extends y74 {
-    public final n2c c;
+public abstract class x74 extends g03 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public kt e;
 
-    public x74(long j, n2c n2cVar) {
-        super(j);
-        this.c = n2cVar;
+    public final void f(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
+        }
+        shutdown();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
+    public final void g(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
+        }
+        this.d = true;
     }
 
-    @Override // y74
-    public final String toString() {
-        return super.toString() + this.c;
+    public abstract long h();
+
+    public final boolean i() {
+        kt ktVar = this.e;
+        if (ktVar == null) {
+            return false;
+        }
+        zr3 zr3Var = (zr3) (ktVar.isEmpty() ? null : ktVar.removeFirst());
+        if (zr3Var == null) {
+            return false;
+        }
+        zr3Var.run();
+        return true;
     }
+
+    public abstract void shutdown();
 }

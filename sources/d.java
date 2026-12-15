@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d implements p56 {
+public final /* synthetic */ class d implements r56 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -11,7 +11,7 @@ public final /* synthetic */ class d implements p56 {
         this.b = b1Var;
     }
 
-    @Override // p56
+    @Override // r56
     public final void a(String str) {
         byte b = this.a;
         b1 b1Var = this.b;

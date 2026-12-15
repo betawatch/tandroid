@@ -1,36 +1,57 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class b99 implements SensorEventListener {
-    public final /* synthetic */ g99 a;
+public final /* synthetic */ class b99 implements xmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j99 b;
+    public final /* synthetic */ String c;
 
-    public b99(g99 g99Var) {
-        this.a = g99Var;
+    public /* synthetic */ b99(j99 j99Var, String str, byte b) {
+        this.a = b;
+        this.b = j99Var;
+        this.c = str;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float[] fArr = sensorEvent.values;
-        float f = fArr[0];
-        g99 g99Var = this.a;
-        g99Var.I6 = f;
-        float f2 = fArr[1];
-        g99Var.J6 = f2;
-        float f3 = fArr[2];
-        if (g99Var.M6) {
-            return;
+    @Override // xmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        String str = this.c;
+        j99 j99Var = this.b;
+        u79 u79Var = (u79) obj;
+        switch (b) {
+            case 0:
+                if (TextUtils.equals(j99Var.d, str)) {
+                    boolean z = j99Var.u0 == null;
+                    j99Var.u0 = u79Var;
+                    if (!j99Var.w0) {
+                        if (!z) {
+                            j99Var.i1(u79Var);
+                            break;
+                        } else {
+                            j99Var.t0.a(u79Var);
+                            j99Var.invalidate();
+                            break;
+                        }
+                    }
+                }
+                break;
+            default:
+                if (TextUtils.equals(j99Var.e, str)) {
+                    j99Var.v0 = u79Var;
+                    if (j99Var.w0 && j99Var.x0 && j99Var.B0) {
+                        j99Var.B0 = false;
+                        j99Var.A0 = System.currentTimeMillis() + 60000;
+                        j99Var.C2 = -1;
+                    }
+                    if (j99Var.w0) {
+                        j99Var.i1(u79Var);
+                        break;
+                    }
+                }
+                break;
         }
-        g99Var.K6 = f;
-        g99Var.L6 = f2;
-        g99Var.M6 = true;
-    }
-
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

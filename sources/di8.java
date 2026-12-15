@@ -1,33 +1,49 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class di8 extends FrameLayout {
-    public wh8 a;
-    public FrameLayout b;
-    public a c;
-    public ag9 d;
-    public int e;
-    public final /* synthetic */ ei8 f;
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public di8(ei8 ei8Var, Context context) {
+    public di8(Context context) {
         super(context);
-        this.f = ei8Var;
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
     @Override // android.view.View
-    public final void setTranslationX(float f) {
-        di8 di8Var;
-        super.setTranslationX(f);
-        ei8 ei8Var = this.f;
-        di8[] di8VarArr = ei8Var.n;
-        if (ei8Var.s && (di8Var = di8VarArr[0]) == this) {
-            ei8Var.h.j(Math.abs(di8Var.getTranslationX()) / di8VarArr[0].getMeasuredWidth(), di8VarArr[1].e);
-        }
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = bm.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

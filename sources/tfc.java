@@ -1,50 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class tfc extends ag9 {
-    public final /* synthetic */ agc g3;
-    public final /* synthetic */ dgc h3;
+public final class tfc extends ug9 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tfc(dgc dgcVar, Context context, agc agcVar) {
-        super(context, null);
-        this.h3 = dgcVar;
-        this.g3 = agcVar;
+    public tfc(ko0 ko0Var, int i) {
+        this.c = ko0Var;
+        this.b = i;
     }
 
-    @Override // ag9
-    public final boolean K0(float f) {
-        return f >= ((float) (bm.M(58.0f) + this.h3.F));
-    }
-
-    @Override // ag9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.h3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.g3.d(this, motionEvent);
-    }
-
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.M != null) {
-            return false;
+    @Override // ug9
+    public final void a(RecyclerView recyclerView, int i) {
+        c4d c4dVar;
+        switch (this.a) {
+            case 0:
+                if (i == 0) {
+                    this.b = 0;
+                    break;
+                }
+                break;
+            default:
+                if (i == 1 && (c4dVar = ((i1d) ((ko0) this.c).c).o0) != null) {
+                    c4dVar.a();
+                    break;
+                }
+                break;
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h3.I) {
-            return;
+    @Override // ug9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                wfc wfcVar = (wfc) obj;
+                kgc kgcVar = wfcVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > bm.M(96.0f)) {
+                    View findFocus = kgcVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = kgcVar;
+                    }
+                    bm.w1(findFocus);
+                }
+                if (i2 != 0 && kgcVar.c()) {
+                    wfcVar.k1 = kgcVar.getContentTopOffset();
+                    wfcVar.b.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int i3 = this.b;
+                i1d i1dVar = (i1d) ((ko0) obj).c;
+                if (i3 != 0) {
+                    recyclerView.post(new pzc(i1dVar, (byte) 9));
+                    break;
+                } else {
+                    i1dVar.J0();
+                    break;
+                }
         }
-        super.requestLayout();
+    }
+
+    public tfc(wfc wfcVar) {
+        this.c = wfcVar;
     }
 }

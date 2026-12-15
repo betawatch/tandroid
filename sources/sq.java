@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class sq extends vj2 {
     public boolean E;
@@ -73,10 +73,10 @@ public final class sq extends vj2 {
         super.z(attributeSet, R.attr.seekBarStyle);
         rq rqVar = this.r;
         Context context = rqVar.getContext();
-        int[] iArr = va9.g;
-        ym9 v = ym9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
+        int[] iArr = ya9.g;
+        bn9 v = bn9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
         TypedArray typedArray = (TypedArray) v.c;
-        jrc.k(rqVar, rqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
+        rrc.k(rqVar, rqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
         Drawable p = v.p(0);
         if (p != null) {
             rqVar.setThumb(p);
@@ -97,7 +97,7 @@ public final class sq extends vj2 {
         }
         rqVar.invalidate();
         if (typedArray.hasValue(3)) {
-            this.x = zt3.b(typedArray.getInt(3, -1), this.x);
+            this.x = bu3.b(typedArray.getInt(3, -1), this.x);
             this.E = true;
         }
         if (typedArray.hasValue(2)) {

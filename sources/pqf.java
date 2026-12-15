@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class pqf {
-    public final hjf a;
-    public final wif b;
-    public final urf c;
-    public final ctd d;
-    public final ctd e;
+import java.util.logging.Logger;
 
-    public /* synthetic */ pqf(mo2 mo2Var) {
-        this.a = (hjf) mo2Var.b;
-        this.b = (wif) mo2Var.c;
-        this.c = (urf) mo2Var.d;
-        this.d = (ctd) mo2Var.e;
-        this.e = (ctd) mo2Var.f;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class pqf {
+    public static final /* synthetic */ int a = 0;
+
+    static {
+        Logger.getLogger(pqf.class.getName());
     }
 }

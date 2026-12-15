@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class ba extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class ba extends Drawable {
             case 3:
                 break;
             default:
-                this.b = ov7.d4;
+                this.b = rv7.d4;
                 break;
         }
     }
@@ -31,13 +31,13 @@ public final class ba extends Drawable {
             case 1:
                 break;
             case 2:
-                qg8 qg8Var = (qg8) this.c;
-                Drawable drawable = vxb.L4;
+                tg8 tg8Var = (tg8) this.c;
+                Drawable drawable = cyb.L4;
                 Rect bounds = getBounds();
                 int intrinsicWidth = drawable.getIntrinsicWidth();
                 if (intrinsicWidth > 0 && !bounds.isEmpty()) {
                     float f = intrinsicWidth;
-                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * qg8Var.b0) / f) / qg8Var.b0;
+                    float min = Math.min(1.0f, ((bounds.width() * 0.4f) * tg8Var.b0) / f) / tg8Var.b0;
                     int i = intrinsicWidth / 2;
                     int centerX = bounds.centerX() - i;
                     int centerY = bounds.centerY() - i;
@@ -143,15 +143,15 @@ public final class ba extends Drawable {
         }
     }
 
-    public ba(qg8 qg8Var) {
+    public ba(tg8 tg8Var) {
         this.a = (byte) 2;
-        this.c = qg8Var;
-        this.b = ov7.d4;
+        this.c = tg8Var;
+        this.b = rv7.d4;
     }
 
     public ba(yy yyVar) {
         this.a = (byte) 1;
-        this.b = ov7.d4;
+        this.b = rv7.d4;
         this.c = yyVar;
     }
 

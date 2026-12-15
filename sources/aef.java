@@ -1,21 +1,11 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
 public abstract class aef {
-    public static void a(Window window) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 35) {
-            tta.u(window);
-        } else if (i >= 30) {
-            tta.t(window);
-        } else {
-            View decorView = window.getDecorView();
-            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
-        }
+    public static boolean a() {
+        return lj7.e1().getBoolean("asr_live_text", true) && DictationAsr.P();
     }
 }

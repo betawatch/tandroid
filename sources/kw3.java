@@ -1,62 +1,124 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class kw3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ vw3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ mw3 d;
+public class kw3 extends View {
+    public final tub a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public rm0 f;
 
-    public kw3(mw3 mw3Var, int i, vw3 vw3Var, boolean z) {
-        this.d = mw3Var;
-        this.a = i;
-        this.b = vw3Var;
-        this.c = z;
+    public kw3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(bm.M(22.66f));
+        this.a = new tub(str, 14.0f, bm.o());
+        Drawable e = o40.e(context, R.drawable.arrow_newchat);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        mw3 mw3Var = this.d;
-        boolean z = mw3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                mw3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                vw3 vw3Var = this.b;
-                vw3Var.setText(subSequence);
-                vw3Var.setSelection(vw3Var.length());
-                mw3Var.a = false;
-            }
-            mw3Var.b(editable);
-        }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
-                }
-            }
-        }
-        io ioVar = mw3Var.y;
-        if (ioVar == null || i <= 0) {
-            return;
-        }
-        ioVar.a();
-        mw3Var.c();
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = wf4.x(photo.sizes, bm.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = wf4.x(photo.sizes, bm.M(24.0f), false, x, false);
+        this.c.Z(st5.i(x, photo), "24_24", st5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        int M = bm.M(19.0f) + ((int) Math.ceil(this.a.c)) + bm.M(B ? 30.33f : 11.33f);
+        int M2 = bm.M(24.0f);
+        int width = (getWidth() - M) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M2 / 2);
+        int i2 = M + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M2 + i);
+        rect.inset(-bm.M(4.0f), -bm.M(4.0f));
+        rm0 rm0Var = this.f;
+        if (rm0Var != null) {
+            rm0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (B) {
+            float M3 = bm.M(0.66f) + width;
+            float f = height;
+            float M4 = f - (bm.M(22.66f) / 2.0f);
+            float M5 = bm.M(23.32f) + width;
+            float M6 = (bm.M(22.66f) / 2.0f) + f;
+            RectF rectF = this.e;
+            rectF.set(M3, M4, M5, M6);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + r2, height, 1.0f, -1, canvas);
+        int M7 = i2 - bm.M(17.0f);
+        int M8 = height - bm.M(6.0f);
+        int M9 = i2 - bm.M(5.0f);
+        int M10 = bm.M(6.0f) + height;
+        Drawable drawable = this.b;
+        drawable.setBounds(M7, M8, M9, M10);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(rm0 rm0Var) {
+        rm0Var.r(bm.M(4.0f));
+        rm0Var.s(bm.M(11.0f));
+        this.f = rm0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.b(new vj3(this, str, (byte) 21));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

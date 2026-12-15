@@ -1,26 +1,23 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class du4 implements cu4 {
-    public final int a;
-    public final /* synthetic */ fu4 b;
+public final class du4 implements Parcelable {
+    public static final Parcelable.Creator<du4> CREATOR = new p41((byte) 18);
+    public String a;
+    public int b;
 
-    public du4(fu4 fu4Var, int i) {
-        this.b = fu4Var;
-        this.a = i;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // cu4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        fu4 fu4Var = this.b;
-        bt4 bt4Var = fu4Var.z;
-        int i = this.a;
-        if (bt4Var == null || i >= 0 || !bt4Var.l().T(-1, 0)) {
-            return fu4Var.U(arrayList, arrayList2, i, 1);
-        }
-        return false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
     }
 }

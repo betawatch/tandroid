@@ -6,9 +6,9 @@ import android.os.Looper;
 import java.util.HashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class xe3 implements s96 {
+public final class xe3 implements u96 {
     public final /* synthetic */ byte a;
     public final Object b;
     public final Object c;
@@ -22,39 +22,39 @@ public final class xe3 implements s96 {
         this.c = vk2Var == null ? xk2Var.a(cls, null) : vk2Var;
     }
 
-    @Override // s96
-    public final void b(v96 v96Var, l96 l96Var) {
+    @Override // u96
+    public final void b(x96 x96Var, n96 n96Var) {
         byte b = this.a;
         Object obj = this.b;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                g04 g04Var = (g04) obj;
-                int i = we3.a[l96Var.ordinal()];
+                i04 i04Var = (i04) obj;
+                int i = we3.a[n96Var.ordinal()];
                 if (i == 3) {
                     (Build.VERSION.SDK_INT >= 28 ? cu2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new pw((byte) 7), 500L);
-                    g04Var.a.b(g04Var);
+                    i04Var.a.b(i04Var);
                 } else if (i == 7) {
-                    ei6.j("ON_ANY must not been send by anybody");
+                    gi6.j("ON_ANY must not been send by anybody");
                     break;
                 }
-                s96 s96Var = (s96) obj2;
-                if (s96Var != null) {
-                    s96Var.b(v96Var, l96Var);
+                u96 u96Var = (u96) obj2;
+                if (u96Var != null) {
+                    u96Var.b(x96Var, n96Var);
                     break;
                 }
                 break;
             case 1:
-                if (l96Var == l96.ON_START) {
-                    ((n96) obj).b(this);
+                if (n96Var == n96.ON_START) {
+                    ((p96) obj).b(this);
                     ((op) obj2).g();
                     break;
                 }
                 break;
             default:
                 HashMap hashMap = ((vk2) obj2).a;
-                vk2.a((List) hashMap.get(l96Var), v96Var, l96Var, obj);
-                vk2.a((List) hashMap.get(l96.ON_ANY), v96Var, l96Var, obj);
+                vk2.a((List) hashMap.get(n96Var), x96Var, n96Var, obj);
+                vk2.a((List) hashMap.get(n96.ON_ANY), x96Var, n96Var, obj);
                 break;
         }
     }

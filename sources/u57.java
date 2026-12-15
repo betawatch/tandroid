@@ -1,62 +1,92 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.JniCommon;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.Surface;
+import android.view.SurfaceHolder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class u57 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
+public final class u57 implements SurfaceHolder {
+    public final Surface a;
+    public final Rect b;
+    public SurfaceHolder.Callback c;
 
-    public /* synthetic */ u57(byte b, long j) {
-        this.a = b;
-        this.b = j;
+    public u57(Surface surface, int i, int i2) {
+        Rect rect = new Rect();
+        this.b = rect;
+        this.a = surface;
+        rect.set(0, 0, i, i2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                JniCommon.nativeReleaseRef(j);
-                break;
-            case 1:
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(gw1.da(j));
-                    break;
-                }
-                break;
-            case 2:
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    S2.presentFragment(gw1.da(j));
-                    break;
-                }
-                break;
-            case 3:
-                e S3 = LaunchActivity.S();
-                if (S3 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", j);
-                    bundle.putBoolean("my_profile", true);
-                    bundle.putBoolean("open_gifts", true);
-                    S3.presentFragment(new ProfileActivity(bundle, null));
-                    break;
-                }
-                break;
-            default:
-                e S4 = LaunchActivity.S();
-                if (S4 != null) {
-                    S4.presentFragment(gw1.da(j));
-                    break;
-                }
-                break;
+    @Override // android.view.SurfaceHolder
+    public final void addCallback(SurfaceHolder.Callback callback) {
+        this.c = callback;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Surface getSurface() {
+        return this.a;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Rect getSurfaceFrame() {
+        return this.b;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final boolean isCreating() {
+        return false;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Canvas lockCanvas() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void removeCallback(SurfaceHolder.Callback callback) {
+        if (this.c == callback) {
+            this.c = null;
         }
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setFixedSize(int i, int i2) {
+        this.b.set(0, 0, i, i2);
+        SurfaceHolder.Callback callback = this.c;
+        if (callback != null) {
+            callback.surfaceChanged(this, 1, i, i2);
+        }
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final Canvas lockCanvas(Rect rect) {
+        throw new UnsupportedOperationException();
+    }
+
+    public u57(Surface surface) {
+        this.b = new Rect();
+        this.a = surface;
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setSizeFromLayout() {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setFormat(int i) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setKeepScreenOn(boolean z) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void setType(int i) {
+    }
+
+    @Override // android.view.SurfaceHolder
+    public final void unlockCanvasAndPost(Canvas canvas) {
     }
 }

@@ -1,13 +1,15 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class v1f {
-    public static final /* synthetic */ int a = 0;
+public final class v1f {
+    public final fcf a;
+    public final k1f b;
+    public final n0f c;
 
-    static {
-        Logger.getLogger(v1f.class.getName());
+    public /* synthetic */ v1f(zxd zxdVar) {
+        this.a = (fcf) zxdVar.b;
+        this.b = (k1f) zxdVar.c;
+        this.c = (n0f) zxdVar.d;
     }
 }

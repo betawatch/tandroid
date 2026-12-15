@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ccb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dcb b;
+import j$.util.Objects;
 
-    public /* synthetic */ ccb(dcb dcbVar, byte b) {
-        this.a = b;
-        this.b = dcbVar;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class ccb {
+    public final String a;
+    public final String b;
+    public final dcb c;
+
+    public ccb(String str, String str2, dcb dcbVar) {
+        this.a = str;
+        this.b = str2;
+        this.c = dcbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dcb dcbVar = this.b;
-        switch (b) {
-            case 0:
-                dcbVar.b();
-                break;
-            default:
-                dcbVar.b();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ccb)) {
+            return false;
+        }
+        ccb ccbVar = (ccb) obj;
+        return this.a.equals(ccbVar.a) && this.b.equals(ccbVar.b) && this.c.equals(ccbVar.c);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

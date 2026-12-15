@@ -1,75 +1,112 @@
 // default package
 
-import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Stories.ProfileStoriesView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class k49 {
-    public final int a;
-    public final ImageReceiver b;
-    public int c;
-    public boolean d;
-    public float e;
-    public final gn f;
-    public final gn g;
-    public final gn h;
-    public float i;
-    public float j;
-    public float k;
-    public final boolean l;
-    public final RectF m;
-    public final RectF n;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class k49 extends vsc {
+    public boolean a;
+    public final /* synthetic */ ppa b;
 
-    public k49(ProfileStoriesView profileStoriesView, TL_stories.StoryItem storyItem) {
-        TLRPC.Photo photo;
-        ArrayList<TLRPC.PhotoSize> arrayList;
-        ad0 ad0Var = new ad0((rxb) null);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b = imageReceiver;
-        this.c = 0;
-        this.d = false;
-        this.e = 1.0f;
-        f73 f73Var = f73.h;
-        this.f = new gn(420L, profileStoriesView, f73Var);
-        this.g = new gn(420L, profileStoriesView, f73Var);
-        this.h = new gn(420L, profileStoriesView, f73Var);
-        this.m = new RectF();
-        this.n = new RectF();
-        this.a = storyItem.id;
-        imageReceiver.q0(bm.M(200.0f));
-        imageReceiver.p0(profileStoriesView);
-        this.l = storyItem.media instanceof TLRPC.TL_messageMediaVideoStream;
-        if (profileStoriesView.y) {
-            imageReceiver.I();
-        }
-        h75[] h75VarArr = ogb.a;
-        TLRPC.MessageMedia messageMedia = storyItem.media;
-        if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-            TLObject b2 = ij7.s1(imageReceiver.d).b2(storyItem.dialogId);
-            ad0Var.k(b2);
-            imageReceiver.U(b2, ad0Var, null);
-            return;
-        }
-        if (messageMedia != null) {
-            TLRPC.Document document = messageMedia.document;
-            if (document != null) {
-                imageReceiver.Z(qt5.c(uf4.x(document.thumbs, bm.M(25.0f), false, null, true), storyItem.media.document), "25_25", null, null, pt5.i(storyItem.media.document.thumbs), 0L, null, storyItem, 0);
-                return;
+    public k49(ppa ppaVar) {
+        this.b = ppaVar;
+    }
+
+    @Override // vsc
+    public final void a(ArrayList arrayList) {
+        ppa ppaVar = this.b;
+        ctc ctcVar = ppaVar.b;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2 && intValue != 0) {
+                arrayList2.add(num);
             }
-            photo = messageMedia.photo;
-        } else {
-            photo = null;
         }
-        if (photo == null || (arrayList = photo.sizes) == null) {
-            imageReceiver.f();
-        } else {
-            imageReceiver.Y(null, null, qt5.i(uf4.x(arrayList, bm.M(25.0f), false, null, true), photo), "25_25", null, null, pt5.i(photo.sizes), 0L, null, storyItem, 0);
+        int f = f(ctcVar.getCurrentPosition());
+        ppaVar.c.e(arrayList2);
+        if (f >= 0) {
+            int i2 = i(f);
+            ctcVar.g(0.0f, i2, i2);
         }
+    }
+
+    @Override // vsc
+    public final boolean c(int i) {
+        if (i == 0) {
+            return false;
+        }
+        return (this.a && i == e() - 1) ? false : true;
+    }
+
+    @Override // vsc
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        return new View(this.b.getContext());
+    }
+
+    @Override // vsc
+    public final int e() {
+        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
+    }
+
+    @Override // vsc
+    public final int f(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return ((vfb) this.b.c.h.get(i - 1)).a;
+    }
+
+    @Override // vsc
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return hi6.M0(2131744346, null);
+        }
+        if (!this.a || i != e() - 1) {
+            return ((vfb) this.b.c.h.get(i - 1)).b;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
+        spannableStringBuilder.append((CharSequence) hi6.M0(2131744367, null));
+        ip2 ip2Var = new ip2(R.drawable.poll_add_plus, 0);
+        ip2Var.H = 0.8f;
+        spannableStringBuilder.setSpan(ip2Var, 0, 1, 33);
+        return spannableStringBuilder;
+    }
+
+    @Override // vsc
+    public final int h(int i) {
+        if (this.a && i == e() - 1) {
+            return -1;
+        }
+        return i;
+    }
+
+    public final int i(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        int c = this.b.c.c(i);
+        if (c == -1) {
+            return -1;
+        }
+        return c + 1;
+    }
+
+    @Override // vsc
+    public final void b(View view, int i, int i2) {
     }
 }

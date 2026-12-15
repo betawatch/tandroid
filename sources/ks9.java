@@ -1,216 +1,161 @@
 // default package
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class ks9 {
-    public static ArrayList a(int i, ArrayList arrayList) {
-        LinkedHashSet linkedHashSet = new LinkedHashSet();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            b((TL_iv.PageBlock) obj, linkedHashSet);
-        }
-        ArrayList arrayList2 = new ArrayList(linkedHashSet.size());
-        ij7 s1 = ij7.s1(i);
-        Iterator it = linkedHashSet.iterator();
-        while (it.hasNext()) {
-            Long l = (Long) it.next();
-            l.getClass();
-            TLRPC.User X1 = s1.X1(l);
-            if (X1 != null) {
-                TLRPC.InputUser q1 = s1.q1(X1);
-                if (!(q1 instanceof TLRPC.TL_inputUserEmpty)) {
-                    arrayList2.add(q1);
-                }
-            }
-        }
-        return arrayList2;
+public final /* synthetic */ class ks9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ms9 b;
+
+    public /* synthetic */ ks9(ms9 ms9Var, byte b) {
+        this.a = b;
+        this.b = ms9Var;
     }
 
-    public static void b(TL_iv.PageBlock pageBlock, LinkedHashSet linkedHashSet) {
-        ArrayList<TL_iv.pageTableCell> arrayList;
-        if (pageBlock != null) {
-            d(pageBlock.text, linkedHashSet);
-            TL_iv.PageCaption pageCaption = pageBlock.caption;
-            if (pageCaption != null) {
-                d(pageCaption.text, linkedHashSet);
-                d(pageCaption.credit, linkedHashSet);
-            }
-            int i = 0;
-            if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
-                ArrayList<TL_keyboard.PageButton> arrayList2 = ((TL_iv.pageBlockButtonRow) pageBlock).buttons;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    while (i < size) {
-                        TL_keyboard.PageButton pageButton = arrayList2.get(i);
-                        i++;
-                        TL_keyboard.PageButton pageButton2 = pageButton;
-                        if (pageButton2 != null) {
-                            TL_keyboard.InlineButtonType inlineButtonType = pageButton2.type;
-                            if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                                long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
-                                if (j != 0) {
-                                    linkedHashSet.add(Long.valueOf(j));
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a7, code lost:
+    
+        if (r1.length() >= r2) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x0104, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x0177, code lost:
+    
+        r0.recycle();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:82:0x0140, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x016b, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x0175, code lost:
+    
+        if (r0.isRecycled() == false) goto L93;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Bitmap bitmap;
+        byte b = this.a;
+        String str = null;
+        ms9 ms9Var = this.b;
+        switch (b) {
+            case 0:
+                String str2 = ms9Var.b;
+                TLRPC.Document document = ms9Var.r;
+                if (document != null && !TextUtils.isEmpty(str2)) {
+                    try {
+                        String str3 = document.mime_type;
+                        String lowerCase = str3 == null ? "" : str3.toLowerCase();
+                        bitmap = lowerCase.startsWith("image/") ? rt5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? qga.q(1, str2) : null;
+                        if (bitmap != null) {
+                            try {
+                                ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
+                                int size = arrayList.size();
+                                int i = 0;
+                                while (true) {
+                                    if (i < size) {
+                                        TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
+                                        i++;
+                                        if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
+                                        }
+                                    } else {
+                                        TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
+                                        tL_documentAttributeImageSize.w = bitmap.getWidth();
+                                        tL_documentAttributeImageSize.h = bitmap.getHeight();
+                                        document.attributes.add(tL_documentAttributeImageSize);
+                                    }
                                 }
+                                TLRPC.PhotoSize V = rt5.V(bitmap, 320.0f, 320.0f, 80, false);
+                                if (V != null) {
+                                    document.thumbs.clear();
+                                    document.thumbs.add(V);
+                                    document.flags |= 1;
+                                    wf4.H(ms9Var.a);
+                                    File L = wf4.L(V, null, true, true);
+                                    if (L != null && L.exists()) {
+                                        str = L.getAbsolutePath();
+                                    }
+                                    break;
+                                } else {
+                                    break;
+                                }
+                            } catch (Throwable unused) {
+                                if (bitmap != null) {
+                                    break;
+                                }
+                                ms9Var.G = str;
+                                bm.f3(new ks9(ms9Var, (byte) 2));
+                                return;
                             }
-                            d(pageButton2.text, linkedHashSet);
+                        } else if (bitmap != null) {
+                            break;
                         }
+                    } catch (Throwable unused2) {
+                        bitmap = null;
                     }
-                    return;
                 }
+                ms9Var.G = str;
+                bm.f3(new ks9(ms9Var, (byte) 2));
                 return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
-                d(((TL_iv.pageBlockBlockquote) pageBlock).caption, linkedHashSet);
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
-                d(((TL_iv.pageBlockPullquote) pageBlock).caption, linkedHashSet);
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockBlockquoteBlocks) {
-                TL_iv.pageBlockBlockquoteBlocks pageblockblockquoteblocks = (TL_iv.pageBlockBlockquoteBlocks) pageBlock;
-                d(pageblockblockquoteblocks.caption, linkedHashSet);
-                c(pageblockblockquoteblocks.blocks, linkedHashSet);
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockDetails) {
-                TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
-                d(pageblockdetails.title, linkedHashSet);
-                c(pageblockdetails.blocks, linkedHashSet);
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockList) {
-                ArrayList<TL_iv.PageListItem> arrayList3 = ((TL_iv.pageBlockList) pageBlock).items;
-                if (arrayList3 != null) {
-                    int size2 = arrayList3.size();
-                    while (i < size2) {
-                        TL_iv.PageListItem pageListItem = arrayList3.get(i);
-                        i++;
-                        TL_iv.PageListItem pageListItem2 = pageListItem;
-                        if (pageListItem2 instanceof TL_iv.TL_pageListItemText) {
-                            d(((TL_iv.TL_pageListItemText) pageListItem2).text, linkedHashSet);
-                        } else if (pageListItem2 instanceof TL_iv.TL_pageListItemBlocks) {
-                            c(((TL_iv.TL_pageListItemBlocks) pageListItem2).blocks, linkedHashSet);
-                        }
+            case 1:
+                String str4 = ms9Var.b;
+                try {
+                    BitmapFactory.Options options = new BitmapFactory.Options();
+                    options.inJustDecodeBounds = true;
+                    BitmapFactory.decodeFile(str4, options);
+                    String str5 = options.outMimeType;
+                    boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
+                    float a1 = bm.a1(false);
+                    Bitmap H = rt5.H(str4, null, a1, a1, true);
+                    if (H == null) {
+                        H = rt5.H(str4, null, 800.0f, 800.0f, true);
                     }
-                    return;
-                }
-                return;
-            }
-            if (pageBlock instanceof TL_iv.pageBlockOrderedList) {
-                ArrayList<TL_iv.PageListOrderedItem> arrayList4 = ((TL_iv.pageBlockOrderedList) pageBlock).items;
-                if (arrayList4 != null) {
-                    int size3 = arrayList4.size();
-                    while (i < size3) {
-                        TL_iv.PageListOrderedItem pageListOrderedItem = arrayList4.get(i);
-                        i++;
-                        TL_iv.PageListOrderedItem pageListOrderedItem2 = pageListOrderedItem;
-                        if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemText) {
-                            d(((TL_iv.TL_pageListOrderedItemText) pageListOrderedItem2).text, linkedHashSet);
-                        } else if (pageListOrderedItem2 instanceof TL_iv.TL_pageListOrderedItemBlocks) {
-                            c(((TL_iv.TL_pageListOrderedItemBlocks) pageListOrderedItem2).blocks, linkedHashSet);
-                        }
-                    }
-                    return;
-                }
-                return;
-            }
-            if (!(pageBlock instanceof TL_iv.pageBlockTable)) {
-                if (pageBlock instanceof TL_iv.pageBlockCollage) {
-                    c(((TL_iv.pageBlockCollage) pageBlock).items, linkedHashSet);
-                    return;
-                }
-                if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                    c(((TL_iv.pageBlockSlideshow) pageBlock).items, linkedHashSet);
-                    return;
-                }
-                if (pageBlock instanceof TL_iv.pageBlockEmbedPost) {
-                    c(((TL_iv.pageBlockEmbedPost) pageBlock).blocks, linkedHashSet);
-                    return;
-                } else if (pageBlock instanceof TL_iv.pageBlockCover) {
-                    b(((TL_iv.pageBlockCover) pageBlock).cover, linkedHashSet);
-                    return;
-                } else {
-                    if (pageBlock instanceof TL_iv.pageBlockRelatedArticles) {
-                        d(((TL_iv.pageBlockRelatedArticles) pageBlock).title, linkedHashSet);
-                        return;
-                    }
-                    return;
-                }
-            }
-            TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock;
-            d(pageblocktable.title, linkedHashSet);
-            ArrayList<TL_iv.pageTableRow> arrayList5 = pageblocktable.rows;
-            if (arrayList5 != null) {
-                int size4 = arrayList5.size();
-                int i2 = 0;
-                while (i2 < size4) {
-                    TL_iv.pageTableRow pagetablerow = arrayList5.get(i2);
-                    i2++;
-                    TL_iv.pageTableRow pagetablerow2 = pagetablerow;
-                    if (pagetablerow2 != null && (arrayList = pagetablerow2.cells) != null) {
-                        int size5 = arrayList.size();
-                        int i3 = 0;
-                        while (i3 < size5) {
-                            TL_iv.pageTableCell pagetablecell = arrayList.get(i3);
-                            i3++;
-                            TL_iv.pageTableCell pagetablecell2 = pagetablecell;
-                            if (pagetablecell2 != null) {
-                                d(pagetablecell2.text, linkedHashSet);
+                    if (H != null) {
+                        File file = new File(wf4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
+                        try {
+                            FileOutputStream fileOutputStream = new FileOutputStream(file);
+                            try {
+                                boolean compress = H.compress(Bitmap.CompressFormat.JPEG, 89, fileOutputStream);
+                                fileOutputStream.close();
+                                if (compress && file.length() > 0) {
+                                    if (z) {
+                                        long length = new File(str4).length();
+                                        if (length > 0) {
+                                            break;
+                                        }
+                                    }
+                                    str4 = file.getAbsolutePath();
+                                }
+                            } finally {
                             }
+                        } finally {
+                            H.recycle();
                         }
                     }
+                } catch (Throwable unused3) {
                 }
-            }
-        }
-    }
-
-    public static void c(ArrayList arrayList, LinkedHashSet linkedHashSet) {
-        if (arrayList != null) {
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                b((TL_iv.PageBlock) obj, linkedHashSet);
-            }
-        }
-    }
-
-    public static void d(TL_iv.RichText richText, LinkedHashSet linkedHashSet) {
-        if (richText != null) {
-            if (richText instanceof TL_iv.textButton) {
-                TL_keyboard.InlineButtonType inlineButtonType = ((TL_iv.textButton) richText).type;
-                if (inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile) {
-                    long j = ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id;
-                    if (j != 0) {
-                        linkedHashSet.add(Long.valueOf(j));
-                    }
+                bm.f3(new dk9(ms9Var, str4, (byte) 19));
+                return;
+            default:
+                if (ms9Var.x || ms9Var.y) {
+                    return;
                 }
-            } else if (richText instanceof TL_iv.textDiff) {
-                d(((TL_iv.textDiff) richText).old_text, linkedHashSet);
-            }
-            d(richText.text, linkedHashSet);
-            ArrayList<TL_iv.RichText> arrayList = richText.texts;
-            if (arrayList != null) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    TL_iv.RichText richText2 = arrayList.get(i);
-                    i++;
-                    d(richText2, linkedHashSet);
-                }
-            }
+                ms9Var.a(ms9Var.b);
+                return;
         }
     }
 }

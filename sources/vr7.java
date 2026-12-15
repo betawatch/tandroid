@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vr7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bs7 b;
+import android.telephony.TelephonyCallback;
+import android.telephony.TelephonyDisplayInfo;
 
-    public /* synthetic */ vr7(bs7 bs7Var, byte b) {
-        this.a = b;
-        this.b = bs7Var;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class vr7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
+    public final oy2 a;
+
+    public vr7(oy2 oy2Var) {
+        this.a = oy2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bs7 bs7Var = this.b;
-        switch (b) {
-            case 0:
-                bm.w1(bs7Var.h1);
-                break;
-            default:
-                bm.H3(bs7Var.i1.getEditText());
-                break;
-        }
+    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
+        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
+        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
     }
 }

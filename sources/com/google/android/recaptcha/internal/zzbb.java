@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-final class zzbb extends spb implements ew4 {
+final class zzbb extends zpb implements gw4 {
     int zza;
     final /* synthetic */ zzbo zzb;
     final /* synthetic */ String zzc;
@@ -22,9 +22,9 @@ final class zzbb extends spb implements ew4 {
         return zzbbVar;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbb) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((zzbb) create((zzhk) obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0065, code lost:
@@ -84,7 +84,7 @@ final class zzbb extends spb implements ew4 {
             zzhkVar = obj2;
         }
         if (obj2 == 0) {
-            q8f.b(obj);
+            a9f.b(obj);
             zzhk zzhkVar2 = (zzhk) this.zzd;
             zzbo zzboVar2 = this.zzb;
             String str = this.zzc;
@@ -94,13 +94,13 @@ final class zzbb extends spb implements ew4 {
             obj2 = zzhkVar2;
         } else if (obj2 == 1) {
             zzhk zzhkVar3 = (zzhk) this.zzd;
-            q8f.b(obj);
+            a9f.b(obj);
             obj2 = zzhkVar3;
         } else if (obj2 != 2) {
-            q8f.b(obj);
+            a9f.b(obj);
         } else {
             zzhk zzhkVar4 = (zzhk) this.zzd;
-            q8f.b(obj);
+            a9f.b(obj);
             zzhkVar = zzhkVar4;
             this.zzd = null;
             this.zza = 3;

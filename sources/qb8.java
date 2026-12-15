@@ -1,23 +1,7 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class qb8 extends c4 {
-    public static final Parcelable.Creator<qb8> CREATOR = new dkd((byte) 15);
-    public int a;
-    public Bundle b;
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = c9f.r(parcel, 20293);
-        int i2 = this.a;
-        c9f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        c9f.b(parcel, 3, this.b);
-        c9f.s(parcel, r);
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public interface qb8 {
+    void c(int i);
 }

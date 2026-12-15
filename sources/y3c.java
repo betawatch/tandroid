@@ -1,14 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public abstract class y3c {
-    public static final tva b = new tva(null, 0, 0);
-    public final y3c a;
+public class y3c extends v06 {
+    public String e;
 
-    public y3c(y3c y3cVar) {
-        this.a = y3cVar;
+    @Override // v06
+    public final v06 s() {
+        this.e = null;
+        return this;
     }
 
-    public abstract void a(al0 al0Var, byte[] bArr);
+    @Override // v06
+    public String toString() {
+        return this.e;
+    }
 }

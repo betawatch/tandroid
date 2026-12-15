@@ -1,25 +1,6 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public final class rha {
-    public float[] a;
-    public Bitmap g;
-    public e55 h;
-    public Bitmap i;
-    public boolean j;
-    public int m;
-    public Bitmap n;
-    public Canvas o;
-    public final f55 b = new f55();
-    public final g55 c = new g55();
-    public final g55 d = new g55();
-    public final Paint e = new Paint(2);
-    public final Paint f = new Paint(5);
-    public float k = 1.0f;
-    public int l = -1;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public abstract class rha extends IllegalArgumentException {
 }

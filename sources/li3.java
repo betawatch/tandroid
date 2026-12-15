@@ -1,23 +1,54 @@
 // default package
 
-import android.app.Dialog;
-import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class li3 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ oi3 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class li3 {
+    public int a;
+    public int b;
+    public tub c;
+    public int d;
+    public boolean e;
+    public int f;
+    public int g;
 
-    public li3(oi3 oi3Var) {
-        this.a = oi3Var;
+    public static li3 b(ki3 ki3Var, qi7 qi7Var) {
+        li3 li3Var = new li3();
+        li3Var.a = qi7Var.a;
+        li3Var.b = qi7Var.m;
+        String str = qi7Var.b;
+        if (str == null) {
+            str = "";
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
+        tub tubVar = new tub(spannableStringBuilder, 10.0f, bm.o());
+        tubVar.q(ki3Var);
+        li3Var.c = tubVar;
+        li3Var.c.p(ab7.E5(qy3.m(spannableStringBuilder, tubVar.a.getFontMetricsInt(), false, null, 0), qi7Var.c, li3Var.c.a.getFontMetricsInt(), false));
+        li3Var.c.n(26);
+        int M = bm.M(9.32f);
+        tub tubVar2 = li3Var.c;
+        li3Var.g = M + ((int) tubVar2.c);
+        tubVar2.h();
+        int[] iArr = cyb.l8;
+        int i = iArr[qi7Var.m % iArr.length];
+        li3Var.f = i;
+        li3Var.e = true;
+        li3Var.d = cyb.v0(null, i, false);
+        return li3Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        oi3 oi3Var = this.a;
-        Dialog dialog = oi3Var.w0;
-        if (dialog != null) {
-            oi3Var.onCancel(dialog);
+    public final void a(Canvas canvas) {
+        if (this.e) {
+            this.d = cyb.v0(null, this.f, false);
         }
+        cyb.x0.setColor(cyb.p1(cyb.I.o() ? 0.2f : 0.1f, this.d));
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, this.g, bm.M(14.66f));
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), cyb.x0);
+        this.c.c(bm.M(4.66f), bm.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
     }
 }

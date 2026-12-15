@@ -1,18 +1,36 @@
 // default package
 
-import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public interface a87 {
-    void E(TLRPC.TL_document tL_document, String str, Object obj);
+public final class a87 extends yp {
+    public final /* synthetic */ g87 c;
 
-    void J(int i, int i2, CharSequence charSequence, boolean z);
+    public a87(g87 g87Var) {
+        this.c = g87Var;
+    }
 
-    void L(String str);
-
-    void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
-
-    Paint.FontMetricsInt u();
+    @Override // yp
+    public final int i(int i) {
+        g87 g87Var = this.c;
+        w77 w77Var = g87Var.f;
+        if (i == 0) {
+            return 100;
+        }
+        int i2 = i - 1;
+        Object J = w77Var.J(i2);
+        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
+            return 100;
+        }
+        if (J instanceof TLRPC.Document) {
+            return 20;
+        }
+        if (w77Var.I() != null || w77Var.V != null) {
+            i = i2;
+        }
+        z77 z77Var = g87Var.d;
+        z77Var.z1();
+        return z77Var.R.get(i);
+    }
 }

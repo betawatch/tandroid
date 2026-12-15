@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.c;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -47,9 +47,9 @@ public final /* synthetic */ class dg implements View.OnClickListener {
             case 0:
                 int[] iArr = (int[]) obj3;
                 AlertDialog$Builder alertDialog$Builder = (AlertDialog$Builder) obj2;
-                px7 px7Var = (px7) obj;
+                sx7 sx7Var = (sx7) obj;
                 iArr[0] = ((Integer) view.getTag()).intValue();
-                SharedPreferences.Editor edit = ij7.s1(wkc.t0).Z3.edit();
+                SharedPreferences.Editor edit = lj7.s1(dlc.t0).Z3.edit();
                 if (i == 1) {
                     edit.putInt("popupAll", iArr[0]);
                 } else if (i == 0) {
@@ -59,16 +59,16 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                 }
                 edit.commit();
                 alertDialog$Builder.a.J0.run();
-                px7Var.run();
+                sx7Var.run();
                 break;
             case 1:
                 ((ih1) obj3).T0(i, (ArrayList) obj2, (Integer) obj);
                 break;
             case 2:
                 c cVar = (c) obj3;
-                final txc txcVar = (txc) obj2;
-                ArrayList arrayList = txcVar.b;
-                qm8 qm8Var = (qm8) obj;
+                final byc bycVar = (byc) obj2;
+                ArrayList arrayList = bycVar.b;
+                tm8 tm8Var = (tm8) obj;
                 cVar.getClass();
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
@@ -76,8 +76,8 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                 while (i2 < arrayList.size()) {
                     Context context = cVar.a.getContext();
                     CharSequence charSequence = (CharSequence) arrayList.get(i2);
-                    boolean z = i2 == txcVar.c;
-                    f73 f73Var = xp3.J0;
+                    boolean z = i2 == bycVar.c;
+                    f73 f73Var = zp3.J0;
                     arrayList2.add(new m7(context, charSequence, null, this.b, z));
                     final Object[] objArr2 = objArr == true ? 1 : 0;
                     arrayList3.add(new Runnable() { // from class: jz1
@@ -85,40 +85,40 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                         public final void run() {
                             byte b3 = objArr2;
                             int i3 = i2;
-                            txc txcVar2 = txcVar;
+                            byc bycVar2 = bycVar;
                             switch (b3) {
                                 case 0:
-                                    txcVar2.d.a(Integer.valueOf(i3));
+                                    bycVar2.d.a(Integer.valueOf(i3));
                                     break;
                                 default:
-                                    txcVar2.d.a(Integer.valueOf(i3));
+                                    bycVar2.d.a(Integer.valueOf(i3));
                                     break;
                             }
                         }
                     });
                     i2++;
                 }
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = qm8Var.s;
-                Activity activity = qm8Var.a;
-                rxb rxbVar = qm8Var.r;
-                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, rxbVar, activity);
-                t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_arrow_back, fi6.M0(2131753742, null), false, qm8Var.r).setOnClickListener(new zb7(qm8Var, (byte) 22));
-                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, rxbVar), x2f.o(-1, 8));
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = tm8Var.s;
+                Activity activity = tm8Var.a;
+                yxb yxbVar = tm8Var.r;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout2 = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 0, yxbVar, activity);
+                t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout2, R.drawable.msg_arrow_back, hi6.M0(2131753742, null), false, tm8Var.r).setOnClickListener(new dc7(tm8Var, (byte) 22));
+                actionBarPopupWindow$ActionBarPopupWindowLayout2.a(new l8(activity, yxbVar), h3f.o(-1, 8));
                 for (int i3 = 0; i3 < arrayList2.size(); i3++) {
                     View view2 = (View) arrayList2.get(i3);
                     Runnable runnable = (Runnable) arrayList3.get(i3);
-                    view2.setBackground(vxb.c0(vxb.p1(0.12f, vxb.u0(vxb.y8, rxbVar)), 2, -1));
+                    view2.setBackground(cyb.c0(cyb.p1(0.12f, cyb.u0(cyb.y8, yxbVar)), 2, -1));
                     view2.setMinimumWidth(bm.M(220.0f));
-                    view2.setOnClickListener(new pm8(qm8Var, runnable, (byte) 1));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, x2f.o(-1, 44));
+                    view2.setOnClickListener(new sm8(tm8Var, runnable, (byte) 1));
+                    actionBarPopupWindow$ActionBarPopupWindowLayout2.a(view2, h3f.o(-1, 44));
                 }
                 actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().e(actionBarPopupWindow$ActionBarPopupWindowLayout.b(actionBarPopupWindow$ActionBarPopupWindowLayout2));
                 break;
             case 3:
                 c cVar2 = (c) obj3;
-                final txc txcVar2 = (txc) obj2;
-                ArrayList arrayList4 = txcVar2.b;
-                m15 m15Var = (m15) obj;
+                final byc bycVar2 = (byc) obj2;
+                ArrayList arrayList4 = bycVar2.b;
+                o15 o15Var = (o15) obj;
                 cVar2.getClass();
                 ArrayList arrayList5 = new ArrayList();
                 ArrayList arrayList6 = new ArrayList();
@@ -126,45 +126,45 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                 while (i4 < arrayList4.size()) {
                     Context context2 = cVar2.a.getContext();
                     CharSequence charSequence2 = (CharSequence) arrayList4.get(i4);
-                    boolean z2 = i4 == txcVar2.c;
-                    f73 f73Var2 = xp3.J0;
+                    boolean z2 = i4 == bycVar2.c;
+                    f73 f73Var2 = zp3.J0;
                     arrayList5.add(new m7(context2, charSequence2, null, this.b, z2));
                     arrayList6.add(new Runnable() { // from class: jz1
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b3 = b2;
                             int i32 = i4;
-                            txc txcVar22 = txcVar2;
+                            byc bycVar22 = bycVar2;
                             switch (b3) {
                                 case 0:
-                                    txcVar22.d.a(Integer.valueOf(i32));
+                                    bycVar22.d.a(Integer.valueOf(i32));
                                     break;
                                 default:
-                                    txcVar22.d.a(Integer.valueOf(i32));
+                                    bycVar22.d.a(Integer.valueOf(i32));
                                     break;
                             }
                         }
                     });
                     i4++;
                 }
-                m15Var.h(arrayList5, arrayList6);
+                o15Var.h(arrayList5, arrayList6);
                 break;
             case 4:
-                sf5 sf5Var = (sf5) obj3;
+                uf5 uf5Var = (uf5) obj3;
                 ArrayList arrayList7 = (ArrayList) obj2;
                 TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) obj;
                 if (i < arrayList7.size()) {
-                    TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) sf5Var.P2.d.f(xa7.C1(groupCallParticipant.peer));
+                    TLRPC.GroupCallParticipant groupCallParticipant2 = (TLRPC.GroupCallParticipant) uf5Var.P2.d.f(ab7.C1(groupCallParticipant.peer));
                     if (groupCallParticipant2 != null) {
                         groupCallParticipant = groupCallParticipant2;
                     }
-                    sf5Var.m1(groupCallParticipant, xa7.C1(groupCallParticipant.peer), ((Integer) arrayList7.get(i)).intValue());
-                    we5 we5Var = sf5Var.Q4;
-                    if (we5Var != null) {
-                        we5Var.dismiss();
+                    uf5Var.m1(groupCallParticipant, ab7.C1(groupCallParticipant.peer), ((Integer) arrayList7.get(i)).intValue());
+                    ye5 ye5Var = uf5Var.Q4;
+                    if (ye5Var != null) {
+                        ye5Var.dismiss();
                         break;
                     } else if (((Integer) arrayList7.get(i)).intValue() != 9 && ((Integer) arrayList7.get(i)).intValue() != 10 && ((Integer) arrayList7.get(i)).intValue() != 11) {
-                        sf5Var.O0(true);
+                        uf5Var.O0(true);
                         break;
                     }
                 }
@@ -176,7 +176,7 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                 if (!o61Var.R) {
                     o61Var.setLoading(true);
                     int i5 = this.b;
-                    b88.a(context3, i5, new f((Object) o61Var, (Object) context3, (Object) vy0Var, i5, (byte) 8));
+                    e88.a(context3, i5, new f((Object) o61Var, (Object) context3, (Object) vy0Var, i5, (byte) 8));
                     break;
                 }
                 break;
@@ -188,26 +188,26 @@ public final /* synthetic */ class dg implements View.OnClickListener {
                 try {
                     bm.g(str);
                     if (i == profileActivity.P3) {
-                        m41.b0(profileActivity).i(fi6.M0(2131752736, null)).j();
+                        m41.b0(profileActivity).i(hi6.M0(2131752736, null)).j();
                     } else {
-                        m41.b0(profileActivity).i(fi6.M0(2131752668, null)).j();
+                        m41.b0(profileActivity).i(hi6.M0(2131752668, null)).j();
                     }
                     break;
                 } catch (Exception e) {
-                    zf4.g(e, true);
+                    bg4.g(e, true);
                     return;
                 }
             default:
-                s9c s9cVar = (s9c) obj3;
+                z9c z9cVar = (z9c) obj3;
                 TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj2;
                 ActionBarPopupWindow$ActionBarPopupWindowLayout[] actionBarPopupWindow$ActionBarPopupWindowLayoutArr = (ActionBarPopupWindow$ActionBarPopupWindowLayout[]) obj;
-                ij7 messagesController = s9cVar.getMessagesController();
-                long j = -s9cVar.a;
+                lj7 messagesController = z9cVar.getMessagesController();
+                long j = -z9cVar.a;
                 if (messagesController.p2(j, tL_forumTopic.id, null)) {
-                    s9cVar.getNotificationsController().G(j, tL_forumTopic.id, false);
-                    s9cVar.finishPreviewFragment();
-                    if (m41.a(s9cVar)) {
-                        m41.z(s9cVar, 4, 0, s9cVar.getResourceProvider()).j();
+                    z9cVar.getNotificationsController().G(j, tL_forumTopic.id, false);
+                    z9cVar.finishPreviewFragment();
+                    if (m41.a(z9cVar)) {
+                        m41.z(z9cVar, 4, 0, z9cVar.getResourceProvider()).j();
                         break;
                     }
                 } else {

@@ -6,14 +6,15 @@ import org.telegram.tgnet.TLObject;
 public final class pq4 extends rz2 {
     public /* synthetic */ Object a;
     public int b;
-    public final /* synthetic */ r37 c;
-    public r37 d;
-    public iq4 e;
+    public final /* synthetic */ qq4 c;
+    public qq4 d;
+    public kq4 e;
+    public d1a f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pq4(r37 r37Var, qz2 qz2Var) {
+    public pq4(qq4 qq4Var, qz2 qz2Var) {
         super(qz2Var);
-        this.c = r37Var;
+        this.c = qq4Var;
     }
 
     @Override // yg0

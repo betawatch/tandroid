@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class zzjr implements zzjt {
     public static final zzjr zza = new zzjr();
@@ -14,7 +14,7 @@ public final class zzjr implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         Object array;
         if (zzztVarArr.length != 2) {
-            oad.c(4, 3, null);
+            xad.c(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -22,7 +22,7 @@ public final class zzjr implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            oad.c(4, 5, null);
+            xad.c(4, 5, null);
             return;
         }
         Object zza3 = zzizVar.zzc().zza(zzztVarArr[1]);
@@ -31,7 +31,7 @@ public final class zzjr implements zzjt {
         }
         Integer num = (Integer) zza3;
         if (num == null) {
-            oad.c(4, 5, null);
+            xad.c(4, 5, null);
             return;
         }
         int intValue = num.intValue();
@@ -51,7 +51,7 @@ public final class zzjr implements zzjt {
             }
             zzizVar.zzc().zze(i, array);
         } catch (ArithmeticException e) {
-            oad.c(4, 6, e);
+            xad.c(4, 6, e);
         }
     }
 }

@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class zzam {
     public static /* synthetic */ Object zza(zzar zzarVar, String str, qz2 qz2Var) {
@@ -12,7 +12,7 @@ public final /* synthetic */ class zzam {
     }
 
     public static /* synthetic */ Object zzd(zzar zzarVar, Exception exc, qz2 qz2Var) {
-        int i = true != (exc instanceof m2c) ? 2 : 27;
+        int i = true != (exc instanceof u2c) ? 2 : 27;
         int zza = zzarVar.zza();
         zzys zzf = zzyt.zzf();
         zzf.zzf(zza);

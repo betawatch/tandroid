@@ -1,23 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class l2e {
-    public static final /* synthetic */ int a = 0;
+    public static final n3e a = new n3e();
+    public static final o3e b = new o3e();
 
-    static {
-        l2e.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) lfe.l(j, obj);
+        if (list instanceof g2e) {
+            unmodifiableList = ((g2e) list).g();
+        } else if (n3e.c.isAssignableFrom(list.getClass())) {
+            return;
         } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
         }
+        lfe.d(j, obj, unmodifiableList);
     }
+
+    public abstract void b(nyd nydVar, nyd nydVar2, long j);
 }

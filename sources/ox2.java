@@ -4,7 +4,7 @@ import java.text.Collator;
 import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ox2 implements Comparator {
     public final /* synthetic */ byte a;
@@ -25,10 +25,10 @@ public final /* synthetic */ class ox2 implements Comparator {
         switch (b) {
             case 0:
                 by2 by2Var = (by2) obj3;
-                return collator.compare(klc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), klc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                return collator.compare(rlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), rlc.k(by2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
             default:
-                ro6 ro6Var = (ro6) obj3;
-                return collator.compare(klc.k((TLRPC.User) ro6Var.f(((TLRPC.TL_contact) obj).user_id), true), klc.k((TLRPC.User) ro6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                to6 to6Var = (to6) obj3;
+                return collator.compare(rlc.k((TLRPC.User) to6Var.f(((TLRPC.TL_contact) obj).user_id), true), rlc.k((TLRPC.User) to6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
         }
     }
 }

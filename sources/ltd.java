@@ -1,131 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
-import java.util.Iterator;
+import java.io.ByteArrayOutputStream;
+import java.util.zip.CRC32;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ltd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bud b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes3.dex */
+public abstract class ltd {
+    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
 
-    public /* synthetic */ ltd(bud budVar, int i, byte b) {
-        this.a = b;
-        this.b = budVar;
-        this.c = i;
+    public static long a(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    private final void a() {
-        bud budVar = this.b;
-        iud iudVar = budVar.c;
-        iudVar.y = -1;
-        iudVar.z = -1;
-        iudVar.u = null;
-        iudVar.v = null;
-        iudVar.w = 0.0d;
-        iudVar.j();
-        iudVar.x = false;
-        iudVar.A = null;
-        iud iudVar2 = budVar.c;
-        iudVar2.G = (byte) 1;
-        int i = this.c;
-        synchronized (iudVar2.F) {
-            Iterator it = budVar.c.F.iterator();
-            while (it.hasNext()) {
-                pnd pndVar = ((tkd) it.next()).a.e;
-                if (pndVar != null) {
-                    try {
-                        mv2 mv2Var = new mv2(i, null, null);
-                        end endVar = (end) pndVar;
-                        Parcel R = endVar.R();
-                        qvd.c(R, mv2Var);
-                        endVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        af1.m.a(e, "Unable to call %s on %s.", "onDisconnected", pnd.class.getSimpleName());
-                    }
-                }
-            }
-        }
-        budVar.c.h();
-        iud iudVar3 = budVar.c;
-        me6 me6Var = t64.j0(iudVar3.g, iudVar3.l, "castDeviceControllerListenerKey").b;
-        z6f.i(me6Var, "Key must not be null");
-        iudVar3.c(me6Var, 8415);
+    public static void b(long j, byte[] bArr, int i) {
+        bArr[i] = (byte) (j >>> 24);
+        bArr[i + 1] = (byte) (j >>> 16);
+        bArr[i + 2] = (byte) (j >>> 8);
+        bArr[i + 3] = (byte) j;
     }
 
-    private final void b() {
-        bud budVar = this.b;
-        int i = this.c;
-        iud iudVar = budVar.c;
-        if (i == 0) {
-            iudVar.G = (byte) 2;
-            iudVar.n = true;
-            iudVar.o = true;
-            synchronized (iudVar.F) {
-                Iterator it = budVar.c.F.iterator();
-                while (it.hasNext()) {
-                    ((tkd) it.next()).a();
-                }
-            }
-            return;
-        }
-        iudVar.G = (byte) 1;
-        synchronized (iudVar.F) {
-            Iterator it2 = budVar.c.F.iterator();
-            while (it2.hasNext()) {
-                pnd pndVar = ((tkd) it2.next()).a.e;
-                if (pndVar != null) {
-                    try {
-                        mv2 mv2Var = new mv2(i, null, null);
-                        end endVar = (end) pndVar;
-                        Parcel R = endVar.R();
-                        qvd.c(R, mv2Var);
-                        endVar.V(R, 3);
-                    } catch (RemoteException e) {
-                        af1.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", pnd.class.getSimpleName());
-                    }
-                }
+    public static boolean c(int i, String str, byte[] bArr) {
+        for (int i2 = 0; i2 < 4; i2++) {
+            if (bArr[i + i2] != str.charAt(i2)) {
+                return false;
             }
         }
-        budVar.c.h();
+        return true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a();
-                return;
-            case 1:
-                b();
-                return;
-            case 2:
-                this.b.c.E.b(this.c);
-                return;
-            default:
-                bud budVar = this.b;
-                iud iudVar = budVar.c;
-                iudVar.G = (byte) 3;
-                int i = this.c;
-                synchronized (iudVar.F) {
-                    Iterator it = budVar.c.F.iterator();
-                    while (it.hasNext()) {
-                        pnd pndVar = ((tkd) it.next()).a.e;
-                        if (pndVar != null) {
-                            try {
-                                end endVar = (end) pndVar;
-                                Parcel R = endVar.R();
-                                R.writeInt(i);
-                                endVar.V(R, 2);
-                            } catch (RemoteException e) {
-                                af1.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", pnd.class.getSimpleName());
-                            }
-                        }
-                    }
-                }
-                return;
+    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
+        byte[] bArr2 = new byte[8];
+        b(bArr.length, bArr2, 0);
+        for (int i = 0; i < 4; i++) {
+            bArr2[i + 4] = (byte) str.charAt(i);
         }
+        byteArrayOutputStream.write(bArr2, 0, 8);
+        byteArrayOutputStream.write(bArr, 0, bArr.length);
+        crc32.reset();
+        crc32.update(bArr2, 4, 4);
+        crc32.update(bArr, 0, bArr.length);
+        byte[] bArr3 = new byte[4];
+        b(crc32.getValue(), bArr3, 0);
+        byteArrayOutputStream.write(bArr3, 0, 4);
     }
 }

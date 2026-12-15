@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class dz1 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -37,11 +37,11 @@ public final class dz1 implements TextWatcher {
                 }
                 break;
             case 1:
-                am6 am6Var = (am6) viewGroup;
-                ImageView imageView = am6Var.f;
+                cm6 cm6Var = (cm6) viewGroup;
+                ImageView imageView = cm6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (am6Var.E) {
+                        if (cm6Var.E) {
                             imageView.callOnClick();
                         }
                         bm.W3(imageView, true, 0.1f, true, true);
@@ -53,21 +53,21 @@ public final class dz1 implements TextWatcher {
                 }
                 break;
             default:
-                pvb pvbVar = (pvb) viewGroup;
-                nvb nvbVar = pvbVar.s0;
-                if (this.b && pvbVar.y0 > 0 && pvbVar.z0 > 0 && !pvbVar.B0 && nvbVar.getLayout() != null) {
-                    int height = nvbVar.getLayout().getHeight();
+                wvb wvbVar = (wvb) viewGroup;
+                uvb uvbVar = wvbVar.s0;
+                if (this.b && wvbVar.y0 > 0 && wvbVar.z0 > 0 && !wvbVar.B0 && uvbVar.getLayout() != null) {
+                    int height = uvbVar.getLayout().getHeight();
                     float f = bm.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * pvbVar.getBaseFontSize()), pvbVar.z0, pvbVar.y0)) != pvbVar.getBaseFontSize()) {
-                        pvbVar.setBaseFontSize(j);
-                        Runnable runnable = pvbVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * wvbVar.getBaseFontSize()), wvbVar.z0, wvbVar.y0)) != wvbVar.getBaseFontSize()) {
+                        wvbVar.setBaseFontSize(j);
+                        Runnable runnable = wvbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                pvbVar.t();
+                wvbVar.t();
                 break;
         }
     }
@@ -91,15 +91,15 @@ public final class dz1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public dz1(am6 am6Var, boolean z) {
+    public dz1(cm6 cm6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = am6Var;
+        this.c = cm6Var;
         this.b = z;
     }
 
-    public dz1(pvb pvbVar) {
+    public dz1(wvb wvbVar) {
         this.a = (byte) 2;
-        this.c = pvbVar;
+        this.c = wvbVar;
     }
 
     private final void a(int i, int i2, int i3, CharSequence charSequence) {

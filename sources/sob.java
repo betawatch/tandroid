@@ -1,28 +1,26 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes.dex */
+public final class sob {
+    public static final sob c = new sob(-9223372036854775807L, false);
+    public long a;
+    public boolean b;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes2.dex */
-public interface sob {
-    boolean a();
+    public sob(long j, boolean z) {
+        this.a = j;
+        this.b = z;
+    }
 
-    void d(TextWatcher textWatcher);
+    public final void a(long j) {
+        this.a = py6.r(this.a, j);
+    }
 
-    EditTextBoldCursor getEditField();
+    public final void b(boolean z) {
+        a(z ? 1L : 0L);
+    }
 
-    float getEditFieldBottomOffset();
-
-    Editable getEditText();
-
-    CharSequence getFieldText();
-
-    e getParentFragment();
-
-    int getVisibility();
-
-    void setFieldText(CharSequence charSequence);
+    public final void c(float f) {
+        a(Float.floatToIntBits(f));
+    }
 }

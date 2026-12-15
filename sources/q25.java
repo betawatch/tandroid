@@ -2,34 +2,46 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class q25 extends yhc {
+public final class q25 extends fic {
     public static final /* synthetic */ int b = 0;
 
     static {
-        yhc.h(new q25());
+        fic.h(new q25());
     }
 
-    @Override // yhc
-    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
-        zba zbaVar = (zba) view;
-        zbaVar.setUser((TLRPC.User) zhcVar.H);
-        CharSequence charSequence = zhcVar.n;
-        if (charSequence != null) {
-            zbaVar.setSubtitle(charSequence);
-            zbaVar.setSubtitleColorKey(vxb.l5);
+    @Override // fic
+    public final void b(View view, gic gicVar, boolean z, rjc rjcVar, wjc wjcVar) {
+        cca ccaVar = (cca) view;
+        lp2 lp2Var = gicVar.l;
+        CharSequence charSequence = gicVar.m;
+        CharSequence charSequence2 = gicVar.n;
+        ccaVar.x.setVisibility(8);
+        ccaVar.I = null;
+        ccaVar.J = null;
+        mf0 mf0Var = ccaVar.c;
+        mf0Var.setRoundRadius(bm.M(20.0f));
+        mf0Var.setImageDrawable(lp2Var);
+        og0 og0Var = ccaVar.d;
+        og0Var.k(charSequence);
+        boolean[] zArr = ccaVar.s;
+        zArr[0] = false;
+        ccaVar.setSubtitle(charSequence2);
+        ezb.W(ccaVar.e, zArr[0] ? cyb.h5 : cyb.l5, ccaVar.a);
+        yi2 yi2Var = ccaVar.w;
+        if (yi2Var != null) {
+            yi2Var.setAlpha(1.0f);
         }
-        zbaVar.setOptions(zhcVar.E);
-        zbaVar.setDivider(z);
+        og0Var.i(null);
+        ccaVar.setDivider(z);
     }
 
-    @Override // yhc
-    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
-        zba zbaVar = new zba(context, false, false, rxbVar, false);
-        zbaVar.setCellBackgroundVisible(false);
-        return zbaVar;
+    @Override // fic
+    public final View d(Context context, dg9 dg9Var, int i, yxb yxbVar) {
+        cca ccaVar = new cca(context, false, false, yxbVar, false);
+        ccaVar.setCellBackgroundVisible(false);
+        return ccaVar;
     }
 }

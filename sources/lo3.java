@@ -16,16 +16,16 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public abstract class lo3 extends zf9 {
+public abstract class lo3 extends cg9 {
     public boolean A0;
-    public mk4 B0;
+    public ok4 B0;
     public int C0;
     public boolean D0;
     public String E;
     public int E0;
-    public jyb F0;
+    public qyb F0;
     public int G0;
     public boolean H0;
     public boolean I0;
@@ -35,7 +35,7 @@ public abstract class lo3 extends zf9 {
     public String S;
     public int T;
     public int U;
-    public wl3 V;
+    public xl3 V;
     public final byte W;
     public boolean X;
     public boolean Y;
@@ -54,14 +54,14 @@ public abstract class lo3 extends zf9 {
     public final int i0;
     public final ve3 j0;
     public final eo3 k0;
-    public lyb l0;
+    public syb l0;
     public final long m0;
     public long o0;
     public View p0;
-    public uj3 q0;
-    public ml7 r;
+    public vj3 q0;
+    public pl7 r;
     public ArrayList r0;
-    public final nm3 s0;
+    public final om3 s0;
     public final int t0;
     public ArrayList u0;
     public final ArrayList v0;
@@ -69,7 +69,7 @@ public abstract class lo3 extends zf9 {
     public final ArrayList w0;
     public int x;
     public String x0;
-    public ro6 y0;
+    public to6 y0;
     public final ArrayList z0;
     public io3 c = io3.d;
     public int n = -1;
@@ -89,33 +89,33 @@ public abstract class lo3 extends zf9 {
     public boolean n0 = false;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public lo3(Activity activity, nm3 nm3Var, int i, int i2, ve3 ve3Var, boolean z) {
-        int i3 = wkc.t0;
+    public lo3(Activity activity, om3 om3Var, int i, int i2, ve3 ve3Var, boolean z) {
+        int i3 = dlc.t0;
         this.t0 = i3;
         this.u0 = new ArrayList();
         this.v0 = new ArrayList();
         this.w0 = new ArrayList();
         this.x0 = null;
-        this.y0 = new ro6();
+        this.y0 = new to6();
         this.z0 = new ArrayList();
         this.G0 = -1;
         this.H0 = true;
         this.I0 = true;
         this.j0 = ve3Var;
-        this.s0 = nm3Var;
-        z5a z5aVar = (z5a) this;
-        eo3 eo3Var = new eo3(z5aVar);
+        this.s0 = om3Var;
+        c6a c6aVar = (c6a) this;
+        eo3 eo3Var = new eo3(c6aVar);
         this.k0 = eo3Var;
-        eo3Var.a = new rjd(z5aVar);
+        eo3Var.a = new akd(c6aVar);
         eo3Var.p = z;
         this.e = activity;
         this.W = i;
         this.i0 = i2;
-        this.m0 = wkc.h(i3).e();
+        this.m0 = dlc.h(i3).e();
         if (i2 != 15) {
-            wl7.a0(i3).a.b(new au(i3, i2, (Object) new do3(this), (byte) 6));
+            zl7.a0(i3).a.b(new au(i3, i2, (Object) new do3(this), (byte) 6));
         }
-        my6.d0(i3).P0(true);
+        py6.d0(i3).P0(true);
     }
 
     public static boolean X(String str, String str2) {
@@ -131,9 +131,9 @@ public abstract class lo3 extends zf9 {
         return false;
     }
 
-    @Override // zf9
-    public final boolean D(bh9 bh9Var) {
-        int i = bh9Var.f;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        int i = eh9Var.f;
         return (i == 1 || i == 4 || i == 10) ? false : true;
     }
 
@@ -175,9 +175,9 @@ public abstract class lo3 extends zf9 {
         boolean z2 = this.O;
         int i = this.t0;
         if (z2) {
-            wl7.a0(i).a.b(new uj3((z5a) this, sb, (byte) 9));
+            zl7.a0(i).a.b(new vj3((c6a) this, sb, (byte) 9));
         } else {
-            wl7.a0(i).a.b(new ox0(i, (byte) 4));
+            zl7.a0(i).a.b(new ox0(i, (byte) 4));
         }
     }
 
@@ -186,19 +186,19 @@ public abstract class lo3 extends zf9 {
             return true;
         }
         boolean z = obj instanceof TLRPC.User;
-        nm3 nm3Var = this.s0;
+        om3 om3Var = this.s0;
         if (z) {
-            return ((TLRPC.User) obj).bot ? nm3Var.C2 : nm3Var.B2;
+            return ((TLRPC.User) obj).bot ? om3Var.C2 : om3Var.B2;
         }
         if (!(obj instanceof TLRPC.Chat)) {
             return false;
         }
         TLRPC.Chat chat = (TLRPC.Chat) obj;
-        return bf2.T(chat) ? nm3Var.A2 : bf2.n0(chat) ? nm3Var.x2 || nm3Var.y2 : nm3Var.x2 || nm3Var.z2;
+        return bf2.T(chat) ? om3Var.A2 : bf2.n0(chat) ? om3Var.x2 || om3Var.y2 : om3Var.x2 || om3Var.z2;
     }
 
     public final void G(String str) {
-        wl3 wl3Var;
+        xl3 xl3Var;
         String str2;
         String str3;
         this.x0 = str;
@@ -209,8 +209,8 @@ public abstract class lo3 extends zf9 {
             arrayList2.clear();
             int size = this.u0.size();
             for (int i = 0; i < size; i++) {
-                wl3 wl3Var2 = this.V;
-                if ((wl3Var2 == null || wl3Var2.a() != ((ko3) this.u0.get(i)).c) && F(((ko3) this.u0.get(i)).a)) {
+                xl3 xl3Var2 = this.V;
+                if ((xl3Var2 == null || xl3Var2.a() != ((ko3) this.u0.get(i)).c) && F(((ko3) this.u0.get(i)).a)) {
                     arrayList2.add((ko3) this.u0.get(i));
                 }
             }
@@ -220,14 +220,14 @@ public abstract class lo3 extends zf9 {
         int size2 = this.u0.size();
         for (int i2 = 0; i2 < size2; i2++) {
             ko3 ko3Var = (ko3) this.u0.get(i2);
-            if (ko3Var != null && ko3Var.a != null && (((wl3Var = this.V) == null || wl3Var.a() != ko3Var.c) && F(((ko3) this.u0.get(i2)).a))) {
+            if (ko3Var != null && ko3Var.a != null && (((xl3Var = this.V) == null || xl3Var.a() != ko3Var.c) && F(((ko3) this.u0.get(i2)).a))) {
                 TLObject tLObject = ko3Var.a;
                 if (tLObject instanceof TLRPC.Chat) {
                     TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                    str2 = chat.monoforum ? ms4.i(this.t0, chat, false) : chat.title;
+                    str2 = chat.monoforum ? os4.i(this.t0, chat, false) : chat.title;
                     str3 = ((TLRPC.Chat) ko3Var.a).username;
                 } else if (tLObject instanceof TLRPC.User) {
-                    str2 = klc.r((TLRPC.User) tLObject);
+                    str2 = rlc.r((TLRPC.User) tLObject);
                     str3 = ((TLRPC.User) ko3Var.a).username;
                 } else if (tLObject instanceof TLRPC.ChatInvite) {
                     str2 = ((TLRPC.ChatInvite) tLObject).title;
@@ -247,7 +247,7 @@ public abstract class lo3 extends zf9 {
     }
 
     public final SpannableStringBuilder H(io3 io3Var) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fi6.M0(io3Var.c, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hi6.M0(io3Var.c, null));
         spannableStringBuilder.append((CharSequence) "v");
         spannableStringBuilder.setSpan(new ip2(R.drawable.arrows_select, 0), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
         return spannableStringBuilder;
@@ -281,9 +281,9 @@ public abstract class lo3 extends zf9 {
                 boolean z = tLObject instanceof TLRPC.User;
                 int i5 = this.t0;
                 if (!z) {
-                    return (!(tLObject instanceof TLRPC.Chat) || (M0 = ij7.s1(i5).M0(Long.valueOf(((TLRPC.Chat) tLObject).id))) == null) ? tLObject : M0;
+                    return (!(tLObject instanceof TLRPC.Chat) || (M0 = lj7.s1(i5).M0(Long.valueOf(((TLRPC.Chat) tLObject).id))) == null) ? tLObject : M0;
                 }
-                TLRPC.User X1 = ij7.s1(i5).X1(Long.valueOf(((TLRPC.User) tLObject).id));
+                TLRPC.User X1 = lj7.s1(i5).X1(Long.valueOf(((TLRPC.User) tLObject).id));
                 return X1 != null ? X1 : tLObject;
             }
             i -= J();
@@ -403,7 +403,7 @@ public abstract class lo3 extends zf9 {
     }
 
     public final boolean L() {
-        if (this.O || my6.d0(this.t0).j1.isEmpty()) {
+        if (this.O || py6.d0(this.t0).j1.isEmpty()) {
             return false;
         }
         return this.i0 != 14 || this.s0.B2;
@@ -483,8 +483,8 @@ public abstract class lo3 extends zf9 {
 
     public final void P() {
         if ((this.R == 0 || this.P == 0) && this.h0 == this.e0) {
-            wl3 wl3Var = this.V;
-            if (wl3Var == null || wl3Var.a() == 0 || this.Y) {
+            xl3 xl3Var = this.V;
+            if (xl3Var == null || xl3Var.a() == 0 || this.Y) {
                 V(this.h0, this.a0);
             } else {
                 U(this.h0, this.a0);
@@ -508,7 +508,7 @@ public abstract class lo3 extends zf9 {
         G(str != null ? str.trim() : null);
         f();
         int i = this.t0;
-        wl7.a0(i).a.b(new kn0(i, j, (byte) 2));
+        zl7.a0(i).a.b(new kn0(i, j, (byte) 2));
     }
 
     public final boolean R() {
@@ -556,9 +556,9 @@ public abstract class lo3 extends zf9 {
             bm.r(wn3Var);
             this.h = null;
         }
-        ml7 ml7Var = this.r;
-        if (ml7Var != null) {
-            bm.r(ml7Var);
+        pl7 pl7Var = this.r;
+        if (pl7Var != null) {
+            bm.r(pl7Var);
             this.r = null;
         }
         if (this.n >= 0) {
@@ -575,13 +575,13 @@ public abstract class lo3 extends zf9 {
                 ConnectionsManager.getInstance(this.t0).cancelRequest(this.T, true);
                 this.T = 0;
             }
-            if (trim == null || trim.length() < 4 || (wkc.h(this.t0).p() && ij7.s1(this.t0).J2())) {
+            if (trim == null || trim.length() < 4 || (dlc.h(this.t0).p() && lj7.s1(this.t0).J2())) {
                 this.S = null;
             } else {
                 TLRPC.TL_contacts_getSponsoredPeers tL_contacts_getSponsoredPeers = new TLRPC.TL_contacts_getSponsoredPeers();
                 this.S = trim;
                 tL_contacts_getSponsoredPeers.q = trim;
-                this.T = ConnectionsManager.getInstance(this.t0).sendRequest(tL_contacts_getSponsoredPeers, new tf((z5a) this, (byte) 19));
+                this.T = ConnectionsManager.getInstance(this.t0).sendRequest(tL_contacts_getSponsoredPeers, new tf((c6a) this, (byte) 19));
             }
         }
         if (TextUtils.isEmpty(trim)) {
@@ -602,17 +602,17 @@ public abstract class lo3 extends zf9 {
                 boolean z2 = z;
                 boolean z3 = i2 == 2 || i2 == 11;
                 boolean z4 = i2 == 0;
-                wl3 wl3Var = this.V;
-                eo3Var.h(null, true, true, z, z2, z3, 0L, z4, 0, 0, wl3Var != null ? wl3Var.a() : 0L, null);
+                xl3 xl3Var = this.V;
+                eo3Var.h(null, true, true, z, z2, z3, 0L, z4, 0, 0, xl3Var != null ? xl3Var.a() : 0L, null);
             }
             this.O = false;
             this.e0 = 0;
             this.E0 = 0;
             this.H0 = true;
             this.I0 = true;
-            wl3 wl3Var2 = this.V;
-            if (wl3Var2 != null) {
-                wl3Var2.d(false, true);
+            xl3 xl3Var2 = this.V;
+            if (xl3Var2 != null) {
+                xl3Var2.d(false, true);
             }
             if (this.i0 != 15) {
                 W(null);
@@ -622,9 +622,9 @@ public abstract class lo3 extends zf9 {
             f();
             this.z0.clear();
             this.A0 = false;
-            mk4 mk4Var = this.B0;
-            if (mk4Var != null) {
-                ((sj3) mk4Var).i(false, null, this.z0, false);
+            ok4 ok4Var = this.B0;
+            if (ok4Var != null) {
+                ((tj3) ok4Var).i(false, null, this.z0, false);
                 return;
             }
             return;
@@ -642,18 +642,18 @@ public abstract class lo3 extends zf9 {
                 this.K.clear();
                 ArrayList arrayList = this.k0.q;
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    this.K.add(((k4a) arrayList.get(i3)).a);
+                    this.K.add(((n4a) arrayList.get(i3)).a);
                 }
                 this.H0 = true;
                 this.I0 = true;
                 this.E0 = 0;
                 f();
-                wl3 wl3Var3 = this.V;
-                if (wl3Var3 != null) {
-                    wl3Var3.d(false, false);
+                xl3 xl3Var3 = this.V;
+                if (xl3Var3 != null) {
+                    xl3Var3.d(false, false);
                 }
             } else {
-                wl7.a0(eo3Var2.m).a.b(new j4a(eo3Var2, b));
+                zl7.a0(eo3Var2.m).a.b(new m4a(eo3Var2, b));
             }
         } else {
             this.K.clear();
@@ -664,9 +664,9 @@ public abstract class lo3 extends zf9 {
         this.H0 = true;
         this.I0 = true;
         f();
-        wl3 wl3Var4 = this.V;
-        if (wl3Var4 != null) {
-            wl3Var4.d(true, false);
+        xl3 xl3Var4 = this.V;
+        if (xl3Var4 != null) {
+            xl3Var4.d(true, false);
         }
         if (trim != null) {
             String trim2 = trim.trim();
@@ -677,34 +677,34 @@ public abstract class lo3 extends zf9 {
                     trim2.substring(indexOf + 1);
                 }
                 str2 = substring;
-                qr3 qr3Var = Utilities.g;
-                z5a z5aVar = (z5a) this;
-                wn3 wn3Var2 = new wn3(z5aVar, trim, i4, str, (byte) 0);
+                sr3 sr3Var = Utilities.g;
+                c6a c6aVar = (c6a) this;
+                wn3 wn3Var2 = new wn3(c6aVar, trim, i4, str, (byte) 0);
                 this.f = wn3Var2;
-                qr3Var.c(wn3Var2, 300L);
+                sr3Var.c(wn3Var2, 300L);
                 if (str2 == null) {
                     this.E0++;
-                    ml7 ml7Var2 = new ml7((Object) z5aVar, i4, (Object) str2, (byte) 20);
-                    this.r = ml7Var2;
-                    bm.g3(ml7Var2, 300L);
+                    pl7 pl7Var2 = new pl7((Object) c6aVar, i4, (Object) str2, (byte) 20);
+                    this.r = pl7Var2;
+                    bm.g3(pl7Var2, 300L);
                     return;
                 }
                 return;
             }
         }
         str2 = null;
-        qr3 qr3Var2 = Utilities.g;
-        z5a z5aVar2 = (z5a) this;
-        wn3 wn3Var22 = new wn3(z5aVar2, trim, i4, str, (byte) 0);
+        sr3 sr3Var2 = Utilities.g;
+        c6a c6aVar2 = (c6a) this;
+        wn3 wn3Var22 = new wn3(c6aVar2, trim, i4, str, (byte) 0);
         this.f = wn3Var22;
-        qr3Var2.c(wn3Var22, 300L);
+        sr3Var2.c(wn3Var22, 300L);
         if (str2 == null) {
         }
     }
 
     public final void U(int i, String str) {
-        wl3 wl3Var = this.V;
-        if (wl3Var == null || wl3Var.a() == 0 || this.W == 0) {
+        xl3 xl3Var = this.V;
+        if (xl3Var == null || xl3Var.a() == 0 || this.W == 0) {
             return;
         }
         if (TextUtils.isEmpty(this.a0) && TextUtils.isEmpty(str)) {
@@ -734,7 +734,7 @@ public abstract class lo3 extends zf9 {
             tL_messages_search.limit = 20;
             tL_messages_search.q = str;
             tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterEmpty();
-            tL_messages_search.peer = ij7.s1(i3).j1(a);
+            tL_messages_search.peer = lj7.s1(i3).j1(a);
             if (str.equals(this.a0) && !arrayList.isEmpty()) {
                 tL_messages_search.add_offset = arrayList.size();
             }
@@ -775,9 +775,9 @@ public abstract class lo3 extends zf9 {
             if (this.i0 == 15) {
                 int i4 = this.E0 - 1;
                 this.E0 = i4;
-                wl3 wl3Var = this.V;
-                if (wl3Var != null) {
-                    wl3Var.d(i4 > 0, true);
+                xl3 xl3Var = this.V;
+                if (xl3Var != null) {
+                    xl3Var.d(i4 > 0, true);
                     this.V.c();
                     return;
                 }
@@ -797,10 +797,10 @@ public abstract class lo3 extends zf9 {
                 this.d = false;
             }
             if (str.equals(this.a0) && this.b0 == this.c.a && !arrayList.isEmpty() && this.h0 == this.e0) {
-                xa7 xa7Var = (xa7) o40.h(1, arrayList);
-                tL_messages_searchGlobal.offset_id = xa7Var.f1();
+                ab7 ab7Var = (ab7) o40.h(1, arrayList);
+                tL_messages_searchGlobal.offset_id = ab7Var.f1();
                 tL_messages_searchGlobal.offset_rate = this.d0;
-                tL_messages_searchGlobal.offset_peer = ij7.s1(i3).j1(xa7.C1(xa7Var.k.peer_id));
+                tL_messages_searchGlobal.offset_peer = lj7.s1(i3).j1(ab7.C1(ab7Var.k.peer_id));
             } else {
                 tL_messages_searchGlobal.offset_rate = 0;
                 tL_messages_searchGlobal.offset_id = 0;
@@ -817,12 +817,12 @@ public abstract class lo3 extends zf9 {
     public final void W(String str) {
         ArrayList arrayList = this.G;
         arrayList.clear();
-        wl3 wl3Var = this.V;
-        if (wl3Var == null || wl3Var.a() == 0) {
+        xl3 xl3Var = this.V;
+        if (xl3Var == null || xl3Var.a() == 0) {
             return;
         }
         if (!TextUtils.isEmpty(str)) {
-            ArrayList l = ij7.s1(this.t0).j4.l(-this.V.a());
+            ArrayList l = lj7.s1(this.t0).j4.l(-this.V.a());
             String trim = str.trim();
             for (int i = 0; i < l.size(); i++) {
                 if (l.get(i) != null && ((TLRPC.TL_forumTopic) l.get(i)).title.toLowerCase().contains(trim)) {
@@ -834,7 +834,7 @@ public abstract class lo3 extends zf9 {
         f();
     }
 
-    @Override // fg9
+    @Override // ig9
     public final int b() {
         if (this.E0 == 3) {
             return 0;
@@ -905,7 +905,7 @@ public abstract class lo3 extends zf9 {
         return i;
     }
 
-    @Override // fg9
+    @Override // ig9
     public final long c(int i) {
         return i;
     }
@@ -919,7 +919,7 @@ public abstract class lo3 extends zf9 {
         if (r14 != r6) goto L134;
      */
     /* JADX WARN: Type inference failed for: r2v12, types: [boolean] */
-    @Override // fg9
+    @Override // ig9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -1050,15 +1050,15 @@ public abstract class lo3 extends zf9 {
     /* JADX WARN: Removed duplicated region for block: B:244:0x05a5  */
     /* JADX WARN: Removed duplicated region for block: B:304:0x06ab  */
     /* JADX WARN: Removed duplicated region for block: B:312:0x06d3  */
-    /* JADX WARN: Removed duplicated region for block: B:325:0x077f  */
-    /* JADX WARN: Removed duplicated region for block: B:328:0x078a  */
-    /* JADX WARN: Removed duplicated region for block: B:331:0x07b0  */
-    /* JADX WARN: Removed duplicated region for block: B:334:0x07b3  */
-    /* JADX WARN: Removed duplicated region for block: B:335:0x078d  */
-    /* JADX WARN: Removed duplicated region for block: B:336:0x0784  */
-    /* JADX WARN: Removed duplicated region for block: B:343:0x0726  */
-    /* JADX WARN: Removed duplicated region for block: B:349:0x0738  */
-    /* JADX WARN: Removed duplicated region for block: B:350:0x0748  */
+    /* JADX WARN: Removed duplicated region for block: B:325:0x077e  */
+    /* JADX WARN: Removed duplicated region for block: B:328:0x0789  */
+    /* JADX WARN: Removed duplicated region for block: B:331:0x07af  */
+    /* JADX WARN: Removed duplicated region for block: B:334:0x07b2  */
+    /* JADX WARN: Removed duplicated region for block: B:335:0x078c  */
+    /* JADX WARN: Removed duplicated region for block: B:336:0x0783  */
+    /* JADX WARN: Removed duplicated region for block: B:343:0x0725  */
+    /* JADX WARN: Removed duplicated region for block: B:349:0x0737  */
+    /* JADX WARN: Removed duplicated region for block: B:350:0x0746  */
     /* JADX WARN: Removed duplicated region for block: B:379:0x04d1  */
     /* JADX WARN: Removed duplicated region for block: B:382:0x04c2  */
     /* JADX WARN: Removed duplicated region for block: B:383:0x049c  */
@@ -1081,11 +1081,11 @@ public abstract class lo3 extends zf9 {
     /* JADX WARN: Type inference failed for: r7v35 */
     /* JADX WARN: Type inference failed for: r7v39 */
     /* JADX WARN: Type inference failed for: r7v5 */
-    @Override // fg9
+    @Override // ig9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(bh9 bh9Var, int i) {
+    public final void t(eh9 eh9Var, int i) {
         long j;
         boolean z;
         boolean z2;
@@ -1109,7 +1109,6 @@ public abstract class lo3 extends zf9 {
         CharSequence charSequence4;
         boolean z6;
         CharSequence charSequence5;
-        byte b;
         boolean z7;
         boolean z8;
         CharSequence charSequence6;
@@ -1124,8 +1123,8 @@ public abstract class lo3 extends zf9 {
         int i5;
         String str3;
         String str4;
-        final sb5 sb5Var;
-        final byte b2;
+        final ub5 ub5Var;
+        final byte b;
         ?? r72;
         Runnable runnable;
         SpannableStringBuilder spannableStringBuilder;
@@ -1137,8 +1136,8 @@ public abstract class lo3 extends zf9 {
         Runnable runnable2;
         String str6;
         int i6 = i;
-        int i7 = bh9Var.f;
-        View view = bh9Var.a;
+        int i7 = eh9Var.f;
+        View view = eh9Var.a;
         ArrayList arrayList3 = this.I;
         ArrayList arrayList4 = this.K;
         ArrayList arrayList5 = this.L;
@@ -1146,12 +1145,12 @@ public abstract class lo3 extends zf9 {
         int i8 = this.t0;
         ArrayList arrayList7 = this.G;
         eo3 eo3Var = this.k0;
-        final byte b3 = 1;
+        final byte b2 = 1;
         switch (i7) {
             case 0:
-                d49 d49Var = (d49) view;
-                xyb.h(vxb.X5, null, d49Var);
-                long dialogId = d49Var.getDialogId();
+                g49 g49Var = (g49) view;
+                ezb.h(cyb.X5, null, g49Var);
+                long dialogId = g49Var.getDialogId();
                 boolean N = N(i6);
                 Object I = I(i6);
                 boolean z11 = I instanceof TLRPC.TL_sponsoredPeer;
@@ -1174,12 +1173,12 @@ public abstract class lo3 extends zf9 {
                         }
                     }
                     j = dialogId;
-                    long n = ri3.n(tL_sponsoredPeer2.peer);
+                    long n = si3.n(tL_sponsoredPeer2.peer);
                     if (n >= 0) {
-                        user = ij7.s1(i8).X1(Long.valueOf(n));
+                        user = lj7.s1(i8).X1(Long.valueOf(n));
                         if (user != null) {
                             ArrayList<TLRPC.TL_username> arrayList8 = user.usernames;
-                            p = ri3.p(this.c0, user);
+                            p = si3.p(this.c0, user);
                             arrayList2 = arrayList8;
                             chat2 = null;
                             String str7 = p;
@@ -1200,10 +1199,10 @@ public abstract class lo3 extends zf9 {
                             z2 = z9;
                         }
                     } else {
-                        TLRPC.Chat M0 = ij7.s1(i8).M0(Long.valueOf(-n));
+                        TLRPC.Chat M0 = lj7.s1(i8).M0(Long.valueOf(-n));
                         if (M0 != null) {
                             ArrayList<TLRPC.TL_username> arrayList9 = M0.usernames;
-                            p = ri3.p(this.c0, M0);
+                            p = si3.p(this.c0, M0);
                             arrayList2 = arrayList9;
                             chat2 = M0;
                             user = null;
@@ -1234,7 +1233,7 @@ public abstract class lo3 extends zf9 {
                     }
                     if (O()) {
                         if (i6 < J()) {
-                            d49Var.M = i6 != J() + (-1);
+                            g49Var.M = i6 != J() + (-1);
                             z4 = true;
                         } else {
                             z4 = false;
@@ -1267,27 +1266,27 @@ public abstract class lo3 extends zf9 {
                     }
                     int size5 = (arrayList10.isEmpty() || !arrayList5.isEmpty()) ? arrayList5.size() + size2 + 1 : 0;
                     if (!z4) {
-                        d49Var.M = (i2 == (b() - J()) + (-1) || i2 == ((size3 + i11) + size4) + (-1) || i2 == (((size3 + size5) + size) + size4) + (-1)) ? false : true;
+                        g49Var.M = (i2 == (b() - J()) + (-1) || i2 == ((size3 + i11) + size4) + (-1) || i2 == (((size3 + size5) + size) + size4) + (-1)) ? false : true;
                     }
                     if (i2 >= 0 || i2 >= this.s.size() || user != null) {
                         charSequence = null;
                     } else {
                         charSequence = (CharSequence) this.H.get(i2);
-                        String p2 = klc.p(user);
+                        String p2 = rlc.p(user);
                         if (charSequence == null || user == null || p2 == null || !charSequence.toString().startsWith("@".concat(p2))) {
                             charSequence2 = charSequence;
                             charSequence = null;
                             if (charSequence == null) {
                                 String str8 = z4 ? this.x0 : eo3Var.c;
                                 if (!TextUtils.isEmpty(str8)) {
-                                    String m = user != null ? by2.m(0, user.first_name, user.last_name) : r7 != 0 ? r7.monoforum ? ms4.i(i8, r7, false) : r7.title : null;
+                                    String m = user != null ? by2.m(0, user.first_name, user.last_name) : r7 != 0 ? r7.monoforum ? os4.i(i8, r7, false) : r7.title : null;
                                     if (m == null || (B1 = bm.B1(m, str8)) == -1) {
                                         charSequence3 = charSequence;
                                         charSequence2 = charSequence2;
                                     } else {
                                         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(m);
                                         charSequence3 = charSequence;
-                                        spannableStringBuilder2.setSpan(new cs4(vxb.k6, null), B1, str8.length() + B1, 33);
+                                        spannableStringBuilder2.setSpan(new es4(cyb.k6, null), B1, str8.length() + B1, 33);
                                         charSequence2 = spannableStringBuilder2;
                                     }
                                     if (arrayList == null || arrayList.size() <= 1) {
@@ -1349,20 +1348,20 @@ public abstract class lo3 extends zf9 {
                                                 } else {
                                                     B12++;
                                                 }
-                                                spannableStringBuilder3.setSpan(new cs4(vxb.k6, null), B12, length + B12, 33);
+                                                spannableStringBuilder3.setSpan(new es4(cyb.k6, null), B12, length + B12, 33);
                                             }
                                             charSequence3 = spannableStringBuilder3;
                                         } catch (Exception e) {
-                                            zf4.g(e, true);
+                                            bg4.g(e, true);
                                             charSequence3 = str;
                                         }
                                     }
-                                    d49Var.y(false, false);
+                                    g49Var.y(false, false);
                                     if (user == null && user.id == this.m0 && this.i0 != 16) {
                                         tL_sponsoredPeer = null;
                                         charSequence4 = null;
                                         z6 = true;
-                                        charSequence5 = fi6.M0(2131745541, null);
+                                        charSequence5 = hi6.M0(2131745541, null);
                                     } else {
                                         tL_sponsoredPeer = null;
                                         charSequence4 = charSequence3;
@@ -1372,51 +1371,47 @@ public abstract class lo3 extends zf9 {
                                     CharSequence charSequence7 = charSequence5;
                                     if (r7 != 0 || r7.participants_count == 0) {
                                         if (user != null && user.bot && (i3 = user.bot_active_users) != 0) {
-                                            String H = fi6.H(' ', "BotUsersShort", i3);
+                                            String H = hi6.H(' ', "BotUsersShort", i3);
                                             if (!(charSequence4 instanceof SpannableStringBuilder)) {
                                                 ((SpannableStringBuilder) charSequence4).append((CharSequence) ", ").append((CharSequence) H);
                                             } else if (TextUtils.isEmpty(charSequence4)) {
-                                                b = 2;
                                                 z7 = true;
                                                 z8 = false;
                                                 charSequence6 = H;
                                             } else {
                                                 z8 = false;
                                                 z7 = true;
-                                                b = 2;
                                                 charSequence4 = TextUtils.concat(charSequence4, ", ", H);
                                                 charSequence6 = charSequence4;
                                             }
                                         }
-                                        b = 2;
                                         z7 = true;
                                         z8 = false;
                                         charSequence6 = charSequence4;
                                     } else {
-                                        String H2 = (!bf2.T(r7) || r7.megagroup) ? fi6.H(' ', "Members", r7.participants_count) : fi6.H(' ', "Subscribers", r7.participants_count);
+                                        String H2 = (!bf2.T(r7) || r7.megagroup) ? hi6.H(' ', "Members", r7.participants_count) : hi6.H(' ', "Subscribers", r7.participants_count);
                                         if (charSequence4 instanceof SpannableStringBuilder) {
                                             ((SpannableStringBuilder) charSequence4).append((CharSequence) ", ").append((CharSequence) H2);
                                         } else {
                                             charSequence4 = !TextUtils.isEmpty(charSequence4) ? TextUtils.concat(charSequence4, ", ", H2) : H2;
                                         }
                                         charSequence6 = charSequence4;
-                                        b = 2;
                                         z7 = true;
                                         z8 = false;
                                     }
-                                    sm3 sm3Var = new sm3(this, b);
-                                    d49Var.C0 = z4;
-                                    d49Var.D0 = sm3Var;
-                                    d49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
-                                    d49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
-                                    d49Var.z(user != null ? user : r7, encryptedChat, charSequence7, charSequence6, true, z6);
-                                    d49Var.y(this.V.a.K2.contains(Long.valueOf(d49Var.getDialogId())), j == d49Var.getDialogId() ? z7 : z8);
+                                    bi3 bi3Var = new bi3(this, (byte) 3);
+                                    g49Var.C0 = z4;
+                                    g49Var.D0 = bi3Var;
+                                    g49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
+                                    g49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
+                                    g49Var.z(user != null ? user : r7, encryptedChat, charSequence7, charSequence6, true, z6);
+                                    g49Var.y(this.V.a.K2.contains(Long.valueOf(g49Var.getDialogId())), j == g49Var.getDialogId() ? z7 : z8);
                                     break;
                                 }
                             }
                             charSequence3 = charSequence;
                             obj = I;
-                            d49Var.y(false, false);
+                            g49Var.y(false, false);
                             if (user == null) {
                             }
                             tL_sponsoredPeer = null;
@@ -1427,21 +1422,20 @@ public abstract class lo3 extends zf9 {
                             if (r7 != 0) {
                             }
                             if (user != null) {
-                                String H3 = fi6.H(' ', "BotUsersShort", i3);
+                                String H3 = hi6.H(' ', "BotUsersShort", i3);
                                 if (!(charSequence4 instanceof SpannableStringBuilder)) {
                                 }
                             }
-                            b = 2;
                             z7 = true;
                             z8 = false;
                             charSequence6 = charSequence4;
-                            sm3 sm3Var2 = new sm3(this, b);
-                            d49Var.C0 = z4;
-                            d49Var.D0 = sm3Var2;
-                            d49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
-                            d49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
-                            d49Var.z(user != null ? user : r7, encryptedChat, charSequence72, charSequence6, true, z6);
-                            d49Var.y(this.V.a.K2.contains(Long.valueOf(d49Var.getDialogId())), j == d49Var.getDialogId() ? z7 : z8);
+                            bi3 bi3Var2 = new bi3(this, (byte) 3);
+                            g49Var.C0 = z4;
+                            g49Var.D0 = bi3Var2;
+                            g49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
+                            g49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
+                            g49Var.z(user != null ? user : r7, encryptedChat, charSequence72, charSequence6, true, z6);
+                            g49Var.y(this.V.a.K2.contains(Long.valueOf(g49Var.getDialogId())), j == g49Var.getDialogId() ? z7 : z8);
                         }
                     }
                     charSequence2 = null;
@@ -1449,7 +1443,7 @@ public abstract class lo3 extends zf9 {
                     }
                     charSequence3 = charSequence;
                     obj = I;
-                    d49Var.y(false, false);
+                    g49Var.y(false, false);
                     if (user == null) {
                     }
                     tL_sponsoredPeer = null;
@@ -1461,23 +1455,22 @@ public abstract class lo3 extends zf9 {
                     }
                     if (user != null) {
                     }
-                    b = 2;
                     z7 = true;
                     z8 = false;
                     charSequence6 = charSequence4;
-                    sm3 sm3Var22 = new sm3(this, b);
-                    d49Var.C0 = z4;
-                    d49Var.D0 = sm3Var22;
-                    d49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
-                    d49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
-                    d49Var.z(user != null ? user : r7, encryptedChat, charSequence722, charSequence6, true, z6);
-                    d49Var.y(this.V.a.K2.contains(Long.valueOf(d49Var.getDialogId())), j == d49Var.getDialogId() ? z7 : z8);
+                    bi3 bi3Var22 = new bi3(this, (byte) 3);
+                    g49Var.C0 = z4;
+                    g49Var.D0 = bi3Var22;
+                    g49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
+                    g49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
+                    g49Var.z(user != null ? user : r7, encryptedChat, charSequence722, charSequence6, true, z6);
+                    g49Var.y(this.V.a.K2.contains(Long.valueOf(g49Var.getDialogId())), j == g49Var.getDialogId() ? z7 : z8);
                 } else {
                     j = dialogId;
                     if (I instanceof TLRPC.User) {
                         user = (TLRPC.User) I;
                         arrayList = user.usernames;
-                        str = ri3.p(this.c0, user);
+                        str = si3.p(this.c0, user);
                         z = z11;
                         z2 = N;
                         chat = null;
@@ -1485,12 +1478,12 @@ public abstract class lo3 extends zf9 {
                         if (I instanceof TLRPC.Chat) {
                             TLRPC.Chat chat3 = (TLRPC.Chat) I;
                             z = z11;
-                            TLRPC.Chat M02 = ij7.s1(i8).M0(Long.valueOf(chat3.id));
+                            TLRPC.Chat M02 = lj7.s1(i8).M0(Long.valueOf(chat3.id));
                             if (M02 != null) {
                                 chat3 = M02;
                             }
                             arrayList = chat3.usernames;
-                            str = ri3.p(this.c0, chat3);
+                            str = si3.p(this.c0, chat3);
                             z2 = N;
                             encryptedChat = null;
                             r7 = chat3;
@@ -1498,12 +1491,12 @@ public abstract class lo3 extends zf9 {
                         } else {
                             z = z11;
                             if (I instanceof TLRPC.EncryptedChat) {
-                                TLRPC.EncryptedChat a1 = ij7.s1(i8).a1(Integer.valueOf(((TLRPC.EncryptedChat) I).id));
+                                TLRPC.EncryptedChat a1 = lj7.s1(i8).a1(Integer.valueOf(((TLRPC.EncryptedChat) I).id));
                                 z2 = N;
                                 r7 = 0;
                                 str = null;
                                 encryptedChat = a1;
-                                user = ij7.s1(i8).X1(Long.valueOf(a1.user_id));
+                                user = lj7.s1(i8).X1(Long.valueOf(a1.user_id));
                                 arrayList = null;
                             } else {
                                 z2 = N;
@@ -1549,7 +1542,7 @@ public abstract class lo3 extends zf9 {
                         }
                         charSequence3 = charSequence;
                         obj = I;
-                        d49Var.y(false, false);
+                        g49Var.y(false, false);
                         if (user == null) {
                         }
                         tL_sponsoredPeer = null;
@@ -1561,17 +1554,16 @@ public abstract class lo3 extends zf9 {
                         }
                         if (user != null) {
                         }
-                        b = 2;
                         z7 = true;
                         z8 = false;
                         charSequence6 = charSequence4;
-                        sm3 sm3Var222 = new sm3(this, b);
-                        d49Var.C0 = z4;
-                        d49Var.D0 = sm3Var222;
-                        d49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
-                        d49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
-                        d49Var.z(user != null ? user : r7, encryptedChat, charSequence7222, charSequence6, true, z6);
-                        d49Var.y(this.V.a.K2.contains(Long.valueOf(d49Var.getDialogId())), j == d49Var.getDialogId() ? z7 : z8);
+                        bi3 bi3Var222 = new bi3(this, (byte) 3);
+                        g49Var.C0 = z4;
+                        g49Var.D0 = bi3Var222;
+                        g49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
+                        g49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
+                        g49Var.z(user != null ? user : r7, encryptedChat, charSequence7222, charSequence6, true, z6);
+                        g49Var.y(this.V.a.K2.contains(Long.valueOf(g49Var.getDialogId())), j == g49Var.getDialogId() ? z7 : z8);
                     }
                 }
                 encryptedChat = null;
@@ -1610,7 +1602,7 @@ public abstract class lo3 extends zf9 {
                 }
                 charSequence3 = charSequence;
                 obj = I;
-                d49Var.y(false, false);
+                g49Var.y(false, false);
                 if (user == null) {
                 }
                 tL_sponsoredPeer = null;
@@ -1622,25 +1614,24 @@ public abstract class lo3 extends zf9 {
                 }
                 if (user != null) {
                 }
-                b = 2;
                 z7 = true;
                 z8 = false;
                 charSequence6 = charSequence4;
-                sm3 sm3Var2222 = new sm3(this, b);
-                d49Var.C0 = z4;
-                d49Var.D0 = sm3Var2222;
-                d49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
-                d49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
-                d49Var.z(user != null ? user : r7, encryptedChat, charSequence72222, charSequence6, true, z6);
-                d49Var.y(this.V.a.K2.contains(Long.valueOf(d49Var.getDialogId())), j == d49Var.getDialogId() ? z7 : z8);
+                bi3 bi3Var2222 = new bi3(this, (byte) 3);
+                g49Var.C0 = z4;
+                g49Var.D0 = bi3Var2222;
+                g49Var.setOnSponsoredOptionsClick(new la2(this, (byte) 21));
+                g49Var.setAd(z5 ? (TLRPC.TL_sponsoredPeer) obj : tL_sponsoredPeer);
+                g49Var.z(user != null ? user : r7, encryptedChat, charSequence72222, charSequence6, true, z6);
+                g49Var.y(this.V.a.K2.contains(Long.valueOf(g49Var.getDialogId())), j == g49Var.getDialogId() ? z7 : z8);
                 break;
             case 1:
-                final sb5 sb5Var2 = (sb5) view;
+                final ub5 ub5Var2 = (ub5) view;
                 if (!arrayList4.isEmpty()) {
-                    String M03 = fi6.M0(2131749062, null);
-                    String M04 = fi6.M0(2131752058, null);
-                    final byte b4 = r6 ? (byte) 1 : (byte) 0;
-                    sb5Var2.b(M03, M04, new View.OnClickListener(this) { // from class: yn3
+                    String M03 = hi6.M0(2131749062, null);
+                    String M04 = hi6.M0(2131752058, null);
+                    final byte b3 = r6 ? (byte) 1 : (byte) 0;
+                    ub5Var2.b(M03, M04, new View.OnClickListener(this) { // from class: yn3
                         public final /* synthetic */ lo3 b;
 
                         {
@@ -1649,55 +1640,55 @@ public abstract class lo3 extends zf9 {
 
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view2) {
-                            byte b5 = b4;
+                            byte b4 = b3;
                             lo3 lo3Var = this.b;
-                            switch (b5) {
+                            switch (b4) {
                                 case 0:
-                                    wl3 wl3Var = lo3Var.V;
-                                    if (wl3Var != null) {
-                                        wl3Var.b();
+                                    xl3 xl3Var = lo3Var.V;
+                                    if (xl3Var != null) {
+                                        xl3Var.b();
                                         break;
                                     }
                                     break;
                                 case 1:
-                                    ul3 ul3Var = ((z5a) lo3Var).L0;
-                                    x5a x5aVar = ul3Var.y0;
-                                    z5a z5aVar = ul3Var.e0;
-                                    String str9 = z5aVar.E;
-                                    ArrayList arrayList13 = z5aVar.y;
-                                    int i14 = z5aVar.x;
-                                    int i15 = z5aVar.w;
-                                    ArrayList arrayList14 = x5aVar.R;
-                                    if (!TextUtils.equals(str9, x5aVar.b0)) {
-                                        x5aVar.W();
+                                    vl3 vl3Var = ((c6a) lo3Var).L0;
+                                    a6a a6aVar = vl3Var.y0;
+                                    c6a c6aVar = vl3Var.e0;
+                                    String str9 = c6aVar.E;
+                                    ArrayList arrayList13 = c6aVar.y;
+                                    int i14 = c6aVar.x;
+                                    int i15 = c6aVar.w;
+                                    ArrayList arrayList14 = a6aVar.R;
+                                    if (!TextUtils.equals(str9, a6aVar.b0)) {
+                                        a6aVar.W();
                                         arrayList14.clear();
                                         arrayList14.addAll(arrayList13);
-                                        x5aVar.Z = i15;
-                                        x5aVar.Y = i15 > arrayList13.size();
-                                        x5aVar.c0 = i14;
-                                        x5aVar.b0 = str9;
-                                        x5aVar.O(true);
+                                        a6aVar.Z = i15;
+                                        a6aVar.Y = i15 > arrayList13.size();
+                                        a6aVar.c0 = i14;
+                                        a6aVar.b0 = str9;
+                                        a6aVar.O(true);
                                     }
-                                    ul3Var.t0 = true;
-                                    ul3Var.w0.g1(0, 0);
-                                    ul3Var.S();
-                                    lsc lscVar = ul3Var.N;
-                                    if (lscVar != null && lscVar.getCurrentTabId() != 1) {
-                                        ul3Var.N.f(1, 1);
+                                    vl3Var.t0 = true;
+                                    vl3Var.w0.g1(0, 0);
+                                    vl3Var.S();
+                                    tsc tscVar = vl3Var.N;
+                                    if (tscVar != null && tscVar.getCurrentTabId() != 1) {
+                                        vl3Var.N.f(1, 1);
                                     }
-                                    x5aVar.Z(ul3Var.N0);
+                                    a6aVar.Z(vl3Var.N0);
                                     break;
                                 case 2:
-                                    wl3 wl3Var2 = lo3Var.V;
-                                    if (wl3Var2 != null) {
-                                        wl3Var2.b();
+                                    xl3 xl3Var2 = lo3Var.V;
+                                    if (xl3Var2 != null) {
+                                        xl3Var2.b();
                                         break;
                                     }
                                     break;
                                 default:
-                                    wl3 wl3Var3 = lo3Var.V;
-                                    if (wl3Var3 != null) {
-                                        wl3Var3.b();
+                                    xl3 xl3Var3 = lo3Var.V;
+                                    if (xl3Var3 != null) {
+                                        xl3Var3.b();
                                         break;
                                     }
                                     break;
@@ -1709,7 +1700,7 @@ public abstract class lo3 extends zf9 {
                     if (arrayList6.isEmpty()) {
                         i4 = i6;
                     } else if (i6 == 0) {
-                        sb5Var2.b(fi6.M0(2131746226, null), bm.H2(fi6.M0(2131746228, null), false, bm.M(-2.0f), bm.M(1.0f)), new View.OnClickListener(this) { // from class: yn3
+                        ub5Var2.b(hi6.M0(2131746226, null), bm.H2(hi6.M0(2131746228, null), false, bm.M(-2.0f), bm.M(1.0f)), new View.OnClickListener(this) { // from class: yn3
                             public final /* synthetic */ lo3 b;
 
                             {
@@ -1718,55 +1709,55 @@ public abstract class lo3 extends zf9 {
 
                             @Override // android.view.View.OnClickListener
                             public final void onClick(View view2) {
-                                byte b5 = b3;
+                                byte b4 = b2;
                                 lo3 lo3Var = this.b;
-                                switch (b5) {
+                                switch (b4) {
                                     case 0:
-                                        wl3 wl3Var = lo3Var.V;
-                                        if (wl3Var != null) {
-                                            wl3Var.b();
+                                        xl3 xl3Var = lo3Var.V;
+                                        if (xl3Var != null) {
+                                            xl3Var.b();
                                             break;
                                         }
                                         break;
                                     case 1:
-                                        ul3 ul3Var = ((z5a) lo3Var).L0;
-                                        x5a x5aVar = ul3Var.y0;
-                                        z5a z5aVar = ul3Var.e0;
-                                        String str9 = z5aVar.E;
-                                        ArrayList arrayList13 = z5aVar.y;
-                                        int i14 = z5aVar.x;
-                                        int i15 = z5aVar.w;
-                                        ArrayList arrayList14 = x5aVar.R;
-                                        if (!TextUtils.equals(str9, x5aVar.b0)) {
-                                            x5aVar.W();
+                                        vl3 vl3Var = ((c6a) lo3Var).L0;
+                                        a6a a6aVar = vl3Var.y0;
+                                        c6a c6aVar = vl3Var.e0;
+                                        String str9 = c6aVar.E;
+                                        ArrayList arrayList13 = c6aVar.y;
+                                        int i14 = c6aVar.x;
+                                        int i15 = c6aVar.w;
+                                        ArrayList arrayList14 = a6aVar.R;
+                                        if (!TextUtils.equals(str9, a6aVar.b0)) {
+                                            a6aVar.W();
                                             arrayList14.clear();
                                             arrayList14.addAll(arrayList13);
-                                            x5aVar.Z = i15;
-                                            x5aVar.Y = i15 > arrayList13.size();
-                                            x5aVar.c0 = i14;
-                                            x5aVar.b0 = str9;
-                                            x5aVar.O(true);
+                                            a6aVar.Z = i15;
+                                            a6aVar.Y = i15 > arrayList13.size();
+                                            a6aVar.c0 = i14;
+                                            a6aVar.b0 = str9;
+                                            a6aVar.O(true);
                                         }
-                                        ul3Var.t0 = true;
-                                        ul3Var.w0.g1(0, 0);
-                                        ul3Var.S();
-                                        lsc lscVar = ul3Var.N;
-                                        if (lscVar != null && lscVar.getCurrentTabId() != 1) {
-                                            ul3Var.N.f(1, 1);
+                                        vl3Var.t0 = true;
+                                        vl3Var.w0.g1(0, 0);
+                                        vl3Var.S();
+                                        tsc tscVar = vl3Var.N;
+                                        if (tscVar != null && tscVar.getCurrentTabId() != 1) {
+                                            vl3Var.N.f(1, 1);
                                         }
-                                        x5aVar.Z(ul3Var.N0);
+                                        a6aVar.Z(vl3Var.N0);
                                         break;
                                     case 2:
-                                        wl3 wl3Var2 = lo3Var.V;
-                                        if (wl3Var2 != null) {
-                                            wl3Var2.b();
+                                        xl3 xl3Var2 = lo3Var.V;
+                                        if (xl3Var2 != null) {
+                                            xl3Var2.b();
                                             break;
                                         }
                                         break;
                                     default:
-                                        wl3 wl3Var3 = lo3Var.V;
-                                        if (wl3Var3 != null) {
-                                            wl3Var3.b();
+                                        xl3 xl3Var3 = lo3Var.V;
+                                        if (xl3Var3 != null) {
+                                            xl3Var3.b();
                                             break;
                                         }
                                         break;
@@ -1786,14 +1777,14 @@ public abstract class lo3 extends zf9 {
                         if (i4 >= L) {
                             if (i4 != L || !O()) {
                                 if (i4 == J() + (arrayList7.isEmpty() ? 0 : arrayList7.size() + 1) + (arrayList15.isEmpty() ? 0 : arrayList15.size() + 1) && !this.s.isEmpty()) {
-                                    sb5Var2.setText(fi6.M0(2131745463, null));
+                                    ub5Var2.setText(hi6.M0(2131745463, null));
                                     break;
                                 } else {
                                     i4 -= J();
                                 }
                             } else if (!this.O) {
-                                final byte b5 = 2;
-                                sb5Var2.b(fi6.M0(2131746012, null), fi6.M0(2131752058, null), new View.OnClickListener(this) { // from class: yn3
+                                final byte b4 = 2;
+                                ub5Var2.b(hi6.M0(2131746012, null), hi6.M0(2131752058, null), new View.OnClickListener(this) { // from class: yn3
                                     public final /* synthetic */ lo3 b;
 
                                     {
@@ -1802,55 +1793,55 @@ public abstract class lo3 extends zf9 {
 
                                     @Override // android.view.View.OnClickListener
                                     public final void onClick(View view2) {
-                                        byte b52 = b5;
+                                        byte b42 = b4;
                                         lo3 lo3Var = this.b;
-                                        switch (b52) {
+                                        switch (b42) {
                                             case 0:
-                                                wl3 wl3Var = lo3Var.V;
-                                                if (wl3Var != null) {
-                                                    wl3Var.b();
+                                                xl3 xl3Var = lo3Var.V;
+                                                if (xl3Var != null) {
+                                                    xl3Var.b();
                                                     break;
                                                 }
                                                 break;
                                             case 1:
-                                                ul3 ul3Var = ((z5a) lo3Var).L0;
-                                                x5a x5aVar = ul3Var.y0;
-                                                z5a z5aVar = ul3Var.e0;
-                                                String str9 = z5aVar.E;
-                                                ArrayList arrayList132 = z5aVar.y;
-                                                int i14 = z5aVar.x;
-                                                int i15 = z5aVar.w;
-                                                ArrayList arrayList142 = x5aVar.R;
-                                                if (!TextUtils.equals(str9, x5aVar.b0)) {
-                                                    x5aVar.W();
+                                                vl3 vl3Var = ((c6a) lo3Var).L0;
+                                                a6a a6aVar = vl3Var.y0;
+                                                c6a c6aVar = vl3Var.e0;
+                                                String str9 = c6aVar.E;
+                                                ArrayList arrayList132 = c6aVar.y;
+                                                int i14 = c6aVar.x;
+                                                int i15 = c6aVar.w;
+                                                ArrayList arrayList142 = a6aVar.R;
+                                                if (!TextUtils.equals(str9, a6aVar.b0)) {
+                                                    a6aVar.W();
                                                     arrayList142.clear();
                                                     arrayList142.addAll(arrayList132);
-                                                    x5aVar.Z = i15;
-                                                    x5aVar.Y = i15 > arrayList132.size();
-                                                    x5aVar.c0 = i14;
-                                                    x5aVar.b0 = str9;
-                                                    x5aVar.O(true);
+                                                    a6aVar.Z = i15;
+                                                    a6aVar.Y = i15 > arrayList132.size();
+                                                    a6aVar.c0 = i14;
+                                                    a6aVar.b0 = str9;
+                                                    a6aVar.O(true);
                                                 }
-                                                ul3Var.t0 = true;
-                                                ul3Var.w0.g1(0, 0);
-                                                ul3Var.S();
-                                                lsc lscVar = ul3Var.N;
-                                                if (lscVar != null && lscVar.getCurrentTabId() != 1) {
-                                                    ul3Var.N.f(1, 1);
+                                                vl3Var.t0 = true;
+                                                vl3Var.w0.g1(0, 0);
+                                                vl3Var.S();
+                                                tsc tscVar = vl3Var.N;
+                                                if (tscVar != null && tscVar.getCurrentTabId() != 1) {
+                                                    vl3Var.N.f(1, 1);
                                                 }
-                                                x5aVar.Z(ul3Var.N0);
+                                                a6aVar.Z(vl3Var.N0);
                                                 break;
                                             case 2:
-                                                wl3 wl3Var2 = lo3Var.V;
-                                                if (wl3Var2 != null) {
-                                                    wl3Var2.b();
+                                                xl3 xl3Var2 = lo3Var.V;
+                                                if (xl3Var2 != null) {
+                                                    xl3Var2.b();
                                                     break;
                                                 }
                                                 break;
                                             default:
-                                                wl3 wl3Var3 = lo3Var.V;
-                                                if (wl3Var3 != null) {
-                                                    wl3Var3.b();
+                                                xl3 xl3Var3 = lo3Var.V;
+                                                if (xl3Var3 != null) {
+                                                    xl3Var3.b();
                                                     break;
                                                 }
                                                 break;
@@ -1859,8 +1850,8 @@ public abstract class lo3 extends zf9 {
                                 });
                                 break;
                             } else {
-                                final byte b6 = 3;
-                                sb5Var2.b(fi6.M0(2131746012, null), fi6.M0(2131752060, null), new View.OnClickListener(this) { // from class: yn3
+                                final byte b5 = 3;
+                                ub5Var2.b(hi6.M0(2131746012, null), hi6.M0(2131752060, null), new View.OnClickListener(this) { // from class: yn3
                                     public final /* synthetic */ lo3 b;
 
                                     {
@@ -1869,55 +1860,55 @@ public abstract class lo3 extends zf9 {
 
                                     @Override // android.view.View.OnClickListener
                                     public final void onClick(View view2) {
-                                        byte b52 = b6;
+                                        byte b42 = b5;
                                         lo3 lo3Var = this.b;
-                                        switch (b52) {
+                                        switch (b42) {
                                             case 0:
-                                                wl3 wl3Var = lo3Var.V;
-                                                if (wl3Var != null) {
-                                                    wl3Var.b();
+                                                xl3 xl3Var = lo3Var.V;
+                                                if (xl3Var != null) {
+                                                    xl3Var.b();
                                                     break;
                                                 }
                                                 break;
                                             case 1:
-                                                ul3 ul3Var = ((z5a) lo3Var).L0;
-                                                x5a x5aVar = ul3Var.y0;
-                                                z5a z5aVar = ul3Var.e0;
-                                                String str9 = z5aVar.E;
-                                                ArrayList arrayList132 = z5aVar.y;
-                                                int i14 = z5aVar.x;
-                                                int i15 = z5aVar.w;
-                                                ArrayList arrayList142 = x5aVar.R;
-                                                if (!TextUtils.equals(str9, x5aVar.b0)) {
-                                                    x5aVar.W();
+                                                vl3 vl3Var = ((c6a) lo3Var).L0;
+                                                a6a a6aVar = vl3Var.y0;
+                                                c6a c6aVar = vl3Var.e0;
+                                                String str9 = c6aVar.E;
+                                                ArrayList arrayList132 = c6aVar.y;
+                                                int i14 = c6aVar.x;
+                                                int i15 = c6aVar.w;
+                                                ArrayList arrayList142 = a6aVar.R;
+                                                if (!TextUtils.equals(str9, a6aVar.b0)) {
+                                                    a6aVar.W();
                                                     arrayList142.clear();
                                                     arrayList142.addAll(arrayList132);
-                                                    x5aVar.Z = i15;
-                                                    x5aVar.Y = i15 > arrayList132.size();
-                                                    x5aVar.c0 = i14;
-                                                    x5aVar.b0 = str9;
-                                                    x5aVar.O(true);
+                                                    a6aVar.Z = i15;
+                                                    a6aVar.Y = i15 > arrayList132.size();
+                                                    a6aVar.c0 = i14;
+                                                    a6aVar.b0 = str9;
+                                                    a6aVar.O(true);
                                                 }
-                                                ul3Var.t0 = true;
-                                                ul3Var.w0.g1(0, 0);
-                                                ul3Var.S();
-                                                lsc lscVar = ul3Var.N;
-                                                if (lscVar != null && lscVar.getCurrentTabId() != 1) {
-                                                    ul3Var.N.f(1, 1);
+                                                vl3Var.t0 = true;
+                                                vl3Var.w0.g1(0, 0);
+                                                vl3Var.S();
+                                                tsc tscVar = vl3Var.N;
+                                                if (tscVar != null && tscVar.getCurrentTabId() != 1) {
+                                                    vl3Var.N.f(1, 1);
                                                 }
-                                                x5aVar.Z(ul3Var.N0);
+                                                a6aVar.Z(vl3Var.N0);
                                                 break;
                                             case 2:
-                                                wl3 wl3Var2 = lo3Var.V;
-                                                if (wl3Var2 != null) {
-                                                    wl3Var2.b();
+                                                xl3 xl3Var2 = lo3Var.V;
+                                                if (xl3Var2 != null) {
+                                                    xl3Var2.b();
                                                     break;
                                                 }
                                                 break;
                                             default:
-                                                wl3 wl3Var3 = lo3Var.V;
-                                                if (wl3Var3 != null) {
-                                                    wl3Var3.b();
+                                                xl3 xl3Var3 = lo3Var.V;
+                                                if (xl3Var3 != null) {
+                                                    xl3Var3.b();
                                                     break;
                                                 }
                                                 break;
@@ -1927,7 +1918,7 @@ public abstract class lo3 extends zf9 {
                                 break;
                             }
                         } else {
-                            sb5Var2.setText(fi6.M0(2131752196, null));
+                            ub5Var2.setText(hi6.M0(2131752196, null));
                             break;
                         }
                     }
@@ -1958,7 +1949,7 @@ public abstract class lo3 extends zf9 {
                     } else {
                         if (i4 == 0) {
                             str3 = null;
-                            str6 = fi6.M0(2131743554, null);
+                            str6 = hi6.M0(2131743554, null);
                         } else {
                             str3 = null;
                             str6 = null;
@@ -1969,7 +1960,7 @@ public abstract class lo3 extends zf9 {
                     }
                     if (!arrayList15.isEmpty()) {
                         if (i4 == 0) {
-                            str4 = fi6.M0(2131748828, str3);
+                            str4 = hi6.M0(2131748828, str3);
                         }
                         i4 = zu2.i(i5, i4, arrayList15);
                     }
@@ -1978,12 +1969,12 @@ public abstract class lo3 extends zf9 {
                         if (i15 < 0 || i15 >= size10) {
                             int i16 = i15 - size10;
                             if (i16 < 0 || i16 >= size12) {
-                                sb5Var = sb5Var2;
+                                ub5Var = ub5Var2;
                                 r72 = null;
                                 if (this.V == null || i14 <= 0 || i16 - size12 > 1) {
                                     this.G0 = i16;
                                     SpannableStringBuilder H4 = H(this.c);
-                                    b2 = 1;
+                                    b = 1;
                                     Runnable runnable3 = new Runnable(this) { // from class: zn3
                                         public final /* synthetic */ lo3 b;
 
@@ -1993,22 +1984,22 @@ public abstract class lo3 extends zf9 {
 
                                         @Override // java.lang.Runnable
                                         public final void run() {
-                                            switch (b2) {
+                                            switch (b) {
                                                 case 0:
                                                     lo3 lo3Var = this.b;
                                                     boolean z12 = lo3Var.I0;
                                                     lo3Var.I0 = !z12;
-                                                    sb5Var.setRightText(fi6.M0(!z12 ? 2131744973 : 2131744974, null));
+                                                    ub5Var.setRightText(hi6.M0(!z12 ? 2131744973 : 2131744974, null));
                                                     lo3Var.f();
                                                     break;
                                                 default:
                                                     lo3 lo3Var2 = this.b;
-                                                    nm3 nm3Var = lo3Var2.s0;
-                                                    sb5 sb5Var3 = sb5Var;
-                                                    q06 K = q06.K(nm3Var, sb5Var3);
+                                                    om3 om3Var = lo3Var2.s0;
+                                                    ub5 ub5Var3 = ub5Var;
+                                                    s06 K = s06.K(om3Var, ub5Var3);
                                                     for (io3 io3Var : io3.values()) {
                                                         boolean z13 = io3Var.a == lo3Var2.c.a;
-                                                        K.h(new fh((Object) lo3Var2, z13, (Object) sb5Var3, (Object) io3Var, (byte) 15), fi6.M0(io3Var.b, null), z13);
+                                                        K.h(new fh((Object) lo3Var2, z13, (Object) ub5Var3, (Object) io3Var, (byte) 15), hi6.M0(io3Var.b, null), z13);
                                                     }
                                                     K.Y(5);
                                                     K.q0 = true;
@@ -2019,50 +2010,50 @@ public abstract class lo3 extends zf9 {
                                             }
                                         }
                                     };
-                                    str4 = fi6.M0(2131745396, null);
+                                    str4 = hi6.M0(2131745396, null);
                                     spannableStringBuilder = H4;
                                     runnable = runnable3;
                                 } else {
-                                    TLRPC.Chat M05 = ij7.s1(i8).M0(Long.valueOf(-this.V.a()));
+                                    TLRPC.Chat M05 = lj7.s1(i8).M0(Long.valueOf(-this.V.a()));
                                     if (M05 == null) {
                                         str5 = "null";
                                         c = 0;
                                     } else if (M05.monoforum) {
                                         c = 0;
-                                        str5 = ms4.i(i8, M05, false);
+                                        str5 = os4.i(i8, M05, false);
                                     } else {
                                         c = 0;
                                         str5 = M05.title;
                                     }
                                     Object[] objArr = new Object[1];
                                     objArr[c] = str5;
-                                    str4 = fi6.a0(null, null, 2131745384, objArr);
+                                    str4 = hi6.a0(null, null, 2131745384, objArr);
                                 }
                             } else {
                                 r72 = null;
-                                str4 = fi6.M0(2131749273, null);
+                                str4 = hi6.M0(2131749273, null);
                                 if (eo3Var.e.size() > 3) {
-                                    sb5Var = sb5Var2;
+                                    ub5Var = ub5Var2;
                                     z10 = this.H0;
                                     spannableStringBuilder = null;
-                                    obj2 = new jv6((Object) this, (Object) arrayList13, i, (Object) sb5Var, (byte) 20);
-                                    b2 = 1;
+                                    obj2 = new mv6((Object) this, (Object) arrayList13, i, (Object) ub5Var, (byte) 20);
+                                    b = 1;
                                     r0 = obj2;
                                 } else {
-                                    sb5Var = sb5Var2;
+                                    ub5Var = ub5Var2;
                                 }
                             }
                             SpannableStringBuilder spannableStringBuilder4 = r72;
                             spannableStringBuilder = spannableStringBuilder4;
                             z10 = false;
                             obj2 = spannableStringBuilder4;
-                            b2 = 1;
+                            b = 1;
                             r0 = obj2;
                         } else {
-                            str4 = fi6.M0(2131746925, null);
+                            str4 = hi6.M0(2131746925, null);
                             if (arrayList14.size() > 3) {
                                 z10 = this.I0;
-                                final byte b7 = 0;
+                                final byte b6 = 0;
                                 Runnable runnable4 = new Runnable(this) { // from class: zn3
                                     public final /* synthetic */ lo3 b;
 
@@ -2072,22 +2063,22 @@ public abstract class lo3 extends zf9 {
 
                                     @Override // java.lang.Runnable
                                     public final void run() {
-                                        switch (b7) {
+                                        switch (b6) {
                                             case 0:
                                                 lo3 lo3Var = this.b;
                                                 boolean z12 = lo3Var.I0;
                                                 lo3Var.I0 = !z12;
-                                                sb5Var2.setRightText(fi6.M0(!z12 ? 2131744973 : 2131744974, null));
+                                                ub5Var2.setRightText(hi6.M0(!z12 ? 2131744973 : 2131744974, null));
                                                 lo3Var.f();
                                                 break;
                                             default:
                                                 lo3 lo3Var2 = this.b;
-                                                nm3 nm3Var = lo3Var2.s0;
-                                                sb5 sb5Var3 = sb5Var2;
-                                                q06 K = q06.K(nm3Var, sb5Var3);
+                                                om3 om3Var = lo3Var2.s0;
+                                                ub5 ub5Var3 = ub5Var2;
+                                                s06 K = s06.K(om3Var, ub5Var3);
                                                 for (io3 io3Var : io3.values()) {
                                                     boolean z13 = io3Var.a == lo3Var2.c.a;
-                                                    K.h(new fh((Object) lo3Var2, z13, (Object) sb5Var3, (Object) io3Var, (byte) 15), fi6.M0(io3Var.b, null), z13);
+                                                    K.h(new fh((Object) lo3Var2, z13, (Object) ub5Var3, (Object) io3Var, (byte) 15), hi6.M0(io3Var.b, null), z13);
                                                 }
                                                 K.Y(5);
                                                 K.q0 = true;
@@ -2098,36 +2089,36 @@ public abstract class lo3 extends zf9 {
                                         }
                                     }
                                 };
-                                sb5Var = sb5Var2;
+                                ub5Var = ub5Var2;
                                 runnable2 = runnable4;
                                 spannableStringBuilder = null;
                             } else {
-                                sb5Var = sb5Var2;
+                                ub5Var = ub5Var2;
                                 runnable2 = null;
                                 spannableStringBuilder = null;
                                 z10 = false;
                             }
-                            b2 = 1;
+                            b = 1;
                             r72 = null;
                             r0 = runnable2;
                         }
                         if (r0 == 0) {
                             if (spannableStringBuilder == null) {
-                                sb5Var.b(str4, fi6.M0(z10 ? 2131744973 : 2131744974, r72), new xn3(r0, (byte) 0));
-                                sb5Var.setRightTextMargin(16);
+                                ub5Var.b(str4, hi6.M0(z10 ? 2131744973 : 2131744974, r72), new xn3(r0, (byte) 0));
+                                ub5Var.setRightTextMargin(16);
                                 break;
                             } else {
-                                sb5Var.b(str4, spannableStringBuilder, new xn3(r0, b2));
-                                sb5Var.setRightTextMargin(6);
+                                ub5Var.b(str4, spannableStringBuilder, new xn3(r0, b));
+                                ub5Var.setRightTextMargin(6);
                                 break;
                             }
                         } else {
-                            sb5Var.setText(str4);
+                            ub5Var.setText(str4);
                             break;
                         }
                     } else {
-                        sb5Var = sb5Var2;
-                        b2 = 1;
+                        ub5Var = ub5Var2;
+                        b = 1;
                         r72 = null;
                         runnable = null;
                         spannableStringBuilder = null;
@@ -2140,146 +2131,146 @@ public abstract class lo3 extends zf9 {
                 break;
             case 2:
             case 9:
-                ji3 ji3Var = (ji3) view;
-                xyb.h(vxb.X5, null, ji3Var);
-                ji3Var.s2 = i6 != b() - 1;
-                xa7 xa7Var = (xa7) I(i6);
-                ji3Var.O = arrayList3.contains(xa7Var);
-                if (xa7Var != null) {
-                    ji3Var.d0(xa7.B0(xa7Var.k), xa7Var, xa7Var.k.date, false, false);
+                ki3 ki3Var = (ki3) view;
+                ezb.h(cyb.X5, null, ki3Var);
+                ki3Var.s2 = i6 != b() - 1;
+                ab7 ab7Var = (ab7) I(i6);
+                ki3Var.O = arrayList3.contains(ab7Var);
+                if (ab7Var != null) {
+                    ki3Var.d0(ab7.B0(ab7Var.k), ab7Var, ab7Var.k.date, false, false);
                     break;
                 } else {
-                    ji3Var.d0(0L, null, 0, false, false);
+                    ki3Var.d0(0L, null, 0, false, false);
                     break;
                 }
             case 3:
-                ((b8c) view).setTopic((TLRPC.TL_forumTopic) I(i6));
+                ((i8c) view).setTopic((TLRPC.TL_forumTopic) I(i6));
                 break;
             case 5:
-                el5 el5Var = (el5) view;
-                xyb.h(vxb.X5, null, el5Var);
-                el5Var.setText((CharSequence) arrayList4.get(i6 - 1));
-                el5Var.setNeedDivider(i6 != arrayList4.size());
+                gl5 gl5Var = (gl5) view;
+                ezb.h(cyb.X5, null, gl5Var);
+                gl5Var.setText((CharSequence) arrayList4.get(i6 - 1));
+                gl5Var.setNeedDivider(i6 != arrayList4.size());
                 break;
             case 6:
-                ((go3) ((ag9) view).getAdapter()).f();
+                ((go3) ((dg9) view).getAdapter()).f();
                 break;
             case 7:
                 String str9 = (String) I(i6);
-                pub pubVar = (pub) view;
-                pubVar.g(-1, vxb.i6);
-                pubVar.k(fi6.a0("AddContactByPhone", null, 2131754445, sf8.g().f("+" + str9)), false);
+                wub wubVar = (wub) view;
+                wubVar.g(-1, cyb.i6);
+                wubVar.k(hi6.a0("AddContactByPhone", null, 2131754445, vf8.g().f("+" + str9)), false);
                 break;
             case 8:
-                d49 d49Var2 = (d49) view;
+                g49 g49Var2 = (g49) view;
                 yx2 yx2Var = (yx2) I(i6);
-                d49Var2.z(yx2Var, null, by2.m(0, yx2Var.i, yx2Var.j), c4c.k(new StringBuilder("+"), (String) yx2Var.g.get(0), sf8.g()), false, false);
+                g49Var2.z(yx2Var, null, by2.m(0, yx2Var.i, yx2Var.j), j4c.k(new StringBuilder("+"), (String) yx2Var.g.get(0), vf8.g()), false, false);
                 break;
         }
     }
 
-    @Override // fg9
-    public final bh9 x(ViewGroup viewGroup, int i) {
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
         View view;
         int i2 = this.i0;
         boolean z = true;
-        rxb rxbVar = null;
+        yxb yxbVar = null;
         Activity activity = this.e;
         switch (i) {
             case 0:
-                d49 d49Var = new d49(activity, null);
-                d49Var.m0 = i2 == 3;
-                view = d49Var;
+                g49 g49Var = new g49(activity, null);
+                g49Var.m0 = i2 == 3;
+                view = g49Var;
                 break;
             case 1:
-                view = new sb5(activity, null);
+                view = new ub5(activity, null);
                 break;
             case 2:
             case 9:
                 view = new fo3(false ? 1 : 0, activity, z);
                 break;
             case 3:
-                view = new b8c(activity);
+                view = new i8c(activity);
                 break;
             case 4:
-                oo4 oo4Var = new oo4(activity, null);
-                oo4Var.setViewType(1);
-                oo4Var.setIsSingleCell(true);
-                view = oo4Var;
+                qo4 qo4Var = new qo4(activity, null);
+                qo4Var.setViewType(1);
+                qo4Var.setIsSingleCell(true);
+                view = qo4Var;
                 break;
             case 5:
-                el5 el5Var = new el5(activity);
-                el5Var.setGravity(16);
-                el5Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
-                el5Var.setTextSize(1, 17.0f);
-                xyb.X(el5Var, vxb.A6, null);
-                view = el5Var;
+                gl5 gl5Var = new gl5(activity);
+                gl5Var.setGravity(16);
+                gl5Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+                gl5Var.setTextSize(1, 17.0f);
+                ezb.X(gl5Var, cyb.A6, null);
+                view = gl5Var;
                 break;
             case 6:
-                lyb lybVar = new lyb(activity, rxbVar, (byte) 6);
-                xyb.l(lybVar, 20, vxb.c6, null);
-                lybVar.setTag(9);
-                lybVar.setItemAnimator(null);
-                lybVar.setLayoutAnimation(null);
+                syb sybVar = new syb(activity, yxbVar, (byte) 6);
+                ezb.l(sybVar, 20, cyb.c6, null);
+                sybVar.setTag(9);
+                sybVar.setItemAnimator(null);
+                sybVar.setLayoutAnimation(null);
                 ys ysVar = new ys((byte) 5);
                 ysVar.i1(0);
-                lybVar.setLayoutManager(ysVar);
-                lybVar.setAdapter(new go3(this.t0, null, this.e, false, i2 == 3));
-                lybVar.setOnItemClickListener(new u(this, (byte) 21));
-                lybVar.setOnItemLongClickListener(new do3(this));
-                this.l0 = lybVar;
-                view = lybVar;
+                sybVar.setLayoutManager(ysVar);
+                sybVar.setAdapter(new go3(this.t0, null, this.e, false, i2 == 3));
+                sybVar.setOnItemClickListener(new u(this, (byte) 21));
+                sybVar.setOnItemLongClickListener(new do3(this));
+                this.l0 = sybVar;
+                view = sybVar;
                 break;
             case 7:
             default:
-                view = new pub(16, activity, false);
+                view = new wub(16, activity, false);
                 break;
             case 8:
-                view = new d49(activity, null);
+                view = new g49(activity, null);
                 break;
             case 10:
-                jyb jybVar = new jyb(activity, (byte) 4);
-                jybVar.setOrientation(1);
+                qyb qybVar = new qyb(activity, (byte) 4);
+                qybVar.setOrientation(1);
                 mf0 mf0Var = new mf0(activity);
-                mf0Var.setImageDrawable(new ab9(R.raw.utyan_empty, bm.M(120.0f), bm.M(120.0f)));
-                jybVar.addView(mf0Var, x2f.t(ov7.E1, ov7.E1, 1, 0, 27, 0, 0));
+                mf0Var.setImageDrawable(new db9(R.raw.utyan_empty, bm.M(120.0f), bm.M(120.0f)));
+                qybVar.addView(mf0Var, h3f.t(rv7.E1, rv7.E1, 1, 0, 27, 0, 0));
                 TextView textView = new TextView(activity);
                 textView.setTextSize(1, 17.0f);
-                int i3 = vxb.A6;
-                xyb.X(textView, i3, null);
+                int i3 = cyb.A6;
+                ezb.X(textView, i3, null);
                 textView.setTypeface(bm.o());
-                textView.setText(fi6.M0(2131745389, null));
+                textView.setText(hi6.M0(2131745389, null));
                 textView.setGravity(17);
-                jybVar.addView(textView, x2f.t(-1, -2, 1, 0, 8, 0, 9));
+                qybVar.addView(textView, h3f.t(-1, -2, 1, 0, 8, 0, 9));
                 TextView textView2 = new TextView(activity);
-                jybVar.b = textView2;
+                qybVar.b = textView2;
                 textView2.setTextSize(1, 14.0f);
-                xyb.X(textView2, i3, null);
-                textView2.setText(fi6.a0(null, null, 2131745390, ""));
+                ezb.X(textView2, i3, null);
+                textView2.setText(hi6.a0(null, null, 2131745390, ""));
                 textView2.setGravity(17);
-                jybVar.addView(textView2, x2f.t(-1, -2, 1, 0, 0, 0, 14));
+                qybVar.addView(textView2, h3f.t(-1, -2, 1, 0, 0, 0, 14));
                 TextView textView3 = new TextView(activity);
                 textView3.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), bm.M(4.0f));
                 zu2.p(14.0f, 1, 2131745391, textView3, null);
-                int i4 = vxb.xi;
-                xyb.X(textView3, i4, null);
-                int p1 = vxb.p1(0.15f, vxb.v0(null, i4, false));
-                tv9 g0 = vxb.g0(6, 6, 6, 6, 0, p1, p1);
-                tyb K = xyb.K(0.15f, i4);
+                int i4 = cyb.xi;
+                ezb.X(textView3, i4, null);
+                int p1 = cyb.p1(0.15f, cyb.v0(null, i4, false));
+                wv9 g0 = cyb.g0(6, 6, 6, 6, 0, p1, p1);
+                azb K = ezb.K(0.15f, i4);
                 textView3.setBackground(g0);
-                xyb.j(textView3, g0, null, K, null);
+                ezb.j(textView3, g0, null, K, null);
                 textView3.setOnClickListener(new vh3(new xf3(this, (byte) 14), (byte) 4));
-                jybVar.addView(textView3, x2f.t(-2, -2, 1, 0, 0, 0, 38));
-                this.F0 = jybVar;
-                textView2.setText(fi6.a0(null, null, 2131745390, this.a0));
-                view = jybVar;
+                qybVar.addView(textView3, h3f.t(-2, -2, 1, 0, 0, 0, 38));
+                this.F0 = qybVar;
+                textView2.setText(hi6.a0(null, null, 2131745390, this.a0));
+                view = qybVar;
                 break;
         }
         if (i == 5) {
-            view.setLayoutParams(new ng9(-1, bm.M(86.0f)));
+            view.setLayoutParams(new qg9(-1, bm.M(86.0f)));
         } else {
-            view.setLayoutParams(new ng9(-1, -2));
+            view.setLayoutParams(new qg9(-1, -2));
         }
-        return new kf9(view);
+        return new nf9(view);
     }
 }

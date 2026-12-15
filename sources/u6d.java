@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public interface u6d {
-    boolean a(yd3 yd3Var, long j);
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.WallpapersListActivity;
 
-    void b(long j);
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u6d implements vd, v0c {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    void c(int i, long j);
+    public /* synthetic */ u6d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
+    }
+
+    @Override // v0c
+    public final void a(TLRPC.WallPaper wallPaper) {
+        this.a.removeSelfFromStack();
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        this.a.D0();
+    }
 }

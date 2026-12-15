@@ -5,7 +5,7 @@ import java.io.StringReader;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class ul1 {
     public final char[] a;
@@ -22,7 +22,7 @@ public final class ul1 {
         str.getClass();
         this.h = new String[128];
         if (!stringReader.markSupported()) {
-            ei6.j("Must be true");
+            gi6.j("Must be true");
             throw null;
         }
         this.b = stringReader;

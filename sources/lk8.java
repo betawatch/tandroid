@@ -1,39 +1,36 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class lk8 extends ro4 {
-    public final /* synthetic */ vl4 e;
-    public final /* synthetic */ PhotoViewer f;
+public final class lk8 extends ViewOutlineProvider {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lk8(PhotoViewer photoViewer, vl4 vl4Var) {
-        super(false);
-        this.f = photoViewer;
-        this.e = vl4Var;
+    public /* synthetic */ lk8(Object obj, float f, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = f;
     }
 
-    @Override // n7a
-    public final CharSequence d() {
-        PhotoViewer photoViewer = this.f;
-        int[] iArr = photoViewer.m3;
-        String str = fi6.G(iArr[0], "Minutes", new Object[0]) + ' ' + fi6.G(iArr[1], "Seconds", new Object[0]);
-        int[] iArr2 = photoViewer.n3;
-        return fi6.a0("AccDescrPlayerDuration", null, 2131754801, str, fi6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + fi6.G(iArr2[1], "Seconds", new Object[0]));
-    }
-
-    @Override // ro4
-    public final float k() {
-        return this.f.q3.c();
-    }
-
-    @Override // ro4
-    public final void l(float f) {
-        this.e.f(f);
-        PhotoViewer photoViewer = this.f;
-        photoViewer.q3.h(false, f);
-        photoViewer.r3.invalidate();
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        float f = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * bm.M(10.0f) * ((Float) ((ValueAnimator) obj).getAnimatedValue()).floatValue());
+                break;
+            default:
+                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), (1.0f / f) * bm.M(10.0f) * (1.0f - ((PhotoViewer) obj).X));
+                break;
+        }
     }
 }

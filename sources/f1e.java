@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class f1e implements cz7 {
-    public static final f1e a = new f1e();
-
-    static {
-        c4c.y(c4c.n(qmd.class, new nld(1)));
+public abstract class f1e {
+    public boolean a(b4 b4Var, w3 w3Var, w3 w3Var2) {
+        synchronized (b4Var) {
+            if (b4Var.b != w3Var) {
+                return false;
+            }
+            b4Var.b = w3Var2;
+            return true;
+        }
     }
 
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public boolean b(b4 b4Var, Object obj, Object obj2) {
+        synchronized (b4Var) {
+            if (b4Var.a != obj) {
+                return false;
+            }
+            b4Var.a = obj2;
+            return true;
         }
-        throw null;
+    }
+
+    public boolean c(b4 b4Var, a4 a4Var, a4 a4Var2) {
+        synchronized (b4Var) {
+            if (b4Var.c != a4Var) {
+                return false;
+            }
+            b4Var.c = a4Var2;
+            return true;
+        }
+    }
+
+    public void d(a4 a4Var, a4 a4Var2) {
+        a4Var.b = a4Var2;
+    }
+
+    public void e(a4 a4Var, Thread thread) {
+        a4Var.a = thread;
     }
 }

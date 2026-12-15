@@ -1,23 +1,50 @@
 // default package
 
-import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes3.dex */
-public final class fx3 extends Dialog {
-    public final /* synthetic */ zv0 a;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class fx3 extends o54 {
+    public int V2;
+    public boolean W2;
+    public boolean X2;
+    public final /* synthetic */ lx3 Y2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fx3(zv0 zv0Var, Context context) {
-        super(context);
-        this.a = zv0Var;
+    public fx3(lx3 lx3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, yxb yxbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, yxbVar, false, z4);
+        this.Y2 = lx3Var;
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        gx3 gx3Var = (gx3) this.a.b;
-        gx3Var.a.m(false);
-        gx3Var.a.f();
+    @Override // o54, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        lx3 lx3Var = this.Y2;
+        int i = lx3Var.L;
+        if (i == 2 || i == 3) {
+            lx3Var.h(canvas, this);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // o54, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        lx3 lx3Var = this.Y2;
+        if (lx3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.W2 && lx3Var.y) {
+                this.X2 = true;
+            }
+            if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                ct8.u(animate().translationY(0.0f), kb.w, 250L);
+                this.X2 = false;
+            }
+            this.W2 = lx3Var.y;
+            this.V2 = i6;
+        }
     }
 }

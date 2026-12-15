@@ -1,59 +1,42 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class he7 implements RequestDelegate {
+public final /* synthetic */ class he7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ij7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ lj7 b;
+    public final /* synthetic */ TL_update.TL_updatePeerBlocked c;
 
-    public /* synthetic */ he7(ij7 ij7Var, long j, long j2, byte b) {
+    public /* synthetic */ he7(lj7 lj7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
         this.a = b;
-        this.b = ij7Var;
-        this.c = j;
-        this.d = j2;
+        this.b = lj7Var;
+        this.c = tL_updatePeerBlocked;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        long j = this.d;
-        long j2 = this.c;
+        byte b2 = 1;
+        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
+        lj7 lj7Var = this.b;
         switch (b) {
             case 0:
-                ij7 ij7Var = this.b;
-                if (tL_error == null) {
-                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
-                    ij7Var.W3(tL_messages_affectedMessages.pts, tL_messages_affectedMessages.pts_count, j2);
-                }
-                if (j != 0) {
-                    ij7Var.getMessagesStorage().t1(j);
-                    break;
-                }
+                bm.f3(new he7(lj7Var, tL_updatePeerBlocked, b2));
                 break;
             default:
-                ij7 ij7Var2 = this.b;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
-                    if (!tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        TLRPC.TL_dialog tL_dialog = (TLRPC.TL_dialog) tL_messages_peerDialogs.dialogs.get(0);
-                        TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
-                        tL_messages_dialogs.dialogs.addAll(tL_messages_peerDialogs.dialogs);
-                        tL_messages_dialogs.messages.addAll(tL_messages_peerDialogs.messages);
-                        tL_messages_dialogs.users.addAll(tL_messages_peerDialogs.users);
-                        tL_messages_dialogs.chats.addAll(tL_messages_peerDialogs.chats);
-                        ij7Var2.U3(tL_messages_dialogs, null, null, tL_dialog.folder_id, 0, 1, ij7Var2.J4, false, false, false);
-                    }
+                long C1 = ab7.C1(tL_updatePeerBlocked.peer_id);
+                boolean z = tL_updatePeerBlocked.blocked;
+                LongSparseIntArray longSparseIntArray = lj7Var.z0;
+                if (!z) {
+                    longSparseIntArray.delete(C1);
+                } else if (longSparseIntArray.indexOfKey(C1) < 0) {
+                    longSparseIntArray.put(C1, 1);
                 }
-                if (j2 != 0) {
-                    ij7Var2.getMessagesStorage().t1(j2);
-                }
-                ij7Var2.V0.e(j);
+                lj7Var.getNotificationCenter().k(46, new Object[0]);
+                lj7Var.O1().m0(C1, tL_updatePeerBlocked.blocked_my_stories_from, false);
                 break;
         }
     }

@@ -1,12 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public abstract class i3f {
-    public static final void a(int i) {
-        if (i >= 1) {
-            return;
-        }
-        gja.j(ms9.j(i, "Expected positive parallelism level, but got "));
+    public static w86 a(qv4 qv4Var) {
+        zl5 zl5Var = zl5.d;
+        o1a o1aVar = new o1a();
+        o1aVar.a = qv4Var;
+        o1aVar.b = zl5Var;
+        return o1aVar;
+    }
+
+    public static uqb b(qv4 qv4Var) {
+        qv4Var.getClass();
+        return new uqb(qv4Var);
     }
 }

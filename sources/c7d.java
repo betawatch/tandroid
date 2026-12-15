@@ -1,81 +1,215 @@
 // default package
 
-import java.math.BigInteger;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.SecureRandom;
-import java.util.Arrays;
-import javax.crypto.Cipher;
-import javax.crypto.spec.GCMParameterSpec;
-import javax.crypto.spec.SecretKeySpec;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public abstract class c7d {
-    public static final BigInteger a = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF", 16);
-    public static final BigInteger b = BigInteger.valueOf(2);
-    public static vy0 c;
-    public static mo2 d;
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public final class c7d extends cg9 {
+    public xxc E;
+    public final /* synthetic */ WallpapersListActivity F;
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public final HashMap e = new HashMap();
+    public boolean f = true;
+    public String h;
+    public String n;
+    public String r;
+    public int s;
+    public int w;
+    public boolean x;
+    public String y;
 
-    public static byte[] a(mo2 mo2Var, String str, int i, boolean z) {
-        byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-        ByteBuffer allocate = ByteBuffer.allocate(bytes.length + 9);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.putInt(bytes.length);
-        allocate.put(bytes);
-        allocate.putInt(i);
-        allocate.put(z ? (byte) 1 : (byte) 0);
-        byte[] array = allocate.array();
-        byte[] bArr = new byte[12];
-        new SecureRandom().nextBytes(bArr);
-        byte[] bArr2 = (byte[]) mo2Var.f;
-        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(1, new SecretKeySpec(bArr2, "AES"), new GCMParameterSpec(128, bArr));
-        byte[] doFinal = cipher.doFinal(array);
-        byte[] bArr3 = new byte[doFinal.length + 28];
-        System.arraycopy((byte[]) mo2Var.b, 0, bArr3, 0, 16);
-        System.arraycopy(bArr, 0, bArr3, 16, 12);
-        System.arraycopy(doFinal, 0, bArr3, 28, doFinal.length);
-        return bArr3;
+    public c7d(WallpapersListActivity wallpapersListActivity, Context context) {
+        this.F = wallpapersListActivity;
+        this.c = context;
     }
 
-    public static byte[] b(BigInteger bigInteger) {
-        byte[] byteArray = bigInteger.toByteArray();
-        if (byteArray.length == 256) {
-            return byteArray;
-        }
-        if (byteArray.length == 257 && byteArray[0] == 0) {
-            return Arrays.copyOfRange(byteArray, 1, byteArray.length);
-        }
-        if (byteArray.length >= 256) {
-            oad.d(byteArray.length, "unexpected DH value size ");
-            return null;
-        }
-        byte[] bArr = new byte[256];
-        System.arraycopy(byteArray, 0, bArr, 256 - byteArray.length, byteArray.length);
-        return bArr;
+    @Override // cg9
+    public final boolean D(eh9 eh9Var) {
+        return eh9Var.f != 2;
     }
 
-    public static String c(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b2 : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b2)));
+    public final void E(String str, boolean z) {
+        int i;
+        if (str != null && this.n != null) {
+            str = d37.o(this.n, " ", str, new StringBuilder("#color"));
         }
-        return sb.toString();
-    }
-
-    public static byte[] d(byte[]... bArr) {
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            for (byte[] bArr2 : bArr) {
-                messageDigest.update(bArr2);
+        xxc xxcVar = this.E;
+        if (xxcVar != null) {
+            bm.r(xxcVar);
+            this.E = null;
+        }
+        boolean isEmpty = TextUtils.isEmpty(str);
+        HashMap hashMap = this.e;
+        ArrayList arrayList = this.d;
+        WallpapersListActivity wallpapersListActivity = this.F;
+        if (isEmpty) {
+            arrayList.clear();
+            hashMap.clear();
+            this.f = true;
+            this.h = null;
+            if (this.s != 0) {
+                i = ((e) wallpapersListActivity).currentAccount;
+                ConnectionsManager.getInstance(i).cancelRequest(this.s, true);
+                this.s = 0;
             }
-            return messageDigest.digest();
-        } catch (Exception e) {
-            irb.c(e);
-            return null;
+            wallpapersListActivity.L.c();
+        } else {
+            wallpapersListActivity.L.b();
+            if (z) {
+                arrayList.clear();
+                hashMap.clear();
+                this.f = true;
+                F(str, "", true);
+                this.h = str;
+                f();
+            } else {
+                xxc xxcVar2 = new xxc(this, str, (byte) 24);
+                this.E = xxcVar2;
+                bm.g3(xxcVar2, 500L);
+            }
         }
+        f();
+    }
+
+    public final void F(String str, String str2, boolean z) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10 = this.s;
+        WallpapersListActivity wallpapersListActivity = this.F;
+        if (i10 != 0) {
+            i9 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i9).cancelRequest(this.s, true);
+            this.s = 0;
+        }
+        this.y = str;
+        i = ((e) wallpapersListActivity).currentAccount;
+        lj7 s1 = lj7.s1(i);
+        i2 = ((e) wallpapersListActivity).currentAccount;
+        TLObject c2 = s1.c2(lj7.s1(i2).s3);
+        if (!(c2 instanceof TLRPC.User)) {
+            if (!z || this.x) {
+                return;
+            }
+            this.x = true;
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+            i7 = ((e) wallpapersListActivity).currentAccount;
+            tL_contacts_resolveUsername.username = lj7.s1(i7).s3;
+            i8 = ((e) wallpapersListActivity).currentAccount;
+            ConnectionsManager.getInstance(i8).sendRequest(tL_contacts_resolveUsername, new uv9(this, (byte) 27));
+            return;
+        }
+        TLRPC.TL_messages_getInlineBotResults tL_messages_getInlineBotResults = new TLRPC.TL_messages_getInlineBotResults();
+        tL_messages_getInlineBotResults.query = o40.j("#wallpaper ", str);
+        i3 = ((e) wallpapersListActivity).currentAccount;
+        tL_messages_getInlineBotResults.bot = lj7.s1(i3).q1((TLRPC.User) c2);
+        tL_messages_getInlineBotResults.offset = str2;
+        tL_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+        int i11 = this.w + 1;
+        this.w = i11;
+        i4 = ((e) wallpapersListActivity).currentAccount;
+        this.s = ConnectionsManager.getInstance(i4).sendRequest(tL_messages_getInlineBotResults, new o32(this, i11, (byte) 10));
+        i5 = ((e) wallpapersListActivity).currentAccount;
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i5);
+        int i12 = this.s;
+        i6 = ((e) wallpapersListActivity).classGuid;
+        connectionsManager.bindRequestToGuid(i12, i6);
+    }
+
+    @Override // ig9
+    public final int b() {
+        if (TextUtils.isEmpty(this.h)) {
+            return 2;
+        }
+        return (int) Math.ceil(this.d.size() / this.F.O);
+    }
+
+    @Override // ig9
+    public final int d(int i) {
+        if (TextUtils.isEmpty(this.h)) {
+            return i == 0 ? 2 : 1;
+        }
+        return 0;
+    }
+
+    @Override // ig9
+    public final void t(eh9 eh9Var, int i) {
+        int i2 = eh9Var.f;
+        View view = eh9Var.a;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                ((ub5) view).setText(hi6.M0(2131745455, null));
+                return;
+            }
+            return;
+        }
+        b6d b6dVar = (b6d) view;
+        WallpapersListActivity wallpapersListActivity = this.F;
+        int i3 = i * wallpapersListActivity.O;
+        ArrayList arrayList = this.d;
+        int ceil = (int) Math.ceil(arrayList.size() / wallpapersListActivity.O);
+        byte b = wallpapersListActivity.O;
+        b6dVar.d(b, i3 == 0, i3 / b == ceil - 1);
+        for (int i4 = 0; i4 < wallpapersListActivity.O; i4++) {
+            int i5 = i3 + i4;
+            b6dVar.e(i5 < arrayList.size() ? arrayList.get(i5) : null, wallpapersListActivity.r ? 1 : 0, i4, "");
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v10 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    /* JADX WARN: Type inference failed for: r5v5, types: [ub5] */
+    /* JADX WARN: Type inference failed for: r6v4, types: [android.view.View, android.view.ViewGroup, androidx.recyclerview.widget.RecyclerView, dg9, syb] */
+    @Override // ig9
+    public final eh9 x(ViewGroup viewGroup, int i) {
+        y32 y32Var;
+        byte b = 2;
+        byte b2 = 1;
+        Context context = this.c;
+        if (i != 0) {
+            y32Var = null;
+            if (i == 1) {
+                ?? sybVar = new syb(context, 0 == true ? 1 : 0, (byte) 14);
+                sybVar.setItemAnimator(null);
+                sybVar.setLayoutAnimation(null);
+                ys ysVar = new ys((byte) 20);
+                sybVar.setPadding(bm.M(7.0f), 0, bm.M(7.0f), 0);
+                sybVar.setClipToPadding(false);
+                ysVar.i1(0);
+                sybVar.setLayoutManager(ysVar);
+                sybVar.setAdapter(new wy0(this, (byte) 12));
+                sybVar.setOnItemClickListener(new s6d(this, b2));
+                y32Var = sybVar;
+            } else if (i == 2) {
+                y32Var = new ub5(context, null);
+            }
+        } else {
+            y32Var = new y32(this, context, b);
+            y32Var.setTag(-33024);
+        }
+        if (i == 1) {
+            y32Var.setLayoutParams(new qg9(-1, bm.M(60.0f)));
+        } else {
+            y32Var.setLayoutParams(new qg9(-1, -2));
+        }
+        return new nf9(y32Var);
     }
 }

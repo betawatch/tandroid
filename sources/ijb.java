@@ -1,30 +1,123 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ijb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jjb b;
+public final class ijb extends na {
+    public byte c;
+    public BitmapDrawable d;
+    public CharSequence e;
+    public CharSequence f;
+    public TLRPC.User g;
+    public TLRPC.Chat h;
+    public byte i;
+    public int j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public int p;
+    public byte q;
 
-    public /* synthetic */ ijb(jjb jjbVar, byte b) {
-        this.a = b;
-        this.b = jjbVar;
+    public ijb(int i, boolean z) {
+        super(i, z);
+        this.p = -1;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        jjb jjbVar = this.b;
-        switch (b) {
-            case 0:
-                jjbVar.b(valueAnimator);
-                break;
-            default:
-                jjbVar.getClass();
-                jjbVar.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ijb b(String str, CharSequence charSequence, int i) {
+        ijb ijbVar = new ijb(9, false);
+        ijbVar.e = str;
+        ijbVar.f = charSequence;
+        ijbVar.q = i;
+        return ijbVar;
+    }
+
+    public static ijb c() {
+        return new ijb(0, false);
+    }
+
+    public static ijb d() {
+        ijb ijbVar = new ijb(-1, false);
+        ijbVar.o = -1;
+        return ijbVar;
+    }
+
+    public static ijb e() {
+        return new ijb(1, false);
+    }
+
+    public static ijb f() {
+        return new ijb(2, false);
+    }
+
+    public static ijb g(CharSequence charSequence) {
+        ijb ijbVar = new ijb(6, false);
+        ijbVar.e = charSequence;
+        return ijbVar;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public static ijb h(int i, int i2, boolean z) {
+        ijb ijbVar = new ijb(3, false);
+        ijbVar.i = i;
+        ijbVar.k = z;
+        ijbVar.j = i2;
+        return ijbVar;
+    }
+
+    public static ijb i(TLRPC.User user, boolean z, boolean z2) {
+        ijb ijbVar = new ijb(3, true);
+        ijbVar.g = user;
+        ijbVar.k = z;
+        ijbVar.l = z2;
+        return ijbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || ijb.class != obj.getClass()) {
+            return false;
+        }
+        ijb ijbVar = (ijb) obj;
+        int i = this.a;
+        if (i != ijbVar.a) {
+            return false;
+        }
+        if (i == -1 && (this.o != ijbVar.o || this.p != ijbVar.p)) {
+            return false;
+        }
+        if (i == 3 && (this.g != ijbVar.g || this.h != ijbVar.h || this.i != ijbVar.i || this.j != ijbVar.j || this.k != ijbVar.k || this.m != ijbVar.m || this.n != ijbVar.n)) {
+            return false;
+        }
+        if (i == 0 && this.c != ijbVar.c) {
+            return false;
+        }
+        if (i == 2 && !TextUtils.equals(this.e, ijbVar.e)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.e, ijbVar.e)) {
+            return false;
+        }
+        int i2 = this.a;
+        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, ijbVar.e) && TextUtils.equals(this.f, ijbVar.f))) {
+            return false;
+        }
+        if (this.a == 6 && (!TextUtils.equals(this.e, ijbVar.e) || this.c != ijbVar.c)) {
+            return false;
+        }
+        if (this.a == 7 && (this.c != ijbVar.c || !TextUtils.equals(this.e, ijbVar.e) || this.k != ijbVar.k)) {
+            return false;
+        }
+        if (this.a != 9 || (this.q == ijbVar.q && this.d == ijbVar.d && TextUtils.equals(this.e, ijbVar.e) && TextUtils.equals(this.f, ijbVar.f))) {
+            return this.a != 10 || this.q == ijbVar.q;
+        }
+        return false;
     }
 }

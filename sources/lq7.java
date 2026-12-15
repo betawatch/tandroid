@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public final class lq7 {
     public final int a;
     public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
 
-    public lq7(int i, int i2, int i3, int i4, int i5) {
+    public lq7(int i, int i2) {
         this.a = i;
         this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
     }
 }

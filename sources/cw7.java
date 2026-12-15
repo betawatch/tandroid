@@ -1,23 +1,13 @@
 // default package
 
-import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class cw7 extends kw7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
-
-    @Override // kw7
-    public final void b(z41 z41Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) z41Var.c;
-        if (i >= 34) {
-            rv7.d(builder, rv7.b(sv7.a(rv7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            rv7.d(builder, rv7.b(rv7.a(), this.e, this.f));
-        }
-    }
+public final class cw7 {
+    public PendingIntent a;
+    public IconCompat b;
+    public int c;
+    public int d;
 }

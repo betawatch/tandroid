@@ -12,15 +12,15 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class z71 extends FrameLayout implements oxb {
+public final class z71 extends FrameLayout implements vxb {
     public float[] E;
     public final /* synthetic */ l81 F;
     public final jo a;
     public final TextView[] b;
     public final RectF c;
-    public final lh6 d;
+    public final nh6 d;
     public Float e;
     public Float f;
     public final gn h;
@@ -37,7 +37,7 @@ public final class z71 extends FrameLayout implements oxb {
         this.F = l81Var;
         this.b = new TextView[3];
         this.c = new RectF();
-        this.d = new lh6();
+        this.d = new nh6();
         f73 f73Var = f73.h;
         this.h = new gn(450L, this, f73Var);
         this.n = new gn(450L, this, f73Var);
@@ -50,10 +50,10 @@ public final class z71 extends FrameLayout implements oxb {
         joVar.b(0.35f, 350L, f73Var);
         joVar.setTypeface(bm.o());
         joVar.setTextSize(bm.M(20.0f));
-        joVar.setText(fi6.M0(2131744376, null));
+        joVar.setText(hi6.M0(2131744376, null));
         joVar.setGravity(17);
-        xyb.U(joVar, vxb.A6, null);
-        addView(joVar, x2f.e(-2, 26, 49));
+        ezb.U(joVar, cyb.A6, null);
+        addView(joVar, h3f.e(-2, 26, 49));
         int i = 0;
         while (i < 3) {
             this.b[i] = new TextView(context);
@@ -61,21 +61,21 @@ public final class z71 extends FrameLayout implements oxb {
             this.b[i].setGravity(17);
             this.b[i].setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
             if (i == 0) {
-                this.b[i].setText(fi6.M0(2131744375, null));
+                this.b[i].setText(hi6.M0(2131744375, null));
             } else if (i == 1) {
                 this.b[i].setAlpha(0.0f);
-                this.b[i].setText(fi6.M0(2131744373, null));
+                this.b[i].setText(hi6.M0(2131744373, null));
                 this.b[i].setVisibility(4);
             } else if (i == 2) {
-                this.b[i].setText(fi6.M0(2131744381, null));
+                this.b[i].setText(hi6.M0(2131744381, null));
                 this.b[i].setAlpha(0.0f);
                 this.b[i].setVisibility(4);
             }
-            xyb.X(this.b[i], vxb.v6, null);
-            addView(this.b[i], x2f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
+            ezb.X(this.b[i], cyb.v6, null);
+            addView(this.b[i], h3f.d(-2, -2.0f, 17, 0.0f, i == 2 ? 12.0f : -6.0f, 0.0f, 0.0f));
             i++;
         }
-        this.d.g(vxb.v0(null, vxb.t8, false), vxb.p1(0.2f, vxb.v0(null, vxb.v6, false)));
+        this.d.g(cyb.v0(null, cyb.t8, false), cyb.p1(0.2f, cyb.v0(null, cyb.v6, false)));
         this.d.k(4.0f);
         this.d.setCallback(this);
     }
@@ -104,19 +104,19 @@ public final class z71 extends FrameLayout implements oxb {
         canvas.drawPath(this.y, paint);
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(vxb.t8));
+        hashSet.add(Integer.valueOf(cyb.t8));
     }
 
     public final void b(float f, float f2, boolean z) {
-        this.a.setText(z ? fi6.M0(2131744376, null) : fi6.M0(2131744382, null));
+        this.a.setText(z ? hi6.M0(2131744376, null) : hi6.M0(2131744382, null));
         if (z) {
             TextView[] textViewArr = this.b;
             if (f < 0.01f) {
-                textViewArr[1].setText(fi6.a0(null, null, 2131744372, l81.m0(f)));
+                textViewArr[1].setText(hi6.a0(null, null, 2131744372, l81.m0(f)));
             } else {
-                textViewArr[1].setText(fi6.a0(null, null, 2131744373, l81.m0(f)));
+                textViewArr[1].setText(hi6.a0(null, null, 2131744373, l81.m0(f)));
             }
             c(1);
         } else {
@@ -153,7 +153,7 @@ public final class z71 extends FrameLayout implements oxb {
             return;
         }
         if (!z) {
-            textView.animate().alpha(0.0f).translationY(bm.M(8.0f)).setListener(new dj4(textView)).setInterpolator(f73.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: y71
+            textView.animate().alpha(0.0f).translationY(bm.M(8.0f)).setListener(new fj4(textView)).setInterpolator(f73.h).setDuration(340L).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: y71
                 public final /* synthetic */ z71 b;
 
                 {
@@ -216,8 +216,8 @@ public final class z71 extends FrameLayout implements oxb {
         float e2 = gnVar.e(false, floatValue);
         Float f2 = this.f;
         float e3 = this.n.e(false, f2 == null ? 0.0f : f2.floatValue());
-        int i2 = vxb.t8;
-        int v0 = vxb.v0(null, i2, false);
+        int i2 = cyb.t8;
+        int v0 = cyb.v0(null, i2, false);
         Paint paint = this.s;
         paint.setColor(v0);
         paint.setAlpha((int) (paint.getAlpha() * alpha));
@@ -231,12 +231,12 @@ public final class z71 extends FrameLayout implements oxb {
             rectF = rectF3;
             a(bm.M(bm.X1(e, 1, 2)), bm.M(2.0f), canvas, paint, rectF2);
         }
-        lh6 lh6Var = this.d;
-        lh6Var.f(rectF);
-        lh6Var.setAlpha((int) (255.0f * alpha * e));
-        lh6Var.draw(canvas);
-        int i3 = vxb.b7;
-        int f4 = hp2.f(0.75f, vxb.v0(null, i3, false), vxb.v0(null, i2, false));
+        nh6 nh6Var = this.d;
+        nh6Var.f(rectF);
+        nh6Var.setAlpha((int) (255.0f * alpha * e));
+        nh6Var.draw(canvas);
+        int i3 = cyb.b7;
+        int f4 = hp2.f(0.75f, cyb.v0(null, i3, false), cyb.v0(null, i2, false));
         Paint paint2 = this.x;
         paint2.setColor(f4);
         paint2.setAlpha((int) (paint2.getAlpha() * alpha));
@@ -247,7 +247,7 @@ public final class z71 extends FrameLayout implements oxb {
         } else {
             i = i3;
         }
-        int v02 = vxb.v0(null, i, false);
+        int v02 = cyb.v0(null, i, false);
         Paint paint3 = this.w;
         paint3.setColor(v02);
         paint3.setAlpha((int) (paint3.getAlpha() * alpha));
@@ -280,16 +280,16 @@ public final class z71 extends FrameLayout implements oxb {
         }
     }
 
-    @Override // oxb
+    @Override // vxb
     public final void updateColors() {
         try {
-            lh6 lh6Var = this.d;
-            if (lh6Var != null) {
-                lh6Var.g(vxb.v0(null, vxb.t8, false), vxb.p1(0.2f, vxb.v0(null, vxb.v6, false)));
+            nh6 nh6Var = this.d;
+            if (nh6Var != null) {
+                nh6Var.g(cyb.v0(null, cyb.t8, false), cyb.p1(0.2f, cyb.v0(null, cyb.v6, false)));
                 invalidate();
             }
         } catch (Exception e) {
-            zf4.g(e, true);
+            bg4.g(e, true);
         }
     }
 }

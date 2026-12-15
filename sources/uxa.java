@@ -1,42 +1,241 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Matrix;
 import java.nio.ByteBuffer;
+import java.nio.ShortBuffer;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.BitSet;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class uxa extends o3 {
-    public static final /* synthetic */ vl4 f;
-    public static final /* synthetic */ vl4 h;
-    public float e;
+public final class uxa implements txa {
+    public int a;
+    public int b;
+    public int c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object g;
+    public final Object h;
 
-    static {
-        pb4 pb4Var = new pb4(uxa.class, "SoundMediaHeaderBox.java");
-        f = pb4Var.e(pb4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
-        h = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
+    public uxa(Canvas canvas) {
+        this.e = new BitSet();
+        this.f = new Matrix();
+        this.g = new ArrayList();
+        this.h = new ArrayList();
+        this.d = canvas;
     }
 
-    @Override // h2, z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        this.e = w0f.e(byteBuffer);
-        w0f.f(byteBuffer);
+    @Override // txa
+    public final void a(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.e;
+        vxa vxaVar = (vxa) this.h;
+        asShortBuffer.get(sArr, vxaVar.j * vxaVar.b, i / 2);
+        byteBuffer.position(byteBuffer.position() + i);
     }
 
-    @Override // h2, z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        i(byteBuffer);
-        x0f.c(byteBuffer, this.e);
-        x0f.d(0, byteBuffer);
+    @Override // txa
+    public final void b(int i, ByteBuffer byteBuffer) {
+        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
+        short[] sArr = (short[]) this.f;
+        int i2 = ((vxa) this.h).b;
+        asShortBuffer.put(sArr, 0, i * i2);
+        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
     }
 
-    public final String toString() {
-        wha b = pb4.b(h, this, this);
-        yk9.a().getClass();
-        yk9.b(b);
-        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
-        ds1.s(pb4.b(f, this, this));
-        sb.append(this.e);
-        sb.append("]");
-        return sb.toString();
+    @Override // txa
+    public final void c(int i, int i2) {
+        for (int i3 = 0; i3 < ((vxa) this.h).b * i2; i3++) {
+            ((short[]) this.e)[i + i3] = 0;
+        }
+    }
+
+    @Override // txa
+    public final void d(int i, int i2) {
+        short[] sArr = (short[]) this.e;
+        vxa vxaVar = (vxa) this.h;
+        int i3 = vxaVar.h / i2;
+        int i4 = vxaVar.b;
+        int i5 = i2 * i4;
+        int i6 = i * i4;
+        for (int i7 = 0; i7 < i3; i7++) {
+            int i8 = 0;
+            for (int i9 = 0; i9 < i5; i9++) {
+                i8 += sArr[(i7 * i5) + i6 + i9];
+            }
+            ((short[]) this.d)[i7] = (short) (i8 / i5);
+        }
+    }
+
+    @Override // txa
+    public final int e(int i, int i2, int i3) {
+        return s((short[]) this.e, i, i2, i3);
+    }
+
+    @Override // txa
+    public final void f() {
+        this.c = this.a;
+    }
+
+    @Override // txa
+    public final void flush() {
+        this.c = 0;
+        this.a = 0;
+        this.b = 0;
+    }
+
+    @Override // txa
+    public final Object g() {
+        return (short[]) this.e;
+    }
+
+    @Override // txa
+    public final Object h() {
+        return (short[]) this.f;
+    }
+
+    @Override // txa
+    public final void i(int i) {
+        this.f = r((short[]) this.f, ((vxa) this.h).k, i);
+    }
+
+    @Override // txa
+    public final boolean j() {
+        int i = this.a;
+        return i != 0 && ((vxa) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
+    }
+
+    @Override // txa
+    public final void k(long j, int i, long j2) {
+        int i2 = 0;
+        while (true) {
+            vxa vxaVar = (vxa) this.h;
+            int i3 = vxaVar.b;
+            if (i2 >= i3) {
+                return;
+            }
+            short[] sArr = (short[]) this.f;
+            int i4 = (vxaVar.k * i3) + i2;
+            short[] sArr2 = (short[]) this.g;
+            int i5 = (i * i3) + i2;
+            short s = sArr2[i5];
+            short s2 = sArr2[i5 + i3];
+            long j3 = vxaVar.n * j;
+            long j4 = (r1 + 1) * j2;
+            long j5 = j4 - j3;
+            long j6 = j4 - (vxaVar.m * j2);
+            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
+            i2++;
+        }
+    }
+
+    @Override // txa
+    public final Object l() {
+        return (short[]) this.g;
+    }
+
+    @Override // txa
+    public final void m(int i, int i2, int i3, int i4, int i5) {
+        short[] sArr = (short[]) this.f;
+        short[] sArr2 = (short[]) this.e;
+        for (int i6 = 0; i6 < i2; i6++) {
+            int i7 = (i3 * i2) + i6;
+            int i8 = (i5 * i2) + i6;
+            int i9 = (i4 * i2) + i6;
+            for (int i10 = 0; i10 < i; i10++) {
+                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
+                i7 += i2;
+                i9 += i2;
+                i8 += i2;
+            }
+        }
+    }
+
+    @Override // txa
+    public final void n(int i) {
+        this.g = r((short[]) this.g, ((vxa) this.h).l, i);
+    }
+
+    @Override // txa
+    public final int o() {
+        return 2;
+    }
+
+    @Override // txa
+    public final void p(int i) {
+        this.e = r((short[]) this.e, ((vxa) this.h).j, i);
+    }
+
+    @Override // txa
+    public final int q(int i, int i2) {
+        return s((short[]) this.d, 0, i, i2);
+    }
+
+    public final short[] r(short[] sArr, int i, int i2) {
+        int length = sArr.length;
+        int i3 = ((vxa) this.h).b;
+        int i4 = length / i3;
+        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
+    }
+
+    public final int s(short[] sArr, int i, int i2, int i3) {
+        int i4 = i * ((vxa) this.h).b;
+        int i5 = rv7.d4;
+        int i6 = 1;
+        int i7 = 0;
+        int i8 = 0;
+        while (i2 <= i3) {
+            int i9 = 0;
+            for (int i10 = 0; i10 < i2; i10++) {
+                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
+            }
+            if (i9 * i7 < i6 * i2) {
+                i7 = i2;
+                i6 = i9;
+            }
+            if (i9 * i5 > i8 * i2) {
+                i5 = i2;
+                i8 = i9;
+            }
+            i2++;
+        }
+        this.a = i6 / i7;
+        this.b = i8 / i5;
+        return i7;
+    }
+
+    public final void t() {
+        ((Canvas) this.d).restore();
+        Matrix matrix = (Matrix) this.f;
+        ArrayList arrayList = (ArrayList) this.g;
+        matrix.set((Matrix) io4.l(1, arrayList));
+        if (((BitSet) this.e).get(arrayList.size())) {
+            this.c--;
+        }
+        this.a--;
+    }
+
+    public final void u(boolean z) {
+        BitSet bitSet = (BitSet) this.e;
+        ArrayList arrayList = (ArrayList) this.g;
+        bitSet.set(arrayList.size(), z);
+        if (z) {
+            this.c++;
+        }
+        arrayList.add(new Matrix((Matrix) this.f));
+        this.a++;
+    }
+
+    public uxa(vxa vxaVar) {
+        this.h = vxaVar;
+        int i = vxaVar.h;
+        this.d = new short[i];
+        int i2 = i * vxaVar.b;
+        this.e = new short[i2];
+        this.f = new short[i2];
+        this.g = new short[i2];
     }
 }

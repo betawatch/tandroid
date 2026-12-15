@@ -7,14 +7,14 @@ import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class u02 extends xlc {
+public final class u02 extends emc {
     public final int J1;
-    public final v67 K1;
-    public final oo4 L1;
-    public final tcb M1;
-    public final tcb N1;
+    public final y67 K1;
+    public final qo4 L1;
+    public final wcb M1;
+    public final wcb N1;
     public float O1;
     public boolean P1;
     public int Q1;
@@ -25,52 +25,52 @@ public final class u02 extends xlc {
         super(eVar.getCurrentAccount(), eVar.getResourceProvider(), eVar.getParentActivity());
         this.R1 = w02Var;
         this.J1 = ViewConfiguration.get(getContext()).getScaledTouchSlop();
-        int i = vxb.U6;
-        o0(vxb.u0(i, this.H0));
+        int i = cyb.U6;
+        o0(cyb.u0(i, this.H0));
         this.B1 = i;
         this.A1 = i;
         C0(0.0f);
         I(i);
         this.w1 = false;
         this.x1 = false;
-        v67 v67Var = new v67(this, eVar, this.c, j);
-        this.K1 = v67Var;
-        v67Var.B = false;
+        y67 y67Var = new y67(this, eVar, this.c, j);
+        this.K1 = y67Var;
+        y67Var.B = false;
         this.o0 = (byte) 75;
-        this.r1.L.setHint(fi6.M0(2131745398, null));
-        z67 z67Var = v67Var.f;
-        this.l1 = z67Var;
-        this.k1 = z67Var;
-        this.j1.setAdapter(z67Var);
+        this.r1.L.setHint(hi6.M0(2131745398, null));
+        c77 c77Var = y67Var.f;
+        this.l1 = c77Var;
+        this.k1 = c77Var;
+        this.j1.setAdapter(c77Var);
         this.j1.y1();
-        tc9 tc9Var = this.j1;
-        v67Var.p = tc9Var;
-        tc9Var.setOnItemClickListener(new xk4(v67Var, (byte) 11));
-        rg9 onScrollListener = tc9Var.getOnScrollListener();
+        wc9 wc9Var = this.j1;
+        y67Var.p = wc9Var;
+        wc9Var.setOnItemClickListener(new zk4(y67Var, (byte) 11));
+        ug9 onScrollListener = wc9Var.getOnScrollListener();
         if (onScrollListener == null) {
-            tc9Var.setOnScrollListener(v67Var.D);
+            wc9Var.setOnScrollListener(y67Var.D);
         } else {
-            tc9Var.setOnScrollListener(new ok1(v67Var, onScrollListener, (byte) 5));
+            wc9Var.setOnScrollListener(new ok1(y67Var, onScrollListener, (byte) 5));
         }
         int indexOfChild = ((ViewGroup) this.j1.getParent()).indexOfChild(this.j1);
-        oo4 b = v67Var.b();
+        qo4 b = y67Var.b();
         this.L1 = b;
-        this.b.addView(b, indexOfChild, x2f.c(-1.0f, -1));
-        tcb a = v67Var.a();
+        this.b.addView(b, indexOfChild, h3f.c(-1.0f, -1));
+        wcb a = y67Var.a();
         this.M1 = a;
-        this.b.addView(a, indexOfChild, x2f.c(-1.0f, -1));
-        tcb c = v67Var.c();
+        this.b.addView(a, indexOfChild, h3f.c(-1.0f, -1));
+        wcb c = y67Var.c();
         this.N1 = c;
-        this.b.addView(c, indexOfChild, x2f.c(-1.0f, -1));
-        v67Var.e();
+        this.b.addView(c, indexOfChild, h3f.c(-1.0f, -1));
+        y67Var.e();
     }
 
-    @Override // xlc
+    @Override // emc
     public final void B0(String str) {
         this.K1.j(str);
     }
 
-    @Override // xlc
+    @Override // emc
     public final void D0(int i) {
         super.D0(i);
         this.L1.setTranslationY(this.i1.getMeasuredHeight() + i);
@@ -79,21 +79,21 @@ public final class u02 extends xlc {
         this.N1.setTranslationY(f);
     }
 
-    @Override // xlc
+    @Override // emc
     public final void G0() {
-        tc9 tc9Var = this.j1;
-        if (tc9Var.getChildCount() > 0) {
+        wc9 wc9Var = this.j1;
+        if (wc9Var.getChildCount() > 0) {
             super.G0();
             return;
         }
-        int paddingTop = tc9Var.getVisibility() == 0 ? tc9Var.getPaddingTop() - bm.M(8.0f) : 0;
+        int paddingTop = wc9Var.getVisibility() == 0 ? wc9Var.getPaddingTop() - bm.M(8.0f) : 0;
         if (this.t1 != paddingTop) {
             this.t1 = paddingTop;
             D0(paddingTop);
         }
     }
 
-    @Override // xlc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    @Override // emc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
     public final void dismiss() {
         w02 w02Var = this.R1;
         u02 u02Var = w02Var.i;
@@ -106,7 +106,7 @@ public final class u02 extends xlc {
     @Override // vy0
     public final void l0() {
         super.l0();
-        int u0 = vxb.u0(vxb.U6, this.H0);
+        int u0 = cyb.u0(cyb.U6, this.H0);
         if (u0 != this.Q1) {
             this.Q1 = u0;
             o0(u0);
@@ -115,9 +115,9 @@ public final class u02 extends xlc {
 
     @Override // vy0, android.app.Dialog
     public final void onBackPressed() {
-        f77 f77Var = this.K1.s;
-        if (f77Var != null) {
-            f77Var.e(false);
+        i77 i77Var = this.K1.s;
+        if (i77Var != null) {
+            i77Var.e(false);
         } else {
             super.onBackPressed();
         }
@@ -125,22 +125,22 @@ public final class u02 extends xlc {
 
     @Override // vy0, android.app.Dialog
     public final void show() {
-        v67 v67Var = this.K1;
-        if (v67Var.b && this.t1 == 0) {
+        y67 y67Var = this.K1;
+        if (y67Var.b && this.t1 == 0) {
             this.t1 = bm.M(8.0f);
         }
         super.show();
-        v67Var.b = false;
+        y67Var.b = false;
     }
 
-    @Override // xlc
+    @Override // emc
     public final void z0(MotionEvent motionEvent, n7 n7Var) {
         e eVar;
         int action = motionEvent.getAction();
-        v67 v67Var = this.K1;
+        y67 y67Var = this.K1;
         if (action == 0) {
             this.O1 = this.t1;
-            v67Var.i(false);
+            y67Var.i(false);
         } else if (motionEvent.getAction() == 1 && Math.abs(this.t1 - this.O1) < this.J1 && !this.P1) {
             Activity X = bm.X(getContext());
             if (X instanceof LaunchActivity) {
@@ -152,16 +152,16 @@ public final class u02 extends xlc {
             if (eVar instanceof gw1) {
                 boolean ba = ((gw1) eVar).ba();
                 this.P1 = true;
-                bm.g3(new lo6((Object) this, (Object) n7Var, (byte) 19), ba ? 200L : 0L);
+                bm.g3(new no6((Object) this, (Object) n7Var, (byte) 19), ba ? 200L : 0L);
             } else {
                 this.P1 = true;
                 r0(true);
                 n7Var.requestFocus();
-                bm.f3(new kz5(n7Var, (byte) 2));
+                bm.f3(new mz5(n7Var, (byte) 2));
             }
         }
         if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            v67Var.i(true);
+            y67Var.i(true);
         }
     }
 }

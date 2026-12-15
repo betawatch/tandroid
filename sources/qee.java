@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class qee implements cz7 {
+public final class qee implements fz7 {
     public static final qee a = new qee();
+    public static final re4 b = new re4("confidence", o40.o(j4c.o(bod.class, new umd(1))));
+    public static final re4 c = new re4("languageCode", o40.o(j4c.o(bod.class, new umd(2))));
 
-    static {
-        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
-    }
-
-    @Override // j64
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // l64
+    public final void a(Object obj, Object obj2) {
+        u1f u1fVar = (u1f) obj;
+        gz7 gz7Var = (gz7) obj2;
+        u1fVar.getClass();
+        gz7Var.a(b, null);
+        gz7Var.a(c, u1fVar.a);
     }
 }

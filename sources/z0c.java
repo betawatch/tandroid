@@ -1,208 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.graphics.PointF;
+import android.graphics.RecordingCanvas;
 import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import android.graphics.RenderNode;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class z0c {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public Drawable d;
-    public Drawable e;
-    public final /* synthetic */ a1c f;
+    public final RenderNode[] a = new RenderNode[8];
+    public final RectF[] b = new RectF[8];
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public boolean g;
+    public final /* synthetic */ a1c h;
 
     public z0c(a1c a1cVar) {
-        this.f = a1cVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.c = new Paint(1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(bm.M(2.0f));
-    }
-
-    public final void a(Canvas canvas, float f) {
-        float f2;
-        float f3;
-        float f4;
-        StaticLayout noThemeStaticLayout;
-        float f5;
-        float f6;
-        float f7;
-        byte b;
-        a1c a1cVar = this.f;
-        ImageReceiver imageReceiver = a1cVar.Q;
-        float f8 = a1cVar.e;
-        w97 w97Var = a1cVar.T;
-        w97 w97Var2 = a1cVar.S;
-        float f9 = a1cVar.d;
-        float f10 = a1cVar.c;
-        byte b2 = a1cVar.L;
-        RectF rectF = a1cVar.w;
-        if (a1cVar.a0 || a1cVar.E != null) {
-            ug2 ug2Var = a1cVar.H;
-            f2 = 255.0f;
-            int u0 = a1cVar.H.a.l() ? vxb.u0(vxb.xi, a1cVar.y) : ((b24) ug2Var.a.f.get(ug2Var.c)).j;
-            Paint paint = this.a;
-            paint.setColor(u0);
-            paint.setAlpha((int) (a1cVar.N * f * 255.0f));
-            f3 = 4.0f;
-            f4 = 0.5f;
-            float z = go4.z(1.0f, a1cVar.N, bm.M(4.0f), paint.getStrokeWidth() * 0.5f);
-            rectF.set(z, z, a1cVar.getWidth() - z, a1cVar.getHeight() - z);
-            float f11 = a1cVar.a;
-            canvas.drawRoundRect(rectF, f11, f11, paint);
-        } else {
-            f4 = 0.5f;
-            f2 = 255.0f;
-            f3 = 4.0f;
-        }
-        int i = (int) (f * f2);
-        Paint paint2 = this.b;
-        paint2.setAlpha(i);
-        Paint paint3 = this.c;
-        paint3.setAlpha(i);
-        rectF.set(f10, f10, a1cVar.getWidth() - f10, a1cVar.getHeight() - f10);
-        c24 c24Var = a1cVar.H.a;
-        if (c24Var != null) {
-            if (!c24Var.l()) {
-                if (b2 != 4) {
-                    if (b2 == 2) {
-                        a1cVar.H.getClass();
-                        return;
-                    }
-                    float M = bm.M(8.0f) + f10;
-                    float M2 = bm.M(b2 == 3 ? 5.0f : 22.0f) + f10;
-                    if (b2 == 0 || b2 == 3) {
-                        f5 = f8;
-                        rectF.set(M2, M, ((b2 == 3 ? 1.2f : 1.0f) * f5) + M2, M + f9);
-                    } else {
-                        M = 0.12f * a1cVar.getMeasuredHeight();
-                        f5 = f8;
-                        rectF.set(a1cVar.getMeasuredWidth() - (a1cVar.getMeasuredWidth() * 0.65f), M, a1cVar.getMeasuredWidth() - (a1cVar.getMeasuredWidth() * 0.1f), a1cVar.getMeasuredHeight() * 0.32f);
-                    }
-                    if (b2 == 3) {
-                        paint2 = paint3;
-                    }
-                    if (b2 == 0 || b2 == 3) {
-                        f6 = f9;
-                        f7 = 2.0f;
-                        canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint2);
-                    } else {
-                        f7 = 2.0f;
-                        f6 = f9;
-                        w97Var2.setBounds((int) rectF.left, ((int) rectF.top) - bm.M(2.0f), bm.M(f3) + ((int) rectF.right), bm.M(2.0f) + ((int) rectF.bottom));
-                        w97Var2.Q = (int) (rectF.height() * f4);
-                        w97Var2.c(canvas, paint2);
-                    }
-                    if (b2 == 0 || b2 == 3) {
-                        float M3 = f10 + bm.M(5.0f);
-                        float M4 = f6 + bm.M(f3) + M;
-                        b = 3;
-                        rectF.set(M3, M4, (f5 * (b2 == 3 ? 0.8f : 1.0f)) + M3, M4 + f6);
-                    } else {
-                        rectF.set(a1cVar.getMeasuredWidth() * 0.1f, a1cVar.getMeasuredHeight() * 0.35f, a1cVar.getMeasuredWidth() * 0.65f, a1cVar.getMeasuredHeight() * 0.55f);
-                        b = 3;
-                    }
-                    if (b2 != 0 && b2 != b) {
-                        w97Var.setBounds(((int) rectF.left) - bm.M(f3), ((int) rectF.top) - bm.M(f7), (int) rectF.right, bm.M(f7) + ((int) rectF.bottom));
-                        w97Var.Q = (int) (rectF.height() * f4);
-                        w97Var.c(canvas, paint3);
-                        return;
-                    }
-                    canvas.drawRoundRect(rectF, rectF.height() * f4, rectF.height() * f4, paint3);
-                    if (a1cVar.V != 0) {
-                        float centerY = rectF.centerY();
-                        float height = (rectF.height() / f7) + rectF.left;
-                        float height2 = rectF.right - (rectF.height() / f7);
-                        rectF.set(height - bm.M(8.0f), centerY - bm.M(8.0f), height + bm.M(8.0f), bm.M(8.0f) + centerY);
-                        imageReceiver.k0(rectF);
-                        imageReceiver.h(canvas, null);
-                        Drawable drawable = this.e;
-                        if (drawable == null) {
-                            drawable = a1cVar.getContext().getDrawable(R.drawable.mini_replace_16).mutate();
-                            this.e = drawable;
-                        }
-                        int i2 = (int) height2;
-                        int i3 = (int) centerY;
-                        drawable.setBounds(i2 - bm.M(8.0f), i3 - bm.M(8.0f), bm.M(8.0f) + i2, bm.M(8.0f) + i3);
-                        this.e.draw(canvas);
-                        return;
-                    }
-                    return;
-                }
-                return;
-            }
-            a1cVar.H.a.getClass();
-        }
-        if (a1cVar.U == null) {
-            float f12 = a1cVar.b;
-            canvas.drawRoundRect(rectF, f12, f12, a1cVar.s);
-            canvas.save();
-            noThemeStaticLayout = a1cVar.getNoThemeStaticLayout();
-            canvas.translate((a1cVar.getWidth() - noThemeStaticLayout.getWidth()) * f4, bm.M(18.0f));
-            noThemeStaticLayout.draw(canvas);
-            canvas.restore();
+        this.h = a1cVar;
+        for (int i = 0; i < 8; i++) {
+            this.a[i] = iw1.r();
+            this.b[i] = new RectF();
         }
     }
 
-    public final void b(Canvas canvas, float f) {
-        c24 c24Var;
-        Path path;
-        int[] iArr;
-        int i;
-        a1c a1cVar = this.f;
-        float f2 = a1cVar.b;
-        Paint paint = a1cVar.r;
-        if (this.d == null) {
-            ug2 ug2Var = a1cVar.H;
-            if (ug2Var == null || (c24Var = ug2Var.a) == null || !c24Var.l() || a1cVar.O == null) {
-                canvas.drawRoundRect(a1cVar.w, f2, f2, a1cVar.s);
-                return;
-            }
-            return;
-        }
-        canvas.save();
-        path = a1cVar.x;
-        canvas.clipPath(path);
-        Drawable drawable = this.d;
-        if (drawable instanceof BitmapDrawable) {
-            float intrinsicWidth = drawable.getIntrinsicWidth();
-            float intrinsicHeight = this.d.getIntrinsicHeight();
-            if (intrinsicWidth / intrinsicHeight > a1cVar.getWidth() / a1cVar.getHeight()) {
-                int width = (int) ((a1cVar.getWidth() * intrinsicHeight) / intrinsicWidth);
-                int width2 = (width - a1cVar.getWidth()) / 2;
-                this.d.setBounds(width2, 0, width + width2, a1cVar.getHeight());
+    public final void a(yd2 yd2Var) {
+        int width = yd2Var.getWidth();
+        int height = yd2Var.getHeight();
+        this.c = yd2Var.getLeft();
+        this.d = yd2Var.getTop();
+        this.g = !goa.C0 || yd2Var.getMessageObject().Q3();
+        for (int i = 0; i < 8; i++) {
+            RenderNode renderNode = this.a[i];
+            renderNode.setPosition(0, 0, width, height);
+            RecordingCanvas beginRecording = renderNode.beginRecording(width, height);
+            yd2Var.M6 = this.h.a[i];
+            if (i == 0 || i == 7) {
+                yd2Var.L0(beginRecording, true, false);
             } else {
-                int height = (int) ((a1cVar.getHeight() * intrinsicHeight) / intrinsicWidth);
-                int height2 = (a1cVar.getHeight() - height) / 2;
-                this.d.setBounds(0, height2, a1cVar.getWidth(), height + height2);
+                try {
+                    yd2Var.draw(beginRecording);
+                } catch (Throwable th) {
+                    yd2Var.M6 = rv7.d4;
+                    renderNode.endRecording();
+                    throw th;
+                }
             }
-        } else {
-            drawable.setBounds(0, 0, a1cVar.getWidth(), a1cVar.getHeight());
+            yd2Var.M6 = rv7.d4;
+            renderNode.endRecording();
+            RectF rectF = this.b[i];
+            switch (i) {
+                case 0:
+                    if (yd2Var.N1(false) != null) {
+                        rectF.set(yd2Var.N1(false).getBounds());
+                        break;
+                    } else {
+                        rectF.setEmpty();
+                        break;
+                    }
+                case 1:
+                    rectF.set((RectF) yd2Var.N6.a);
+                    break;
+                case 2:
+                    rectF.set((RectF) yd2Var.N6.b);
+                    break;
+                case 3:
+                    rectF.set((RectF) yd2Var.N6.c);
+                    break;
+                case 4:
+                    rectF.set((RectF) yd2Var.N6.d);
+                    break;
+                case 5:
+                    this.e = Float.isNaN(((PointF) yd2Var.N6.f).x) ? yd2Var.o0 : ((PointF) yd2Var.N6.f).x;
+                    this.f = Float.isNaN(((PointF) yd2Var.N6.f).y) ? yd2Var.u0 : ((PointF) yd2Var.N6.f).y;
+                    break;
+                case 6:
+                    rectF.set((RectF) yd2Var.N6.e);
+                    break;
+            }
         }
-        this.d.setAlpha((int) (255.0f * f));
-        this.d.draw(canvas);
-        Drawable drawable2 = this.d;
-        if ((drawable2 instanceof ColorDrawable) || ((drawable2 instanceof un7) && (i = (iArr = ((un7) drawable2).a)[0]) == iArr[1] && i == iArr[2] && i == iArr[3])) {
-            int alpha = paint.getAlpha();
-            paint.setAlpha((int) (alpha * f));
-            float f3 = a1cVar.c;
-            RectF rectF = bm.P;
-            rectF.set(f3, f3, a1cVar.getWidth() - f3, a1cVar.getHeight() - f3);
-            canvas.drawRoundRect(rectF, f2, f2, paint);
-            paint.setAlpha(alpha);
-        }
-        canvas.restore();
     }
 }

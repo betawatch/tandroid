@@ -9,36 +9,36 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
 public final class xn2 extends FrameLayout {
     public final jo a;
     public final View b;
-    public final rxb c;
+    public final yxb c;
 
-    public xn2(Context context, rxb rxbVar) {
+    public xn2(Context context, yxb yxbVar) {
         super(context);
-        this.c = rxbVar;
+        this.c = yxbVar;
         jo joVar = new jo(context, false, false, false);
         this.a = joVar;
-        int i = vxb.A6;
-        xyb.U(joVar, i, rxbVar);
+        int i = cyb.A6;
+        ezb.U(joVar, i, yxbVar);
         joVar.setTextSize(bm.M(14.0f));
-        joVar.setGravity(fi6.a0 ? 5 : 3);
+        joVar.setGravity(hi6.a0 ? 5 : 3);
         joVar.setImportantForAccessibility(2);
         joVar.setOnWidthUpdatedListener(new pe2(this, (byte) 9));
-        addView(joVar, x2f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        addView(joVar, h3f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
         View view = new View(context);
         this.b = view;
         Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
-        xyb.x(this, mutate, i, rxbVar, PorterDuff.Mode.MULTIPLY);
+        ezb.x(this, mutate, i, yxbVar, PorterDuff.Mode.MULTIPLY);
         view.setBackground(mutate);
-        addView(view, x2f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
+        addView(view, h3f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
     public final void a() {
         float c = this.a.getDrawable().c() + bm.M(1.0f);
-        boolean z = fi6.a0;
+        boolean z = hi6.a0;
         View view = this.b;
         if (z) {
             view.setTranslationX(-c);
@@ -54,9 +54,9 @@ public final class xn2 extends FrameLayout {
     }
 
     public void setColor(int i) {
-        rxb rxbVar = this.c;
-        int u0 = vxb.u0(i, rxbVar);
-        xyb.U(this.a, i, rxbVar);
+        yxb yxbVar = this.c;
+        int u0 = cyb.u0(i, yxbVar);
+        ezb.U(this.a, i, yxbVar);
         this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

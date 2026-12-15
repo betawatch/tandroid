@@ -1,318 +1,126 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.GLES20;
-import android.opengl.GLES30;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.graphics.Path;
+import android.text.Layout;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Stack;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes2.dex */
-public final class xya extends Thread {
-    public EGLSurface E;
-    public EGLContext F;
-    public int G;
-    public int H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public int[] P;
-    public float Q;
-    public final /* synthetic */ yya R;
-    public final wya c;
-    public final SurfaceTexture d;
-    public boolean f;
-    public int h;
-    public int n;
-    public int r;
-    public EGL10 w;
-    public EGLDisplay x;
-    public EGLConfig y;
-    public volatile boolean a = true;
-    public volatile boolean b = false;
-    public final Object e = new Object();
-    public final float s = bm.O(1.2f);
-    public boolean N = true;
-    public int O = 0;
+public class xya extends Path {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ Layout b;
+    public final /* synthetic */ Stack c;
+    public final /* synthetic */ List d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ ArrayList g;
 
-    public xya(yya yyaVar, SurfaceTexture surfaceTexture, int i, int i2, wya wyaVar) {
-        this.R = yyaVar;
-        this.c = wyaVar;
-        this.d = surfaceTexture;
-        this.h = i;
-        this.n = i2;
-        this.r = (int) Utilities.i(((i * i2) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
+    public xya(View view, Layout layout, Stack stack, List list, int i, int i2, ArrayList arrayList) {
+        this.a = view;
+        this.b = layout;
+        this.c = stack;
+        this.d = list;
+        this.e = i;
+        this.f = i2;
+        this.g = arrayList;
     }
 
-    public static void a() {
-        while (true) {
-            int glGetError = GLES20.glGetError();
-            if (glGetError == 0) {
-                return;
-            }
-            zf4.d("spoiler gles error " + glGetError);
-        }
-    }
-
-    public final void b() {
-        int[] iArr = this.P;
-        if (iArr != null) {
-            GLES20.glDeleteBuffers(2, iArr, 0);
-        }
-        int[] iArr2 = new int[2];
-        this.P = iArr2;
-        GLES20.glGenBuffers(2, iArr2, 0);
-        for (int i = 0; i < 2; i++) {
-            GLES20.glBindBuffer(34962, this.P[i]);
-            GLES20.glBufferData(34962, this.r * 24, null, 35048);
-        }
-        a();
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.w = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(0);
-        this.x = eglGetDisplay;
-        int i3 = 3;
-        int i4 = 2;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            this.a = false;
-        } else {
-            if (this.w.eglInitialize(eglGetDisplay, new int[2])) {
-                EGLConfig[] eGLConfigArr = new EGLConfig[1];
-                if (this.w.eglChooseConfig(this.x, new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12352, 64, 12344}, eGLConfigArr, 1, new int[1])) {
-                    EGLConfig eGLConfig = eGLConfigArr[0];
-                    this.y = eGLConfig;
-                    EGLContext eglCreateContext = this.w.eglCreateContext(this.x, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 3, 12344});
-                    this.F = eglCreateContext;
-                    if (eglCreateContext == null) {
-                        this.a = false;
-                    } else {
-                        EGLSurface eglCreateWindowSurface = this.w.eglCreateWindowSurface(this.x, this.y, this.d, null);
-                        this.E = eglCreateWindowSurface;
-                        if (eglCreateWindowSurface == null) {
-                            this.a = false;
-                        } else if (this.w.eglMakeCurrent(this.x, eglCreateWindowSurface, eglCreateWindowSurface, this.F)) {
-                            b();
-                            int glCreateShader = GLES20.glCreateShader(35633);
-                            int glCreateShader2 = GLES20.glCreateShader(35632);
-                            if (glCreateShader == 0 || glCreateShader2 == 0) {
-                                this.a = false;
-                            } else {
-                                GLES20.glShaderSource(glCreateShader, bm.y2(null, R.raw.spoiler_vertex));
-                                GLES20.glCompileShader(glCreateShader);
-                                int[] iArr = new int[1];
-                                GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
-                                if (iArr[0] == 0) {
-                                    zf4.d("SpoilerEffect2, compile vertex shader error: " + GLES20.glGetShaderInfoLog(glCreateShader));
-                                    GLES20.glDeleteShader(glCreateShader);
-                                    this.a = false;
-                                } else {
-                                    GLES20.glShaderSource(glCreateShader2, bm.y2(null, R.raw.spoiler_fragment));
-                                    GLES20.glCompileShader(glCreateShader2);
-                                    GLES20.glGetShaderiv(glCreateShader2, 35713, iArr, 0);
-                                    if (iArr[0] == 0) {
-                                        zf4.d("SpoilerEffect2, compile fragment shader error: " + GLES20.glGetShaderInfoLog(glCreateShader2));
-                                        GLES20.glDeleteShader(glCreateShader2);
-                                        this.a = false;
-                                    } else {
-                                        int glCreateProgram = GLES20.glCreateProgram();
-                                        this.G = glCreateProgram;
-                                        if (glCreateProgram == 0) {
-                                            this.a = false;
-                                        } else {
-                                            GLES20.glAttachShader(glCreateProgram, glCreateShader);
-                                            GLES20.glAttachShader(this.G, glCreateShader2);
-                                            GLES30.glTransformFeedbackVaryings(this.G, new String[]{"outPosition", "outVelocity", "outTime", "outDuration"}, 35980);
-                                            GLES20.glLinkProgram(this.G);
-                                            GLES20.glGetProgramiv(this.G, 35714, iArr, 0);
-                                            int i5 = iArr[0];
-                                            int i6 = this.G;
-                                            if (i5 == 0) {
-                                                zf4.d("SpoilerEffect2, link draw program error: " + GLES20.glGetProgramInfoLog(i6));
-                                                this.a = false;
-                                            } else {
-                                                this.H = GLES20.glGetUniformLocation(i6, "reset");
-                                                this.I = GLES20.glGetUniformLocation(this.G, "time");
-                                                this.J = GLES20.glGetUniformLocation(this.G, "deltaTime");
-                                                this.K = GLES20.glGetUniformLocation(this.G, "size");
-                                                this.L = GLES20.glGetUniformLocation(this.G, "r");
-                                                this.M = GLES20.glGetUniformLocation(this.G, "seed");
-                                                GLES20.glViewport(0, 0, this.h, this.n);
-                                                GLES20.glEnable(3042);
-                                                GLES20.glBlendFunc(770, 771);
-                                                GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-                                                GLES20.glUseProgram(this.G);
-                                                GLES20.glUniform2f(this.K, this.h, this.n);
-                                                GLES20.glUniform1f(this.H, this.N ? 1.0f : 0.0f);
-                                                GLES20.glUniform1f(this.L, this.s);
-                                                GLES20.glUniform1f(this.M, Utilities.c.nextInt(256) / 256.0f);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        } else {
-                            this.a = false;
+    /* JADX WARN: Removed duplicated region for block: B:23:0x004d  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x005f  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a6 A[LOOP:1: B:28:0x0099->B:30:0x00a6, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00b3  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
+    @Override // android.graphics.Path
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        cza czaVar;
+        ArrayList arrayList;
+        ValueAnimator valueAnimator;
+        int b;
+        Stack stack;
+        View view;
+        Stack stack2 = this.c;
+        int i = 0;
+        if (stack2 != null) {
+            short s = cza.A;
+            if (!stack2.isEmpty()) {
+                czaVar = (cza) stack2.remove(0);
+                czaVar.y = false;
+                arrayList = this.g;
+                if (arrayList != null) {
+                    float f5 = (f2 + f4) / 2.0f;
+                    while (true) {
+                        if (i >= arrayList.size()) {
+                            break;
                         }
+                        pa9 pa9Var = (pa9) arrayList.get(i);
+                        if (f5 >= pa9Var.b && f5 <= pa9Var.c) {
+                            czaVar.y = true;
+                            break;
+                        }
+                        i++;
                     }
-                } else {
-                    this.a = false;
                 }
-            } else {
-                this.a = false;
+                czaVar.n = -1.0f;
+                valueAnimator = czaVar.r;
+                if (valueAnimator != null) {
+                    valueAnimator.cancel();
+                }
+                czaVar.p = true;
+                int max = (int) Math.max(f, this.e);
+                int i2 = (int) f2;
+                int i3 = this.f;
+                czaVar.setBounds(max, i2, (int) Math.min(f3, i3 > 0 ? 2.1474836E9f : i3), (int) f4);
+                czaVar.h(this.b.getPaint().getColor());
+                czaVar.t = dw3.c;
+                int width = czaVar.getBounds().width() / bm.M(6.0f);
+                byte b2 = cza.B;
+                b = m4f.b(width * b2, b2, cza.A);
+                stack = czaVar.c;
+                czaVar.d = b;
+                while (czaVar.h.size() + stack.size() < b) {
+                    stack.push(new yya());
+                }
+                view = this.a;
+                if (view != null) {
+                    czaVar.i = view;
+                }
+                this.d.add(czaVar);
             }
         }
-        long nanoTime = System.nanoTime();
-        while (this.a) {
-            long nanoTime2 = System.nanoTime();
-            double d = (nanoTime2 - nanoTime) / 1.0E9d;
-            yya yyaVar = this.R;
-            double d2 = yyaVar.a;
-            if (d < d2) {
-                double d3 = d2 - d;
-                long j = (long) (d3 * 1000.0d);
-                i = i3;
-                i2 = i4;
-                try {
-                    Thread.sleep(j, (int) ((d3 - (j / 1000.0d)) * 1.0E9d));
-                } catch (Exception unused) {
-                }
-                d = this.R.a;
-            } else {
-                i = i3;
-                i2 = i4;
-                double d4 = yyaVar.b;
-                if (d > d4) {
-                    d = d4;
-                }
-            }
-            while (this.b) {
-                try {
-                    Thread.sleep(1000L);
-                } catch (Exception unused2) {
-                }
-            }
-            synchronized (this.e) {
-                if (this.f) {
-                    GLES20.glUniform2f(this.K, this.h, this.n);
-                    GLES20.glViewport(0, 0, this.h, this.n);
-                    int i7 = (int) Utilities.i(((this.h * this.n) / 250000.0f) * 1000.0f, 10000.0f, 500.0f);
-                    if (i7 > this.r) {
-                        this.N = true;
-                        b();
-                    }
-                    this.r = i7;
-                    this.f = false;
-                }
-            }
-            float f = (float) d;
-            EGL10 egl102 = this.w;
-            EGLDisplay eGLDisplay = this.x;
-            EGLSurface eGLSurface = this.E;
-            if (egl102.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.F)) {
-                float f2 = f * 0.65f;
-                float f3 = this.Q + f2;
-                this.Q = f3;
-                if (f3 > 1000.0f) {
-                    this.Q = 0.0f;
-                }
-                GLES20.glClear(TLObject.FLAG_14);
-                GLES20.glBindBuffer(34962, this.P[this.O]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
-                GLES20.glEnableVertexAttribArray(i2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
-                GLES20.glEnableVertexAttribArray(i);
-                GLES30.glBindBufferBase(35982, 0, this.P[1 - this.O]);
-                GLES20.glVertexAttribPointer(0, 2, 5126, false, 24, 0);
-                GLES20.glEnableVertexAttribArray(0);
-                GLES20.glVertexAttribPointer(1, 2, 5126, false, 24, 8);
-                GLES20.glEnableVertexAttribArray(1);
-                GLES20.glVertexAttribPointer(2, 1, 5126, false, 24, 16);
-                GLES20.glEnableVertexAttribArray(i2);
-                GLES20.glVertexAttribPointer(3, 1, 5126, false, 24, 20);
-                GLES20.glEnableVertexAttribArray(i);
-                GLES20.glUniform1f(this.I, this.Q);
-                GLES20.glUniform1f(this.J, f2);
-                GLES30.glBeginTransformFeedback(0);
-                GLES20.glDrawArrays(0, 0, this.r);
-                GLES30.glEndTransformFeedback();
-                if (this.N) {
-                    this.N = false;
-                    GLES20.glUniform1f(this.H, 0.0f);
-                }
-                this.O = 1 - this.O;
-                this.w.eglSwapBuffers(this.x, this.E);
-                a();
-            } else {
-                this.a = false;
-            }
-            bm.r(this.c);
-            bm.f3(this.c);
-            i3 = i;
-            nanoTime = nanoTime2;
-            i4 = i2;
+        czaVar = new cza();
+        czaVar.y = false;
+        arrayList = this.g;
+        if (arrayList != null) {
         }
-        int i8 = i4;
-        int[] iArr2 = this.P;
-        if (iArr2 != null) {
-            try {
-                GLES20.glDeleteBuffers(i8, iArr2, 0);
-            } catch (Exception e) {
-                zf4.g(e, true);
-            }
-            this.P = null;
+        czaVar.n = -1.0f;
+        valueAnimator = czaVar.r;
+        if (valueAnimator != null) {
         }
-        int i9 = this.G;
-        if (i9 != 0) {
-            try {
-                GLES20.glDeleteProgram(i9);
-            } catch (Exception e2) {
-                zf4.g(e2, true);
-            }
-            this.G = 0;
+        czaVar.p = true;
+        int max2 = (int) Math.max(f, this.e);
+        int i22 = (int) f2;
+        int i32 = this.f;
+        czaVar.setBounds(max2, i22, (int) Math.min(f3, i32 > 0 ? 2.1474836E9f : i32), (int) f4);
+        czaVar.h(this.b.getPaint().getColor());
+        czaVar.t = dw3.c;
+        int width2 = czaVar.getBounds().width() / bm.M(6.0f);
+        byte b22 = cza.B;
+        b = m4f.b(width2 * b22, b22, cza.A);
+        stack = czaVar.c;
+        czaVar.d = b;
+        while (czaVar.h.size() + stack.size() < b) {
         }
-        EGL10 egl103 = this.w;
-        if (egl103 != null) {
-            try {
-                EGLDisplay eGLDisplay2 = this.x;
-                EGLSurface eGLSurface2 = EGL10.EGL_NO_SURFACE;
-                egl103.eglMakeCurrent(eGLDisplay2, eGLSurface2, eGLSurface2, EGL10.EGL_NO_CONTEXT);
-            } catch (Exception e3) {
-                zf4.g(e3, true);
-            }
-            try {
-                this.w.eglDestroySurface(this.x, this.E);
-            } catch (Exception e4) {
-                zf4.g(e4, true);
-            }
-            try {
-                this.w.eglDestroyContext(this.x, this.F);
-            } catch (Exception e5) {
-                zf4.g(e5, true);
-            }
+        view = this.a;
+        if (view != null) {
         }
-        try {
-            this.d.release();
-        } catch (Exception e6) {
-            zf4.g(e6, true);
-        }
-        a();
+        this.d.add(czaVar);
     }
 }

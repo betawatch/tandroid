@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
-public final class t93 extends spb implements ew4 {
+public final class t93 extends zpb implements gw4 {
     public Iterator a;
-    public vsa b;
+    public ysa b;
     public Object c;
     public byte d;
     public /* synthetic */ Object e;
@@ -30,9 +30,9 @@ public final class t93 extends spb implements ew4 {
         return t93Var;
     }
 
-    @Override // ew4
+    @Override // gw4
     public final Object invoke(Object obj, Object obj2) {
-        return ((t93) create(obj, (qz2) obj2)).invokeSuspend(fjc.a);
+        return ((t93) create(obj, (qz2) obj2)).invokeSuspend(mjc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
@@ -46,32 +46,32 @@ public final class t93 extends spb implements ew4 {
     public final Object invokeSuspend(Object obj) {
         Iterator it;
         List list;
-        vsa vsaVar;
+        ysa ysaVar;
         Iterator it2;
         Object obj2;
         byte b = this.d;
         m03 m03Var = m03.a;
         if (b == 0) {
-            q8f.b(obj);
+            a9f.b(obj);
             obj = this.e;
             it = this.f.iterator();
             list = this.h;
         } else if (b == 1) {
             obj2 = this.c;
-            vsa vsaVar2 = this.b;
+            ysa ysaVar2 = this.b;
             it2 = this.a;
             List list2 = (List) this.e;
-            q8f.b(obj);
-            vsaVar = vsaVar2;
+            a9f.b(obj);
+            ysaVar = ysaVar2;
             list = list2;
             if (!((Boolean) obj).booleanValue()) {
-                list.add(new s93(vsaVar, null, (byte) 0));
+                list.add(new s93(ysaVar, null, (byte) 0));
                 this.e = list;
                 this.a = it2;
                 this.b = null;
                 this.c = null;
                 this.d = (byte) 2;
-                obj = vsaVar.b.a(new zsa((SharedPreferences) vsaVar.e.getValue(), vsaVar.f), obj2, this);
+                obj = ysaVar.b.a(new cta((SharedPreferences) ysaVar.e.getValue(), ysaVar.f), obj2, this);
                 if (obj != m03Var) {
                     it = it2;
                 }
@@ -81,26 +81,26 @@ public final class t93 extends spb implements ew4 {
             it = it2;
         } else {
             if (b != 2) {
-                irb.b("call to 'resume' before 'invoke' with coroutine");
+                prb.b("call to 'resume' before 'invoke' with coroutine");
                 return null;
             }
             it = this.a;
             list = (List) this.e;
-            q8f.b(obj);
+            a9f.b(obj);
         }
         if (!it.hasNext()) {
-            vsa vsaVar3 = (vsa) it.next();
+            ysa ysaVar3 = (ysa) it.next();
             this.e = list;
             this.a = it;
-            this.b = vsaVar3;
+            this.b = ysaVar3;
             this.c = obj;
             this.d = (byte) 1;
-            Object a = vsaVar3.a(obj, this);
+            Object a = ysaVar3.a(obj, this);
             if (a != m03Var) {
                 Iterator it3 = it;
                 obj2 = obj;
                 obj = a;
-                vsaVar = vsaVar3;
+                ysaVar = ysaVar3;
                 it2 = it3;
                 if (!((Boolean) obj).booleanValue()) {
                 }

@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
 /* loaded from: classes.dex */
 public class s73 extends x43 {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -15,7 +15,7 @@ public class s73 extends x43 {
                 if (str.length() > 0) {
                     return;
                 }
-                ei6.j("password should not be empty");
+                gi6.j("password should not be empty");
                 throw null;
             case 3:
                 super("androidx.credentials.TYPE_PUBLIC_KEY_CREDENTIAL", bundle);
@@ -26,14 +26,14 @@ public class s73 extends x43 {
                     } catch (Exception unused) {
                     }
                 }
-                ei6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
+                gi6.j("authenticationResponseJson must not be empty, and must be a valid JSON");
                 throw null;
             default:
                 bundle.getClass();
                 if (str.length() > 0) {
                     return;
                 }
-                ei6.j("type should not be empty");
+                gi6.j("type should not be empty");
                 throw null;
         }
     }

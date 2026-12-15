@@ -1,33 +1,6 @@
 // default package
 
-import android.content.Context;
-import java.util.UUID;
-
-/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
-/* loaded from: classes.dex */
-public final class ssa {
-    public static final qs2 b;
-    public final Context a;
-
-    static {
-        ps2 b2 = qs2.b(ssa.class);
-        b2.a(lh3.b(wm7.class));
-        b2.a(lh3.b(Context.class));
-        b2.f = new pld((byte) 4);
-        b = b2.b();
-    }
-
-    public ssa(Context context) {
-        this.a = context;
-    }
-
-    public final synchronized String a() {
-        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
-        if (string != null) {
-            return string;
-        }
-        String uuid = UUID.randomUUID().toString();
-        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
-        return uuid;
-    }
+/* compiled from: r8-map-id-d9ebcb8261b4a1256e075ff356d25e51d1a67e83051ea42107e7b41ea7c633d4 */
+/* loaded from: classes2.dex */
+public interface ssa {
 }
